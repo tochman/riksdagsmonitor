@@ -657,11 +657,11 @@ mindmap
         SHA-256 payload pin
         economicProvenance block in every article
       Tests
-        tests/imf-client.test.ts
+        tests/imf client suites
         tests/imf-codes.test.ts
         tests/imf-context.test.ts
         tests/imf-inventory.test.ts 13 assertions
-        tests/economic-context-multi-provider.test.ts
+        tests/imf-precedence-contract.test.ts
     World Bank [RESIDUE ONLY governance environment social]
       worldbank-mcp MCP server
       WGI governance CC.EST RL.EST VA.EST GE.EST RQ.EST PV.EST

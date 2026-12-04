@@ -1,6 +1,6 @@
 # 🗳️ Riksdagsmonitor
 
-> **Swedish Political Intelligence Platform** — democratic transparency, evidence-based analysis and AI-generated political news, powered by official open data and a fully autonomous agentic newsroom.
+> Riksdagsmonitor ([riksdagsmonitor.com](https://riksdagsmonitor.com)) is an open-source website (Apache-2.0) that explains what happens in Sweden's parliament, the **Riksdag**.
 
 <table>
   <tr>
@@ -19,8 +19,8 @@
     </td>
     <td>
       <p><strong>🕵️ Political intelligence · 🔍 Democratic transparency · 🤖 AI-generated news · 📊 50+ years of evidence</strong></p>
-      <p>Riksdagsmonitor monitors Sweden's Riksdag (Parliament), the Government (Regeringskansliet) and public agencies (Myndigheter) with structured intelligence techniques — ACH, SWOT, PESTLE, STRIDE, political-risk scoring and OSINT/INTOP tradecraft — applied to <strong>349 current MPs</strong>, <strong>2,494 historical politicians (1971–2024)</strong>, <strong>3.5M+ votes</strong> and <strong>109,000+ parliamentary documents</strong>.</p>
-      <p>An autonomous AI newsroom — 14 agentic workflows, Claude Opus 4.8 (Claude Sonnet 4.6 for translation), zero human editors — turns this evidence into <strong>publication-ready intelligence articles in 14 languages, every day</strong>.</p>
+      <p>It shows how parties and members vote, what they propose and how that changes over time. Every claim links back to the official record, such as a Riksdag document ID (<code>dok_id</code>) or a recorded vote.</p>
+      <p>The newsroom has been <strong>paused on purpose</strong> since June 2026. See <a href="#-what-riksdagsmonitor-is">What Riksdagsmonitor is</a> for the current status and where the project is going.</p>
       <div>
         <a href="https://scorecard.dev/viewer/?uri=github.com/Hack23/riksdagsmonitor">
           <img src="https://api.securityscorecards.dev/projects/github.com/Hack23/riksdagsmonitor/badge" alt="OpenSSF Scorecard">
@@ -63,25 +63,33 @@
 
 ---
 
-## 🎯 Mission
+## 🎯 What Riksdagsmonitor is
 
-> **Strengthen Swedish democracy through systematic transparency.**
+Riksdagsmonitor ([riksdagsmonitor.com](https://riksdagsmonitor.com)) is an open-source website (Apache-2.0) that explains what happens in Sweden's parliament, the **Riksdag**. It shows how parties and members vote, what they propose and how that changes over time. Every claim links back to the official record, such as a Riksdag document ID (`dok_id`) or a recorded vote.
 
-Riksdagsmonitor exists to put **rigorous, evidence-based political intelligence** in the hands of every citizen, journalist, researcher and policymaker. We combine:
+It is built from two sources of public data:
 
-- 🕵️ **Structured intelligence tradecraft** — ACH, SWOT, PESTLE, STRIDE, political-risk scoring, OSINT/INTOP methodology, ICD-203 Key Judgments
-- 🔍 **Democratic transparency** — every claim traceable to a primary source (`dok_id`, vote count, named MP, government document) or it does not get published
-- 🤖 **AI-generated political news** — a fully autonomous newsroom turning open data into 14-language analysis articles, daily
-- 📊 **50+ years of historical evidence** — 1971–2024 voting records, document corpus, and party-evolution analytics from the [Citizen Intelligence Agency (CIA)](https://github.com/Hack23/cia) platform
-- ⚖️ **Neutrality & GDPR by design** — equal treatment of all 8 parliamentary parties, public-data only, privacy-by-design architecture, explicit democratic safeguards
+- **The Citizen Intelligence Agency (CIA)**, a separate Hack23 open-source platform that collects Swedish political data from 1971 onward. A nightly job copies its published exports (CSV files) into this repository, and the site's dashboards are drawn from them.
+- **The Riksdag's and Government's open data**, which an automated newsroom reads to write analysis articles. The newsroom runs AI agents in GitHub workflows. No article is published unless an automatic quality check (the analysis gate) passes.
 
-The platform is **non-partisan, open-source (Apache-2.0), and operated under the [Hack23 ISMS](https://github.com/Hack23/ISMS-PUBLIC)** with full ISO 27001:2022 / NIST CSF 2.0 / CIS Controls v8.1 alignment. It does not collect user data, does not run ads, does not push narratives, and is architecturally designed so it cannot be weaponised for partisan influence.
+**Current status (December 2026).** The site and its dashboards are live and maintained: dependency updates, releases and the nightly data refresh continue. The newsroom has been **paused on purpose** since June 2026, so no new articles are being published. The site is currently offered in 14 languages.
+
+**Where it is going.** The next version is planned to become a calmer, more explanatory site:
+
+- Swedish and English only.
+- A neutral, explanatory tone in place of the current "political intelligence" framing.
+- Fewer, deeper articles.
+- Written for three audiences: citizens and voters; journalists and researchers; and teachers and students.
+
+It stays open source, so anyone can run it themselves, with paid analysis offered on top. This redesign has not been built yet. The documents named `FUTURE_*.md` describe an older roadmap and will be rewritten with it.
+
+The project is non-partisan, collects no personal data from visitors, runs no ads, and is operated under the [Hack23 ISMS](https://github.com/Hack23/ISMS-PUBLIC) (Hack23's public information-security management system).
 
 ---
 
 ## 🌐 Explore the Platform
 
-Five flagship pages anchor the public site. Each is **multilingual (14 languages)**, **WCAG 2.1 AA accessible**, **SEO-optimised** with JSON-LD structured data and `hreflang` alternates, and **CSP-hardened** with Subresource Integrity (SRI) on every CDN asset.
+Five flagship pages anchor the public site. Each is **multilingual (14 languages)**, **WCAG 2.1 AA accessible**, **SEO-optimised** with JSON-LD structured data and `hreflang` alternates, and **CSP-hardened**, with every script and library served from the project's own CloudFront distribution rather than a third-party CDN.
 
 <table>
 <thead>
@@ -130,7 +138,7 @@ Plus the full daily artifact catalogue (Family A baseline · Family B · Family 
 <td align="center">📰</td>
 <td><a href="https://riksdagsmonitor.com/news/index.html"><strong>AI-Generated News &amp; Analysis</strong></a></td>
 <td>
-The world's first fully AI-driven political-intelligence newsroom for parliamentary monitoring. <strong>14 specialised agentic workflows</strong> (scheduled daily, also manually dispatchable, powered by Claude Opus 4.8 — Claude Sonnet 4.6 for the translation workflow — via GitHub Copilot Coding Agent) autonomously produce daily intelligence articles:
+The world's first fully AI-driven political-intelligence newsroom for parliamentary monitoring. <strong>14 specialised agentic workflows</strong> (scheduled daily when running, also manually dispatchable, configured with <code>claude-opus-5.5</code> — <code>claude-sonnet-4.6</code> for the translation workflow — via GitHub Copilot Coding Agent) produce intelligence articles. The newsroom has been paused on purpose since June 2026. When running, it produces:
 <ul>
 <li>🌅 Committee reports · 🏛️ propositions · ✊ motions · ❓ interpellations</li>
 <li>🔮 Week-ahead · 📅 month-ahead · 🔍 real-time monitor</li>
@@ -155,7 +163,7 @@ Interactive Chart.js / D3.js intelligence dashboard powered by the <a href="http
 <li>🎖️ Ministry performance</li>
 <li>📊 Parliamentary demographics · 📄 document activity · 📉 risk-score evolution</li>
 </ul>
-Local-first data loading with 1-hour cache, keyboard navigable, CSP-compliant.
+Local-first data loading with a browser cache (7 days by default, 24 hours on the committees dashboard), keyboard navigable, CSP-compliant.
 </td>
 </tr>
 <tr>
@@ -243,7 +251,7 @@ Every analysis on the platform is governed by an explicit, version-controlled me
 | **🔍 IMF integration** | [`analysis/imf/README.md`](analysis/imf/README.md) + [`.github/aw/ECONOMIC_DATA_CONTRACT.md`](.github/aw/ECONOMIC_DATA_CONTRACT.md) | Macro/fiscal/monetary/external context with T+5 projections; canonical pattern for every economic claim |
 | **🏛️ Statskontoret integration** | [`analysis/statskontoret/README.md`](analysis/statskontoret/README.md) | Swedish agency structure and central-government budget execution (årsutfall / månadsutfall / tidsserier) |
 | **🤖 Specialist personas** | [`.github/agents/README.md`](.github/agents/README.md) | 14 persona agents incl. `intelligence-operative`, `news-journalist`, `content-generator` + 9 workflow-specialist agents + shared `developer.instructions.md` |
-| **🧠 Skills library** | [`.github/skills/README.md`](.github/skills/README.md) | <strong>91 skills</strong> across 12 functional categories — 11 political-intelligence, 5 journalism, 14 ISMS/security, 13 GitHub Agentic Workflows, … |
+| **🧠 Skills library** | [`.github/skills/README.md`](.github/skills/README.md) | <strong>92 skills</strong> across 12 functional categories — 11 political-intelligence, 5 journalism, 14 ISMS/security, 13 GitHub Agentic Workflows, … |
 
 ### Evidence standard
 
@@ -267,7 +275,7 @@ Five flagship Chart.js / D3.js dashboards on <https://riksdagsmonitor.com/> (and
 | 4 | 🏛️ **Party Performance & Effectiveness** | 1990–2026 (37 years, 8 parties) | Effectiveness trends, comparative bars, coalition-alignment, momentum with P50/P90 percentiles | `cia-data/party/` |
 | 5 | 🚨 **Anomaly Detection & Early Warning** | 2002–2026 (41 quarters) | Timeline · Z-score distribution · type breakdown · severity heat map · recent-anomaly feed | `cia-data/seasonal/` |
 
-**Dashboard properties** — local-first data loading with 1-hour cache; WCAG 2.1 AA accessible (keyboard, screen reader, 4.5:1 contrast); 14-language; responsive 320 px → 1440 px+; CSP-compliant with SRI hashes (`sha384`) on all CDN resources.
+**Dashboard properties** — local-first data loading with a browser cache (7 days by default via `DEFAULT_CACHE_TTL`, 24 hours on the committees dashboard); WCAG 2.1 AA accessible (keyboard, screen reader, 4.5:1 contrast); 14-language; responsive 320 px → 1440 px+; CSP-compliant, with chart libraries self-hosted rather than loaded from a CDN.
 
 ---
 
@@ -285,7 +293,7 @@ Live numbers (updated daily at 03:00 CET via [`update-cia-csv-data.yml`](.github
 | ⚠️ **Rule violations identified** | **2,308** | Across 45 transparency rules |
 | 🇸🇪 **Political parties** | **8** | All Riksdag-represented parties |
 | ⏱️ **CIA subsystems** | **15** | anomaly · coalition · committee · distribution · election · election-cycle · ministry · parties · party · percentile · politician · pre-election · risk · seasonal · voting |
-| 📰 **News articles published** | **2,669+ files** under `news/` | 14 languages |
+| 📰 **News articles published** | **6,142 files** under `news/` (December 2026) | 14 languages |
 
 **Data source:** [extraction_summary_report.csv](https://github.com/Hack23/cia/blob/master/service.data.impl/sample-data/extraction_summary_report.csv) · cached in `cia-data/production-stats.json` (24 h freshness).
 
@@ -318,12 +326,12 @@ Riksdagsmonitor uses a **provider-tiered** data architecture, with each provider
 ### Stack
 
 - **Frontend** — Static HTML5 / CSS3 with TypeScript-built Chart.js / D3.js dashboards (no SPA framework, mobile-first, cyberpunk theme)
-- **Language** — TypeScript 6.0.2 compatibility package (`typescript`) plus TypeScript 7.0.1-rc (`typescript-7`) running side-by-side while the migration is underway
-- **Build** — Vite 8.1.3 (ES modules, code splitting, SRI via `vite-plugin-sri-gen`)
-- **Visualisation** — Chart.js 4.5.1 + D3.js 7.9.0, hosted locally on CloudFront
-- **Testing** — Vitest 4.1.10 (2,890 unit tests, 100 % pass rate, 70 % line coverage) + Cypress 15.18.1 (E2E)
+- **Language** — TypeScript 6.0.3 compatibility package (`typescript`) plus TypeScript 7.0.2 (`typescript-7`) running side-by-side while the migration is underway
+- **Build** — Vite 8.3.6 (ES modules, code splitting; no SRI on first-party assets, see `vite.config.js`)
+- **Visualisation** — Chart.js 4.6.1 + D3.js 7.9.2 as npm dependencies (vendored browser bundles Chart.js 4.4.1 and D3.js 7.9.0), hosted locally on CloudFront
+- **Testing** — Vitest 5.1.0 (about 3,800 unit tests; coverage floor 80 % lines and statements, 70 % functions and branches) + Cypress 16.2.1 (E2E)
 - **Hosting** — AWS CloudFront + S3 dual-region (us-east-1 primary, eu-west-1 replica) via OIDC; GitHub Pages as DR fallback
-- **CI/CD** — 50 GitHub Actions workflow files (22 standard `.yml` + 14 agentic `.md` sources + 14 compiled `.lock.yml`); SHA-pinned, `step-security/harden-runner` everywhere
+- **CI/CD** — 53 GitHub Actions workflow files (25 standard `.yml` + 14 agentic `.md` sources + 14 compiled `.lock.yml`); SHA-pinned, `step-security/harden-runner` everywhere
 - **Data Platform** — Citizen Intelligence Agency (CIA) Java/Spring Boot backend + 15 CIA subsystems
 - **Runtime** — Node.js 26.x
 
@@ -416,7 +424,7 @@ npm install
 npm run dev          # Vite dev server with hot reload → http://localhost:8080
 
 # Tests
-npm test                 # Vitest unit (2,890 tests)
+npm test                 # Vitest unit (about 3,800 tests)
 npm run test:coverage    # with coverage
 npm run cypress:open     # E2E interactive
 npm run e2e              # full E2E (build + preview + Cypress)
@@ -432,8 +440,8 @@ npm run preview          # http://localhost:4173
 
 ### CI/CD
 
-- HTMLHint validation · Linkinator · Vitest (2,890 tests) · Cypress · Vite build · Dependency review · CodeQL · Secret scanning · Translation validation
-- Releases — workflow_dispatch or `v*.*.*` tag → SBOM (SPDX) + SHA-256 + SLSA Build Provenance attestations + dual deployment (S3/CloudFront primary, GitHub Pages DR)
+- HTMLHint validation · Linkinator · Vitest (about 3,800 tests) · Cypress · Vite build · Dependency review · CodeQL · Secret scanning · Translation validation
+- Releases — workflow_dispatch or `v*.*.*` tag → SBOM (SPDX) + SHA-256 + SLSA Build Provenance attestations + documentation to GitHub Pages (the DR mirror). A release does not deploy production: S3/CloudFront is updated by a separate manual run of `deploy-s3.yml` by the maintainer.
 - `gh attestation verify riksdagsmonitor-vX.Y.Z.zip -R Hack23/riksdagsmonitor`
 
 See [`WORKFLOWS.md`](WORKFLOWS.md) and [`RELEASE_PROCESS.md`](RELEASE_PROCESS.md) for the canonical reference.
@@ -447,9 +455,9 @@ Riksdagsmonitor uses **GitHub Copilot personas, skills and agentic workflows** a
 | Surface | Catalog | Count |
 |:--------|:--------|:------|
 | 🤖 **Custom agents** | [`.github/agents/README.md`](.github/agents/README.md) | **24** files (14 personas + 9 workflow-specialists + 1 shared developer-instructions) |
-| 🧠 **Skills** | [`.github/skills/README.md`](.github/skills/README.md) | **91** skills across 12 functional categories |
+| 🧠 **Skills** | [`.github/skills/README.md`](.github/skills/README.md) | **92** skills across 12 functional categories |
 | 📜 **Prompt modules** | [`.github/prompts/README.md`](.github/prompts/README.md) | 8 bounded-context modules + Tier-C extension |
-| ⚙️ **Workflows** | [`.github/workflows/README.md`](.github/workflows/README.md) | **50** files (22 standard + 14 agentic sources + 14 compiled) |
+| ⚙️ **Workflows** | [`.github/workflows/README.md`](.github/workflows/README.md) | **53** files (25 standard + 14 agentic sources + 14 compiled) |
 | 🔌 **MCP servers** | [`.github/copilot-mcp.json`](.github/copilot-mcp.json) | **8** — `riksdag-regering`, `scb`, `world-bank`, `github` (insiders), `filesystem`, `memory`, `sequential-thinking`, `playwright` |
 
 **14 persona agents** (assignable via `assign_copilot_to_issue`):
@@ -508,7 +516,7 @@ timeline
 
 | Year | Automation assets | AI model | Key capability |
 |:----:|:----------------:|:---------|:---------------|
-| **2026** | 44 → 50 | Opus 4.8–4.9 | 🤖 Agentic news generation (current) |
+| **2026** | 44 → 50 | Opus 5.5 (since October 2026) | 🤖 Agentic news generation (current) |
 | **2027** | 50–55 | Opus 5.x | 🔮 Predictive analytics & Nordic expansion |
 | **2028** | 55–65 | Opus 6.x | 🎙️ Multi-modal content |
 | **2029** | 65–75 | Opus 7.x | 🚀 Fully autonomous pipeline |

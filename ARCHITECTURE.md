@@ -99,11 +99,46 @@ Authority for each row flows from the master [Information_Security_Policy](https
 
 > **ISMS continuous-improvement evidence:** This matrix + the drift-reconciliation changes in v2.3 satisfy the continuous-improvement clause of [Information_Security_Policy §5.5](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Information_Security_Policy.md). Observed drift is documented in the audit file, high-signal stale facts are corrected immediately, and a backlog is queued for the wholesale rewrites of long documents. Per-document footers can be added in a follow-up housekeeping PR; the canonical "last reviewed" stamp for every row above is the **header badge block** of the linked document.
 
+### Documentation review, December 2026
+
+In December 2026 every hand-written document at the repository root, in `docs/` and in the data folders was checked against the code. A document was judged relevant if it describes what the code does today, or is needed to run, change or release the system.
+
+**What was found**
+
+- **Drift between documents and code.** Facts no longer matched the code: the AI model, skill and workflow counts, cache times, tool versions and the number of news files. 23 file paths cited in eleven documents pointed at files that had been renamed, deleted or never built.
+- **17 overdue reviews.** Their "Next Review" header date has passed. The Hack23 ISMS asks for a review at least once a year.
+- **6 broken ISMS links.** They pointed to policy files that no longer exist in [ISMS-PUBLIC](https://github.com/Hack23/ISMS-PUBLIC).
+- **Newsroom output among the engineering documents.** Two election analyses had been stored next to the architecture and security documents.
+
+**What was changed**
+
+- Deleted 5 obsolete or regenerable files: `PROJECT_DELIVERY_SUMMARY.txt`, `docs/JSDOC_README.md`, `cia-data/ANALYSIS_SUMMARY.md`, `cia-data/IMPLEMENTATION_SUMMARY.md` and `analysis/audits/headers-footers-inventory.md`.
+- Archived 2 newsroom outputs, `SwedishElection2026PoliticalAttacks.md` and `media-framing-analysis.md`. "Archived" means removed from the working tree. Both can be restored from commit `7013442c`: `git show 7013442c:<file>`.
+- Repointed each missing path to its current file, or removed it where no successor exists. Updated the ISMS links to `Incident_Response_Plan.md` and `Compliance_Checklist.md`.
+- Replaced the README overview with a plain statement of what the project is and where it is going. Corrected the stale facts in `README.md`, `ARCHITECTURE.md`, `WORKFLOWS.md`, `AGENTS.md`, `SKILLS.md`, `CONTRIBUTING.md` (test-first order) and `RELEASE_PROCESS.md`, which now says that a release does not deploy production.
+
+**What is recommended next**
+
+- **The owner's overdue reviews.** No review date was moved, because only a real review by the owner may move one. These are the dates in each document's header:
+  - 2026-05-20: `SECURITY.md`, `CONTRIBUTING.md`
+  - 2026-08-03: `MINDMAP.md`
+  - 2026-08-05: `WORKFLOWS.md`
+  - 2026-08-06: `ARCHITECTURE.md`, `CRA-ASSESSMENT.md`, `FLOWCHART.md`, `STATEDIAGRAM.md`
+  - 2026-08-28: `BCPPlan.md`
+  - 2026-08-30: `SWOT.md`
+  - 2026-08-31: `FUTURE_ARCHITECTURE.md`, `FUTURE_FLOWCHART.md`, `FUTURE_MINDMAP.md`, `FUTURE_STATEDIAGRAM.md`, `FUTURE_SWOT.md`
+  - 2026-09-02: `THREAT_MODEL.md`, `FUTURE_THREAT_MODEL.md`
+
+  Two more documents give a passed date only in their footer: `TRANSLATION_GUIDE.md` (2026-05-05) and `FUTURE_SECURITY_ARCHITECTURE.md` (2026-08-31). `FLOWCHART.md` and `STATEDIAGRAM.md` each also state a second, earlier date. The matrix above has its own Next review column, which does not match all the headers either.
+- Rewrite the `FUTURE_*` documents together with the planned redesign. Today they describe an older roadmap.
+- Two code findings were left out of this documentation-only review: some `innerHTML` assignments insert unescaped text, and `@playwright/mcp@latest` is not pinned to a version.
+- Decide whether to keep `scripts/prompts/v2/` and the legacy `data/cia*` folders.
+
 ---
 
 ## Executive Summary
 
-Riksdagsmonitor is a web application providing Swedish Parliament intelligence through interactive dashboards (Chart.js/D3.js) and CIA platform integration. Deployed on AWS CloudFront with multi-region S3 storage (us-east-1 primary, eu-west-1 replica) and GitHub Pages disaster recovery. This document describes the system architecture using the C4 model (Context, Container, Component, Dynamic), component interactions, data flows, and design decisions aligned with Hack23 AB's ISMS standards.
+Riksdagsmonitor is a web application providing Swedish Parliament intelligence through interactive dashboards (Chart.js and D3.js) and CIA platform integration. Deployed on AWS CloudFront with multi-region S3 storage (us-east-1 primary, eu-west-1 replica) and GitHub Pages disaster recovery. This document describes the system architecture using the C4 model (Context, Container, Component, Dynamic), component interactions, data flows, and design decisions aligned with Hack23 AB's ISMS standards.
 
 ---
 
@@ -738,7 +773,7 @@ sequenceDiagram
 
 ### 📊 Data Pipeline Pattern
 
-**Description:** Data flows from CIA Platform → CSV files → focused TypeScript loader modules → Chart.js/D3.js rendering
+**Description:** Data flows from CIA Platform → CSV files → focused TypeScript loader modules → Chart.js and D3.js rendering
 
 **Components:**
 1. **Data Sources** - CIA Platform aggregates from Swedish Parliament API
@@ -748,7 +783,7 @@ sequenceDiagram
 5. **CSV Helpers** (`src/browser/cia/csv-utils.ts`) - `parseCSV` / `loadCSV` / `createLoadCSV` free functions with local-first + remote fallback strategy
 6. **Per-Domain Loaders** (`src/browser/cia/loaders/*.ts`) - One file per dashboard domain (overview, election, parties, top10, committees, voting, ministries, demographics, documents, risk); each is a pure function `(loadCSV) => Promise<T>` that can be unit-tested in isolation
 7. **Orchestrator** (`src/browser/cia/data-loader.ts`) - `CIADataLoader` class wiring loaders together with a shared `LoadCSV` closure; preserves the historical public API for `dashboard-init.ts` and `election-predictions.ts`
-8. **Visualization** - Chart.js/D3.js render interactive dashboards from the typed payloads
+8. **Visualization** - Chart.js and D3.js render interactive dashboards from the typed payloads
 
 **Benefits:**
 - Clear data lineage with bounded module responsibilities
@@ -1040,7 +1075,7 @@ graph LR
 ```mermaid
 graph TB
     subgraph "Language Generation"
-        Source[Agent Generation<br/>Claude Opus 4.8<br/>English source]
+        Source[Agent Generation<br/>claude-opus-5.5<br/>English source]
         
         Nordic[Nordic Languages<br/>en, sv, da, no, fi<br/>Germanic language family]
         EU[EU Core Languages<br/>de, fr, es, nl<br/>Western European]
@@ -1156,8 +1191,8 @@ The `scripts/render-lib/` directory was split (Round-4) from a single 960-LOC mo
 
 | Stage | Script / Module | Responsibility |
 |-------|-----------------|----------------|
-| **aggregate** | `scripts/aggregate-analysis.ts` (CLI driver) → `scripts/render-lib/aggregator.ts` | Concatenate per-day artifacts in canonical narrative order; emit `article.md`. Strips leading admin bylines, `## Pass 2 …` self-audit sections, YAML front-matter, duplicated H1s, `Document control` / `End of template` footers. Rewrites relative links to absolute GitHub blob URLs. |
-| **render-md** | `scripts/render-lib/markdown.ts` | Markdown → sanitised HTML via `unified` → `remark-parse` → `remark-gfm` → `remark-rehype` → `rehype-raw` → `rehype-slug` → `rehype-autolink-headings` → `rehype-sanitize` → `rehype-stringify`. The sanitiser schema (`sanitizeSchema`) is the single trust boundary between AI markdown and user HTML. |
+| **aggregate** | `scripts/aggregate-analysis.ts` (CLI driver) → `scripts/render-lib/aggregator/index.ts` | Concatenate per-day artifacts in canonical narrative order; emit `article.md`. Strips leading admin bylines, `## Pass 2 …` self-audit sections, YAML front-matter, duplicated H1s, `Document control` / `End of template` footers. Rewrites relative links to absolute GitHub blob URLs. |
+| **render-md** | `scripts/render-lib/markdown/index.ts` | Markdown → sanitised HTML via `unified` → `remark-parse` → `remark-gfm` → `remark-rehype` → `rehype-raw` → `rehype-slug` → `rehype-autolink-headings` → `rehype-sanitize` → `rehype-stringify`. The sanitiser schema (`sanitizeSchema`) is the single trust boundary between AI markdown and user HTML. |
 | **chrome** | `scripts/render-lib/chrome.ts` | **Pure string builder** (no I/O, no async): emits `<head>` (SEO + OpenGraph + hreflang for all 14 languages), `<header>` (tagline logo + breadcrumb + dropdown language switcher), `<footer>` (3-column brand/navigate/trust + always-visible secondary language row). |
 | **article** | `scripts/render-lib/article.ts` | Orchestrator: parses front-matter, calls `renderMarkdownToHtml`, builds Schema.org `NewsArticle` JSON-LD, concatenates everything via `buildChrome`. The only module that imports both aggregator and markdown. |
 | **driver** | `scripts/render-articles.ts` (CLI driver) | Walks `analysis/daily/**/article.md`, populates `hreflangAlternates` for **all 14 supported languages** so the chrome language-switcher always lands on a sibling article (not the language homepage), calls `renderArticleHtml` per `(date, subfolder, lang)` tuple. |
@@ -1841,7 +1876,7 @@ git push origin main
 
 | Decision | Rationale | Trade-offs |
 |----------|-----------|------------|
-| **Interactive Dashboards (Chart.js/D3.js)** | Rich data visualization, modern UX, industry-standard libraries | Increases attack surface (requires JavaScript), browser compatibility, larger page size |
+| **Interactive Dashboards (Chart.js and D3.js)** | Rich data visualization, modern UX, industry-standard libraries | Increases attack surface (requires JavaScript), browser compatibility, larger page size |
 | **AWS CloudFront Primary** | 600+ PoPs, DDoS protection, 99.9% SLA, mature CDN | Cost for high traffic (~$10-50/month), vendor lock-in, AWS dependency |
 | **GitHub Pages DR** | Free hosting, reliable (99.9% SLA), independent from AWS | 100 GB/month soft limit, Jekyll processing (disabled), GitHub dependency |
 | **External CIA Platform** | Reuse existing OSINT infrastructure, separation of concerns | External service dependency, no API integration (links only) |
@@ -2121,7 +2156,6 @@ graph TB
 - SCB data is **optional enrichment** — article generation never blocks on SCB failures
 - All SCB MCP calls are wrapped in try/catch with graceful fallback
 - SCB data adds "Statistical Context" sections to articles when available
-- Domain-to-table mapping in `scripts/data-transformers/policy-analysis.ts` (`SCB_DOMAIN_TABLES`)
 
 **Security Considerations:**
 - **HTTPS MCP server** — No local execution risk, remote hosting on Render

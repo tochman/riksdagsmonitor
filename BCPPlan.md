@@ -801,8 +801,9 @@ Updates: Follow https://github.com/Hack23/riksdagsmonitor/issues
 
 1. **Trace to Source** — Identify where anomalous data entered:
    ```bash
-   # Check raw API response data
-   cat cia-data/raw-export.json | jq '.["votingStats"]'
+   # Check which CIA CSV exports changed recently, and the data manifest
+   git log --stat -5 -- cia-data/
+   cat cia-data/data-manifest.json
    
    # Compare with previous good data
    git diff HEAD~1 -- cia-data/
@@ -843,12 +844,11 @@ Updates: Follow https://github.com/Hack23/riksdagsmonitor/issues
    - Check CIA platform's own data integrity logs
 3. **Re-fetch Clean Data** — Trigger fresh MCP data fetch after source verified:
    ```bash
-   npm run fetch:cia-data  # Fetch fresh data
-   npm run validate:data   # Run validation suite
+   bash cia-data/download-csv.sh  # Fetch fresh CIA CSV exports
    ```
-4. **Schema Comparison** — Verify data structure matches expected schema:
+4. **Schema Comparison** — Verify data structure matches the CIA schemas in `schemas/cia/`:
    ```bash
-   npm run validate:schema -- --input cia-data/export.json
+   npm run validate-data
    ```
 
 **PHASE 5: ERADICATE**
@@ -967,7 +967,7 @@ Updates: Follow https://github.com/Hack23/riksdagsmonitor/issues
 | **IMF-BCP-01** IMF API outage <24h | HTTP 5xx persistent | Workflow log + retry budget exhausted | Serve last cached vintage; annotate articles "cache fallback"; auto-recover on resolution |
 | **IMF-BCP-02** IMF API outage >24h | HTTP 5xx persistent ≥24h | News-* workflow runs fail with stale-vintage error | Open issue; escalate to editorial; switch to SCB for SE-specific GDP/CPI; pause look-ahead workflows |
 | **IMF-BCP-03** WEO vintage cycle skip | Apr WEO not published | `imf-fetch.ts --healthcheck` reports stale vintage | Annotate articles with last vintage + advisory; do not block publishing |
-| **IMF-BCP-04** IMF Datamapper schema breaking change | CI integration test fails | `tests/imf-client.test.ts` red on schedule | Pin client to last-known-good schema; emergency hotfix per Change Management policy |
+| **IMF-BCP-04** IMF Datamapper schema breaking change | CI integration test fails | `tests/imf/` client suites red on schedule | Pin client to last-known-good schema; emergency hotfix per Change Management policy |
 | **IMF-BCP-05** IMF licence change (attribution rule modified) | Notification on imf.org | Manual monitoring quarterly | Update article footer template; backfill existing articles |
 | **IMF-BCP-06** IMF rate-limit tightening | HTTP 429 spike | Rate-limit metric alarm | Reduce concurrency; expand cache TTL; communicate to article authors |
 

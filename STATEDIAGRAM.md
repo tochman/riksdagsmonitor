@@ -98,7 +98,7 @@ stateDiagram-v2
     end note
     
     note right of Validation
-        scripts/validate-news-translations.js
+        scripts/validate-news-translations.ts
         Exit 0: All translations complete
         Exit 1: Markers detected
     end note
@@ -122,7 +122,7 @@ stateDiagram-v2
 | **PUBLISHED** | Merged to main, deployed to production | PR merged, deployment complete | Rollback (rare) | Permanent |
 | **ERROR** | Generation failure requiring intervention | AI error, API failure | Manual fix, retry | Variable |
 | **TRANSLATION_FAILED** | Translation error (hallucination, context loss) | AI translation error | Retry translation | 5-15 minutes |
-| **VALIDATION_FAILED** | Validation script detected remaining markers | scripts/validate-news-translations.js exit 1 | Fix translations | 5-10 minutes |
+| **VALIDATION_FAILED** | Validation script detected remaining markers | scripts/validate-news-translations.ts exit 1 | Fix translations | 5-10 minutes |
 | **REJECTED** | Human reviewer requested changes | Changes requested | Revise content | Variable |
 | **ROLLBACK** | Production issue, reverting changes | Critical production bug | Recreate article | 10-30 minutes |
 
@@ -782,7 +782,7 @@ stateDiagram-v2
     end note
     
     note right of Validated
-        scripts/validate-news-translations.js
+        scripts/validate-news-translations.ts
         Exit code 0 (success)
         No markers remaining
     end note
@@ -812,7 +812,7 @@ stateDiagram-v2
 
 ### 6.2 Translation Validation Script
 
-**Tool:** `scripts/validate-news-translations.js`
+**Tool:** `scripts/validate-news-translations.ts`
 
 **Purpose:** Detects remaining `data-translate="true"` markers in non-Swedish articles
 
@@ -826,7 +826,7 @@ stateDiagram-v2
 npm run validate-news
 
 # Check specific directory
-node scripts/validate-news-translations.js news/
+npx tsx scripts/validate-news-translations.ts news/
 ```
 
 **Sample Output (Failure):**
@@ -1353,8 +1353,8 @@ stateDiagram-v2
 **Current production guarantees:**
 - Vintage label format `YYYY-MM` enforced by `tests/imf-inventory.test.ts`
 - `supersedes` pointer never overwrites prior vintage row (immutable supersedes-chain)
-- Stale vintages (>6 months) trigger automatic article-level annotation per `scripts/article-quality-enhancer.ts`
-- Cache-fallback path tested by `tests/economic-context-multi-provider.test.ts`
+- Stale vintages (>6 months) carry an explicit article-level annotation, as required by `.github/aw/ECONOMIC_DATA_CONTRACT.md`
+- Cache behaviour tested by `tests/imf-fetch/cache.test.ts` and `tests/imf-fetch-cli.test.ts`
 
 ---
 

@@ -5,13 +5,13 @@
 <h1 align="center">🎯 Riksdagsmonitor — Agent Skills Guide</h1>
 
 <p align="center">
-  <strong>🧠 91 Specialised Skills Powering Autonomous Political Intelligence</strong><br>
+  <strong>🧠 92 Specialised Skills Powering Autonomous Political Intelligence</strong><br>
   <em>🛡️ 14 ISMS &amp; Security · 🕵️ 11 Political Intelligence · 🤖 13 GitHub Agentic Workflows · …</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Owner-CEO-0A66C2?style=for-the-badge" alt="Owner"/>
-  <img src="https://img.shields.io/badge/Skills-91-success?style=for-the-badge" alt="91 Skills"/>
+  <img src="https://img.shields.io/badge/Skills-92-success?style=for-the-badge" alt="92 Skills"/>
   <img src="https://img.shields.io/badge/Categories-12-purple?style=for-the-badge" alt="12 Categories"/>
   <img src="https://img.shields.io/badge/Updated-2026--04--22-orange?style=for-the-badge" alt="Updated"/>
 </p>
@@ -24,7 +24,7 @@
 
 Agent skills are strategic, high-level principles and best practices that guide Copilot agents in performing their tasks. Skills are automatically loaded when relevant to the current context, providing agents with specialized knowledge without cluttering the main prompt.
 
-> **Directory-level catalog:** [`.github/skills/README.md`](.github/skills/README.md) — compact 91-skill catalog grouped by 12 functional categories.
+> **Directory-level catalog:** [`.github/skills/README.md`](.github/skills/README.md) — compact catalog of all 92 skills, grouped by 12 functional categories.
 > **Companion docs:** [`AGENTS.md`](AGENTS.md) · [`.github/agents/README.md`](.github/agents/README.md) · [`.github/prompts/README.md`](.github/prompts/README.md) · [`.github/workflows/README.md`](.github/workflows/README.md)
 
 ## What Are Skills?
@@ -41,7 +41,7 @@ Skills are:
 - ✅ **Reusable**: Apply across multiple tasks
 - ✅ **Context-Aware**: Load only when relevant
 
-## Available Skills (91 Total) ✨ **UPDATED 2026-04-22**
+## Available Skills (92 Total) ✨ **UPDATED 2026-04-22**
 
 ### Core Infrastructure (9 skills) ⬆️ **EXPANDED**
 1. hack23-isms-compliance
@@ -162,6 +162,7 @@ Skills are:
 89. regulatory-affairs
 90. economic-policy-analysis
 91. **seo-best-practices** ✨ **NEW** (2026-04-22) - Canonical URLs, sitemap, robots.txt, technical SEO
+92. **agentic-workflows** ✨ **NEW** (2026-11-01) - Routes gh-aw design, creation, diagnosis, patching, debugging and upgrade requests to the right strategies
 
 ---
 
@@ -1667,7 +1668,7 @@ Many tasks benefit from combining multiple skills:
 ---
 
 **Last Updated**: 2026-04-22  
-**Total Skills**: 91  
+**Total Skills**: 92 (count corrected 2026-12-04; `agentic-workflows` added 2026-11-01)  
 **New Skills (2026-02-20 → 2026-04-22)**: 18 skills added from Hack23 repos (security, development, governance, platform, design); +4 since 2026-02-20 (`business-model-canvas`, `mcp-gateway-configuration`, `mcp-gateway-security`, `seo-best-practices` per catalog reconciliation)  
 **Maintained by**: Hack23 AB
 
