@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "host": "thomas-comlabs",
+  "cloneId": "62d579caf8fd",
+  "intents": {
+    "01a23fb9-9f36-7751-802a-37551fbb965a": {
+      "totals": {
+        "usd": 2.2169382,
+        "tokens": {
+          "input": 50,
+          "output": 12787,
+          "cacheCreate5m": 0,
+          "cacheCreate1h": 124441,
+          "cacheRead": 4827351
+        }
+      },
+      "byStage": {
+        "intent-capture": {
+          "totals": {
+            "usd": 2.2169382,
+            "tokens": {
+              "input": 50,
+              "output": 12787,
+              "cacheCreate5m": 0,
+              "cacheCreate1h": 124441,
+              "cacheRead": 4827351
+            }
+          },
+          "byModel": {
+            "opus-5-5": {
+              "usd": 2.2169382,
+              "tokens": {
+                "input": 50,
+                "output": 12787,
+                "cacheCreate5m": 0,
+                "cacheCreate1h": 124441,
+                "cacheRead": 4827351
+              }
+            }
+          },
+          "byAgent": {
+            "main": {
+              "usd": 2.2169382,
+              "tokens": {
+                "input": 50,
+                "output": 12787,
+                "cacheCreate5m": 0,
+                "cacheCreate1h": 124441,
+                "cacheRead": 4827351
+              }
+            }
+          }
+        }
+      },
+      "byModel": {
+        "opus-5-5": {
+          "usd": 2.2169382,
+          "tokens": {
+            "input": 50,
+            "output": 12787,
+            "cacheCreate5m": 0,
+            "cacheCreate1h": 124441,
+            "cacheRead": 4827351
+          }
+        }
+      },
+      "byAgent": {
+        "main": {
+          "usd": 2.2169382,
+          "tokens": {
+            "input": 50,
+            "output": 12787,
+            "cacheCreate5m": 0,
+            "cacheCreate1h": 124441,
+            "cacheRead": 4827351
+          }
+        }
+      }
+    }
+  }
+}
