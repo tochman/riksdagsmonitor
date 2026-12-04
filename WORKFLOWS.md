@@ -206,7 +206,7 @@ flowchart TD
 
 ## 🔄 Workflow Overview
 
-The Riksdagsmonitor project uses **54 workflow files** (26 standard `.yml` + 14 agentic `.lock.yml` + 14 agentic `.md` sources) organized into 5 functional categories:
+The Riksdagsmonitor project uses **53 workflow files** (25 standard `.yml` + 14 agentic `.lock.yml` + 14 agentic `.md` sources) organized into 5 functional categories:
 
 ```mermaid
 graph TB
@@ -715,7 +715,7 @@ flowchart TD
     subgraph "📰 News Generation Pipeline"
         Trigger[⏰ Scheduled / Manual] --> PreAnalysis[📊 Pre-Article Analysis]
         PreAnalysis --> Download[📥 Download Riksdag Data]
-        Download --> AIAnalysis[🤖 AI Analysis - Claude Opus 4.8]
+        Download --> AIAnalysis[🤖 AI Analysis - claude-opus-5.5]
         AIAnalysis --> Generate[📝 Generate Article]
         Generate --> QualityCheck[✅ Quality Validation]
         QualityCheck --> Translate[🌍 Multi-Language Translation]
@@ -1323,7 +1323,7 @@ flowchart LR
 
 ## 🔧 Complete Workflow Inventory (54 Files — 26 standard `.yml` + 14 agentic `.md` + 14 compiled `.lock.yml`)
 
-> **Verification:** `ls .github/workflows/` yields 54 workflow files (55 entries including the directory README.md). This matches 26 standard workflow files + 14 agentic Markdown sources + 14 corresponding compiled lock files. Badges and PR checks are driven by the 26 standard `.yml` plus the 14 compiled `.lock.yml` (GitHub Actions only executes the compiled artifacts).
+> **Verification:** `ls .github/workflows/` yields 53 workflow files (54 entries including the directory README.md). This matches 25 standard workflow files + 14 agentic Markdown sources + 14 corresponding compiled lock files. Badges and PR checks are driven by the 25 standard `.yml` plus the 14 compiled `.lock.yml` (GitHub Actions only executes the compiled artifacts).
 
 ### 🔐 Security & Compliance (6 workflows)
 
@@ -1598,7 +1598,7 @@ The `gh aw compile` command enforces security at compilation time:
 |---------|------|-----------------|-------------------------------|
 | **Schema Validation** | 📋 | Workflow YAML structure must conform to gh-aw schema (permissions, triggers, steps) | `compile-agentic-workflows.yml` validates all 14 `.md` sources |
 | **Expression Allowlisting** | 🔐 | Only safe expression patterns allowed in workflow definitions | Strict mode enabled; no `${{ }}` in shell commands |
-| **Action SHA Pinning** | 📌 | All `uses:` references pinned to immutable commit SHAs (not tags) | 100% SHA-pinned across all 54 workflow files |
+| **Action SHA Pinning** | 📌 | All `uses:` references pinned to immutable commit SHAs (not tags) | 100% SHA-pinned across all 53 workflow files |
 | **Security Scanners** | 🔍 | `actionlint`, `zizmor`, `poutine` run during compilation | Integrated into the compile workflow quality gate |
 | **Prompt Module Size Cap** | 📏 | No single prompt module may exceed 550 lines | Enforced by compile workflow (prevents prompt injection via oversized modules) |
 

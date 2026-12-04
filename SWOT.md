@@ -167,7 +167,7 @@ quadrantChart
 
 **Evidence:**
 - `cia-data/` directory with complete export files
-- `scripts/load-cia-stats.js` and `scripts/update-stats-from-cia.js`
+- `scripts/load-cia-stats.ts` and `scripts/update-stats-from-cia.ts`
 - `.github/workflows/update-cia-stats.yml` (daily automated workflow)
 - 11 functional interactive dashboards (seasonal patterns, politician profiles, anomaly detection, party performance, pre-election monitoring, coalition, committees, ministry, risk, election-cycle)
 
@@ -262,7 +262,7 @@ quadrantChart
 
 ---
 
-### S8: Interactive Data Visualizations (Chart.js/D3.js)
+### S8: Interactive Data Visualizations (Chart.js and D3.js)
 
 **Description:** 11 functional interactive intelligence dashboards built with Chart.js 4 and D3.js 7, providing advanced political analytics.
 

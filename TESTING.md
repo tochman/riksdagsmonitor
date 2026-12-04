@@ -174,10 +174,14 @@ construction with a per-test spy we:
 2. Call `vi.resetModules()` and **dynamically** `import` the module so the new
    `Chart` reference is captured.
 
+The full loader is in `tests/visualizations.test.ts`. It imports
+`src/browser/cia/visualizations.ts` through its emitted `.js` name, as every
+TypeScript ES module import in this repository does.
+
 ```typescript
 async function loadRenderer(): Promise<RendererCtor> {
   vi.resetModules();
-  const mod = await import('../src/browser/cia/visualizations.js');
+  const mod = await import(VISUALIZATIONS_MODULE); // the module above, by its .js name
   return mod.CIADashboardRenderer as unknown as RendererCtor;
 }
 
@@ -660,7 +664,7 @@ describe('New Dashboard E2E', () => {
 npm test -- --reporter=verbose
 
 # Run single test in watch mode
-npm run test:watch tests/specific.test.js
+npm run test:watch tests/visualizations.test.ts
 
 # Use debugger
 npm run test:ui  # Best for debugging
@@ -745,12 +749,11 @@ npm run cypress:run  # Videos saved to cypress/videos/
 
 | Test file | Purpose |
 |---|---|
-| `tests/imf-client.test.ts` | Low-level Datamapper + SDMX client behaviour |
+| `tests/imf/` (`client-integration.test.ts` plus per-module suites under `config/`, `errors/`, `indicators/`, `parsers/`, `transport/`) and `tests/imf-fetch/` | Low-level Datamapper + SDMX client behaviour and the fetch CLI (split from the former single client test in May 2026) |
 | `tests/imf-codes.test.ts` | Dataflow / indicator code registry validation |
 | `tests/imf-context.test.ts` | High-level `getImfContext({domain, country, vintage})` shape, cache, vintage handling |
 | `tests/imf-inventory.test.ts` | Schema validation of `analysis/imf/indicators-inventory.json` (13 assertions) |
-| `tests/economic-context-multi-provider.test.ts` | Asserts IMF queried **before** WB for every economic indicator class |
-| `tests/validate-economic-context.test.ts` | Validates the IMF-first contract end-to-end |
+| `tests/imf-precedence-contract.test.ts` | Asserts the provider order IMF → SCB → Riksbank → World Bank, and that banned WB economic codes are not primary citations |
 
 ### Running IMF tests
 
@@ -766,14 +769,13 @@ IMF_LIVE_SMOKE=1 npm test -- imf-client.live
 
 1. **Zero skips** — IMF tests never use conditional skip; if IMF mock data is missing, the test fails immediately
 2. **Vintage assertion** — every IMF mock fixture carries an explicit `vintage_label`; tests assert presence
-3. **Provider precedence assertion** — `economic-context-multi-provider.test.ts` asserts IMF appears before WB in fetched economic data
+3. **Provider precedence assertion** — `imf-precedence-contract.test.ts` asserts IMF ranks before WB for macro, fiscal and monetary indicators
 4. **Schema integrity** — `imf-inventory.test.ts` asserts every indicator in the inventory JSON has dataflow + dimensions + vintage + supersedes pointer
-5. **Banned-phrase lint** — `tests/banned-patterns.test.ts` (where present) asserts that WB economic codes (`NY.GDP.*`, `FP.CPI.*`, `SL.UEM.*`, `GC.DOD.TOTL.*`) are never used as primary citation in article fixtures
+5. **Banned-code check** — `imf-precedence-contract.test.ts` also asserts that WB economic codes (`NY.GDP.*`, `FP.CPI.*`, `SL.UEM.*`, `GC.DOD.TOTL.*`) are not used as primary citations in the indicator inventory
 
 ### Future testing additions (W12)
 
-- `tests/imf-precedence-contract.test.ts` — synthetic test feeding both IMF + WB GDP series; asserts article cites IMF
-- `tests/imf-vintage-discipline.test.ts` — asserts cache filenames carry vintage tags
+- A vintage-discipline test asserting that IMF cache filenames carry vintage tags (not yet written)
 
 **Canonical rule.** Every economic claim in a Riksdagsmonitor article cites an IMF dataflow first; World Bank citations are reserved for governance, environment and social residue (the classes IMF does not publish). SCB is the Swedish-specific ground truth layer. See `ECONOMIC_DATA_CONTRACT.md` v2.1 for the banned-phrase list and vintage discipline (>6 mo → annotation).
 

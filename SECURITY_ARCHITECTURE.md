@@ -136,7 +136,7 @@ Riksdagsmonitor security architecture is governed by and aligned with Hack23 AB'
 | **[Information Security Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Information_Security_Policy.md)** | Organization-wide security governance | Establishes security objectives, risk management framework, and accountability |
 | **[Secure Development Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md)** | Secure SDLC requirements | Mandates security documentation (SECURITY_ARCHITECTURE.md, THREAT_MODEL.md, FUTURE_SECURITY_ARCHITECTURE.md), code scanning, vulnerability management |
 | **[Classification Framework](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md)** | Information classification scheme | Defines handling requirements for Public/Internal/Confidential/Restricted data (see §2.3) |
-| **[Incident Response Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Incident_Response_Policy.md)** | Security incident procedures | Provides escalation paths, response team structure, lessons learned process (see §2.7) |
+| **[Incident Response Plan](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Incident_Response_Plan.md)** | Security incident procedures | Provides escalation paths, response team structure, lessons learned process (see §2.7) |
 | **[Access Control Policy](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Access_Control_Policy.md)** | Identity and access management | Defines MFA requirements, least privilege principles, access review cycles (see §2.1) |
 
 ### **🎯 Policy Compliance Summary**

@@ -3295,11 +3295,12 @@ Riksdagsmonitor-specific security practices for civic transparency platforms.
 - [🛡️ CRA Conformity Assessment Process](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CRA_Conformity_Assessment_Process.md) - CRA self-assessment methodology
 
 #### Compliance Frameworks:
-- [📋 ISO 27001:2022 Controls](https://github.com/Hack23/ISMS-PUBLIC/blob/main/ISO_27001_Annex_A.md) - Annex A control mapping
-- [🔵 NIST CSF 2.0 Mapping](https://github.com/Hack23/ISMS-PUBLIC/blob/main/NIST_CSF_Mapping.md) - Cybersecurity Framework alignment
-- [🟠 CIS Controls v8.1](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CIS_Controls_v8.1.md) - Critical security controls
-- [📊 GDPR Compliance](https://github.com/Hack23/ISMS-PUBLIC/blob/main/GDPR_Compliance.md) - Data protection requirements
-- [🇪🇺 EU AI Act Compliance](https://github.com/Hack23/ISMS-PUBLIC/blob/main/EU_AI_Act_Compliance.md) - AI regulatory alignment
+- [✅ Compliance Checklist](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Compliance_Checklist.md) - Multi-framework regulatory compliance tracking, covering:
+  - 📋 ISO 27001:2022 Annex A control mapping
+  - 🔵 NIST CSF 2.0 Cybersecurity Framework alignment
+  - 🟠 CIS Controls v8.1 critical security controls
+  - 📊 GDPR data protection requirements
+  - 🇪🇺 EU AI Act AI regulatory alignment
 
 ### **Reference Implementations**
 
@@ -3334,7 +3335,7 @@ Riksdagsmonitor-specific security practices for civic transparency platforms.
 ### **Framework Compliance**
 
 **🎯 Framework Alignment:**  
-[![ISO 27001](https://img.shields.io/badge/ISO_27001-2022_Compliant-blue?style=flat-square&logo=iso&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![NIST CSF 2.0](https://img.shields.io/badge/NIST_CSF-2.0_Aligned-green?style=flat-square&logo=nist&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![CIS Controls](https://img.shields.io/badge/CIS_Controls-v8.1_Aligned-orange?style=flat-square&logo=cisecurity&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![OWASP](https://img.shields.io/badge/OWASP-LLM_Top_10_Compliant-purple?style=flat-square&logo=owasp&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/OWASP_LLM_Security_Policy.md) [![EU AI Act](https://img.shields.io/badge/EU_AI_Act-Limited_Risk_Compliant-darkblue?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/EU_AI_Act_Compliance.md) [![gh-aw](https://img.shields.io/badge/gh--aw-5_Layer_Defense-green?style=flat-square&logo=github&logoColor=white)](https://github.github.com/gh-aw/introduction/architecture/)
+[![ISO 27001](https://img.shields.io/badge/ISO_27001-2022_Compliant-blue?style=flat-square&logo=iso&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![NIST CSF 2.0](https://img.shields.io/badge/NIST_CSF-2.0_Aligned-green?style=flat-square&logo=nist&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![CIS Controls](https://img.shields.io/badge/CIS_Controls-v8.1_Aligned-orange?style=flat-square&logo=cisecurity&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md) [![OWASP](https://img.shields.io/badge/OWASP-LLM_Top_10_Compliant-purple?style=flat-square&logo=owasp&logoColor=white)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/OWASP_LLM_Security_Policy.md) [![EU AI Act](https://img.shields.io/badge/EU_AI_Act-Limited_Risk_Compliant-darkblue?style=flat-square)](https://github.com/Hack23/ISMS-PUBLIC/blob/main/Compliance_Checklist.md) [![gh-aw](https://img.shields.io/badge/gh--aw-5_Layer_Defense-green?style=flat-square&logo=github&logoColor=white)](https://github.github.com/gh-aw/introduction/architecture/)
 
 
 ---

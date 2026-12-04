@@ -272,31 +272,30 @@ Or manually download specific files:
 
 ```bash
 cd cia-data/election-cycle
-curl -O https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_election_cycle_comparative_analysis_sample.csv
-curl -O https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_election_cycle_decision_intelligence_sample.csv
-curl -O https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_election_cycle_predictive_intelligence_sample.csv
-curl -O https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_election_cycle_temporal_trends_sample.csv
+BASE_URL="https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data"
+curl -O "$BASE_URL/view_election_cycle_comparative_analysis_sample.csv"
+curl -O "$BASE_URL/view_election_cycle_decision_intelligence_sample.csv"
+curl -O "$BASE_URL/view_election_cycle_predictive_intelligence_sample.csv"
+curl -O "$BASE_URL/view_election_cycle_temporal_trends_sample.csv"
 ```
 
 ## Dashboard Integration
 
 ### Election Cycle Dashboard
 
-**File**: `js/election-cycle-dashboard.js`  
+**File**: `src/browser/dashboards/election-cycle.ts`  
 **Strategy**: Local-first with remote fallback
 
-The dashboard attempts to load data from local files first, then falls back to remote GitHub URLs if local files are unavailable:
+The dashboard attempts to load data from local files first, then falls back to remote GitHub URLs if local files are unavailable. Each entry lists the local file first and the same file under the CIA `sample-data` base URL (`https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data`) second:
 
-```javascript
-const CONFIG = {
-  dataUrls: {
-    comparative: [
-      'cia-data/election-cycle/view_election_cycle_comparative_analysis_sample.csv',
-      'https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_election_cycle_comparative_analysis_sample.csv'
-    ],
-    // ... other files
-  }
-};
+```typescript
+dataUrls: {
+  comparative: [
+    '/cia-data/election-cycle/view_election_cycle_comparative_analysis_sample.csv',
+    // then the same file name under the CIA sample-data base URL
+  ],
+  // ... other files
+}
 ```
 
 ## Data Freshness
@@ -365,13 +364,11 @@ Dashboards implement a **local-first loading strategy**:
 3. **Cache**: Store in browser LocalStorage for 24 hours
 
 Example configuration:
-```javascript
-const CONFIG = {
-  dataUrls: [
-    'cia-data/seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv',  // Local
-    'https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_riksdagen_seasonal_activity_patterns_sample.csv'  // Remote
-  ]
-};
+```typescript
+dataUrls: [
+  '/cia-data/seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv',  // Local
+  // Remote: the same file name under the CIA sample-data base URL
+]
 ```
 
 ## Updating Data
@@ -444,7 +441,7 @@ Statistical outlier identification in parliament activity (2002-2026):
 ### Risk Assessment - view_politician_risk_summary_sample.csv
 
 **Size**: 69KB | **Records**: 403 politicians  
-**Dashboard**: Risk Assessment Dashboard (`js/risk-dashboard.js`)  
+**Dashboard**: Risk Assessment Dashboard (`src/browser/dashboards/risk-dashboard.ts`)  
 **Source**: CIA Platform 45-rule risk scoring engine
 
 **Purpose**: Complete risk assessment for all 403 current Swedish MPs with detailed violation tracking and risk classification.

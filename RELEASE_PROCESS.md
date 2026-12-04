@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>📦 Auditable Releases with Full Supply-Chain Provenance</strong><br>
-  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · Dual S3 + GitHub Pages Deployment</em>
+  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · GitHub Pages Docs · Separate Manual Production Deploy</em>
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@ Riksdagsmonitor follows a comprehensive release process that includes:
 - ✅ Documentation generation (API, coverage, E2E reports)
 - ✅ SLSA Build Provenance attestations
 - ✅ SBOM (Software Bill of Materials) generation
-- ✅ Dual deployment (S3/CloudFront + GitHub Pages)
+- ✅ Documentation deployed to GitHub Pages (a release does **not** deploy production; see [Deployment](#deployment))
 - ✅ npm package publishing with provenance
 - ✅ Automated release notes
 
@@ -86,17 +86,16 @@ The release workflow consists of 3 jobs:
 
 ### 3. Release Job
 
-**Purpose**: Create GitHub release, publish npm package, and deploy to production
+**Purpose**: Create GitHub release and publish npm package
 
 **Steps**:
 1. Download build and security artifacts
 2. Generate release notes with Release Drafter
 3. Create GitHub Release with all artifacts
 4. Build and publish npm package with provenance
-5. Extract build to repository root
-6. Deploy to S3/CloudFront with cache headers
-7. Invalidate CloudFront cache
-8. Display deployment summary
+5. Display release summary
+
+The release workflow does not deploy to S3/CloudFront. Production is updated by a separate, manual run of `deploy-s3.yml` (see [Deployment](#deployment)).
 
 **Duration**: ~5-10 minutes
 
@@ -272,11 +271,15 @@ sha256sum -c riksdagsmonitor-v1.0.0.zip.sha256
 
 ## Deployment
 
-### Dual Deployment Strategy
+### A release does not deploy production
 
-Every release is deployed to two locations:
+`release.yml` builds, tests, attests and publishes a release, and deploys the generated documentation (`docs/`) to GitHub Pages. It does **not** deploy the site to S3/CloudFront.
 
-#### 1. Primary: AWS S3/CloudFront
+### Production deploys: a separate manual run of `deploy-s3.yml`
+
+Production (https://riksdagsmonitor.com) is updated only when the maintainer (repository owner) manually dispatches `deploy-s3.yml` (`workflow_dispatch`). It authenticates to AWS through the GitHub OIDC role, syncs the build to S3 with the cache headers below, invalidates CloudFront, and then probes the production domain; a failed probe fails the deploy. To roll back, re-dispatch `deploy-s3.yml` from a known-good commit.
+
+#### Primary: AWS S3/CloudFront
 
 - **URL**: https://riksdagsmonitor.com
 - **Infrastructure**: S3 bucket + CloudFront CDN
@@ -286,7 +289,7 @@ Every release is deployed to two locations:
   - CloudFront edge locations
   - 99.9% SLA
 
-#### 2. Backup: GitHub Pages
+#### Backup: GitHub Pages (disaster-recovery mirror)
 
 - **URL**: https://hack23.github.io/riksdagsmonitor (via main branch)
 - **Infrastructure**: GitHub Pages
@@ -307,7 +310,7 @@ Optimized cache headers for performance:
 
 ### CloudFront Invalidation
 
-After deployment, CloudFront cache is invalidated (`/*`) to ensure fresh content.
+After each `deploy-s3.yml` run, CloudFront cache is invalidated (`/*`) to ensure fresh content.
 
 ## Verification
 
@@ -320,7 +323,7 @@ After a release, verify:
 - [ ] Release notes generated
 - [ ] Attestations available
 
-### 2. Primary Deployment (S3/CloudFront)
+### 2. Primary Deployment (S3/CloudFront, after the separate `deploy-s3.yml` run)
 
 - [ ] Visit https://riksdagsmonitor.com
 - [ ] Verify application loads
@@ -382,7 +385,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 
 ### S3 Deployment Failure
 
-**Symptom**: Release job fails during S3 sync
+**Symptom**: A `deploy-s3.yml` run fails during S3 sync (the release workflow itself never syncs to S3)
 
 **Common Causes**:
 - AWS credentials expired
@@ -434,7 +437,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 
 ### After Release
 
-1. ✅ Verify deployment on both primary and backup
+1. ✅ Once the maintainer has run `deploy-s3.yml`, verify deployment on both primary and backup
 2. ✅ Test key functionality
 3. ✅ Review documentation
 4. ✅ Announce release to stakeholders

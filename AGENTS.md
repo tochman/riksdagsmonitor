@@ -12,7 +12,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Owner-CEO-0A66C2?style=for-the-badge" alt="Owner"/>
   <img src="https://img.shields.io/badge/Agents-24-success?style=for-the-badge" alt="24 Agents"/>
-  <img src="https://img.shields.io/badge/Skills-91-purple?style=for-the-badge" alt="91 Skills"/>
+  <img src="https://img.shields.io/badge/Skills-92-purple?style=for-the-badge" alt="92 Skills"/>
   <img src="https://img.shields.io/badge/MCP_Servers-8-orange?style=for-the-badge" alt="8 MCP Servers"/>
 </p>
 
@@ -820,7 +820,7 @@ custom_instructions: `
 ```
 
 ### 3. Leverage Skills
-Agents automatically load relevant skills from `.github/skills/` (91 total skills across 12 categories):
+Agents automatically load relevant skills from `.github/skills/` (92 total skills across 12 categories):
 
 **Core Infrastructure (9)**:
 - `hack23-isms-compliance`, `security-by-design`, `static-site-security`

@@ -1068,7 +1068,7 @@ flowchart LR
     SCB --> Cache
 
     Provenance --> Compose[Article composition]
-    Compose --> Lint{IMF-first lint<br/>scripts/article-quality-enhancer.ts}:::gate
+    Compose --> Lint{IMF-first lint}:::gate
     Lint -->|WB economic citation w/o IMF cross-ref| Reject([Block — open issue])
     Lint -->|Pass| Publish([Publish article])
 ```
@@ -1076,7 +1076,7 @@ flowchart LR
 **Current production state (2026-04-24):**
 - `scripts/imf-client.ts`, `scripts/imf-context.ts`, `scripts/imf-fetch.ts`, `scripts/imf-codes.ts` — implemented, tested, and called by every news-* workflow
 - 24 indicators across 10 IMF dataflows (WEO / FM / IFS / BOP / DOTS / GFS_COFOG / PCPS / ER / MFS_IR / MFS_PR) catalogued in [`analysis/imf/indicators-inventory.json`](analysis/imf/indicators-inventory.json)
-- Vintage discipline (>6 mo → annotation) enforced by `tests/imf-inventory.test.ts` (13 assertions) and `tests/economic-context-multi-provider.test.ts` (asserts IMF queried before WB)
+- Vintage discipline (>6 mo → annotation) enforced by `tests/imf-inventory.test.ts` (13 assertions) and `tests/imf-precedence-contract.test.ts` (asserts IMF ranks before WB)
 - Egress allow-list: `www.imf.org`, `api.imf.org` pinned in every workflow `network:` block
 
 ---
