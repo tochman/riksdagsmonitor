@@ -1,0 +1,103 @@
+# Technology Stack: riksdagsmonitor
+
+Versions come from `package.json` (exact pins) at commit `7013442c`. The versions `README.md` states differ in several places; see the drift table at the end.
+
+## Languages
+
+| Language | Where | Share of hand-written code |
+|---|---|---|
+| TypeScript (strict) | `src/browser/` (about 15.4k lines), `scripts/` (most of about 80.7k lines), `tests/` | Dominant |
+| JavaScript (ESM/CJS) | `js/*.js`, `public/sw.js`, Vite plugins, configs, `cypress/`, 12 test files, 4 `.cjs` and 1 `.mjs` scripts | Minor |
+| Python 3 | `scripts/build-dashboard-pages.py`, `patch-dashboard-bootstrap.py`, `update-dashboard-i18n.py`, `update-news-indexes-and-sitemap.py` | 4 files (3 orphaned) |
+| Bash | `scripts/deploy-s3.sh`, `fix-s3-mimetypes.sh`, `gh-aw-pat-pr-fallback.sh`, `mcp-setup.sh`, `add-language-switchers.sh`, `cia-data/*.sh` | Deploy and CI glue |
+| HTML5 / CSS3 | about 200 root, dashboard, and per-language pages; `styles.css` (14,165 lines), `styles/` | Static shell |
+| Markdown | documentation, agent prompts, analysis artifacts | Very large |
+
+## Runtime and Platform
+
+- **Node.js**: `>=26` (`engines`, `.nvmrc` = 26). CI uses `node-version: '26'` plus a Node nightly canary job.
+- **Browser target**: ES2025 (`tsconfig.browser.json`), DOM, ES modules, IntersectionObserver, `localStorage`, Service Worker.
+- **Hosting**: AWS S3 (us-east-1 bucket `riksdagsmonitor-frontend-us-east-1-172017021075`) with CloudFront (stack `riksdagsmonitor-frontend`), deployed through GitHub OIDC (`GithubWorkFlowRole`). GitHub Pages is the DR mirror. No IaC is in the repo.
+- **CI/CD**: GitHub Actions with SHA-pinned actions, `step-security/harden-runner`, runner `ubuntu-26.04`.
+- **AI**: GitHub Agentic Workflows (`gh-aw`, CLI v0.93.2 per commit history) with Claude `claude-opus-5.5` (13 workflows) and `claude-sonnet-4.6` (translate). GitHub Copilot coding agent with custom agents and skills.
+- **Dev container**: `mcr.microsoft.com/devcontainers/javascript-node:24-trixie` with the Node 26 feature.
+
+## Frameworks and Libraries
+
+### Build and tooling
+
+| Name | Version | Purpose |
+|---|---|---|
+| vite | 8.3.6 | Multi-page static build, dev server (port 8080), preview (4173) |
+| typescript (alias of `@typescript/typescript6`) | 6.0.3 | Type-check and library build |
+| typescript-7 (alias of `typescript`) | 7.0.2 | Side-by-side next compiler (migration) |
+| tsx | 4.23.15 | Runs TS CLI scripts |
+| typedoc / typedoc-plugin-mdn-links | 0.28.20 / 5.1.1 | API docs to `docs/api/` |
+| eslint / @eslint/js / typescript-eslint / globals | 10.14.0 / 10.0.1 / 8.72.1 / 17.14.0 | Linting |
+| knip | 6.44.1 | Dead code and dependency checks |
+| htmlhint | 1.9.2 | HTML validation |
+| sharp | 0.35.5 | Image optimisation (AVIF and WebP variants) |
+| minify | 15.3.1 | Post-build minification |
+| json-schema-to-typescript | 16.0.0 | Types from CIA schemas |
+| start-server-and-test | 3.0.13 | E2E orchestration |
+
+### Testing
+
+| Name | Version | Purpose |
+|---|---|---|
+| vitest / @vitest/coverage-v8 / @vitest/ui | 5.1.0 | Unit tests, v8 coverage, UI report |
+| happy-dom | 21.0.4 | DOM environment |
+| cypress (optionalDependency) | 16.2.1 | E2E |
+| linkinator | 6 (installed in CI) | Link checking |
+| Lighthouse CI, OWASP ZAP | workflow-managed | Performance and DAST |
+
+### Visualisation and data (browser; peer and dev dependencies)
+
+| Name | npm version | Vendored copy in `js/lib/` (version from the folder listing; the folder was not opened) |
+|---|---|---|
+| chart.js | 4.6.1 | 4.4.1 (UMD bundle) |
+| chartjs-plugin-annotation | 3.1.0 | 3.0.1 |
+| chartjs-adapter-date-fns | not in npm deps | 3.0.0 bundle |
+| d3 | 7.9.2 | 7.9.0 |
+| papaparse | 5.7.0 | none |
+| mermaid | 12.3.0 | copied from npm by `scripts/copy-vendor-mermaid.ts` |
+
+### Content pipeline (build-time)
+
+| Name | Version |
+|---|---|
+| unified | 11.0.5 |
+| remark-parse / remark-gfm / remark-rehype | 11.0.0 / 4.0.1 / 11.1.2 |
+| rehype-raw / rehype-sanitize / rehype-stringify / rehype-autolink-headings | 7.0.0 / 6.0.0 / 10.0.1 / 7.1.0 |
+| hast-util-to-string / unist-util-visit / github-slugger | 3.0.1 / 5.2.0 / 2.0.0 |
+| gray-matter | 4.0.3 |
+| js-yaml | 5.5.0 |
+| ajv / ajv-formats | 8.20.0 / 3.0.1 |
+| jszip | 3.10.2 |
+
+### MCP and external tooling
+
+| Name | Version | Where declared |
+|---|---|---|
+| worldbank-mcp | 1.0.1 | devDependency and `.github/copilot-mcp.json` |
+| @jarib/pxweb-mcp | 2.0.0 | `.github/copilot-mcp.json` (npx) |
+| @playwright/mcp | `latest` (unpinned) | `.github/copilot-mcp.json` |
+| riksdag-regering MCP | hosted (onrender.com) | `.github/copilot-mcp.json`, `scripts/mcp-client/config/gateway-resolver.ts` |
+
+### npm overrides
+
+`glob` 13.0.6 and `brace-expansion` 5.0.7 are forced as supply-chain fixes. `.npmrc` sets `audit-level=high` (the comment mentions an accepted moderate ajv ReDoS inside eslint).
+
+## Stated vs Actual Versions (doc drift)
+
+| Item | `README.md` says | Actual (`package.json` / workflows) |
+|---|---|---|
+| Vite | 8.1.3 | 8.3.6 |
+| Chart.js | 4.5.1 | 4.6.1 (vendored 4.4.1) |
+| D3 | 7.9.0 | 7.9.2 (vendored 7.9.0) |
+| Vitest | 4.1.10 | 5.1.0 |
+| Cypress | 15.18.1 | 16.2.1 |
+| TypeScript | 6.0.2 plus 7.0.1-rc | 6.0.3 plus 7.0.2 |
+| AI model | Claude Opus 4.8 (Sonnet 4.6 for translation) | `claude-opus-5.5` (Sonnet 4.6 for translation) since 2026-10-02 |
+| SRI | "SRI via `vite-plugin-sri-gen`" | Plugin removed (`vite.config.js`) |
+| Unit tests | "2,890 tests, 70% line coverage" | about 3,810 static test cases; threshold 80% lines; last report 87.94% lines |

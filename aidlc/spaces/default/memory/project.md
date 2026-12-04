@@ -1,0 +1,92 @@
+# Project-Level Rules
+
+> Project-specific specialisation and corrections. Loaded after `org.md` and
+> `team.md` as strict-additive guidance; contradictions with broader policy
+> are rejected. Populated by practices-discovery and the self-learning loop.
+>
+> Use sparingly: most teams don't need a project layer. Reach for it
+> only when this specific project needs stable, durable guidance beyond the
+> team practice (for example, package-specific release checks or an additional
+> regression suite for a legacy component).
+
+## Way of Working
+
+<!-- Project-specific specialisation. Example: -->
+<!-- This monorepo requires package-scoped branch names and a package owner -->
+<!-- review in addition to the team's normal merge policy. -->
+
+## Walking Skeleton
+
+<!-- Project-specific specialisation. Example: -->
+<!-- The walking skeleton must exercise the legacy service adapter as well -->
+<!-- as the new service boundary. -->
+
+## Testing Posture
+
+<!-- Project-specific specialisation. -->
+
+## Guard Policy
+
+<!-- Project-specific. Mode: strict, relaxed, or off. Strict here holds for every intent, whatever one person asks in chat; relaxed or off here applies to every intent whose policy came from its scope, unless the person sets another; changing this line changes it. A section under the retired Change Control heading, written by an earlier release, is still read. -->
+
+## Deployment
+
+<!-- Project-specific specialisation. -->
+
+## Code Style
+
+<!-- Project-specific specialisation. -->
+
+## Tech Stack
+
+<!-- Technology choices locked for this project. -->
+
+## Decided
+
+<!-- Decisions made in earlier stages that should not be re-asked. -->
+<!-- Format: DECIDED: [decision] (Stage [slug], [date]) -->
+
+## Scope Overrides
+
+<!-- Custom scope rules for this project. -->
+
+## Forbidden
+
+<!-- Populated by practices-discovery affirmation gate. -->
+<!-- Format: NEVER [behavior] (affirmed [date]) -->
+<!-- Example: NEVER throw exceptions across service layer boundaries (affirmed 2026-05-17) -->
+
+- NEVER delete `SECURITY_ARCHITECTURE.md`, `THREAT_MODEL.md`, `FUTURE_SECURITY_ARCHITECTURE.md`, or `ARCHITECTURE.md`. [Q11; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- NEVER create a new Markdown file unless the person explicitly asks for one; extend existing documents instead. [Q11; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- NEVER use the TypeScript `any` type. [Q11; `eslint.config.js`] (affirmed 2026-12-04)
+
+- NEVER make a Normal change to `.github/agents/*`, `.github/copilot-mcp*.json`, or `copilot-setup-steps.yml` without the CEO's approval. [Q11, Q2; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+## Mandated
+
+<!-- Populated by practices-discovery affirmation gate. -->
+<!-- Format: ALWAYS [behavior] (affirmed [date]) -->
+<!-- Example: ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
+
+- ALWAYS keep unit-test coverage at or above the configured floor (lines 80%, statements 80%, functions 70%, branches 70%), and never lower the thresholds to make a build pass. [Q11; `vitest.config.js`] (affirmed 2026-12-04)
+
+- ALWAYS pin GitHub Actions to a full commit SHA and run `step-security/harden-runner` as the first step of every workflow job. [Q11; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- ALWAYS deploy to AWS through the GitHub OIDC role, never with static access keys. [Q11; `deploy-s3.yml`] (affirmed 2026-12-04)
+
+- ALWAYS have a human review AI-assisted code before it merges. [Q11, Q2; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- ALWAYS update all 14 language variants when changing a page's content. [Q11; `CONTRIBUTING.md`, `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- ALWAYS add a DCO sign-off to AI-assisted code. [Q2; `.github/copilot-instructions.md`, `AI_Policy.md`] (affirmed 2026-12-04)
+
+- ALWAYS classify each change as Normal, Standard, or Emergency per the Hack23 ISMS `Change_Management.md`. [Q2; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
+
+- ALWAYS leave production deploys (`deploy-s3.yml`) and releases (`release.yml`) to the maintainer (repo owner) to dispatch. [Q7] (affirmed 2026-12-04)
+
+## Corrections
+
+<!-- Project-specific corrections from human feedback. -->
+<!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
