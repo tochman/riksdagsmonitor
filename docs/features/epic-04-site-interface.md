@@ -4,7 +4,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 
 **Stories:** US-0401 to US-0404
 
-**Status (2026-12-04):** 📋 Planned (2 of 4 stories done; redesign planned)
+**Status (2026-12-04):** 🚧 In progress (2 of 4 stories done; redesign in progress)
 
 ---
 
@@ -35,7 +35,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Notes:** Accessibility is checked in Cypress (`accessibility.cy.js`) and Lighthouse CI.
 - **Dependencies:** None.
 
-**US-0403: Interface redesign** 📋 Planned
+**US-0403: Interface redesign** 🚧 In progress
 
 - **As a** visitor
 - **in order to** understand parliament without wading through clutter

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Nachrichten</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1f45b5}a:hover{color:#15318a}
+a[href="#main"]:focus{top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f45b5;outline-offset:2px}
+</style>
+</helmet>
+<div lang="de" style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff; font-size: 17px; line-height: 1.55; hyphens: auto">
+<a href="#main" style="position: absolute; left: 8px; top: -60px; background: #15191f; color: #fff; padding: 10px 16px; border-radius: 4px; z-index: 10">Zum Inhalt springen</a>
+<header style="border-bottom: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="Main.dc.html" lang="sv" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; color: #15191f; text-decoration: none">Riksdagsmonitor</a>
+<nav aria-label="Hauptmenü" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 420px">
+<a href="#" aria-current="page" style="color: #15191f; text-decoration: none; padding: 10px 0; border-bottom: 3px solid #1f45b5; font-weight: 600">Nachrichten</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">Datenübersichten</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">Abstimmungen</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">Abgeordnete</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">Lernen</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">Sprache
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff"><option>Deutsch</option><option>English</option><option>Svenska</option></select>
+</label>
+<a href="#" style="background: #1f45b5; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Abonnieren</a>
+</div>
+</header>
+
+<main id="main" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px">
+<h1 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0">Nachrichten</h1>
+<p style="margin: 12px 0 0; color: #3d4654; max-width: 60ch">Was entschieden, debattiert und vorgeschlagen wurde, in einfacher Sprache erklärt.</p>
+
+<section aria-labelledby="empty" style="margin-top: 40px; border-top: 4px solid #15191f; padding: 24px 0 0; display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start">
+<div style="flex: 999 1 460px">
+<h2 id="empty" style="font-family: 'Source Serif 4', serif; font-size: 28px; font-weight: 600; margin: 0 0 8px">Noch keine Artikel auf Deutsch</h2>
+<p style="margin: 0; color: #3d4654; max-width: 60ch">Artikel erscheinen auf Englisch und Schwedisch. Menüs, Schaltflächen und Datenübersichten sind auf Deutsch.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="A-News.dc.html" lang="en" style="border: 2px solid #15191f; color: #15191f; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Read in English (284)</a>
+<a href="#" lang="sv" style="border: 2px solid #15191f; color: #15191f; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Läs på svenska (237)</a>
+</div>
+</section>
+<p style="margin: 32px 0 0; font-size: 15px; color: #4a5361">Long-label check: the German menu (Datenübersichten, Abgeordnete) wraps onto a second line without overlapping; hyphenation is on for German.</p>
+</main>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #4a5361">Design direction mock-up. German text is a draft for a native speaker to check.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

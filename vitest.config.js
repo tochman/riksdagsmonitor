@@ -68,7 +68,10 @@ export default defineConfig({
         'src/browser/**/*.ts',
         'js/**/*.js',
         'scripts/**/*.js',
-        'scripts/**/*.ts'
+        'scripts/**/*.ts',
+        // Runtime-neutral Supabase Edge Function logic (accounts, ops
+        // signals), unit-tested on Node with fakes under `tests/supabase/`.
+        'supabase/functions/_shared/**/*.ts'
       ],
 
       // Exclude patterns
@@ -417,7 +420,12 @@ export default defineConfig({
         // Pure re-export shim for the split `mcp-retry-queue/` subtree
         // (re-exports `./mcp-retry-queue/index.js`). Same precedent as
         // `scripts/parliamentary-data/data-persistence.ts` above.
-        'scripts/parliamentary-data/mcp-retry-queue.ts'
+        'scripts/parliamentary-data/mcp-retry-queue.ts',
+        // Deno entry points for the Supabase Edge Functions: each only
+        // builds the Supabase client from `Deno.env` secrets and calls
+        // `Deno.serve(handler)`. Glue like the CLI shims above; the logic
+        // lives in `supabase/functions/_shared/**`, which stays in the gate.
+        'supabase/functions/*/index.ts'
       ]
     },
     

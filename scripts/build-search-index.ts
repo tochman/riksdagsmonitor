@@ -1,0 +1,4 @@
+/**
+ * @module Scripts/BuildSearchIndex
+ */
+export {};

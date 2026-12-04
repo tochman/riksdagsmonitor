@@ -1,0 +1,23 @@
+## Review
+
+**Verdict:** NOT-READY
+**Reviewer:** aidlc-product-lead-agent
+**Date:** 2026-12-04
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > FR8.6 | R-01: "Committee forecasts" and "saved searches and alerts" cannot be built or tested as written. No forecast method or data basis is given, and the Constraints section rules out new data sources. "Alerts" has no trigger, channel or frequency. | State what a committee forecast is and which existing data it uses (or drop it from this release). Define what an alert fires on, how it is delivered, and a pass/fail check for each. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > FR8.3, FR8.4, FR8.8, NFR5 | R-02: Subscription corners are missing. (a) The subscriber returns from payment before the provider confirms it. (b) A subscription lapses or is cancelled while a session is open. (c) NFR5 says sessions "expire" with no duration. (d) The sign-in method is unstated, so the FR8.9 "failed sign-in" cases cannot be tested. | Add requirements or explicit assumptions for each: the state shown while payment is pending, when access is revoked after lapse (with a measurable limit), a session lifetime, and the sign-in method (or an explicit deferral to Domain Design with a pass/fail outcome). | New |
+| R-03 | Major | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > FR7.1 | R-03: "Calm, explanatory tone: plain verbs, sentence case, no jargon" has no pass/fail test, yet NFR10 requires an automated test for every FR. | Add checkable criteria (for example a listed banned-word set, sentence-case lint on message keys, a maximum heading length) or mark the tone check as a recorded maintainer review and exempt FR7.1 from NFR10. | New |
+| R-04 | Major | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > NFR6 | R-04: The GDPR line has no concrete requirement for account deletion, data export or cookie/consent. Cancelling is covered, but deleting the account and its data is not. Retention after cancel or expiry is also unstated. | Add requirements for account and data deletion on request, data export, retention after a subscription ends, and whether any consent banner is needed. Each should have a pass/fail check. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > FR7.3 and Assumptions | R-05: FR7.3 and Q5 say 13 non-English versions each get a native check. The assumption says 12 languages, and Swedish is not clearly in or out. The release rule when a language fails or lacks its check (block, or fall back to English) is also unstated. | Make the language count consistent. State whether Swedish is native-checked and what happens to a language that lacks a recorded check at release. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > FR2.1, FR3.3 | R-06: Empty and edge states are missing for the headline "this week's decisions" during Riksdag recess or with no decisions. Seat counts with vacancies or replacements are not covered. A direct article URL opened in a non-English/Swedish interface language is not covered either. | Add one-line behaviour for each: the recess headline and list, how vacant seats appear, and what a direct article link shows in the other 12 languages. | New |
+| R-07 | Minor | aidlc/spaces/default/intents/261204-persona-ui-redesign/inception/requirements-analysis/requirements.md > NFR1, NFR9, FR8.1, Open questions | R-07: NFR1 cites a contrast table that may cover only the light theme, so dark-theme contrast is unspecified. NFR9 says "at least one" signal with no threshold. Prices are open yet FR8.1 requires two plans. | Confirm the 4.5:1 and 3:1 ratios apply to dark mode. Add an alert threshold for NFR9. Record who sets prices and by when (before Code Generation). | New |
+
+### Summary
+
+Backlog items 1–9, the three intent success measures and Q1–Q6 are all covered. traceability.json matches requirements.md exactly (every FR, sub-requirement and NFR, with `kind` and `of`). Four Major gaps remain, all in the subscription (undefined forecasts and alerts, missing payment, session and lapse corners, no concrete data-deletion requirement) or in the untestable tone rule. Together they make this NOT-READY until each has a measurable pass/fail criterion.
