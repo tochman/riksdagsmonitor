@@ -1,8 +1,8 @@
 /**
  * @module generate-news-indexes
  * @description Barrel re-export and orchestration for multi-language news
- * index generation. Scans published articles, generates 14 index pages
- * with Schema.org / Open Graph metadata, and writes to the news/ directory.
+ * index generation. Scans published articles and writes the single news
+ * list page (news/index.html) with Schema.org / Open Graph metadata.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -11,7 +11,6 @@
 import fs from 'fs';
 import path from 'path';
 import type { GenerationResult, NewsArticleMetadata } from './types.js';
-import { LANGUAGES } from './constants.js';
 import {
   NEWS_DIR,
   scanNewsArticles,
@@ -65,7 +64,7 @@ export {
 
 /**
  * Main generation function — scans articles, builds cross-language maps,
- * generates 14 index HTML files.
+ * writes news/index.html.
  */
 export function generateAllIndexes(): GenerationResult {
   console.log('\n🚀 Generating dynamic news indexes...');
@@ -78,28 +77,20 @@ export function generateAllIndexes(): GenerationResult {
   let successCount = 0;
   let errorCount = 0;
 
-  Object.keys(LANGUAGES).forEach((langKey) => {
-    try {
-      const filename: string = langKey === 'en' ? 'index.html' : `index_${langKey === 'no' ? 'no' : langKey}.html`;
-      const filePath: string = path.join(NEWS_DIR, filename);
-
-      const languageArticles: NewsArticleMetadata[] = articlesByLang[langKey] || [];
-
-      const enrichedArticles: NewsArticleMetadata[] = languageArticles.map((article) => ({
-        ...article,
-        availableLanguages: slugToLanguages[article.slug] || [article.lang],
-      }));
-
-      const html: string = generateIndexHTML(langKey, enrichedArticles, articlesByLang);
-      fs.writeFileSync(filePath, html, 'utf-8');
-
-      console.log(`  ✅ Generated: ${filename} (${languageArticles.length} articles)`);
-      successCount++;
-    } catch (error: unknown) {
-      console.error(`  ❌ Failed to generate ${langKey}:`, (error as Error).message);
-      errorCount++;
-    }
-  });
+  // One list page for every article; the browser filters by language.
+  try {
+    const filePath: string = path.join(NEWS_DIR, 'index.html');
+    const allArticles: NewsArticleMetadata[] = Object.values(articlesByLang).flat().map((article) => ({
+      ...article,
+      availableLanguages: slugToLanguages[article.slug] || [article.lang],
+    }));
+    fs.writeFileSync(filePath, generateIndexHTML(allArticles), 'utf-8');
+    console.log(`  ✅ Generated: index.html (${allArticles.length} articles)`);
+    successCount++;
+  } catch (error: unknown) {
+    console.error('  ❌ Failed to generate index.html:', (error as Error).message);
+    errorCount++;
+  }
 
   console.log('\n✨ Generation complete!');
   console.log(`  ✅ Success: ${successCount} files`);

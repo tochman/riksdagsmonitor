@@ -41,6 +41,8 @@ interface GenerateNewsIndexesModule {
 
 
 import { generateIndexHTML } from '../../../scripts/generate-news-indexes/template.js';
+import type { NewsArticleMetadata } from '../../../scripts/generate-news-indexes/types.js';
+import { renderFaqSection } from '../../../scripts/generate-news-indexes/template/page-sections.js';
 
 describe('scanNewsArticles', { timeout: 60000 }, () => {
   let module: GenerateNewsIndexesModule;
@@ -53,24 +55,11 @@ describe('scanNewsArticles', { timeout: 60000 }, () => {
     vi.clearAllMocks();
   });
 
-    it('should return object with all 14 language keys', () => {
+    it('should return object with exactly the en and sv language keys', () => {
       const articles = module.scanNewsArticles();
 
       expect(typeof articles).toBe('object');
-      expect(articles).toHaveProperty('en');
-      expect(articles).toHaveProperty('sv');
-      expect(articles).toHaveProperty('da');
-      expect(articles).toHaveProperty('no');
-      expect(articles).toHaveProperty('fi');
-      expect(articles).toHaveProperty('de');
-      expect(articles).toHaveProperty('fr');
-      expect(articles).toHaveProperty('es');
-      expect(articles).toHaveProperty('nl');
-      expect(articles).toHaveProperty('ar');
-      expect(articles).toHaveProperty('he');
-      expect(articles).toHaveProperty('ja');
-      expect(articles).toHaveProperty('ko');
-      expect(articles).toHaveProperty('zh');
+      expect(Object.keys(articles).sort()).toEqual(['en', 'sv']);
     });
 
     it('should return arrays for each language', () => {
@@ -101,44 +90,43 @@ describe('scanNewsArticles', { timeout: 60000 }, () => {
 // ---------------------------------------------------------------------------
 
 describe('generate-news-indexes/template — SEO features', () => {
-  const mockArticles = Array.from({ length: 15 }, (_, i) => ({
+  const mockArticles: NewsArticleMetadata[] = Array.from({ length: 15 }, (_, i) => ({
     slug: `2026-05-${String(i + 1).padStart(2, '0')}-test-en.html`,
     lang: 'en',
     title: `Test Article ${i + 1}`,
     description: `Description ${i + 1}`,
     date: `2026-05-${String(15 - i).padStart(2, '0')}`,
-    type: 'analysis' as const,
+    type: 'analysis',
     topics: ['parliament'],
     tags: ['test'],
-  }));
+  } as NewsArticleMetadata));
 
   it('emits FAQPage JSON-LD', () => {
-    const html = generateIndexHTML('en', mockArticles, { en: mockArticles });
+    const html = generateIndexHTML(mockArticles);
     expect(html).toContain('"@type":"FAQPage"');
   });
 
   it('emits a visible FAQ section with localised heading', () => {
-    const html = generateIndexHTML('en', mockArticles, { en: mockArticles });
+    const html = generateIndexHTML(mockArticles);
     expect(html).toContain('id="news-faq-heading"');
     expect(html).toContain('Frequently Asked Questions');
     expect(html).toContain('<details class="news-faq-item">');
   });
 
-  it('localises the FAQ heading for Swedish', () => {
-    const svArticles = mockArticles.map((a) => ({ ...a, lang: 'sv', slug: a.slug.replace('-en.', '-sv.') }));
-    const html = generateIndexHTML('sv', svArticles, { sv: svArticles });
+  it('localises the FAQ section heading for Swedish', () => {
+    const html = renderFaqSection('sv', [{ question: 'Q?', answer: 'A.' }]);
     expect(html).toContain('Vanliga frågor');
   });
 
   it('emits a crawler-visible article list as a collapsible <details> block', () => {
-    const html = generateIndexHTML('en', mockArticles, { en: mockArticles });
+    const html = generateIndexHTML(mockArticles);
     expect(html).toContain('class="seo-article-list"');
     expect(html).toContain('id="seo-article-list-heading"');
     expect(html).toContain('<details class="seo-article-list"');
   });
 
   it('does NOT use inline positioning styles on the article list', () => {
-    const html = generateIndexHTML('en', mockArticles, { en: mockArticles });
+    const html = generateIndexHTML(mockArticles);
     // Ensure no inline absolute positioning on the seo list section
     expect(html).not.toMatch(/class="seo-article-list[^"]*"[^>]*style="/);
   });

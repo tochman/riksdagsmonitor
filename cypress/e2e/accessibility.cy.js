@@ -135,26 +135,26 @@ describe('Multi-Language Support', () => {
   
   languages.forEach((lang) => {
     it(`should load ${lang.toUpperCase()} version`, () => {
-      cy.visit(`/index_${lang}.html`);
-      cy.get('html').should('have.attr', 'lang');
+      cy.visit(`/?lang=${lang}`);
+      cy.get('html').should('have.attr', 'data-rm-lang', lang);
       cy.get('body').should('be.visible');
     });
   });
   
   it('should have proper RTL support for Arabic', () => {
-    cy.visit('/index_ar.html');
+    cy.visit('/?lang=ar');
     cy.get('html').should('have.attr', 'dir', 'rtl');
   });
   
   it('should have proper RTL support for Hebrew', () => {
-    cy.visit('/index_he.html');
+    cy.visit('/?lang=he');
     cy.get('html').should('have.attr', 'dir', 'rtl');
   });
   
-  it('should have language switcher links', () => {
+  it('should offer every language in the picker', () => {
     cy.visit('/');
     languages.forEach((lang) => {
-      cy.get(`a[href*="index_${lang}.html"]`).should('exist');
+      cy.get(`select[data-rm-language-select] option[value="${lang}"]`).should('exist');
     });
   });
 });

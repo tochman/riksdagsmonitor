@@ -6,7 +6,7 @@
  * spine fits the ≤ 400-line budget.
  */
 
-import { describe, it, expect, beforeAll } from 'vitest';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -15,26 +15,39 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const NEWS_DIR = path.join(__dirname, '..', '..', '..', 'news');
 
+/** Per-language labels embedded in the client script (`const UI_LABELS = …`). */
+interface UiLabels {
+  readonly recency: Readonly<Record<string, string>>;
+  readonly rtl: boolean;
+}
+
 /** Shape of the dynamically imported module (mirrors orchestrator-integration). */
 interface GenerateNewsIndexesModule {
   readonly generateAllIndexes: () => unknown;
 }
 
     describe('Phase 2 UI features', () => {
+      // The news list is a single page (news/index.html) holding English
+      // and Swedish articles; the browser translates the interface.
       let enContent: string;
-      let svContent: string;
-      let arContent: string;
+      let uiLabels: Record<string, UiLabels>;
 
       beforeAll(async () => {
-        // Re-import the module here because the outer `beforeEach` only
-        // populates `module` before each `it()`, which fires *after* this
-        // nested `beforeAll`. Importing locally and generating once is
-        // dramatically faster than regenerating in every test.
-        const localModule = await import('../../../scripts/generate-news-indexes.js') as unknown as GenerateNewsIndexesModule;
-        localModule.generateAllIndexes();
-        enContent = fs.readFileSync(path.join(NEWS_DIR, 'index.html'), 'utf-8');
-        svContent = fs.readFileSync(path.join(NEWS_DIR, 'index_sv.html'), 'utf-8');
-        arContent = fs.readFileSync(path.join(NEWS_DIR, 'index_ar.html'), 'utf-8');
+        // Generate once and capture the HTML instead of rewriting the
+        // tracked news/index.html file in the working tree.
+        const written = new Map<string, string>();
+        const spy = vi.spyOn(fs, 'writeFileSync').mockImplementation((file, data) => {
+          written.set(String(file), String(data));
+        });
+        try {
+          const localModule = await import('../../../scripts/generate-news-indexes.js') as unknown as GenerateNewsIndexesModule;
+          localModule.generateAllIndexes();
+        } finally {
+          spy.mockRestore();
+        }
+        enContent = written.get(path.join(NEWS_DIR, 'index.html')) ?? '';
+        const m = enContent.match(/const UI_LABELS = (\{[\s\S]*?\});\n/);
+        uiLabels = m ? JSON.parse(m[1]!) as Record<string, UiLabels> : {};
       }, 60_000);
 
       it('should include collapsible filter-bar-wrapper details element', () => {
@@ -49,12 +62,8 @@ interface GenerateNewsIndexesModule {
         expect(enContent).toContain('Clear filters');
       });
 
-      it('should include localized clear-filters label for Swedish', () => {
-        expect(svContent).toContain('Rensa filter');
-      });
-
-      it('should include localized clear-filters label for Arabic', () => {
-        expect(arContent).toContain('مسح الفلاتر');
+      it('should tag the clear-filters label for browser translation', () => {
+        expect(enContent).toContain('data-i18n="news.clearFilters"');
       });
 
       it('should include filter-active-count badge with aria-live', () => {
@@ -97,10 +106,12 @@ interface GenerateNewsIndexesModule {
         expect(enContent).toContain('"this-month"');
       });
 
-      it('should localise RECENCY_LABELS for Swedish', () => {
-        expect(svContent).toContain('Idag');
-        expect(svContent).toContain('Denna vecka');
-        expect(svContent).toContain('Denna månad');
+      it('should localise recency labels for Swedish in UI_LABELS', () => {
+        expect(uiLabels.sv?.recency).toEqual({
+          today: 'Idag',
+          'this-week': 'Denna vecka',
+          'this-month': 'Denna månad',
+        });
       });
 
       it('should include localizeRecency function in client script', () => {
@@ -130,25 +141,19 @@ interface GenerateNewsIndexesModule {
         expect(enContent).toContain('clearAllFilters()');
       });
 
-      it('should apply dir="ltr" to language badges in RTL layout (Arabic)', () => {
-        // The Arabic page must (a) set the runtime flag `IS_RTL = true`, and
-        // (b) embed the `buildArticleCard` wiring that consumes that flag
-        // to emit `dir="ltr"` on the dynamically-injected language badges
-        // (so Latin-script flags + locale codes render LTR even on an RTL
-        // page). Asserting both validates the actual rendered behavior, not
-        // just the bare flag value.
-        expect(arContent).toContain('const IS_RTL = true');
-        // The wiring that produces `dir="ltr"` when IS_RTL is true.
-        expect(arContent).toContain(`const dirAttr = IS_RTL ? ' dir="ltr"' : '';`);
-        // The language-badge template that consumes `dirAttr`.
-        expect(arContent).toMatch(/class="language-badge"\$\{dirAttr\}/);
+      it('should derive IS_RTL from the interface language and apply dir="ltr" to badges', () => {
+        // The interface language is chosen in the browser, so the RTL flag
+        // comes from the per-language UI labels (Arabic/Hebrew UI stays RTL).
+        expect(enContent).toContain('const IS_RTL = L.rtl');
+        expect(enContent).toContain(`const dirAttr = IS_RTL ? ' dir="ltr"' : '';`);
+        expect(enContent).toMatch(/class="language-badge"\$\{dirAttr\}/);
+        expect(uiLabels.ar?.rtl).toBe(true);
+        expect(uiLabels.he?.rtl).toBe(true);
       });
 
-      it('should set IS_RTL = false for non-RTL languages (English)', () => {
-        // Inverse of the RTL assertion: English pages must opt out of the
-        // `dir="ltr"` override (the wiring is still present, but the
-        // ternary resolves to '' so badges get no `dir` attribute).
-        expect(enContent).toContain('const IS_RTL = false');
+      it('should mark English and Swedish interface labels as LTR', () => {
+        expect(uiLabels.en?.rtl).toBe(false);
+        expect(uiLabels.sv?.rtl).toBe(false);
       });
 
       it('should include filter-bar with all four filter groups', () => {

@@ -269,18 +269,6 @@ export function transformProgressiveDisclosure(html: string): string {
 const TOC_TITLE_I18N: Partial<Record<Language, string>> = {
   en: 'Contents',
   sv: 'Innehåll',
-  da: 'Indhold',
-  no: 'Innhold',
-  fi: 'Sisältö',
-  de: 'Inhalt',
-  fr: 'Sommaire',
-  es: 'Contenido',
-  nl: 'Inhoud',
-  ar: 'المحتويات',
-  he: 'תוכן',
-  ja: '目次',
-  ko: '목차',
-  zh: '目录',
 };
 
 /**
@@ -305,21 +293,13 @@ const LAYER_BADGE: Record<TocLayer, string> = {
  */
 const LAYER_NAME_I18N: Record<TocLayer, Partial<Record<Language, string>>> = {
   quick: {
-    en: 'Quick read', sv: 'Snabbläsning', da: 'Hurtig læsning', no: 'Hurtiglesing',
-    fi: 'Pikaluku', de: 'Kurzüberblick', fr: 'Lecture rapide', es: 'Lectura rápida',
-    nl: 'Snel lezen', ar: 'قراءة سريعة', he: 'קריאה מהירה', ja: 'クイックリード',
-    ko: '빠른 읽기', zh: '快速阅读',
+    en: 'Quick read', sv: 'Snabbläsning',
   },
   analysis: {
-    en: 'Analysis', sv: 'Analys', da: 'Analyse', no: 'Analyse', fi: 'Analyysi',
-    de: 'Analyse', fr: 'Analyse', es: 'Análisis', nl: 'Analyse', ar: 'تحليل',
-    he: 'ניתוח', ja: '分析', ko: '분석', zh: '分析',
+    en: 'Analysis', sv: 'Analys',
   },
   intelligence: {
-    en: 'Deep dive', sv: 'Fördjupning', da: 'Dybdegående', no: 'Fordypning',
-    fi: 'Syväluotaus', de: 'Vertiefung', fr: 'Analyse approfondie', es: 'Análisis profundo',
-    nl: 'Verdieping', ar: 'تحليل معمق', he: 'צלילה לעומק', ja: '詳細分析',
-    ko: '심층 분석', zh: '深入分析',
+    en: 'Deep dive', sv: 'Fördjupning',
   },
 };
 

@@ -52,18 +52,14 @@ import { fileURLToPath } from 'node:url';
 // ─── Type & lookup tables ──────────────────────────────────────────────────
 
 export type Language =
-  | 'en' | 'sv' | 'da' | 'no' | 'fi' | 'de' | 'fr' | 'es'
-  | 'nl' | 'ar' | 'he' | 'ja' | 'ko' | 'zh';
+  | 'en' | 'sv';
 
 export const OG_LOCALE: Readonly<Record<Language, string>> = {
-  en: 'en_US', sv: 'sv_SE', da: 'da_DK', no: 'nb_NO', fi: 'fi_FI',
-  de: 'de_DE', fr: 'fr_FR', es: 'es_ES', nl: 'nl_NL', ar: 'ar_SA',
-  he: 'he_IL', ja: 'ja_JP', ko: 'ko_KR', zh: 'zh_CN',
+  en: 'en_US', sv: 'sv_SE',
 };
 
 export const ALL_LANGS: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 /**

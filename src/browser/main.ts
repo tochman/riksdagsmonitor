@@ -17,6 +17,7 @@
 
 // ─── UI Components ───────────────────────────────────────────────────────────
 import { initBackToTop } from './ui/back-to-top.js';
+import { initI18n } from './i18n/index.js';
 
 // ─── Eager Dashboard: stats-loader (above-the-fold hero stats, no chart libs) ──
 import { init as initStats } from './dashboards/stats-loader.js';
@@ -99,6 +100,8 @@ async function initAll(): Promise<void> {
   const start = performance.now();
 
   initBackToTop();
+  // Translate the page before dashboards render (they read the language once).
+  await initI18n().catch((error: unknown) => logger.error('i18n failed to load', error));
 
   // Pages dedicated to a single dashboard (`/dashboards/<slug>.html`,
   // `/politician-dashboard*.html`) need the generous 2000 px pre-fetch

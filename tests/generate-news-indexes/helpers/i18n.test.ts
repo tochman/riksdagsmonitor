@@ -7,8 +7,8 @@
  * - generateRTLStyles    (lines 814-830)
  * - generateLanguageNotice (lines 832-880)
  *
- * Plus the dedicated `nb` / `no` BCP-47 contract assertion required by the
- * follow-up issue (see "14-language list" block at the bottom).
+ * Plus the build-language list contract (see the "language list" block at
+ * the bottom). Articles are built in English and Swedish only.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -21,11 +21,10 @@ import {
 import { LANGUAGES } from '../../../scripts/generate-news-indexes/constants/languages.js';
 
 describe('generate-news-indexes/template — generateHreflangTags', () => {
-  it('emits one <link rel="alternate"> per language plus x-default', () => {
+  it('emits one <link rel="alternate"> per build language (en, sv) plus x-default', () => {
     const tags = generateHreflangTags();
-    // 14 languages + x-default = at least 15 link tags
     const linkCount = (tags.match(/rel="alternate"/g) ?? []).length;
-    expect(linkCount).toBeGreaterThanOrEqual(15);
+    expect(linkCount).toBe(3);
   });
 
   it('includes x-default pointing to news/index.html', () => {
@@ -34,15 +33,16 @@ describe('generate-news-indexes/template — generateHreflangTags', () => {
     expect(tags).toContain('href="https://riksdagsmonitor.com/news/index.html"');
   });
 
-  it('maps Norwegian hreflang to nb (BCP-47)', () => {
+  it('no longer emits alternates for languages that are not built (nb, de, ar)', () => {
     const tags = generateHreflangTags();
-    expect(tags).toContain('hreflang="nb"');
+    expect(tags).not.toContain('hreflang="nb"');
+    expect(tags).not.toContain('hreflang="de"');
+    expect(tags).not.toContain('hreflang="ar"');
   });
 
   it('includes Swedish alternate link', () => {
     const tags = generateHreflangTags();
     expect(tags).toContain('hreflang="sv"');
-    expect(tags).toContain('index_sv.html');
   });
 });
 
@@ -119,30 +119,14 @@ describe('generate-news-indexes/template — generateLanguageNotice', () => {
 // Single-source 14-language list contract (per Hack23/riksdagsmonitor#2624)
 // ---------------------------------------------------------------------------
 
-describe('generate-news-indexes/constants — 14-language list', () => {
-  it('exports exactly 14 languages (single source of truth)', () => {
+describe('generate-news-indexes/constants — build-language list', () => {
+  it('exports exactly the 2 build languages, en and sv (single source of truth)', () => {
     const codes = Object.keys(LANGUAGES);
-    expect(codes).toHaveLength(14);
+    expect(codes).toEqual(['en', 'sv']);
   });
 
-  it('uses BCP-47 nb (not legacy no) for Norwegian hreflang', () => {
-    // Norwegian internal key remains `no` (legacy URL surface, news/index_no.html)
-    // but the `code` field (used for hreflang attributes) MUST be `nb` per
-    // BCP-47. The site's instructions explicitly call out: Norwegian uses
-    // BCP-47 `nb` (preferred) though some existing content still uses
-    // legacy `no`; keep instructions and site output in sync.
-    expect(LANGUAGES['no']).toBeDefined();
-    expect(LANGUAGES['no']?.code).toBe('nb');
-  });
-
-  it('marks Arabic and Hebrew as RTL', () => {
-    expect(LANGUAGES['ar']?.rtl).toBe(true);
-    expect(LANGUAGES['he']?.rtl).toBe(true);
-  });
-
-  it('marks all other languages as LTR (rtl flag absent or false)', () => {
-    const ltrCodes = Object.keys(LANGUAGES).filter(c => c !== 'ar' && c !== 'he');
-    for (const code of ltrCodes) {
+  it('marks every build language as LTR (rtl flag absent or false)', () => {
+    for (const code of Object.keys(LANGUAGES)) {
       expect(LANGUAGES[code as keyof typeof LANGUAGES]?.rtl ?? false).toBe(false);
     }
   });

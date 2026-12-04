@@ -11,7 +11,5 @@
  * Used for date/time formatting across all 14 supported languages.
  */
 export const LOCALE_MAP: Record<string, string> = {
-  en: 'en-GB', sv: 'sv-SE', da: 'da-DK', no: 'no-NO', fi: 'fi-FI',
-  de: 'de-DE', fr: 'fr-FR', es: 'es-ES', nl: 'nl-NL', ar: 'ar-SA',
-  he: 'he-IL', ja: 'ja-JP', ko: 'ko-KR', zh: 'zh-CN'
+  en: 'en-GB', sv: 'sv-SE'
 };

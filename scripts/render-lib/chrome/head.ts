@@ -262,6 +262,8 @@ ${opts.extraHead ?? ''}
          (\`riksdagsmonitor-theme\`) and resolution rules as the legacy
          article pages so the toggle button stays in sync. -->
     <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+    <!-- Translation layer + language picker (src/browser/i18n). -->
+    <script type="module" src="/src/browser/i18n-entry.ts"></script>
 ${opts.extraStyle ? `    <style>${opts.extraStyle}</style>` : ''}
 </head>`;
 }

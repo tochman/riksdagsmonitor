@@ -47,19 +47,6 @@ export const RTL_BUDGET: LangBudget = {
 export const LANG_BUDGETS: Record<string, LangBudget> = {
   en: LATIN_BUDGET,
   sv: LATIN_BUDGET,
-  da: LATIN_BUDGET,
-  no: LATIN_BUDGET,
-  nb: LATIN_BUDGET,
-  fi: LATIN_BUDGET,
-  de: LATIN_BUDGET,
-  fr: LATIN_BUDGET,
-  es: LATIN_BUDGET,
-  nl: LATIN_BUDGET,
-  ar: RTL_BUDGET,
-  he: RTL_BUDGET,
-  ja: CJK_BUDGET,
-  ko: CJK_BUDGET,
-  zh: CJK_BUDGET,
 };
 
 export const META_REGEXES = {

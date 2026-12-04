@@ -50,9 +50,9 @@ describe('isFileOwnedByCategory — executive-brief markdown', () => {
     expect(isFileOwnedByCategory(svBrief, 'content')).toBe(false);
   });
 
-  it('Arabic and Chinese briefs are owned by the translation category', () => {
-    expect(isFileOwnedByCategory(arBrief, 'translation')).toBe(true);
-    expect(isFileOwnedByCategory(zhBrief, 'translation')).toBe(true);
+  it('briefs for languages that are no longer built (ar, zh) are owned by no category', () => {
+    expect(isFileOwnedByCategory(arBrief, 'translation')).toBe(false);
+    expect(isFileOwnedByCategory(zhBrief, 'translation')).toBe(false);
     expect(isFileOwnedByCategory(arBrief, 'content')).toBe(false);
     expect(isFileOwnedByCategory(zhBrief, 'content')).toBe(false);
   });
@@ -77,7 +77,6 @@ describe('validateFileList — mixed news + executive-brief batches', () => {
   it('flags a translation batch that touches the English-master brief', () => {
     const files = [
       'analysis/daily/2026-05-15/propositions/executive-brief_sv.md',
-      'analysis/daily/2026-05-15/propositions/executive-brief_de.md',
       'analysis/daily/2026-05-15/propositions/executive-brief.md', // ← violation
     ];
     const result = validateFileList(files, 'translation');
@@ -85,7 +84,7 @@ describe('validateFileList — mixed news + executive-brief batches', () => {
     expect(result.violations).toEqual([
       'analysis/daily/2026-05-15/propositions/executive-brief.md',
     ]);
-    expect(result.checkedCount).toBe(3);
+    expect(result.checkedCount).toBe(2);
   });
 
   it('flags a content batch that touches translated briefs', () => {
@@ -100,13 +99,26 @@ describe('validateFileList — mixed news + executive-brief batches', () => {
     ]);
   });
 
-  it('passes a pure translation batch (all 13 non-EN briefs)', () => {
+  it('passes a pure translation batch (the Swedish brief, the only translation target)', () => {
+    expect([...EXEC_BRIEF_TRANSLATION_LANGS]).toEqual(['sv']);
     const files = EXEC_BRIEF_TRANSLATION_LANGS.map(
       (lang) => `analysis/daily/2026-05-15/propositions/executive-brief_${lang}.md`,
     );
     const result = validateFileList(files, 'translation');
     expect(result.passed).toBe(true);
-    expect(result.checkedCount).toBe(13);
+    expect(result.checkedCount).toBe(1);
+  });
+
+  it('flags a translation batch that touches a brief for a language no longer built', () => {
+    const files = [
+      'analysis/daily/2026-05-15/propositions/executive-brief_sv.md',
+      'analysis/daily/2026-05-15/propositions/executive-brief_de.md', // ← violation
+    ];
+    const result = validateFileList(files, 'translation');
+    expect(result.passed).toBe(false);
+    expect(result.violations).toEqual([
+      'analysis/daily/2026-05-15/propositions/executive-brief_de.md',
+    ]);
   });
 
   it('ignores unrelated markdown files', () => {

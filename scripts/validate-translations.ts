@@ -234,19 +234,7 @@ const colors: ColorCodes = {
 // Language configurations
 const languages: LanguageConfig[] = [
   { code: 'en', file: 'index.html', name: 'English', rtl: false },
-  { code: 'sv', file: 'index_sv.html', name: 'Swedish', rtl: false },
-  { code: 'da', file: 'index_da.html', name: 'Danish', rtl: false },
-  { code: 'no', file: 'index_no.html', name: 'Norwegian', rtl: false, langAttr: 'nb' },
-  { code: 'fi', file: 'index_fi.html', name: 'Finnish', rtl: false },
-  { code: 'de', file: 'index_de.html', name: 'German', rtl: false },
-  { code: 'fr', file: 'index_fr.html', name: 'French', rtl: false },
-  { code: 'es', file: 'index_es.html', name: 'Spanish', rtl: false },
-  { code: 'nl', file: 'index_nl.html', name: 'Dutch', rtl: false },
-  { code: 'ar', file: 'index_ar.html', name: 'Arabic', rtl: true },
-  { code: 'he', file: 'index_he.html', name: 'Hebrew', rtl: true },
-  { code: 'ja', file: 'index_ja.html', name: 'Japanese', rtl: false },
-  { code: 'ko', file: 'index_ko.html', name: 'Korean', rtl: false },
-  { code: 'zh', file: 'index_zh.html', name: 'Chinese', rtl: false }
+  { code: 'sv', file: 'index_sv.html', name: 'Swedish', rtl: false }
 ];
 
 // Validation checks

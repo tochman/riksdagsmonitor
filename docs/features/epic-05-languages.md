@@ -1,0 +1,109 @@
+# Epic 05: Languages and translation
+
+Which languages the site speaks and how. Until December 2026 every page and article was copied into 14 languages. Now articles are written in English and Swedish only, and the interface is translated in the browser with i18next into the same 14 languages, keeping the original maintainer's aim of reaching readers in many languages.
+
+**Stories:** US-0501 to US-0507
+
+**Status (2026-12-04):** 🚧 In progress (1 of 7 stories done, 3 in progress)
+
+---
+
+**US-0501: Pages and articles in 14 languages** ✅ Done, Released in v0.0.1
+
+- **As a** reader outside Sweden
+- **in order to** follow Swedish politics in my own language
+- **I would like to** read the site in English, Swedish, Danish, Norwegian, Finnish, German, French, Spanish, Dutch, Arabic, Hebrew, Japanese, Korean or Chinese
+- **Epic:** 05 Languages and translation
+- **Priority:** Medium
+- **Complexity:** XL
+- **Acceptance Criteria:**
+  - [x] Given a page, when it was built, then a copy existed for each of the 14 languages with `hreflang` links between them
+  - [x] Given an article, when the translation workflow ran, then it was translated into the 12 other languages
+- **Notes:** Replaced by US-0502 to US-0504: one page per address, translated in the browser.
+- **Dependencies:** None.
+
+**US-0502: Remove copies in other languages** 🚧 In progress
+
+- **As a** maintainer
+- **in order to** keep the repository and the build small and maintainable
+- **I would like to** remove the page copies and article translations in the 12 languages other than English and Swedish
+- **Epic:** 05 Languages and translation
+- **Priority:** High
+- **Complexity:** L
+- **Acceptance Criteria:**
+  - [ ] Given the repository, when the clean-up is merged, then no page or article file exists in the 12 other languages and every English and Swedish article remains
+  - [ ] Given the build, when it runs, then it generates content in English and Swedish only
+  - [ ] Given any built page, when its links are checked, then none points at a removed file
+- **Notes:** Branch `chore/drop-non-en-sv-languages`. The homepage, dashboards, politician dashboard and news list also lose their `_sv` copies, since each exists once (US-0503).
+- **Dependencies:** None.
+
+**US-0503: Interface translated in the browser** 🚧 In progress
+
+- **As a** reader
+- **in order to** use the site in my language without separate pages per language
+- **I would like to** see the interface translated into my language from one page per address
+- **Epic:** 05 Languages and translation
+- **Priority:** High
+- **Complexity:** L
+- **Acceptance Criteria:**
+  - [ ] Given a visitor, when a page loads, then the language comes from `?lang=`, then the saved choice, then the browser language, then English
+  - [ ] Given a chosen language, when the page renders, then its labels, header and footer are translated with i18next and untranslated English never flashes on screen
+  - [ ] Given Arabic or Hebrew, when the page renders, then it reads right to left
+  - [ ] Given search engines, when they read a page, then `hreflang` links point at the `?lang=` address for all 14 languages
+- **Notes:** Translations live in `src/browser/i18n/locales/`. Most strings were reused from the old pages.
+- **Dependencies:** US-0502.
+
+**US-0504: Language picker and news filtered by language** 🚧 In progress
+
+- **As a** reader
+- **in order to** switch language and find news I can read
+- **I would like to** pick a language in the header and see only the news in that language, or a clear message when there is none
+- **Epic:** 05 Languages and translation
+- **Priority:** High
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given the header, when I pick a language, then the page reloads in that language and remembers my choice
+  - [ ] Given an article, when I pick a language it exists in, then I land on that version; otherwise I land on the news list in that language
+  - [ ] Given the news list in English or Swedish, when it loads, then it shows only articles in that language
+  - [ ] Given the news list in any of the other 12 languages, when it loads, then it shows a translated empty state with links to the English and Swedish articles
+- **Notes:** Old articles in other languages are not restored.
+- **Dependencies:** US-0503.
+
+**US-0505: Redirect removed language addresses** 📋 Planned
+
+- **As a** visitor following an old link or search result
+- **in order to** not hit a dead page
+- **I would like to** be sent to the English page when I open a removed language address
+- **Epic:** 05 Languages and translation
+- **Priority:** High
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given an old address such as `/index_de.html` or `/news/<article>-de.html`, when I open it on riksdagsmonitor.com, then I am redirected permanently to the English page
+- **Notes:** Needs a CloudFront function or redirect rules, which live outside this repository. Must be in place before the next production deploy after US-0502.
+- **Dependencies:** US-0502.
+
+**US-0506: Native-speaker review of new strings** 📋 Planned
+
+- **As a** reader of one of the 12 other languages
+- **in order to** read natural text
+- **I would like to** have the newly written interface strings checked by native speakers
+- **Epic:** 05 Languages and translation
+- **Priority:** Low
+- **Complexity:** S
+- **Acceptance Criteria:**
+  - [ ] Given the language picker label and the news empty-state strings, when a native speaker has reviewed them, then corrections are in the locale files
+- **Notes:** These strings were translated during US-0503 and US-0504; all other strings were reused from earlier human-reviewed pages.
+- **Dependencies:** US-0504.
+
+**US-0507: Retire the article translation workflows** 📋 Planned
+
+- **As a** maintainer
+- **in order to** keep CI free of jobs that no longer apply
+- **I would like to** remove or narrow the workflows and validators that translate or check articles in the 12 other languages
+- **Epic:** 05 Languages and translation
+- **Priority:** Low
+- **Complexity:** S
+- **Acceptance Criteria:**
+  - [ ] Given `news-translate` and the translation validation workflows, when they are retired or narrowed, then no workflow produces or checks articles outside English and Swedish
+- **Notes:** Workflow changes follow the ISMS change rules.
+- **Dependencies:** US-0502.

@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title>🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor</title>
+<title data-i18n="dashboards.pre-election.page_title">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.">
 <meta name="keywords" content="pre-election monitoring, early warning, baseline deviation, party performance shifts, election year comparison, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
@@ -18,21 +34,6 @@
 <meta name="color-scheme" content="dark light">
 
 <!-- hreflang chain across all 14 languages -->
-<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/pre-election_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/pre-election_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/pre-election_no.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/pre-election_fi.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/pre-election_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/pre-election_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/pre-election_es.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/pre-election_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/pre-election_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/pre-election_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/pre-election_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/pre-election_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/pre-election_zh.html">
-<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -132,7 +133,7 @@
 </script>
 </head>
 <body class="rm-article-body rm-dashboard-page rm-dashboard-pre-election">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="dashboards.pre-election.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
@@ -152,28 +153,7 @@
           <a href="../sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="../dashboards/pre-election_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="../dashboards/pre-election_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="../dashboards/pre-election_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="../dashboards/pre-election_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="../dashboards/pre-election_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="../dashboards/pre-election_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="../dashboards/pre-election_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="../dashboards/pre-election_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="../dashboards/pre-election_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="../dashboards/pre-election_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="../dashboards/pre-election_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="../dashboards/pre-election_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="../dashboards/pre-election_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="../political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -212,7 +192,7 @@
           <ol>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../dashboard/index.html">Dashboard</a></li>
-            <li aria-current="page">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor</li>
+            <li aria-current="page" data-i18n="dashboards.pre-election.page_title">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor</li>
           </ol>
         </nav>
         
@@ -225,94 +205,78 @@
         <img src="../images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="../dashboards/pre-election_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="../dashboards/pre-election_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="../dashboards/pre-election_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="../dashboards/pre-election_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="../dashboards/pre-election_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="../dashboards/pre-election_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="../dashboards/pre-election_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="../dashboards/pre-election_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="../dashboards/pre-election_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="../dashboards/pre-election_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="../dashboards/pre-election_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="../dashboards/pre-election_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="../dashboards/pre-election_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <div class="hero-header-text">
-  <h1>Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
-  <p class="tagline">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
+  <h1 data-i18n-html="dashboards.pre-election.riksdagsmonitor_swedish_election_intelligence_platform">Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
+  <p class="tagline" data-i18n="dashboards.pre-election.real_time_parliamentary_monitoring_coalition">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
 </div>
 
 <div class="election-countdown">
-<h2>Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
-<p>13 September 2026 (Second Sunday in September)</p>
+<h2 data-i18n-html="dashboards.pre-election.election_in_13_september_2026">Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
+<p data-i18n="dashboards.pre-election.t_13_september_2026_second_sunday">13 September 2026 (Second Sunday in September)</p>
 </div>
 
 <div class="hero-stats">
 <div class="stat">
 <span class="number" data-stat-id="stat-historical-persons">2,494</span>
-<span class="label"><span aria-hidden="true">👥</span> Politicians monitored</span>
+<span class="label" data-i18n-html="dashboards.pre-election.politicians_monitored"><span aria-hidden="true">👥</span> Politicians monitored</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-against-proposals">6M+</span>
-<span class="label"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
+<span class="label" data-i18n-html="dashboards.pre-election.riksdag_ballots"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-total-documents">500K+</span>
-<span class="label"><span aria-hidden="true">📄</span> Documents processed</span>
+<span class="label" data-i18n-html="dashboards.pre-election.documents_processed"><span aria-hidden="true">📄</span> Documents processed</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-government-proposals">10K+</span>
-<span class="label"><span aria-hidden="true">📜</span> Government bills</span>
+<span class="label" data-i18n-html="dashboards.pre-election.government_bills"><span aria-hidden="true">📜</span> Government bills</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-committee-decisions">20K+</span>
-<span class="label"><span aria-hidden="true">🏛️</span> Committee decisions</span>
+<span class="label" data-i18n-html="dashboards.pre-election.committee_decisions"><span aria-hidden="true">🏛️</span> Committee decisions</span>
 </div>
 </div>
 
 
 <main id="main-content" role="main">
-<nav class="dashboard-page-back" aria-label="← Back to home">
+<nav class="dashboard-page-back" aria-label="← Back to home" data-i18n-html="dashboards.pre-election.back_to_home" data-i18n-attr="aria-label:dashboards.pre-election.attr.aria_label_back_to_home">
 <a href="../index.html" class="back-link">← Back to home</a>
 </nav>
 
 <section id="pre-election-dashboard" class="dashboard-section">
-<h2><span aria-hidden="true">🗳️</span> Pre-Election Monitoring Dashboard (Q4 2023-2025)</h2>
-<p class="dashboard-intro">Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.</p>
+<h2 data-i18n-html="dashboards.pre-election.pre_election_monitoring_dashboard_q4"><span aria-hidden="true">🗳️</span> Pre-Election Monitoring Dashboard (Q4 2023-2025)</h2>
+<p class="dashboard-intro" data-i18n="dashboards.pre-election.track_q4_parliamentary_activity_in">Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.</p>
 
 <!-- Real-Time Status Cards -->
 <div class="status-cards">
 <div class="status-card" data-metric="ballots">
-<h3><span aria-hidden="true">📊</span> Ballot Activity</h3>
+<h3 data-i18n-html="dashboards.pre-election.ballot_activity"><span aria-hidden="true">📊</span> Ballot Activity</h3>
 <p class="current-value">16,750</p>
-<p class="baseline-comparison">+4.34% vs baseline</p>
-<span class="status-badge normal">NORMAL</span>
+<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_4_34_vs_baseline">+4.34% vs baseline</p>
+<span class="status-badge normal" data-i18n="dashboards.pre-election.normal">NORMAL</span>
 </div>
 
 <div class="status-card" data-metric="documents">
-<h3><span aria-hidden="true">📄</span> Document Production</h3>
+<h3 data-i18n-html="dashboards.pre-election.document_production"><span aria-hidden="true">📄</span> Document Production</h3>
 <p class="current-value">3,451</p>
-<p class="baseline-comparison">+25.55% vs baseline</p>
-<span class="status-badge normal">NORMAL</span>
+<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_25_55_vs_baseline">+25.55% vs baseline</p>
+<span class="status-badge normal" data-i18n="dashboards.pre-election.normal">NORMAL</span>
 </div>
 
 <div class="status-card" data-metric="attendance">
-<h3><span aria-hidden="true">✅</span> Attendance Rate</h3>
+<h3 data-i18n-html="dashboards.pre-election.attendance_rate"><span aria-hidden="true">✅</span> Attendance Rate</h3>
 <p class="current-value">85.75%</p>
-<p class="baseline-comparison">+0.75% vs baseline</p>
-<span class="status-badge normal">STABLE</span>
+<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_0_75_vs_baseline">+0.75% vs baseline</p>
+<span class="status-badge normal" data-i18n="dashboards.pre-election.stable">STABLE</span>
 </div>
 
 <div class="status-card" data-metric="party-performance">
-<h3><span aria-hidden="true">🎯</span> Party Win Rate</h3>
+<h3 data-i18n-html="dashboards.pre-election.party_win_rate"><span aria-hidden="true">🎯</span> Party Win Rate</h3>
 <p class="current-value">59.72%</p>
-<p class="baseline-comparison">+3.55% YoY</p>
-<span class="status-badge improving">IMPROVING</span>
+<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_3_55_yoy">+3.55% YoY</p>
+<span class="status-badge improving" data-i18n="dashboards.pre-election.improving">IMPROVING</span>
 </div>
 </div>
 
@@ -320,63 +284,63 @@
 <div class="dashboard-grid">
 <!-- Chart 1: Q4 Activity Timeline (2023-2025) -->
 <div class="chart-card wide">
-<h3>Q4 Activity Timeline (2023-2025)</h3>
+<h3 data-i18n="dashboards.pre-election.q4_activity_timeline_2023_2025">Q4 Activity Timeline (2023-2025)</h3>
 <div class="chart-container">
 <canvas id="q4-timeline-chart" aria-label="Q4 Activity Timeline showing ballots, documents, and attendance trends from 2023 to 2025"></canvas>
 </div>
-<p class="chart-description">Ballots, documents, attendance trends with baseline overlay</p>
+<p class="chart-description" data-i18n="dashboards.pre-election.ballots_documents_attendance_trends_with">Ballots, documents, attendance trends with baseline overlay</p>
 </div>
 
 <!-- Chart 2: Election Year Comparison -->
 <div class="chart-card">
-<h3>Election vs. Non-Election Q4 Patterns</h3>
+<h3 data-i18n="dashboards.pre-election.election_vs_non_election_q4">Election vs. Non-Election Q4 Patterns</h3>
 <div class="chart-container">
 <canvas id="election-comparison-chart" aria-label="Comparison of Q4 ballot activity in election years versus non-election years from 2002 to 2025"></canvas>
 </div>
-<p class="chart-description">Historical Q4 activity (2002-2025): Election years vs. Non-election years</p>
+<p class="chart-description" data-i18n="dashboards.pre-election.historical_q4_activity_2002_2025">Historical Q4 activity (2002-2025): Election years vs. Non-election years</p>
 </div>
 
 <!-- Chart 3: Baseline Deviation Radar -->
 <div class="chart-card">
-<h3>Deviation from Baseline (2025 Q4)</h3>
+<h3 data-i18n="dashboards.pre-election.deviation_from_baseline_2025_q4">Deviation from Baseline (2025 Q4)</h3>
 <div class="chart-container">
 <canvas id="deviation-radar-chart" aria-label="Radar chart showing 2025 Q4 metrics compared to historical baselines"></canvas>
 </div>
-<p class="chart-description">Multi-metric deviation analysis</p>
+<p class="chart-description" data-i18n="dashboards.pre-election.multi_metric_deviation_analysis">Multi-metric deviation analysis</p>
 </div>
 
 <!-- Chart 4: Party Performance Shifts -->
 <div class="chart-card wide">
-<h3>Party Performance Trends (2023-2025)</h3>
+<h3 data-i18n="dashboards.pre-election.party_performance_trends_2023_2025">Party Performance Trends (2023-2025)</h3>
 <div class="chart-container">
 <canvas id="party-trends-chart" aria-label="Line chart showing party win rate, absence rate, and document production from 2023 to 2025"></canvas>
 </div>
-<p class="chart-description">Win rate, absence rate, document production by year</p>
+<p class="chart-description" data-i18n="dashboards.pre-election.win_rate_absence_rate_document">Win rate, absence rate, document production by year</p>
 </div>
 
 <!-- Chart 5: YoY Change Waterfall -->
 <div class="chart-card">
-<h3>Year-over-Year Changes</h3>
+<h3 data-i18n="dashboards.pre-election.year_over_year_changes">Year-over-Year Changes</h3>
 <div class="chart-container">
 <canvas id="yoy-waterfall-chart" aria-label="Waterfall chart showing year-over-year ballot activity changes from 2023 to 2025"></canvas>
 </div>
-<p class="chart-description">Ballot activity changes: 2023 → 2024 → 2025</p>
+<p class="chart-description" data-i18n="dashboards.pre-election.ballot_activity_changes_2023_2024">Ballot activity changes: 2023 → 2024 → 2025</p>
 </div>
 
 <!-- Chart 6: Early Warning Indicators -->
 <div class="chart-card">
-<h3>Early Warning Indicator Matrix</h3>
-<div id="warning-matrix" role="region" aria-label="Early warning indicator matrix showing status of 4 monitored metrics: ballots, documents, attendance, and year-over-year change"></div>
-<p class="chart-description">Real-time status of 4 monitored metrics (ballots, documents, attendance, YoY change)</p>
+<h3 data-i18n="dashboards.pre-election.early_warning_indicator_matrix">Early Warning Indicator Matrix</h3>
+<div id="warning-matrix" role="region" aria-label="Early warning indicator matrix showing status of 4 monitored metrics: ballots, documents, attendance, and year-over-year change" data-i18n-attr="aria-label:dashboards.pre-election.attr.aria_label_early_warning_indicator"></div>
+<p class="chart-description" data-i18n="dashboards.pre-election.real_time_status_of_4">Real-time status of 4 monitored metrics (ballots, documents, attendance, YoY change)</p>
 </div>
 </div>
 
-<p class="data-attribution">📊 Data by CIA Platform | Updated Daily</p>
+<p class="data-attribution" data-i18n="dashboards.pre-election.data_by_cia_platform_updated">📊 Data by CIA Platform | Updated Daily</p>
 </section>
 
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
-<h2 id="related-dashboards-heading">⚠️ More dashboards</h2>
-<div class="dashboard-tile-grid">
+<h2 id="related-dashboards-heading" data-i18n="dashboards.pre-election.more_dashboards">⚠️ More dashboards</h2>
+<div class="dashboard-tile-grid" data-i18n-html="dashboards.pre-election.election_cycle_intelligence_1994_2034">
 <a href="election-cycle.html" class="dashboard-tile" data-rm-dashboard-slug="election-cycle"><span class="dashboard-tile-icon" aria-hidden="true">🗳️</span><span class="dashboard-tile-label">🗳️ Election Cycle Intelligence (1994-2034)</span></a>
 <a href="parties.html" class="dashboard-tile" data-rm-dashboard-slug="parties"><span class="dashboard-tile-icon" aria-hidden="true">🏛️</span><span class="dashboard-tile-label">🗳️ Party Performance &amp; Effectiveness</span></a>
 <a href="committees.html" class="dashboard-tile" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span></a>
@@ -458,19 +422,19 @@
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="../dashboards/pre-election.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="../dashboards/pre-election_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="../dashboards/pre-election_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="../dashboards/pre-election_no.html" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="../dashboards/pre-election_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="../dashboards/pre-election_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="../dashboards/pre-election_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="../dashboards/pre-election_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="../dashboards/pre-election_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="../dashboards/pre-election_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="../dashboards/pre-election_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="../dashboards/pre-election_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="../dashboards/pre-election_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="../dashboards/pre-election_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="../dashboards/pre-election.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="../dashboards/pre-election.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="../dashboards/pre-election.html?lang=no" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="../dashboards/pre-election.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="../dashboards/pre-election.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="../dashboards/pre-election.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="../dashboards/pre-election.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="../dashboards/pre-election.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="../dashboards/pre-election.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="../dashboards/pre-election.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="../dashboards/pre-election.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="../dashboards/pre-election.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="../dashboards/pre-election.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>
@@ -494,7 +458,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:dashboards.pre-election.attr.aria_label_back_to_top;title:dashboards.pre-election.attr.title_back_to_top">
   <span aria-hidden="true">↑</span>
 </button>
 

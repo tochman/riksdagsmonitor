@@ -99,7 +99,7 @@ describe('parseArticleMetadata', () => {
     });
 
     it('should extract correct language from filename suffix', () => {
-      const testLangs: Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+      const testLangs: Language[] = ['en', 'sv'];
 
       testLangs.forEach(lang => {
         const tempFile = path.join(NEWS_DIR, `2026-01-01-test-${lang}.html`);

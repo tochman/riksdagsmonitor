@@ -58,19 +58,25 @@ describe('generateAllIndexes', () => {
     // This mirrors the beforeAll pattern used by the "Phase 2 UI features" block below.
     let result: ReturnType<GenerateNewsIndexesModule['generateAllIndexes']>;
     let enContent: string;
-    let svContent: string;
-    let deContent: string;
-    let arContent: string;
-    let heContent: string;
+    /** Every path the generator tried to write, in order. */
+    const writtenPaths: string[] = [];
 
     beforeAll(async () => {
-      const localModule = await import('../../scripts/generate-news-indexes.js') as unknown as GenerateNewsIndexesModule;
-      result = localModule.generateAllIndexes();
-      enContent = fs.readFileSync(path.join(NEWS_DIR, 'index.html'), 'utf-8');
-      svContent = fs.readFileSync(path.join(NEWS_DIR, 'index_sv.html'), 'utf-8');
-      deContent = fs.readFileSync(path.join(NEWS_DIR, 'index_de.html'), 'utf-8');
-      arContent = fs.readFileSync(path.join(NEWS_DIR, 'index_ar.html'), 'utf-8');
-      heContent = fs.readFileSync(path.join(NEWS_DIR, 'index_he.html'), 'utf-8');
+      // Capture the generated HTML instead of rewriting the tracked
+      // news/index.html file in the working tree.
+      const written = new Map<string, string>();
+      const spy = vi.spyOn(fs, 'writeFileSync').mockImplementation((file, data) => {
+        const key = String(file);
+        writtenPaths.push(key);
+        written.set(key, String(data));
+      });
+      try {
+        const localModule = await import('../../scripts/generate-news-indexes.js') as unknown as GenerateNewsIndexesModule;
+        result = localModule.generateAllIndexes();
+      } finally {
+        spy.mockRestore();
+      }
+      enContent = written.get(path.join(NEWS_DIR, 'index.html')) ?? '';
     }, 60_000);
 
     it('should return result object with success status', () => {
@@ -85,29 +91,15 @@ describe('generateAllIndexes', () => {
       expect(result.successCount).toBeGreaterThan(0);
     });
 
-    it('should generate index files for all 14 languages', () => {
-      // Check that index files exist (written by beforeAll)
-      expect(fs.existsSync(path.join(NEWS_DIR, 'index.html'))).toBe(true);
-      expect(fs.existsSync(path.join(NEWS_DIR, 'index_sv.html'))).toBe(true);
+    it('should write exactly one list page, news/index.html (no per-language index files)', () => {
+      expect(writtenPaths).toEqual([path.join(NEWS_DIR, 'index.html')]);
+      expect(result.successCount).toBe(1);
+      expect(result.errorCount).toBe(0);
+      expect(enContent).toContain('<!DOCTYPE html>');
     });
 
-    it('should generate index files with correct lang attribute', () => {
-      const langFiles: Record<string, Language> = {
-        'index.html': 'en',
-        'index_sv.html': 'sv',
-        'index_de.html': 'de',
-        'index_fr.html': 'fr',
-        'index_ar.html': 'ar',
-        'index_ja.html': 'ja'
-      };
-
-      Object.entries(langFiles).forEach(([file, expectedLang]) => {
-        const filePath = path.join(NEWS_DIR, file);
-        if (fs.existsSync(filePath)) {
-          const content = fs.readFileSync(filePath, 'utf-8');
-          expect(content).toContain(`lang="${expectedLang}"`);
-        }
-      });
+    it('should return scanned articles grouped by the two build languages', () => {
+      expect(Object.keys(result.articles).sort()).toEqual(['en', 'sv']);
     });
 
     it('should include domain-specific keywords in generated indexes', () => {
@@ -115,21 +107,17 @@ describe('generateAllIndexes', () => {
       expect(enContent).toContain('committee reports');
       expect(enContent).toContain('government bills');
       expect(enContent).toContain('parliamentary votes');
-
-      // Swedish should have Swedish political terms
-      expect(svContent).toContain('propositioner');
-      expect(svContent).toContain('betänkanden');
-      expect(svContent).toContain('motioner');
     });
 
-    it('should include translated Schema.org WebSite description per language', () => {
+    it('should embed both English and Swedish articles in the single list page', () => {
+      expect(enContent).toMatch(/"slug": "[^"]+-en\.html"/);
+      expect(enContent).toMatch(/"slug": "[^"]+-sv\.html"/);
+    });
+
+    it('should include the English Schema.org WebSite description', () => {
       // Unified chrome serialises JSON-LD via `JSON.stringify(blob)` with no
       // pretty-print, so `@type` keys have no space after the colon.
       expect(enContent).toContain('"inLanguage":"en"');
-
-      // German index should have German schema description
-      expect(deContent).toContain('"inLanguage":"de"');
-      expect(deContent).toContain('Schwedische Parlaments');
     });
 
     it('should include publisher and about in Schema.org ItemList articles', () => {
@@ -139,14 +127,6 @@ describe('generateAllIndexes', () => {
       // About should reference Riksdag as GovernmentOrganization
       expect(enContent).toContain('"GovernmentOrganization"');
       expect(enContent).toContain('"Riksdag"');
-    });
-
-    it('should set dir="rtl" for Arabic and Hebrew indexes', () => {
-      expect(arContent).toContain('dir="rtl"');
-      expect(arContent).toContain('lang="ar"');
-
-      expect(heContent).toContain('dir="rtl"');
-      expect(heContent).toContain('lang="he"');
     });
 
     it('should include search input with id and aria-label', () => {
@@ -206,10 +186,9 @@ describe('generateAllIndexes', () => {
       expect(enContent).toContain('agentic news generation pipeline');
     });
 
-    it('should localise AI newsroom section for non-English languages', () => {
-      expect(svContent).toContain('ai-newsroom-section');
-      expect(svContent).toContain('AI-styrd nyhetsproduktion');
-      expect(svContent).not.toContain('>🤖 AI-Disrupted News Generation<');
+    it('should tag the AI newsroom section for browser translation', () => {
+      expect(enContent).toContain('data-i18n="news.aiNewsroomTitle"');
+      expect(enContent).toContain('data-i18n="news.aiNewsroomText"');
     });
 
     it('should include app version marker', () => {
@@ -227,23 +206,16 @@ describe('generateAllIndexes', () => {
       expect(enContent).toContain('https://github.com/Hack23/riksdagsmonitor');
     });
 
-    it('should localise footer brand description for non-English languages', () => {
-      // The unified chrome footer description (`mainPlatformDesc`) is sourced
-      // from `LANGUAGE_META[lang].translations` so it is translated for every
-      // language. The Swedish version must therefore contain Swedish-language
-      // text in the brand column rather than English.
-      expect(svContent).toContain('class="rm-footer-col rm-footer-brand"');
-      expect(svContent).toContain('lang="sv"');
-    });
-
     it('should include the unified `rm-site-header` chrome with theme toggle', () => {
       expect(enContent).toContain('class="rm-site-header"');
       expect(enContent).toContain('id="theme-toggle"');
       // Legacy `.theme-toggle-btn` is replaced by `.rm-theme-toggle`.
       expect(enContent).toContain('class="rm-theme-toggle"');
       expect(enContent).not.toContain('class="theme-toggle-btn"');
-      // Compact <details> language switcher (replaces inline `.language-switcher`).
-      expect(enContent).toContain('class="rm-lang-switcher"');
+      // Browser-filled language picker slot (replaces the <details> switcher).
+      expect(enContent).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+      expect(enContent).not.toContain('class="rm-lang-switcher"');
+      expect(enContent).toContain('/src/browser/i18n-entry.ts');
     });
 
     it('should include the anti-flash inline theme bootstrap in <head>', () => {

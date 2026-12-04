@@ -25,9 +25,11 @@ import { registerBrowserGlobals } from './shared/register-globals.js';
 
 // ─── CIA Dashboard Modules ──────────────────────────────────────────────────
 import { startDashboard } from './cia/dashboard-init.js';
+import { initI18n } from './i18n/index.js';
 
 // `registerBrowserGlobals` is re-imported and referenced (no-op call) so the
 // `cia-dashboard-entry-contract.test.ts` tree-shaking contract still asserts
 // that the canonical bootstrap symbol is reachable from the production entry.
 void registerBrowserGlobals;
+void initI18n();
 startDashboard();

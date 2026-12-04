@@ -176,7 +176,7 @@ describe('inferArticleType (re-exported)', () => {
  * already hit the truncation ceiling).
  */
 describe('computeArticleHeadMetadata — branded <title> respects per-language SERP budget', () => {
-  const LANGUAGES = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'] as const;
+  const LANGUAGES = ['en', 'sv'] as const;
 
   // 83-char H1 from analysis/daily/2026-05-22/committee-reports — the
   // canonical regression case from run #26364730339. Before the fix

@@ -39,8 +39,7 @@ describe('vite.config.js — staticPagesPlugin pageSets', () => {
   it('registers the sitemaps page set with all 14 language variants', () => {
     expect(VITE_CONFIG).toMatch(/label:\s*['"]sitemaps['"]/);
     for (const lang of [
-      'sv', 'da', 'no', 'fi', 'de', 'fr', 'es',
-      'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+      'sv',
     ]) {
       expect(VITE_CONFIG).toMatch(
         new RegExp(`path:\\s*['"]sitemap_${lang}\\.html['"]`),
@@ -52,8 +51,7 @@ describe('vite.config.js — staticPagesPlugin pageSets', () => {
   it('registers the political-intelligence page set with all 14 language variants', () => {
     expect(VITE_CONFIG).toMatch(/label:\s*['"]political-intelligence['"]/);
     for (const lang of [
-      'sv', 'da', 'no', 'fi', 'de', 'fr', 'es',
-      'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+      'sv',
     ]) {
       expect(VITE_CONFIG).toMatch(
         new RegExp(`path:\\s*['"]political-intelligence_${lang}\\.html['"]`),

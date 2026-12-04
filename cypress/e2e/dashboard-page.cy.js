@@ -37,21 +37,9 @@ describe('Dashboard Page - Main English Version', () => {
   it('should have language switcher for all 14 languages', () => {
     const languages = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
     
-    // Check that language switcher exists
-    cy.get('body').then(($body) => {
-      const bodyHtml = $body.html();
-      
-      // At least some language links should exist
-      let foundCount = 0;
-      languages.forEach((lang) => {
-        if (bodyHtml.includes(`index_${lang}.html`)) {
-          foundCount++;
-        }
-      });
-      
-      // Expect at least 5 of 13 language links to be present (flexible)
-      // Dashboard might have fewer language links than homepage
-      expect(foundCount).to.be.at.least(5);
+    // One picker offers every language (src/browser/i18n/switcher.ts)
+    languages.forEach((lang) => {
+      cy.get(`select[data-rm-language-select] option[value="${lang}"]`).should('exist');
     });
   });
   
@@ -131,13 +119,13 @@ describe('Dashboard Page - All Language Variants', () => {
       });
       
       it(`should load ${lang.name} dashboard page`, () => {
-        cy.visit(`/dashboard/index_${lang.code}.html`);
+        cy.visit(`/dashboard/?lang=${lang.code}`);
         cy.get('html').should('have.attr', 'lang');
         cy.get('body').should('be.visible');
       });
       
       it(`should have correct dir attribute for ${lang.name}`, () => {
-        cy.visit(`/dashboard/index_${lang.code}.html`);
+        cy.visit(`/dashboard/?lang=${lang.code}`);
         if (lang.dir === 'rtl') {
           cy.get('html').should('have.attr', 'dir', 'rtl');
         } else {
@@ -151,14 +139,14 @@ describe('Dashboard Page - All Language Variants', () => {
       });
       
       it(`should have proper page structure for ${lang.name}`, () => {
-        cy.visit(`/dashboard/index_${lang.code}.html`);
+        cy.visit(`/dashboard/?lang=${lang.code}`);
         cy.get('header').should('exist');
         cy.get('main').should('exist');
         cy.get('footer').should('exist');
       });
       
       it(`should be responsive for ${lang.name}`, () => {
-        cy.visit(`/dashboard/index_${lang.code}.html`);
+        cy.visit(`/dashboard/?lang=${lang.code}`);
         
         // Test mobile
         cy.viewport(375, 667);
@@ -277,7 +265,7 @@ describe('Dashboard Page - RTL Support', () => {
   rtlLanguages.forEach((lang) => {
     it(`should have proper RTL layout for ${lang.name}`, () => {
       cy.stubCIAData();
-      cy.visit(`/dashboard/index_${lang.code}.html`);
+      cy.visit(`/dashboard/?lang=${lang.code}`);
       
       cy.get('html').should('have.attr', 'dir', 'rtl');
       cy.get('body').should('be.visible');

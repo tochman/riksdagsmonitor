@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title>🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor</title>
+<title data-i18n="dashboards.parties.page_title">🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/dashboards/parties.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/parties.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/parties.html">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.">
 <meta name="keywords" content="party performance, party effectiveness, coalition alignment, momentum indicators, 8 Swedish parties, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
@@ -18,21 +34,6 @@
 <meta name="color-scheme" content="dark light">
 
 <!-- hreflang chain across all 14 languages -->
-<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/parties.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/parties_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/parties_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/parties_no.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/parties_fi.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/parties_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/parties_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/parties_es.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/parties_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/parties_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/parties_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/parties_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/parties_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/parties_zh.html">
-<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/parties.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -132,7 +133,7 @@
 </script>
 </head>
 <body class="rm-article-body rm-dashboard-page rm-dashboard-parties">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="dashboards.parties.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
@@ -152,28 +153,7 @@
           <a href="../sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="../dashboards/parties_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="../dashboards/parties_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="../dashboards/parties_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="../dashboards/parties_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="../dashboards/parties_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="../dashboards/parties_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="../dashboards/parties_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="../dashboards/parties_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="../dashboards/parties_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="../dashboards/parties_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="../dashboards/parties_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="../dashboards/parties_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="../dashboards/parties_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="../political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -212,7 +192,7 @@
           <ol>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../dashboard/index.html">Dashboard</a></li>
-            <li aria-current="page">🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor</li>
+            <li aria-current="page" data-i18n="dashboards.parties.page_title">🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor</li>
           </ol>
         </nav>
         
@@ -225,100 +205,84 @@
         <img src="../images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="../dashboards/parties_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="../dashboards/parties_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="../dashboards/parties_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="../dashboards/parties_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="../dashboards/parties_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="../dashboards/parties_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="../dashboards/parties_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="../dashboards/parties_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="../dashboards/parties_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="../dashboards/parties_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="../dashboards/parties_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="../dashboards/parties_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="../dashboards/parties_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <div class="hero-header-text">
-  <h1>Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
-  <p class="tagline">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
+  <h1 data-i18n-html="dashboards.parties.riksdagsmonitor_swedish_election_intelligence_platform">Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
+  <p class="tagline" data-i18n="dashboards.parties.real_time_parliamentary_monitoring_coalition">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
 </div>
 
 <div class="election-countdown">
-<h2>Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
-<p>13 September 2026 (Second Sunday in September)</p>
+<h2 data-i18n-html="dashboards.parties.election_in_13_september_2026">Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
+<p data-i18n="dashboards.parties.t_13_september_2026_second_sunday">13 September 2026 (Second Sunday in September)</p>
 </div>
 
 <div class="hero-stats">
 <div class="stat">
 <span class="number" data-stat-id="stat-historical-persons">2,494</span>
-<span class="label"><span aria-hidden="true">👥</span> Politicians monitored</span>
+<span class="label" data-i18n-html="dashboards.parties.politicians_monitored"><span aria-hidden="true">👥</span> Politicians monitored</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-against-proposals">6M+</span>
-<span class="label"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
+<span class="label" data-i18n-html="dashboards.parties.riksdag_ballots"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-total-documents">500K+</span>
-<span class="label"><span aria-hidden="true">📄</span> Documents processed</span>
+<span class="label" data-i18n-html="dashboards.parties.documents_processed"><span aria-hidden="true">📄</span> Documents processed</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-government-proposals">10K+</span>
-<span class="label"><span aria-hidden="true">📜</span> Government bills</span>
+<span class="label" data-i18n-html="dashboards.parties.government_bills"><span aria-hidden="true">📜</span> Government bills</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-committee-decisions">20K+</span>
-<span class="label"><span aria-hidden="true">🏛️</span> Committee decisions</span>
+<span class="label" data-i18n-html="dashboards.parties.committee_decisions"><span aria-hidden="true">🏛️</span> Committee decisions</span>
 </div>
 </div>
 
 
 <main id="main-content" role="main">
-<nav class="dashboard-page-back" aria-label="← Back to home">
+<nav class="dashboard-page-back" aria-label="← Back to home" data-i18n-html="dashboards.parties.back_to_home" data-i18n-attr="aria-label:dashboards.parties.attr.aria_label_back_to_home">
 <a href="../index.html" class="back-link">← Back to home</a>
 </nav>
 
 <section id="party-dashboard" class="dashboard-container">
-<h2><span aria-hidden="true">🗳️</span> Party Performance & Effectiveness</h2>
-<p>Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.</p>
+<h2 data-i18n-html="dashboards.parties.party_performance_effectiveness"><span aria-hidden="true">🗳️</span> Party Performance & Effectiveness</h2>
+<p data-i18n="dashboards.parties.comprehensive_analysis_of_swedish_political">Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.</p>
 
 <div class="dashboard-grid">
 <div class="chart-card">
-<h3>Effectiveness Trends (1990-2026)</h3>
-<p>Historical party effectiveness scores showing legislative productivity, voting consistency, and policy impact over time.</p>
+<h3 data-i18n="dashboards.parties.effectiveness_trends_1990_2026">Effectiveness Trends (1990-2026)</h3>
+<p data-i18n="dashboards.parties.historical_party_effectiveness_scores_showing">Historical party effectiveness scores showing legislative productivity, voting consistency, and policy impact over time.</p>
 <canvas id="partyEffectivenessChart" role="img" aria-label="Party effectiveness line chart showing trends from 1990 to 2026 for all 8 Swedish political parties"></canvas>
-<span class="sr-only">Line chart displaying effectiveness scores for Social Democrats, Moderates, Sweden Democrats, Centre Party, Left Party, Christian Democrats, Liberals, and Green Party from 1990 to 2026.</span>
+<span class="sr-only" data-i18n="dashboards.parties.line_chart_displaying_effectiveness_scores">Line chart displaying effectiveness scores for Social Democrats, Moderates, Sweden Democrats, Centre Party, Left Party, Christian Democrats, Liberals, and Green Party from 1990 to 2026.</span>
 </div>
 
 <div class="chart-card">
-<h3>Party Comparison (Current Period)</h3>
-<p>Comparative analysis of party performance metrics for the current legislative period.</p>
+<h3 data-i18n="dashboards.parties.party_comparison_current_period">Party Comparison (Current Period)</h3>
+<p data-i18n="dashboards.parties.comparative_analysis_of_party_performance">Comparative analysis of party performance metrics for the current legislative period.</p>
 <canvas id="partyComparisonChart" role="img" aria-label="Bar chart comparing current performance scores across all 8 Swedish political parties"></canvas>
-<span class="sr-only">Horizontal bar chart showing comparative performance scores for all parties in the current legislative period, sorted by score.</span>
+<span class="sr-only" data-i18n="dashboards.parties.horizontal_bar_chart_showing_comparative">Horizontal bar chart showing comparative performance scores for all parties in the current legislative period, sorted by score.</span>
 </div>
 
 <div class="chart-card">
-<h3>Coalition Alignment</h3>
-<p>Coalition patterns and inter-party collaboration networks.</p>
-<div id="coalitionAlignmentChart" role="region" aria-label="Coalition alignment visualization showing collaboration strength between political parties"></div>
-<span class="sr-only">Visual representation of coalition patterns showing collaboration strength percentages between different party combinations.</span>
+<h3 data-i18n="dashboards.parties.coalition_alignment">Coalition Alignment</h3>
+<p data-i18n="dashboards.parties.coalition_patterns_and_inter_party">Coalition patterns and inter-party collaboration networks.</p>
+<div id="coalitionAlignmentChart" role="region" aria-label="Coalition alignment visualization showing collaboration strength between political parties" data-i18n-attr="aria-label:dashboards.parties.attr.aria_label_coalition_alignment_visualization"></div>
+<span class="sr-only" data-i18n="dashboards.parties.visual_representation_of_coalition_patterns">Visual representation of coalition patterns showing collaboration strength percentages between different party combinations.</span>
 </div>
 
 <div class="chart-card">
-<h3>Momentum Indicators</h3>
-<p>Party momentum scores with percentile benchmarks (P50, P90) indicating electoral trajectory.</p>
+<h3 data-i18n="dashboards.parties.momentum_indicators">Momentum Indicators</h3>
+<p data-i18n="dashboards.parties.party_momentum_scores_with_percentile">Party momentum scores with percentile benchmarks (P50, P90) indicating electoral trajectory.</p>
 <canvas id="partyMomentumChart" role="img" aria-label="Doughnut chart showing momentum scores for all 8 Swedish political parties"></canvas>
-<span class="sr-only">Doughnut chart displaying momentum indicator scores for each party with percentile benchmarks.</span>
+<span class="sr-only" data-i18n="dashboards.parties.doughnut_chart_displaying_momentum_indicator">Doughnut chart displaying momentum indicator scores for each party with percentile benchmarks.</span>
 </div>
 </div>
 </section>
 
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
-<h2 id="related-dashboards-heading">🏛️ More dashboards</h2>
-<div class="dashboard-tile-grid">
+<h2 id="related-dashboards-heading" data-i18n="dashboards.parties.more_dashboards">🏛️ More dashboards</h2>
+<div class="dashboard-tile-grid" data-i18n-html="dashboards.parties.election_cycle_intelligence_1994_2034">
 <a href="election-cycle.html" class="dashboard-tile" data-rm-dashboard-slug="election-cycle"><span class="dashboard-tile-icon" aria-hidden="true">🗳️</span><span class="dashboard-tile-label">🗳️ Election Cycle Intelligence (1994-2034)</span></a>
 <a href="committees.html" class="dashboard-tile" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span></a>
 <a href="coalitions.html" class="dashboard-tile" data-rm-dashboard-slug="coalitions"><span class="dashboard-tile-icon" aria-hidden="true">🤝</span><span class="dashboard-tile-label">🤝 Coalition &amp; Voting Pattern Analysis</span></a>
@@ -400,19 +364,19 @@
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="../dashboards/parties.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="../dashboards/parties_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="../dashboards/parties_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="../dashboards/parties_no.html" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="../dashboards/parties_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="../dashboards/parties_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="../dashboards/parties_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="../dashboards/parties_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="../dashboards/parties_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="../dashboards/parties_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="../dashboards/parties_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="../dashboards/parties_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="../dashboards/parties_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="../dashboards/parties_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="../dashboards/parties.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="../dashboards/parties.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="../dashboards/parties.html?lang=no" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="../dashboards/parties.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="../dashboards/parties.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="../dashboards/parties.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="../dashboards/parties.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="../dashboards/parties.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="../dashboards/parties.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="../dashboards/parties.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="../dashboards/parties.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="../dashboards/parties.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="../dashboards/parties.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>
@@ -436,7 +400,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:dashboards.parties.attr.aria_label_back_to_top;title:dashboards.parties.attr.title_back_to_top">
   <span aria-hidden="true">↑</span>
 </button>
 

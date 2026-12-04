@@ -119,7 +119,7 @@ describe('world-bank-context', () => {
   describe('ECONOMIC_SECTION_HEADINGS', () => {
     it('should have all 14 supported languages', () => {
       const expectedLanguages: string[] = [
-        'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+        'en', 'sv',
       ];
       const actualLanguages: string[] = Object.keys(ECONOMIC_SECTION_HEADINGS);
       expect(actualLanguages.sort()).toEqual(expectedLanguages.sort());
@@ -201,7 +201,7 @@ describe('world-bank-context', () => {
     });
 
     it('should handle all 14 languages', () => {
-      const languages: Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+      const languages: Language[] = ['en', 'sv'];
       languages.forEach((lang) => {
         const heading = getEconomicHeading(lang, 'economicContext');
         expect(typeof heading).toBe('string');
@@ -363,7 +363,7 @@ describe('world-bank-context — utility function coverage', () => {
   });
 
   it('getEconomicHeading returns all 5 sections for every supported language', () => {
-    const languages: Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+    const languages: Language[] = ['en', 'sv'];
     const sections: Array<keyof typeof import('../scripts/world-bank-context.js').ECONOMIC_SECTION_HEADINGS['en']> =
       ['economicContext', 'nordicComparison', 'policyImplications', 'country', 'unit'];
     for (const lang of languages) {

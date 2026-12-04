@@ -7433,3 +7433,15 @@
 **Tokens By Agent**: main=836/364.1k/95.9M/1.9M; aidlc-product-lead-agent=26/14.6k/603k/297.7k; aidlc-composer-agent=12/8.5k/412.1k/99.8k; aidlc-developer-agent=362/158.4k/32.1M/530k; aidlc-pipeline-deploy-agent=76/29.7k/4.1M/307.5k; aidlc-architecture-reviewer-agent=20/10.6k/728k/204k
 
 ---
+
+## Rule Learned
+**Timestamp**: 2026-12-04T11:25:27Z
+**Event**: RULE_LEARNED
+**Stage**: build-and-test
+**Candidate-ID**: u1
+**Content-Hash**: 14eca2bef84ec70bc7b18d4294ffada8c6cb0935909ff25ce6206bf60a13438d
+**Destination**: <project-dir>/aidlc/spaces/default/memory/project.md
+**Heading**: ## Mandated
+**Source**: user_addition
+
+---

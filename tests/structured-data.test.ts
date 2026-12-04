@@ -307,36 +307,6 @@ describe('structured-data — renderArticleHtml integration', () => {
     expect(html).toContain('name="twitter:title"');
   });
 
-  it('emits correct lang attribute and dir for Arabic RTL', async () => {
-    const html = await renderArticleHtml({
-      markdown: articleMd,
-      lang: 'ar',
-      canonicalPath: 'news/2099-01-01-propositions-ar.html',
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
-      artifactsUsed: [],
-    });
-    expect(html).toContain('<html lang="ar" dir="rtl">');
-    expect(html).toContain('"inLanguage":"ar"');
-  });
-
-  it('uses BCP-47 nb for Norwegian hreflang', async () => {
-    const alternates: Record<string, string> = {
-      en: 'news/2099-01-01-test-en.html',
-      no: 'news/2099-01-01-test-no.html',
-    };
-    const html = await renderArticleHtml({
-      markdown: articleMd,
-      lang: 'no',
-      canonicalPath: 'news/2099-01-01-test-no.html',
-      hreflangAlternates: alternates as Partial<Record<'en' | 'sv' | 'da' | 'no' | 'fi' | 'de' | 'fr' | 'es' | 'nl' | 'ar' | 'he' | 'ja' | 'ko' | 'zh', string>>,
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/test',
-      artifactsUsed: [],
-    });
-    // Norwegian uses 'nb' in hreflang (BCP-47) not 'no'
-    expect(html).toContain('hreflang="nb"');
-    expect(html).toContain('<html lang="nb"');
-  });
-
   it('truncates BreadcrumbList title with ellipsis when longer than limit', async () => {
     const longTitle = 'A Very Long Article Title That Exceeds Fifty Characters Limit Easily';
     const longMd = [

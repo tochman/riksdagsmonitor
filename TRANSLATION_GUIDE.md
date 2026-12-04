@@ -26,6 +26,17 @@
 
 This guide provides comprehensive translation standards and terminology for the Riksdagsmonitor platform across all 14 supported languages. It ensures consistency, accuracy, and cultural appropriateness in all language variants.
 
+### How languages work (since December 2026)
+
+- **Content is English and Swedish only.** Articles exist as `news/<date>-<slug>-en.html` and `-sv.html`. The sitemap and political intelligence pages keep a static Swedish copy (`sitemap_sv.html`, `political-intelligence_sv.html`). Page copies and article translations in the other 12 languages were removed and are not restored.
+- **The interface is translated in the browser into all 14 languages** with [i18next](https://www.i18next.com/). The homepage, the CIA dashboard, the nine dashboards, the politician dashboard and the news list each exist once, in English. The visitor's language comes from `?lang=xx`, then the saved choice (`localStorage` key `riksdagsmonitor-lang`), then the browser language, then English. A small script in each page's head sets `<html lang>` and `dir` (right to left for Arabic and Hebrew) before anything renders.
+- **Translations live in `src/browser/i18n/locales/<lang>.json`**, one file per language with the same keys as `en.json`. Elements carry `data-i18n="key"` (text), `data-i18n-html="key"` (inline markup, sanitised) or `data-i18n-attr="aria-label:key;title:key"`. The shared header and footer are matched against the English `chrome` and `site` strings. The dashboards keep their own per-language tables in `src/browser/`.
+- **Adding or changing a string:** add the key to `en.json` and to every other locale file. The unit test `tests/browser-i18n.test.ts` fails when a language is missing a key.
+- **Language picker and news:** the header picker reloads the page with `?lang=xx`. On an article it goes to the other-language version when there is one, otherwise to the news list in that language. The news list shows only articles in the chosen language, and an empty state with links to the English and Swedish articles for the other 12 languages.
+- **Search engines:** browser-translated pages list 14 `hreflang` alternates pointing at `?lang=xx` addresses (`nb` for Norwegian), added by `scripts/i18n-static-pages.ts` during `prebuild`.
+
+The sections below describe the earlier 14-language article pipeline. They still apply to Swedish; the terminology tables and cultural rules apply to the interface strings in all 14 languages.
+
 ### 📰 News articles are translated out-of-band
 
 News articles are **not** localised by the workflow that generates them. The per-type news workflows (`news-propositions`, `news-motions`, `news-committee-reports`, `news-interpellations`, `news-evening-analysis`, `news-realtime-monitor`, `news-week-ahead`, `news-month-ahead`, `news-weekly-review`, `news-monthly-review`) each run the two-step **aggregate-then-render** pipeline ([`scripts/aggregate-analysis.ts`](scripts/aggregate-analysis.ts) → `analysis/daily/$DATE/$SUB/article.md` → [`scripts/render-articles.ts`](scripts/render-articles.ts) + [`scripts/render-lib/`](scripts/render-lib/)) to emit rendered HTML files for **all 14 languages** per article:
@@ -58,22 +69,24 @@ When translating HTML that has already been rendered, **do not modify** `<pre cl
 
 ### Supported Languages (14)
 
-| Language | Code | File | Direction | Status |
-|----------|------|------|-----------|--------|
-| 🇬🇧 English | en | index.html | LTR | ✅ Master |
-| 🇸🇪 Swedish | sv | index_sv.html | LTR | ✅ Complete |
-| 🇩🇰 Danish | da | index_da.html | LTR | ✅ Complete |
-| 🇳🇴 Norwegian | no | index_no.html | LTR | ✅ Complete |
-| 🇫🇮 Finnish | fi | index_fi.html | LTR | ✅ Complete |
-| 🇩🇪 German | de | index_de.html | LTR | ✅ Complete |
-| 🇫🇷 French | fr | index_fr.html | LTR | ✅ Complete |
-| 🇪🇸 Spanish | es | index_es.html | LTR | ✅ Complete |
-| 🇳🇱 Dutch | nl | index_nl.html | LTR | ✅ Complete |
-| 🇸🇦 Arabic | ar | index_ar.html | **RTL** | ✅ Complete |
-| 🇮🇱 Hebrew | he | index_he.html | **RTL** | ✅ Complete |
-| 🇯🇵 Japanese | ja | index_ja.html | LTR | ✅ Complete |
-| 🇰🇷 Korean | ko | index_ko.html | LTR | ✅ Complete |
-| 🇨🇳 Chinese | zh | index_zh.html | LTR | ✅ Complete |
+| Language | Code | Interface | Articles | Direction |
+|----------|------|-----------|----------|-----------|
+| 🇬🇧 English | en | ✅ Master | ✅ | LTR |
+| 🇸🇪 Swedish | sv | ✅ | ✅ | LTR |
+| 🇩🇰 Danish | da | ✅ | — | LTR |
+| 🇳🇴 Norwegian | no (`nb` in `hreflang`) | ✅ | — | LTR |
+| 🇫🇮 Finnish | fi | ✅ | — | LTR |
+| 🇩🇪 German | de | ✅ | — | LTR |
+| 🇫🇷 French | fr | ✅ | — | LTR |
+| 🇪🇸 Spanish | es | ✅ | — | LTR |
+| 🇳🇱 Dutch | nl | ✅ | — | LTR |
+| 🇸🇦 Arabic | ar | ✅ | — | **RTL** |
+| 🇮🇱 Hebrew | he | ✅ | — | **RTL** |
+| 🇯🇵 Japanese | ja | ✅ | — | LTR |
+| 🇰🇷 Korean | ko | ✅ | — | LTR |
+| 🇨🇳 Chinese | zh | ✅ | — | LTR |
+
+The language picker label and the news empty-state strings were newly translated in December 2026 for the 12 languages other than English and Swedish and still need a native speaker's review (see US-0506 in [`docs/features/epic-05-languages.md`](docs/features/epic-05-languages.md)).
 
 ---
 

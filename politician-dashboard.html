@@ -1,26 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Politician Career & Productivity Analytics | Riksdagsmonitor</title>
+<title data-i18n="politicians.page_title">Politician Career & Productivity Analytics | Riksdagsmonitor</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/politician-dashboard.html">
 <link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/politician-dashboard.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/politician-dashboard_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/politician-dashboard_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/politician-dashboard_no.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/politician-dashboard_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/politician-dashboard_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/politician-dashboard_es.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/politician-dashboard_fi.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/politician-dashboard_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/politician-dashboard_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/politician-dashboard_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/politician-dashboard_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/politician-dashboard_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/politician-dashboard_zh.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/politician-dashboard.html">
 <meta name="description" content="Comprehensive politician career and productivity dashboard: Top 10 rankings, career trajectories, productivity metrics, and experience analysis for Sweden's 349 MPs.">
 <meta name="keywords" content="politician analytics, MP productivity, career trajectory, riksdag politicians, Swedish parliament, legislative output, committee activity">
@@ -34,18 +35,6 @@
 <meta property="og:url" content="https://riksdagsmonitor.com/politician-dashboard.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
-<meta property="og:locale:alternate" content="da_DK">
-<meta property="og:locale:alternate" content="nb_NO">
-<meta property="og:locale:alternate" content="fi_FI">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:locale:alternate" content="es_ES">
-<meta property="og:locale:alternate" content="nl_NL">
-<meta property="og:locale:alternate" content="ar_SA">
-<meta property="og:locale:alternate" content="he_IL">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 
 <!-- Fonts -->
@@ -284,7 +273,7 @@
 </script>
 </head>
 <body class="rm-article-body">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="politicians.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="index.html" aria-label="Riksdagsmonitor Home">
@@ -304,28 +293,7 @@
           <a href="sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="politician-dashboard_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="politician-dashboard_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="politician-dashboard_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="politician-dashboard_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="politician-dashboard_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="politician-dashboard_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="politician-dashboard_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="politician-dashboard_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="politician-dashboard_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="politician-dashboard_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="politician-dashboard_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="politician-dashboard_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="politician-dashboard_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -363,7 +331,7 @@
         <nav class="rm-breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><a href="index.html">Home</a></li>
-            <li aria-current="page">Politicians</li>
+            <li aria-current="page" data-i18n="politicians.page_title">Politicians</li>
           </ol>
         </nav>
         
@@ -376,74 +344,58 @@
         <img src="images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="politician-dashboard_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="politician-dashboard_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="politician-dashboard_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="politician-dashboard_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="politician-dashboard_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="politician-dashboard_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="politician-dashboard_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="politician-dashboard_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="politician-dashboard_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="politician-dashboard_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="politician-dashboard_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="politician-dashboard_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="politician-dashboard_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <main id="main-content">
 <div class="dashboard-container" id="politician-dashboard">
 <div class="dashboard-header">
-<h1>👤 Politician Career & Productivity Analytics</h1>
-<p>Comprehensive analysis of Sweden's 349 Members of Parliament: career trajectories, productivity metrics, and influence rankings based on CIA intelligence data.</p>
+<h1 data-i18n="politicians.politician_career_productivity_analytics">👤 Politician Career & Productivity Analytics</h1>
+<p data-i18n="politicians.comprehensive_analysis_of_sweden_s">Comprehensive analysis of Sweden's 349 Members of Parliament: career trajectories, productivity metrics, and influence rankings based on CIA intelligence data.</p>
 </div>
 
 <!-- WIP Banner -->
 <div class="wip-banner" role="alert">
-<h2>⚠️ Work In Progress - Demo Data</h2>
-<p>This dashboard is currently under development and displays <strong>placeholder/sample data</strong> for demonstration purposes.</p>
-<p>Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.</p>
+<h2 data-i18n="politicians.work_in_progress_demo_data">⚠️ Work In Progress - Demo Data</h2>
+<p data-i18n-html="politicians.this_dashboard_is_currently_under">This dashboard is currently under development and displays <strong>placeholder/sample data</strong> for demonstration purposes.</p>
+<p data-i18n="politicians.real_cia_csv_data_integration">Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.</p>
 </div>
 
 <div class="dashboard-grid">
 <!-- Top 10 Most Productive -->
 <div class="chart-card">
-<h2>📊 Top 10 Most Productive</h2>
+<h2 data-i18n="politicians.top_10_most_productive">📊 Top 10 Most Productive</h2>
 <div id="top10-productive-container">
-<div class="loading-spinner">Loading data...</div>
+<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
 </div>
 </div>
 
 <!-- Top 10 Most Influential -->
 <div class="chart-card">
-<h2>🌟 Top 10 Most Influential</h2>
+<h2 data-i18n="politicians.top_10_most_influential">🌟 Top 10 Most Influential</h2>
 <div id="top10-influential-container">
-<div class="loading-spinner">Loading data...</div>
+<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
 </div>
 </div>
 
 <!-- Top 10 Rising Stars -->
 <div class="chart-card">
-<h2>⭐ Top 10 Rising Stars</h2>
+<h2 data-i18n="politicians.top_10_rising_stars">⭐ Top 10 Rising Stars</h2>
 <div id="top10-rising-stars-container">
-<div class="loading-spinner">Loading data...</div>
+<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
 </div>
 </div>
 
 <!-- Top 10 Most Controversial -->
 <div class="chart-card">
-<h2>⚡ Top 10 Most Controversial</h2>
+<h2 data-i18n="politicians.top_10_most_controversial">⚡ Top 10 Most Controversial</h2>
 <div id="top10-controversial-container">
-<div class="loading-spinner">Loading data...</div>
+<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
 </div>
 </div>
 </div>
 
 <!-- Career Trajectory Chart -->
 <div class="chart-card chart-card-spacing">
-<h2>📈 Career Trajectory Analysis</h2>
+<h2 data-i18n="politicians.career_trajectory_analysis">📈 Career Trajectory Analysis</h2>
 <div class="chart-wrapper">
 <canvas id="career-trajectory-chart" role="img" aria-label="Career trajectory timeline chart showing MP career progression"></canvas>
 </div>
@@ -451,7 +403,7 @@
 
 <!-- Productivity vs Influence -->
 <div class="chart-card chart-card-spacing">
-<h2>💼 Productivity vs. Influence</h2>
+<h2 data-i18n="politicians.productivity_vs_influence">💼 Productivity vs. Influence</h2>
 <div class="chart-wrapper">
 <canvas id="productivity-influence-chart" role="img" aria-label="Scatter plot showing relationship between MP productivity and influence"></canvas>
 </div>
@@ -459,7 +411,7 @@
 
 <!-- Experience Distribution -->
 <div class="chart-card chart-card-spacing">
-<h2>🎓 Experience Distribution</h2>
+<h2 data-i18n="politicians.experience_distribution">🎓 Experience Distribution</h2>
 <div class="chart-wrapper">
 <canvas id="experience-distribution-chart" role="img" aria-label="Bar chart showing distribution of MP experience levels"></canvas>
 </div>
@@ -536,19 +488,19 @@
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="politician-dashboard.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="politician-dashboard_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="politician-dashboard_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="politician-dashboard_no.html" lang="nb" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="politician-dashboard_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="politician-dashboard_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="politician-dashboard_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="politician-dashboard_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="politician-dashboard_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="politician-dashboard_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="politician-dashboard_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="politician-dashboard_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="politician-dashboard_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="politician-dashboard_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="politician-dashboard.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="politician-dashboard.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="politician-dashboard.html?lang=no" lang="nb" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="politician-dashboard.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="politician-dashboard.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="politician-dashboard.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="politician-dashboard.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="politician-dashboard.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="politician-dashboard.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="politician-dashboard.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="politician-dashboard.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="politician-dashboard.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="politician-dashboard.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>

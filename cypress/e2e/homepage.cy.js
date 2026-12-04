@@ -48,8 +48,8 @@ describe('Riksdagsmonitor Homepage', () => {
     cy.get('header').should('be.visible');
   });
   
-  it('should have language switcher', () => {
-    cy.get('a[href*="index_sv.html"], a[href*="index_da.html"]').should('exist');
+  it('should have the language picker', () => {
+    cy.get('select[data-rm-language-select] option').should('have.length', 14);
   });
   
   it('should use system-ui font stack (no third-party font CDN)', () => {

@@ -27,12 +27,13 @@ export function buildFooterHtml(opts: ChromeOptions): string {
   const t = meta.translations;
   const cs = chromeStrings(opts.lang);
   const prefix = depth(opts.canonicalPath);
-  const indexFile = opts.lang === 'en' ? 'index.html' : `index_${opts.lang}.html`;
+  const langQuery = opts.lang === 'en' ? '' : `?lang=${opts.lang}`;
+  const indexFile = `index.html${langQuery}`;
   const sitemapFile = opts.lang === 'en' ? 'sitemap.html' : `sitemap_${opts.lang}.html`;
   const piFile = opts.lang === 'en' ? 'political-intelligence.html' : `political-intelligence_${opts.lang}.html`;
-  const politiciansFile = opts.lang === 'en' ? 'politician-dashboard.html' : `politician-dashboard_${opts.lang}.html`;
-  const newsFile = opts.lang === 'en' ? 'news/index.html' : `news/index_${opts.lang}.html`;
-  const dashboardFile = opts.lang === 'en' ? 'dashboard/index.html' : `dashboard/index_${opts.lang}.html`;
+  const politiciansFile = `politician-dashboard.html${langQuery}`;
+  const newsFile = `news/index.html${langQuery}`;
+  const dashboardFile = `dashboard/index.html${langQuery}`;
   const rssHref = opts.rssHref ?? (opts.lang === 'en' ? '/rss.xml' : `/rss_${opts.lang}.xml`);
   const apiDocsHref = 'https://riksdagsmonitor.com/docs/api/index.html';
   const issueHref = 'https://github.com/Hack23/riksdagsmonitor/issues/new/choose';
@@ -46,7 +47,7 @@ export function buildFooterHtml(opts: ChromeOptions): string {
     .map((l) => {
       const lm = LANGUAGE_META[l];
       const href = opts.hreflangAlternates?.[l] ?? fallbackAlternateHref(l, altBase);
-      const displayCode = l === 'no' ? 'NO' : lm.hreflang.toUpperCase();
+      const displayCode = lm.hreflang.toUpperCase();
       return `          <a href="${prefix}${href}" lang="${lm.hreflang}" title="${escapeHtml(lm.nativeName)}"><span aria-hidden="true">${lm.flag}</span> <span class="rm-lang-code">${displayCode}</span></a>`;
     })
     .join('\n');

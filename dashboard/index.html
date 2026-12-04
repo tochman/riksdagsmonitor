@@ -1,14 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Riksdagsmonitor | Intelligence Dashboard | Swedish Parliament Analytics</title>
+<title data-i18n="dashboard.page_title">Riksdagsmonitor | Intelligence Dashboard | Swedish Parliament Analytics</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/dashboard/index.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboard/index.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboard/index.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboard/index.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboard/index.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboard/index.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboard/index.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboard/index.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboard/index.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboard/index.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboard/index.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboard/index.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboard/index.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboard/index.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboard/index.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboard/index.html">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="Interactive Citizen Intelligence Agency (CIA) dashboard: Real-time visualization of Swedish Riksdag data, election 2026 predictions, party performance, MP rankings, and parliamentary analytics.">
 <meta name="keywords" content="parliamentary dashboard, political analytics, voting patterns, party performance, MP rankings, election predictions, Swedish parliament">
@@ -25,39 +41,12 @@
 <meta name="color-scheme" content="dark light">
 
 <!-- Hreflang tags for all language versions -->
-<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboard/index.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboard/index_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboard/index_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboard/index_no.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboard/index_fi.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboard/index_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboard/index_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboard/index_es.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboard/index_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboard/index_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboard/index_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboard/index_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboard/index_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboard/index_zh.html">
-<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboard/index.html">
 
 <!-- Open Graph / Social Media -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboard/index.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
-<meta property="og:locale:alternate" content="da_DK">
-<meta property="og:locale:alternate" content="nb_NO">
-<meta property="og:locale:alternate" content="fi_FI">
-<meta property="og:locale:alternate" content="de_DE">
-<meta property="og:locale:alternate" content="fr_FR">
-<meta property="og:locale:alternate" content="es_ES">
-<meta property="og:locale:alternate" content="nl_NL">
-<meta property="og:locale:alternate" content="ar_SA">
-<meta property="og:locale:alternate" content="he_IL">
-<meta property="og:locale:alternate" content="ja_JP">
-<meta property="og:locale:alternate" content="ko_KR">
-<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:site_name" content="Riksdagsmonitor">
 <meta property="og:title" content="Riksdagsmonitor | Intelligence Dashboard">
 <meta property="og:description" content="Interactive visualization of Citizen Intelligence Agency exports: Party performance, election predictions, MP rankings, and parliamentary analytics.">
@@ -133,7 +122,7 @@
 </script>
 </head>
 <body class="rm-article-body">
-    <a class="skip-link" href="#main-dashboard">Skip to main content</a>
+    <a class="skip-link" href="#main-dashboard" data-i18n="dashboard.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
@@ -153,28 +142,7 @@
           <a href="../sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="../dashboard/index_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="../dashboard/index_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="../dashboard/index_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="../dashboard/index_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="../dashboard/index_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="../dashboard/index_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="../dashboard/index_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="../dashboard/index_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="../dashboard/index_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="../dashboard/index_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="../dashboard/index_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="../dashboard/index_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="../dashboard/index_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="../political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -212,7 +180,7 @@
         <nav class="rm-breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><a href="../index.html">Home</a></li>
-            <li aria-current="page">Dashboard</li>
+            <li aria-current="page" data-i18n="dashboard.page_title">Dashboard</li>
           </ol>
         </nav>
         
@@ -225,26 +193,10 @@
         <img src="../images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="../dashboard/index_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="../dashboard/index_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="../dashboard/index_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="../dashboard/index_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="../dashboard/index_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="../dashboard/index_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="../dashboard/index_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="../dashboard/index_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="../dashboard/index_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="../dashboard/index_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="../dashboard/index_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="../dashboard/index_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="../dashboard/index_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <div class="hero-header-text">
-  <h1> Riksdagsmonitor Intelligence Dashboard</h1>
-  <p class="tagline">Interactive visualization of Swedish Riksdag intelligence data from Citizen Intelligence Agency</p>
+  <h1 data-i18n="dashboard.riksdagsmonitor_intelligence_dashboard"> Riksdagsmonitor Intelligence Dashboard</h1>
+  <p class="tagline" data-i18n="dashboard.interactive_visualization_of_swedish_riksdag">Interactive visualization of Swedish Riksdag intelligence data from Citizen Intelligence Agency</p>
 </div>
 
 <noscript>
@@ -256,9 +208,9 @@
 
 <main class="cia-dashboard" id="main-dashboard">
 <section id="rm-specialised-dashboards" class="specialised-dashboards" aria-labelledby="specialised-dashboards-heading">
-<h2 id="specialised-dashboards-heading">📊 Political Intelligence Dashboards</h2>
-<p class="specialised-dashboards-intro">Nine specialised dashboards covering election cycles, party performance, committees, coalitions, seasonal patterns, pre-election monitoring, anomaly detection, ministers and risk — built on Citizen Intelligence Agency OSINT data and the Swedish Riksdag open data API.</p>
-<div class="dashboard-tile-grid dashboard-tile-grid--hub">
+<h2 id="specialised-dashboards-heading" data-i18n="dashboard.political_intelligence_dashboards">📊 Political Intelligence Dashboards</h2>
+<p class="specialised-dashboards-intro" data-i18n="dashboard.nine_specialised_dashboards_covering_election">Nine specialised dashboards covering election cycles, party performance, committees, coalitions, seasonal patterns, pre-election monitoring, anomaly detection, ministers and risk — built on Citizen Intelligence Agency OSINT data and the Swedish Riksdag open data API.</p>
+<div class="dashboard-tile-grid dashboard-tile-grid--hub" data-i18n-html="dashboard.election_cycle_intelligence_1994_2034">
 <a href="../dashboards/election-cycle.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="election-cycle"><span class="dashboard-tile-icon" aria-hidden="true">🗳️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🗳️ Election Cycle Intelligence (1994-2034)</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
 <a href="../dashboards/parties.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="parties"><span class="dashboard-tile-icon" aria-hidden="true">🏛️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🗳️ Party Performance &amp; Effectiveness</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
 <a href="../dashboards/committees.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
@@ -274,12 +226,12 @@
 <!-- Loading State -->
 <div id="loading-state" class="loading-state" aria-live="polite">
 <div class="loading-spinner"></div>
-<p>Loading CIA intelligence data...</p>
+<p data-i18n="dashboard.loading_cia_intelligence_data">Loading CIA intelligence data...</p>
 </div>
 
 <!-- Error State -->
 <div id="error-state" class="error-state hidden" role="alert" aria-live="assertive">
-<h2>⚠️ Data Loading Error</h2>
+<h2 data-i18n="dashboard.data_loading_error">⚠️ Data Loading Error</h2>
 <p id="error-message"></p>
 <button id="retry-button" class="btn">Retry</button>
 </div>
@@ -289,33 +241,33 @@
 
 <!-- Key Metrics Section -->
 <section id="key-metrics" class="metrics-grid" aria-labelledby="metrics-heading">
-<h2 id="metrics-heading" class="section-heading">Overview Metrics</h2>
+<h2 id="metrics-heading" class="section-heading" data-i18n="dashboard.overview_metrics">Overview Metrics</h2>
 <div class="metrics-cards">
-<div class="metric-card" role="group" aria-label="Total MPs">
+<div class="metric-card" role="group" aria-label="Total MPs" data-i18n-attr="aria-label:dashboard.attr.aria_label_total_mps">
 <div class="metric-icon" aria-hidden="true">👥</div>
 <div class="metric-value" id="metric-total-mps" data-cia-metric="totalMPs">-</div>
-<div class="metric-label">Members of Parliament</div>
+<div class="metric-label" data-i18n="dashboard.members_of_parliament">Members of Parliament</div>
 </div>
-<div class="metric-card" role="group" aria-label="Political Parties">
+<div class="metric-card" role="group" aria-label="Political Parties" data-i18n-attr="aria-label:dashboard.attr.aria_label_political_parties">
 <div class="metric-icon" aria-hidden="true">🏛️</div>
 <div class="metric-value" id="metric-total-parties" data-cia-metric="totalParties">-</div>
-<div class="metric-label">Political Parties</div>
+<div class="metric-label" data-i18n="dashboard.political_parties">Political Parties</div>
 </div>
-<div class="metric-card" role="group" aria-label="Risk Rules">
+<div class="metric-card" role="group" aria-label="Risk Rules" data-i18n-attr="aria-label:dashboard.attr.aria_label_risk_rules">
 <div class="metric-icon" aria-hidden="true">⚠️</div>
 <div class="metric-value" id="metric-risk-rules" data-cia-metric="totalRiskRules">-</div>
-<div class="metric-label">Risk Rules Active</div>
+<div class="metric-label" data-i18n="dashboard.risk_rules_active">Risk Rules Active</div>
 </div>
-<div class="metric-card" role="group" aria-label="Coalition Seats">
+<div class="metric-card" role="group" aria-label="Coalition Seats" data-i18n-attr="aria-label:dashboard.attr.aria_label_coalition_seats">
 <div class="metric-icon" aria-hidden="true">🤝</div>
 <div class="metric-value" id="metric-coalition-seats" data-cia-metric="coalitionSeats">-</div>
-<div class="metric-label">Coalition Seats</div>
+<div class="metric-label" data-i18n="dashboard.coalition_seats">Coalition Seats</div>
 </div>
 </div>
 
 <!-- Risk Alerts -->
 <div class="risk-alerts" role="region" aria-labelledby="risk-alerts-heading">
-<h3 id="risk-alerts-heading">Risk Alerts (Last 90 Days)</h3>
+<h3 id="risk-alerts-heading" data-i18n="dashboard.risk_alerts_last_90_days">Risk Alerts (Last 90 Days)</h3>
 <div class="alert-badges">
 <span class="alert-badge critical" role="status">
 <span class="badge-count" id="alert-critical">0</span> Critical
@@ -332,7 +284,7 @@
 
 <!-- Party Performance Section -->
 <section id="party-performance" class="chart-section" aria-labelledby="party-performance-heading">
-<h2 id="party-performance-heading" class="section-heading">Party Performance Analysis</h2>
+<h2 id="party-performance-heading" class="section-heading" data-i18n="dashboard.party_performance_analysis">Party Performance Analysis</h2>
 <div class="chart-container">
 <canvas id="party-seats-chart" role="img" aria-label="Party seats distribution chart"></canvas>
 </div>
@@ -343,28 +295,28 @@
 
 <!-- Election 2026 Predictions Section -->
 <section id="election-forecast" class="election-section" aria-labelledby="election-heading">
-<h2 id="election-heading" class="section-heading">Swedish Election 2026 Predictions</h2>
-<p class="section-description">CIA forecasting model based on historical data and current trends</p>
+<h2 id="election-heading" class="section-heading" data-i18n="dashboard.swedish_election_2026_predictions">Swedish Election 2026 Predictions</h2>
+<p class="section-description" data-i18n="dashboard.cia_forecasting_model_based_on">CIA forecasting model based on historical data and current trends</p>
 <div id="seat-predictions" class="predictions-grid"></div>
 
-<h3>Coalition Scenarios</h3>
+<h3 data-i18n="dashboard.coalition_scenarios">Coalition Scenarios</h3>
 <div id="coalition-scenarios" class="scenarios-grid"></div>
 
-<h3>Key Election Factors</h3>
+<h3 data-i18n="dashboard.key_election_factors">Key Election Factors</h3>
 <div id="key-factors"></div>
 </section>
 
 <!-- Top 10 Rankings Section -->
 <section id="top-rankings" class="rankings-section" aria-labelledby="rankings-heading">
-<h2 id="rankings-heading" class="section-heading">Top 10 Most Influential MPs</h2>
-<p class="section-description">Network analysis and influence scoring (CIA algorithm)</p>
+<h2 id="rankings-heading" class="section-heading" data-i18n="dashboard.top_10_most_influential_mps">Top 10 Most Influential MPs</h2>
+<p class="section-description" data-i18n="dashboard.network_analysis_and_influence_scoring">Network analysis and influence scoring (CIA algorithm)</p>
 <div id="influential-mps" class="rankings-list"></div>
 </section>
 
 <!-- Voting Patterns Heatmap Section -->
 <section id="voting-patterns" class="heatmap-section" aria-labelledby="voting-heading">
-<h2 id="voting-heading" class="section-heading">Voting Patterns Heatmap</h2>
-<p class="section-description">Party agreement matrix (2022-2026)</p>
+<h2 id="voting-heading" class="section-heading" data-i18n="dashboard.voting_patterns_heatmap">Voting Patterns Heatmap</h2>
+<p class="section-description" data-i18n="dashboard.party_agreement_matrix_2022_2026">Party agreement matrix (2022-2026)</p>
 <div class="chart-container">
 <canvas id="voting-heatmap" role="img" aria-label="Voting patterns heatmap"></canvas>
 </div>
@@ -372,38 +324,38 @@
 
 <!-- Committee Network Section -->
 <section id="committee-network" class="network-section" aria-labelledby="committee-heading">
-<h2 id="committee-heading" class="section-heading">Committee Network Analysis</h2>
-<p class="section-description">Parliamentary committee influence mapping</p>
+<h2 id="committee-heading" class="section-heading" data-i18n="dashboard.committee_network_analysis">Committee Network Analysis</h2>
+<p class="section-description" data-i18n="dashboard.parliamentary_committee_influence_mapping">Parliamentary committee influence mapping</p>
 <div id="network-visualization" class="network-container"></div>
 <div id="committee-list" class="committee-grid"></div>
 </section>
 
 <!-- Ministry Performance -->
 <section id="ministry-performance" class="network-section" aria-labelledby="ministry-heading">
-<h2 id="ministry-heading" class="section-heading">Ministry Performance</h2>
-<p class="section-description">Government ministry effectiveness assessments from CIA database</p>
+<h2 id="ministry-heading" class="section-heading" data-i18n="dashboard.ministry_performance">Ministry Performance</h2>
+<p class="section-description" data-i18n="dashboard.government_ministry_effectiveness_assessments_from">Government ministry effectiveness assessments from CIA database</p>
 <div id="ministry-list" class="committee-grid"></div>
 </section>
 
 <!-- Parliamentary Demographics -->
 <section id="demographics" class="chart-section" aria-labelledby="demographics-heading">
-<h2 id="demographics-heading" class="section-heading">Parliamentary Demographics</h2>
-<p class="section-description">Gender and experience distribution across parties</p>
+<h2 id="demographics-heading" class="section-heading" data-i18n="dashboard.parliamentary_demographics">Parliamentary Demographics</h2>
+<p class="section-description" data-i18n="dashboard.gender_and_experience_distribution_across">Gender and experience distribution across parties</p>
 <div class="chart-container"><canvas id="gender-chart" role="img" aria-labelledby="demographics-heading"></canvas></div>
 <div class="chart-container"><canvas id="experience-chart" role="img" aria-labelledby="demographics-heading"></canvas></div>
 </section>
 
 <!-- Document Activity Trends -->
 <section id="document-activity" class="chart-section" aria-labelledby="document-heading">
-<h2 id="document-heading" class="section-heading">Parliamentary Document Activity</h2>
-<p class="section-description">Document production and legislative activity trends</p>
+<h2 id="document-heading" class="section-heading" data-i18n="dashboard.parliamentary_document_activity">Parliamentary Document Activity</h2>
+<p class="section-description" data-i18n="dashboard.document_production_and_legislative_activity">Document production and legislative activity trends</p>
 <div class="chart-container"><canvas id="document-trends-chart" role="img" aria-labelledby="document-heading"></canvas></div>
 </section>
 
 <!-- Risk Evolution -->
 <section id="risk-evolution" class="network-section" aria-labelledby="risk-evolution-heading">
-<h2 id="risk-evolution-heading" class="section-heading">Risk Score Evolution</h2>
-<p class="section-description">Temporal risk assessment changes from CIA monitoring</p>
+<h2 id="risk-evolution-heading" class="section-heading" data-i18n="dashboard.risk_score_evolution">Risk Score Evolution</h2>
+<p class="section-description" data-i18n="dashboard.temporal_risk_assessment_changes_from">Temporal risk assessment changes from CIA monitoring</p>
 <div id="risk-evolution-list" class="committee-grid"></div>
 </section>
 
@@ -479,19 +431,19 @@
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="../dashboard/index.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="../dashboard/index_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="../dashboard/index_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="../dashboard/index_no.html" lang="nb" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="../dashboard/index_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="../dashboard/index_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="../dashboard/index_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="../dashboard/index_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="../dashboard/index_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="../dashboard/index_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="../dashboard/index_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="../dashboard/index_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="../dashboard/index_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="../dashboard/index_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="../dashboard/index.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="../dashboard/index.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="../dashboard/index.html?lang=no" lang="nb" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="../dashboard/index.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="../dashboard/index.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="../dashboard/index.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="../dashboard/index.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="../dashboard/index.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="../dashboard/index.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="../dashboard/index.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="../dashboard/index.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="../dashboard/index.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="../dashboard/index.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>

@@ -26,12 +26,10 @@ const ROOT_DIR = path.resolve(__dirname, '..', '..');
 const REPORT_PATH = path.join(ROOT_DIR, 'analysis', 'audits', 'headers-footers-inventory.md');
 
 const LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 const LANGUAGE_NAMES: Record<Language, string> = {
-  en: 'English', sv: 'Svenska', da: 'Dansk', no: 'Norsk', fi: 'Suomi',
-  de: 'Deutsch', fr: 'Français', es: 'Español', nl: 'Nederlands',
-  ar: 'العربية', he: 'עברית', ja: '日本語', ko: '한국어', zh: '中文',
+  en: 'English', sv: 'Svenska',
 };
 
 interface ExtractedLink {

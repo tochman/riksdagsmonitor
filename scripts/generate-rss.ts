@@ -31,7 +31,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.join(__dirname, '..');
 
 /** All supported feed languages. English maps to `rss.xml`; others to `rss_<lang>.xml`. */
-const LANGUAGES: readonly Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+const LANGUAGES: readonly Language[] = ['en', 'sv'];
 
 /** Resolve the on-disk feed path for a language. */
 function feedPath(lang: Language): string {

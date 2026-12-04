@@ -276,8 +276,7 @@ function normaliseLangKey(lang: string | null | undefined): Language {
   if (!lang) return 'en';
   const primary = lang.toString().trim().toLowerCase().split(/[-_]/)[0];
   const SUPPORTED: ReadonlySet<string> = new Set([
-    'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-    'ar', 'he', 'ja', 'ko', 'zh',
+    'en', 'sv',
   ]);
   return (primary && SUPPORTED.has(primary) ? primary : 'en') as Language;
 }

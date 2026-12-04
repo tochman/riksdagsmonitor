@@ -135,10 +135,10 @@ describe('vite-plugin-static-pages', () => {
   });
 
   it('emits every HTML file in a directory page set and creates parent directories', async () => {
-    for (const lang of ['en', 'sv', 'ar', 'he']) {
+    for (const lang of ['en', 'sv']) {
       writePage(rig.projectRoot, `news/2026-04-29-${lang}.html`, pageHtml('../styles.css'));
     }
-    writePage(rig.projectRoot, 'news/index_de.html', pageHtml('../styles.css'));
+    writePage(rig.projectRoot, 'news/index.html', pageHtml('../styles.css'));
 
     const plugin = staticPagesPlugin({
       projectRoot: rig.projectRoot,
@@ -150,11 +150,9 @@ describe('vite-plugin-static-pages', () => {
 
     const files = fs.readdirSync(path.join(rig.distDir, 'news')).sort();
     expect(files).toEqual([
-      '2026-04-29-ar.html',
       '2026-04-29-en.html',
-      '2026-04-29-he.html',
       '2026-04-29-sv.html',
-      'index_de.html',
+      'index.html',
     ]);
   });
 

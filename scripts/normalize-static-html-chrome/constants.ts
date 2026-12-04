@@ -16,7 +16,7 @@ const __dirname = path.dirname(__filename);
 export const ROOT_DIR = path.join(__dirname, '..', '..');
 
 export const LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 export const API_DOCS_URL = 'https://riksdagsmonitor.com/docs/api/index.html';

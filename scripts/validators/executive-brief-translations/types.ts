@@ -14,15 +14,14 @@
  * @license Apache-2.0
  */
 
-/** 13 non-English target languages owned by the `news-translate` workflow. */
+/** Non-English target languages owned by the `news-translate` workflow. */
 export const TRANSLATION_LANGS = [
-  'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
+  'sv',
 ] as const;
 export type TranslationLang = typeof TRANSLATION_LANGS[number];
 
 /** RTL languages requiring a `<!-- dir: rtl -->` marker. */
-export const RTL_LANGS: ReadonlyArray<TranslationLang> = ['ar', 'he'];
+export const RTL_LANGS: ReadonlyArray<TranslationLang> = [];
 
 export interface CheckResult {
   /** Identifier of the check (e.g. `headings`, `tables`, `urls`). */

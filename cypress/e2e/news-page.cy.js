@@ -35,21 +35,9 @@ describe('News Page - Main English Version', () => {
   it('should have language switcher for all 14 languages', () => {
     const languages = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
     
-    // Check that language switcher exists
-    cy.get('body').then(($body) => {
-      const bodyHtml = $body.html();
-      
-      // At least some language links should exist
-      let foundCount = 0;
-      languages.forEach((lang) => {
-        if (bodyHtml.includes(`index_${lang}.html`)) {
-          foundCount++;
-        }
-      });
-      
-      // Expect at least 5 of 13 language links to be present (flexible)
-      // News page might have fewer language links than homepage
-      expect(foundCount).to.be.at.least(5);
+    // One picker offers every language (src/browser/i18n/switcher.ts)
+    languages.forEach((lang) => {
+      cy.get(`select[data-rm-language-select] option[value="${lang}"]`).should('exist');
     });
   });
   
@@ -136,13 +124,13 @@ describe('News Page - All Language Variants', () => {
   languages.forEach((lang) => {
     describe(`${lang.name} (${lang.code.toUpperCase()})`, () => {
       it(`should load ${lang.name} news page`, () => {
-        cy.visit(`/news/index_${lang.code}.html`);
+        cy.visit(`/news/?lang=${lang.code}`);
         cy.get('html').should('have.attr', 'lang');
         cy.get('body').should('be.visible');
       });
       
       it(`should have correct dir attribute for ${lang.name}`, () => {
-        cy.visit(`/news/index_${lang.code}.html`);
+        cy.visit(`/news/?lang=${lang.code}`);
         if (lang.dir === 'rtl') {
           cy.get('html').should('have.attr', 'dir', 'rtl');
         } else {
@@ -156,14 +144,14 @@ describe('News Page - All Language Variants', () => {
       });
       
       it(`should have proper page structure for ${lang.name}`, () => {
-        cy.visit(`/news/index_${lang.code}.html`);
+        cy.visit(`/news/?lang=${lang.code}`);
         cy.get('header').should('exist');
         cy.get('main').should('exist');
         cy.get('footer').should('exist');
       });
       
       it(`should be responsive for ${lang.name}`, () => {
-        cy.visit(`/news/index_${lang.code}.html`);
+        cy.visit(`/news/?lang=${lang.code}`);
         
         // Test mobile
         cy.viewport(375, 667);
@@ -239,19 +227,24 @@ describe('News Page - Navigation', () => {
   
   it('should support language switching on news page', () => {
     cy.visit('/news/');
-    
-    // Try to switch to Swedish version. The canonical chrome renders the
-    // top-of-page lang switcher inside a collapsed <details> dropdown, so
-    // filter to the visible anchor (footer language row, or open dropdown).
-    cy.get('body').then(($body) => {
-      const svLink = $body.find('a[href*="index_sv.html"]');
-      if (svLink.length > 0) {
-        cy.get('a[href*="index_sv.html"]:visible').first().click();
-        cy.url().should('include', 'index_sv.html');
-      } else {
-        cy.log('Swedish language link not found - skipping language switch test');
-      }
-    });
+    cy.get('select[data-rm-language-select]').first().select('sv');
+    cy.url().should('include', 'lang=sv');
+    cy.get('html').should('have.attr', 'lang', 'sv');
+    cy.get('h1').should('contain.text', 'Nyheter');
+  });
+
+  it('shows only articles in the chosen language', () => {
+    cy.visit('/news/index.html?lang=sv');
+    cy.get('.article-card').should('have.length.greaterThan', 0);
+    cy.get('#no-articles').should('not.be.visible');
+  });
+
+  it('shows an empty state for a language without articles', () => {
+    cy.visit('/news/index.html?lang=ja');
+    cy.get('.article-card').should('have.length', 0);
+    cy.get('#no-articles').should('be.visible');
+    cy.get('#no-articles a[href="?lang=en"]').should('exist');
+    cy.get('#no-articles a[href="?lang=sv"]').should('exist');
   });
   
   it('should link to individual news articles', () => {
@@ -296,7 +289,7 @@ describe('News Page - RTL Support', () => {
   
   rtlLanguages.forEach((lang) => {
     it(`should have proper RTL layout for ${lang.name}`, () => {
-      cy.visit(`/news/index_${lang.code}.html`);
+      cy.visit(`/news/?lang=${lang.code}`);
       
       cy.get('html').should('have.attr', 'dir', 'rtl');
       cy.get('body').should('be.visible');

@@ -5,18 +5,19 @@
  *
  * @description
  * Pure, stateless string builder for the `<body>…<header>…</header>` block
- * including skip-link, site navigation, language switcher dropdown,
- * CTA buttons, breadcrumb row, hero banner, and horizontal language bar.
+ * including skip-link, site navigation, a slot for the browser language
+ * picker (filled by src/browser/i18n), CTA buttons, breadcrumb row and
+ * hero banner.
  *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
  */
 
 import { LANGUAGE_META, escapeHtml } from '../../sitemap-html/index.js';
-import { GITHUB_BLOB, LANGUAGES } from '../constants.js';
+import { GITHUB_BLOB } from '../constants.js';
 import { chromeStrings } from '../chrome-i18n.js';
 import type { BreadcrumbItem, ChromeOptions } from './types.js';
-import { depth, fallbackAlternateHref } from './helpers.js';
+import { depth } from './helpers.js';
 
 const RESPONSIVE_BANNER_WIDTHS = [480, 768, 1024, 1536] as const;
 const RESPONSIVE_LOGO_WIDTHS = [48, 96, 180] as const;
@@ -47,7 +48,7 @@ function renderHeroBanner(prefix: string, imagePath: string): string {
 }
 
 /**
- * Build the complete `<body>…<header>…</header>` + hero + language-bar
+ * Build the complete `<body>…<header>…</header>` + hero
  * + breadcrumb + `<main>` opening tag.
  */
 export function buildHeaderHtml(opts: ChromeOptions): string {
@@ -55,24 +56,17 @@ export function buildHeaderHtml(opts: ChromeOptions): string {
   const t = meta.translations;
   const cs = chromeStrings(opts.lang);
   const prefix = depth(opts.canonicalPath);
-  const indexFile = opts.lang === 'en' ? 'index.html' : `index_${opts.lang}.html`;
+  // Home, news, dashboards and politicians are one page each, translated in
+  // the browser; `?lang=` carries a Swedish reader's language there.
+  // Sitemap and political-intelligence keep static English/Swedish pages.
+  const langQuery = opts.lang === 'en' ? '' : `?lang=${opts.lang}`;
+  const indexFile = `index.html${langQuery}`;
   const sitemapFile = opts.lang === 'en' ? 'sitemap.html' : `sitemap_${opts.lang}.html`;
   const piFile = opts.lang === 'en' ? 'political-intelligence.html' : `political-intelligence_${opts.lang}.html`;
-  const politiciansFile = opts.lang === 'en' ? 'politician-dashboard.html' : `politician-dashboard_${opts.lang}.html`;
-  const newsFile = opts.lang === 'en' ? 'news/index.html' : `news/index_${opts.lang}.html`;
-  const dashboardFile = opts.lang === 'en' ? 'dashboard/index.html' : `dashboard/index_${opts.lang}.html`;
+  const politiciansFile = `politician-dashboard.html${langQuery}`;
+  const newsFile = `news/index.html${langQuery}`;
+  const dashboardFile = `dashboard/index.html${langQuery}`;
   const apiDocsHref = 'https://riksdagsmonitor.com/docs/api/index.html';
-
-  const altBase = opts.defaultAlternateBase ?? 'index.html';
-
-  const languageSwitcher = LANGUAGES
-    .filter((l) => l !== opts.lang)
-    .map((l) => {
-      const lm = LANGUAGE_META[l];
-      const href = opts.hreflangAlternates?.[l] ?? fallbackAlternateHref(l, altBase);
-      return `          <a href="${prefix}${href}" lang="${lm.hreflang}" title="${escapeHtml(lm.nativeName)}" role="menuitem"><span aria-hidden="true">${lm.flag}</span> ${lm.nativeName}</a>`;
-    })
-    .join('\n');
 
   const tagline = cs.headerTagline;
   const heroBannerImage = opts.heroBannerImage ?? 'images/riksdagsmonitor-banner.webp';
@@ -89,18 +83,6 @@ export function buildHeaderHtml(opts: ChromeOptions): string {
         return `            <li aria-current="page">${escapeHtml(item.label)}</li>`;
       }
       return `            <li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`;
-    })
-    .join('\n');
-
-  const horizontalLangBar = LANGUAGES
-    .map((l) => {
-      const lm = LANGUAGE_META[l];
-      const isCurrent = l === opts.lang;
-      if (isCurrent) {
-        return `      <span class="lang-link active" lang="${lm.hreflang}" title="${escapeHtml(lm.nativeName)}" aria-current="page"><span aria-hidden="true">${lm.flag}</span> ${escapeHtml(lm.nativeName)}</span>`;
-      }
-      const href = `${prefix}${opts.hreflangAlternates?.[l] ?? fallbackAlternateHref(l, altBase)}`;
-      return `      <a href="${href}" class="lang-link" hreflang="${lm.hreflang}" lang="${lm.hreflang}" title="${escapeHtml(lm.nativeName)}"><span aria-hidden="true">${lm.flag}</span> ${escapeHtml(lm.nativeName)}</a>`;
     })
     .join('\n');
 
@@ -125,16 +107,9 @@ export function buildHeaderHtml(opts: ChromeOptions): string {
           <a href="${prefix}${sitemapFile}">${escapeHtml(t.siteMap)}</a>
           <a href="${apiDocsHref}">${escapeHtml(t.apiDocs)}</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="${escapeHtml(cs.switchLanguage)}">
-            <span aria-hidden="true">${meta.flag}</span>
-            <span class="rm-lang-current-label">${escapeHtml(meta.nativeName)}</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-${languageSwitcher}
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot>
+          <span class="rm-lang-picker-current" aria-hidden="true">${meta.flag} ${escapeHtml(meta.nativeName)}</span>
+        </div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="${prefix}${piFile}"
            title="${escapeHtml(cs.politicalIntelligenceTitle)}"
@@ -179,10 +154,7 @@ ${breadcrumbLis}
     </header>${(opts.heroBanner ?? true) ? `
     <div class="hero-banner" aria-hidden="true">
       ${renderHeroBanner(prefix, heroBannerImage)}
-    </div>` : ''}${(opts.languageBar ?? true) ? `
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="${escapeHtml(cs.thisPageInOtherLanguages)}">
-${horizontalLangBar}
-    </nav>` : ''}
+    </div>` : ''}
 ${opts.breadcrumbHtml ?? ''}
     <main id="main" class="rm-article-main" tabindex="-1">`;
 }

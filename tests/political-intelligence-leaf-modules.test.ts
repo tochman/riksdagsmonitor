@@ -33,7 +33,7 @@ import {
 import type { Language } from '../scripts/types/language.js';
 
 const ALL_LANGS: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 // ---------------------------------------------------------------------------

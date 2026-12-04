@@ -106,26 +106,14 @@ export default defineConfig({
     // Code splitting configuration
     rollupOptions: {
       input: {
-        // Main language homepages
+        // Home, politician and dashboard pages exist once, in English, and
+        // are translated in the browser (src/browser/i18n).
         main: './index.html',
-        ar: './index_ar.html',
-        da: './index_da.html',
-        de: './index_de.html',
-        es: './index_es.html',
-        fi: './index_fi.html',
-        fr: './index_fr.html',
-        he: './index_he.html',
-        ja: './index_ja.html',
-        ko: './index_ko.html',
-        nl: './index_nl.html',
-        no: './index_no.html',
-        sv: './index_sv.html',
-        zh: './index_zh.html',
-        // Sitemaps, political-intelligence, news/index_* and the
-        // ~3 500 news/* article pages are emitted by the
+        // Sitemaps, political-intelligence, the news list and the
+        // news/* article pages are emitted by the
         // `static-pages-emit` plugin (see scripts/vite-plugin-
-        // static-pages.js). They are pure static HTML with no
-        // module scripts; routing them through Rollup just to
+        // static-pages.js). They are static HTML whose only module
+        // script is i18n-entry (below); routing them through Rollup just to
         // rewrite a single `styles.css` href bloated the module
         // graph to 4 250+ entries and OOM'd the `rendering chunks`
         // phase at the default ~4 GB Node heap (release run
@@ -134,34 +122,17 @@ export default defineConfig({
         // O(largest-page) memory.
         // Additional pages
         'politician-dashboard': './politician-dashboard.html',
-        'politician-dashboard_sv': './politician-dashboard_sv.html',
-        'politician-dashboard_da': './politician-dashboard_da.html',
-        'politician-dashboard_no': './politician-dashboard_no.html',
-        'politician-dashboard_fi': './politician-dashboard_fi.html',
-        'politician-dashboard_de': './politician-dashboard_de.html',
-        'politician-dashboard_fr': './politician-dashboard_fr.html',
-        'politician-dashboard_es': './politician-dashboard_es.html',
-        'politician-dashboard_nl': './politician-dashboard_nl.html',
-        'politician-dashboard_ar': './politician-dashboard_ar.html',
-        'politician-dashboard_he': './politician-dashboard_he.html',
-        'politician-dashboard_ja': './politician-dashboard_ja.html',
-        'politician-dashboard_ko': './politician-dashboard_ko.html',
-        'politician-dashboard_zh': './politician-dashboard_zh.html',
         // Dashboard pages (real <script type="module"> entries)
         'dashboard/index': './dashboard/index.html',
-        'dashboard/index_sv': './dashboard/index_sv.html',
-        'dashboard/index_da': './dashboard/index_da.html',
-        'dashboard/index_no': './dashboard/index_no.html',
-        'dashboard/index_fi': './dashboard/index_fi.html',
-        'dashboard/index_de': './dashboard/index_de.html',
-        'dashboard/index_fr': './dashboard/index_fr.html',
-        'dashboard/index_es': './dashboard/index_es.html',
-        'dashboard/index_nl': './dashboard/index_nl.html',
-        'dashboard/index_ar': './dashboard/index_ar.html',
-        'dashboard/index_he': './dashboard/index_he.html',
-        'dashboard/index_ja': './dashboard/index_ja.html',
-        'dashboard/index_ko': './dashboard/index_ko.html',
-        'dashboard/index_zh': './dashboard/index_zh.html',
+        // Translation layer + language picker for the news list and the
+        // static article pages (emitted by static-pages-emit, which rewrites
+        // their /src/browser/i18n-entry.ts tag to this chunk).
+        'i18n-entry': './src/browser/i18n-entry.ts',
+        // CIA hub bundle. Only dashboard/index.html loads it now that the
+        // per-language copies are gone; an explicit entry keeps the
+        // `assets/js/cia-entry-<hash>.js` name the deploy checks expect
+        // instead of folding it into the page chunk.
+        'cia-entry': './src/browser/cia-entry.ts',
       },
       output: {
         // Manual chunk splitting for optimal loading

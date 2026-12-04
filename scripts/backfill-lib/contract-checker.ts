@@ -36,9 +36,7 @@
  */
 
 /** Language code as used in the `news/*-$LANG.html` filename suffix. */
-export type LangCode =
-  | 'en' | 'sv' | 'da' | 'no' | 'nb' | 'fi' | 'de' | 'fr' | 'es' | 'nl'
-  | 'ar' | 'he' | 'ja' | 'ko' | 'zh';
+export type LangCode = 'en' | 'sv';
 
 /** Per-language character-count window (visual SERP width). */
 export interface LangWindow {
@@ -76,19 +74,6 @@ const CJK_WINDOW: LangWindow = {
 export const LANG_WINDOWS: Record<LangCode, LangWindow> = {
   en: LATIN_WINDOW,
   sv: LATIN_WINDOW,
-  da: LATIN_WINDOW,
-  no: LATIN_WINDOW,
-  nb: LATIN_WINDOW,
-  fi: LATIN_WINDOW,
-  de: LATIN_WINDOW,
-  fr: LATIN_WINDOW,
-  es: LATIN_WINDOW,
-  nl: LATIN_WINDOW,
-  ar: RTL_WINDOW,
-  he: RTL_WINDOW,
-  ja: CJK_WINDOW,
-  ko: CJK_WINDOW,
-  zh: CJK_WINDOW,
 };
 
 /** Visual-width counter. CJK glyphs count as 1 glyph here; the windows in

@@ -46,7 +46,7 @@ const METHODOLOGIES_DIR = path.join(ANALYSIS_DIR, 'methodologies');
 const TEMPLATES_DIR = path.join(ANALYSIS_DIR, 'templates');
 
 const LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 /** Map a `Language` file-suffix code to its BCP-47 hreflang code. */
@@ -167,7 +167,7 @@ export function generatePoliticalIntelligenceHtml(lang: Language): string {
     name: 'Riksdagsmonitor',
     url: BASE_URL,
     description: 'Swedish Parliament Intelligence Platform - Real-time monitoring, coalition predictions, and comprehensive political analysis',
-    inLanguage: ['en', 'sv', 'da', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'],
+    inLanguage: ['en', 'sv'],
     publisher: { '@type': 'Organization', name: 'Hack23 AB', url: 'https://www.hack23.com' },
   };
 

@@ -28,60 +28,50 @@ import {
 import { extractLocalizedBriefSeo } from '../scripts/render-lib/aggregator/seo/localized-brief.js';
 
 describe('LANG_DESCRIPTION_WINDOWS — contract parity (seo-metadata-contract.md §4)', () => {
-  it('declares the 9 Latin LTR languages with 140-200 windows', () => {
-    for (const code of ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl']) {
+  it('declares the Latin LTR build languages (en, sv) with 140-200 windows', () => {
+    for (const code of ['en', 'sv']) {
       expect(LANG_DESCRIPTION_WINDOWS[code]).toEqual({ softMin: 140, hardMax: 200 });
     }
   });
 
-  it('declares the 2 RTL languages (ar, he) with 120-170 windows', () => {
-    expect(LANG_DESCRIPTION_WINDOWS.ar).toEqual({ softMin: 120, hardMax: 170 });
-    expect(LANG_DESCRIPTION_WINDOWS.he).toEqual({ softMin: 120, hardMax: 170 });
-  });
-
-  it('declares the 3 CJK languages (ja, ko, zh) with 70-120 windows', () => {
-    expect(LANG_DESCRIPTION_WINDOWS.ja).toEqual({ softMin: 70, hardMax: 120 });
-    expect(LANG_DESCRIPTION_WINDOWS.ko).toEqual({ softMin: 70, hardMax: 120 });
-    expect(LANG_DESCRIPTION_WINDOWS.zh).toEqual({ softMin: 70, hardMax: 120 });
-  });
-
-  it('declares exactly 14 languages (the supported set)', () => {
-    expect(Object.keys(LANG_DESCRIPTION_WINDOWS).length).toBe(14);
+  it('declares exactly 2 languages (the EN/SV build set)', () => {
+    expect(Object.keys(LANG_DESCRIPTION_WINDOWS).sort()).toEqual(['en', 'sv']);
   });
 });
 
 describe('descriptionWindowForLanguage', () => {
   it('returns the canonical window for known languages', () => {
-    expect(descriptionWindowForLanguage('de')).toEqual({ softMin: 140, hardMax: 200 });
-    expect(descriptionWindowForLanguage('ar')).toEqual({ softMin: 120, hardMax: 170 });
-    expect(descriptionWindowForLanguage('ja')).toEqual({ softMin: 70, hardMax: 120 });
+    expect(descriptionWindowForLanguage('en')).toEqual({ softMin: 140, hardMax: 200 });
+    expect(descriptionWindowForLanguage('sv')).toEqual({ softMin: 140, hardMax: 200 });
   });
 
   it('falls back to the EN window for unknown languages', () => {
     expect(descriptionWindowForLanguage('xx')).toEqual({ softMin: 140, hardMax: 200 });
+    // Languages that are no longer built fall back to the EN window too.
+    expect(descriptionWindowForLanguage('ja')).toEqual({ softMin: 140, hardMax: 200 });
+    expect(descriptionWindowForLanguage('ar')).toEqual({ softMin: 140, hardMax: 200 });
     expect(descriptionWindowForLanguage(null)).toEqual({ softMin: 140, hardMax: 200 });
     expect(descriptionWindowForLanguage(undefined)).toEqual({ softMin: 140, hardMax: 200 });
     expect(descriptionWindowForLanguage('')).toEqual({ softMin: 140, hardMax: 200 });
   });
 
   it('is case-insensitive — upper / mixed-case BCP-47 codes resolve to the canonical window', () => {
-    // Browsers, RSS feeds and CMSes routinely emit `JA`, `ZH-CN`, `Ar`,
+    // Browsers, RSS feeds and CMSes routinely emit `SV`, `EN-GB`, `Sv`,
     // etc. Verify the lookup is robust to common casing variants and to
     // stray whitespace (the function trims/lowercases its input).
-    expect(descriptionWindowForLanguage('JA')).toEqual({ softMin: 70, hardMax: 120 });
-    expect(descriptionWindowForLanguage('Ar')).toEqual({ softMin: 120, hardMax: 170 });
-    expect(descriptionWindowForLanguage('  de  ')).toEqual({ softMin: 140, hardMax: 200 });
-    expect(descriptionWindowForLanguage('ZH')).toEqual({ softMin: 70, hardMax: 120 });
+    expect(descriptionWindowForLanguage('SV')).toEqual(LANG_DESCRIPTION_WINDOWS.sv);
+    expect(descriptionWindowForLanguage('Sv')).toEqual(LANG_DESCRIPTION_WINDOWS.sv);
+    expect(descriptionWindowForLanguage('  en  ')).toEqual(LANG_DESCRIPTION_WINDOWS.en);
+    expect(descriptionWindowForLanguage('EN')).toEqual(LANG_DESCRIPTION_WINDOWS.en);
   });
 
-  it('handles BCP-47 region subtags (zh-CN, zh-TW, nb-NO, …) by collapsing to the primary subtag', () => {
+  it('handles BCP-47 region subtags (sv-SE, en-US, …) by collapsing to the primary subtag', () => {
     // Static-pages and PI hub may pass full BCP-47 locale strings; the
     // description-window lookup should accept them by extracting the
     // primary language subtag.
-    expect(descriptionWindowForLanguage('zh-CN')).toEqual({ softMin: 70, hardMax: 120 });
-    expect(descriptionWindowForLanguage('zh-TW')).toEqual({ softMin: 70, hardMax: 120 });
-    expect(descriptionWindowForLanguage('nb-NO')).toEqual({ softMin: 140, hardMax: 200 });
-    expect(descriptionWindowForLanguage('ar-SA')).toEqual({ softMin: 120, hardMax: 170 });
+    expect(descriptionWindowForLanguage('sv-SE')).toBe(LANG_DESCRIPTION_WINDOWS.sv);
+    expect(descriptionWindowForLanguage('sv_FI')).toBe(LANG_DESCRIPTION_WINDOWS.sv);
+    expect(descriptionWindowForLanguage('en-US')).toBe(LANG_DESCRIPTION_WINDOWS.en);
   });
 });
 
@@ -95,8 +85,7 @@ describe('Aggregator barrel — W2 description-window API is re-exported', () =>
     const barrel = await import('../scripts/render-lib/aggregator/index.js');
     expect(typeof barrel.descriptionWindowForLanguage).toBe('function');
     expect(barrel.LANG_DESCRIPTION_WINDOWS).toBeDefined();
-    expect(barrel.descriptionWindowForLanguage('ja')).toEqual({ softMin: 70, hardMax: 120 });
-    expect(barrel.descriptionWindowForLanguage('ar')).toEqual({ softMin: 120, hardMax: 170 });
+    expect(barrel.descriptionWindowForLanguage('sv')).toEqual({ softMin: 140, hardMax: 200 });
     expect(barrel.descriptionWindowForLanguage('en')).toEqual({ softMin: 140, hardMax: 200 });
     // Reference equality: the barrel re-export shares the same object
     // identity as the leaf module — no accidental copy-then-export.
@@ -105,32 +94,6 @@ describe('Aggregator barrel — W2 description-window API is re-exported', () =>
 });
 
 describe('truncateToSentenceBoundary — per-language window propagation', () => {
-  // ~200-char CJK string composed of two sentences. The Japanese full
-  // stop `。` is the sentence terminator and the function should respect
-  // it within the CJK 70-120 window.
-  const JA_LONG = '日本のスウェーデン議会監視は政治情報の透明性を高める重要なプラットフォームです。'
-    + '14言語で議会データを公開し、市民が国会議員の活動を追跡できるようにしています。'
-    + '選挙予測も含まれます。';
-
-  it('truncates a CJK description within the 70-120 char window', () => {
-    const { softMin, hardMax } = descriptionWindowForLanguage('ja');
-    const out = truncateToSentenceBoundary(JA_LONG, softMin, hardMax);
-    expect(out.length).toBeLessThanOrEqual(120);
-    // Must end on a `。` (no mid-glyph cut, no trailing ellipsis on a
-    // clean sentence boundary).
-    expect(out.endsWith('。')).toBe(true);
-    expect(out).not.toMatch(/…$/);
-  });
-
-  it('truncates an RTL (Arabic) description within the 120-170 char window', () => {
-    const ARABIC = 'مراقبة البرلمان السويدي هي منصة استخبارات سياسية مفتوحة. '
-      + 'تنشر بيانات البرلمان بأربعة عشر لغة لتمكين المواطنين من تتبع نشاط النواب. '
-      + 'وتشمل أيضًا توقعات الانتخابات والتحليل العميق.';
-    const { softMin, hardMax } = descriptionWindowForLanguage('ar');
-    const out = truncateToSentenceBoundary(ARABIC, softMin, hardMax);
-    expect(out.length).toBeLessThanOrEqual(170);
-  });
-
   it('truncates a Latin LTR description within the 140-200 char window (unchanged)', () => {
     // First sentence ~165 chars, second sentence pushes past 200 — the
     // truncator should snap to the first sentence boundary.
@@ -162,18 +125,6 @@ title: テスト
 詳細は省略。
 `;
 
-  it('honors the CJK 70-120 window when lang="ja"', () => {
-    const seo = extractLocalizedBriefSeo({
-      briefMarkdown: JA_BRIEF,
-      subfolder: 'weekly-review',
-      lang: 'ja',
-    });
-    expect(seo.description).not.toBeNull();
-    expect(seo.description!.length).toBeLessThanOrEqual(120);
-    // First Japanese sentence ends on `。` — should be preserved.
-    expect(seo.description!.endsWith('。')).toBe(true);
-  });
-
   it('falls back to the EN 140-200 window when lang is omitted (back-compat)', () => {
     const seo = extractLocalizedBriefSeo({
       briefMarkdown: JA_BRIEF,
@@ -187,33 +138,17 @@ title: テスト
     expect(seo.description!.length).toBeLessThanOrEqual(200);
   });
 
-  it('honors the RTL 120-170 window when lang="ar"', () => {
-    const AR_BRIEF = `# عنوان
+  it('honors the Latin LTR 140-200 window when lang="sv" (unchanged behaviour)', () => {
+    const SV_BRIEF = `# Titel
 
 ## 🎯 BLUF
 
-مراقبة البرلمان السويدي هي منصة استخبارات سياسية مفتوحة. تنشر بيانات البرلمان بأربعة عشر لغة لتمكين المواطنين من تتبع نشاط النواب. وتشمل أيضًا توقعات الانتخابات والتحليل العميق للأحزاب الثمانية.
+Regeringen lägger fram åtta propositioner som reformerar elsystemet, fördelar intäkter från vindkraft, inför betald polisutbildning, stärker skyddet mot digitala bedrägerier och inrättar en ny tillståndsmyndighet för miljöfrågor. Spänningar inom koalitionen följer.
 `;
     const seo = extractLocalizedBriefSeo({
-      briefMarkdown: AR_BRIEF,
-      subfolder: 'weekly-review',
-      lang: 'ar',
-    });
-    expect(seo.description).not.toBeNull();
-    expect(seo.description!.length).toBeLessThanOrEqual(170);
-  });
-
-  it('honors the Latin LTR 140-200 window when lang="de" (unchanged behaviour)', () => {
-    const DE_BRIEF = `# Titel
-
-## 🎯 BLUF
-
-Die schwedische Regierung legt acht Vorschläge vor, die das Stromsystem reformieren, Windkraft-Einnahmen aufteilen, bezahlte Polizeiausbildung einführen, digitalen Betrugsschutz stärken und eine neue Umweltgenehmigungsbehörde schaffen. Koalitionsspannungen folgen.
-`;
-    const seo = extractLocalizedBriefSeo({
-      briefMarkdown: DE_BRIEF,
+      briefMarkdown: SV_BRIEF,
       subfolder: 'propositions',
-      lang: 'de',
+      lang: 'sv',
     });
     expect(seo.description).not.toBeNull();
     expect(seo.description!.length).toBeLessThanOrEqual(200);

@@ -51,7 +51,7 @@ describe('rss/hreflang.ts — hreflangCode', () => {
     expect(hreflangCode('no')).toBe('nb');
   });
 
-  it.each(['en', 'sv', 'de', 'ja', 'zh'])('passes %s through unchanged', (code) => {
+  it.each(['en', 'sv'])('passes %s through unchanged', (code) => {
     expect(hreflangCode(code)).toBe(code);
   });
 });

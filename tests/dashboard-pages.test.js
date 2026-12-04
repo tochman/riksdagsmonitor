@@ -1,17 +1,16 @@
 /**
  * Vitest unit tests — Specialised dashboard pages (PR #2349)
  *
- * Each of the 9 dashboards lives at /dashboards/<slug>{,_<lang>}.html for
- * 14 languages (126 pages total). This test suite asserts the structural,
+ * Each of the 9 dashboards lives once at /dashboards/<slug>.html and is
+ * translated in the browser into 14 languages. This suite asserts the structural,
  * SEO and accessibility contract of every generated page without requiring
  * a browser.
  *
  * What it covers, per page:
  *   - File exists and has plausible size (> 8 KB, < 80 KB)
- *   - <html lang> matches the language suffix (en/sv/da/nb/fi/de/fr/es/nl/ar/he/ja/ko/zh)
- *   - RTL pages (ar, he) carry dir="rtl"
- *   - Canonical URL points at the correct slug + language
- *   - hreflang chain has all 14 languages + x-default and uses "nb" for Norwegian
+ *   - <html lang="en" dir="ltr"> (the head script switches it in the browser)
+ *   - Canonical URL points at the correct slug
+ *   - hreflang chain has all 14 `?lang=` variants + x-default ("nb" for Norwegian)
  *   - Open Graph + Twitter Card meta tags present
  *   - JSON-LD @graph parses and contains a BreadcrumbList
  *   - Dashboard container ID (e.g. #party-dashboard) is present
@@ -21,7 +20,7 @@
  *   - No double-escaped HTML entities (&amp;amp;, &amp;lt; …) — regression
  *     guard for the build-script bug fixed in this commit
  *
- * Plus index.html / index_<lang>.html hub guards:
+ * Plus index.html hub guards:
  *   - #political-intelligence-dashboards section exists
  *   - Hub links to every dashboard slug in the matching language
  *
@@ -45,22 +44,14 @@ const DASHBOARDS = [
   { slug: 'risk',               id: 'risk-dashboard' },
 ];
 
-// langSuffix → BCP-47 hreflang code (Norwegian uses 'nb' per repo i18n convention)
+// Each dashboard exists once, in English; the browser translates it into
+// 14 languages (src/browser/i18n). Language variants are `?lang=` URLs.
 const LANGUAGES = [
-  { suffix: '',     hreflang: 'en', dir: 'ltr' },
-  { suffix: '_sv',  hreflang: 'sv', dir: 'ltr' },
-  { suffix: '_da',  hreflang: 'da', dir: 'ltr' },
-  { suffix: '_no',  hreflang: 'nb', dir: 'ltr' },
-  { suffix: '_fi',  hreflang: 'fi', dir: 'ltr' },
-  { suffix: '_de',  hreflang: 'de', dir: 'ltr' },
-  { suffix: '_fr',  hreflang: 'fr', dir: 'ltr' },
-  { suffix: '_es',  hreflang: 'es', dir: 'ltr' },
-  { suffix: '_nl',  hreflang: 'nl', dir: 'ltr' },
-  { suffix: '_ar',  hreflang: 'ar', dir: 'rtl' },
-  { suffix: '_he',  hreflang: 'he', dir: 'rtl' },
-  { suffix: '_ja',  hreflang: 'ja', dir: 'ltr' },
-  { suffix: '_ko',  hreflang: 'ko', dir: 'ltr' },
-  { suffix: '_zh',  hreflang: 'zh', dir: 'ltr' },
+  { suffix: '', hreflang: 'en', dir: 'ltr' },
+];
+const UI_LANGUAGES = [
+  ['en', 'en'], ['sv', 'sv'], ['da', 'da'], ['no', 'nb'], ['fi', 'fi'], ['de', 'de'], ['fr', 'fr'],
+  ['es', 'es'], ['nl', 'nl'], ['ar', 'ar'], ['he', 'he'], ['ja', 'ja'], ['ko', 'ko'], ['zh', 'zh'],
 ];
 
 const ROOT = process.cwd();
@@ -105,20 +96,22 @@ describe('Specialised dashboard pages — structural contract', () => {
         expect(html).toContain(`<link rel="canonical" href="${expectedCanonical}">`);
       });
 
-      it('hreflang chain has all 14 langs + x-default with "nb" for Norwegian', () => {
+      it('hreflang chain has all 14 languages as ?lang= links + x-default', () => {
         html ||= readPage(filename);
-        for (const lang of LANGUAGES) {
-          const expectedUrl =
-            `https://riksdagsmonitor.com/dashboards/${slug}${lang.suffix}.html`;
-          expect(html).toContain(
-            `<link rel="alternate" hreflang="${lang.hreflang}" href="${expectedUrl}">`,
-          );
+        const base = `https://riksdagsmonitor.com/dashboards/${slug}.html`;
+        for (const [code, tag] of UI_LANGUAGES) {
+          const href = code === 'en' ? base : `${base}?lang=${code}`;
+          expect(html).toContain(`<link rel="alternate" hreflang="${tag}" href="${href}">`);
         }
-        expect(html).toContain(
-          `<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/${slug}.html">`,
-        );
+        expect(html).toContain(`<link rel="alternate" hreflang="x-default" href="${base}">`);
         // Regression guard: never emit hreflang="no" — must be BCP-47 "nb"
         expect(html).not.toMatch(/hreflang="no"/);
+      });
+
+      it('carries the language head script and i18n keys', () => {
+        html ||= readPage(filename);
+        expect(html).toContain('<script data-rm-i18n-head>');
+        expect(html).toMatch(/data-i18n(-html)?="dashboards\./);
       });
 
       it('Open Graph + Twitter Card meta present', () => {
@@ -205,20 +198,9 @@ describe('Specialised dashboard pages — structural contract', () => {
 });
 
 // ---------------------------------------------------------------------------
-// W5 regression — non-EN dashboard hubs must not include the English topic
-// seed terms in <meta keywords> and JSON-LD Dataset.keywords.
-//
-// Pre-W5-fix, every dashboard's English `keywords_en` string (e.g.
-// "election cycle, Swedish elections, performance timeline, decision
-// effectiveness, risk forecasting" for the election-cycle dashboard) was
-// concatenated onto every non-EN page's keyword set. That polluted CJK /
-// RTL / Latin-non-EN dashboards with raw English seo terms.
-//
-// After the W5 fix the EN page keeps the topic seed (it is the
-// source-of-truth keyword surface) but the 13 non-EN pages must not
-// contain any of the EN topic seed terms. We pick the longest, most
-// distinctive English fragments from each dashboard so a false negative
-// is statistically impossible.
+// W5 — English topic seed terms per dashboard. The (only) English page must
+// keep them in <meta keywords>; the per-language copies they were once
+// stripped from no longer exist.
 // ---------------------------------------------------------------------------
 const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   // election-cycle
@@ -259,58 +241,6 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['risk', 'parliamentary risk analytics'],
 ];
 
-// Non-EN language suffixes only — EN keeps its topic seed intentionally.
-const NON_EN_LANGUAGES = LANGUAGES.filter((l) => l.suffix !== '');
-
-describe('W5 — dashboard hubs do not leak English topic keywords into non-EN pages', () => {
-  describe.each(DASHBOARDS)('$slug', ({ slug }) => {
-    describe.each(NON_EN_LANGUAGES)('$hreflang variant', ({ suffix }) => {
-      const filename = `dashboards/${slug}${suffix}.html`;
-      let html;
-
-      it('loads', () => {
-        html = readPage(filename);
-        expect(html.length).toBeGreaterThan(8 * 1024);
-      });
-
-      it('<meta name="keywords"> contains no English topic seed fragments for this dashboard', () => {
-        const match = html.match(/<meta\s+name="keywords"\s+content="([^"]+)"/i);
-        expect(match, `${filename} missing <meta keywords>`).not.toBeNull();
-        const kw = match[1];
-        const expectedLeaks = W5_EN_TOPIC_LEAK_FRAGMENTS
-          .filter(([dashSlug]) => dashSlug === slug)
-          .map(([, fragment]) => fragment);
-        for (const fragment of expectedLeaks) {
-          expect(
-            kw.toLowerCase(),
-            `${filename} <meta keywords> still contains English topic seed "${fragment}": ${kw}`,
-          ).not.toContain(fragment.toLowerCase());
-        }
-      });
-
-      it('JSON-LD Dataset.keywords contains no English topic seed fragments for this dashboard', () => {
-        // The dashboard JSON-LD graph embeds a Dataset node whose
-        // `keywords` string is built from the same source as the
-        // <meta keywords> tag; assert it is also free of the EN seed.
-        const datasetKwMatch = html.match(/"@type"\s*:\s*"Dataset"[\s\S]*?"keywords"\s*:\s*"([^"]+)"/);
-        // Some dashboards may not embed a Dataset node — skip gracefully
-        // (the structural test above already enforced the @graph contract).
-        if (!datasetKwMatch) return;
-        const datasetKw = datasetKwMatch[1].toLowerCase();
-        const expectedLeaks = W5_EN_TOPIC_LEAK_FRAGMENTS
-          .filter(([dashSlug]) => dashSlug === slug)
-          .map(([, fragment]) => fragment);
-        for (const fragment of expectedLeaks) {
-          expect(
-            datasetKw,
-            `${filename} Dataset.keywords still contains English topic seed "${fragment}": ${datasetKwMatch[1]}`,
-          ).not.toContain(fragment.toLowerCase());
-        }
-      });
-    });
-  });
-});
-
 // ---------------------------------------------------------------------------
 // W5 EN sanity guard — the English dashboard page MUST keep its topic
 // seed (the W5 fix is non-EN-only; over-correction would regress EN SEO).
@@ -337,7 +267,7 @@ describe('W5 — EN dashboard pages preserve their English topic seed (no over-c
   });
 });
 
-describe('index*.html hub — political-intelligence-dashboards section', () => {
+describe('index.html hub — political-intelligence-dashboards section', () => {
   describe.each(LANGUAGES)('$hreflang variant', ({ suffix }) => {
     const filename = suffix === '' ? 'index.html' : `index${suffix}.html`;
     let html;

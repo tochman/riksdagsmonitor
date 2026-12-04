@@ -20,8 +20,8 @@ export interface FaqItem {
 export function renderAiNewsroomSection(lang: LanguageConfig): string {
   return `  <section class="ai-newsroom-section" aria-labelledby="ai-newsroom-heading">
     <div class="container">
-      <h2 id="ai-newsroom-heading"><span aria-hidden="true">🤖</span> ${escapeHtml(lang.aiNewsroomTitle)}</h2>
-      <p>${escapeHtml(lang.aiNewsroomText)}</p>
+      <h2 id="ai-newsroom-heading"><span aria-hidden="true">🤖</span> <span data-i18n="news.aiNewsroomTitle">${escapeHtml(lang.aiNewsroomTitle)}</span></h2>
+      <p data-i18n="news.aiNewsroomText">${escapeHtml(lang.aiNewsroomText)}</p>
     </div>
   </section>`;
 }

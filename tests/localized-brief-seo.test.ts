@@ -238,22 +238,6 @@ describe('extractLocalizedBriefSeo', () => {
     expect(out.title).toBe('2026年5月先行予測：スウェーデンの選挙前立法クライマックス');
   });
 
-  it('accepts concise but valid Chinese headlines that are shorter than the Latin minimum', () => {
-    const out = extractLocalizedBriefSeo({
-      briefMarkdown: [
-        '# 社会民主党挑战政府反腐过度立法',
-        '',
-        '## 🎯 核心结论',
-        '',
-        '社会民主党提交委员会动议 HD024099，挑战政府的反腐旗舰提案并将公务员刑事问责推向选前政治中心。',
-      ].join('\n'),
-      subfolder: 'motions',
-      lang: 'zh',
-    });
-    expect(out.title).toBe('社会民主党挑战政府反腐过度立法');
-    expect(out.description).toContain('HD024099');
-  });
-
   it('falls back to first prose paragraph when no BLUF heading is present', () => {
     const out = extractLocalizedBriefSeo({
       briefMarkdown: noBlufBrief,
@@ -328,12 +312,6 @@ describe('extractLocalizedBriefSeo', () => {
   it('strips new decision-analysis prefix forms from H1 titles', () => {
     const prefixes = [
       { lang: 'sv', prefix: 'Beslutsunderlag', topic: 'försvarsutgifter' },
-      { lang: 'de', prefix: 'Entscheidungsunterlage', topic: 'Verteidigungshaushalt' },
-      { lang: 'fr', prefix: "Note d'analyse décisionnelle", topic: 'budget de la défense' },
-      { lang: 'es', prefix: 'Nota de análisis decisional', topic: 'defensa' },
-      { lang: 'ja', prefix: '意思決定分析', topic: '防衛予算の増額' },
-      { lang: 'ko', prefix: '의사결정 분석', topic: '국방 예산 증액' },
-      { lang: 'zh', prefix: '决策分析简报', topic: '国防预算增加' },
     ];
     for (const { lang, prefix, topic } of prefixes) {
       const brief = [

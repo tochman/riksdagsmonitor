@@ -8,8 +8,10 @@
  */
 
 import { escapeHtml } from '../../html-utils.js';
-import { LANGUAGES } from '../constants.js';
 import type { LanguageConfig } from '../types.js';
+
+/** Articles are published in English and Swedish. */
+const CONTENT_LANGUAGE_COUNT = 2;
 
 /** Render the news-index page heading. */
 export function renderHero(
@@ -19,20 +21,20 @@ export function renderHero(
   latestDate: string,
 ): string {
   return `    <header class="news-page-heading">
-      <p class="news-kicker">${escapeHtml(metricLabels.pipeline)}</p>
-      <h1>${escapeHtml(lang.title)}</h1>
-      <p class="news-page-subtitle">${escapeHtml(lang.subtitle)}</p>
+      <p class="news-kicker" data-i18n="news.heroMetrics.pipeline">${escapeHtml(metricLabels.pipeline)}</p>
+      <h1 data-i18n="news.title">${escapeHtml(lang.title)}</h1>
+      <p class="news-page-subtitle" data-i18n="news.subtitle">${escapeHtml(lang.subtitle)}</p>
       <dl class="news-hero-metrics" aria-label="${escapeHtml(lang.title)} statistics">
         <div>
-          <dt>${escapeHtml(metricLabels.articles)}</dt>
-          <dd>${articleCount.toLocaleString(lang.code)}</dd>
+          <dt data-i18n="news.heroMetrics.articles">${escapeHtml(metricLabels.articles)}</dt>
+          <dd id="news-metric-articles">${articleCount.toLocaleString(lang.code)}</dd>
         </div>
         <div>
-          <dt>${escapeHtml(metricLabels.languages)}</dt>
-          <dd>${Object.keys(LANGUAGES).length}</dd>
+          <dt data-i18n="news.heroMetrics.languages">${escapeHtml(metricLabels.languages)}</dt>
+          <dd>${CONTENT_LANGUAGE_COUNT}</dd>
         </div>
         <div>
-          <dt>${escapeHtml(metricLabels.latest)}</dt>
+          <dt data-i18n="news.heroMetrics.latest">${escapeHtml(metricLabels.latest)}</dt>
           <dd><time datetime="${latestDate}">${latestDate}</time></dd>
         </div>
       </dl>

@@ -6,11 +6,10 @@
  * 1. Each sub-module is importable in isolation (no circular deps)
  * 2. HTML5 structural correctness (DOCTYPE, lang, dir, semantic elements)
  * 3. WCAG 2.1 AA accessibility (skip-link, ARIA, roles, landmarks)
- * 4. RTL language handling (Arabic, Hebrew)
- * 5. hreflang alternate links for all 14 languages
- * 6. JSON-LD Schema.org correctness
- * 7. SEO meta tags (OpenGraph, Twitter Cards)
- * 8. Language switcher (all 14 languages present)
+ * 4. hreflang alternate links for the build languages (en, sv)
+ * 5. JSON-LD Schema.org correctness
+ * 6. SEO meta tags (OpenGraph, Twitter Cards)
+ * 7. Language picker slot (filled by the browser i18n module)
  * 9. Helpers (depth calculation, fallback alternates)
  *
  * @author Hack23 AB (Infrastructure Team)
@@ -29,7 +28,6 @@ import { buildFooterHtml } from '../scripts/render-lib/chrome/footer.js';
 // Also import from the façade to prove API parity
 import { buildChrome, renderChromeHead as facadeRenderChromeHead } from '../scripts/render-lib/chrome.js';
 
-import { LANGUAGES } from '../scripts/render-lib/constants.js';
 import type { Language } from '../scripts/types/language.js';
 
 // ---------------------------------------------------------------------------
@@ -109,13 +107,6 @@ describe('chrome/helpers — fallbackAlternateHref()', () => {
     expect(fallbackAlternateHref('en', 'index.html')).toBe('index.html');
     expect(fallbackAlternateHref('en', 'sitemap.html')).toBe('sitemap.html');
   });
-
-  it('appends _lang suffix for non-English', () => {
-    expect(fallbackAlternateHref('sv', 'index.html')).toBe('index_sv.html');
-    expect(fallbackAlternateHref('ar', 'sitemap.html')).toBe('sitemap_ar.html');
-    expect(fallbackAlternateHref('ja', 'political-intelligence.html'))
-      .toBe('political-intelligence_ja.html');
-  });
 });
 
 // ---------------------------------------------------------------------------
@@ -134,12 +125,10 @@ describe('chrome/helpers — renderHreflangBlock()', () => {
     const alternates: Partial<Record<Language, string>> = {
       en: 'news/test-en.html',
       sv: 'news/test-sv.html',
-      ar: 'news/test-ar.html',
     };
     const block = renderHreflangBlock('en', 'news/test-en.html', alternates);
     expect(block).toContain('hreflang="en"');
     expect(block).toContain('hreflang="sv"');
-    expect(block).toContain('hreflang="ar"');
     expect(block).toContain('hreflang="x-default"');
     expect(block).toContain('rel="canonical"');
   });
@@ -167,16 +156,6 @@ describe('chrome/head — HTML5 structure', () => {
   it('includes <html lang="…" dir="…">', () => {
     const head = renderChromeHead(minimalOpts('en'));
     expect(head).toContain('<html lang="en" dir="ltr">');
-  });
-
-  it('sets dir="rtl" for Arabic', () => {
-    const head = renderChromeHead(minimalOpts('ar'));
-    expect(head).toContain('dir="rtl"');
-  });
-
-  it('sets dir="rtl" for Hebrew', () => {
-    const head = renderChromeHead(minimalOpts('he'));
-    expect(head).toContain('dir="rtl"');
   });
 
   it('includes charset and viewport meta', () => {
@@ -302,61 +281,31 @@ describe('chrome/header — accessibility', () => {
     expect(header).toContain('aria-current="page"');
   });
 
-  it('language switcher dropdown items have role="menuitem"', () => {
+  it('hides the no-JS current-language placeholder from assistive technology', () => {
     const header = buildHeaderHtml(minimalOpts());
-    expect(header).toContain('role="menuitem"');
+    expect(header).toContain('<span class="rm-lang-picker-current" aria-hidden="true">');
   });
 });
 
 // ---------------------------------------------------------------------------
-// 9. RTL language handling
+// 10. Language picker — browser-filled slot
 // ---------------------------------------------------------------------------
 
-describe('chrome/ — RTL language handling', () => {
-  const rtlLanguages: Language[] = ['ar', 'he'];
-
-  for (const lang of rtlLanguages) {
-    it(`renders dir="rtl" in <html> for ${lang}`, () => {
-      const head = renderChromeHead(minimalOpts(lang));
-      expect(head).toContain('dir="rtl"');
-    });
-
-    it(`header renders correctly for ${lang}`, () => {
-      const header = buildHeaderHtml(minimalOpts(lang));
-      expect(header).toContain('role="banner"');
-      expect(header).toContain('skip-link');
-    });
-
-    it(`footer renders correctly for ${lang}`, () => {
-      const footer = buildFooterHtml(minimalOpts(lang));
-      expect(footer).toContain('role="contentinfo"');
-    });
-  }
-});
-
-// ---------------------------------------------------------------------------
-// 10. Language switcher — all 14 languages
-// ---------------------------------------------------------------------------
-
-describe('chrome/header — language switcher', () => {
-  it('header dropdown contains 13 language links (all except current)', () => {
+describe('chrome/header — language picker', () => {
+  it('renders a single picker slot and no language links', () => {
     const header = buildHeaderHtml(minimalOpts('en'));
-    const menuItems = header.match(/role="menuitem"/g);
-    expect(menuItems).toHaveLength(13);
+    expect(header.match(/data-rm-language-slot/g)).toHaveLength(1);
+    expect(header).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+    expect(header).not.toContain('role="menuitem"');
+    expect(header).not.toContain('rm-lang-switcher');
   });
 
-  it('horizontal language bar contains all 14 languages (1 current + 13 links)', () => {
-    const header = buildHeaderHtml(minimalOpts('en'));
-    // Current language is a span with aria-current
-    expect(header).toContain('aria-current="page"');
-    // Other languages are links with hreflang
-    for (const lang of LANGUAGES) {
-      if (lang === 'en') continue;
-      expect(header).toContain(`hreflang="${lang === 'no' ? 'nb' : lang}"`);
-    }
+  it('shows the current language name in the placeholder', () => {
+    expect(buildHeaderHtml(minimalOpts('en'))).toMatch(/rm-lang-picker-current[^>]*>[^<]*English</);
+    expect(buildHeaderHtml(minimalOpts('sv'))).toMatch(/rm-lang-picker-current[^>]*>[^<]*Svenska</);
   });
 
-  it('uses explicit hreflangAlternates when provided', () => {
+  it('uses explicit hreflangAlternates in the footer language row', () => {
     const opts: ChromeOptions = {
       ...minimalOpts('en'),
       hreflangAlternates: {
@@ -364,8 +313,8 @@ describe('chrome/header — language switcher', () => {
         sv: 'news/test-sv.html',
       },
     };
-    const header = buildHeaderHtml(opts);
-    expect(header).toContain('news/test-sv.html');
+    expect(buildHeaderHtml(opts)).not.toContain('news/test-sv.html');
+    expect(buildFooterHtml(opts)).toContain('news/test-sv.html');
   });
 });
 
@@ -431,29 +380,6 @@ describe('chrome.ts façade — buildChrome', () => {
   it('façade renderChromeHead matches sub-module renderChromeHead', () => {
     const opts = minimalOpts('sv');
     expect(facadeRenderChromeHead(opts)).toBe(renderChromeHead(opts));
-  });
-});
-
-// ---------------------------------------------------------------------------
-// 13. hreflang — all 14 languages
-// ---------------------------------------------------------------------------
-
-describe('chrome/head — hreflang for all 14 languages', () => {
-  it('emits hreflang link for each provided alternate', () => {
-    const alternates: Partial<Record<Language, string>> = {};
-    for (const lang of LANGUAGES) {
-      alternates[lang] = `news/test-${lang}.html`;
-    }
-    const opts: ChromeOptions = {
-      ...minimalOpts(),
-      hreflangAlternates: alternates,
-    };
-    const head = renderChromeHead(opts);
-    for (const lang of LANGUAGES) {
-      const hreflang = lang === 'no' ? 'nb' : lang;
-      expect(head).toContain(`hreflang="${hreflang}"`);
-    }
-    expect(head).toContain('hreflang="x-default"');
   });
 });
 

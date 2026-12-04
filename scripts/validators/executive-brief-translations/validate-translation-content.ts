@@ -164,7 +164,7 @@ export function validateTranslationContent(opts: ValidateTranslationOptions): Ch
   // tokeniser systematically undercounts them by ~4–6×. Structural parity
   // (headings, table rows, code fences, mermaid blocks, dok_id and URL sets)
   // still guarantees the translation is not truncated or padded.
-  const NON_WORDSPACE_LANGS: ReadonlyArray<TranslationLang> = ['ja', 'zh'];
+  const NON_WORDSPACE_LANGS: ReadonlyArray<string> = [];
   if (NON_WORDSPACE_LANGS.includes(lang)) {
     checks.push({
       check: 'word-count-drift',

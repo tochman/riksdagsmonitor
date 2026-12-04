@@ -5,9 +5,8 @@
  *              `NON_SWEDISH_LANGS`). Pinned from the deleted
  *              `tests/validate-news-translations.test.ts` (commit
  *              `52f9743f78~1`, "Language code detection" `describe` block)
- *              and extended to lock in BCP-47 `nb` parity for all 14
- *              languages required by the Riksdagsmonitor translation
- *              pipeline.
+ *              and narrowed to the two build languages (en, sv): news
+ *              articles are published in English and Swedish only.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -54,54 +53,26 @@ describe('getLanguageCode', () => {
 });
 
 describe('BCP47_TAG', () => {
-  it('maps Norwegian filename suffix "no" to BCP-47 "nb" (preferred)', () => {
-    // This pinning is the entire reason the BCP-47 rule exists: the
-    // language-expertise convention requires `nb`, but Norwegian
-    // article filenames continue to ship the legacy `-no.html` suffix
-    // during the migration window.
-    expect(BCP47_TAG['no']).toBe('nb');
+  it('covers exactly the two build languages (en, sv)', () => {
+    expect(BCP47_TAG).toEqual({ en: 'en', sv: 'sv' });
   });
 
-  it('maps every other language suffix to itself', () => {
-    for (const lang of NON_SWEDISH_LANGS) {
-      if (lang === 'no') continue;
-      expect(BCP47_TAG[lang]).toBe(lang);
-    }
-    expect(BCP47_TAG['sv']).toBe('sv');
-  });
-
-  it('covers all 14 supported languages', () => {
-    const expected = [
-      'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-      'ar', 'he', 'ja', 'ko', 'zh',
-    ];
-    for (const lang of expected) {
-      expect(BCP47_TAG[lang]).toBeDefined();
-    }
+  it('has no entry for languages that are no longer built', () => {
+    expect(BCP47_TAG['no']).toBeUndefined();
+    expect(BCP47_TAG['de']).toBeUndefined();
   });
 });
 
 describe('OG_LOCALE_EXPECTED', () => {
-  it('maps Norwegian to nb_NO (not no_NO)', () => {
-    expect(OG_LOCALE_EXPECTED['no']).toBe('nb_NO');
-  });
-
   it.each([
     ['en', 'en_US'],
     ['sv', 'sv_SE'],
-    ['da', 'da_DK'],
-    ['fi', 'fi_FI'],
-    ['de', 'de_DE'],
-    ['fr', 'fr_FR'],
-    ['es', 'es_ES'],
-    ['nl', 'nl_NL'],
-    ['ar', 'ar_SA'],
-    ['he', 'he_IL'],
-    ['ja', 'ja_JP'],
-    ['ko', 'ko_KR'],
-    ['zh', 'zh_CN'],
   ])('maps %s to %s', (lang, locale) => {
     expect(OG_LOCALE_EXPECTED[lang]).toBe(locale);
+  });
+
+  it('covers exactly the two build languages', () => {
+    expect(Object.keys(OG_LOCALE_EXPECTED).sort()).toEqual(['en', 'sv']);
   });
 });
 
@@ -110,7 +81,7 @@ describe('NON_SWEDISH_LANGS', () => {
     expect((NON_SWEDISH_LANGS as readonly string[]).includes('sv')).toBe(false);
   });
 
-  it('includes the 13 non-Swedish supported languages', () => {
-    expect(NON_SWEDISH_LANGS).toHaveLength(13);
+  it('includes the one non-Swedish build language (en)', () => {
+    expect(NON_SWEDISH_LANGS).toEqual(['en']);
   });
 });
