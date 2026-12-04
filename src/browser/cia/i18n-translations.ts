@@ -608,8 +608,10 @@ const LOCALE_MAP: Record<string, string> = {
  * @returns Language code (en, sv, da, etc.)
  */
 export function detectLanguage(): string {
-  const htmlLang = document.documentElement.lang;
-  return htmlLang && TRANSLATIONS[htmlLang] ? htmlLang : 'en';
+  const html = document.documentElement;
+  let lang = (html.getAttribute('data-rm-lang') || html.lang || '').toLowerCase().split('-')[0] ?? '';
+  if (lang === 'nb' || lang === 'nn') lang = 'no';
+  return lang && TRANSLATIONS[lang] ? lang : 'en';
 }
 
 /**

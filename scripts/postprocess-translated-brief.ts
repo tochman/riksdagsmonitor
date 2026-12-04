@@ -33,10 +33,7 @@ import { sep as PATH_SEP } from 'node:path';
 import { cleanArticleTitle } from './render-lib/aggregator/seo/title.js';
 import type { Language } from './types/language.js';
 
-const LANG_CODES: ReadonlySet<Language> = new Set<Language>([
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
-]);
+const LANG_CODES: ReadonlySet<Language> = new Set<Language>(['en', 'sv']);
 
 /**
  * Parse the language and `daily/<date>/<subfolder>` location from a

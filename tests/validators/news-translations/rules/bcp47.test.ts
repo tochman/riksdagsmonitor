@@ -4,9 +4,8 @@
  *              its `BCP47Error` record. Pinned from the deleted
  *              `tests/validate-news-translations.test.ts` (commit
  *              `52f9743f78~1`, "BCP-47 consistency validation"
- *              `describe` block); explicitly locks the `nb` (preferred)
- *              vs legacy `no` migration behaviour required by the
- *              language-expertise Riksdagsmonitor convention.
+ *              `describe` block), narrowed to the English and Swedish
+ *              articles the site now publishes.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -22,58 +21,58 @@ import { validateBCP47Consistency } from '../../../../scripts/validators/news-tr
 const HEAD = (locale: string, inLang: string) =>
   `<head><meta property="og:locale" content="${locale}"><script type="application/ld+json">{"inLanguage": "${inLang}"}</script></head>`;
 
-describe('validateBCP47Consistency — Norwegian nb/no migration', () => {
+describe('validateBCP47Consistency — Swedish articles', () => {
   let testDir: string;
 
   beforeEach(() => {
-    testDir = mkdtempSync(join(tmpdir(), 'news-bcp47-no-'));
+    testDir = mkdtempSync(join(tmpdir(), 'news-bcp47-sv-'));
   });
 
   afterEach(() => {
     rmSync(testDir, { recursive: true, force: true });
   });
 
-  it('passes when html[lang]="nb", og:locale="nb_NO", inLanguage="nb"', () => {
-    const filepath = join(testDir, 'test-no.html');
+  it('passes when html[lang]="sv", og:locale="sv_SE", inLanguage="sv"', () => {
+    const filepath = join(testDir, 'test-sv.html');
     writeFileSync(
       filepath,
-      `<!DOCTYPE html>\n<html lang="nb">\n${HEAD('nb_NO', 'nb')}\n<body>Test</body>\n</html>`,
+      `<!DOCTYPE html>\n<html lang="sv">\n${HEAD('sv_SE', 'sv')}\n<body>Test</body>\n</html>`,
     );
 
-    expect(validateBCP47Consistency(filepath, 'no')).toEqual([]);
+    expect(validateBCP47Consistency(filepath, 'sv')).toEqual([]);
   });
 
-  it('flags html[lang]="no" as expected="nb", actual="no"', () => {
-    const filepath = join(testDir, 'test-no.html');
+  it('flags html[lang]="en" on a Swedish file as expected="sv", actual="en"', () => {
+    const filepath = join(testDir, 'test-sv.html');
     writeFileSync(
       filepath,
-      `<!DOCTYPE html>\n<html lang="no">\n${HEAD('nb_NO', 'nb')}\n<body>Test</body>\n</html>`,
+      `<!DOCTYPE html>\n<html lang="en">\n${HEAD('sv_SE', 'sv')}\n<body>Test</body>\n</html>`,
     );
 
-    const errors = validateBCP47Consistency(filepath, 'no');
-    expect(errors).toContainEqual({ field: 'html[lang]', expected: 'nb', actual: 'no' });
+    const errors = validateBCP47Consistency(filepath, 'sv');
+    expect(errors).toContainEqual({ field: 'html[lang]', expected: 'sv', actual: 'en' });
   });
 
-  it('flags inLanguage="no" as expected="nb", actual="no"', () => {
-    const filepath = join(testDir, 'test-no.html');
+  it('flags inLanguage="en" on a Swedish file as expected="sv", actual="en"', () => {
+    const filepath = join(testDir, 'test-sv.html');
     writeFileSync(
       filepath,
-      `<!DOCTYPE html>\n<html lang="nb">\n${HEAD('nb_NO', 'no')}\n<body>Test</body>\n</html>`,
+      `<!DOCTYPE html>\n<html lang="sv">\n${HEAD('sv_SE', 'en')}\n<body>Test</body>\n</html>`,
     );
 
-    const errors = validateBCP47Consistency(filepath, 'no');
-    expect(errors).toContainEqual({ field: 'inLanguage', expected: 'nb', actual: 'no' });
+    const errors = validateBCP47Consistency(filepath, 'sv');
+    expect(errors).toContainEqual({ field: 'inLanguage', expected: 'sv', actual: 'en' });
   });
 
-  it('flags og:locale="no_NO" as expected="nb_NO", actual="no_NO"', () => {
-    const filepath = join(testDir, 'test-no.html');
+  it('flags og:locale="sv_FI" as expected="sv_SE", actual="sv_FI"', () => {
+    const filepath = join(testDir, 'test-sv.html');
     writeFileSync(
       filepath,
-      `<!DOCTYPE html>\n<html lang="nb">\n${HEAD('no_NO', 'nb')}\n<body>Test</body>\n</html>`,
+      `<!DOCTYPE html>\n<html lang="sv">\n${HEAD('sv_FI', 'sv')}\n<body>Test</body>\n</html>`,
     );
 
-    const errors = validateBCP47Consistency(filepath, 'no');
-    expect(errors).toContainEqual({ field: 'og:locale', expected: 'nb_NO', actual: 'no_NO' });
+    const errors = validateBCP47Consistency(filepath, 'sv');
+    expect(errors).toContainEqual({ field: 'og:locale', expected: 'sv_SE', actual: 'sv_FI' });
   });
 });
 

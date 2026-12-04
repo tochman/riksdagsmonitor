@@ -52,8 +52,8 @@ describe('Sitemap HTML Generation', () => {
   });
 
   describe('LANGUAGE_META', () => {
-    it('should have metadata for all 14 languages', () => {
-      const languages = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+    it('should have metadata for both build languages (en, sv)', () => {
+      const languages = ['en', 'sv'];
       languages.forEach(lang => {
         expect(module.LANGUAGE_META[lang], `Missing metadata for ${lang}`).toBeDefined();
         expect(module.LANGUAGE_META[lang]!.name).toBeTruthy();
@@ -61,20 +61,16 @@ describe('Sitemap HTML Generation', () => {
       });
     });
 
-    it('should have RTL direction for Arabic and Hebrew', () => {
-      expect(module.LANGUAGE_META['ar']!.dir).toBe('rtl');
-      expect(module.LANGUAGE_META['he']!.dir).toBe('rtl');
-    });
-
     it('should have LTR direction for other languages', () => {
-      const ltrLangs = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ja', 'ko', 'zh'];
+      const ltrLangs = ['en', 'sv'];
       ltrLangs.forEach(lang => {
         expect(module.LANGUAGE_META[lang]!.dir).toBe('ltr');
       });
     });
 
-    it('should use nb hreflang for Norwegian', () => {
-      expect(module.LANGUAGE_META['no']!.hreflang).toBe('nb');
+    it('should use the language code as hreflang for en and sv', () => {
+      expect(module.LANGUAGE_META['en']!.hreflang).toBe('en');
+      expect(module.LANGUAGE_META['sv']!.hreflang).toBe('sv');
     });
   });
 
@@ -167,18 +163,11 @@ describe('Sitemap HTML Generation', () => {
       expect(html).toContain('</html>');
     });
 
-    it('should generate RTL HTML for Arabic', () => {
+    it('should generate valid LTR HTML for Swedish', () => {
       const articlesByLang = module.getArticlesByLanguage();
-      const html = module.generateSitemapHtml('ar', articlesByLang);
-      expect(html).toContain('<html lang="ar" dir="rtl">');
-      expect(html).toContain('خريطة الموقع');
-    });
-
-    it('should generate RTL HTML for Hebrew', () => {
-      const articlesByLang = module.getArticlesByLanguage();
-      const html = module.generateSitemapHtml('he', articlesByLang);
-      expect(html).toContain('<html lang="he" dir="rtl">');
-      expect(html).toContain('מפת האתר');
+      const html = module.generateSitemapHtml('sv', articlesByLang);
+      expect(html).toContain('<html lang="sv" dir="ltr">');
+      expect(html).toContain('Webbplatskarta');
     });
 
     it('should include hreflang tags', () => {
@@ -186,8 +175,11 @@ describe('Sitemap HTML Generation', () => {
       const html = module.generateSitemapHtml('en', articlesByLang);
       expect(html).toContain('hreflang="en"');
       expect(html).toContain('hreflang="sv"');
-      expect(html).toContain('hreflang="nb"');
       expect(html).toContain('hreflang="x-default"');
+      // Only the EN + SV static copies exist, so only they are alternates.
+      expect(html).toContain('hreflang="sv" href="https://riksdagsmonitor.com/sitemap_sv.html"');
+      expect(html).not.toContain('hreflang="nb"');
+      expect(html).not.toContain('hreflang="de"');
     });
 
     it('should include article links for the target language', () => {
@@ -236,9 +228,6 @@ describe('Sitemap HTML Generation', () => {
       const svHtml = module.generateSitemapHtml('sv', articlesByLang);
       expect(svHtml).toContain('Webbplatskarta');
       expect(svHtml).toContain('Nyheter &amp; Analys');
-
-      const jaHtml = module.generateSitemapHtml('ja', articlesByLang);
-      expect(jaHtml).toContain('サイトマップ');
     });
 
     it('should include JSON-LD structured data', () => {
@@ -264,16 +253,13 @@ describe('Sitemap HTML Generation', () => {
       expect(html).not.toContain('href="index_en.html"');
     });
 
-    it('should use language-specific home link for non-English languages', () => {
+    it('should use the ?lang=sv home link for Swedish (single home page, browser-translated)', () => {
       const articlesByLang = module.getArticlesByLanguage();
       const svHtml = module.generateSitemapHtml('sv', articlesByLang);
-      expect(svHtml).toContain('href="index_sv.html"');
-
-      const arHtml = module.generateSitemapHtml('ar', articlesByLang);
-      expect(arHtml).toContain('href="index_ar.html"');
-
-      const jaHtml = module.generateSitemapHtml('ja', articlesByLang);
-      expect(jaHtml).toContain('href="index_ja.html"');
+      expect(svHtml).toContain('href="index.html?lang=sv"');
+      expect(svHtml).not.toContain('href="index_sv.html"');
+      // Sitemap keeps a static Swedish copy.
+      expect(svHtml).toContain('href="sitemap_sv.html"');
     });
 
     it('should include the unified `rm-site-header` brand row', () => {
@@ -294,11 +280,13 @@ describe('Sitemap HTML Generation', () => {
       html = module.generateSitemapHtml('en', articlesByLang);
     });
 
-    it('emits the canonical `rm-site-header` (with theme toggle and lang switcher)', () => {
+    it('emits the canonical `rm-site-header` (with theme toggle and language picker slot)', () => {
       expect(html).toContain('class="rm-site-header"');
       expect(html).toContain('id="theme-toggle"');
       expect(html).toContain('class="rm-theme-toggle"');
-      expect(html).toContain('class="rm-lang-switcher"');
+      expect(html).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+      expect(html).not.toContain('class="rm-lang-switcher"');
+      expect(html).toContain('<script type="module" src="/src/browser/i18n-entry.ts">');
     });
 
     it('emits the canonical 3-column `rm-site-footer` and footer language row', () => {

@@ -194,8 +194,12 @@ describe('CLI: parseFlags', () => {
     expect(parseFlags(['--tier=all']).tiers).toBeNull();
   });
 
-  it('parses --lang=sv,no', () => {
-    expect(parseFlags(['--lang=sv,no']).langs).toEqual(['sv', 'no']);
+  it('parses --lang=en,sv', () => {
+    expect(parseFlags(['--lang=en,sv']).langs).toEqual(['en', 'sv']);
+  });
+
+  it('rejects --lang values for languages that are no longer built', () => {
+    expect(() => parseFlags(['--lang=sv,no'])).toThrow(/Unknown --lang value: no/);
   });
 
   it('treats empty --lang= as "all languages" (langs=null)', () => {

@@ -7,7 +7,9 @@
  * 1. All `<link rel="alternate" hreflang="…">` tags use **absolute** URLs
  *    (starting with `https://riksdagsmonitor.com/`)
  * 2. Every page with hreflang alternates includes an `x-default` entry
- * 3. Hreflang codes are valid BCP-47 (Norwegian uses `nb`, not `no`)
+ * 3. Hreflang codes are valid BCP-47 (Norwegian uses `nb`, not `no`).
+ *    Static articles exist in en/sv only; the 14-language codes appear on
+ *    browser-translated pages, whose alternates are `page.html?lang=xx`.
  * 4. Each page's own language is included in the hreflang set (self-referencing)
  *
  * @see https://developers.google.com/search/docs/specialty/international/localized-versions
@@ -24,8 +26,15 @@ const BASE_URL = 'https://riksdagsmonitor.com';
 
 /** Valid BCP-47 hreflang codes used by Riksdagsmonitor + x-default. */
 const VALID_HREFLANG_CODES = new Set([
-  'en', 'sv', 'da', 'nb', 'fi', 'de', 'fr', 'es',
-  'nl', 'ar', 'he', 'ja', 'ko', 'zh', 'x-default',
+  'en', 'sv', 'x-default',
+  // Browser-translated pages (home, dashboards, politician dashboard,
+  // news list) also advertise the 12 interface-only languages.
+  'da', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+]);
+
+/** Codes that only exist as browser translations (no static page). */
+const BROWSER_ONLY_HREFLANG_CODES = new Set([
+  'da', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
 ]);
 
 /** Directories to skip (docs, node_modules, coverage reports, snapshots). */
@@ -167,6 +176,23 @@ describe('hreflang validation across all HTML files', () => {
     });
   });
 
+  describe('browser-only languages', () => {
+    const badBrowserOnly: string[] = [];
+
+    for (const file of filesWithHreflang) {
+      const html = fs.readFileSync(file, 'utf8');
+      for (const link of extractHreflangLinks(html)) {
+        if (BROWSER_ONLY_HREFLANG_CODES.has(link.hreflang) && !/\?lang=[a-z]{2}$/.test(link.href)) {
+          badBrowserOnly.push(`${path.relative(ROOT, file)}: ${link.hreflang} → ${link.href}`);
+        }
+      }
+    }
+
+    it('interface-only languages must point at a ?lang= URL (no static per-language page)', () => {
+      expect(badBrowserOnly.slice(0, 10)).toEqual([]);
+    });
+  });
+
   describe('hreflang href format', () => {
     const filesWithBadFormat: Array<{ file: string; issues: string[] }> = [];
 
@@ -215,14 +241,17 @@ describe('renderHreflangBlock helper', () => {
     expect(html).not.toMatch(/href="[^h][^t][^t][^p]/);
   });
 
-  it('uses nb hreflang for Norwegian (no) file suffix', async () => {
+  it('only emits alternates for the static build languages (en, sv)', async () => {
     const { renderHreflangBlock } = await import('../scripts/render-lib/chrome/helpers.js');
-    const html = renderHreflangBlock('no' as 'en', 'news/test-no.html', {
+    const html = renderHreflangBlock('en', 'news/test-en.html', {
       en: 'news/test-en.html',
+      sv: 'news/test-sv.html',
       no: 'news/test-no.html',
     } as Record<string, string>);
-    expect(html).toContain('hreflang="nb"');
-    expect(html).not.toContain('hreflang="no"');
+    expect(html).toContain('hreflang="en"');
+    expect(html).toContain('hreflang="sv"');
+    expect(html).not.toContain('test-no.html');
+    expect(html).not.toContain('hreflang="nb"');
   });
 });
 

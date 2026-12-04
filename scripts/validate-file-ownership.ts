@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 
 /** All languages — content workflows own ALL news/*.html files (all 14 languages). */
 export const CONTENT_LANGS = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ] as const;
 
 /**
@@ -45,7 +45,7 @@ export const TRANSLATION_LANGS = [] as const;
  * authoritative content contract.
  */
 export const EXEC_BRIEF_TRANSLATION_LANGS = [
-  'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'sv',
 ] as const;
 
 /** Workflow category for file ownership validation */

@@ -31,7 +31,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.join(__dirname, '..');
 
 const LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 console.log('🧠 Political Intelligence HTML Generation');

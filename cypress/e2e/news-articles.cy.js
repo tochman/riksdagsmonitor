@@ -121,10 +121,7 @@ describe('News Articles', () => {
   describe('Multi-Language Article Support', () => {
     const languageVariants = [
       { path: '/news/2026-02-13-evening-analysis-en.html', lang: 'en', name: 'English' },
-      { path: '/news/2026-02-13-evening-analysis-sv.html', lang: 'sv', name: 'Swedish' },
-      { path: '/news/2026-02-13-evening-analysis-da.html', lang: 'da', name: 'Danish' },
-      { path: '/news/2026-02-13-evening-analysis-no.html', lang: 'nb', name: 'Norwegian' },
-      { path: '/news/2026-02-13-evening-analysis-fi.html', lang: 'fi', name: 'Finnish' }
+      { path: '/news/2026-02-13-evening-analysis-sv.html', lang: 'sv', name: 'Swedish' }
     ];
 
     languageVariants.forEach(({ path, lang, name }) => {
@@ -135,39 +132,16 @@ describe('News Articles', () => {
       });
     });
 
-    it('should have language switcher or alternatives', () => {
-      cy.visit('/news/2026-02-13-evening-analysis-en.html');
-      
-      cy.get('body').then(($body) => {
-        const bodyHtml = $body.html();
-        
-        // Check for hreflang tags or language switcher
-        const hasHreflang = bodyHtml.includes('hreflang');
-        const hasLangLinks = 
-          bodyHtml.includes('-sv.html') ||
-          bodyHtml.includes('-da.html') ||
-          bodyHtml.includes('-no.html');
-        
-        if (hasHreflang || hasLangLinks) {
-          cy.log('Found language alternatives');
-        }
-      });
+    it('switches to the Swedish version from the language picker', () => {
+      cy.visit('/news/2026-06-13-realtime-monitor-en.html');
+      cy.get('select[data-rm-language-select]').first().select('sv');
+      cy.url().should('include', '2026-06-13-realtime-monitor-sv.html');
     });
-  });
 
-  describe('RTL Article Support', () => {
-    const rtlArticles = [
-      { path: '/news/2026-02-13-evening-analysis-ar.html', lang: 'ar', name: 'Arabic' },
-      { path: '/news/2026-02-13-evening-analysis-he.html', lang: 'he', name: 'Hebrew' }
-    ];
-
-    rtlArticles.forEach(({ path, lang, name }) => {
-      it(`should have proper RTL layout for ${name}`, () => {
-        cy.visit(path);
-        cy.get('html').should('have.attr', 'dir', 'rtl');
-        cy.get('html').should('have.attr', 'lang', lang);
-        cy.get('body').should('be.visible');
-      });
+    it('goes to the news list when the article has no version in that language', () => {
+      cy.visit('/news/2026-06-13-realtime-monitor-en.html');
+      cy.get('select[data-rm-language-select]').first().select('de');
+      cy.url().should('include', '/news/index.html?lang=de');
     });
   });
 

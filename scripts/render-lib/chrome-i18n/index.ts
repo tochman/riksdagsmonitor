@@ -33,18 +33,6 @@ import type { Language } from '../../types/language.js';
 import type { ChromeStrings } from './types.js';
 import { CHROME_EN } from './en.js';
 import { CHROME_SV } from './sv.js';
-import { CHROME_DA } from './da.js';
-import { CHROME_NO } from './no.js';
-import { CHROME_FI } from './fi.js';
-import { CHROME_DE } from './de.js';
-import { CHROME_FR } from './fr.js';
-import { CHROME_ES } from './es.js';
-import { CHROME_NL } from './nl.js';
-import { CHROME_AR } from './ar.js';
-import { CHROME_HE } from './he.js';
-import { CHROME_JA } from './ja.js';
-import { CHROME_KO } from './ko.js';
-import { CHROME_ZH } from './zh.js';
 
 export type { ChromeStrings } from './types.js';
 
@@ -60,18 +48,6 @@ export type { ChromeStrings } from './types.js';
 export const CHROME_I18N: Record<Language, ChromeStrings> = {
   en: CHROME_EN,
   sv: CHROME_SV,
-  da: CHROME_DA,
-  no: CHROME_NO,
-  fi: CHROME_FI,
-  de: CHROME_DE,
-  fr: CHROME_FR,
-  es: CHROME_ES,
-  nl: CHROME_NL,
-  ar: CHROME_AR,
-  he: CHROME_HE,
-  ja: CHROME_JA,
-  ko: CHROME_KO,
-  zh: CHROME_ZH,
 };
 
 /** Convenience accessor with fallback to English. */

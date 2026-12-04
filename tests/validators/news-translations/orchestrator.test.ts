@@ -129,85 +129,65 @@ describe('validateNewsTranslations — orchestrator integration spine', () => {
     });
   });
 
-  describe('BCP-47 consistency (nb vs legacy no migration)', () => {
-    it('passes Norwegian articles with consistent lang="nb"', () => {
+  describe('BCP-47 consistency', () => {
+    it('passes English articles with consistent lang="en"', () => {
       writeFileSync(
-        join(testDir, 'test-no.html'),
-        `<!DOCTYPE html><html lang="nb">${HEAD('nb_NO', 'nb')}<body>Test</body></html>`,
+        join(testDir, 'test-en.html'),
+        `<!DOCTYPE html><html lang="en">${HEAD('en_US', 'en')}<body>Test</body></html>`,
       );
 
       const { exitCode, output } = runCapturing(() => validateNewsTranslations(testDir));
       expect(exitCode).toBe(0);
       expect(output).toContain('✅ ALL ARTICLES FULLY TRANSLATED');
-      expect(output).not.toContain('BCP-47');
+      expect(output).not.toContain('BCP-47:');
     });
 
-    it('fails Norwegian articles that still use lang="no"', () => {
+    it('fails English articles whose html[lang] disagrees with the filename', () => {
       writeFileSync(
-        join(testDir, 'test-no.html'),
-        `<!DOCTYPE html><html lang="no">${HEAD('nb_NO', 'nb')}<body>Test</body></html>`,
+        join(testDir, 'test-en.html'),
+        `<!DOCTYPE html><html lang="sv">${HEAD('en_US', 'en')}<body>Test</body></html>`,
       );
 
       const { exitCode, output } = runCapturing(() => validateNewsTranslations(testDir));
       expect(exitCode).toBe(1);
       expect(output).toContain('BCP-47');
       expect(output).toContain('html[lang]');
-      expect(output).toContain('expected "nb"');
+      expect(output).toContain('expected "en"');
     });
 
-    it('fails Arabic articles missing dir="rtl"', () => {
+    it('fails English articles with a non-canonical og:locale', () => {
       writeFileSync(
-        join(testDir, 'test-ar.html'),
-        `<!DOCTYPE html><html lang="ar">${HEAD('ar_SA', 'ar')}<body>اختبار</body></html>`,
+        join(testDir, 'test-en.html'),
+        `<!DOCTYPE html><html lang="en">${HEAD('en_GB', 'en')}<body>Test</body></html>`,
       );
 
       const { exitCode, output } = runCapturing(() => validateNewsTranslations(testDir));
       expect(exitCode).toBe(1);
-      expect(output).toContain('BCP-47');
-      expect(output).toContain('dir');
+      expect(output).toContain('og:locale');
+      expect(output).toContain('expected "en_US"');
     });
   });
 
-  describe('Content leakage detection (soft warning)', () => {
-    it('warns on EN paragraph leakage in non-EN articles without failing', () => {
-      const shared = 'This is a substantive analytical paragraph about Swedish government policy that should be translated.';
-      writeFileSync(
-        join(testDir, '2026-04-09-test-en.html'),
-        `<html lang="en">${HEAD('en_US', 'en')}<body><p>${shared}</p></body></html>`,
-      );
+  describe('Non-build languages are ignored', () => {
+    it('does not check files for languages that are no longer published (de, fr)', () => {
       writeFileSync(
         join(testDir, '2026-04-09-test-de.html'),
-        `<html lang="de">${HEAD('de_DE', 'de')}<body><p>${shared}</p></body></html>`,
+        `<html lang="de">${HEAD('de_DE', 'de')}<body><!-- AI_MUST_REPLACE: x — y. --></body></html>`,
       );
+      writeFileSync(join(testDir, '2026-04-09-test-fr.html'), '<html lang="fr"><body>x</body></html>');
 
       const { exitCode, output } = runCapturing(() => validateNewsTranslations(testDir));
       expect(exitCode).toBe(0);
-      expect(output).toContain('Content leakage');
-      expect(output).toContain('EN leakage');
-      expect(output).toContain('TRANSLATION QUALITY WARNING');
-    });
-
-    it('warns on banned English phrases in translations', () => {
-      writeFileSync(
-        join(testDir, '2026-04-09-test-fr.html'),
-        `<html lang="fr">${HEAD('fr_FR', 'fr')}<body>
-          <p>Ceci est un paragraphe analytique en français sur la politique gouvernementale.</p>
-          <p>The pace of activity signals the political urgency driving this legislative push.</p>
-        </body></html>`,
-      );
-
-      const { output } = runCapturing(() => validateNewsTranslations(testDir));
-      expect(output).toContain('Content leakage');
-      expect(output).toContain('EN phrase');
+      expect(output).toContain('Found 0 non-Swedish article files');
     });
   });
 
   describe('AI_MUST_REPLACE marker detection (restored regression)', () => {
     it('fails with exit 1 when an AI_MUST_REPLACE comment remains', () => {
       writeFileSync(
-        join(testDir, '2026-04-09-test-es.html'),
-        `<html lang="es">${HEAD('es_ES', 'es')}<body>
-          <p>Este es un párrafo en español sobre política sueca.</p>
+        join(testDir, '2026-04-09-test-en.html'),
+        `<html lang="en">${HEAD('en_US', 'en')}<body>
+          <p>This is an English paragraph about Swedish politics.</p>
           <!-- AI_MUST_REPLACE: why_matters — DATA: 3 policy domains. -->
         </body></html>`,
       );
@@ -220,9 +200,9 @@ describe('validateNewsTranslations — orchestrator integration spine', () => {
 
     it('reports distinct sample marker names', () => {
       writeFileSync(
-        join(testDir, '2026-04-09-test-de.html'),
-        `<html lang="de">${HEAD('de_DE', 'de')}<body>
-          <p>Dies ist ein deutscher Absatz.</p>
+        join(testDir, '2026-04-09-test-en.html'),
+        `<html lang="en">${HEAD('en_US', 'en')}<body>
+          <p>This is an English paragraph.</p>
           <!-- AI_MUST_REPLACE: coalition_instability — text. -->
           <!-- AI_MUST_REPLACE: critical_assessment — text. -->
         </body></html>`,

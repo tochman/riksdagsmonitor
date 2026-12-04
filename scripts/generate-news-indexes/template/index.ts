@@ -11,7 +11,6 @@
 
 import { buildChrome } from '../../render-lib/chrome.js';
 import { getFaqItems } from '../../render-lib/faq-i18n.js';
-import type { Language } from '../../types/language.js';
 import { LANGUAGES } from '../constants.js';
 import type {
   ArticleDisplayData,
@@ -19,7 +18,7 @@ import type {
   NewsArticleMetadata,
 } from '../types.js';
 import { appVersionMarker } from './constants.js';
-import { heroMetricLabels, localizeClearFilters, toChromeLang } from './i18n.js';
+import { heroMetricLabels, localizeClearFilters } from './i18n.js';
 import { buildAllJsonLd } from './schema-ld.js';
 import { renderHero } from './hero.js';
 import { renderFilterBar } from './filters.js';
@@ -27,17 +26,8 @@ import { renderArticleGrid } from './article-grid.js';
 import { renderClientScript } from './client-script.js';
 import { renderSeoFallback } from './seo-fallback.js';
 import { renderAiNewsroomSection, renderFaqSection } from './page-sections.js';
-import { generateLanguageNotice } from './language-notice.js';
-import { newsPageExtraRtlStyle } from './rtl.js';
 
-const RTL_LANGS: ReadonlySet<string> = new Set(['ar', 'he']);
 const EXCERPT_LIMIT = 200;
-
-/** Build the per-language `index*.html` filename. */
-function indexFilename(langKey: string): string {
-  if (langKey === 'en') return 'index.html';
-  return `index_${langKey === 'no' ? 'no' : langKey}.html`;
-}
 
 /** Trim an article description to a fixed-width word-boundary excerpt. */
 function buildExcerpt(description: string): string {
@@ -66,84 +56,62 @@ function pickLatestDate(articles: readonly NewsArticleMetadata[]): string {
   return articles.map((a) => a.date).sort((a, b) => b.localeCompare(a))[0]!;
 }
 
-/** Build the hreflang alternates map for every supported language. */
-function buildHreflangAlternates(): Partial<Record<Language, string>> {
-  const out: Partial<Record<Language, string>> = {};
-  for (const k of Object.keys(LANGUAGES)) {
-    out[toChromeLang(k)] = `news/${indexFilename(k)}`;
-  }
-  return out;
-}
-
 // No third-party font CDN — styles.css uses a system-ui font stack
 // (San Francisco / Segoe UI / Roboto) so every platform renders in its
 // native UI font with zero network cost and zero font-swap CLS.
 const EXTRA_HEAD = '';
 
 /**
- * Generate the full HTML document for a single news-index page.
+ * Generate the news list (`news/index.html`). It holds every English and
+ * Swedish article; the browser shows the ones in the visitor's interface
+ * language and translates the labels (src/browser/i18n).
  *
- * @param langKey               Two-letter language key (`en`, `sv`, …).
- * @param languageArticles      Articles to display for this language.
- * @param _allArticlesByLang    Reserved for future cross-language coverage
- *                              widgets; currently unused.
+ * @param articles  English and Swedish articles, each with `availableLanguages`.
  */
-export function generateIndexHTML(
-  langKey: string,
-  languageArticles: NewsArticleMetadata[],
-  _allArticlesByLang: Record<string, NewsArticleMetadata[]>,
-): string {
-  const lang: LanguageConfig = (LANGUAGES as Record<string, LanguageConfig>)[langKey]!;
-  const filename = indexFilename(langKey);
-  const isRTL = RTL_LANGS.has(langKey);
-  const needsLanguageNotice = languageArticles.length === 0;
-
-  const displayArticles = languageArticles;
-  const displayData = displayArticles.map(toDisplayData);
-  const latestDate = pickLatestDate(displayArticles);
-  const metricLabels = heroMetricLabels(langKey);
-
-  const chromeLang = toChromeLang(langKey);
-  const faqItems = getFaqItems('newsIndex', chromeLang);
-  const jsonLd = buildAllJsonLd(lang, displayArticles, filename);
+export function generateIndexHTML(articles: readonly NewsArticleMetadata[]): string {
+  const lang: LanguageConfig = (LANGUAGES as Record<string, LanguageConfig>).en!;
+  const filename = 'index.html';
+  const displayData = articles.map(toDisplayData);
+  const enArticles = articles.filter((a) => a.lang === 'en');
+  const latestDate = pickLatestDate(articles);
+  const metricLabels = heroMetricLabels('en');
+  const faqItems = getFaqItems('newsIndex', 'en');
+  const jsonLd = buildAllJsonLd(lang, enArticles, filename);
 
   const chrome = buildChrome({
-    lang: chromeLang,
+    lang: 'en',
     title: lang.title,
     description: lang.subtitle,
     keywords: lang.keywords,
     canonicalPath: `news/${filename}`,
-    hreflangAlternates: buildHreflangAlternates(),
+    hreflangAlternates: { en: `news/${filename}` },
     defaultAlternateBase: filename,
     ogType: 'website',
-    rssHref: langKey === 'en' ? '/rss.xml' : `/rss_${langKey}.xml`,
+    rssHref: '/rss.xml',
     breadcrumb: [
-      { label: lang.breadcrumbs.home, href: `../${langKey === 'en' ? 'index.html' : `index_${langKey}.html`}` },
+      { label: lang.breadcrumbs.home, href: '../index.html' },
       { label: lang.breadcrumbs.news },
     ],
     jsonLd,
     extraHead: EXTRA_HEAD,
-    extraStyle: newsPageExtraRtlStyle(isRTL),
     bodyClass: 'news-page',
     heroBannerImage: 'images/riksdagsmonitornews-banner.webp',
     faqItems,
     speakableSelectors: ['header.news-page-heading h1', 'header.news-page-heading .news-page-subtitle'],
   });
 
-  const hero = renderHero(lang, metricLabels, displayArticles.length, latestDate);
-  const filters = renderFilterBar(lang, localizeClearFilters(langKey));
+  const hero = renderHero(lang, metricLabels, enArticles.length, latestDate);
+  const filters = renderFilterBar(lang, localizeClearFilters('en'));
   const grid = renderArticleGrid(lang);
-  const script = renderClientScript({ langKey, lang, displayData, isRTL });
-  const seoFallback = renderSeoFallback(lang, langKey, displayArticles);
+  const script = renderClientScript({ displayData });
+  const seoFallback = renderSeoFallback(lang, 'en', enArticles);
   const aiNewsroom = renderAiNewsroomSection(lang);
-  const faq = renderFaqSection(chromeLang, faqItems);
+  const faq = renderFaqSection('en', faqItems);
 
   // Page heading note: canonical chrome puts brand only in <header>; the
   // news-index page itself owns the document <h1> for a11y heading hierarchy
   // and SEO, matching sitemap.html and political-intelligence.html.
   const body = `  <div class="container">
-${needsLanguageNotice ? generateLanguageNotice(langKey) : ''}
-
 ${hero}
 
     <!-- Filter Bar (sticky on scroll, collapsible on mobile via <details>) -->

@@ -26,11 +26,10 @@ As of December 2026:
 
 - The site and its dashboards are live and maintained. Dependency updates, releases and the nightly data refresh continue.
 - The automated newsroom has been paused on purpose since June 2026, so no new articles are being published.
-- The site is offered in 14 languages.
+- Articles are in English and Swedish. The interface is translated in the browser into 14 languages.
 
 **Where it is going.** The next version is planned as a calmer, more explanatory site:
 
-- Swedish and English only.
 - A neutral, explanatory tone instead of the current "political intelligence" framing.
 - Fewer, deeper articles.
 - Written for three audiences: citizens and voters, journalists and researchers, and teachers and students.
@@ -60,7 +59,7 @@ The site is built from two kinds of public data.
 1. An AI agent downloads source documents through the `riksdag-regering` MCP server, along with economic context from IMF, SCB and the World Bank.
 2. It writes analysis files under `analysis/daily/<date>/`, following the methodologies and templates in [`analysis/`](analysis/).
 3. An automatic quality check, the analysis gate, must pass before any article is written.
-4. Scripts turn the analysis into an article and render it as HTML in English and Swedish. A separate workflow translates it into the other 12 languages.
+4. Scripts turn the analysis into an article and render it as HTML in English and Swedish.
 5. Each article type arrives as its own pull request.
 
 [`Article-Generation.md`](Article-Generation.md) describes the full pipeline, and [`WORKFLOWS.md`](WORKFLOWS.md) covers every workflow.
@@ -69,7 +68,7 @@ The site is built from two kinds of public data.
 
 | Path | Contents |
 |------|----------|
-| `index*.html`, `*.html` | Static pages, one file per language |
+| `index.html`, `*.html` | Static pages; the interface is translated in the browser (`src/browser/i18n/`) |
 | `src/browser/` | TypeScript for the dashboards and shared browser code |
 | `scripts/` | Build, data, rendering and validation scripts (TypeScript, run with `tsx`) |
 | `tests/` | Vitest unit and contract tests |
@@ -133,6 +132,7 @@ npm install riksdagsmonitor
 
 **Start here**
 
+- [`docs/FEATURES.md`](docs/FEATURES.md): features grouped into epics, with stories and their status
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): system architecture, plus the December 2026 documentation review
 - [`Article-Generation.md`](Article-Generation.md): how the newsroom produces articles
 - [`WORKFLOWS.md`](WORKFLOWS.md): all GitHub Actions workflows
@@ -142,7 +142,7 @@ npm install riksdagsmonitor
 **Design and data**
 
 - [`DATA_MODEL.md`](DATA_MODEL.md), [`FLOWCHART.md`](FLOWCHART.md), [`STATEDIAGRAM.md`](STATEDIAGRAM.md), [`MINDMAP.md`](MINDMAP.md), [`SWOT.md`](SWOT.md)
-- [`TRANSLATION_GUIDE.md`](TRANSLATION_GUIDE.md): the 14 languages and translation rules
+- [`TRANSLATION_GUIDE.md`](TRANSLATION_GUIDE.md): how the 14 interface languages and the English and Swedish content work
 - [`cia-data/README.md`](cia-data/README.md): the CIA data files
 
 **Security and compliance**

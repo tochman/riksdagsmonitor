@@ -14,14 +14,16 @@ import { readFileSync, existsSync, readdirSync } from 'fs';
 import { resolve, join } from 'path';
 
 const CIA_DATA_DIR = resolve(process.cwd(), 'cia-data');
-// Static filenames keep the repository's legacy `_no` suffix for Norwegian;
-// rendered `hreflang` attributes use BCP-47 `nb` and are validated elsewhere.
-const LOCALIZED_FILE_SUFFIXES = ['', '_ar', '_da', '_de', '_es', '_fi', '_fr', '_he', '_ja', '_ko', '_nl', '_no', '_sv', '_zh'];
+// Home, dashboard and politician pages exist once, in English, and are
+// translated in the browser (src/browser/i18n).
+const LOCALIZED_FILE_SUFFIXES = [''];
+// Political intelligence stays a static English + Swedish pair.
+const CONTENT_FILE_SUFFIXES = ['', '_sv'];
 const LOCALIZED_STATIC_PAGE_SETS = [
   // index + dashboard/index existence is already asserted by dedicated describes above;
   // only list page sets that don't have their own existence block.
-  { base: 'politician-dashboard', directory: '.', label: 'politician dashboard' },
-  { base: 'political-intelligence', directory: '.', label: 'political intelligence' },
+  { base: 'politician-dashboard', directory: '.', label: 'politician dashboard', suffixes: LOCALIZED_FILE_SUFFIXES },
+  { base: 'political-intelligence', directory: '.', label: 'political intelligence', suffixes: CONTENT_FILE_SUFFIXES },
 ];
 
 /**
@@ -254,14 +256,13 @@ describe('Dashboard-CSV Data Integrity', () => {
     });
   });
 
-  describe('Specialised dashboard pages exist for all 14 languages', () => {
+  describe('Specialised dashboard pages exist (one per dashboard)', () => {
     const DASHBOARD_SLUGS = [
       'parties', 'election-cycle', 'committees', 'coalitions',
       'seasonal-patterns', 'pre-election', 'anomaly-detection',
       'ministers', 'risk',
     ];
-    const LANG_SUFFIXES = ['', '_ar', '_da', '_de', '_es', '_fi', '_fr',
-      '_he', '_ja', '_ko', '_nl', '_no', '_sv', '_zh'];
+    const LANG_SUFFIXES = LOCALIZED_FILE_SUFFIXES;
 
     DASHBOARD_SLUGS.forEach(slug => {
       LANG_SUFFIXES.forEach(suffix => {
@@ -274,7 +275,7 @@ describe('Dashboard-CSV Data Integrity', () => {
     });
   });
 
-  describe('CIA dashboard HTML files exist for all 14 languages', () => {
+  describe('CIA dashboard HTML file exists', () => {
     LOCALIZED_FILE_SUFFIXES.forEach(suffix => {
       const filename = `dashboard/index${suffix}.html`;
       it(`should have ${filename}`, () => {
@@ -284,7 +285,7 @@ describe('Dashboard-CSV Data Integrity', () => {
     });
   });
 
-  describe('Main page HTML files exist for all 14 languages', () => {
+  describe('Main page HTML file exists', () => {
     LOCALIZED_FILE_SUFFIXES.forEach(suffix => {
       const filename = suffix === '' ? 'index.html' : `index${suffix}.html`;
       it(`should have ${filename}`, () => {
@@ -295,8 +296,8 @@ describe('Dashboard-CSV Data Integrity', () => {
   });
 
   describe('Political Intelligence localized page coverage', () => {
-    LOCALIZED_STATIC_PAGE_SETS.forEach(({ base, directory, label }) => {
-      LOCALIZED_FILE_SUFFIXES.forEach(suffix => {
+    LOCALIZED_STATIC_PAGE_SETS.forEach(({ base, directory, label, suffixes }) => {
+      suffixes.forEach(suffix => {
         const filename = `${base}${suffix}.html`;
         const relativePath = directory === '.' ? filename : `${directory}/${filename}`;
         const languageLabel = suffix === '' ? 'en (default)' : suffix.slice(1);

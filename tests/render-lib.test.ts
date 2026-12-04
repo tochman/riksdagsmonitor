@@ -653,77 +653,6 @@ describe('render-lib — aggregateAnalysis (integration)', () => {
 // ---------------------------------------------------------------------------
 
 describe('render-lib — article SEO metadata', () => {
-  it('uses the brief H1 and BLUF without fixed description suffixes', () => {
-    const base = {
-      title: 'Security, identity and state control: three propositions',
-      description: 'Three government propositions expand identity controls, population-register oversight and detention powers for security threats.',
-      date: '2026-05-11',
-      articleTypeLabel: 'Propositions',
-      articleTypeId: 'propositions',
-      canonicalPath: 'news/2026-05-11-propositions-en.html',
-    };
-    const en = buildArticleSeoMetadata({ ...base, lang: 'en' });
-    const de = buildArticleSeoMetadata({
-      ...base,
-      lang: 'de',
-      title: 'Sicherheit, Identität und staatliche Kontrolle: drei Vorlagen',
-      description: 'Drei Regierungsvorlagen erweitern Identitätskontrollen, Aufsicht des Melderegisters und Haftbefugnisse bei Sicherheitsbedrohungen.',
-      articleTypeLabel: 'Regierungsvorlagen',
-      canonicalPath: 'news/2026-05-11-propositions-de.html',
-    });
-    // Titles retain the brief H1 within the per-language SERP budget
-    // (EN hardMax 70 chars). The H1 ("Security, identity and state
-    // control: three propositions" = 56 chars) plus brand suffix
-    // " — Riksdagsmonitor" (18 chars) would overshoot 70, so per the
-    // seo-metadata-contract.md §4 cascade the renderer ships the
-    // story-only H1 — brand is already covered by `og:site_name` and
-    // the canonical URL. Pre-2026-05 the renderer appended a
-    // "· 2026-05-11 · en" uniqueness suffix; that was removed when
-    // PR #2723 codified per-language budgets so every available pixel
-    // goes to the story.
-    expect(en.title).toContain('Security, identity and state');
-    expect(de.title).toContain('Sicherheit, Identität');
-    expect(en.title).not.toMatch(/\| .*Propositions:/);
-    expect(de.title).not.toMatch(/\| .*Regierungsvorlagen:/);
-    expect(en.title).not.toContain('update');
-    expect(de.title).not.toContain('update');
-    expect(de.title).not.toContain('Deutsch');
-    // Brand suffix is conditional on budget — when the H1 overshoots
-    // (H1 + " — Riksdagsmonitor" > hardMax) the renderer drops the
-    // brand. Both EN and DE H1s here are >52 chars so brand is dropped.
-    expect(en.title).not.toContain(' — Riksdagsmonitor');
-    expect(de.title).not.toContain(' — Riksdagsmonitor');
-    // Descriptions are the executive-brief BLUF only: no fixed suffix,
-    // context boilerplate, or generated fallback string.
-    expect(en.description).toBe(base.description);
-    expect(en.description).not.toContain('Context:');
-    expect(en.description).not.toContain('(en).');
-    expect(de.description).not.toContain('deutsche Ausgabe');
-    expect(de.description).not.toContain('Berichterstattung');
-    expect(de.description).not.toContain('Riksdag/OSINT provenance');
-    expect(de.description).not.toContain('Context:');
-    expect(en.description).not.toBe(de.description);
-    expect(en.description.length).toBeLessThanOrEqual(200);
-    expect(de.description.length).toBeLessThanOrEqual(200);
-    // Title budget — SERP-friendly with compact uniqueness context.
-    expect(en.title.length).toBeLessThanOrEqual(70);
-    // Keywords pull article-type label + native language name.
-    // (Pre-2026-05 this asserted the EN `German` leak — the fix in
-    // article-seo.ts § buildArticleKeywords intentionally surfaces the
-    // native `Deutsch` instead and drops the EN Language-Meta `.name`
-    // for non-EN locales, per seo-metadata-contract.md §4. See
-    // tests/article-seo-localized-keywords.test.ts for the dedicated
-    // regression suite.)
-    expect(de.keywords).toContain('Regierungsvorlagen');
-    expect(de.keywords).toContain('Deutsch');
-    expect(de.keywords).not.toContain('German');
-    // Native German core keywords must be present (the LANG_CORE_KEYWORDS
-    // entry replaced the English-only CORE_KEYWORDS constant).
-    expect(de.keywords).toContain('Schwedisches Parlament');
-    // English frontmatter seed must NOT leak into a DE page.
-    expect(de.keywords).not.toContain('Swedish Parliament');
-    expect(de.keywords).not.toContain('political intelligence');
-  });
 
   it('cleans malformed HTML fragments and falls back to the story title instead of an empty meta description', () => {
     const seo = buildArticleSeoMetadata({
@@ -749,46 +678,6 @@ describe('render-lib — article SEO metadata', () => {
     expect(seo.description.length).toBeGreaterThan(0);
     expect(seo.description.length).toBeLessThanOrEqual(200);
   });
-
-  it('keeps identical-H1 EN/DE titles identical (brand suffix when budget allows) — canonical URL disambiguates per-language pages', () => {
-    // Pre-2026-05-24 the renderer appended a "· en" / "· de"
-    // uniqueness suffix to avoid identical SERP titles when an
-    // untranslated EN H1 was reused across languages. PR #2723
-    // removed that suffix per `seo-metadata-contract.md` §4 — every
-    // available SERP pixel goes to the story headline, and
-    // per-language disambiguation is handled by `<link rel="canonical">`,
-    // `og:url`, and `<html lang="…">` (all of which differ between
-    // localized pages even when the H1 is identical).
-    const base = {
-      title: 'Tidö Current Mandate',
-      description: 'The same untranslated fallback summary appears on more than one generated legacy HTML article page.',
-      date: '2026-05-11',
-      articleTypeLabel: 'Election cycle',
-      articleTypeId: 'election-cycle-current',
-      canonicalPath: 'news/2026-05-11-election-cycle-current-en.html',
-    };
-
-    const en = buildArticleSeoMetadata({ ...base, lang: 'en' });
-    const de = buildArticleSeoMetadata({
-      ...base,
-      lang: 'de',
-      articleTypeLabel: 'Wahlzyklus',
-      canonicalPath: 'news/2026-05-11-election-cycle-current-de.html',
-    });
-
-    // Short H1 (20 chars) + brand suffix (18 chars) = 38 ≤ 70 EN hardMax
-    // and ≤ 70 DE hardMax — brand is appended for both locales.
-    expect(en.title).toBe('Tidö Current Mandate — Riksdagsmonitor');
-    expect(de.title).toBe('Tidö Current Mandate — Riksdagsmonitor');
-    // Descriptions are byte-equal because the untranslated brief was
-    // re-used as the localized fallback — that's the legacy-collapse
-    // case this test originally guarded against; the editorial fix
-    // belongs upstream in the news-translate pipeline, not in the
-    // SERP renderer.
-    expect(en.description).toBe(de.description);
-    expect(en.description).not.toContain('(en).');
-    expect(de.description).not.toContain('(de).');
-  });
 });
 
 // ---------------------------------------------------------------------------
@@ -802,13 +691,8 @@ describe('render-lib — constants + URL helpers', () => {
     expect(GITHUB_TREE).toBe('https://github.com/Hack23/riksdagsmonitor/tree/main');
   });
 
-  it('LANGUAGES contains all 14 supported languages with en as x-default first', () => {
-    expect(LANGUAGES).toHaveLength(14);
-    expect(LANGUAGES[0]).toBe('en');
-    expect(LANGUAGES).toContain('sv');
-    expect(LANGUAGES).toContain('ar');
-    expect(LANGUAGES).toContain('he');
-    expect(LANGUAGES).toContain('zh');
+  it('LANGUAGES contains the 2 build languages with en as x-default first', () => {
+    expect(LANGUAGES).toEqual(['en', 'sv']);
   });
 
   it('buildGithubBlobUrl strips leading slashes and joins to GITHUB_BLOB', () => {
@@ -1089,16 +973,6 @@ describe('render-lib — renderChromeHead', () => {
     expect(head).toContain('rel="alternate" hreflang="x-default"');
   });
 
-  it('sets dir="rtl" for Arabic', () => {
-    const head = renderChromeHead({
-      lang: 'ar',
-      title: 'T',
-      description: 'd',
-      canonicalPath: 'news/x-ar.html',
-    });
-    expect(head).toMatch(/<html lang="ar" dir="rtl">/);
-  });
-
   it('sets dir="ltr" for English', () => {
     const head = renderChromeHead({
       lang: 'en',
@@ -1146,32 +1020,55 @@ describe('render-lib — buildChrome', () => {
     expect(chrome.headerHtml).toContain('class="skip-link"');
     expect(chrome.headerHtml).toContain('class="rm-site-header"');
     expect(chrome.headerHtml).toContain('class="rm-site-nav"');
-    expect(chrome.headerHtml).toContain('class="rm-lang-switcher"');
+    expect(chrome.headerHtml).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
     expect(chrome.footerHtml).toContain('class="rm-site-footer"');
     expect(chrome.footerHtml).toContain('Apache-2.0');
     expect(chrome.footerHtml).toContain('GDPR');
   });
 
-  it('language switcher lists every language EXCEPT the current one', () => {
+  it('renders an empty language-picker slot (filled in the browser) instead of a link list', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'T',
       description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    // Should include sv, da, no, …  (13 others)
-    expect(chrome.headerHtml).toMatch(/lang="sv"/);
-    expect(chrome.headerHtml).toMatch(/lang="ar"/);
-    // Current language link should NOT be in the dropdown (it is in the summary).
-    // Scope the split to the dropdown's own container so the always-visible
-    // horizontal `.rm-lang-bar` row that follows the header is not included.
-    const dropdownStart = chrome.headerHtml.indexOf('rm-lang-switcher-dropdown');
-    const dropdownEnd = chrome.headerHtml.indexOf('</details>', dropdownStart);
-    expect(dropdownStart).toBeGreaterThanOrEqual(0);
-    expect(dropdownEnd).toBeGreaterThanOrEqual(0);
-    expect(dropdownEnd).toBeGreaterThan(dropdownStart);
-    const dropdown = chrome.headerHtml.slice(dropdownStart, dropdownEnd);
-    expect(dropdown).not.toMatch(/>\s*English\s*</);
+    const slot = chrome.headerHtml.match(/<div class="rm-lang-picker" data-rm-language-slot>[\s\S]*?<\/div>/)?.[0] ?? '';
+    expect(slot).not.toBe('');
+    // The no-JS placeholder shows only the current language, no links.
+    expect(slot).toContain('class="rm-lang-picker-current"');
+    expect(slot).toMatch(/English/);
+    expect(slot).not.toContain('<a ');
+    // The legacy <details> dropdown is gone.
+    expect(chrome.headerHtml).not.toContain('rm-lang-switcher');
+    expect(chrome.headerHtml).not.toContain('<details');
+  });
+
+  it('points Swedish header links at the single browser-translated pages via ?lang=sv', () => {
+    const sv = buildChrome({
+      lang: 'sv',
+      title: 'T',
+      description: 'd',
+      canonicalPath: 'news/x-sv.html',
+    });
+    expect(sv.headerHtml).toContain('href="../index.html?lang=sv"');
+    expect(sv.headerHtml).toContain('href="../news/index.html?lang=sv"');
+    expect(sv.headerHtml).toContain('href="../dashboard/index.html?lang=sv"');
+    expect(sv.headerHtml).toContain('href="../politician-dashboard.html?lang=sv"');
+    // Sitemap and political-intelligence keep their static Swedish copies.
+    expect(sv.headerHtml).toContain('href="../sitemap_sv.html"');
+    expect(sv.headerHtml).toContain('href="../political-intelligence_sv.html"');
+    expect(sv.headerHtml).not.toMatch(/href="[^"]*index_sv\.html"/);
+  });
+
+  it('loads the browser i18n entry module in <head>', () => {
+    const chrome = buildChrome({
+      lang: 'en',
+      title: 'T',
+      description: 'd',
+      canonicalPath: 'news/x-en.html',
+    });
+    expect(chrome.head).toContain('<script type="module" src="/src/browser/i18n-entry.ts">');
   });
 
   it('appends bodyClass to the <body> class list', () => {
@@ -1197,31 +1094,18 @@ describe('render-lib — buildChrome', () => {
     expect(chrome.headerHtml).not.toMatch(/<body class="rm-article-body /);
   });
 
-  it('renders the always-visible horizontal language bar by default', () => {
-    const chrome = buildChrome({
-      lang: 'en',
-      title: 'T',
-      description: 'd',
-      canonicalPath: 'news/x-en.html',
-    });
-    expect(chrome.headerHtml).toMatch(/<nav class="language-switcher rm-lang-bar"/);
-    // Current language is rendered as a non-interactive <span> with
-    // aria-current="page" rather than an `<a href="#">`.
-    expect(chrome.headerHtml).toMatch(/<span class="lang-link active"[^>]*aria-current="page"/);
-  });
-
-  it('suppresses the horizontal language bar when languageBar is false', () => {
-    const chrome = buildChrome({
-      lang: 'en',
-      title: 'T',
-      description: 'd',
-      canonicalPath: 'news/x-en.html',
-      languageBar: false,
-    });
-    expect(chrome.headerHtml).not.toMatch(/rm-lang-bar/);
-    // The compact <details> dropdown is still rendered — only the
-    // horizontal row is gated by `languageBar`.
-    expect(chrome.headerHtml).toMatch(/rm-lang-switcher-dropdown/);
+  it('never renders the legacy horizontal language bar', () => {
+    for (const languageBar of [undefined, true, false]) {
+      const chrome = buildChrome({
+        lang: 'en',
+        title: 'T',
+        description: 'd',
+        canonicalPath: 'news/x-en.html',
+        languageBar,
+      });
+      expect(chrome.headerHtml).not.toMatch(/rm-lang-bar/);
+      expect(chrome.headerHtml).toContain('data-rm-language-slot');
+    }
   });
 
   it('renders the hero banner immediately after the site header by default', () => {
@@ -1347,10 +1231,10 @@ describe('render-lib — buildChrome', () => {
     });
     expect(chrome.footerHtml).toContain('class="rm-footer-langs"');
     expect(chrome.footerHtml).toContain('aria-label="Switch language"');
-    // 13 other languages in the footer switcher (all except current)
+    // The only other build language (sv) in the footer row
     const langAttrs = (chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '')
       .match(/lang="[a-zA-Z-]+"/g) ?? [];
-    expect(langAttrs).toHaveLength(13);
+    expect(langAttrs).toEqual(['lang="sv"']);
   });
 
   it('emits a header dark/light theme toggle button (id="theme-toggle")', () => {
@@ -1422,12 +1306,11 @@ describe('render-lib — buildChrome', () => {
       canonicalPath: 'sitemap.html',
       defaultAlternateBase: 'sitemap.html',
     });
-    // SV alternate should fall back to sitemap_sv.html, not index_sv.html
-    expect(chrome.headerHtml).toContain('href="sitemap_sv.html"');
-    expect(chrome.footerHtml).toContain('href="sitemap_sv.html"');
-    // No accidental fallback to the default index_sv.html in the lang switcher
-    const dropdown = chrome.headerHtml.split('rm-lang-switcher-dropdown')[1] ?? '';
-    expect(dropdown).not.toContain('href="index_sv.html"');
+    // SV alternate in the footer language row should fall back to
+    // sitemap_sv.html, not index_sv.html
+    const footerLangs = chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    expect(footerLangs).toContain('href="sitemap_sv.html"');
+    expect(footerLangs).not.toContain('href="index_sv.html"');
   });
 });
 
@@ -2386,18 +2269,6 @@ describe('render-lib — stripBodyDuplicateSections', () => {
     const localizedExpectations = {
       en: { heading: 'Reader Intelligence Guide', auditLabel: 'Audit appendix' },
       sv: { heading: 'Läsarens underrättelseguide', auditLabel: 'Revisionsappendix' },
-      da: { heading: 'Læserens efterretningsguide', auditLabel: 'Revisionsappendiks' },
-      no: { heading: 'Leserens etterretningsguide', auditLabel: 'Revisjonsvedlegg' },
-      fi: { heading: 'Lukijan tiedusteluopas', auditLabel: 'Tarkastusliite' },
-      de: { heading: 'Nachrichtendienstlicher Leseleitfaden', auditLabel: 'Prüfungsanhang' },
-      fr: { heading: 'Guide de renseignement du lecteur', auditLabel: "Annexe d&#039;audit" },
-      es: { heading: 'Guía de inteligencia del lector', auditLabel: 'Apéndice de auditoría' },
-      nl: { heading: 'Inlichtingengids voor de lezer', auditLabel: 'Auditbijlage' },
-      ar: { heading: 'دليل القارئ الاستخباراتي', auditLabel: 'ملحق التدقيق' },
-      he: { heading: 'מדריך המודיעין לקורא', auditLabel: 'נספח ביקורת' },
-      ja: { heading: '読者向けインテリジェンスガイド', auditLabel: '監査付録' },
-      ko: { heading: '독자 인텔리전스 가이드', auditLabel: '감사 부록' },
-      zh: { heading: '读者情报指南', auditLabel: '审计附录' },
     } satisfies Record<Language, { heading: string; auditLabel: string }>;
     const expectations = LANGUAGES.map(lang => ({ lang, ...localizedExpectations[lang] }));
 

@@ -54,13 +54,9 @@ describe('Sitemap Generation', () => {
       expect(xml).toContain('<loc>https://riksdagsmonitor.com/index.html</loc>');
     });
 
-    it('should include language index pages', () => {
+    it('should not list per-language home pages (the home page is translated in the browser)', () => {
       const xml = module.generateSitemap();
-      expect(xml).toContain('index_sv.html');
-      expect(xml).toContain('index_da.html');
-      expect(xml).toContain('index_fi.html');
-      expect(xml).toContain('index_de.html');
-      expect(xml).toContain('index_fr.html');
+      expect(xml).not.toMatch(/\/index_[a-z]{2}\.html/);
     });
 
     it('should include politician dashboard page', () => {
@@ -79,7 +75,7 @@ describe('Sitemap Generation', () => {
       expect(xml).toContain('sitemap.html');
       // Localized HTML sitemaps are advertised only when their file exists on
       // disk; in the unit-test job (no prebuild) they may be absent.
-      for (const lang of ['sv', 'de', 'no']) {
+      for (const lang of ['sv']) {
         if (fs.existsSync(`sitemap_${lang}.html`)) {
           expect(xml).toContain(`sitemap_${lang}.html`);
         }
@@ -116,7 +112,7 @@ describe('Sitemap Generation', () => {
     it('should include all 14 news index languages when they exist', () => {
       const xml = module.generateSitemap();
       // ja/ko/zh were previously omitted from the hardcoded list.
-      for (const lang of ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh']) {
+      for (const lang of ['sv']) {
         if (fs.existsSync(`news/index_${lang}.html`)) {
           expect(xml).toContain(`news/index_${lang}.html`);
         }
@@ -130,7 +126,7 @@ describe('Sitemap Generation', () => {
       if (fs.existsSync('rss.xml')) {
         expect(xml).toContain('https://riksdagsmonitor.com/rss.xml');
       }
-      for (const lang of ['sv', 'de', 'no', 'ja', 'ko', 'zh']) {
+      for (const lang of ['sv']) {
         if (fs.existsSync(`rss_${lang}.xml`)) {
           expect(xml).toContain(`https://riksdagsmonitor.com/rss_${lang}.xml`);
         }

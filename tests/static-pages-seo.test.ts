@@ -36,31 +36,9 @@ import {
 import type { Language } from '../scripts/types/language.js';
 
 const ALL_LANGS: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 const FAMILIES: readonly StaticPageFamily[] = ['home', 'dashboard', 'politician'];
-
-// Reproduction of the German politician-dashboard `<head>` shape (as
-// shipped pre-fix) — just enough to drive the enhancer without spinning
-// up the full file.
-const SAMPLE_HTML_DE_POLITICIAN = `<!DOCTYPE html>
-<html lang="de">
-<head>
-<title>Politikerkarriere- und Produktivitätsanalyse | Riksdagsmonitor</title>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="canonical" href="https://riksdagsmonitor.com/politician-dashboard_de.html">
-<meta name="description" content="Umfassende Analyse der 349 schwedischen Parlamentsabgeordneten.">
-<meta name="keywords" content="politician analytics, MP productivity, career trajectory, riksdag politicians, Swedish parliament, legislative output, committee activity">
-<meta property="og:title" content="Politikerkarriere- und Produktivitätsanalyse">
-<meta property="og:description" content="Umfassende Analyse der 349 schwedischen Parlamentsabgeordneten.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://riksdagsmonitor.com/politician-dashboard_de.html">
-<meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-</head>
-<body><h1>Politikerkarriere- und Produktivitätsanalyse</h1></body>
-</html>`;
 
 describe('buildStaticPageKeywords — per family × language matrix', () => {
   it.each(FAMILIES)('returns a 7-token native keyword string for every language (family=%s)', (family) => {
@@ -74,9 +52,8 @@ describe('buildStaticPageKeywords — per family × language matrix', () => {
   it('returns DISTINCT keyword strings across languages for the same family', () => {
     for (const family of FAMILIES) {
       const strings = new Set(ALL_LANGS.map((lang) => buildStaticPageKeywords(family, lang)));
-      // 14 languages → at least 13 unique strings (English may match
-      // English, but Swedish must not match German, etc.).
-      expect(strings.size).toBeGreaterThanOrEqual(13);
+      // Swedish must not reuse the English keyword string.
+      expect(strings.size).toBe(ALL_LANGS.length);
     }
   });
 
@@ -96,52 +73,18 @@ describe('buildStaticPageKeywords — per family × language matrix', () => {
       expect(buildStaticPageKeywords('home', lang)).toContain('OSINT');
     }
   });
-
-  it('uses native vocabulary for German (no English leakage)', () => {
-    const en = buildStaticPageKeywords('politician', 'en');
-    const de = buildStaticPageKeywords('politician', 'de');
-    expect(de).not.toBe(en);
-    expect(de).toContain('Politikeranalyse');
-    expect(de).toContain('schwedisches Parlament');
-    expect(de).not.toContain('MP productivity');
-    expect(de).not.toContain('career trajectory');
-  });
-
-  it('uses native vocabulary for Arabic (no English leakage; RTL script)', () => {
-    const ar = buildStaticPageKeywords('politician', 'ar');
-    expect(ar).toContain('تحليلات السياسيين');
-    expect(ar).toContain('البرلمان السويدي');
-    expect(ar).not.toContain('MP productivity');
-  });
-
-  it('uses native vocabulary for Japanese (CJK script)', () => {
-    const ja = buildStaticPageKeywords('politician', 'ja');
-    expect(ja).toContain('政治家分析');
-    expect(ja).toContain('スウェーデン議会');
-    expect(ja).not.toContain('MP productivity');
-  });
 });
 
 describe('buildStaticPageOgLocaleBlock', () => {
-  it('emits one og:locale for the page and 13 og:locale:alternate siblings', () => {
-    const out = buildStaticPageOgLocaleBlock('de');
-    const localeCount = (out.match(/og:locale"/g) ?? []).length;
-    const alternateCount = (out.match(/og:locale:alternate/g) ?? []).length;
-    expect(localeCount).toBe(1);
-    expect(alternateCount).toBe(13);
+  it('emits one og:locale for the page and one og:locale:alternate sibling', () => {
+    const out = buildStaticPageOgLocaleBlock('sv');
+    expect((out.match(/og:locale"/g) ?? []).length).toBe(1);
+    expect((out.match(/og:locale:alternate/g) ?? []).length).toBe(1);
   });
 
   it('uses the canonical territory code for each language', () => {
-    expect(buildStaticPageOgLocaleBlock('de')).toContain('content="de_DE"');
-    expect(buildStaticPageOgLocaleBlock('sv')).toContain('content="sv_SE"');
-    expect(buildStaticPageOgLocaleBlock('ar')).toContain('content="ar_SA"');
-    expect(buildStaticPageOgLocaleBlock('he')).toContain('content="he_IL"');
-    expect(buildStaticPageOgLocaleBlock('ja')).toContain('content="ja_JP"');
-    expect(buildStaticPageOgLocaleBlock('zh')).toContain('content="zh_CN"');
-  });
-
-  it('uses nb_NO for Norwegian (BCP-47 convention)', () => {
-    expect(buildStaticPageOgLocaleBlock('no')).toContain('property="og:locale" content="nb_NO"');
+    expect(buildStaticPageOgLocaleBlock('sv')).toContain('property="og:locale" content="sv_SE"');
+    expect(buildStaticPageOgLocaleBlock('en')).toContain('property="og:locale" content="en_US"');
   });
 });
 
@@ -177,84 +120,6 @@ describe('buildStaticPageTwitterCardBlock', () => {
 });
 
 describe('buildStaticPageJsonLd', () => {
-  it('emits a WebSite + Organization + WebPage graph with Speakable for h1', () => {
-    const out = buildStaticPageJsonLd({
-      title: 'Politikerkarriere- und Produktivitätsanalyse',
-      description: 'Umfassende Analyse.',
-      canonicalUrl: 'https://riksdagsmonitor.com/politician-dashboard_de.html',
-      lang: 'de',
-      family: 'politician',
-    });
-    expect(out).toContain('<script type="application/ld+json">');
-    // Parse the JSON to verify shape
-    const jsonText = out.replace(/^<script[^>]*>\s*/i, '').replace(/\s*<\/script>$/i, '');
-    const parsed = JSON.parse(jsonText);
-    expect(parsed['@context']).toBe('https://schema.org');
-    const types = parsed['@graph'].map((node: { '@type': string }) => node['@type']);
-    expect(types).toContain('WebSite');
-    expect(types).toContain('Organization');
-    expect(types).toContain('WebPage');
-    const webPage = parsed['@graph'].find(
-      (node: { '@type': string }) => node['@type'] === 'WebPage',
-    );
-    expect(webPage.inLanguage).toBe('de');
-    expect(webPage.speakable.cssSelector).toEqual(['h1']);
-    expect(webPage.about.name).toContain('Politiker');
-  });
-
-  it('uses `nb` for Norwegian inLanguage (BCP-47)', () => {
-    const out = buildStaticPageJsonLd({
-      title: 'X',
-      description: 'Y',
-      canonicalUrl: 'https://riksdagsmonitor.com/index_no.html',
-      lang: 'no',
-      family: 'home',
-    });
-    const jsonText = out.replace(/^<script[^>]*>\s*/i, '').replace(/\s*<\/script>$/i, '');
-    const parsed = JSON.parse(jsonText);
-    const webPage = parsed['@graph'].find(
-      (node: { '@type': string }) => node['@type'] === 'WebPage',
-    );
-    expect(webPage.inLanguage).toBe('nb');
-  });
-
-  it('emits a BreadcrumbList node with two items for dashboard / politician families', () => {
-    const out = buildStaticPageJsonLd({
-      title: 'Politikerkarriere',
-      description: 'Y',
-      canonicalUrl: 'https://riksdagsmonitor.com/politician-dashboard_de.html',
-      lang: 'de',
-      family: 'politician',
-    });
-    const jsonText = out.replace(/^<script[^>]*>\s*/i, '').replace(/\s*<\/script>$/i, '');
-    const parsed = JSON.parse(jsonText);
-    const breadcrumb = parsed['@graph'].find(
-      (node: { '@type': string }) => node['@type'] === 'BreadcrumbList',
-    );
-    expect(breadcrumb).toBeDefined();
-    expect(breadcrumb['@id']).toBe(
-      'https://riksdagsmonitor.com/politician-dashboard_de.html#breadcrumb',
-    );
-    expect(breadcrumb.itemListElement).toHaveLength(2);
-    expect(breadcrumb.itemListElement[0].position).toBe(1);
-    expect(breadcrumb.itemListElement[0].name).toBe('Startseite');
-    expect(breadcrumb.itemListElement[0].item).toBe(
-      'https://riksdagsmonitor.com/index_de.html',
-    );
-    expect(breadcrumb.itemListElement[1].position).toBe(2);
-    expect(breadcrumb.itemListElement[1].name).toBe('Politiker-Dashboard');
-    expect(breadcrumb.itemListElement[1].item).toBe(
-      'https://riksdagsmonitor.com/politician-dashboard_de.html',
-    );
-    // The WebPage node must reference the BreadcrumbList by @id so the
-    // graph is connected (Google rich-results pattern).
-    const webPage = parsed['@graph'].find(
-      (node: { '@type': string }) => node['@type'] === 'WebPage',
-    );
-    expect(webPage.breadcrumb).toEqual({
-      '@id': 'https://riksdagsmonitor.com/politician-dashboard_de.html#breadcrumb',
-    });
-  });
 
   it('emits a single-item BreadcrumbList for the home family (EN home URL)', () => {
     const out = buildStaticPageJsonLd({
@@ -272,97 +137,6 @@ describe('buildStaticPageJsonLd', () => {
     expect(breadcrumb.itemListElement).toHaveLength(1);
     expect(breadcrumb.itemListElement[0].name).toBe('Home');
     expect(breadcrumb.itemListElement[0].item).toBe('https://riksdagsmonitor.com/');
-  });
-
-  it('localises BreadcrumbList Home label per language (ar / ja / zh)', () => {
-    const cases: ReadonlyArray<readonly [Language, string]> = [
-      ['ar', 'الرئيسية'],
-      ['ja', 'ホーム'],
-      ['zh', '首页'],
-    ];
-    for (const [lang, expected] of cases) {
-      const out = buildStaticPageJsonLd({
-        title: 't', description: 'd',
-        canonicalUrl: `https://riksdagsmonitor.com/dashboard/index_${lang}.html`,
-        lang, family: 'dashboard',
-      });
-      const jsonText = out.replace(/^<script[^>]*>\s*/i, '').replace(/\s*<\/script>$/i, '');
-      const parsed = JSON.parse(jsonText);
-      const breadcrumb = parsed['@graph'].find(
-        (n: { '@type': string }) => n['@type'] === 'BreadcrumbList',
-      );
-      expect(breadcrumb.itemListElement[0].name).toBe(expected);
-    }
-  });
-});
-
-describe('enhanceStaticPageHead — integration (DE politician-dashboard)', () => {
-  const enhanced = enhanceStaticPageHead({
-    html: SAMPLE_HTML_DE_POLITICIAN,
-    lang: 'de',
-    family: 'politician',
-  });
-
-  it('replaces the EN keyword string with native German keywords', () => {
-    expect(enhanced).not.toContain('politician analytics, MP productivity');
-    expect(enhanced).toContain('Politikeranalyse');
-    expect(enhanced).toContain('schwedisches Parlament');
-  });
-
-  it('emits a full og:locale matrix (de_DE primary, 13 alternates)', () => {
-    expect(enhanced).toContain('<meta property="og:locale" content="de_DE">');
-    expect(enhanced).toContain('content="en_US"');
-    expect(enhanced).toContain('content="sv_SE"');
-    expect(enhanced).toContain('content="ar_SA"');
-    expect(enhanced).toContain('content="ja_JP"');
-  });
-
-  it('adds the Twitter Card block (was missing on politician-dashboard*)', () => {
-    expect(enhanced).toContain('twitter:card" content="summary_large_image"');
-    expect(enhanced).toContain('twitter:title" content="Politikerkarriere- und Produktivitätsanalyse');
-    expect(enhanced).toContain('twitter:description" content="Umfassende Analyse');
-  });
-
-  it('adds the JSON-LD WebSite + WebPage + Speakable block', () => {
-    expect(enhanced).toContain('<script type="application/ld+json">');
-    expect(enhanced).toContain('"@type": "WebSite"');
-    expect(enhanced).toContain('"@type": "WebPage"');
-    expect(enhanced).toContain('"speakable"');
-    expect(enhanced).toContain('"inLanguage": "de"');
-  });
-
-  it('preserves the original <title> and <meta name="description"> verbatim', () => {
-    expect(enhanced).toContain('<title>Politikerkarriere- und Produktivitätsanalyse | Riksdagsmonitor</title>');
-    expect(enhanced).toContain('Umfassende Analyse der 349 schwedischen Parlamentsabgeordneten.');
-  });
-
-  it('is idempotent — running twice yields the same output as once', () => {
-    const once = enhanceStaticPageHead({
-      html: SAMPLE_HTML_DE_POLITICIAN,
-      lang: 'de',
-      family: 'politician',
-    });
-    const twice = enhanceStaticPageHead({
-      html: once,
-      lang: 'de',
-      family: 'politician',
-    });
-    expect(twice).toBe(once);
-  });
-
-  it('emits exactly one <meta name="keywords"> tag (no duplication on re-run)', () => {
-    const matches = enhanced.match(/<meta\s+name=["']keywords["'][^>]*>/gi) ?? [];
-    expect(matches.length).toBe(1);
-  });
-
-  it('emits exactly one og:locale primary tag', () => {
-    const primary = enhanced.match(/<meta\s+property=["']og:locale["'][^>]*>/gi) ?? [];
-    expect(primary.length).toBe(1);
-  });
-
-  it('emits exactly 13 og:locale:alternate tags', () => {
-    const alternates = enhanced.match(/<meta\s+property=["']og:locale:alternate["'][^>]*>/gi) ?? [];
-    expect(alternates.length).toBe(13);
   });
 });
 

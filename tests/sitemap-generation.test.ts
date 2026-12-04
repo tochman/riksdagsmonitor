@@ -64,14 +64,9 @@ describe('Sitemap Generation', () => {
       expect(sitemapContent).toContain('<loc>https://riksdagsmonitor.com/index.html</loc>');
     });
 
-    it('should include all 14 language index pages', () => {
-      const languages: readonly string[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
-      languages.forEach(lang => {
-        const url: string = lang === 'en'
-          ? 'https://riksdagsmonitor.com/index.html'
-          : `https://riksdagsmonitor.com/index_${lang}.html`;
-        expect(sitemapContent, `Missing index page for language: ${lang}`).toContain(url);
-      });
+    it('should list the home page once, with no per-language index_xx.html copies', () => {
+      expect(sitemapContent.match(/<loc>https:\/\/riksdagsmonitor\.com\/index\.html<\/loc>/g)).toHaveLength(1);
+      expect(sitemapContent).not.toMatch(/riksdagsmonitor\.com\/index_[a-z]{2}\.html/);
     });
 
     it('should include politician dashboard', () => {
@@ -84,24 +79,10 @@ describe('Sitemap Generation', () => {
       expect(sitemapContent).toContain('<loc>https://riksdagsmonitor.com/dashboard/index.html</loc>');
     });
 
-    it('should include dashboard pages for all languages', () => {
-      const languages: readonly string[] = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
-
-      // Assert that each expected language-specific dashboard page is present
-      languages.forEach((lang) => {
-        const expectedLoc = `<loc>https://riksdagsmonitor.com/dashboard/index_${lang}.html</loc>`;
-        expect(
-          sitemapContent,
-          `Missing dashboard page for language: ${lang}`
-        ).toContain(expectedLoc);
-      });
-
-      // Additionally ensure the sitemap doesn't silently drop or add language dashboards
-      // Match only <loc> tags, not xhtml:link alternates
-      const dashboardUrls: RegExpMatchArray | null = sitemapContent.match(/<loc>https:\/\/riksdagsmonitor\.com\/dashboard\/index_\w+\.html<\/loc>/g);
-      const dashboardUrlCount: number = (dashboardUrls || []).length;
-      console.log(`  ✓ Found ${dashboardUrlCount} non-English dashboard pages`);
-      expect(dashboardUrlCount).toBe(languages.length);
+    it('should not list per-language dashboard copies (dashboards are translated in the browser)', () => {
+      expect(sitemapContent).not.toMatch(/dashboard\/index_\w+\.html/);
+      expect(sitemapContent).not.toMatch(/dashboards\/[a-z-]+_[a-z]{2}\.html/);
+      expect(sitemapContent).not.toMatch(/politician-dashboard_[a-z]{2}\.html/);
     });
   });
 
@@ -123,7 +104,7 @@ describe('Sitemap Generation', () => {
 
     it('should include articles in multiple languages', () => {
       // Check for language-specific news articles (flat or date-based directory structure)
-      const languages: readonly string[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+      const languages: readonly string[] = ['en', 'sv'];
       const foundLanguages = new Set<string>();
 
       languages.forEach(lang => {
@@ -134,7 +115,7 @@ describe('Sitemap Generation', () => {
       });
 
       console.log(`  ✓ Found articles in ${foundLanguages.size} languages: ${Array.from(foundLanguages).join(', ')}`);
-      expect(foundLanguages.size).toBeGreaterThan(5);
+      expect(Array.from(foundLanguages).sort()).toEqual(['en', 'sv']);
     });
 
     it('should include hreflang alternates for news articles', () => {
@@ -223,7 +204,7 @@ describe('Sitemap Generation', () => {
     it('should include sitemap pages for multiple languages', () => {
       // Localized HTML sitemaps are advertised only when their backing file
       // exists; they are build-generated (gitignored) and absent without prebuild.
-      const nonEnLanguages: readonly string[] = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+      const nonEnLanguages: readonly string[] = ['sv'];
       nonEnLanguages.forEach(lang => {
         if (fs.existsSync(path.join(rootDir, `sitemap_${lang}.html`))) {
           expect(sitemapContent, `Should include sitemap_${lang}.html`).toContain(`sitemap_${lang}.html`);
@@ -281,33 +262,26 @@ describe('Sitemap Generation', () => {
   });
 
   describe('Comprehensive Locale Validation', () => {
-    const allLanguages: readonly string[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
-    /** Map file-suffix language codes to BCP-47 hreflang codes (no → nb). */
-    const hreflang = (lang: string): string => lang === 'no' ? 'nb' : lang;
-
-    it('should have hreflang alternates for the main index page covering all 14 languages', () => {
-      // Find the index.html URL entry which should have all hreflang alternates
+    const allLanguages: readonly string[] = ['en', 'sv'];
+    it('should have en + x-default hreflang alternates for the main index page', () => {
       const indexEntry: RegExpMatchArray | null = sitemapContent.match(/<url>\s*<loc>https:\/\/riksdagsmonitor\.com\/index\.html<\/loc>[\s\S]*?<\/url>/);
       expect(indexEntry, 'Main index URL entry should exist').toBeTruthy();
       const entry: string = indexEntry![0];
-
-      allLanguages.forEach(lang => {
-        const expected: string = lang === 'en' ? 'index.html' : `index_${lang}.html`;
-        expect(entry, `Main index should have hreflang alternate for ${lang}`).toContain(`hreflang="${hreflang(lang)}"`);
-        expect(entry, `Main index should link to ${expected}`).toContain(expected);
-      });
+      expect(entry).toContain('hreflang="en" href="https://riksdagsmonitor.com/index.html"');
+      expect(entry).toContain('hreflang="x-default" href="https://riksdagsmonitor.com/index.html"');
+      expect(entry).not.toContain('index_sv.html');
     });
 
-    it('should have individual entries for all 14 language index pages', () => {
-      allLanguages.forEach(lang => {
-        const url: string = lang === 'en'
-          ? 'https://riksdagsmonitor.com/index.html'
-          : `https://riksdagsmonitor.com/index_${lang}.html`;
-        expect(sitemapContent, `Should include index page for ${lang}`).toContain(`<loc>${url}</loc>`);
-      });
+    it('should only use the en / sv / x-default hreflang codes', () => {
+      const codes = new Set(
+        Array.from(sitemapContent.matchAll(/hreflang="([^"]+)"/g)).map((m) => m[1]!),
+      );
+      for (const code of codes) {
+        expect(['en', 'sv', 'x-default'], `unexpected hreflang ${code}`).toContain(code);
+      }
     });
 
-    it('should have entries for all 14 dashboard language pages', () => {
+    it('should have entries for the dashboard pages that exist on disk', () => {
       allLanguages.forEach(lang => {
         const url: string = lang === 'en'
           ? 'https://riksdagsmonitor.com/dashboard/index.html'
@@ -319,13 +293,13 @@ describe('Sitemap Generation', () => {
       });
     });
 
-    it('should have sitemap HTML pages for all 14 languages', () => {
+    it('should have sitemap HTML pages for en and sv', () => {
       // sitemap.html and sitemap_<lang>.html are build-generated (gitignored);
       // the sitemap advertises each only when its backing file exists.
       if (fs.existsSync(path.join(rootDir, 'sitemap.html'))) {
         expect(sitemapContent).toContain('<loc>https://riksdagsmonitor.com/sitemap.html</loc>');
       }
-      const nonEnLanguages: readonly string[] = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+      const nonEnLanguages: readonly string[] = ['sv'];
       nonEnLanguages.forEach(lang => {
         if (fs.existsSync(path.join(rootDir, `sitemap_${lang}.html`))) {
           expect(sitemapContent, `Should include sitemap_${lang}.html`).toContain(`<loc>https://riksdagsmonitor.com/sitemap_${lang}.html</loc>`);
@@ -391,7 +365,7 @@ describe('Sitemap Generation', () => {
       if (fs.existsSync(path.join(rootDir, 'news', 'index.html'))) {
         expect(sitemapContent).toContain('<loc>https://riksdagsmonitor.com/news/</loc>');
       }
-      const newsIndexAlternates: readonly string[] = ['sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he'];
+      const newsIndexAlternates: readonly string[] = ['sv'];
       newsIndexAlternates.forEach(lang => {
         if (fs.existsSync(path.join(rootDir, 'news', `index_${lang}.html`))) {
           expect(sitemapContent, `Should include news/index_${lang}.html`).toContain(`news/index_${lang}.html`);

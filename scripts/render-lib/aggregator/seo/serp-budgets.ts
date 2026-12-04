@@ -70,20 +70,6 @@ export const LANG_TITLE_WINDOWS: Readonly<Record<string, SerpBudget>> = {
   // Latin LTR — 9 languages, all 55–70 (Google desktop SERP)
   en: { softMin: 55, hardMax: 70 },
   sv: { softMin: 55, hardMax: 70 },
-  da: { softMin: 55, hardMax: 70 },
-  no: { softMin: 55, hardMax: 70 },
-  fi: { softMin: 55, hardMax: 70 },
-  de: { softMin: 55, hardMax: 70 },
-  fr: { softMin: 55, hardMax: 70 },
-  es: { softMin: 55, hardMax: 70 },
-  nl: { softMin: 55, hardMax: 70 },
-  // RTL — 2 languages, 45–60
-  ar: { softMin: 45, hardMax: 60 },
-  he: { softMin: 45, hardMax: 60 },
-  // CJK — 3 languages, 30–45 (count CJK glyphs, not bytes)
-  ja: { softMin: 30, hardMax: 45 },
-  ko: { softMin: 30, hardMax: 45 },
-  zh: { softMin: 30, hardMax: 45 },
 };
 
 /**
@@ -100,20 +86,6 @@ export const LANG_DESCRIPTION_WINDOWS: Readonly<Record<string, SerpBudget>> = {
   // Latin LTR — 9 languages, all 140-200
   en: { softMin: 140, hardMax: 200 },
   sv: { softMin: 140, hardMax: 200 },
-  da: { softMin: 140, hardMax: 200 },
-  no: { softMin: 140, hardMax: 200 },
-  fi: { softMin: 140, hardMax: 200 },
-  de: { softMin: 140, hardMax: 200 },
-  fr: { softMin: 140, hardMax: 200 },
-  es: { softMin: 140, hardMax: 200 },
-  nl: { softMin: 140, hardMax: 200 },
-  // RTL — 2 languages, 120-170
-  ar: { softMin: 120, hardMax: 170 },
-  he: { softMin: 120, hardMax: 170 },
-  // CJK — 3 languages, 70-120 (count CJK glyphs, not bytes)
-  ja: { softMin: 70, hardMax: 120 },
-  ko: { softMin: 70, hardMax: 120 },
-  zh: { softMin: 70, hardMax: 120 },
 };
 
 /**

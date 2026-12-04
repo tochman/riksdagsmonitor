@@ -288,12 +288,6 @@ describe('Article Scannability Transforms', () => {
       const result = generateArticleToc(html, 'sv');
       expect(result).toContain('>Dokumentspecifik underrättelse</span>');
     });
-
-    it('falls back to the heading text for sections without a curated localisation', () => {
-      const html = '<h2 id="rm-quux-unknown">Quux</h2><p>X</p><h2 id="rm-b">B</h2><p>Y</p>';
-      const result = generateArticleToc(html, 'fr');
-      expect(result).toContain('>Quux</span>');
-    });
   });
 
   describe('renderMethodologyFooter', () => {
@@ -310,11 +304,6 @@ describe('Article Scannability Transforms', () => {
     it('renders Swedish methodology footer', () => {
       const result = renderMethodologyFooter('sv');
       expect(result).toContain('Bedömningsmetodik');
-    });
-
-    it('falls back to English for unsupported languages', () => {
-      const result = renderMethodologyFooter('ja');
-      expect(result).toContain('Assessment Methodology');
     });
   });
 

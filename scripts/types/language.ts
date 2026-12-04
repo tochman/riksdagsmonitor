@@ -6,19 +6,7 @@
 /** ISO 639-1 language codes supported by Riksdagsmonitor */
 export type Language =
   | 'en'
-  | 'sv'
-  | 'da'
-  | 'no'
-  | 'fi'
-  | 'de'
-  | 'fr'
-  | 'es'
-  | 'nl'
-  | 'ar'
-  | 'he'
-  | 'ja'
-  | 'ko'
-  | 'zh';
+  | 'sv';
 
 /** Reader-context depth by language for article explainers. */
 export type ContextDepth = 'minimal' | 'medium' | 'maximum';
@@ -30,16 +18,4 @@ export type ContextDepth = 'minimal' | 'medium' | 'maximum';
 export const CONTEXT_DEPTH_BY_LANGUAGE: Record<Language, ContextDepth> = {
   sv: 'minimal',
   en: 'medium',
-  da: 'medium',
-  no: 'medium',
-  fi: 'medium',
-  de: 'medium',
-  fr: 'medium',
-  es: 'medium',
-  nl: 'medium',
-  ar: 'maximum',
-  he: 'maximum',
-  ja: 'maximum',
-  ko: 'maximum',
-  zh: 'maximum',
 };

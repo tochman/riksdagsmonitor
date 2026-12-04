@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildPoliticalContextModel, enrichArticleMarkdownWithPoliticalContext } from '../scripts/render-lib/political-context.js';
+import { enrichArticleMarkdownWithPoliticalContext } from '../scripts/render-lib/political-context.js';
 import { renderArticleHtml } from '../scripts/render-lib/article.js';
 
 describe('political-context enrichment', () => {
@@ -12,15 +12,6 @@ describe('political-context enrichment', () => {
     expect(out).toContain('title="Parliamentary session year in Sweden');
     expect(out).toContain('title="Government bill submitted to the Riksdag');
     expect(out).toContain('SD appears again.');
-  });
-
-  it('uses language-aware context depth', () => {
-    const sv = buildPoliticalContextModel('M SD KD L', 'sv');
-    const ja = buildPoliticalContextModel('M SD KD L', 'ja');
-    expect(sv.depth).toBe('minimal');
-    expect(ja.depth).toBe('maximum');
-    expect(ja.comparativeAnchors.length).toBeGreaterThanOrEqual(3);
-    expect(sv.comparativeAnchors.length).toBe(0);
   });
 });
 

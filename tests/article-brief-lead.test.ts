@@ -212,27 +212,6 @@ describe('localizeExecutiveBriefLead', () => {
     expect(out).not.toContain('source: executive-brief.md ::');
   });
 
-  it('non-English without a brief: keeps the English lead (localized-if-exists, English-otherwise)', () => {
-    const out = localizeExecutiveBriefLead({
-      content: ARTICLE_BODY,
-      lang: 'de',
-      localizedBriefMarkdown: undefined,
-      subfolderRepoRelPath: 'analysis/daily/2026-05-20/propositions',
-    });
-    expect(out).toContain("Sweden's Busch government submitted seven propositions.");
-    expect(out).not.toMatch(/## Executive Brief/);
-  });
-
-  it('non-English with an empty/whitespace brief: falls back to the English lead', () => {
-    const out = localizeExecutiveBriefLead({
-      content: ARTICLE_BODY,
-      lang: 'fr',
-      localizedBriefMarkdown: '   \n\n  ',
-      subfolderRepoRelPath: 'analysis/daily/2026-05-20/propositions',
-    });
-    expect(out).toContain("Sweden's Busch government submitted seven propositions.");
-  });
-
   it('does not inject English normalize-terminology glosses into localized prose', () => {
     const out = localizeExecutiveBriefLead({
       content: ARTICLE_BODY,

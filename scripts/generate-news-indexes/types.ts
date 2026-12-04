@@ -61,9 +61,7 @@ export interface LanguageConfig {
 }
 
 export type LanguageCode =
-  | 'en' | 'sv' | 'da' | 'no' | 'fi'
-  | 'de' | 'fr' | 'es' | 'nl'
-  | 'ar' | 'he' | 'ja' | 'ko' | 'zh';
+  | 'en' | 'sv';
 
 export type ArticleTypeValue = 'prospective' | 'retrospective' | 'analysis' | 'breaking';
 

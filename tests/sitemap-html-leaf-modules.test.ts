@@ -39,7 +39,7 @@ describe('sitemap-html/escape.ts — escapeHtml', () => {
 
 describe('sitemap-html/i18n.ts — LANGUAGE_META', () => {
   const ALL_LANGS: readonly Language[] = [
-    'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+    'en', 'sv',
   ];
 
   it('has an entry for every supported language', () => {
@@ -53,18 +53,6 @@ describe('sitemap-html/i18n.ts — LANGUAGE_META', () => {
     expect(m.nativeName.length).toBeGreaterThan(0);
     expect(m.flag.length).toBeGreaterThan(0);
     expect(m.name.length).toBeGreaterThan(0);
-  });
-
-  it('uses BCP-47 hreflang `nb` for the `no` entry (Norwegian Bokmål)', () => {
-    expect(LANGUAGE_META.no.hreflang).toBe('nb');
-  });
-
-  it('uses RTL direction for Arabic and Hebrew, LTR for everything else', () => {
-    expect(LANGUAGE_META.ar.dir).toBe('rtl');
-    expect(LANGUAGE_META.he.dir).toBe('rtl');
-    for (const lang of ALL_LANGS.filter((l) => l !== 'ar' && l !== 'he')) {
-      expect(LANGUAGE_META[lang].dir).toBe('ltr');
-    }
   });
 
   it('every entry exposes the translations bundle used by the renderer', () => {

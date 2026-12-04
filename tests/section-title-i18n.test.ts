@@ -146,28 +146,11 @@ describe('localizedSectionTitle', () => {
     );
   });
 
-  it('reuses the vetted artifact translation for delegated sections', () => {
-    // Swedish risk-assessment title comes from ARTIFACT_TITLE_I18N.
-    expect(localizedSectionTitle('risk-assessment', 'sv')).toBe('Riskbedömning');
-    expect(localizedSectionTitle('swot-analysis', 'de')).toBe('SWOT-Analyse');
-  });
-
   it('localises journalist-framed and Deep Dive sections', () => {
     expect(localizedSectionTitle('what-happened', 'sv')).toBe('Vad som hände');
     expect(localizedSectionTitle('deep-dive-cross-reference-map', 'sv')).toBe(
       'Fördjupning: Korsreferenskarta',
     );
-  });
-
-  it('localises recurring journalist topical sections (Korean regression)', () => {
-    // These previously fell back to English in non-English article TOCs
-    // (see the cited 2026-05-22 interpellations Korean article).
-    expect(localizedSectionTitle('actor-analysis', 'ko')).toBe('행위자 분석');
-    expect(localizedSectionTitle('defence-policy-analysis', 'ko')).toBe('국방 정책 분석');
-    expect(localizedSectionTitle('strategic-intelligence-brief', 'ko')).toBe('전략 정보 브리핑');
-    expect(localizedSectionTitle('timeline-analysis', 'ko')).toBe('타임라인 분석');
-    expect(localizedSectionTitle('international-context', 'ja')).toBe('国際的背景');
-    expect(localizedSectionTitle('social-welfare-analysis', 'de')).toBe('Sozialstaatsanalyse');
   });
 
   it('reuses the vetted artifact translation for the stakeholder-map slug', () => {

@@ -391,8 +391,8 @@ Cypress.Commands.add('stubCIAData', () => {
  * Test language switcher
  */
 Cypress.Commands.add('switchLanguage', (langCode) => {
-  cy.get(`a[href*="index_${langCode}.html"]`).click();
-  cy.url().should('include', `index_${langCode}.html`);
+  cy.get('select[data-rm-language-select]').first().select(langCode);
+  cy.url().should('include', `lang=${langCode}`);
 });
 
 /**

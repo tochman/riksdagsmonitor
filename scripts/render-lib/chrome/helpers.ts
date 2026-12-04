@@ -68,6 +68,11 @@ export function fallbackAlternateHref(
   lang: Language,
   altBase: string,
 ): string {
-  const altBaseStem = altBase.replace(/\.html$/i, '');
-  return lang === 'en' ? altBase : `${altBaseStem}_${lang}.html`;
+  if (lang === 'en') return altBase;
+  // Home, dashboards, politician dashboard and news list exist once and are
+  // translated in the browser; only content pages keep `_sv` copies.
+  if (/(^|\/)(index|politician-dashboard)\.html$|(^|\/)dashboards\/[^/]+\.html$/i.test(altBase)) {
+    return `${altBase}?lang=${lang}`;
+  }
+  return `${altBase.replace(/\.html$/i, '')}_${lang}.html`;
 }

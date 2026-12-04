@@ -9,15 +9,21 @@
 import type { Language } from '../types/language.js';
 import {
   DASHBOARD_SLUGS,
-  LANGUAGES,
   type ModernTarget,
   type PageTarget,
 } from './constants.js';
 import { fileFor, languageSuffix } from './paths.js';
 
+/**
+ * Home, dashboard and politician pages exist once, in English, and are
+ * translated in the browser (src/browser/i18n). Only the English file is
+ * normalised.
+ */
+const UI_PAGE_LANGUAGES: readonly Language[] = ['en'];
+
 /** Enumerate (file, lang, family) tuples for the legacy chrome pass. */
 export function targets(): PageTarget[] {
-  return LANGUAGES.flatMap((lang) => [
+  return UI_PAGE_LANGUAGES.flatMap((lang) => [
     { file: fileFor('home', lang), lang, family: 'home' as const },
     { file: fileFor('dashboard', lang), lang, family: 'dashboard' as const },
     { file: fileFor('politician', lang), lang, family: 'politician' as const },
@@ -27,7 +33,7 @@ export function targets(): PageTarget[] {
 /** Enumerate all targets for the modern `rm-site-header` migration. */
 export function modernTargets(): ModernTarget[] {
   const out: ModernTarget[] = [];
-  for (const lang of LANGUAGES) {
+  for (const lang of UI_PAGE_LANGUAGES) {
     const sfx = languageSuffix(lang);
     out.push({ file: `index${sfx}.html`, lang, family: 'home' });
     out.push({ file: `dashboard/index${sfx}.html`, lang, family: 'dashboard-hub' });
@@ -52,14 +58,10 @@ export function modernCanonicalFor(
   return `dashboards/${slug}${sfx}.html`;
 }
 
-/** Build the hreflang alternate map for every supported language. */
+/** The page's own URL; language variants are `?lang=` links added by i18n-static-pages. */
 export function modernAlternatesFor(
   family: ModernTarget['family'],
   slug: string | undefined,
 ): Partial<Record<Language, string>> {
-  const out: Partial<Record<Language, string>> = {};
-  for (const lang of LANGUAGES) {
-    out[lang] = modernCanonicalFor(family, slug, lang);
-  }
-  return out;
+  return { en: modernCanonicalFor(family, slug, 'en') };
 }

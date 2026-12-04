@@ -246,10 +246,10 @@ describe('RSS Feed Generation', () => {
       expect(rssContent).toContain('hreflang="en"');
     });
 
-    it('should have hreflang alternates for multiple languages', () => {
+    it('should only use the en / sv hreflang codes', () => {
       const hreflangMatches = rssContent.match(/hreflang="[a-z]{2}"/g) || [];
       const uniqueLangs = new Set(hreflangMatches.map(m => m.replace(/hreflang="|"/g, '')));
-      expect(uniqueLangs.size).toBeGreaterThan(5);
+      expect(Array.from(uniqueLangs).sort()).toEqual(['en', 'sv']);
     });
 
     it('should have channel categories', () => {
@@ -318,19 +318,6 @@ describe('RSS Feed Generation', () => {
       expect(sv).toContain('href="https://riksdagsmonitor.com/rss_sv.xml" rel="self"');
       // Localized channel description sourced from LANGUAGE_META.
       expect(sv).toMatch(/<description>[^<]*riksdag[^<]*<\/description>/i);
-    });
-
-    it('German feed localizes the channel header', () => {
-      const de = module.generateRss('de');
-      expect(de).toContain('<title>Riksdagsmonitor — Nachrichten &amp; Analyse (Deutsch)</title>');
-      expect(de).toContain('<language>de</language>');
-      expect(de).toContain('href="https://riksdagsmonitor.com/rss_de.xml" rel="self"');
-    });
-
-    it('Norwegian feed uses BCP-47 hreflang "nb" for <language>', () => {
-      const no = module.generateRss('no');
-      expect(no).toContain('<language>nb</language>');
-      expect(no).toContain('href="https://riksdagsmonitor.com/rss_no.xml" rel="self"');
     });
 
     it('localized item link/guid point at the requested language variant', () => {

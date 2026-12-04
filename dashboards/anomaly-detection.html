@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title>🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor</title>
+<title data-i18n="dashboards.anomaly-detection.page_title">🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis">
 <meta name="keywords" content="anomaly detection, early warning system, z-score, severity heatmap, behavioral anomalies, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
@@ -18,21 +34,6 @@
 <meta name="color-scheme" content="dark light">
 
 <!-- hreflang chain across all 14 languages -->
-<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_no.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_fi.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_es.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/anomaly-detection_zh.html">
-<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -132,7 +133,7 @@
 </script>
 </head>
 <body class="rm-article-body rm-dashboard-page rm-dashboard-anomaly-detection">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="dashboards.anomaly-detection.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
@@ -152,28 +153,7 @@
           <a href="../sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="../dashboards/anomaly-detection_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="../dashboards/anomaly-detection_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="../dashboards/anomaly-detection_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="../dashboards/anomaly-detection_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="../dashboards/anomaly-detection_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="../dashboards/anomaly-detection_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="../dashboards/anomaly-detection_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="../dashboards/anomaly-detection_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="../dashboards/anomaly-detection_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="../dashboards/anomaly-detection_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="../dashboards/anomaly-detection_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="../dashboards/anomaly-detection_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="../dashboards/anomaly-detection_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="../political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -212,7 +192,7 @@
           <ol>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../dashboard/index.html">Dashboard</a></li>
-            <li aria-current="page">🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor</li>
+            <li aria-current="page" data-i18n="dashboards.anomaly-detection.page_title">🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor</li>
           </ol>
         </nav>
         
@@ -225,71 +205,55 @@
         <img src="../images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="../dashboards/anomaly-detection_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="../dashboards/anomaly-detection_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="../dashboards/anomaly-detection_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="../dashboards/anomaly-detection_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="../dashboards/anomaly-detection_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="../dashboards/anomaly-detection_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="../dashboards/anomaly-detection_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="../dashboards/anomaly-detection_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="../dashboards/anomaly-detection_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="../dashboards/anomaly-detection_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="../dashboards/anomaly-detection_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="../dashboards/anomaly-detection_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="../dashboards/anomaly-detection_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <div class="hero-header-text">
-  <h1>Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
-  <p class="tagline">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
+  <h1 data-i18n-html="dashboards.anomaly-detection.riksdagsmonitor_swedish_election_intelligence_platform">Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
+  <p class="tagline" data-i18n="dashboards.anomaly-detection.real_time_parliamentary_monitoring_coalition">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
 </div>
 
 <div class="election-countdown">
-<h2>Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
-<p>13 September 2026 (Second Sunday in September)</p>
+<h2 data-i18n-html="dashboards.anomaly-detection.election_in_13_september_2026">Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
+<p data-i18n="dashboards.anomaly-detection.t_13_september_2026_second_sunday">13 September 2026 (Second Sunday in September)</p>
 </div>
 
 <div class="hero-stats">
 <div class="stat">
 <span class="number" data-stat-id="stat-historical-persons">2,494</span>
-<span class="label"><span aria-hidden="true">👥</span> Politicians monitored</span>
+<span class="label" data-i18n-html="dashboards.anomaly-detection.politicians_monitored"><span aria-hidden="true">👥</span> Politicians monitored</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-against-proposals">6M+</span>
-<span class="label"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
+<span class="label" data-i18n-html="dashboards.anomaly-detection.riksdag_ballots"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-total-documents">500K+</span>
-<span class="label"><span aria-hidden="true">📄</span> Documents processed</span>
+<span class="label" data-i18n-html="dashboards.anomaly-detection.documents_processed"><span aria-hidden="true">📄</span> Documents processed</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-government-proposals">10K+</span>
-<span class="label"><span aria-hidden="true">📜</span> Government bills</span>
+<span class="label" data-i18n-html="dashboards.anomaly-detection.government_bills"><span aria-hidden="true">📜</span> Government bills</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-committee-decisions">20K+</span>
-<span class="label"><span aria-hidden="true">🏛️</span> Committee decisions</span>
+<span class="label" data-i18n-html="dashboards.anomaly-detection.committee_decisions"><span aria-hidden="true">🏛️</span> Committee decisions</span>
 </div>
 </div>
 
 
 <main id="main-content" role="main">
-<nav class="dashboard-page-back" aria-label="← Back to home">
+<nav class="dashboard-page-back" aria-label="← Back to home" data-i18n-html="dashboards.anomaly-detection.back_to_home" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_back_to_home">
 <a href="../index.html" class="back-link">← Back to home</a>
 </nav>
 
 <section id="anomaly-detection-dashboard">
-<h2>🚨 Anomaly Detection & Early Warning System</h2>
-<p>Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis</p>
+<h2 data-i18n="dashboards.anomaly-detection.anomaly_detection_early_warning_system">🚨 Anomaly Detection & Early Warning System</h2>
+<p data-i18n="dashboards.anomaly-detection.statistical_outlier_identification_in_swedish">Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis</p>
 
 <!-- Alert Banner (for active anomalies) -->
 <div id="anomaly-alert-banner" class="alert-banner critical hidden">
 <span class="alert-icon">🔴</span>
-<p><strong id="alert-prefix">CRITICAL ANOMALY DETECTED:</strong> <span id="alert-message"></span></p>
-<button class="dismiss-alert">Dismiss</button>
+<p><strong id="alert-prefix" data-i18n="dashboards.anomaly-detection.critical_anomaly_detected">CRITICAL ANOMALY DETECTED:</strong> <span id="alert-message"></span></p>
+<button class="dismiss-alert" data-i18n="dashboards.anomaly-detection.dismiss">Dismiss</button>
 </div>
 
 <!-- Filters -->
@@ -323,51 +287,51 @@
 <div class="dashboard-grid">
 <!-- Chart 1: Anomaly Timeline -->
 <div class="chart-card wide">
-<h3>Anomaly Timeline (2002-2026)</h3>
+<h3 data-i18n="dashboards.anomaly-detection.anomaly_timeline_2002_2026">Anomaly Timeline (2002-2026)</h3>
 <canvas id="anomaly-timeline-chart" role="img" aria-label="Scatter plot showing anomalies over time"></canvas>
-<p class="chart-description">Chronological view of detected anomalies with severity coding</p>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.chronological_view_of_detected_anomalies">Chronological view of detected anomalies with severity coding</p>
 </div>
 
 <!-- Chart 2: Z-Score Distribution -->
 <div class="chart-card">
-<h3>Z-Score Distribution</h3>
+<h3 data-i18n="dashboards.anomaly-detection.z_score_distribution">Z-Score Distribution</h3>
 <canvas id="zscore-distribution-chart" role="img" aria-label="Histogram of Z-score distribution"></canvas>
-<p class="chart-description">Normal curve with outlier markers (|Z| ≥ 2.0)</p>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.normal_curve_with_outlier_markers">Normal curve with outlier markers (|Z| ≥ 2.0)</p>
 </div>
 
 <!-- Chart 3: Anomaly Type Breakdown -->
 <div class="chart-card">
-<h3>Anomaly Type Distribution</h3>
+<h3 data-i18n="dashboards.anomaly-detection.anomaly_type_distribution">Anomaly Type Distribution</h3>
 <canvas id="anomaly-type-chart" role="img" aria-label="Doughnut chart showing anomaly types"></canvas>
-<p class="chart-description">Ballot vs. Document anomaly distribution</p>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.ballot_vs_document_anomaly_distribution">Ballot vs. Document anomaly distribution</p>
 </div>
 
 <!-- Chart 4: Severity Heat Map -->
 <div class="chart-card wide">
-<h3>Severity Heat Map (Year × Quarter)</h3>
-<div id="severity-heatmap" role="img" aria-label="Heat map showing severity by year and quarter"></div>
-<p class="chart-description">Grid showing anomaly severity by year and quarter</p>
+<h3 data-i18n="dashboards.anomaly-detection.severity_heat_map_year_quarter">Severity Heat Map (Year × Quarter)</h3>
+<div id="severity-heatmap" role="img" aria-label="Heat map showing severity by year and quarter" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_heat_map_showing"></div>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.grid_showing_anomaly_severity_by">Grid showing anomaly severity by year and quarter</p>
 </div>
 
 <!-- Chart 5: Quarterly Anomaly Frequency -->
 <div class="chart-card">
-<h3>Anomaly Frequency by Quarter</h3>
+<h3 data-i18n="dashboards.anomaly-detection.anomaly_frequency_by_quarter">Anomaly Frequency by Quarter</h3>
 <canvas id="quarterly-frequency-chart" role="img" aria-label="Bar chart showing anomaly frequency by quarter"></canvas>
-<p class="chart-description">Q1-Q4 anomaly counts across all years</p>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.q1_q4_anomaly_counts_across">Q1-Q4 anomaly counts across all years</p>
 </div>
 
 <!-- Chart 6: Recent Anomalies Feed -->
 <div class="chart-card">
-<h3>Recent Anomalies (Last 5)</h3>
-<div id="recent-anomalies-feed" role="feed" aria-label="Feed of recent anomalies"></div>
-<p class="chart-description">Most recent anomalies with details</p>
+<h3 data-i18n="dashboards.anomaly-detection.recent_anomalies_last_5">Recent Anomalies (Last 5)</h3>
+<div id="recent-anomalies-feed" role="feed" aria-label="Feed of recent anomalies" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_feed_of_recent"></div>
+<p class="chart-description" data-i18n="dashboards.anomaly-detection.most_recent_anomalies_with_details">Most recent anomalies with details</p>
 </div>
 </div>
 </section>
 
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
-<h2 id="related-dashboards-heading">🚨 More dashboards</h2>
-<div class="dashboard-tile-grid">
+<h2 id="related-dashboards-heading" data-i18n="dashboards.anomaly-detection.more_dashboards">🚨 More dashboards</h2>
+<div class="dashboard-tile-grid" data-i18n-html="dashboards.anomaly-detection.election_cycle_intelligence_1994_2034">
 <a href="election-cycle.html" class="dashboard-tile" data-rm-dashboard-slug="election-cycle"><span class="dashboard-tile-icon" aria-hidden="true">🗳️</span><span class="dashboard-tile-label">🗳️ Election Cycle Intelligence (1994-2034)</span></a>
 <a href="parties.html" class="dashboard-tile" data-rm-dashboard-slug="parties"><span class="dashboard-tile-icon" aria-hidden="true">🏛️</span><span class="dashboard-tile-label">🗳️ Party Performance &amp; Effectiveness</span></a>
 <a href="committees.html" class="dashboard-tile" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span></a>
@@ -449,19 +413,19 @@
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="../dashboards/anomaly-detection.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="../dashboards/anomaly-detection_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="../dashboards/anomaly-detection_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="../dashboards/anomaly-detection_no.html" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="../dashboards/anomaly-detection_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="../dashboards/anomaly-detection_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="../dashboards/anomaly-detection_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="../dashboards/anomaly-detection_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="../dashboards/anomaly-detection_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="../dashboards/anomaly-detection_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="../dashboards/anomaly-detection_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="../dashboards/anomaly-detection_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="../dashboards/anomaly-detection_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="../dashboards/anomaly-detection_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="../dashboards/anomaly-detection.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="../dashboards/anomaly-detection.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="../dashboards/anomaly-detection.html?lang=no" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="../dashboards/anomaly-detection.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="../dashboards/anomaly-detection.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="../dashboards/anomaly-detection.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="../dashboards/anomaly-detection.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="../dashboards/anomaly-detection.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="../dashboards/anomaly-detection.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="../dashboards/anomaly-detection.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="../dashboards/anomaly-detection.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="../dashboards/anomaly-detection.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="../dashboards/anomaly-detection.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>
@@ -485,7 +449,7 @@
   </div>
 </footer>
 
-<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_back_to_top;title:dashboards.anomaly-detection.attr.title_back_to_top">
   <span aria-hidden="true">↑</span>
 </button>
 

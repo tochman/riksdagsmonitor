@@ -9,14 +9,10 @@
 
 /** Language flags mapping for badges */
 export const LANGUAGE_FLAGS: Record<string, string> = {
-  en: '🇬🇧', sv: '🇸🇪', da: '🇩🇰', no: '🇳🇴', fi: '🇫🇮',
-  de: '🇩🇪', fr: '🇫🇷', es: '🇪🇸', nl: '🇳🇱', ar: '🇸🇦',
-  he: '🇮🇱', ja: '🇯🇵', ko: '🇰🇷', zh: '🇨🇳'
+  en: '🇬🇧', sv: '🇸🇪'
 };
 
 /** "Available in" translations for each language */
 export const AVAILABLE_IN_TRANSLATIONS: Record<string, string> = {
-  en: 'Available in', sv: 'Tillgänglig på', da: 'Tilgængelig på', no: 'Tilgjengelig på', fi: 'Saatavilla kielellä',
-  de: 'Verfügbar in', fr: 'Disponible en', es: 'Disponible en', nl: 'Beschikbaar in', ar: 'متاح في',
-  he: 'זמין ב', ja: '利用可能な言語', ko: '사용 가능 언어', zh: '可用语言'
+  en: 'Available in', sv: 'Tillgänglig på'
 };

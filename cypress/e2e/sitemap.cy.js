@@ -81,19 +81,7 @@ describe('Sitemap Pages', () => {
 
   describe('Multi-Language Sitemap Support', () => {
     const languages = [
-      { code: 'sv', name: 'Swedish', dir: 'ltr' },
-      { code: 'da', name: 'Danish', dir: 'ltr' },
-      { code: 'no', name: 'Norwegian', dir: 'ltr', lang: 'nb' },
-      { code: 'fi', name: 'Finnish', dir: 'ltr' },
-      { code: 'de', name: 'German', dir: 'ltr' },
-      { code: 'fr', name: 'French', dir: 'ltr' },
-      { code: 'es', name: 'Spanish', dir: 'ltr' },
-      { code: 'nl', name: 'Dutch', dir: 'ltr' },
-      { code: 'ar', name: 'Arabic', dir: 'rtl' },
-      { code: 'he', name: 'Hebrew', dir: 'rtl' },
-      { code: 'ja', name: 'Japanese', dir: 'ltr' },
-      { code: 'ko', name: 'Korean', dir: 'ltr' },
-      { code: 'zh', name: 'Chinese', dir: 'ltr' }
+      { code: 'sv', name: 'Swedish', dir: 'ltr' }
     ];
 
     languages.forEach(({ code, name, dir, lang }) => {
@@ -126,22 +114,6 @@ describe('Sitemap Pages', () => {
           cy.get('h1').should('be.visible');
         });
       });
-    });
-  });
-
-  describe('RTL Sitemap Support', () => {
-    it('should have proper RTL layout for Arabic', () => {
-      cy.visit('/sitemap_ar.html');
-      cy.get('html').should('have.attr', 'dir', 'rtl');
-      cy.get('html').should('have.attr', 'lang', 'ar');
-      cy.get('body').should('be.visible');
-    });
-
-    it('should have proper RTL layout for Hebrew', () => {
-      cy.visit('/sitemap_he.html');
-      cy.get('html').should('have.attr', 'dir', 'rtl');
-      cy.get('html').should('have.attr', 'lang', 'he');
-      cy.get('body').should('be.visible');
     });
   });
 

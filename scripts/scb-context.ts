@@ -193,66 +193,6 @@ export const SCB_SECTION_HEADINGS: Readonly<Record<Language, SCBSectionHeadings>
     officialStatistics: 'Officiell statistik',
     dataSource: 'Datakälla: Statistiska centralbyrån (SCB)',
   },
-  da: {
-    statisticalContext: 'Statistisk kontekst',
-    officialStatistics: 'Officiel statistik',
-    dataSource: 'Datakilde: Statistiska centralbyrån (SCB)',
-  },
-  no: {
-    statisticalContext: 'Statistisk kontekst',
-    officialStatistics: 'Offisiell statistikk',
-    dataSource: 'Datakilde: Statistiska centralbyrån (SCB)',
-  },
-  fi: {
-    statisticalContext: 'Tilastollinen konteksti',
-    officialStatistics: 'Viralliset tilastot',
-    dataSource: 'Tietolähde: Statistiska centralbyrån (SCB)',
-  },
-  de: {
-    statisticalContext: 'Statistischer Kontext',
-    officialStatistics: 'Amtliche Statistik',
-    dataSource: 'Datenquelle: Statistiska centralbyrån (SCB)',
-  },
-  fr: {
-    statisticalContext: 'Contexte statistique',
-    officialStatistics: 'Statistiques officielles',
-    dataSource: 'Source des données : Statistiska centralbyrån (SCB)',
-  },
-  es: {
-    statisticalContext: 'Contexto estadístico',
-    officialStatistics: 'Estadísticas oficiales',
-    dataSource: 'Fuente de datos: Statistiska centralbyrån (SCB)',
-  },
-  nl: {
-    statisticalContext: 'Statistische context',
-    officialStatistics: 'Officiële statistieken',
-    dataSource: 'Databron: Statistiska centralbyrån (SCB)',
-  },
-  ar: {
-    statisticalContext: 'السياق الإحصائي',
-    officialStatistics: 'الإحصاءات الرسمية',
-    dataSource: 'مصدر البيانات: المكتب المركزي للإحصاء (SCB)',
-  },
-  he: {
-    statisticalContext: 'הקשר סטטיסטי',
-    officialStatistics: 'סטטיסטיקה רשמית',
-    dataSource: 'מקור נתונים: הלשכה המרכזית לסטטיסטיקה (SCB)',
-  },
-  ja: {
-    statisticalContext: '統計的背景',
-    officialStatistics: '公式統計',
-    dataSource: 'データソース：スウェーデン統計局（SCB）',
-  },
-  ko: {
-    statisticalContext: '통계적 맥락',
-    officialStatistics: '공식 통계',
-    dataSource: '데이터 출처: 스웨덴 통계청 (SCB)',
-  },
-  zh: {
-    statisticalContext: '统计背景',
-    officialStatistics: '官方统计',
-    dataSource: '数据来源：瑞典统计局（SCB）',
-  },
 } as const;
 
 // ---------------------------------------------------------------------------

@@ -31,6 +31,8 @@ export const SORTING = `
       const sortFilter = document.getElementById('filter-sort').value;
       const searchInput = document.getElementById('search-input').value.trim();
       const params = new URLSearchParams();
+      const keepLang = new URLSearchParams(window.location.search).get('lang');
+      if (keepLang) params.set('lang', keepLang);
       if (typeFilter !== 'all') params.set('type', typeFilter);
       if (topicFilter !== 'all') params.set('topic', topicFilter);
       if (sortFilter !== 'date-desc') params.set('sort', sortFilter);

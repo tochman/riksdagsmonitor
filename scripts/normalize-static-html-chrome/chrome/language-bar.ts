@@ -18,7 +18,7 @@ export function languageGrid(prefix: string, family: PageFamily, current: Langua
   return LANGUAGES.map((lang) => {
     const meta = LANGUAGE_META[lang];
     const href = `${prefix}${fileFor(family, lang)}`;
-    const code = lang === 'no' ? 'NO' : meta.hreflang.toUpperCase();
+    const code = meta.hreflang.toUpperCase();
     const currentAttrs = lang === current ? ' aria-current="page" class="active"' : '';
     return `        <a href="${href}" lang="${meta.hreflang}" hreflang="${meta.hreflang}" title="${meta.nativeName}" aria-label="${cs.switchLanguage}: ${meta.name}"${currentAttrs}><span aria-hidden="true">${meta.flag}</span> ${code}</a>`;
   }).join('\n');

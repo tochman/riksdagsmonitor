@@ -53,5 +53,5 @@ export const DAILY_DIR = path.join(ANALYSIS_DIR, 'daily');
  * (domestic default for the target audience).
  */
 export const LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ] as const;

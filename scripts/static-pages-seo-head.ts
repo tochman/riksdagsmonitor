@@ -61,9 +61,7 @@ export type StaticPageFamily = 'home' | 'dashboard' | 'politician';
  * from any test fixture.
  */
 const HREFLANG: Readonly<Record<Language, string>> = {
-  en: 'en', sv: 'sv', da: 'da', no: 'nb', fi: 'fi', de: 'de',
-  fr: 'fr', es: 'es', nl: 'nl', ar: 'ar', he: 'he', ja: 'ja',
-  ko: 'ko', zh: 'zh',
+  en: 'en', sv: 'sv',
 };
 
 /**
@@ -73,14 +71,11 @@ const HREFLANG: Readonly<Record<Language, string>> = {
  * format `index.html` already ships.
  */
 const OG_LOCALE: Readonly<Record<Language, string>> = {
-  en: 'en_US', sv: 'sv_SE', da: 'da_DK', no: 'nb_NO', fi: 'fi_FI',
-  de: 'de_DE', fr: 'fr_FR', es: 'es_ES', nl: 'nl_NL', ar: 'ar_SA',
-  he: 'he_IL', ja: 'ja_JP', ko: 'ko_KR', zh: 'zh_CN',
+  en: 'en_US', sv: 'sv_SE',
 };
 
 const ALL_LANGS: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
 /**
@@ -98,50 +93,14 @@ const KEYWORDS: Readonly<Record<StaticPageFamily, Readonly<Record<Language, stri
   home: {
     en: 'Swedish parliament intelligence, Riksdagsmonitor, political transparency, parliamentary data, Sweden election 2026, OSINT politics, open democracy',
     sv: 'svensk parlamentsunderrättelse, Riksdagsmonitor, politisk transparens, parlamentsdata, val 2026 Sverige, OSINT politik, öppen demokrati',
-    da: 'svensk parlamentsefterretning, Riksdagsmonitor, politisk gennemsigtighed, parlamentsdata, valg 2026 Sverige, OSINT politik, åben demokrati',
-    no: 'svensk parlamentsetterretning, Riksdagsmonitor, politisk åpenhet, parlamentsdata, valg 2026 Sverige, OSINT politikk, åpent demokrati',
-    fi: 'Ruotsin parlamenttitiedustelu, Riksdagsmonitor, poliittinen läpinäkyvyys, parlamenttidata, vaalit 2026 Ruotsi, OSINT-politiikka, avoin demokratia',
-    de: 'schwedische Parlamentsaufklärung, Riksdagsmonitor, politische Transparenz, Parlamentsdaten, Schweden-Wahl 2026, OSINT-Politik, offene Demokratie',
-    fr: 'renseignement parlementaire suédois, Riksdagsmonitor, transparence politique, données parlementaires, élections 2026 Suède, politique OSINT, démocratie ouverte',
-    es: 'inteligencia parlamentaria sueca, Riksdagsmonitor, transparencia política, datos parlamentarios, elecciones 2026 Suecia, política OSINT, democracia abierta',
-    nl: 'Zweedse parlementaire inlichtingen, Riksdagsmonitor, politieke transparantie, parlementaire data, verkiezingen 2026 Zweden, OSINT-politiek, open democratie',
-    ar: 'استخبارات برلمانية سويدية, Riksdagsmonitor, شفافية سياسية, بيانات برلمانية, انتخابات 2026 السويد, سياسة OSINT, ديمقراطية مفتوحة',
-    he: 'מודיעין פרלמנטרי שוודי, Riksdagsmonitor, שקיפות פוליטית, נתוני פרלמנט, בחירות 2026 שוודיה, פוליטיקת OSINT, דמוקרטיה פתוחה',
-    ja: 'スウェーデン議会インテリジェンス, Riksdagsmonitor, 政治的透明性, 議会データ, 2026年スウェーデン選挙, OSINT政治, 開かれた民主主義',
-    ko: '스웨덴 의회 정보, Riksdagsmonitor, 정치적 투명성, 의회 데이터, 2026 스웨덴 선거, OSINT 정치, 열린 민주주의',
-    zh: '瑞典议会情报, Riksdagsmonitor, 政治透明度, 议会数据, 2026年瑞典选举, OSINT政治, 开放民主',
   },
   dashboard: {
     en: 'parliamentary dashboard, political analytics, voting patterns, party performance, MP rankings, election predictions, Swedish parliament',
     sv: 'parlamentariskt instrumentpanel, politisk analys, röstningsmönster, partiprestation, riksdagsledamotsrankning, valprognoser, Sveriges riksdag',
-    da: 'parlamentarisk dashboard, politisk analyse, afstemningsmønstre, partiprestation, MP-rangering, valgforudsigelser, Sveriges rigsdag',
-    no: 'parlamentarisk dashbord, politisk analyse, stemmemønstre, partiprestasjon, MP-rangering, valgprognoser, Sveriges riksdag',
-    fi: 'parlamenttinen kojelauta, poliittinen analyysi, äänestyskuviot, puoluesuoritus, kansanedustajien sijoitukset, vaaliennusteet, Ruotsin valtiopäivät',
-    de: 'parlamentarisches Dashboard, politische Analyse, Abstimmungsmuster, Parteileistung, Abgeordnetenranking, Wahlprognosen, schwedisches Parlament',
-    fr: 'tableau de bord parlementaire, analyse politique, schémas de vote, performance des partis, classements des députés, prévisions électorales, parlement suédois',
-    es: 'tablero parlamentario, análisis político, patrones de voto, rendimiento de partidos, clasificaciones de diputados, predicciones electorales, parlamento sueco',
-    nl: 'parlementair dashboard, politieke analyse, stempatronen, partijprestaties, parlementsledenranglijst, verkiezingsvoorspellingen, Zweeds parlement',
-    ar: 'لوحة معلومات برلمانية, تحليل سياسي, أنماط التصويت, أداء الأحزاب, تصنيفات النواب, توقعات الانتخابات, البرلمان السويدي',
-    he: 'לוח מחוונים פרלמנטרי, ניתוח פוליטי, דפוסי הצבעה, ביצועי מפלגות, דירוגי חברי פרלמנט, תחזיות בחירות, פרלמנט שוודי',
-    ja: '議会ダッシュボード, 政治分析, 投票パターン, 政党パフォーマンス, 議員ランキング, 選挙予測, スウェーデン議会',
-    ko: '의회 대시보드, 정치 분석, 투표 패턴, 정당 성과, 의원 순위, 선거 예측, 스웨덴 의회',
-    zh: '议会仪表板, 政治分析, 投票模式, 政党表现, 议员排名, 选举预测, 瑞典议会',
   },
   politician: {
     en: 'politician analytics, MP productivity, career trajectory, riksdag politicians, Swedish parliament, legislative output, committee activity',
     sv: 'politikeranalys, riksdagsledamots produktivitet, karriärbana, riksdagspolitiker, Sveriges riksdag, lagstiftningsproduktion, utskottsaktivitet',
-    da: 'politikeranalyse, MP-produktivitet, karriereforløb, rigsdagspolitikere, Sveriges rigsdag, lovgivningsproduktion, udvalgsaktivitet',
-    no: 'politikeranalyse, stortingsrepresentanters produktivitet, karrierebane, riksdagspolitikere, Sveriges riksdag, lovgivningsproduksjon, komitéaktivitet',
-    fi: 'poliitikkoanalyysi, kansanedustajan tuottavuus, urapolku, valtiopäiväpoliitikot, Ruotsin valtiopäivät, lainsäädäntötuotos, valiokuntatoiminta',
-    de: 'Politikeranalyse, Abgeordnetenproduktivität, Karriereverlauf, Reichstagspolitiker, schwedisches Parlament, Gesetzgebungsleistung, Ausschussaktivität',
-    fr: 'analyse des politiciens, productivité des députés, trajectoire de carrière, politiciens du Riksdag, parlement suédois, production législative, activité des commissions',
-    es: 'analítica de políticos, productividad de diputados, trayectoria profesional, políticos del Riksdag, parlamento sueco, producción legislativa, actividad de comisiones',
-    nl: 'politicusanalyse, productiviteit van parlementsleden, carrièretraject, Riksdag-politici, Zweeds parlement, wetgevingsproductie, commissieactiviteit',
-    ar: 'تحليلات السياسيين, إنتاجية النواب, المسار المهني, سياسيو الريكسداغ, البرلمان السويدي, الإنتاج التشريعي, نشاط اللجان',
-    he: 'אנליטיקה של פוליטיקאים, פרודוקטיביות חברי פרלמנט, מסלול קריירה, פוליטיקאי ריקסדאג, פרלמנט שוודי, תפוקה חקיקתית, פעילות ועדות',
-    ja: '政治家分析, 議員の生産性, キャリア軌道, リクスダーグの政治家, スウェーデン議会, 立法生産, 委員会活動',
-    ko: '정치인 분석, 의원 생산성, 경력 궤적, 릭스다그 정치인, 스웨덴 의회, 입법 산출, 위원회 활동',
-    zh: '政治家分析, 议员生产力, 职业轨迹, 瑞典国会议员, 瑞典议会, 立法产出, 委员会活动',
   },
 };
 
@@ -303,26 +262,13 @@ export function buildStaticPageJsonLd(input: {
 function breadcrumbLabel(family: StaticPageFamily, lang: Language): string {
   const BREADCRUMB_LABELS: Readonly<Record<StaticPageFamily, Readonly<Record<Language, string>>>> = {
     home: {
-      en: 'Home', sv: 'Hem', da: 'Hjem', no: 'Hjem', fi: 'Etusivu',
-      de: 'Startseite', fr: 'Accueil', es: 'Inicio', nl: 'Home',
-      ar: 'الرئيسية', he: 'דף הבית', ja: 'ホーム', ko: '홈', zh: '首页',
+      en: 'Home', sv: 'Hem',
     },
     dashboard: {
-      en: 'Dashboard', sv: 'Instrumentpanel', da: 'Dashboard',
-      no: 'Dashbord', fi: 'Kojelauta', de: 'Dashboard',
-      fr: 'Tableau de bord', es: 'Tablero', nl: 'Dashboard',
-      ar: 'لوحة المعلومات', he: 'לוח מחוונים', ja: 'ダッシュボード',
-      ko: '대시보드', zh: '仪表板',
+      en: 'Dashboard', sv: 'Instrumentpanel',
     },
     politician: {
       en: 'Politician Dashboard', sv: 'Politikerpanel',
-      da: 'Politikerpanel', no: 'Politikerpanel',
-      fi: 'Poliitikko­paneeli', de: 'Politiker-Dashboard',
-      fr: 'Tableau des politiciens', es: 'Tablero de políticos',
-      nl: 'Politici-dashboard',
-      ar: 'لوحة السياسيين', he: 'לוח פוליטיקאים',
-      ja: '政治家ダッシュボード', ko: '정치인 대시보드',
-      zh: '政治家仪表板',
     },
   };
   return BREADCRUMB_LABELS[family][lang];
@@ -338,50 +284,14 @@ function pageAbout(family: StaticPageFamily, lang: Language): string {
     home: {
       en: 'Swedish Parliament political intelligence',
       sv: 'Politisk underrättelse om Sveriges riksdag',
-      da: 'Politisk efterretning om Sveriges rigsdag',
-      no: 'Politisk etterretning om Sveriges riksdag',
-      fi: 'Ruotsin valtiopäivien poliittinen tiedustelu',
-      de: 'Politische Aufklärung des schwedischen Parlaments',
-      fr: 'Renseignement politique du parlement suédois',
-      es: 'Inteligencia política del parlamento sueco',
-      nl: 'Politieke inlichtingen over het Zweedse parlement',
-      ar: 'استخبارات سياسية للبرلمان السويدي',
-      he: 'מודיעין פוליטי של הפרלמנט השוודי',
-      ja: 'スウェーデン議会の政治インテリジェンス',
-      ko: '스웨덴 의회 정치 정보',
-      zh: '瑞典议会政治情报',
     },
     dashboard: {
       en: 'Parliamentary analytics dashboard',
       sv: 'Parlamentariskt analyspanel',
-      da: 'Parlamentarisk analysepanel',
-      no: 'Parlamentarisk analysepanel',
-      fi: 'Parlamenttinen analytiikkapaneeli',
-      de: 'Parlamentarisches Analyse-Dashboard',
-      fr: 'Tableau de bord d’analyse parlementaire',
-      es: 'Tablero de análisis parlamentario',
-      nl: 'Parlementair analyse-dashboard',
-      ar: 'لوحة تحليلات برلمانية',
-      he: 'לוח אנליטיקה פרלמנטרי',
-      ja: '議会分析ダッシュボード',
-      ko: '의회 분석 대시보드',
-      zh: '议会分析仪表板',
     },
     politician: {
       en: 'Politician career and productivity analytics',
       sv: 'Politikers karriär- och produktivitetsanalys',
-      da: 'Politikers karriere- og produktivitetsanalyse',
-      no: 'Politikers karriere- og produktivitetsanalyse',
-      fi: 'Poliitikkojen ura- ja tuottavuusanalyysi',
-      de: 'Politiker­karriere- und Produktivitätsanalyse',
-      fr: 'Analyse de la carrière et de la productivité des politiciens',
-      es: 'Análisis de carrera y productividad de políticos',
-      nl: 'Carrière- en productiviteitsanalyse van politici',
-      ar: 'تحليل المسار المهني وإنتاجية السياسيين',
-      he: 'ניתוח קריירה ופרודוקטיביות של פוליטיקאים',
-      ja: '政治家のキャリアと生産性分析',
-      ko: '정치인 경력 및 생산성 분석',
-      zh: '政治家职业生涯与生产力分析',
     },
   };
   return PAGE_ABOUT[family][lang];

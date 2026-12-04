@@ -39,48 +39,23 @@ import { mergeLocalizedWithEnglish, buildEnglishCoverageBoundary } from '../scri
 import { CLEAR_FILTERS_LABELS, RECENCY_LABELS, HERO_METRIC_LABELS, localizeClearFilters, buildRecencyLabels, heroMetricLabels, toBcp47 } from '../scripts/generate-news-indexes/template/i18n.js';
 
 const ALL_LANGUAGES: readonly Language[] = [
-  'en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl',
-  'ar', 'he', 'ja', 'ko', 'zh',
+  'en', 'sv',
 ];
 
-const RTL_LANGUAGES: readonly Language[] = ['ar', 'he'];
-const CJK_LANGUAGES: readonly Language[] = ['ja', 'ko', 'zh'];
-const LATIN_LTR_LANGUAGES: readonly Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl'];
+const RTL_LANGUAGES: readonly Language[] = [];
+const CJK_LANGUAGES: readonly Language[] = [];
+const LATIN_LTR_LANGUAGES: readonly Language[] = ['en', 'sv'];
 
 // ─── Sample SEO inputs for testing ──────────────────────────────────────────
 
 const SAMPLE_TITLES: Record<Language, string> = {
   en: 'Sweden Passes AI Facial Recognition Law',
   sv: 'Sverige antar lag om AI-ansiktsigenkänning',
-  da: 'Sverige vedtager lov om AI-ansigtsgenkendelse',
-  no: 'Sverige vedtar lov om AI-ansiktsgjenkjenning',
-  fi: 'Ruotsi hyväksyy tekoälyn kasvojentunnistuslain',
-  de: 'Schweden verabschiedet KI-Gesichtserkennungsgesetz',
-  fr: 'La Suède adopte une loi sur la reconnaissance faciale par IA',
-  es: 'Suecia aprueba ley de reconocimiento facial con IA',
-  nl: 'Zweden neemt AI-gezichtsherkenwet aan',
-  ar: 'السويد تقر قانون التعرف على الوجوه بالذكاء الاصطناعي',
-  he: 'שוודיה מאשרת חוק זיהוי פנים מבוסס AI',
-  ja: 'スウェーデンがAI顔認識法を可決',
-  ko: '스웨덴, AI 안면 인식 법 통과',
-  zh: '瑞典通过AI人脸识别法',
 };
 
 const SAMPLE_DESCRIPTIONS: Record<Language, string> = {
   en: 'The Swedish Parliament approved a comprehensive framework for AI-powered facial recognition technology in public spaces, setting strict boundaries for law enforcement use.',
   sv: 'Sveriges riksdag godkände ett omfattande ramverk för AI-driven ansiktsigenkänningsteknik i offentliga rum, med strikta gränser för brottsbekämpning.',
-  da: 'Sveriges Rigsdag godkendte en omfattende ramme for AI-drevet ansigtsgenkendelsesteknologi i offentlige rum.',
-  no: 'Sveriges riksdag godkjente et omfattende rammeverk for AI-drevet ansiktsgjenkjenningsteknologi i offentlige rom.',
-  fi: 'Ruotsin valtiopäivät hyväksyi kattavan kehyksen tekoälypohjaiselle kasvojentunnistusteknologialle julkisissa tiloissa.',
-  de: 'Das schwedische Parlament billigte einen umfassenden Rahmen für KI-gestützte Gesichtserkennungstechnologie im öffentlichen Raum.',
-  fr: "Le Parlement suédois a approuvé un cadre complet pour la technologie de reconnaissance faciale par IA dans les espaces publics.",
-  es: 'El Parlamento sueco aprobó un marco integral para la tecnología de reconocimiento facial con IA en espacios públicos.',
-  nl: 'Het Zweedse parlement keurde een uitgebreid kader goed voor AI-gezichtsherkenningstechnologie in de openbare ruimte.',
-  ar: 'وافق البرلمان السويدي على إطار شامل لتقنية التعرف على الوجوه بالذكاء الاصطناعي في الأماكن العامة.',
-  he: 'הפרלמנט השוודי אישר מסגרת מקיפה לטכנולוגיית זיהוי פנים מבוססת AI במרחבים ציבוריים.',
-  ja: 'スウェーデン議会は公共空間におけるAI顔認識技術の包括的な枠組みを承認した。',
-  ko: '스웨덴 의회는 공공 장소에서의 AI 안면 인식 기술에 대한 포괄적 프레임워크를 승인했습니다.',
-  zh: '瑞典议会批准了公共空间AI人脸识别技术的综合框架。',
 };
 
 // ─── 1. LANGUAGE_META completeness ──────────────────────────────────────────
@@ -112,10 +87,6 @@ describe('LANGUAGE_META — all 14 languages complete', () => {
     for (const lang of [...LATIN_LTR_LANGUAGES, ...CJK_LANGUAGES]) {
       expect(LANGUAGE_META[lang].dir, `${lang} should be LTR`).toBe('ltr');
     }
-  });
-
-  it('Norwegian uses BCP-47 "nb" for hreflang', () => {
-    expect(LANGUAGE_META.no.hreflang).toBe('nb');
   });
 
   it('every language has complete translations object', () => {
@@ -468,12 +439,8 @@ Deep analysis content in English.
         localizedMarkdown: '',
         lang,
       });
-      // Must contain the English body
       expect(result).toContain('Deep analysis content in English.');
-      // Must set language to target lang in front-matter
-      // Note: gray-matter quotes 'no' because it's a YAML boolean-like value
-      const langPattern = lang === 'no' ? /language: 'no'/ : new RegExp(`language: ${lang}`);
-      expect(result).toMatch(langPattern);
+      expect(result).toMatch(new RegExp(`language: ${lang}`));
     });
 
     it(`${lang}: merges localized body with English coverage boundary`, () => {
@@ -482,39 +449,32 @@ title: ${SAMPLE_TITLES[lang]}
 language: ${lang}
 ---
 
-${lang === 'ja' ? '日本語の要約テキスト' : lang === 'ar' ? 'ملخص تنفيذي بالعربية' : `Localized summary for ${lang}`}
+Localized summary for ${lang}
 `;
       const result = mergeLocalizedWithEnglish({
         englishMarkdown: ENGLISH_MD,
         localizedMarkdown: localizedMd,
         lang,
       });
-      // Must contain both localized and English content
-      if (lang === 'ja') {
-        expect(result).toContain('日本語の要約テキスト');
-      } else if (lang === 'ar') {
-        expect(result).toContain('ملخص تنفيذي بالعربية');
-      } else {
-        expect(result).toContain(`Localized summary for ${lang}`);
-      }
+      expect(result).toContain(`Localized summary for ${lang}`);
       expect(result).toContain('Deep analysis content in English.');
-      // Must contain the coverage boundary heading
       const heading = LANGUAGE_META[lang].translations.articleEnglishCoverageHeading;
       expect(result).toContain(heading);
     });
   }
 
-  it('buildEnglishCoverageBoundary produces unique heading per language', () => {
+  it('buildEnglishCoverageBoundary produces a localized heading per non-English language', () => {
     const boundaries = new Set<string>();
     for (const lang of ALL_LANGUAGES.filter((l) => l !== 'en')) {
       const boundary = buildEnglishCoverageBoundary(lang);
       expect(boundary.length).toBeGreaterThan(0);
       expect(boundary).toContain('##');
       expect(boundary).toContain('ℹ️');
+      expect(boundary).toContain(LANGUAGE_META[lang].translations.articleEnglishCoverageHeading);
       boundaries.add(boundary);
     }
-    // Not all boundaries are the same — they're translated
-    expect(boundaries.size).toBeGreaterThan(1);
+    // One distinct boundary per non-English build language (sv).
+    expect(boundaries.size).toBe(ALL_LANGUAGES.length - 1);
   });
 });
 
@@ -608,62 +568,6 @@ describe('toBcp47 — Norwegian normalization', () => {
 // ─── 10. End-to-end SEO for a sample with and without translations ──────────
 
 describe('end-to-end SEO — with translations vs. without (EN fallback)', () => {
-  it('produces distinct translated keywords for DE vs. EN on same article', () => {
-    const enKw = buildArticleKeywords({
-      title: SAMPLE_TITLES.en,
-      description: SAMPLE_DESCRIPTIONS.en,
-      lang: 'en',
-      date: '2026-05-25',
-      articleTypeLabel: 'Propositions',
-      articleTypeId: 'propositions',
-    });
-    const deKw = buildArticleKeywords({
-      title: SAMPLE_TITLES.de,
-      description: SAMPLE_DESCRIPTIONS.de,
-      lang: 'de',
-      date: '2026-05-25',
-      articleTypeLabel: 'Regierungsvorlagen',
-      articleTypeId: 'propositions',
-    });
-    // Both contain brand/OSINT
-    expect(enKw).toContain('Riksdagsmonitor');
-    expect(deKw).toContain('Riksdagsmonitor');
-    // DE uses German institutional keywords
-    expect(deKw).toContain('Schwedisches Parlament');
-    expect(deKw).not.toContain('Swedish Parliament');
-    // EN uses English institutional keywords
-    expect(enKw).toContain('Swedish Parliament');
-  });
-
-  it('produces distinct translated keywords for JA vs. EN on same article', () => {
-    const jaKw = buildArticleKeywords({
-      title: SAMPLE_TITLES.ja,
-      description: SAMPLE_DESCRIPTIONS.ja,
-      lang: 'ja',
-      date: '2026-05-25',
-      articleTypeLabel: '政府法案',
-      articleTypeId: 'propositions',
-    });
-    expect(jaKw).toContain('スウェーデン議会');
-    expect(jaKw).toContain('政治インテリジェンス');
-    expect(jaKw).not.toContain('Swedish Parliament');
-    expect(jaKw).not.toContain('political intelligence');
-  });
-
-  it('produces distinct translated keywords for AR vs. EN on same article', () => {
-    const arKw = buildArticleKeywords({
-      title: SAMPLE_TITLES.ar,
-      description: SAMPLE_DESCRIPTIONS.ar,
-      lang: 'ar',
-      date: '2026-05-25',
-      articleTypeLabel: 'مشاريع القوانين',
-      articleTypeId: 'propositions',
-    });
-    expect(arKw).toContain('الريكسداغ');
-    expect(arKw).toContain('استخبارات سياسية');
-    expect(arKw).not.toContain('Swedish Parliament');
-    expect(arKw).not.toContain('political intelligence');
-  });
 
   it('articleTypeIcon returns an icon for every known type (language-neutral)', () => {
     const knownTypes = Object.keys(ARTICLE_TYPE_LABEL_I18N);

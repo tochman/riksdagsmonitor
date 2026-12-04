@@ -308,12 +308,14 @@ describe('chrome.ts (leaf, pure builder)', () => {
     expect(a.footerHtml).toBe(b.footerHtml);
   });
 
-  it('buildChrome preserves all 14 LANGUAGES reference in the switcher (13 in dropdown + current)', () => {
+  it('buildChrome links every other build language in the footer row (LANGUAGES minus current)', () => {
     const chrome = buildChrome(baseOpts);
-    // 13 other languages should appear in the header switcher.
-    const dropdownHrefs = (chrome.headerHtml.match(/rm-lang-switcher-dropdown[\s\S]*?<\/div>/)?.[0] ?? '')
+    // The header only carries the browser-filled picker slot; the footer
+    // row links the other static build languages.
+    expect(chrome.headerHtml).toContain('data-rm-language-slot');
+    const footerLangs = (chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '')
       .match(/lang="[a-z-]+"/g) ?? [];
-    expect(dropdownHrefs).toHaveLength(LANGUAGES.length - 1);
+    expect(footerLangs).toHaveLength(LANGUAGES.length - 1);
   });
 });
 

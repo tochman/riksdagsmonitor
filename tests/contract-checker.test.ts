@@ -45,31 +45,22 @@ function fillerOfLength(len: number): string {
 }
 
 describe('contract-checker: windows', () => {
-  it('maps all 14 contract languages plus the BCP-47 `nb` alias for Norwegian', () => {
-    // 14 distinct languages from the editorial contract + `nb` as a
-    // BCP-47-correct alias for `no` per the project README's Norwegian
-    // migration note.
-    const expected = ['en', 'sv', 'da', 'no', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
-    expect(expected.length).toBe(15);
-    for (const lang of expected) {
-      expect(LANG_WINDOWS[lang as keyof typeof LANG_WINDOWS]).toBeDefined();
-    }
+  it('maps exactly the two build languages (en, sv)', () => {
+    expect(Object.keys(LANG_WINDOWS).sort()).toEqual(['en', 'sv']);
+    expect(LANG_WINDOWS.sv).toEqual(LANG_WINDOWS.en);
   });
 
   it('applies Latin window for unknown language', () => {
     expect(windowFor('xx')).toEqual(LANG_WINDOWS.en);
   });
 
-  it('uses tighter CJK windows', () => {
-    const cjk = windowFor('ja');
-    expect(cjk.titleMax).toBeLessThan(windowFor('en').titleMax);
-    expect(cjk.descriptionMax).toBeLessThan(windowFor('en').descriptionMax);
+  it('is case-insensitive', () => {
+    expect(windowFor('SV')).toEqual(LANG_WINDOWS.sv);
   });
 
-  it('uses tighter RTL windows', () => {
-    const rtl = windowFor('ar');
-    expect(rtl.titleMax).toBeLessThan(windowFor('en').titleMax);
-    expect(rtl.descriptionMax).toBeLessThan(windowFor('en').descriptionMax);
+  it('applies the Latin window to languages that are no longer built (ja, ar)', () => {
+    expect(windowFor('ja')).toEqual(LANG_WINDOWS.en);
+    expect(windowFor('ar')).toEqual(LANG_WINDOWS.en);
   });
 });
 
@@ -268,53 +259,39 @@ describe('contract-checker: description rules', () => {
 });
 
 describe('contract-checker: per-language windows', () => {
-  it('FAIL — 35-char German description is below floor', () => {
-    // From the contract §3.2 real-world failure example.
+  it('FAIL — 35-char Swedish description is below floor', () => {
     const { violations } = checkAgainstContract(
       {
-        title: 'Analyse zum Sonderausschuss über den Finanzhaushalt 2025',
-        description: 'Analyse von 10 Ausschussberichten.',
+        title: 'Analys av utskottens betänkanden om statsbudgeten för 2025',
+        description: 'Analys av tio utskottsbetänkanden.',
       },
-      'de',
+      'sv',
     );
     expect(violations.some((v) => v.code === 'DESCRIPTION_TOO_SHORT')).toBe(true);
   });
 
-  it('FAIL — CJK tighter window catches 80-char Japanese title', () => {
-    const title = Array.from({ length: 80 }).map(() => '議').join('');
+  it('FAIL — Swedish title above the Latin ceiling', () => {
     const { violations } = checkAgainstContract(
       {
-        title,
-        description: Array.from({ length: 90 }).map(() => '議').join('') + '。',
+        title: fillerOfLength(windowFor('sv').titleMax + 10),
+        description: fillerOfLength(160) + '.',
       },
-      'ja',
+      'sv',
     );
     expect(violations.some((v) => v.code === 'TITLE_TOO_LONG')).toBe(true);
   });
 
-  it('PASS — 40-char Japanese title fits CJK window', () => {
-    const title = Array.from({ length: 40 }).map(() => '議').join('');
+  it('PASS — Swedish title and description inside the Latin window', () => {
     const { violations } = checkAgainstContract(
       {
-        title,
-        description: Array.from({ length: 90 }).map(() => '議').join('') + '。',
+        title: fillerOfLength(windowFor('sv').titleMin + 5),
+        description: fillerOfLength(160) + '.',
       },
-      'ja',
+      'sv',
     );
     expect(violations.find((v) => v.code === 'TITLE_TOO_LONG')).toBeUndefined();
     expect(violations.find((v) => v.code === 'TITLE_TOO_SHORT')).toBeUndefined();
-  });
-
-  it('FAIL — RTL tighter window catches 100-char Arabic title', () => {
-    const title = 'الريكسداغ '.repeat(20);
-    const { violations } = checkAgainstContract(
-      {
-        title,
-        description: 'الريكسداغ '.repeat(15) + '.',
-      },
-      'ar',
-    );
-    expect(violations.some((v) => v.code === 'TITLE_TOO_LONG')).toBe(true);
+    expect(violations.find((v) => v.code === 'DESCRIPTION_TOO_SHORT')).toBeUndefined();
   });
 });
 

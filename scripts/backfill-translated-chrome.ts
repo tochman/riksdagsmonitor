@@ -23,14 +23,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
 
-const SUPPORTED_LANGS = new Set<string>(['en', 'sv', 'da', 'no', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh']);
+const SUPPORTED_LANGS = new Set<string>(['en', 'sv']);
 
 function detectLang(html: string): Language {
   const m = html.match(/<html\b[^>]*\blang="([a-zA-Z-]+)"/i);
   if (!m) return 'en';
   const raw = m[1].toLowerCase();
   const primary = raw.split('-')[0];
-  if (primary === 'nb') return 'no';
   if (SUPPORTED_LANGS.has(primary)) return primary as Language;
   return 'en';
 }

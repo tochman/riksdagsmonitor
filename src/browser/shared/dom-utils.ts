@@ -103,10 +103,14 @@ export function debounce<T extends (...args: unknown[]) => void>(
 }
 
 /**
- * Detect the current page language from the HTML lang attribute.
+ * Detect the current interface language. Prefers `data-rm-lang`, which the
+ * i18n head script sets to the supported code (Norwegian is `no`, while
+ * `<html lang>` carries the BCP-47 tag `nb`), then `<html lang>`.
  */
 export function detectLanguage(): string {
-  return document.documentElement.lang || 'en';
+  const html = document.documentElement;
+  const lang = (html.getAttribute('data-rm-lang') || html.lang || 'en').toLowerCase().split('-')[0] || 'en';
+  return lang === 'nb' || lang === 'nn' ? 'no' : lang;
 }
 
 // ─── Data Source Disclaimer ──────────────────────────────────────────────────

@@ -75,17 +75,13 @@ describe('og:locale:alternate — html-inspector surface (smoke)', () => {
   });
 });
 
-describe('og:locale:alternate — 14-language registry parity', () => {
-  it('every language in the news-indexes 14-language list has an og locale value', () => {
+describe('og:locale:alternate — build-language registry parity', () => {
+  it('every language in the news-indexes language list (en, sv) has an og locale value', () => {
     const codes = Object.keys(LANGUAGES);
-    expect(codes).toHaveLength(14);
+    expect(codes).toEqual(['en', 'sv']);
     for (const code of codes) {
       const cfg = LANGUAGES[code as keyof typeof LANGUAGES];
       expect(cfg?.locale, `language "${code}" missing locale (og:locale source)`).toMatch(/^[a-z]{2}_[A-Z]{2}$/);
     }
-  });
-
-  it('Norwegian uses BCP-47 nb_NO (not no_NO) for og:locale:alternate', () => {
-    expect(LANGUAGES['no']?.locale).toBe('nb_NO');
   });
 });

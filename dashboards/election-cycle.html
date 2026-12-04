@@ -1,13 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title>🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor</title>
+<title data-i18n="dashboards.election-cycle.page_title">🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor</title>
 <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="../styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="description" content="Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.">
 <meta name="keywords" content="election cycle, Swedish elections, performance timeline, decision effectiveness, risk forecasting, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
@@ -18,21 +34,6 @@
 <meta name="color-scheme" content="dark light">
 
 <!-- hreflang chain across all 14 languages -->
-<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
-<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/election-cycle_sv.html">
-<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/election-cycle_da.html">
-<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/election-cycle_no.html">
-<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/election-cycle_fi.html">
-<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/election-cycle_de.html">
-<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/election-cycle_fr.html">
-<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/election-cycle_es.html">
-<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/election-cycle_nl.html">
-<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/election-cycle_ar.html">
-<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/election-cycle_he.html">
-<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/election-cycle_ja.html">
-<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/election-cycle_ko.html">
-<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/election-cycle_zh.html">
-<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -132,7 +133,7 @@
 </script>
 </head>
 <body class="rm-article-body rm-dashboard-page rm-dashboard-election-cycle">
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <a class="skip-link" href="#main-content" data-i18n="dashboards.election-cycle.skip_to_main_content">Skip to main content</a>
     <header class="rm-site-header" role="banner">
       <div class="rm-site-header-inner">
         <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
@@ -152,28 +153,7 @@
           <a href="../sitemap.html">Sitemap</a>
           <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
         </nav>
-        <details class="rm-lang-switcher">
-          <summary aria-label="Switch language">
-            <span aria-hidden="true">🇬🇧</span>
-            <span class="rm-lang-current-label">English</span>
-            <span class="rm-lang-switcher-caret" aria-hidden="true">▾</span>
-          </summary>
-          <div class="rm-lang-switcher-dropdown" role="menu">
-          <a href="../dashboards/election-cycle_sv.html" lang="sv" title="Svenska" role="menuitem"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-          <a href="../dashboards/election-cycle_da.html" lang="da" title="Dansk" role="menuitem"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-          <a href="../dashboards/election-cycle_no.html" lang="nb" title="Norsk" role="menuitem"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-          <a href="../dashboards/election-cycle_fi.html" lang="fi" title="Suomi" role="menuitem"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-          <a href="../dashboards/election-cycle_de.html" lang="de" title="Deutsch" role="menuitem"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-          <a href="../dashboards/election-cycle_fr.html" lang="fr" title="Français" role="menuitem"><span aria-hidden="true">🇫🇷</span> Français</a>
-          <a href="../dashboards/election-cycle_es.html" lang="es" title="Español" role="menuitem"><span aria-hidden="true">🇪🇸</span> Español</a>
-          <a href="../dashboards/election-cycle_nl.html" lang="nl" title="Nederlands" role="menuitem"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-          <a href="../dashboards/election-cycle_ar.html" lang="ar" title="العربية" role="menuitem"><span aria-hidden="true">🇸🇦</span> العربية</a>
-          <a href="../dashboards/election-cycle_he.html" lang="he" title="עברית" role="menuitem"><span aria-hidden="true">🇮🇱</span> עברית</a>
-          <a href="../dashboards/election-cycle_ja.html" lang="ja" title="日本語" role="menuitem"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-          <a href="../dashboards/election-cycle_ko.html" lang="ko" title="한국어" role="menuitem"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-          <a href="../dashboards/election-cycle_zh.html" lang="zh" title="中文" role="menuitem"><span aria-hidden="true">🇨🇳</span> 中文</a>
-          </div>
-        </details>
+        <div class="rm-lang-picker" data-rm-language-slot></div>
         <a class="rm-header-cta rm-header-cta-pi"
            href="../political-intelligence.html"
            title="Deep political analysis and intelligence reports"
@@ -212,7 +192,7 @@
           <ol>
             <li><a href="../index.html">Home</a></li>
             <li><a href="../dashboard/index.html">Dashboard</a></li>
-            <li aria-current="page">🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor</li>
+            <li aria-current="page" data-i18n="dashboards.election-cycle.page_title">🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor</li>
           </ol>
         </nav>
         
@@ -225,92 +205,76 @@
         <img src="../images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
       </picture>
     </div>
-    <nav class="language-switcher rm-lang-bar" role="navigation" aria-label="This page in other languages">
-      <span class="lang-link active" lang="en" title="English" aria-current="page"><span aria-hidden="true">🇬🇧</span> English</span>
-      <a href="../dashboards/election-cycle_sv.html" class="lang-link" hreflang="sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> Svenska</a>
-      <a href="../dashboards/election-cycle_da.html" class="lang-link" hreflang="da" lang="da" title="Dansk"><span aria-hidden="true">🇩🇰</span> Dansk</a>
-      <a href="../dashboards/election-cycle_no.html" class="lang-link" hreflang="nb" lang="nb" title="Norsk"><span aria-hidden="true">🇳🇴</span> Norsk</a>
-      <a href="../dashboards/election-cycle_fi.html" class="lang-link" hreflang="fi" lang="fi" title="Suomi"><span aria-hidden="true">🇫🇮</span> Suomi</a>
-      <a href="../dashboards/election-cycle_de.html" class="lang-link" hreflang="de" lang="de" title="Deutsch"><span aria-hidden="true">🇩🇪</span> Deutsch</a>
-      <a href="../dashboards/election-cycle_fr.html" class="lang-link" hreflang="fr" lang="fr" title="Français"><span aria-hidden="true">🇫🇷</span> Français</a>
-      <a href="../dashboards/election-cycle_es.html" class="lang-link" hreflang="es" lang="es" title="Español"><span aria-hidden="true">🇪🇸</span> Español</a>
-      <a href="../dashboards/election-cycle_nl.html" class="lang-link" hreflang="nl" lang="nl" title="Nederlands"><span aria-hidden="true">🇳🇱</span> Nederlands</a>
-      <a href="../dashboards/election-cycle_ar.html" class="lang-link" hreflang="ar" lang="ar" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</a>
-      <a href="../dashboards/election-cycle_he.html" class="lang-link" hreflang="he" lang="he" title="עברית"><span aria-hidden="true">🇮🇱</span> עברית</a>
-      <a href="../dashboards/election-cycle_ja.html" class="lang-link" hreflang="ja" lang="ja" title="日本語"><span aria-hidden="true">🇯🇵</span> 日本語</a>
-      <a href="../dashboards/election-cycle_ko.html" class="lang-link" hreflang="ko" lang="ko" title="한국어"><span aria-hidden="true">🇰🇷</span> 한국어</a>
-      <a href="../dashboards/election-cycle_zh.html" class="lang-link" hreflang="zh" lang="zh" title="中文"><span aria-hidden="true">🇨🇳</span> 中文</a>
-    </nav>
 
 <div class="hero-header-text">
-  <h1>Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
-  <p class="tagline">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
+  <h1 data-i18n-html="dashboards.election-cycle.riksdagsmonitor_swedish_election_intelligence_platform">Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
+  <p class="tagline" data-i18n="dashboards.election-cycle.real_time_parliamentary_monitoring_coalition">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
 </div>
 
 <div class="election-countdown">
-<h2>Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
-<p>13 September 2026 (Second Sunday in September)</p>
+<h2 data-i18n-html="dashboards.election-cycle.election_in_13_september_2026">Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
+<p data-i18n="dashboards.election-cycle.t_13_september_2026_second_sunday">13 September 2026 (Second Sunday in September)</p>
 </div>
 
 <div class="hero-stats">
 <div class="stat">
 <span class="number" data-stat-id="stat-historical-persons">2,494</span>
-<span class="label"><span aria-hidden="true">👥</span> Politicians monitored</span>
+<span class="label" data-i18n-html="dashboards.election-cycle.politicians_monitored"><span aria-hidden="true">👥</span> Politicians monitored</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-against-proposals">6M+</span>
-<span class="label"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
+<span class="label" data-i18n-html="dashboards.election-cycle.riksdag_ballots"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-total-documents">500K+</span>
-<span class="label"><span aria-hidden="true">📄</span> Documents processed</span>
+<span class="label" data-i18n-html="dashboards.election-cycle.documents_processed"><span aria-hidden="true">📄</span> Documents processed</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-government-proposals">10K+</span>
-<span class="label"><span aria-hidden="true">📜</span> Government bills</span>
+<span class="label" data-i18n-html="dashboards.election-cycle.government_bills"><span aria-hidden="true">📜</span> Government bills</span>
 </div>
 <div class="stat">
 <span class="number" data-stat-id="stat-committee-decisions">20K+</span>
-<span class="label"><span aria-hidden="true">🏛️</span> Committee decisions</span>
+<span class="label" data-i18n-html="dashboards.election-cycle.committee_decisions"><span aria-hidden="true">🏛️</span> Committee decisions</span>
 </div>
 </div>
 
 
 <main id="main-content" role="main">
-<nav class="dashboard-page-back" aria-label="← Back to home">
+<nav class="dashboard-page-back" aria-label="← Back to home" data-i18n-html="dashboards.election-cycle.back_to_home" data-i18n-attr="aria-label:dashboards.election-cycle.attr.aria_label_back_to_home">
 <a href="../index.html" class="back-link">← Back to home</a>
 </nav>
 
 <section id="election-cycle-dashboard" class="dashboard-section">
-<h2>🗳️ Election Cycle Intelligence (1994-2034)</h2>
-<p>Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.</p>
+<h2 data-i18n="dashboards.election-cycle.election_cycle_intelligence_1994_2034">🗳️ Election Cycle Intelligence (1994-2034)</h2>
+<p data-i18n="dashboards.election-cycle.comprehensive_analysis_of_40_years">Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.</p>
 
-<div class="dashboard-loader">
+<div class="dashboard-loader" data-i18n="dashboards.election-cycle.loading_data">
 Loading data...
 </div>
 
-<div class="dashboard-error">
+<div class="dashboard-error" data-i18n="dashboards.election-cycle.failed_to_load_data">
 Failed to load data
 </div>
 
 <!-- Filters -->
 <div class="dashboard-filters">
 <div class="filter-group">
-<label for="election-cycle-filter">Election Cycle:</label>
+<label for="election-cycle-filter" data-i18n="dashboards.election-cycle.election_cycle">Election Cycle:</label>
 <select id="election-cycle-filter">
 <option value="all">All Cycles</option>
 </select>
 </div>
 
 <div class="filter-group">
-<label for="election-party-filter">Party:</label>
+<label for="election-party-filter" data-i18n="dashboards.election-cycle.party">Party:</label>
 <select id="election-party-filter">
 <option value="all">All Parties</option>
 </select>
 </div>
 
 <div class="filter-group">
-<label for="election-metric-filter">Metric:</label>
+<label for="election-metric-filter" data-i18n="dashboards.election-cycle.metric">Metric:</label>
 <select id="election-metric-filter">
 <option value="performance">Performance</option>
 <option value="decisions">Decisions</option>
@@ -324,66 +288,66 @@ Failed to load data
 <div class="dashboard-grid">
 <!-- Chart 1: Election Cycle Timeline -->
 <div class="chart-card wide">
-<h3>Election Cycle Performance Timeline</h3>
+<h3 data-i18n="dashboards.election-cycle.election_cycle_performance_timeline">Election Cycle Performance Timeline</h3>
 <div class="chart-container">
 <canvas id="cycle-timeline-chart"></canvas>
 </div>
-<p class="chart-description">
+<p class="chart-description" data-i18n="dashboards.election-cycle.party_performance_evolution_across_9">
 Party performance evolution across 9 election cycles (1994-2034)
 </p>
 </div>
 
 <!-- Chart 2: Decision Effectiveness Matrix -->
 <div class="chart-card">
-<h3>Decision Effectiveness Heatmap</h3>
+<h3 data-i18n="dashboards.election-cycle.decision_effectiveness_heatmap">Decision Effectiveness Heatmap</h3>
 <div id="decision-heatmap" class="chart-container chart-container--scrollable"></div>
-<p class="chart-description">
+<p class="chart-description" data-i18n="dashboards.election-cycle.legislative_approval_rates_by_party">
 Legislative approval rates by party and cycle
 </p>
 </div>
 
 <!-- Chart 3: Risk Forecasting -->
 <div class="chart-card">
-<h3>Predictive Risk Forecasting</h3>
+<h3 data-i18n="dashboards.election-cycle.predictive_risk_forecasting">Predictive Risk Forecasting</h3>
 <div class="chart-container">
 <canvas id="risk-forecast-chart"></canvas>
 </div>
-<p class="chart-description">
+<p class="chart-description" data-i18n="dashboards.election-cycle.risk_trajectory_and_confidence_levels">
 Risk trajectory and confidence levels (2022-2034)
 </p>
 </div>
 
 <!-- Chart 4: Temporal Trends -->
 <div class="chart-card wide">
-<h3>Temporal Voting Patterns</h3>
+<h3 data-i18n="dashboards.election-cycle.temporal_voting_patterns">Temporal Voting Patterns</h3>
 <div class="chart-container">
 <canvas id="temporal-trends-chart"></canvas>
 </div>
-<p class="chart-description">
+<p class="chart-description" data-i18n="dashboards.election-cycle.attendance_ballots_and_volatility_trends">
 Attendance, ballots, and volatility trends
 </p>
 </div>
 
 <!-- Chart 5: Party Comparative Analysis -->
 <div class="chart-card">
-<h3>Party Tier Distribution</h3>
+<h3 data-i18n="dashboards.election-cycle.party_tier_distribution">Party Tier Distribution</h3>
 <div class="chart-container">
 <canvas id="party-tier-chart"></canvas>
 </div>
-<p class="chart-description">
+<p class="chart-description" data-i18n="dashboards.election-cycle.performance_tiers_ntile_party_tier">
 Performance tiers (ntile_party_tier: 1-4)
 </p>
 </div>
 </div>
 
-<p class="note dashboard-attribution">
+<p class="note dashboard-attribution" data-i18n-html="dashboards.election-cycle.data_by_citizen_intelligence_agency">
 <strong>Data by Citizen Intelligence Agency Platform</strong> | Updated from GitHub sample data | 24-hour caching
 </p>
 </section>
 
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
-<h2 id="related-dashboards-heading">🗳️ More dashboards</h2>
-<div class="dashboard-tile-grid">
+<h2 id="related-dashboards-heading" data-i18n="dashboards.election-cycle.more_dashboards">🗳️ More dashboards</h2>
+<div class="dashboard-tile-grid" data-i18n-html="dashboards.election-cycle.party_performance_amp_effectiveness_committee">
 <a href="parties.html" class="dashboard-tile" data-rm-dashboard-slug="parties"><span class="dashboard-tile-icon" aria-hidden="true">🏛️</span><span class="dashboard-tile-label">🗳️ Party Performance &amp; Effectiveness</span></a>
 <a href="committees.html" class="dashboard-tile" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span></a>
 <a href="coalitions.html" class="dashboard-tile" data-rm-dashboard-slug="coalitions"><span class="dashboard-tile-icon" aria-hidden="true">🤝</span><span class="dashboard-tile-label">🤝 Coalition &amp; Voting Pattern Analysis</span></a>
@@ -465,19 +429,19 @@ Performance tiers (ntile_party_tier: 1-4)
       <h3><span aria-hidden="true">🌍</span> Languages</h3>
       <div class="language-grid">
         <a href="../dashboards/election-cycle.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="../dashboards/election-cycle_sv.html" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="../dashboards/election-cycle_da.html" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="../dashboards/election-cycle_no.html" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="../dashboards/election-cycle_fi.html" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="../dashboards/election-cycle_de.html" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="../dashboards/election-cycle_fr.html" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="../dashboards/election-cycle_es.html" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="../dashboards/election-cycle_nl.html" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="../dashboards/election-cycle_ar.html" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="../dashboards/election-cycle_he.html" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="../dashboards/election-cycle_ja.html" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="../dashboards/election-cycle_ko.html" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="../dashboards/election-cycle_zh.html" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+        <a href="../dashboards/election-cycle.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
+        <a href="../dashboards/election-cycle.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
+        <a href="../dashboards/election-cycle.html?lang=no" lang="no" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
+        <a href="../dashboards/election-cycle.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
+        <a href="../dashboards/election-cycle.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
+        <a href="../dashboards/election-cycle.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
+        <a href="../dashboards/election-cycle.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
+        <a href="../dashboards/election-cycle.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
+        <a href="../dashboards/election-cycle.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
+        <a href="../dashboards/election-cycle.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
+        <a href="../dashboards/election-cycle.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
+        <a href="../dashboards/election-cycle.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
+        <a href="../dashboards/election-cycle.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
       </div>
     </div>
   </div>
@@ -501,7 +465,7 @@ Performance tiers (ntile_party_tier: 1-4)
   </div>
 </footer>
 
-<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+<button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:dashboards.election-cycle.attr.aria_label_back_to_top;title:dashboards.election-cycle.attr.title_back_to_top">
   <span aria-hidden="true">↑</span>
 </button>
 

@@ -46,7 +46,6 @@
  */
 
 import type { Language } from '../types/language.js';
-import { LANGUAGES } from './constants.js';
 import { buildGithubBlobUrl } from './url-helpers.js';
 import {
   cleanArtifactBody,
@@ -69,8 +68,11 @@ import {
  * TOC. The `\b` boundary after the suffix means the legacy unsuffixed
  * `## Executive Brief` lead is never matched.
  */
-const LOCALIZED_BRIEF_TITLE_SUFFIXES: readonly string[] = LANGUAGES
-  .map((l) => l.charAt(0).toUpperCase() + l.slice(1));
+const LOCALIZED_BRIEF_TITLE_SUFFIXES: readonly string[] = [
+  // Committed analysis artifacts still carry briefs in all 14 former
+  // article languages; strip every one, not just today's LANGUAGES.
+  'En', 'Sv', 'Da', 'No', 'Fi', 'De', 'Fr', 'Es', 'Nl', 'Ar', 'He', 'Ja', 'Ko', 'Zh',
+];
 
 /**
  * Matches an embedded `## Executive Brief <Lang>` carrier section: the

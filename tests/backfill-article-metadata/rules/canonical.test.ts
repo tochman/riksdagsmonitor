@@ -19,6 +19,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { OG_LOCALE } from '../../../scripts/backfill-news-og-locale-alternate.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..', '..', '..');
@@ -32,24 +34,12 @@ describe('canonical og:locale regex — anchor contract', () => {
     expect(BACKFILL_SOURCE).toMatch(/og:locale["'][^]*?content/);
   });
 
-  it('the script enumerates 14 canonical locale codes (en_US, sv_SE, da_DK, nb_NO, fi_FI, ...)', () => {
-    // Spot-check the canonical 14 — full list is in scripts/generate-news-
-    // indexes/constants/languages.ts and the parity test for that single-
-    // source list lives in tests/generate-news-indexes/constants/.
+  it('the script enumerates the 2 canonical locale codes of the build languages (en_US, sv_SE)', () => {
+    // Articles are built in English and Swedish only; the single-source
+    // list is scripts/generate-news-indexes/constants/languages.ts.
+    expect(OG_LOCALE).toEqual({ en: 'en_US', sv: 'sv_SE' });
     expect(BACKFILL_SOURCE).toMatch(/en_US/);
     expect(BACKFILL_SOURCE).toMatch(/sv_SE/);
-    expect(BACKFILL_SOURCE).toMatch(/nb_NO/);
-    expect(BACKFILL_SOURCE).toMatch(/da_DK/);
-    expect(BACKFILL_SOURCE).toMatch(/fi_FI/);
-    expect(BACKFILL_SOURCE).toMatch(/de_DE/);
-    expect(BACKFILL_SOURCE).toMatch(/fr_FR/);
-    expect(BACKFILL_SOURCE).toMatch(/es_ES/);
-    expect(BACKFILL_SOURCE).toMatch(/nl_NL/);
-    expect(BACKFILL_SOURCE).toMatch(/ar_SA/);
-    expect(BACKFILL_SOURCE).toMatch(/he_IL/);
-    expect(BACKFILL_SOURCE).toMatch(/ja_JP/);
-    expect(BACKFILL_SOURCE).toMatch(/ko_KR/);
-    expect(BACKFILL_SOURCE).toMatch(/zh_CN/);
   });
 });
 

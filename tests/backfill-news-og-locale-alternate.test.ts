@@ -4,11 +4,10 @@
  * Unit tests for the `og:locale:alternate` backfill script. Verifies:
  * 1. Idempotency — files that already have alternates are untouched.
  * 2. Safety — files with no `og:locale` are untouched (we never invent one).
- * 3. Correctness — every 14-language combination injects exactly 13
- *    sibling alternates, preserving leading whitespace.
+ * 3. Correctness — each of the 2 build languages (en, sv) injects exactly
+ *    1 sibling alternate, preserving leading whitespace.
  * 4. Locale mapping — every supported `og:locale` content value resolves
- *    to the matching primary BCP-47 subtag (covers `nb_NO`/`no`,
- *    `zh_CN`/`zh`, `ar_SA`/`ar` cases).
+ *    to the matching primary BCP-47 subtag (`en_US`/`en`, `sv_SE`/`sv`).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -72,15 +71,19 @@ describe('backfill-news-og-locale-alternate.ts', () => {
     });
   });
 
-  describe('correctness — all 14 languages', () => {
+  describe('correctness — both build languages (en, sv)', () => {
+    it('ALL_LANGS is exactly en + sv', () => {
+      expect([...ALL_LANGS].sort()).toEqual(['en', 'sv']);
+    });
+
     for (const lang of ALL_LANGS) {
-      it(`injects exactly 13 alternates for lang=${lang} (${OG_LOCALE[lang]})`, () => {
+      it(`injects exactly 1 alternate for lang=${lang} (${OG_LOCALE[lang]})`, () => {
         const html = buildFixture(OG_LOCALE[lang], lang);
         const result = backfillHtml(html);
         expect(result.action).toBe('updated');
         expect(result.lang).toBe(lang);
         const alternateCount = (result.html.match(/og:locale:alternate/g) || []).length;
-        expect(alternateCount).toBe(13);
+        expect(alternateCount).toBe(ALL_LANGS.length - 1);
         // every OTHER language's locale must be present
         for (const other of ALL_LANGS) {
           if (other === lang) continue;
@@ -124,7 +127,7 @@ describe('backfill-news-og-locale-alternate.ts', () => {
 
   describe('idempotency on second pass', () => {
     it('running the backfill twice produces the same result as running it once', () => {
-      const html = buildFixture('ja_JP', 'ja');
+      const html = buildFixture('sv_SE', 'sv');
       const first = backfillHtml(html);
       expect(first.action).toBe('updated');
       const second = backfillHtml(first.html);
@@ -139,36 +142,19 @@ describe('backfill-news-og-locale-alternate.ts', () => {
       expect(new Set(values).size).toBe(values.length);
     });
 
-    it('Norwegian uses BCP-47 nb_NO (Norwegian Bokmål)', () => {
-      // Per project memory: Norwegian uses BCP-47 `nb` not `no`.
-      expect(OG_LOCALE['no' as Language]).toBe('nb_NO');
+    it('maps en → en_US and sv → sv_SE', () => {
+      expect(OG_LOCALE['en' as Language]).toBe('en_US');
+      expect(OG_LOCALE['sv' as Language]).toBe('sv_SE');
     });
 
-    it('Chinese uses zh_CN', () => {
-      expect(OG_LOCALE.zh).toBe('zh_CN');
-    });
-
-    it('Arabic uses ar_SA', () => {
-      expect(OG_LOCALE.ar).toBe('ar_SA');
+    it('treats locales of languages no longer built (nb_NO, ja_JP) as unknown', () => {
+      expect(backfillHtml(buildFixture('nb_NO', 'nb')).action).toBe('skipped-unknown-locale');
+      expect(backfillHtml(buildFixture('ja_JP', 'ja')).action).toBe('skipped-unknown-locale');
     });
   });
 
   describe('non-canonical locale normalization', () => {
-    it('rewrites no_NO → nb_NO and injects 13 alternates', () => {
-      const html = buildFixture('no_NO', 'nb');
-      const result = backfillHtml(html);
-      expect(result.action).toBe('updated');
-      expect(result.lang).toBe('no');
-      expect(result.normalized).toBe(true);
-      // The canonical line must replace the non-canonical one.
-      expect(result.html).toContain('<meta property="og:locale" content="nb_NO">');
-      expect(result.html).not.toContain('<meta property="og:locale" content="no_NO">');
-      // Alternates must cover every other language.
-      const alternateCount = (result.html.match(/og:locale:alternate/g) || []).length;
-      expect(alternateCount).toBe(13);
-    });
-
-    it('rewrites en_GB → en_US and injects 13 alternates', () => {
+    it('rewrites en_GB → en_US and injects the sv_SE alternate', () => {
       const html = buildFixture('en_GB', 'en');
       const result = backfillHtml(html);
       expect(result.action).toBe('updated');
@@ -177,7 +163,8 @@ describe('backfill-news-og-locale-alternate.ts', () => {
       expect(result.html).toContain('<meta property="og:locale" content="en_US">');
       expect(result.html).not.toContain('<meta property="og:locale" content="en_GB">');
       const alternateCount = (result.html.match(/og:locale:alternate/g) || []).length;
-      expect(alternateCount).toBe(13);
+      expect(alternateCount).toBe(1);
+      expect(result.html).toContain('og:locale:alternate" content="sv_SE"');
     });
 
     it('does not flag canonical locales as normalized', () => {
@@ -188,7 +175,7 @@ describe('backfill-news-og-locale-alternate.ts', () => {
     });
 
     it('normalization is idempotent on second pass', () => {
-      const html = buildFixture('no_NO', 'nb');
+      const html = buildFixture('en_GB', 'en');
       const first = backfillHtml(html);
       expect(first.normalized).toBe(true);
       const second = backfillHtml(first.html);

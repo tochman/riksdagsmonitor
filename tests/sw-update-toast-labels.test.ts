@@ -22,7 +22,7 @@ import {
 describe('SW update toast localization', () => {
   it('exposes labels for every supported site language', () => {
     // 14 site languages + `nb` BCP-47 alias for legacy `no` lang attr.
-    const expected = ['en', 'sv', 'da', 'no', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+    const expected = ['en', 'sv'];
     for (const code of expected) {
       expect(SW_UPDATE_TOAST_LABELS).toHaveProperty(code);
       const labels = SW_UPDATE_TOAST_LABELS[code];

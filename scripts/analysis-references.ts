@@ -39,95 +39,63 @@ const KNOWN_ANALYSIS_FILES: ReadonlyArray<{
     filename: 'synthesis-summary.md',
     emoji: '📋',
     labels: {
-      en: 'Synthesis Summary', sv: 'Syntessammanfattning', da: 'Synteseresumé',
-      no: 'Synteseoppsummering', fi: 'Synteesiyhteenveto', de: 'Synthese-Zusammenfassung',
-      fr: 'Résumé de synthèse', es: 'Resumen de síntesis', nl: 'Syntheseoverzicht',
-      ar: 'ملخص التوليف', he: 'סיכום סינתזה', ja: '統合要約', ko: '종합 요약', zh: '综合摘要',
+      en: 'Synthesis Summary', sv: 'Syntessammanfattning',
     },
   },
   {
     filename: 'swot-analysis.md',
     emoji: '💪',
     labels: {
-      en: 'SWOT Analysis', sv: 'SWOT-analys', da: 'SWOT-analyse',
-      no: 'SWOT-analyse', fi: 'SWOT-analyysi', de: 'SWOT-Analyse',
-      fr: 'Analyse SWOT', es: 'Análisis DAFO', nl: 'SWOT-analyse',
-      ar: 'تحليل SWOT', he: 'ניתוח SWOT', ja: 'SWOT分析', ko: 'SWOT 분석', zh: 'SWOT分析',
+      en: 'SWOT Analysis', sv: 'SWOT-analys',
     },
   },
   {
     filename: 'risk-assessment.md',
     emoji: '⚠️',
     labels: {
-      en: 'Risk Assessment', sv: 'Riskbedömning', da: 'Risikovurdering',
-      no: 'Risikovurdering', fi: 'Riskinarviointi', de: 'Risikobewertung',
-      fr: 'Évaluation des risques', es: 'Evaluación de riesgos', nl: 'Risicobeoordeling',
-      ar: 'تقييم المخاطر', he: 'הערכת סיכונים', ja: 'リスク評価', ko: '위험 평가', zh: '风险评估',
+      en: 'Risk Assessment', sv: 'Riskbedömning',
     },
   },
   {
     filename: 'threat-analysis.md',
     emoji: '🎭',
     labels: {
-      en: 'Threat Analysis', sv: 'Hotanalys', da: 'Trusselanalyse',
-      no: 'Trusselanalyse', fi: 'Uhka-analyysi', de: 'Bedrohungsanalyse',
-      fr: 'Analyse des menaces', es: 'Análisis de amenazas', nl: 'Dreigingsanalyse',
-      ar: 'تحليل التهديدات', he: 'ניתוח איומים', ja: '脅威分析', ko: '위협 분석', zh: '威胁分析',
+      en: 'Threat Analysis', sv: 'Hotanalys',
     },
   },
   {
     filename: 'stakeholder-perspectives.md',
     emoji: '👥',
     labels: {
-      en: 'Stakeholder Perspectives', sv: 'Intressentperspektiv', da: 'Interessentperspektiver',
-      no: 'Interessentperspektiver', fi: 'Sidosryhmänäkemykset', de: 'Stakeholder-Perspektiven',
-      fr: 'Perspectives des parties prenantes', es: 'Perspectivas de partes interesadas',
-      nl: 'Stakeholderperspectiven', ar: 'وجهات نظر أصحاب المصلحة', he: 'פרספקטיבות בעלי עניין',
-      ja: 'ステークホルダーの視点', ko: '이해관계자 관점', zh: '利益相关者观点',
+      en: 'Stakeholder Perspectives', sv: 'Intressentperspektiv',
     },
   },
   {
     filename: 'significance-scoring.md',
     emoji: '📈',
     labels: {
-      en: 'Significance Scoring', sv: 'Betydelsepoäng', da: 'Betydningsvurdering',
-      no: 'Betydningsvurdering', fi: 'Merkittävyysarviointi', de: 'Bedeutungsbewertung',
-      fr: 'Score de significativité', es: 'Puntuación de significancia',
-      nl: 'Significantiescore', ar: 'تقييم الأهمية', he: 'ציון משמעות',
-      ja: '重要性スコアリング', ko: '중요도 점수', zh: '重要性评分',
+      en: 'Significance Scoring', sv: 'Betydelsepoäng',
     },
   },
   {
     filename: 'classification-results.md',
     emoji: '🏷️',
     labels: {
-      en: 'Classification Results', sv: 'Klassificeringsresultat', da: 'Klassificeringsresultater',
-      no: 'Klassifiseringsresultater', fi: 'Luokittelutulokset', de: 'Klassifizierungsergebnisse',
-      fr: 'Résultats de classification', es: 'Resultados de clasificación',
-      nl: 'Classificatieresultaten', ar: 'نتائج التصنيف', he: 'תוצאות סיווג',
-      ja: '分類結果', ko: '분류 결과', zh: '分类结果',
+      en: 'Classification Results', sv: 'Klassificeringsresultat',
     },
   },
   {
     filename: 'cross-reference-map.md',
     emoji: '🔗',
     labels: {
-      en: 'Cross-Reference Map', sv: 'Korsreferenskarta', da: 'Krydsreferencekort',
-      no: 'Kryssreferansekart', fi: 'Ristiviitekartta', de: 'Querverweiskarte',
-      fr: 'Carte de références croisées', es: 'Mapa de referencias cruzadas',
-      nl: 'Kruisverwijzingskaart', ar: 'خريطة المراجع المتقاطعة', he: 'מפת הפניות צולבות',
-      ja: '相互参照マップ', ko: '교차 참조 맵', zh: '交叉引用地图',
+      en: 'Cross-Reference Map', sv: 'Korsreferenskarta',
     },
   },
   {
     filename: 'data-download-manifest.md',
     emoji: '📥',
     labels: {
-      en: 'Data Download Manifest', sv: 'Datanedladdningsmanifest', da: 'Datadownloadmanifest',
-      no: 'Datanedlastingsmanifest', fi: 'Tietolatausmanifesti', de: 'Daten-Download-Manifest',
-      fr: 'Manifeste de téléchargement', es: 'Manifiesto de descarga de datos',
-      nl: 'Data-downloadmanifest', ar: 'سجل تنزيل البيانات', he: 'מניפסט הורדת נתונים',
-      ja: 'データダウンロードマニフェスト', ko: '데이터 다운로드 매니페스트', zh: '数据下载清单',
+      en: 'Data Download Manifest', sv: 'Datanedladdningsmanifest',
     },
   },
   // -------------------------------------------------------------------------
@@ -138,105 +106,63 @@ const KNOWN_ANALYSIS_FILES: ReadonlyArray<{
     filename: 'README.md',
     emoji: '🗂️',
     labels: {
-      en: 'Dossier Index', sv: 'Dossierinnehåll', da: 'Dossierindeks',
-      no: 'Dossierindeks', fi: 'Aineistoluettelo', de: 'Dossier-Index',
-      fr: 'Index du dossier', es: 'Índice del dossier', nl: 'Dossierindex',
-      ar: 'فهرس الملف', he: 'אינדקס תיק', ja: 'ドシエ索引', ko: '도시에 색인', zh: '档案索引',
+      en: 'Dossier Index', sv: 'Dossierinnehåll',
     },
   },
   {
     filename: 'executive-brief.md',
     emoji: '🎯',
     labels: {
-      en: 'Executive Brief', sv: 'Ledningsbriefing', da: 'Ledelsesbriefing',
-      no: 'Ledelsesbriefing', fi: 'Johdon tiivistelmä', de: 'Executive Briefing',
-      fr: 'Note exécutive', es: 'Resumen ejecutivo', nl: 'Executive briefing',
-      ar: 'موجز تنفيذي', he: 'תדרוך בכיר', ja: 'エグゼクティブ・ブリーフ', ko: '경영진 브리핑', zh: '执行简报',
+      en: 'Executive Brief', sv: 'Ledningsbriefing',
     },
   },
   {
     filename: 'scenario-analysis.md',
     emoji: '🎲',
     labels: {
-      en: 'Scenario Analysis', sv: 'Scenarioanalys', da: 'Scenarieanalyse',
-      no: 'Scenarioanalyse', fi: 'Skenaarioanalyysi', de: 'Szenarioanalyse',
-      fr: 'Analyse de scénarios', es: 'Análisis de escenarios', nl: 'Scenarioanalyse',
-      ar: 'تحليل السيناريوهات', he: 'ניתוח תרחישים', ja: 'シナリオ分析', ko: '시나리오 분석', zh: '情景分析',
+      en: 'Scenario Analysis', sv: 'Scenarioanalys',
     },
   },
   {
     filename: 'comparative-international.md',
     emoji: '🌍',
     labels: {
-      en: 'International Comparison', sv: 'Internationell jämförelse', da: 'International sammenligning',
-      no: 'Internasjonal sammenligning', fi: 'Kansainvälinen vertailu', de: 'Internationaler Vergleich',
-      fr: 'Comparaison internationale', es: 'Comparación internacional', nl: 'Internationale vergelijking',
-      ar: 'مقارنة دولية', he: 'השוואה בינלאומית', ja: '国際比較', ko: '국제 비교', zh: '国际比较',
+      en: 'International Comparison', sv: 'Internationell jämförelse',
     },
   },
   {
     filename: 'methodology-reflection.md',
     emoji: '🔬',
     labels: {
-      en: 'Methodology Reflection', sv: 'Metodikreflektion', da: 'Metodologirefleksion',
-      no: 'Metodologirefleksjon', fi: 'Menetelmäpohdinta', de: 'Methodenreflexion',
-      fr: 'Réflexion méthodologique', es: 'Reflexión metodológica', nl: 'Methodologiereflectie',
-      ar: 'تأمل منهجي', he: 'הרהור מתודולוגי', ja: '方法論省察', ko: '방법론 성찰', zh: '方法论反思',
+      en: 'Methodology Reflection', sv: 'Metodikreflektion',
     },
   },
 ];
 
 /** Localized methodology link label */
 const METHODOLOGY_LABELS: Record<Language, string> = {
-  en: 'AI Analysis Methodology', sv: 'AI-analysmetodik', da: 'AI-analysemetodik',
-  no: 'AI-analysemetodikk', fi: 'Tekoälyanalyysimenetelmä', de: 'KI-Analysemethodik',
-  fr: 'Méthodologie d\'analyse IA', es: 'Metodología de análisis IA',
-  nl: 'AI-analysemethodologie', ar: 'منهجية تحليل الذكاء الاصطناعي',
-  he: 'מתודולוגיית ניתוח AI', ja: 'AI分析手法', ko: 'AI 분석 방법론', zh: 'AI分析方法论',
+  en: 'AI Analysis Methodology', sv: 'AI-analysmetodik',
 };
 
 /** Localized section title */
 const SECTION_TITLES: Record<Language, string> = {
-  en: 'Analysis & Sources', sv: 'Analys och källor', da: 'Analyse og kilder',
-  no: 'Analyse og kilder', fi: 'Analyysi ja lähteet', de: 'Analyse und Quellen',
-  fr: 'Analyse et sources', es: 'Análisis y fuentes', nl: 'Analyse en bronnen',
-  ar: 'التحليل والمصادر', he: 'ניתוח ומקורות', ja: '分析とソース', ko: '분석 및 출처', zh: '分析与来源',
+  en: 'Analysis & Sources', sv: 'Analys och källor',
 };
 
 /** Localized intro text */
 const INTRO_TEXT: Record<Language, string> = {
   en: 'This article is based on AI-driven political intelligence analysis. Full methodology and analysis files:',
   sv: 'Denna artikel bygger på AI-driven politisk underrättelseanalys. Fullständig metodik och analysfiler:',
-  da: 'Denne artikel er baseret på AI-drevet politisk efterretningsanalyse. Fuld metodologi og analysefiler:',
-  no: 'Denne artikkelen er basert på AI-drevet politisk etterretningsanalyse. Full metodikk og analysefiler:',
-  fi: 'Tämä artikkeli perustuu tekoälyllä tuotettuun poliittiseen tiedusteluanalyysiin. Täydellinen metodologia ja analyysitiedostot:',
-  de: 'Dieser Artikel basiert auf KI-gesteuerter politischer Geheimdienstanalyse. Vollständige Methodik und Analysedateien:',
-  fr: 'Cet article est basé sur une analyse de renseignement politique par IA. Méthodologie complète et fichiers d\'analyse :',
-  es: 'Este artículo se basa en análisis de inteligencia política impulsado por IA. Metodología completa y archivos de análisis:',
-  nl: 'Dit artikel is gebaseerd op AI-gestuurde politieke inlichtingenanalyse. Volledige methodologie en analysebestanden:',
-  ar: 'تستند هذه المقالة إلى تحليل استخباراتي سياسي مدعوم بالذكاء الاصطناعي. المنهجية الكاملة وملفات التحليل:',
-  he: 'מאמר זה מבוסס על ניתוח מודיעין פוליטי מונע AI. מתודולוגיה מלאה וקבצי ניתוח:',
-  ja: 'この記事はAI駆動の政治情報分析に基づいています。完全な方法論と分析ファイル：',
-  ko: '이 기사는 AI 기반 정치 정보 분석을 기반으로 합니다. 전체 방법론 및 분석 파일:',
-  zh: '本文基于AI驱动的政治情报分析。完整方法论和分析文件：',
 };
 
 /** Localized per-document label */
 const PER_DOC_LABELS: Record<Language, string> = {
-  en: 'Per-document analyses', sv: 'Dokumentvisa analyser', da: 'Per-dokument analyser',
-  no: 'Per-dokument analyser', fi: 'Asiakirjakohtaiset analyysit', de: 'Dokumentweise Analysen',
-  fr: 'Analyses par document', es: 'Análisis por documento', nl: 'Per-document analyses',
-  ar: 'تحليلات لكل وثيقة', he: 'ניתוחים לכל מסמך', ja: '文書別分析', ko: '문서별 분석', zh: '逐文件分析',
+  en: 'Per-document analyses', sv: 'Dokumentvisa analyser',
 };
 
 /** Localized aria-label for the section */
 const ARIA_LABELS: Record<Language, string> = {
   en: 'Analysis sources and methodology', sv: 'Analyskällor och metodik',
-  da: 'Analysekilder og metodik', no: 'Analysekilder og metodikk',
-  fi: 'Analyysilähteet ja menetelmät', de: 'Analysquellen und Methodik',
-  fr: 'Sources d\'analyse et méthodologie', es: 'Fuentes de análisis y metodología',
-  nl: 'Analysebronnen en methodologie', ar: 'مصادر التحليل والمنهجية',
-  he: 'מקורות ניתוח ומתודולוגיה', ja: '分析ソースと手法', ko: '분석 출처 및 방법론', zh: '分析来源和方法论',
 };
 
 // ---------------------------------------------------------------------------
@@ -281,41 +207,25 @@ const SIBLING_TYPE_DISPLAY: Record<string, { emoji: string; labels: Record<Langu
   propositions: {
     emoji: '📜',
     labels: {
-      en: 'Propositions Analysis', sv: 'Propositionsanalys', da: 'Propositionsanalyse',
-      no: 'Proposisjonsanalyse', fi: 'Esitysanalyysi', de: 'Propositionsanalyse',
-      fr: 'Analyse des propositions', es: 'Análisis de proposiciones',
-      nl: 'Propositieanalyse', ar: 'تحليل المقترحات', he: 'ניתוח הצעות',
-      ja: '法案分析', ko: '법안 분석', zh: '法案分析',
+      en: 'Propositions Analysis', sv: 'Propositionsanalys',
     },
   },
   committeeReports: {
     emoji: '📋',
     labels: {
-      en: 'Committee Reports Analysis', sv: 'Utskottsbetänkandeanalys', da: 'Udvalgsberetningsanalyse',
-      no: 'Komitérapportanalyse', fi: 'Valiokuntalausuntoanalyysi', de: 'Ausschussberichtsanalyse',
-      fr: 'Analyse des rapports de comité', es: 'Análisis de informes de comité',
-      nl: 'Commissierapportanalyse', ar: 'تحليل تقارير اللجان', he: 'ניתוח דוחות ועדה',
-      ja: '委員会報告分析', ko: '위원회 보고서 분석', zh: '委员会报告分析',
+      en: 'Committee Reports Analysis', sv: 'Utskottsbetänkandeanalys',
     },
   },
   motions: {
     emoji: '✊',
     labels: {
-      en: 'Motions Analysis', sv: 'Motionsanalys', da: 'Forslagsanalyse',
-      no: 'Forslags-analyse', fi: 'Aloiteanalyysi', de: 'Antraganalyse',
-      fr: 'Analyse des motions', es: 'Análisis de mociones',
-      nl: 'Motieanalyse', ar: 'تحليل الاقتراحات', he: 'ניתוח הצעות',
-      ja: '動議分析', ko: '발의 분석', zh: '动议分析',
+      en: 'Motions Analysis', sv: 'Motionsanalys',
     },
   },
   interpellations: {
     emoji: '❓',
     labels: {
-      en: 'Interpellations Analysis', sv: 'Interpellationsanalys', da: 'Interpellationsanalyse',
-      no: 'Interpellasjonsanalyse', fi: 'Välikysymysanalyysi', de: 'Interpellationsanalyse',
-      fr: 'Analyse des interpellations', es: 'Análisis de interpelaciones',
-      nl: 'Interpellatieanalyse', ar: 'تحليل الاستجوابات', he: 'ניתוח אינטרפלציות',
-      ja: '質問主意書分析', ko: '대정부질문 분석', zh: '质询分析',
+      en: 'Interpellations Analysis', sv: 'Interpellationsanalys',
     },
   },
 };
@@ -481,11 +391,7 @@ export function generateAnalysisReferencesHtml(options: AnalysisReferencesOption
 
   if (siblingItems.length > 0) {
     const crossRefTitle: Record<Language, string> = {
-      en: 'Cross-Referenced Analysis', sv: 'Korsrefererad analys', da: 'Krydsrefereret analyse',
-      no: 'Kryssreferert analyse', fi: 'Ristiviiteanalyysi', de: 'Querverweis-Analyse',
-      fr: 'Analyse avec références croisées', es: 'Análisis con referencias cruzadas',
-      nl: 'Kruisverwijzingsanalyse', ar: 'تحليل مرجعي متقاطع', he: 'ניתוח הפניות צולבות',
-      ja: '相互参照分析', ko: '교차 참조 분석', zh: '交叉引用分析',
+      en: 'Cross-Referenced Analysis', sv: 'Korsrefererad analys',
     };
     const crossTitle = escapeHtml(crossRefTitle[lang] ?? crossRefTitle.en);
     html += `\n    <h3>🔗 ${crossTitle}</h3>\n    <ul>\n${siblingItems.join('\n')}\n    </ul>`;

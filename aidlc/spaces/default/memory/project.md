@@ -86,6 +86,8 @@
 
 - ALWAYS leave production deploys (`deploy-s3.yml`) and releases (`release.yml`) to the maintainer (repo owner) to dispatch. [Q7] (affirmed 2026-12-04)
 
+- ALWAYS keep the feature docs current: put a new story the person describes into the right `docs/features/epic-XX-<slug>.md` file right away; when work on a story starts, set it to 🚧 In progress in its status marker, its epic's **Status (…)** line and its row in `docs/FEATURES.md`; when it is built and approved, set it to ✅ Done in those three places and tick its met acceptance criteria; when it is deployed, set it to 🚀 Deployed in the same three places; a delivered story never stays in progress. (story-lifecycle: continuous v1) (learned 2026-12-04) <!-- cid:261204-legacy-discovery:build-and-test:14eca2bef84ec70bc7b18d4294ffada8c6cb0935909ff25ce6206bf60a13438d -->
+
 ## Corrections
 
 <!-- Project-specific corrections from human feedback. -->

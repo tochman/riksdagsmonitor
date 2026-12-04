@@ -9201,6 +9201,87 @@ html[data-theme="light"] .footer-disclaimer a {
   background: color-mix(in srgb, var(--primary-cyan, #00d9ff) 12%, transparent);
 }
 
+/* ── Browser language picker (src/browser/i18n) ───────────────────────── */
+.rm-lang-picker {
+  display: inline-flex;
+  align-items: center;
+}
+
+.rm-lang-picker-current {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--light-text, #e0e0e0);
+}
+
+.rm-language-select {
+  min-height: 40px;           /* WCAG 2.5.5 touch target */
+  padding: 0.35rem 2rem 0.35rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--primary-cyan, #00d9ff) 45%, transparent);
+  border-radius: 4px;
+  color: var(--light-text, #e0e0e0);
+  background-color: color-mix(in srgb, var(--dark-bg, #0a0e27) 70%, transparent);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.rm-language-select:hover,
+.rm-language-select:focus-visible {
+  border-color: var(--primary-cyan, #00d9ff);
+  outline: 2px solid transparent;
+}
+
+.rm-language-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--primary-cyan, #00d9ff);
+}
+
+.rm-language-select option {
+  color: var(--light-text, #e0e0e0);
+  background: var(--mid-bg, #1a1e3d);
+}
+
+[data-theme="light"] .rm-language-select,
+[data-theme="light"] .rm-lang-picker-current {
+  color: var(--dark-text, #1a1a2e);
+}
+
+[data-theme="light"] .rm-language-select {
+  background-color: #fff;
+}
+
+[data-theme="light"] .rm-language-select option {
+  color: #1a1a2e;
+  background: #fff;
+}
+
+/* Keep untranslated English text off screen until translations apply
+   (the head script removes the class after 3 s at the latest). */
+html.rm-i18n-pending body {
+  visibility: hidden;
+}
+
+/* News list: no articles in the chosen language */
+.news-empty-state {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--primary-cyan, #00d9ff) 30%, transparent);
+  border-radius: 8px;
+}
+
+.news-empty-state-title {
+  margin-top: 0;
+}
+
+.news-empty-state-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 0;
+}
+
 .rm-lang-switcher {
   position: relative;
 }

@@ -90,80 +90,11 @@ describe('buildSeoTitle — trailing-connector regression', () => {
     expect(result.length).toBeLessThanOrEqual(70);
   });
 
-  it('never prepends a localized date prefix in any of the 14 supported languages', () => {
-    // Per-language SERP budgets accommodate the bare H1 in every locale.
-    // The renderer must never inject `Mon DD, YYYY · `, `D. Mai YYYY · `,
-    // `YYYY年M月D日 · `, etc. into the SERP title.
-    const inputs = [
-      { lang: 'en' as const, title: 'Riksdag Approves Budget Reform' },
-      { lang: 'sv' as const, title: 'Riksdagen Antar Budgetreform' },
-      { lang: 'da' as const, title: 'Folketinget Vedtager Budgetreform' },
-      { lang: 'no' as const, title: 'Stortinget Vedtar Budsjettreform' },
-      { lang: 'fi' as const, title: 'Eduskunta Hyväksyy Budjettiuudistuksen' },
-      { lang: 'de' as const, title: 'Reichstag Verabschiedet Haushaltsreform' },
-      { lang: 'fr' as const, title: 'Le Riksdag Adopte la Réforme Budgétaire' },
-      { lang: 'es' as const, title: 'El Riksdag Aprueba la Reforma Presupuestaria' },
-      { lang: 'nl' as const, title: 'Riksdag Keurt Begrotingshervorming Goed' },
-      { lang: 'ar' as const, title: 'البرلمان يعتمد إصلاح الميزانية' },
-      { lang: 'he' as const, title: 'הריקסדאג מאשר רפורמה בתקציב' },
-      { lang: 'ja' as const, title: '国会予算改革を承認' },
-      { lang: 'ko' as const, title: '의회가 예산 개혁을 승인' },
-      { lang: 'zh' as const, title: '国会通过预算改革' },
-    ];
-    for (const { lang, title } of inputs) {
-      const result = buildSeoTitle({ ...baseInput, lang, title });
-      // Latin-script newsroom prefix.
-      expect(result, `lang=${lang}`).not.toMatch(
-        /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2},\s+\d{4}\s*·/,
-      );
-      // CJK newsroom prefix (年 月 日).
-      expect(result, `lang=${lang}`).not.toMatch(/\d{4}年\d{1,2}月\d{1,2}日\s*·/);
-      // ISO form must never leak either.
-      expect(result, `lang=${lang}`).not.toMatch(/\d{4}-\d{2}-\d{2}/);
-    }
-  });
-
   it('strips Swedish connector "och" when truncating a Swedish H1', () => {
     const longSv =
       'Riksdag Antar Konstitutionellt Skydd för Aborträtt och Utökar Säkerhetsstatens Verktygslåda Idag';
     const result = buildSeoTitle({ ...baseInput, lang: 'sv', title: longSv });
     expect(result).not.toMatch(/\boch…$/);
-  });
-
-  it('strips German connector "und" when truncating a German H1', () => {
-    const longDe =
-      'Riksdag Verankert Verfassungsmäßigen Schutz des Schwangerschaftsabbruchs und Erweitert die Sicherheitspolitik';
-    const result = buildSeoTitle({ ...baseInput, lang: 'de', title: longDe });
-    expect(result).not.toMatch(/\bund…$/);
-  });
-
-  it('preserves a bare trailing uppercase `A` (live: `Plan A`, `Section A`, `Group A`)', () => {
-    // Regression: article-seo.ts § TRAILING_CONNECTOR_RE used the `i`
-    // flag with bare `a|an|the|i` in the alternation list, so a real
-    // SERP `<title>` ending with an uppercase initial — `Migration
-    // Reform Plan A`, `Article I`, `Group A` — was silently truncated
-    // to `Plan` / `Article` / `Group`, dropping the most informative
-    // token. The fix splits multi-letter case-insensitive connectors
-    // from a separate case-sensitive single-letter regex covering
-    // `à` / `a` / `i` (which only appear as connectors in lowercase
-    // across all 14 languages we ship).
-    const h1A = 'Riksdag Approves Migration Reform Plan A';
-    const resultA = buildSeoTitle({ ...baseInput, title: h1A });
-    expect(resultA).toContain('Plan A');
-    expect(resultA).not.toMatch(/Plan…/);
-
-    const h1B = 'Constitutional Reform Outlined in Article I';
-    const resultB = buildSeoTitle({ ...baseInput, title: h1B });
-    expect(resultB).toContain('Article I');
-    expect(resultB).not.toMatch(/Article…/);
-
-    // Lowercase Spanish/Catalan `a` connector is still stripped when it
-    // is the genuine trailing connector after word-boundary truncation.
-    const h1C =
-      'El Riksdag aprueba una ley histórica que regula la inteligencia artificial a';
-    const resultC = buildSeoTitle({ ...baseInput, lang: 'es', title: h1C });
-    expect(resultC).not.toMatch(/\ba…/);
-    expect(resultC).not.toMatch(/\ba\s+—\s+Riksdagsmonitor/);
   });
 });
 

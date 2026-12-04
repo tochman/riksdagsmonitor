@@ -79,17 +79,6 @@ describe('chrome.ts — header tagline reflects language', () => {
     expect(chrome.headerHtml).not.toMatch(/Swedish parliamentary intelligence/);
   });
 
-  it('renders Arabic tagline for ar chrome (RTL)', () => {
-    const chrome = buildChrome({
-      lang: 'ar',
-      title: 'T',
-      description: 'd',
-      canonicalPath: 'news/x-ar.html',
-    });
-    expect(chrome.headerHtml).toMatch(/استخبارات برلمانية سويدية/);
-    expect(chrome.headerHtml).not.toMatch(/Swedish parliamentary intelligence/);
-  });
-
   it('keeps the English tagline for en chrome', () => {
     const chrome = buildChrome({
       lang: 'en',

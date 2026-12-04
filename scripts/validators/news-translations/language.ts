@@ -19,7 +19,7 @@ import type { Language } from '../../types/language.js';
 
 /** Language codes to check (exclude Swedish). */
 export const NON_SWEDISH_LANGS: readonly Language[] = [
-  'en', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
+  'en',
 ];
 
 /**
@@ -29,15 +29,11 @@ export const NON_SWEDISH_LANGS: readonly Language[] = [
  * Norwegian files use the filename suffix 'no' but must be advertised as 'nb'.
  */
 export const BCP47_TAG: Record<string, string> = {
-  en: 'en', sv: 'sv', da: 'da', no: 'nb', fi: 'fi',
-  de: 'de', fr: 'fr', es: 'es', nl: 'nl',
-  ar: 'ar', he: 'he', ja: 'ja', ko: 'ko', zh: 'zh',
+  en: 'en', sv: 'sv',
 };
 
 export const OG_LOCALE_EXPECTED: Record<string, string> = {
-  en: 'en_US', sv: 'sv_SE', da: 'da_DK', no: 'nb_NO', fi: 'fi_FI',
-  de: 'de_DE', fr: 'fr_FR', es: 'es_ES', nl: 'nl_NL',
-  ar: 'ar_SA', he: 'he_IL', ja: 'ja_JP', ko: 'ko_KR', zh: 'zh_CN',
+  en: 'en_US', sv: 'sv_SE',
 };
 
 /** Determine language code from filename. */

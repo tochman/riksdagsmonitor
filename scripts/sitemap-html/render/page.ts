@@ -16,10 +16,6 @@
  * @license Apache-2.0
  */
 
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
-
 import type { Language } from '../../types/language.js';
 import { buildChrome } from '../../render-lib/chrome.js';
 import { getFaqItems, FAQ_HEADING } from '../../render-lib/faq-i18n.js';
@@ -29,13 +25,9 @@ import { getDocsSections } from '../articles/docs-sections.js';
 import { escapeHtml } from '../escape.js';
 import { LANGUAGE_META } from '../i18n.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
-const ROOT_DIR = path.join(__dirname, '..', '..', '..');
 const BASE_URL = 'https://riksdagsmonitor.com';
 
-const LANGUAGES: readonly Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+const LANGUAGES: readonly Language[] = ['en', 'sv'];
 
 /**
  * Generate a sitemap HTML page for a specific language.
@@ -45,8 +37,8 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
   const t = meta.translations;
   const isEnglish = lang === 'en';
   const sitemapFile = isEnglish ? 'sitemap.html' : `sitemap_${lang}.html`;
-  const indexFile = isEnglish ? 'index.html' : `index_${lang}.html`;
-  const newsIndexFile = isEnglish ? 'news/index.html' : `news/index_${lang}.html`;
+  const indexFile = isEnglish ? 'index.html' : `index.html?lang=${lang}`;
+  const newsIndexFile = isEnglish ? 'news/index.html' : `news/index.html?lang=${lang}`;
 
   const articles = articlesByLang.get(lang) || [];
   const recentArticles = articles;
@@ -66,7 +58,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
 
   const multiLangLinks = LANGUAGES.map((l) => {
     const lm = LANGUAGE_META[l];
-    const href = l === 'en' ? 'index.html' : `index_${l}.html`;
+    const href = l === 'en' ? 'index.html' : `index.html?lang=${l}`;
     return `                    <li>
                         <a href="${href}">${lm.flag} ${lm.nativeName} (${lm.name})</a>
                     </li>`;
@@ -74,9 +66,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
 
   const dashboardLinks = LANGUAGES.map((l) => {
     const lm = LANGUAGE_META[l];
-    const dFile = l === 'en' ? 'dashboard/index.html' : `dashboard/index_${l}.html`;
-    const dashPath = path.join(ROOT_DIR, dFile);
-    if (!fs.existsSync(dashPath)) return '';
+    const dFile = l === 'en' ? 'dashboard/index.html' : `dashboard/index.html?lang=${l}`;
     return `                    <li>
                         <a href="${dFile}">${escapeHtml(t.ciaDashboard)} - ${lm.nativeName}</a>
                     </li>`;
@@ -146,10 +136,8 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
     hreflangAlternates[l] = l === 'en' ? 'sitemap.html' : `sitemap_${l}.html`;
   }
 
-  const CJK_LANGS: ReadonlySet<Language> = new Set(['ja', 'ko', 'zh']);
-  const RTL_LANGS: ReadonlySet<Language> = new Set(['ar', 'he']);
-  const descMin = CJK_LANGS.has(lang) ? 70 : RTL_LANGS.has(lang) ? 120 : 140;
-  const descMax = CJK_LANGS.has(lang) ? 120 : RTL_LANGS.has(lang) ? 170 : 200;
+  const descMin = 140;
+  const descMax = 200;
 
   const articleCount = recentArticles.length;
   const baseDescription = t.completeNavigation;
@@ -195,7 +183,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
       name: 'Riksdagsmonitor',
       url: BASE_URL,
       description: 'Swedish Parliament Intelligence Platform - Real-time monitoring, coalition predictions, and comprehensive political analysis',
-      inLanguage: ['en', 'sv', 'da', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'],
+      inLanguage: ['en', 'sv'],
       publisher: {
         '@type': 'Organization',
         name: 'Hack23 AB',

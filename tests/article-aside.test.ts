@@ -121,18 +121,6 @@ describe('article-aside — renderReaderNavigation', () => {
     expect(html).not.toContain('supporting analytical lens');
   });
 
-  it('uses the localised colIcon header for the icon column (not hard-coded English "Icon")', () => {
-    const sv = renderReaderNavigation({ lang: 'sv', artifactsUsed: ['executive-brief.md'] });
-    expect(sv).toContain('class="sr-only">Ikon<');
-    expect(sv).not.toContain('class="sr-only">Icon<');
-
-    const fr = renderReaderNavigation({ lang: 'fr', artifactsUsed: ['executive-brief.md'] });
-    expect(fr).toContain('class="sr-only">Icône<');
-
-    const ja = renderReaderNavigation({ lang: 'ja', artifactsUsed: ['executive-brief.md'] });
-    expect(ja).toContain('class="sr-only">アイコン<');
-  });
-
   it('skips JSON artifacts and unknown extensions (no broken in-page anchors)', () => {
     // `pir-status.json` and `economic-data.json` are referenced by the
     // audit appendix card grid, NOT emitted as their own `## <title>`
@@ -296,7 +284,7 @@ describe('article — analysis-artifacts → methods ordering at the article foo
   });
 
   it('renders the methods reference for all 14 languages', async () => {
-    const langs = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'] as const;
+    const langs = ['en', 'sv'] as const;
     for (const lang of langs) {
       const html = await renderArticleHtml({
         markdown: articleMd,

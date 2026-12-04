@@ -34,7 +34,7 @@ const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.join(__dirname, '..', '..', '..');
 const NEWS_DIR = path.join(ROOT_DIR, 'news');
 
-const LANGUAGES: readonly Language[] = ['en', 'sv', 'da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'];
+const LANGUAGES: readonly Language[] = ['en', 'sv'];
 
 /** True when `relPath` (relative to the site root) exists on disk. */
 function existsAtRoot(relPath: string): boolean {
@@ -168,7 +168,7 @@ export function generateSitemap(): string {
 
   const piAlternates = [
     ...LANGUAGES.map((lang) => ({
-      lang: lang === 'no' ? 'nb' : lang,
+      lang,
       href: lang === 'en' ? 'political-intelligence.html' : `political-intelligence_${lang}.html`,
     })).filter((alt) => existsAtRoot(alt.href)),
     { lang: 'x-default', href: 'political-intelligence.html' },
