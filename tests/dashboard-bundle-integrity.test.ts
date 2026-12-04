@@ -152,9 +152,11 @@ describe.skipIf(!hasDist)('Dashboard bundle integrity (post-build)', () => {
 
       // cia-entry must import the register-globals chunk *and* invoke it
       // (vite splits register-globals into its own chunk under
-      // `manualChunks`). Pattern: `import{t as B}from"./register-globals-…js";B();`.
+      // `manualChunks`). Pattern: `import{t as B}from"./register-globals-…js";B();`,
+      // where other static imports may sit between the import and the call
+      // (e.g. `import{t as T}from"./register-globals-…js";import{t as U}from"./i18n-…js";T();`).
       const registerImportMatch = ciaEntry.match(
-        /import\s*\{[^}]*\bas\s+(\w+)\s*\}\s*from\s*["']\.\/(register-globals-[A-Za-z0-9_-]+\.js)["']\s*;\s*\1\s*\(\s*\)\s*;/,
+        /import\s*\{[^}]*\bas\s+(\w+)\s*\}\s*from\s*["']\.\/(register-globals-[A-Za-z0-9_-]+\.js)["']\s*;(?:\s*import\s*\{[^}]*\}\s*from\s*["'][^"']+["']\s*;)*\s*\1\s*\(\s*\)\s*;/,
       );
       expect(
         registerImportMatch,

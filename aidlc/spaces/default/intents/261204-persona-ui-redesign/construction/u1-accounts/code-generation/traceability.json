@@ -1,0 +1,16 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-accounts",
+  "upstream_ids": ["AC8.3.1", "AC8.3.2", "AC8.3.3", "AC8.4.1", "AC8.4.2", "AC8.4.3", "AC8.4.4", "AC8.8.1", "AC8.8.2"],
+  "coverage": [
+    { "id": "AC8.3.1", "status": "OK", "target": "supabase/functions/_shared/accounts/handlers.ts" },
+    { "id": "AC8.3.2", "status": "OK", "target": "supabase/functions/_shared/accounts/handlers.ts" },
+    { "id": "AC8.3.3", "status": "Deferred", "target": "Payment-confirmation wait is built in u6-billing (unit-of-work-story-map.md: US8.3 spans U6, U1, U2)" },
+    { "id": "AC8.4.1", "status": "Deferred", "target": "Members-content access check is built in u8-members-area (code-generation-plan.md: AC8.4.1 belongs to U8)" },
+    { "id": "AC8.4.2", "status": "Deferred", "target": "Lapsed-subscription refusal is built in u8-members-area (code-generation-plan.md: AC8.4.2 belongs to U8)" },
+    { "id": "AC8.4.3", "status": "OK", "target": "supabase/functions/_shared/accounts/handlers.ts" },
+    { "id": "AC8.4.4", "status": "OK", "target": "supabase/functions/_shared/accounts/session-cookies.ts" },
+    { "id": "AC8.8.1", "status": "OK", "target": "supabase/functions/_shared/accounts/handlers.ts" },
+    { "id": "AC8.8.2", "status": "Deferred", "target": "Translated message texts are built in u2-design-foundation (code-generation-plan.md: AC8.8.2 belongs to U2)" }
+  ]
+}

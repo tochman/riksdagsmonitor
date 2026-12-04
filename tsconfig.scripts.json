@@ -29,11 +29,13 @@
     "types": ["node"],
     "isolatedModules": true,
     "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": false
   },
   "include": [
     "scripts/**/*.ts",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "supabase/functions/_shared/**/*.ts"
   ],
   "exclude": [
     "node_modules",

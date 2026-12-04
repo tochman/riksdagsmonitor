@@ -1,0 +1,253 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "US8.3",
+    "US1.1",
+    "US1.2",
+    "US1.3",
+    "US1.4",
+    "US1.5",
+    "US1.6",
+    "US1.7",
+    "US2.1",
+    "US2.2",
+    "US2.3",
+    "US3.3",
+    "US2.4",
+    "US4.3",
+    "US2.5",
+    "US9.1",
+    "US3.1",
+    "US3.2",
+    "US4.1",
+    "US4.2",
+    "US4.4",
+    "US5.1",
+    "US5.2",
+    "US5.3",
+    "US5.4",
+    "US6.1",
+    "US7.1",
+    "US7.2",
+    "US8.1",
+    "US8.2",
+    "US8.4",
+    "US8.5",
+    "US8.6",
+    "US8.11",
+    "US8.12",
+    "US8.7",
+    "US8.8",
+    "US8.9",
+    "US8.10",
+    "US9.2",
+    "US9.3"
+  ],
+  "coverage": [
+    {
+      "id": "US8.3",
+      "status": "OK",
+      "target": "Subscription, AccountSession, SiteFrame"
+    },
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "SiteFrame"
+    },
+    {
+      "id": "US1.2",
+      "status": "OK",
+      "target": "DesignSystem, SiteFrame"
+    },
+    {
+      "id": "US1.3",
+      "status": "OK",
+      "target": "DesignSystem"
+    },
+    {
+      "id": "US1.4",
+      "status": "OK",
+      "target": "InterfaceI18n, SiteFrame"
+    },
+    {
+      "id": "US1.5",
+      "status": "OK",
+      "target": "InterfaceI18n, DesignSystem"
+    },
+    {
+      "id": "US1.6",
+      "status": "OK",
+      "target": "DesignSystem, ThemePreference"
+    },
+    {
+      "id": "US1.7",
+      "status": "OK",
+      "target": "DesignSystem"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "HomePage, CiaDataAccess"
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "HomePage, Party"
+    },
+    {
+      "id": "US2.3",
+      "status": "OK",
+      "target": "HomePage, NewsCatalogue"
+    },
+    {
+      "id": "US3.3",
+      "status": "OK",
+      "target": "NewsCatalogue, Article"
+    },
+    {
+      "id": "US2.4",
+      "status": "OK",
+      "target": "HomePage, SiteSearch, DashboardFramework"
+    },
+    {
+      "id": "US4.3",
+      "status": "OK",
+      "target": "DashboardFramework"
+    },
+    {
+      "id": "US2.5",
+      "status": "OK",
+      "target": "HomePage, LearnSection"
+    },
+    {
+      "id": "US9.1",
+      "status": "OK",
+      "target": "LearnSection, Lesson"
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "NewsCatalogue"
+    },
+    {
+      "id": "US3.2",
+      "status": "OK",
+      "target": "NewsCatalogue, InterfaceI18n"
+    },
+    {
+      "id": "US4.1",
+      "status": "OK",
+      "target": "DashboardFramework, Dashboards"
+    },
+    {
+      "id": "US4.2",
+      "status": "OK",
+      "target": "DashboardFramework"
+    },
+    {
+      "id": "US4.4",
+      "status": "OK",
+      "target": "DashboardFramework"
+    },
+    {
+      "id": "US5.1",
+      "status": "OK",
+      "target": "Dashboards, GovernmentAlignment"
+    },
+    {
+      "id": "US5.2",
+      "status": "OK",
+      "target": "Dashboards, CloseVote"
+    },
+    {
+      "id": "US5.3",
+      "status": "OK",
+      "target": "Dashboards, AttendanceRecord"
+    },
+    {
+      "id": "US5.4",
+      "status": "OK",
+      "target": "Dashboards, CommitteeWorkload"
+    },
+    {
+      "id": "US6.1",
+      "status": "OK",
+      "target": "ContentPages"
+    },
+    {
+      "id": "US7.1",
+      "status": "OK",
+      "target": "InterfaceI18n, JargonTerm, CopyApproval"
+    },
+    {
+      "id": "US7.2",
+      "status": "OK",
+      "target": "InterfaceI18n, LanguageCheckRecord"
+    },
+    {
+      "id": "US8.1",
+      "status": "OK",
+      "target": "Subscription, Plan"
+    },
+    {
+      "id": "US8.2",
+      "status": "OK",
+      "target": "Subscription"
+    },
+    {
+      "id": "US8.4",
+      "status": "OK",
+      "target": "MembersAccessGate, AccountSession"
+    },
+    {
+      "id": "US8.5",
+      "status": "OK",
+      "target": "BriefingPublisher, Notifier, MembersArea"
+    },
+    {
+      "id": "US8.6",
+      "status": "OK",
+      "target": "MembersContentBuilder, MemberVotingHistory, MembersArea"
+    },
+    {
+      "id": "US8.11",
+      "status": "OK",
+      "target": "ParliamentAnalytics, CommitteeForecast, MembersContentBuilder"
+    },
+    {
+      "id": "US8.12",
+      "status": "OK",
+      "target": "SavedSearchAlerts, SavedSearch, AlertDigest, Notifier"
+    },
+    {
+      "id": "US8.7",
+      "status": "OK",
+      "target": "Subscription"
+    },
+    {
+      "id": "US8.8",
+      "status": "OK",
+      "target": "Subscription, AccountSession"
+    },
+    {
+      "id": "US8.9",
+      "status": "OK",
+      "target": "SiteFrame, Subscription, DashboardFramework"
+    },
+    {
+      "id": "US8.10",
+      "status": "OK",
+      "target": "PersonalDataRequests, ContentPages"
+    },
+    {
+      "id": "US9.2",
+      "status": "OK",
+      "target": "LearnSection, Lesson"
+    },
+    {
+      "id": "US9.3",
+      "status": "OK",
+      "target": "LearnSection, InterfaceI18n"
+    }
+  ]
+}

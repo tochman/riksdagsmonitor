@@ -72,6 +72,8 @@ scripts/__pycache__/
 #dashboard-initial.png
 #/api/
 #current-*.png
+# Site search index (scripts/build-search-index.ts), rebuilt on every prebuild.
+/data/search-index.json
 
 # Workflow lock files (runtime artifacts, not committed)
 news/metadata/locks/*.lock/

@@ -1,0 +1,75 @@
+# Supabase project configuration for riksdagsmonitor.com accounts (unit U1).
+#
+# The browser never talks to Supabase directly: it calls only the Edge
+# Functions below, served under the site's own domain at
+# https://riksdagsmonitor.com/api/<function> through a CloudFront route, so the
+# HttpOnly session cookies reach them. Supabase keys live only in the
+# functions' secrets.
+#
+# Required Edge Function secrets (values are never committed; set them with
+# `supabase secrets set NAME=value`, or in the Supabase dashboard):
+#   SUPABASE_URL                 project API URL (provided by the platform)
+#   SUPABASE_ANON_KEY            public anon key, used for the sign-in flows
+#                                (provided by the platform)
+#   SUPABASE_SERVICE_ROLE_KEY    service role key, used for sign-out
+#                                revocation and the signal_events table
+#                                (provided by the platform; never in the browser)
+#   SITE_ORIGIN                  https://riksdagsmonitor.com (Origin check,
+#                                redirects, email link base)
+#   OPS_HEALTH_TOKEN             bearer token for /api/ops-health (a long
+#                                random value)
+#   SIGNAL_ERROR_RATE_THRESHOLD  error-rate alert threshold as a fraction
+#                                (optional, default 0.05 over 60 minutes)
+#
+# Email link: the magic-link email template must link to the callback with
+# the token hash, for example
+#   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
+# (RedirectTo is https://riksdagsmonitor.com/api/auth-callback?returnTo=...).
+
+project_id = "riksdagsmonitor"
+
+[auth]
+enabled = true
+site_url = "https://riksdagsmonitor.com"
+# The email link lands on the auth-callback function only.
+additional_redirect_urls = ["https://riksdagsmonitor.com/api/auth-callback"]
+# Access tokens live one hour (matches the rm_access cookie).
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+
+[auth.sessions]
+# 30 days without use ends the session (AC8.4.4), matching the 30-day
+# Max-Age of the rm_refresh cookie that each /api/session call renews.
+inactivity_timeout = "720h"
+
+[auth.email]
+# Sign-in by email link only; the site keeps no passwords.
+enable_signup = true
+enable_confirmations = false
+double_confirm_changes = true
+otp_expiry = 3600
+
+# Cookie-based functions: the session lives in HttpOnly cookies, not in an
+# Authorization header, so the platform JWT check is off and each function
+# checks the cookies itself. ops-health checks its own bearer token.
+[functions.auth-sign-in]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.auth-callback]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.auth-sign-out]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.session]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.ops-health]
+verify_jwt = false
+import_map = "./functions/deno.json"
