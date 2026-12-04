@@ -128,6 +128,11 @@ export default defineConfig({
         // static article pages (emitted by static-pages-emit, which rewrites
         // their /src/browser/i18n-entry.ts tag to this chunk).
         'i18n-entry': './src/browser/i18n-entry.ts',
+        // CIA hub bundle. Only dashboard/index.html loads it now that the
+        // per-language copies are gone; an explicit entry keeps the
+        // `assets/js/cia-entry-<hash>.js` name the deploy checks expect
+        // instead of folding it into the page chunk.
+        'cia-entry': './src/browser/cia-entry.ts',
       },
       output: {
         // Manual chunk splitting for optimal loading
