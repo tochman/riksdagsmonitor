@@ -89,6 +89,8 @@ export default [
     // Ignore patterns
     ignores: [
       'node_modules/**',
+      '.claude/**', // AI-DLC framework tooling, shipped as-is (not project code)
+      '.vitest/**', // Local Vitest UI and coverage output
       'dist/**',
       'coverage/**',
       'cypress/**',
