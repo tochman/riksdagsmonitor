@@ -668,7 +668,7 @@ framework and views") take their texts from two namespaces, both covered by
 | `dashboardFramework.change.*` | The change on the previous period under each key figure. |
 | `dashboardFramework.figure.*` | Key figure labels. `highest` and `lowest` take a `{{name}}`. |
 | `dashboardFramework.labels.*` | Table column headings, chart series and axis names, and "No party" for members outside a party. `quarter` takes a `{{quarter}}` number. |
-| `dashboardFramework.*` (others) | "What this shows", the CSV download link, "Show the values", "More charts", and the loading, empty and error states. |
+| `dashboardFramework.*` (others) | "What this shows", the CSV download link, `fullData` (the link to the full export a summary was built from), "Show the values", "More charts", and the loading, empty and error states. |
 | `dashboardViews.<view>.*` | Per view: `title` (the heading before the data loads, and the related-dashboards link), `finding` (the heading once loaded), `explainer` ("What this shows", which says how many votes or matters the figures rest on) and, for the four new views, `pageTitle`. Some views add their own keys: `ministers.findingOne`, `anomalyDetection.types.*`, `politician.levels.*`, `attendance.lookup*`. |
 | `dashboardViews.related`, `allDashboards`, `newViews` | The related-dashboards list and the hub's list of the four new views. |
 

@@ -118,6 +118,11 @@ export interface DashboardView<D = LoadedTables> {
   readonly id: string;
   /** The CSV files, by key. The first one is the download. */
   readonly sources: Readonly<Record<string, CsvSource>>;
+  /**
+   * The full export a summary source was built from (Step 17a). "What this
+   * shows" links it, so the reader can still download every row.
+   */
+  readonly fullSource?: CsvSource;
   /** Turn the loaded tables into the data `periods` and `build` read. Defaults to the tables. */
   readonly prepare?: (tables: LoadedTables) => D;
   /** The periods the data supports, oldest first. */

@@ -14,10 +14,14 @@ import { describe, expect, it } from 'vitest';
 
 import { governmentAlignmentView } from '../../src/browser/dashboard-views/government-alignment.js';
 import type { ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
+import { alignmentSummary } from '../../src/browser/dashboard-views/summaries.js';
+import { ballotFixture, echoText, emptyTables, summaryRows } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
-const tables = fixtureTables({ ballots: ['analytics', 'ballots.csv'], roles: ['analytics', 'government-roles.csv'] });
+// The view reads the summary the prebuild writes (Step 17a), here built from
+// U3's fixture, so the expected values below are unchanged.
+const fixture = ballotFixture();
+const tables = { summary: summaryRows(alignmentSummary(fixture.rows, fixture.roles)) };
 const data = governmentAlignmentView.prepare!(tables);
 
 function build(period: string): ViewResult {
@@ -58,14 +62,16 @@ describe('governmentAlignmentView', () => {
     expect(result.explainer).toBe('dashboardViews.governmentAlignment.explainer votes=3');
   });
 
-  it('loads the ballot export first, so the download is the vote data', () => {
-    expect(Object.values(governmentAlignmentView.sources)[0]?.path)
+  it('loads only its small summary, so the download is the CSV the view uses, and names the full export (AC4.3.1)', () => {
+    expect(Object.values(governmentAlignmentView.sources).map((s) => s.path))
+      .toEqual(['/cia-data/summaries/government-alignment.csv']);
+    expect(governmentAlignmentView.fullSource?.path)
       .toBe('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
   });
 
   it('is empty for a period with no votes and offers no periods without data', () => {
     expect(governmentAlignmentView.build(data, 'session:2016/17', CONTEXT)).toEqual({ empty: true });
-    const none = governmentAlignmentView.prepare!(emptyTables(['ballots', 'roles']));
+    const none = governmentAlignmentView.prepare!(emptyTables(['summary']));
     expect(governmentAlignmentView.periods(none, CONTEXT)).toEqual([]);
     expect(governmentAlignmentView.build(none, 'session:2024/25', CONTEXT)).toEqual({ empty: true });
   });

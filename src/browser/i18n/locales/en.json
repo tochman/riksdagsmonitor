@@ -854,6 +854,7 @@
     },
     "explainerHeading": "What this shows",
     "download": "Download the data (CSV)",
+    "fullData": "Download all the data behind this (large CSV file)",
     "noData": "There is no data for this period.",
     "loadError": "The data could not be loaded. Try again.",
     "retry": "Try again",

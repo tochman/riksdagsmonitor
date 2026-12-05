@@ -158,6 +158,21 @@ describe('renderDashboard', () => {
     expect(link?.textContent).toBe('dashboardFramework.download');
   });
 
+  it('links the full source CSV under "What this shows" when the view reads a summary of it (Step 17a)', async () => {
+    const summarised: DashboardView<LoadedTables> = { ...view, fullSource: { path: '/cia-data/full-votes.csv' } };
+    await renderDashboard(summarised, container, options());
+    const link = part('explainer')?.querySelector<HTMLAnchorElement>('a[data-testid="dashboard-full-data"]');
+    expect(link?.getAttribute('href')).toBe('/cia-data/full-votes.csv');
+    expect(link?.getAttribute('download')).toBe('full-votes.csv');
+    expect(link?.textContent).toBe('dashboardFramework.fullData');
+    expect(container.querySelector('a[data-testid="dashboard-download"]')?.getAttribute('href')).toBe('/cia-data/voting/votes.csv');
+  });
+
+  it('adds no full-source link for a view that reads its source directly', async () => {
+    await renderDashboard(view, container, options());
+    expect(container.querySelector('[data-testid="dashboard-full-data"]')).toBeNull();
+  });
+
   it('opens on the period in ?period=, and shows the descriptive title and a message for a period with no data', async () => {
     const handle = await renderDashboard(view, container, options({
       location: { href: 'https://riksdagsmonitor.com/dashboards/parties.html?period=2025', search: '?period=2025' },

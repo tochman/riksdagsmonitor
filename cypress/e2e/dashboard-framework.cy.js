@@ -17,11 +17,14 @@
  * @license Apache-2.0
  */
 
+// Three views read a small summary the prebuild writes from the 14 MB ballot
+// export (Step 17a) and link the export itself under "What this shows".
+const FULL_BALLOTS = '/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv';
 const NEW_VIEWS = [
-  { path: '/dashboards/government-alignment.html', csv: 'view_riksdagen_committee_ballot_decision_party_summary' },
-  { path: '/dashboards/close-votes.html', csv: 'view_riksdagen_committee_ballot_decision_party_summary' },
-  { path: '/dashboards/attendance.html', csv: 'view_riksdagen_committee_ballot_decision_party_summary' },
-  { path: '/dashboards/committee-workload.html', csv: 'distribution_annual_committee_documents' },
+  { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS },
+  { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS },
+  { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_BALLOTS },
+  { path: '/dashboards/committee-workload.html', csv: 'distribution_annual_committee_documents', full: null },
 ];
 
 const ALL_PAGES = [
@@ -73,8 +76,21 @@ describe('Dashboard framework — the four new views', () => {
     cy.clearOfflineCache();
   });
 
-  NEW_VIEWS.forEach(({ path, csv }) => {
+  NEW_VIEWS.forEach(({ path, csv, full }) => {
     describe(path, () => {
+      it(full ? 'downloads the small CSV it uses, and links the full export under "What this shows"'
+        : 'downloads the CSV it uses, with no separate full export', () => {
+        cy.visit(path);
+        waitForDashboard();
+        cy.get('a[data-testid="dashboard-download"]').should('have.attr', 'href', `/cia-data/${csv}.csv`);
+        if (full) {
+          cy.get('[data-rm-part="explainer"] a[data-testid="dashboard-full-data"]').should('have.attr', 'href', full);
+          cy.request({ url: full, method: 'HEAD' }).its('status').should('eq', 200);
+        } else {
+          cy.get('[data-testid="dashboard-full-data"]').should('not.exist');
+        }
+      });
+
       it('shows the finding, period, figures, chart, "What this shows", table and download in order', () => {
         cy.visit(path);
         waitForDashboard();

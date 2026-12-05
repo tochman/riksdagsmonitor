@@ -4,39 +4,51 @@
  * party's share of votes cast with the government, for the current session
  * and for the whole term (AC5.1.1). The shares come from U3's
  * `governmentAlignment` over the ballot export, with the government parties
- * taken from the minister roles; their correctness is tested against U3's
- * fixture (AC5.1.2).
+ * taken from the minister roles. The prebuild computes them into
+ * `cia-data/summaries/government-alignment.csv` (Step 17a), which this view
+ * loads instead of the 14 MB export; their correctness is tested against
+ * U3's fixture (AC5.1.2).
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { governmentAlignment } from '../shared/analytics/alignment.js';
-import { periodOfVote, termFor, type PeriodKind } from '../shared/analytics/periods.js';
-import { parseBallotPartyRows, parseGovernmentRoles, type BallotPartyRecord, type GovernmentRole } from '../shared/analytics/records.js';
 import { periodLabel, previousPeriodId, sessionOf, sessionOptions, termOf, termOptions } from '../dashboard-framework/periods.js';
 import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../dashboard-framework/types.js';
 import { SOURCES, rankDescending, show, toPercent, viewKey } from './shared.js';
+import { SUMMARY_SOURCES, parseAlignmentSummary, type AlignmentSummaryRow } from './summaries.js';
 
 const ID = 'government-alignment';
 
 interface AlignmentData {
-  readonly rows: readonly BallotPartyRecord[];
-  readonly roles: readonly GovernmentRole[];
+  readonly rows: readonly AlignmentSummaryRow[];
 }
 
-function kindAndValue(periodId: string): { kind: PeriodKind; value: string } | null {
+interface PeriodShares {
+  readonly shares: readonly { party: string; withGovernment: number; counted: number; share: number }[];
+  readonly ballotsCounted: number;
+}
+
+function kindAndValue(periodId: string): { kind: 'session' | 'term'; value: string } | null {
   const session = sessionOf(periodId);
   if (session !== null) return { kind: 'session', value: session };
   const term = termOf(periodId);
   return term === null ? null : { kind: 'term', value: term };
 }
 
-function sharesFor(data: AlignmentData, periodId: string | null) {
+function sharesFor(data: AlignmentData, periodId: string | null): PeriodShares | null {
   const period = periodId === null ? null : kindAndValue(periodId);
   if (!period) return null;
-  const rows = data.rows.filter((row) => periodOfVote(row, period.kind) === period.value);
-  return governmentAlignment(rows, data.roles, period.kind);
+  const rows = data.rows.filter((row) => row.kind === period.kind && row.period === period.value);
+  return {
+    shares: rows.map((row) => ({
+      party: row.party,
+      withGovernment: row.withGovernment,
+      counted: row.counted,
+      share: row.counted > 0 ? row.withGovernment / row.counted : 0,
+    })),
+    ballotsCounted: rows[0]?.ballotsCounted ?? 0,
+  };
 }
 
 function build(data: AlignmentData, periodId: string, context: ViewContext): ViewResult | EmptyResult {
@@ -86,18 +98,15 @@ function build(data: AlignmentData, periodId: string, context: ViewContext): Vie
 /** The "Votes with the government" view. */
 export const governmentAlignmentView: DashboardView<AlignmentData> = {
   id: ID,
-  sources: { ballots: SOURCES.ballots, roles: SOURCES.governmentRoles },
-  prepare: (tables) => ({
-    rows: parseBallotPartyRows(tables.ballots ?? []).records,
-    roles: parseGovernmentRoles(tables.roles ?? []).records,
-  }),
+  sources: { summary: SUMMARY_SOURCES.governmentAlignment },
+  fullSource: SOURCES.ballots,
+  prepare: (tables) => ({ rows: parseAlignmentSummary(tables.summary ?? []) }),
+  // The session and the term of the newest vote, as the summary marks them.
   periods: (data, { text }) => {
-    if (data.rows.length === 0) return [];
-    const newest = data.rows.reduce((a, b) => (b.voteDate > a.voteDate ? b : a));
-    const term = termFor(newest.voteDate);
+    const latest = data.rows.filter((row) => row.latest);
     return [
-      ...sessionOptions([periodOfVote(newest, 'session')], text),
-      ...termOptions(term ? [term.id] : [], text),
+      ...sessionOptions(latest.filter((row) => row.kind === 'session').map((row) => row.period), text),
+      ...termOptions(latest.filter((row) => row.kind === 'term').map((row) => row.period), text),
     ];
   },
   defaultPeriod: (options) => options.find((o) => sessionOf(o.id) !== null)?.id,

@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Ce que cela montre",
     "download": "Télécharger les données (CSV)",
+    "fullData": "Télécharger toutes les données sources (fichier CSV volumineux)",
     "noData": "Il n'y a pas de données pour cette période.",
     "loadError": "Les données n'ont pas pu être chargées. Réessayez.",
     "retry": "Réessayer",

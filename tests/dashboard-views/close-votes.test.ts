@@ -16,10 +16,13 @@ import { describe, expect, it } from 'vitest';
 import { closeVotesView, createCloseVotesView } from '../../src/browser/dashboard-views/close-votes.js';
 import type { ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { RIKSDAGEN_URLS } from '../../src/browser/shared/analytics/search.js';
-import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
+import { closeVotesSummary } from '../../src/browser/dashboard-views/summaries.js';
+import { ballotFixture, echoText, emptyTables, summaryRows } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
-const tables = fixtureTables({ ballots: ['analytics', 'ballots.csv'] });
+// The view reads the summary the prebuild writes (Step 17a), here built from
+// U3's fixture, so the expected values below are unchanged.
+const tables = { summary: summaryRows(closeVotesSummary(ballotFixture().rows)) };
 const data = closeVotesView.prepare!(tables);
 
 function build(period: string, view = closeVotesView): ViewResult {
@@ -72,9 +75,14 @@ describe('closeVotesView', () => {
     expect(result.explainer).toBe('dashboardViews.closeVotes.explainer votes=3');
   });
 
+  it('loads only its small summary, so the download is the CSV the view uses, and names the full export (AC4.3.1)', () => {
+    expect(Object.values(closeVotesView.sources).map((s) => s.path)).toEqual(['/cia-data/summaries/close-votes.csv']);
+    expect(closeVotesView.fullSource?.path).toBe('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
+  });
+
   it('is empty for a session with no votes, and for a file with no rows', () => {
     expect(closeVotesView.build(data, 'session:2016/17', CONTEXT)).toEqual({ empty: true });
-    const none = closeVotesView.prepare!(emptyTables(['ballots']));
+    const none = closeVotesView.prepare!(emptyTables(['summary']));
     expect(closeVotesView.periods(none, CONTEXT)).toEqual([]);
     expect(closeVotesView.build(none, 'not-a-session', CONTEXT)).toEqual({ empty: true });
   });

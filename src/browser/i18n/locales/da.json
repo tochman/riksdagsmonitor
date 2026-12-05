@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Hvad dette viser",
     "download": "Hent dataene (CSV)",
+    "fullData": "Hent alle de bagvedliggende data (stor CSV-fil)",
     "noData": "Der er ingen data for denne periode.",
     "loadError": "Dataene kunne ikke indlæses. Prøv igen.",
     "retry": "Prøv igen",

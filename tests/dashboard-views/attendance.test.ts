@@ -16,14 +16,19 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { attendanceView, lookUpMember } from '../../src/browser/dashboard-views/attendance.js';
 import type { ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
+import { attendanceSummary } from '../../src/browser/dashboard-views/summaries.js';
+import { ballotFixture, echoText, emptyTables, fixtureTables, summaryRows } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
-const tables = fixtureTables({
-  ballots: ['analytics', 'ballots.csv'],
-  behaviour: ['dashboard-views', 'attendance-behaviour.csv'],
-  members: ['analytics', 'politicians.csv'],
-});
+// The party figures come from the summary the prebuild writes (Step 17a),
+// here built from U3's fixture, so the expected values below are unchanged.
+const tables = {
+  summary: summaryRows(attendanceSummary(ballotFixture().rows)),
+  ...fixtureTables({
+    behaviour: ['dashboard-views', 'attendance-behaviour.csv'],
+    members: ['analytics', 'politicians.csv'],
+  }),
+};
 const data = attendanceView.prepare!(tables);
 
 function build(period: string): ViewResult {
@@ -89,7 +94,14 @@ describe('attendanceView', () => {
 
   it('is empty for a session with no votes, and offers no periods without data', () => {
     expect(attendanceView.build(data, 'session:2016/17', CONTEXT)).toEqual({ empty: true });
-    const none = attendanceView.prepare!(emptyTables(['ballots', 'behaviour', 'members']));
+    const none = attendanceView.prepare!(emptyTables(['summary', 'behaviour', 'members']));
     expect(attendanceView.periods(none, CONTEXT)).toEqual([]);
+  });
+
+  it('loads its small summary first, so the download is the CSV the party figures use, and names the full export (AC4.3.1)', () => {
+    expect(Object.values(attendanceView.sources)[0]?.path).toBe('/cia-data/summaries/attendance.csv');
+    expect(Object.values(attendanceView.sources).map((s) => s.path))
+      .not.toContain('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
+    expect(attendanceView.fullSource?.path).toBe('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
   });
 });

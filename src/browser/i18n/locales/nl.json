@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Wat dit laat zien",
     "download": "De gegevens downloaden (CSV)",
+    "fullData": "Alle onderliggende gegevens downloaden (groot CSV-bestand)",
     "noData": "Er zijn geen gegevens voor deze periode.",
     "loadError": "De gegevens konden niet worden geladen. Probeer het opnieuw.",
     "retry": "Opnieuw proberen",

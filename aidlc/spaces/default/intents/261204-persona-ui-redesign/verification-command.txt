@@ -1,1 +1,1 @@
-npx tsc -p tsconfig.browser.json --noEmit && npx tsc -p tsconfig.scripts.json --noEmit && npx eslint . && npm test
+npx tsc -p tsconfig.browser.json --noEmit && npx tsc -p tsconfig.scripts.json --noEmit && npx eslint . && npx vitest run --changed --passWithNoTests

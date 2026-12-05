@@ -9,11 +9,8 @@
  * @license Apache-2.0
  */
 
-import type { CsvSource, PeriodOption, Translate, ViewContext } from '../dashboard-framework/types.js';
+import type { CsvSource, ViewContext } from '../dashboard-framework/types.js';
 import { formatValue, viewTextKey } from '../dashboard-framework/model.js';
-import { sessionOptions } from '../dashboard-framework/periods.js';
-import { periodOfVote } from '../shared/analytics/periods.js';
-import type { BallotPartyRecord } from '../shared/analytics/records.js';
 import type { CSVRow } from '../shared/types.js';
 
 const CIA_SAMPLE_DATA = 'service.data.impl/sample-data/';
@@ -28,13 +25,11 @@ export function ciaSource(path: string, repoFile?: string): CsvSource {
 export const SOURCES = {
   ballots: ciaSource('view_riksdagen_committee_ballot_decision_party_summary.csv',
     'view_riksdagen_committee_ballot_decision_party_summary_sample.csv'),
-  governmentRoles: ciaSource('view_riksdagen_goverment_role_member_sample.csv'),
   memberBehaviour: ciaSource('politician/view_politician_behavioral_trends_sample.csv'),
   members: ciaSource('view_riksdagen_politician_sample.csv'),
   committeeDocuments: ciaSource('distribution_annual_committee_documents.csv'),
   committeeDecisions: ciaSource('view_riksdagen_committee_decisions.csv', 'view_riksdagen_committee_decisions_sample.csv'),
 } as const;
-
 /** The text key `dashboardViews.<camelCase id>.<name>`. */
 export const viewKey = viewTextKey;
 
@@ -59,11 +54,6 @@ export function cellNumber(row: CSVRow, key: string): number | null {
 /** A CSV cell as trimmed text. */
 export function cellText(row: CSVRow, key: string): string {
   return String(row[key] ?? '').trim();
-}
-
-/** Every session the ballot rows fall in, as period options. */
-export function ballotSessionOptions(rows: readonly BallotPartyRecord[], text: Translate): PeriodOption[] {
-  return sessionOptions(rows.map((row) => periodOfVote(row, 'session')), text);
 }
 
 /** A value formatted for the reader in the view's language. */

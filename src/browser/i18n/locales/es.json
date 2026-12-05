@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Qué muestra esto",
     "download": "Descargar los datos (CSV)",
+    "fullData": "Descargar todos los datos de origen (archivo CSV grande)",
     "noData": "No hay datos para este periodo.",
     "loadError": "No se pudieron cargar los datos. Inténtelo de nuevo.",
     "retry": "Intentar de nuevo",

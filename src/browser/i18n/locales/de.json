@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Was das zeigt",
     "download": "Daten herunterladen (CSV)",
+    "fullData": "Alle zugrunde liegenden Daten herunterladen (große CSV-Datei)",
     "noData": "Für diesen Zeitraum gibt es keine Daten.",
     "loadError": "Die Daten konnten nicht geladen werden. Versuchen Sie es erneut.",
     "retry": "Erneut versuchen",

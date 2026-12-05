@@ -854,6 +854,7 @@
     },
     "explainerHeading": "这显示了什么",
     "download": "下载数据 (CSV)",
+    "fullData": "下载全部原始数据（大型 CSV 文件）",
     "noData": "此期间没有数据。",
     "loadError": "无法加载数据。请重试。",
     "retry": "重试",

@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Mitä tämä näyttää",
     "download": "Lataa tiedot (CSV)",
+    "fullData": "Lataa kaikki taustatiedot (suuri CSV-tiedosto)",
     "noData": "Tältä jaksolta ei ole tietoja.",
     "loadError": "Tietoja ei voitu ladata. Yritä uudelleen.",
     "retry": "Yritä uudelleen",

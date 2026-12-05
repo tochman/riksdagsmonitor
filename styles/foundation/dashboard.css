@@ -16,6 +16,15 @@
   min-inline-size: 0;
 }
 
+/* While the view loads, hold one screen of space, so the links below the
+   section start off screen and do not jump when it fills in (layout shift,
+   Lighthouse). 100svh where supported, 100vh before. */
+.rm-dashboard[aria-busy="true"] {
+  align-content: start;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
+
 .rm-dashboard h1 {
   margin: 0;
   max-inline-size: var(--rm-measure);

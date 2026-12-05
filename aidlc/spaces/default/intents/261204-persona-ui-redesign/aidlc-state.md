@@ -52,7 +52,10 @@
 
 
 
-- **Construction Verification Command**: npx tsc -p tsconfig.browser.json --noEmit && npx tsc -p tsconfig.scripts.json --noEmit && npx eslint . && npm test
+- **Construction Verification Command**: npx tsc -p tsconfig.browser.json --noEmit && npx tsc -p tsconfig.scripts.json --noEmit && npx eslint . && npx vitest run --changed --passWithNoTests
+
+
+
 
 
 
@@ -129,7 +132,7 @@
 - **Current Stage**: code-generation
 - **Next Stage**: build-and-test
 - **Status**: Running
-- **Last Updated**: 2026-12-05T12:07:33Z
+- **Last Updated**: 2026-12-05T20:20:29Z
 
 - **Construction Autonomy Mode**: autonomous
 

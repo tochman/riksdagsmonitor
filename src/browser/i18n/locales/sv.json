@@ -854,6 +854,7 @@
     },
     "explainerHeading": "Vad detta visar",
     "download": "Ladda ner data (CSV)",
+    "fullData": "Ladda ner alla data bakom detta (stor CSV-fil)",
     "noData": "Det finns inga data för den här perioden.",
     "loadError": "Data kunde inte laddas. Försök igen.",
     "retry": "Försök igen",

@@ -42,6 +42,20 @@ async function loadDashboard(
   await init();
 }
 
+// The views on the shared dashboard framework (U5) draw only with Chart.js,
+// so they register Chart.js and PapaParse without D3 (Step 17a). The view
+// module loads alongside, not after, the globals.
+async function loadFrameworkView(
+  moduleLoader: () => Promise<{ init: () => Promise<void> }>,
+): Promise<void> {
+  const [{ registerChartGlobals }, { init }] = await Promise.all([
+    import('./shared/register-chart-globals.js'),
+    moduleLoader(),
+  ]);
+  registerChartGlobals();
+  await init();
+}
+
 // ─── Lazy Dashboard Registry ─────────────────────────────────────────────────
 // Each entry triggers a dynamic import() only when the container scrolls into view.
 const LAZY_DASHBOARDS: LazyDashboard[] = [
@@ -92,19 +106,19 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
   // The four views built on the shared dashboard framework (U5).
   {
     containerId: 'government-alignment-dashboard',
-    loader: () => loadDashboard(() => import('./dashboard-views/pages/government-alignment.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/government-alignment.js')),
   },
   {
     containerId: 'close-votes-dashboard',
-    loader: () => loadDashboard(() => import('./dashboard-views/pages/close-votes.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/close-votes.js')),
   },
   {
     containerId: 'attendance-dashboard',
-    loader: () => loadDashboard(() => import('./dashboard-views/pages/attendance.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/attendance.js')),
   },
   {
     containerId: 'committee-workload-dashboard',
-    loader: () => loadDashboard(() => import('./dashboard-views/pages/committee-workload.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/committee-workload.js')),
   },
 ];
 

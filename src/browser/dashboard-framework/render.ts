@@ -221,6 +221,16 @@ export async function renderDashboard<D>(
     figure.append(frame);
     const aside = el('aside', { class: 'rm-dashboard-explainer', 'data-rm-part': 'explainer' });
     aside.append(el('h2', {}, text('dashboardFramework.explainerHeading')), el('p', {}, result.explainer));
+    if (view.fullSource) {
+      // The download below is the summary the view reads; this is every row it was built from.
+      const full = el('p', { class: 'rm-dashboard-full-data' });
+      full.append(el('a', {
+        href: view.fullSource.path,
+        download: fileName(view.fullSource.path),
+        'data-testid': 'dashboard-full-data',
+      }, text('dashboardFramework.fullData')));
+      aside.append(full);
+    }
     main.append(figure, aside);
     const table = renderTable(result.table ?? chartTable(
       { type: result.chart.type, data: { labels: result.chart.labels, datasets: result.chart.series.map((s) => ({ ...s })) } },

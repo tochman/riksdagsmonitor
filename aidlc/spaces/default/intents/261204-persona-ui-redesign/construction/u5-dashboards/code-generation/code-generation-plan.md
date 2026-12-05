@@ -148,11 +148,19 @@ Each step names the stories it serves.
   - Run the Cypress specs from the instructions against `vite preview`.
   - Run Lighthouse 12 on mobile for the hub, `dashboards/parties.html` and `dashboards/government-alignment.html`, recording performance and accessibility (target 90) and the budget comparison.
   - Fix what fails, and record any target not met honestly without lowering it.
+- [x] **Step 17a** Performance fix (US1.7 AC1.7.1, added at the person's request on 2026-12-05 after Step 17 measured *votes with the government* at 34):
+  - **Red:** `tests/dashboard-summaries/*.test.ts` checks the summary each view gets:
+    - per view: only the columns and rows it needs, totals equal to the full CSV for the U3 fixture, the same shares as before (AC5.1.2), and under 200 KB on the real data;
+    - a missing or unreadable source fails the prebuild with the file named.
+  - **Green:** a prebuild script `scripts/build-dashboard-summaries.ts` (shim plus folder) writes `cia-data/summaries/<view>.csv` from the 14 MB ballot party CSV for *votes with the government*, *closest votes* and *attendance*. It runs before `vite build`.
+    - Those views load and offer for download their summary CSV, which is "the same CSV the dashboard uses" (AC4.3.1).
+    - The "What this shows" panel links the full source CSV as well.
+  - **Then:** rebuild, re-run the affected Cypress specs, and re-run Lighthouse on mobile for all three views plus the hub and parties. Record the scores. The hub's 74 comes from the legacy CIA charts and is recorded, not fixed here.
 - [x] **Step 18** Build and workflow configuration:
   - `lighthouse-ci.yml` (URL list only);
   - `test-dashboard.yml` (add `dashboards/**` to the paths and the new spec to the list; no `uses:` change);
   - confirm `postbuild` serves the CSVs at the paths the download links use.
-- [ ] **Step 19** Documentation and traceability:
+- [x] **Step 19** Documentation and traceability:
   - `@module` headers on every new module;
   - extend `ARCHITECTURE.md` (the dashboard framework and views) and `TRANSLATION_GUIDE.md` (the `dashboardFramework.*` and `dashboardViews.*` keys);
   - write `code-summary.md`, `source-manifest.json` and `traceability.json`.

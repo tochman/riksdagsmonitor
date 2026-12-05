@@ -14,7 +14,16 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import Papa from 'papaparse';
+
 import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
+import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
+import {
+  parseBallotPartyRows,
+  parseGovernmentRoles,
+  type BallotPartyRecord,
+  type GovernmentRole,
+} from '../../src/browser/shared/analytics/records.js';
 import { parseCSV } from '../../src/browser/shared/data-loader.js';
 import type { CSVRow } from '../../src/browser/shared/types.js';
 
@@ -48,6 +57,22 @@ export function fixtureRows(folder: 'analytics' | 'dashboard-views', name: strin
 /** Loaded tables built from fixture files, keyed like a view's sources. */
 export function fixtureTables(files: Readonly<Record<string, readonly ['analytics' | 'dashboard-views', string]>>): LoadedTables {
   return Object.fromEntries(Object.entries(files).map(([key, [folder, name]]) => [key, fixtureRows(folder, name)]));
+}
+
+/**
+ * A summary table (Step 17a) written as its CSV and read back the way the
+ * browser loader reads it: Papa Parse with a header row and no typing.
+ */
+export function summaryRows(table: SummaryTable): CSVRow[] {
+  return Papa.parse<CSVRow>(summaryCsv(table), { header: true, skipEmptyLines: true }).data;
+}
+
+/** U3's ballot fixture as records, with the government roles, for building summaries. */
+export function ballotFixture(): { rows: BallotPartyRecord[]; roles: GovernmentRole[] } {
+  return {
+    rows: parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records,
+    roles: parseGovernmentRoles(fixtureRows('analytics', 'government-roles.csv')).records,
+  };
 }
 
 /** The same tables with every row removed (header-only files). */

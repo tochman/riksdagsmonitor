@@ -3,32 +3,31 @@
  * @description "Attendance" (Dashboards, U5, US5.3): each party's attendance
  * in the session as a percentage, from U3's `partyAttendance` over the ballot
  * export, and a lookup for any member, from U3's `memberAttendance` over the
- * members' monthly voting records (AC5.3.1). A member with no recorded votes
- * in the period is told so, never shown as 0% (AC5.3.2).
+ * members' monthly voting records (AC5.3.1). The party figures come from
+ * `cia-data/summaries/attendance.csv`, which the prebuild computes from the
+ * export (Step 17a). A member with no recorded votes in the period is told
+ * so, never shown as 0% (AC5.3.2).
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { memberAttendance, partyAttendance } from '../shared/analytics/attendance.js';
-import { periodOfVote } from '../shared/analytics/periods.js';
+import { memberAttendance } from '../shared/analytics/attendance.js';
 import {
-  groupPartyRowsByVote,
-  parseBallotPartyRows,
   parseMemberBehaviour,
   parsePoliticians,
-  type BallotPartyRecord,
   type MemberBehaviour,
   type Politician,
 } from '../shared/analytics/records.js';
-import { periodLabel, sessionOf, sessionRange } from '../dashboard-framework/periods.js';
+import { periodLabel, sessionOf, sessionOptions, sessionRange } from '../dashboard-framework/periods.js';
 import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../dashboard-framework/types.js';
-import { SOURCES, ballotSessionOptions, rankDescending, show, toPercent, viewKey } from './shared.js';
+import { SOURCES, rankDescending, show, toPercent, viewKey } from './shared.js';
+import { SUMMARY_SOURCES, parseAttendanceSummary, type AttendanceSummaryRow } from './summaries.js';
 
 const ID = 'attendance';
 
 interface AttendanceData {
-  readonly rows: readonly BallotPartyRecord[];
+  readonly rows: readonly AttendanceSummaryRow[];
   readonly behaviour: readonly MemberBehaviour[];
   /** Serving members, by last name. */
   readonly members: readonly Politician[];
@@ -103,11 +102,11 @@ function memberLookup(data: AttendanceData, periodId: string, context: ViewConte
 
 function build(data: AttendanceData, periodId: string, context: ViewContext): ViewResult | EmptyResult {
   const session = sessionOf(periodId);
-  const rows = data.rows.filter((row) => periodOfVote(row, 'session') === session);
-  const parties = rankDescending(partyAttendance(rows, 'session'), (p) => p.presentShare, (p) => p.party);
+  const rows = data.rows.filter((row) => row.session === session);
+  const parties = rankDescending(rows, (p) => p.presentShare, (p) => p.party);
   if (parties.length === 0) return { empty: true };
   const { text } = context;
-  const votes = groupPartyRowsByVote(rows).size;
+  const votes = parties[0]!.sessionVotes;
   const highest = parties[0]!;
   const lowest = parties.at(-1)!;
   return {
@@ -138,14 +137,15 @@ function build(data: AttendanceData, periodId: string, context: ViewContext): Vi
 /** The "Attendance" view. */
 export const attendanceView: DashboardView<AttendanceData> = {
   id: ID,
-  sources: { ballots: SOURCES.ballots, behaviour: SOURCES.memberBehaviour, members: SOURCES.members },
+  sources: { summary: SUMMARY_SOURCES.attendance, behaviour: SOURCES.memberBehaviour, members: SOURCES.members },
+  fullSource: SOURCES.ballots,
   prepare: (tables) => ({
-    rows: parseBallotPartyRows(tables.ballots ?? []).records,
+    rows: parseAttendanceSummary(tables.summary ?? []),
     behaviour: parseMemberBehaviour(tables.behaviour ?? []).records,
     members: parsePoliticians(tables.members ?? []).records
       .filter((m) => m.active)
       .sort((a, b) => a.lastName.localeCompare(b.lastName, 'sv') || a.firstName.localeCompare(b.firstName, 'sv')),
   }),
-  periods: (data, { text }) => ballotSessionOptions(data.rows, text),
+  periods: (data, { text }) => sessionOptions(data.rows.map((row) => row.session), text),
   build,
 };
