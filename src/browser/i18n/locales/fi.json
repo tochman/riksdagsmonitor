@@ -196,7 +196,10 @@
       "sort": "Järjestä:",
       "newest": "Uusimmat ensin",
       "oldest": "Vanhimmat ensin",
-      "titleSort": "Otsikko"
+      "titleSort": "Otsikko",
+      "kind": "Tyyppi",
+      "more": "Lisää suodattimia",
+      "label": "Suodattimet"
     },
     "noResults": "Mikään artikkeli ei vastannut suodattimia",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "Näytä englanninkieliset artikkelit",
       "showSwedish": "Näytä ruotsinkieliset artikkelit"
     },
-    "availableIn": "Saatavilla kielellä"
+    "availableIn": "Saatavilla kielellä",
+    "clearSearch": "Tyhjennä haku",
+    "articleLanguageNote": {
+      "en": "Tämä artikkeli on englanniksi.",
+      "sv": "Tämä artikkeli on ruotsiksi."
+    }
   },
   "home": {
-    "skip_to_main_content": "Siirry pääsisältöön",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">Ruotsin vaalien 2026 tiedustelualusta</span>",
-    "real_time_parliamentary_monitoring_coalition": "Reaaliaikainen parlamenttiseuranta · Hallituskoalitioennusteet · 45 riskisääntöä · 50+ vuoden data",
-    "election_in_13_september_2026": "Vaaleihin: <span id=\"countdown\">13. syyskuuta 2026 (Syyskuun toinen sunnuntai)</span>",
-    "t_13_september_2026_second_sunday": "13. syyskuuta 2026 (Syyskuun toinen sunnuntai)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> Poliitikkoja seurattu",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> Valtiopäiväänestyksiä",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> Asiakirjoja käsitelty",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> Hallituksen esityksiä",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> Valiokuntapäätöksiä",
+    "page_title": "Riksdagsmonitor | Ruotsin vaalien 2026 tiedustelualusta | Parlamenttiseuranta",
     "attr": {
       "aria_label_news": "Uutiset",
       "aria_label_news_coverage_types": "Uutiskattauksen tyypit",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "Takaisin ylös",
       "title_back_to_top": "Takaisin ylös"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> Tekoälyn uudistama poliittinen journalismi",
-    "ai_generated_political_intelligence_coverage": "Tekoälyn tuottama poliittinen tiedusteluseuranta Ruotsin valtiopäivistä, tuotettu päivittäin tekoälyagenttien avulla Citizen Intelligence Agency OSINT-datasta. Automatisoitu analyysi hallituksen esityksistä, valiokuntamietinnöistä, oppositioaloitteista, valtiopäiväkysymyksistä ja iltasyventymisistä — 14 kielellä.",
-    "committee_reports": "📋 Valiokuntamietinnöt",
-    "government_propositions": "📜 Hallituksen esitykset",
-    "opposition_motions": "✊ Oppositioaloitteet",
-    "parliamentary_questions": "❓ Valtiopäiväkysymykset",
-    "evening_analysis": "🌙 Ilta-analyysi",
-    "t_14_languages": "🌍 14 kieltä",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>Lue uutiset</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> Tiedustelupaneeli",
-    "explore_interactive_visualizations_powered_by": "Tutustu Citizen Intelligence Agencyn interaktiivisiin visualisointeihin — vaaliennuste 2026, puolueiden suorituskykyanalyysi, 45 säännön riskiarviointi 349 kansanedustajalle, hallitusyhteistyön vakaus ja valiokuntaverkostoanalyysi.",
-    "election_2026_predictions": "🗳️ Vaaliennuste 2026",
-    "party_performance": "📈 Puolueiden suorituskyky",
-    "risk_assessment": "⚠️ Riskiarviointi",
-    "coalition_analysis": "🤝 Koalitioanalyysi",
-    "committee_networks": "🏛️ Valiokuntaverkostot",
-    "mp_rankings": "👥 Edustajien ranking",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>Avaa paneeli</span>",
-    "current_coalition_tido_agreement": "Nykyinen koalitio: Tidö-sopimus",
-    "formation_october_2022_status_active": "Muodostettu: lokakuu 2022 | Tila: aktiivinen | Enemmistö: 176 paikkaa (349:stä)",
-    "coalition_stability_assessment": "Koalition vakausarvio",
-    "majority_margin_1_seat_narrow": "<strong>Enemmistömarginaali:</strong> 1 paikka (kapea)",
-    "cia_risk_assessment_12_major": "<strong>CIA-riskiarvio:</strong> 12 MERKITTÄVÄÄ hälytystä, 5 KRIITTISTÄ hälytystä (viimeiset 90 päivää)",
-    "fragility_indicators_ideological_tensions_between": "<strong>Haurausindikaattorit:</strong> Ideologisia jännitteitä SD:n ja L:n välillä, altis loikkauksille",
-    "stability_score_moderate_risk_72": "<strong>Vakauspiste:</strong> Kohtalainen riski (72 %)",
-    "political_intelligence_dashboards": "📊 Poliittiset tiedustelupaneelit",
-    "nine_specialised_dashboards_covering_election": "Yhdeksän erikoistunutta paneelia, jotka kattavat vaalisyklit, puolueiden suoriutumisen, valiokunnat, koalitiot, kausivaihtelut, vaalia edeltävän seurannan, poikkeamien havaitsemisen, ministerit ja riskit — perustuen Citizen Intelligence Agency OSINT-dataan ja Ruotsin valtiopäivien avoimeen dataan.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/parties_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/committees_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/coalitions_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/seasonal-patterns_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/pre-election_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/anomaly-detection_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/ministers_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a> <a href=\"dashboards/risk_fi.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Avaa paneeli →</span></span></a>",
-    "comprehensive_intelligence_platform": "Kattava tiedustelualusta",
-    "cia_delivers_systematic_political_transparency": "CIA tarjoaa järjestelmällistä poliittista läpinäkyvyyttä 45 riskisäännöllä 4 osa-alueella ja 5 analyysikehyksellä.",
-    "real_time_monitoring": "🔍 Reaaliaikainen seuranta",
-    "coalition_prediction": "📊 Koalitioennuste",
-    "t_4_election_scenarios_modeled": "4 vaaliskenaariota mallinnettu",
-    "historical_pattern_analysis_1971_2024": "Historiallinen mallianalyysi (1971–2024)",
-    "party_discipline_tracking": "Puoluekurin seuranta",
-    "defection_probability_estimation": "Loikkaustodennäköisyyden arviointi",
-    "government_formation_simulation": "Hallituksen muodostamisen simulointi",
-    "fact_checking_infrastructure": "✅ Faktantarkistusinfrastruktuuri",
-    "politician_claims_vs_voting_records": "Poliitikkojen väitteet vs äänestyskirjaukset",
-    "party_platform_consistency_analysis": "Puolueohjelmien johdonmukaisuusanalyysi",
-    "campaign_promise_tracking": "Vaalilupausten seuranta",
-    "real_time_debate_verification": "Reaaliaikainen väittelyjen verifiointi",
-    "historical_accountability_metrics": "Historialliset vastuuvelvollisuusmittarit",
-    "t_45_behavioral_risk_rules_active": "45 käyttäytymiseen liittyvää riskisääntöä aktiivisena",
-    "minor_major_critical_severity_levels": "MINOR/MAJOR/CRITICAL-vakavuustasot",
-    "automated_alert_system": "Automaattinen hälytysjärjestelmä",
-    "trend_analysis_for_context": "Trendianalyysi kontekstin tueksi",
-    "transparent_methodology": "Läpinäkyvä metodologia",
-    "t_45_risk_rules_across_4": "45 riskisääntöä 4 osa-alueella",
-    "politician_level_20_rules_attendance": "<strong>Poliitikkotaso (20 sääntöä):</strong> Läsnäolo, äänestysjohdonmukaisuus, rooliristiriidat, tuottavuus",
-    "party_level_12_rules_coalition": "<strong>Puoluetaso (12 sääntöä):</strong> Koalitiokuri, ideologinen ajautuminen, sisäiset konfliktit",
-    "committee_level_8_rules_legislative": "<strong>Valiokuntataso (8 sääntöä):</strong> Lainsäädäntötuottavuus, puoluepattitilanne, asiantuntijakuulemiset",
-    "ministry_level_5_rules_budget": "<strong>Ministeriötaso (5 sääntöä):</strong> Budjettiylitykset, politiikan epäonnistumiset, vastuuvelvollisuuden puutteet",
-    "t_5_analytical_frameworks": "5 analyysikehystä",
-    "temporal_analysis_trend_detection_across": "<strong>Ajallinen analyysi:</strong> Trendien tunnistus aikajaksoissa",
-    "comparative_analysis_cross_party_mp": "<strong>Vertailuanalyysi:</strong> Puolueiden/kansanedustajien vertailu",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>Kuviotunnistus:</strong> Käyttäytymisanomalioiden tunnistus",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>Ennakoiva tiedustelu:</strong> Vaalitulosten ennustaminen, koalitiomallinnus",
-    "network_analysis_influence_mapping_collaboration": "<strong>Verkostoanalyysi:</strong> Vaikutusvallan kartoitus, yhteistyömallit",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agencyn datatuotteet",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor toimii <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a> -alustan varassa — avoimen lähdekoodin OSINT-alusta, joka jalostaa ruotsalaisen parlamenttidatan toiminnallisiksi tiedustelutuotteiksi.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> Riskiarvioraportit",
-    "t_45_risk_rules_across_4_2": "45 riskisääntöä 4 osa-alueella analysoi reaaliajassa poliitikkojen käyttäytymistä, puoluekuria, valiokuntien vaikuttavuutta ja ministeriöiden vastuuvelvollisuutta.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> Kausittainen aktiivisuusanalyysi",
-    "z_score_anomaly_detection_identifies": "Z-pisteanalyysiin perustuva anomaliatunnistus tunnistaa epätavalliset parlamentaariset aktiivisuusmallit neljänneksittäin historiallisilla peruslinjoilla vuodesta 2002 nykypäivään.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> Vaalikauden tiedustelu",
-    "performance_tracking_across_9_election": "Suoritusseuranta yli 9 vaalikaudella (1994–2034) ennakoivalla riskiennusteella, puolueluokka-analyysillä ja koalitiotodennäköisyyksien mallinnuksella.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> Avoimen datan integraatio",
-    "all_intelligence_products_are_derived": "Kaikki tiedustelutuotteet perustuvat virallisiin avoimen datan lähteisiin. Visualisoinnit päivittyvät automaattisesti yöllisten dataputkien kautta 24 tunnin välimuistilla.",
-    "all_data_products_available_through": "Kaikki datatuotteet saatavilla Citizen Intelligence Agency -alustan kautta reaaliaikaisilla päivityksillä Ruotsin parlamentin avoimen datan API-rajapinnoista.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> Tietolähteet ja integraatio",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor yhdistää useita luotettavia ruotsalaisia ja kansainvälisiä tietolähteitä:",
-    "swedish_parliament_riksdagen": "Ruotsin parlamentti (Riksdagen)",
-    "official_parliamentary_data_including_votes": "Virallinen parlamenttidata sisältäen äänestykset, asiakirjat, valiokuntatyön ja kansanedustajatiedot.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "Ruotsin vaaliviranomainen",
-    "historical_election_results_voter_turnout": "Historialliset vaalitulokset, äänestysaktiivisuus ja vaalitilastot kaikista valtakunnallisista vaaleista.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "Taloushallintoviranomainen (ESV)",
-    "government_budget_data_public_spending": "Hallituksen budjettidata, julkisten menojen analyysi ja taloudellisen vastuuvelvollisuuden raportointi.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "Maailmanpankin avoin data",
-    "country_level_economic_and_development": "Maakohtaiset talous- ja kehitysindikaattorit kansainväliseen vertailuanalyysiin.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI-ohjattu uutistuotanto",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitorin agenttipohjainen uutistuotantoputki on maailman ensimmäinen täysin tekoälyllä toimiva poliittisen tiedustelun uutistoimitus parlamenttiseurantaa varten. Claude Opus -mallin ja GitHub Copilot Coding Agent -agentin voimin 10 erikoistunutta työnkulkua (9 ajastettua + 1 tarvittaessa käynnistettävä) tuottaa itsenäisesti syvällistä poliittista analyysiä — ei pinnallisia yhteenvetoja, vaan rakenteistettuja tiedustelutuotteita, joissa on lähteiden varmistus, monipuolueinen tasapaino ja GDPR-yhteensopiva OSINT-menetelmä.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> Poliittinen Tiedustelu",
-    "deep_dive_analysis_of_swedish": "Ruotsin parlamenttidynamiikan, puoluestrategioiden ja lainsäädäntötrendien syväanalyysi.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> Navigoi puoluedynamiikassa",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> Seuraa lakiehdotuksia",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> Valvo riski-indikaattoreita",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> Tutki äänestysmalleja",
-    "explore_intelligence_products": "Tutustu tiedustelutuotteisiin →",
-    "page_title": "Riksdagsmonitor | Ruotsin vaalien 2026 tiedustelualusta | Parlamenttiseuranta"
+    "hero": {
+      "title": "Mitä Ruotsin valtiopäivät päättivät tällä viikolla",
+      "lead": "Selkeitä selityksiä valtiopäivien äänestyksistä, keskusteluista ja päätöksistä sekä niiden taustalla olevat tiedot."
+    },
+    "seats": {
+      "summary": "Valtiopäivien 349 paikkaa puolueittain:",
+      "caption": "Paikat puolueittain",
+      "vacant": "Vapaa",
+      "independent": "Sitoutumaton"
+    },
+    "thisWeek": {
+      "title": "Tällä viikolla täysistunnossa",
+      "quiet": "Täysistunnossa ei ole päätöksiä tällä viikolla. Tässä ovat viimeisimmät.",
+      "none": "Päätöksiä koskevia artikkeleita ei ole vielä.",
+      "allNews": "Kaikki uutiset"
+    },
+    "search": {
+      "title": "Tarkista tiedot",
+      "label": "Hae äänestyksiä, jäseniä ja asiakirjoja",
+      "button": "Hae",
+      "noMatch": "Haullasi ei löytynyt mitään. Kokeile koontinäyttöjä tai avointa dataa.",
+      "unavailable": "Haku ei ole juuri nyt käytettävissä. Kokeile koontinäyttöjä tai avointa dataa.",
+      "kinds": {
+        "member": "Jäsenet",
+        "vote": "Äänestykset",
+        "document": "Asiakirjat"
+      },
+      "votes": "Jokainen äänestys puolueittain ja jäsenittäin",
+      "votesLink": "Äänestykset",
+      "dashboards": "Puolueiden ja valiokuntien koontinäytöt",
+      "dashboardsLink": "Koontinäytöt",
+      "download": "Lataa tiedot CSV-muodossa",
+      "downloadLink": "Avoin data"
+    },
+    "steps": {
+      "title": "Miten lakiehdotuksesta tulee laki",
+      "lead": "Neljä vaihetta, jotka jokainen päätös käy läpi. Jokaisesta pääsee lyhyeen oppituntiin, jossa on keskustelukysymyksiä.",
+      "bill": {
+        "title": "Esitys tai aloite",
+        "text": "Hallitus antaa esityksen, ja jäsenet vastaavat aloitteilla."
+      },
+      "committee": {
+        "title": "Valiokunta",
+        "text": "Yksi 15 valiokunnasta käsittelee asian ja kirjoittaa mietinnön."
+      },
+      "debate": {
+        "title": "Keskustelu",
+        "text": "Jäsenet keskustelevat mietinnöstä täysistunnossa."
+      },
+      "vote": {
+        "title": "Äänestys",
+        "text": "Kaikki 349 jäsentä voivat äänestää, ja enemmistö päättää."
+      }
+    },
+    "subscribe": {
+      "title": "Syvempää analyysia joka viikko",
+      "text": "Tilaajat saavat viikkokatsauksen, jäsenten äänestyshistorian ja valiokuntien ennusteet. Voit lopettaa milloin tahansa.",
+      "button": "Aloita tilaus",
+      "price": "9 € kuukaudessa"
+    },
+    "parties": {
+      "V": "Vasemmistopuolue",
+      "S": "Sosiaalidemokraatit",
+      "MP": "Ympäristöpuolue",
+      "C": "Keskusta",
+      "L": "Liberaalit",
+      "KD": "Kristillisdemokraatit",
+      "M": "Maltillinen kokoomus",
+      "SD": "Ruotsidemokraatit"
+    }
   },
   "politicians": {
     "skip_to_main_content": "Siirry pääsisältöön",
@@ -757,6 +732,235 @@
     "language": {
       "label": "Kieli",
       "select": "Valitse kieli"
+    }
+  },
+  "frame": {
+    "skipLink": "Siirry sisältöön",
+    "menuLabel": "Päävalikko",
+    "menu": {
+      "news": "Uutiset",
+      "dashboards": "Koontinäkymät",
+      "learn": "Opi",
+      "members": "Jäsenalue"
+    },
+    "theme": {
+      "label": "Tumma teema",
+      "on": "Tumma teema on käytössä",
+      "off": "Tumma teema ei ole käytössä"
+    },
+    "subscribe": "Tilaa",
+    "account": "Oma tili",
+    "footer": {
+      "label": "Tietoa sivustosta",
+      "about": "Tietoa meistä",
+      "openData": "Avoin data",
+      "privacy": "Tietosuoja",
+      "accessibility": "Saavutettavuus",
+      "sitemap": "Sivukartta",
+      "sourceCode": "Lähdekoodi",
+      "credit": "Riksdagsmonitor on avointa lähdekoodia. Tiedot Ruotsin valtiopäiviltä (Riksdag) ja Citizen Intelligence Agencyltä."
+    }
+  },
+  "learn": {
+    "title": "Opi",
+    "lead": "Viisi lyhyttä oppituntia Ruotsin valtiopäivien työstä. Jokainen perustuu todelliseen äänestykseen, ja mukana on keskustelukysymyksiä.",
+    "empty": {
+      "title": "Oppitunnit ovat englanniksi ja ruotsiksi",
+      "body": "Oppitunnit on kirjoitettu englanniksi ja ruotsiksi. Valitse toinen kielistä.",
+      "showEnglish": "Oppitunnit englanniksi",
+      "showSwedish": "Oppitunnit ruotsiksi"
+    }
+  },
+  "openData": {
+    "title": "Avoin data",
+    "lead": "Kaikki sivuston taulukot CSV-tiedostoina, jotka voit avata missä tahansa taulukko-ohjelmassa.",
+    "file": "Tiedosto",
+    "size": "Koko",
+    "download": "Lataa",
+    "source": "Tiedot ovat valtiopäivien avointa dataa, jonka avoimen lähdekoodin Citizen Intelligence Agency -projekti kokoaa taulukoiksi.",
+    "riksdagen": "Valtiopäivien oma avoin data"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "Uusimmat tiedot",
+      "label": "Ajanjakso",
+      "session": "Valtiopäivät {{session}}",
+      "term": "Vaalikausi {{term}}",
+      "all": "Kaikki tiedot"
+    },
+    "change": {
+      "points": "{{change}} prosenttiyksikköä edelliseen jaksoon verrattuna",
+      "value": "{{change}} edelliseen jaksoon verrattuna",
+      "same": "Sama kuin edellisellä jaksolla",
+      "none": "Ei aiempaa jaksoa vertailuun"
+    },
+    "figure": {
+      "seats": "Paikat Riksdagissa",
+      "parties": "Puolueet, joilla on paikkoja",
+      "votesCast": "Kirjatut äänet",
+      "documents": "Asiakirjat",
+      "committees": "Valiokunnat",
+      "pairs": "Verratut puolueparit",
+      "votesHeld": "Äänestykset",
+      "perYear": "Äänestyksiä vuodessa",
+      "unusualQuarters": "Poikkeukselliset neljännekset",
+      "criticalQuarters": "Erittäin poikkeukselliset neljännekset",
+      "bills": "Hallituksen esitykset",
+      "members": "Lasketut jäsenet",
+      "highest": "Korkein: {{name}}",
+      "lowest": "Matalin: {{name}}",
+      "votesCounted": "Lasketut äänestykset",
+      "votes": "Äänestykset jaksolla",
+      "smallestMargin": "Pienin ero"
+    },
+    "labels": {
+      "score": "Pisteet",
+      "term": "Vaalikausi",
+      "approval": "Hyväksymisosuus",
+      "severity": "Kuinka poikkeuksellinen",
+      "member": "Jäsen",
+      "rule": "Sääntö",
+      "noParty": "Ei puoluetta",
+      "seats": "Paikat",
+      "votesCast": "Kirjatut äänet",
+      "documents": "Asiakirjat",
+      "votedAlike": "Äänesti samoin",
+      "pair": "Puoluepari",
+      "sharedVotes": "Äänestykset, joihin molemmat osallistuivat",
+      "votesHeld": "Äänestykset",
+      "quarter": "Neljännes {{quarter}}",
+      "quarterHeading": "Neljännes",
+      "kind": "Laji",
+      "bills": "Hallituksen esitykset",
+      "riskScore": "Keskimääräinen riskipistemäärä",
+      "riskLevel": "Riskitaso",
+      "ministry": "Ministeriö",
+      "category": "Luokka",
+      "party": "Puolue",
+      "shareWithGovernment": "Osuus äänistä hallituksen kanssa",
+      "votesWithGovernment": "Äänet hallituksen kanssa",
+      "votesCounted": "Lasketut äänestykset",
+      "matter": "Asia",
+      "date": "Päivä",
+      "yes": "Jaa",
+      "no": "Ei",
+      "margin": "Ero",
+      "attendance": "Läsnäolo",
+      "received": "Saapuneet asiat",
+      "reported": "Annetut mietinnöt",
+      "committee": "Valiokunta",
+      "year": "Vuosi",
+      "value": "Arvo"
+    },
+    "explainerHeading": "Mitä tämä näyttää",
+    "download": "Lataa tiedot (CSV)",
+    "noData": "Tältä jaksolta ei ole tietoja.",
+    "loadError": "Tietoja ei voitu ladata. Yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "loading": "Ladataan tietoja…",
+    "moreCharts": "Lisää kaavioita",
+    "showValues": "Näytä arvot"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "Paikat Riksdagissa",
+      "finding": "{{party}}: eniten paikkoja, {{seats}}/{{total}}",
+      "explainer": "Paikat, jotka kunkin puolueen jäsenillä on nyt Riksdagissa. Lasketut paikat: {{total}}."
+    },
+    "parties": {
+      "title": "Kirjatut äänet puolueittain",
+      "finding": "{{period}}: puolueen {{party}} jäsenillä oli eniten kirjattuja ääniä ({{count}})",
+      "explainer": "Kunkin puolueen kirjatut äänet vuoden aikana: jaa, ei, tyhjä ja poissa. Suuremmilla puolueilla on enemmän ääniä. Kirjatut äänet: {{total}}."
+    },
+    "committees": {
+      "title": "Asiakirjat valiokunnittain",
+      "finding": "{{period}}: {{committee}} käsitteli eniten asiakirjoja ({{count}})",
+      "explainer": "Asiakirjat, jotka kukin valiokunta käsitteli vuoden aikana. Lasketut asiakirjat: {{total}}."
+    },
+    "coalitions": {
+      "title": "Kuinka usein puolueet äänestävät samoin",
+      "finding": "{{pair}} äänestivät useimmin samoin: {{share}} äänestyksistä, joihin molemmat osallistuivat",
+      "explainer": "Kunkin puolueparin osuus äänestyksistä, joissa molemmat äänestivät samoin. Puolueettomia jäseniä ei lasketa. Verratut parit: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "Äänestykset vuosittain vaalikausittain",
+      "finding": "{{period}}: eniten äänestyksiä oli vuonna {{year}} ({{count}})",
+      "explainer": "Äänestykset vaalikauden kunakin vuonna. Vuosi lasketaan siihen kauteen, jonka aikana se alkaa. Lasketut vuodet: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "Äänestykset neljänneksittäin",
+      "finding": "{{period}}: vilkkain neljännes oli {{quarter}} ({{count}} äänestystä)",
+      "explainer": "Äänestykset vuoden kunakin neljänneksenä. Lasketut äänestykset: {{total}}."
+    },
+    "preElection": {
+      "title": "Kunkin vaaleja edeltävän vuoden viimeinen neljännes",
+      "finding": "Äänestykset vuoden {{year}} viimeisellä neljänneksellä: {{count}}",
+      "explainer": "Loka–joulukuun neljännes kunakin vaaleja edeltävänä vuonna edelliseen vuoteen verrattuna. Lasketut vuodet: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "Poikkeukselliset neljännekset",
+      "finding": "Yleisin: {{type}} ({{count}}/{{total}} poikkeuksellisesta neljänneksestä)",
+      "explainer": "Neljännekset, joiden äänestykset, läsnäolo tai asiakirjat poikkesivat paljon vuodenajan tavallisesta. Poikkeukselliset neljännekset: {{total}}.",
+      "types": {
+        "attendance": "Poikkeuksellinen läsnäolo",
+        "votes": "Poikkeuksellinen määrä äänestyksiä",
+        "document": "Poikkeuksellinen määrä asiakirjoja",
+        "votesAndAttendance": "Poikkeukselliset äänestykset ja läsnäolo"
+      }
+    },
+    "ministers": {
+      "title": "Ministeriöiden tuotos",
+      "finding": "{{period}}: {{ministry}} tuotti eniten asiakirjoja ({{count}})",
+      "findingOne": "{{period}}: {{ministry}} tuotti {{count}} asiakirjaa",
+      "explainer": "Vuoden kunakin neljänneksenä tuotetut asiakirjat ja hallituksen esitykset. Ministeriöitä aineistossa: {{ministries}}."
+    },
+    "risk": {
+      "title": "Keskimääräinen riskipistemäärä puolueittain",
+      "finding": "Puolueen {{party}} jäsenillä on korkein keskimääräinen riskipistemäärä: {{score}}",
+      "explainer": "Kunkin puolueen jäsenten keskimääräinen riskipistemäärä jäsenmäärällä painotettuna. Puolueettomia jäseniä ei lasketa. Lasketut jäsenet: {{members}}."
+    },
+    "politician": {
+      "title": "Jäsenet riskitasoittain",
+      "finding": "Useimpien jäsenten riskitaso: {{level}} ({{count}}/{{total}})",
+      "explainer": "Kuinka monella jäsenellä on matala, keskitason tai korkea riskitaso. Lasketut jäsenet: {{total}}.",
+      "levels": {
+        "low": "Matala",
+        "medium": "Keskitaso",
+        "high": "Korkea"
+      }
+    },
+    "related": "Lisää näkymiä",
+    "allDashboards": "Kaikki näkymät",
+    "newViews": "Äänestykset, läsnäolo ja valiokunnat",
+    "governmentAlignment": {
+      "title": "Äänet hallituksen kanssa",
+      "pageTitle": "Äänet hallituksen kanssa | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} äänesti hallituksen kanssa {{share}} äänestyksistä",
+      "explainer": "Osuus äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet. Lasketut äänestykset: {{votes}}. Kun äänestyksiä on vähän, yksi äänestys voi muuttaa osuutta paljon."
+    },
+    "closeVotes": {
+      "title": "Tiukimmat äänestykset",
+      "pageTitle": "Tiukimmat äänestykset | Riksdagsmonitor",
+      "finding": "{{period}}: tiukin äänestys koski asiaa {{matter}}, ero {{margin}}",
+      "narrow": "Ero enintään {{margin}}",
+      "explainer": "Jaa- ja ei-äänten ero täysistunnossa kussakin äänestyksessä, pienin ensin. Äänestykset jaksolla: {{votes}}. Jokainen asia linkittää sitä käsittelevään artikkeliin tai äänestykseen sivustolla data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "Läsnäolo",
+      "pageTitle": "Läsnäolo | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} oli parhaiten läsnä, {{share}} äänestyksistä",
+      "explainer": "Osuus kunkin puolueen äänistä, joissa sen jäsenet olivat läsnä. Lasketut äänestykset: {{votes}}. Hae jäsentä alta.",
+      "lookupLabel": "Hae jäsentä",
+      "lookupButton": "Näytä läsnäolo",
+      "member": "{{name}} oli läsnä {{share}} äänestyksistä tällä jaksolla.",
+      "memberNone": "Ei kirjattuja äänestyksiä jäsenelle {{name}} tällä jaksolla.",
+      "memberUnknown": "Tällä nimellä ei löydy jäsentä. Valitse nimi luettelosta."
+    },
+    "committeeWorkload": {
+      "title": "Valiokuntien työmäärä",
+      "pageTitle": "Valiokuntien työmäärä | Riksdagsmonitor",
+      "finding": "{{period}}: {{committee}} sai eniten asioita ({{count}})",
+      "explainer": "Asiat, jotka kukin valiokunta sai, ja mietinnöt, jotka se antoi vuoden aikana. Saapuneet asiat: {{received}}. Annetut mietinnöt: {{reported}}."
     }
   }
 }

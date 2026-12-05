@@ -33,11 +33,24 @@ describe('parseBallotPartyRows', () => {
       noVotes: 160,
       partyYesVotes: 0,
       partyNoVotes: 100,
+      partyAbstainVotes: 0,
       partyAbsentVotes: 7,
       partyTotalVotes: 107,
     };
     expect(records[0]).toEqual(expected);
     expect(records.map(r => r.party)).toEqual(['S', 'M']);
+  });
+
+  it('carries each party\'s abstentions from party_abstain_votes (U4, AC3.3.2)', () => {
+    const base = {
+      embedded_id_party: 'C', committee_report: 'TU6', rm: '2024/25', title: 'Färdtjänst', ballot_id: 'B-7',
+      embedded_id_concern: 'SAKFRÅGAN', vote_date: '2025-02-26', yes_votes: 200, no_votes: 21,
+      party_total_votes: 24, party_yes_votes: 0, party_no_votes: 0, party_absent_votes: 5,
+    };
+    expect(parseBallotPartyRows([{ ...base, party_abstain_votes: 19 }]).records[0].partyAbstainVotes).toBe(19);
+    expect(parseBallotPartyRows([{ ...base, party_abstain_votes: 'many' }]).reasons).toEqual({ 'non-numeric': 1 });
+    // Older exports without the column count no abstentions rather than dropping the row.
+    expect(parseBallotPartyRows([base]).records[0].partyAbstainVotes).toBe(0);
   });
 
   it('skips and counts a missing ballot_id, non-numeric votes and an unparseable date', () => {

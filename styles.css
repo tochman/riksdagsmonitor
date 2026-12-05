@@ -1,4 +1,17 @@
 /* ==================================================
+   Direction A foundation (U2) — tokens, element defaults, page shells
+   and the shared page frame. Imported first; the frame uses only the
+   --rm-* tokens. The older token blocks below stay until U4 and U5 move
+   each page onto Direction A.
+   ================================================== */
+@import './styles/foundation/tokens.css';
+@import './styles/foundation/base.css';
+@import './styles/foundation/layout.css';
+@import './styles/foundation/frame.css';
+@import './styles/foundation/pages.css';
+@import './styles/foundation/dashboard.css';
+
+/* ==================================================
    Component and theme imports — loaded before all rules so that
    per-type custom-property overrides in article-types.css take effect
    at rule level, not via !important.
@@ -4399,24 +4412,26 @@ html[lang="zh"] {
   letter-spacing: 0.05em;
 }
 
+/* Badge text is mixed 30% towards the body text colour: on its own tinted
+   background the plain status colour falls below 4.5:1 (WCAG 2.1 AA, U5). */
 .status-badge.normal {
   background: rgba(0, 136, 56, 0.12);
-  color: var(--success-color);
+  color: color-mix(in srgb, var(--success-color) 70%, var(--text-color));
 }
 
 .status-badge.improving {
   background: rgba(0, 102, 204, 0.12);
-  color: var(--transparency-color);
+  color: color-mix(in srgb, var(--transparency-color) 70%, var(--text-color));
 }
 
 .status-badge.warning {
   background: rgba(179, 90, 0, 0.12);
-  color: var(--warning-color);
+  color: color-mix(in srgb, var(--warning-color) 70%, var(--text-color));
 }
 
 .status-badge.critical {
   background: rgba(220, 53, 69, 0.12);
-  color: var(--danger-color);
+  color: color-mix(in srgb, var(--danger-color) 70%, var(--text-color));
 }
 
 @media (max-width: 767px) {
@@ -4500,7 +4515,7 @@ html[lang="zh"] {
 
 .alert-banner.high {
   background: #fff3e0;
-  color: #e65100;
+  color: #a33a00; /* WCAG AA: about 6:1 on #fff3e0 (was #e65100 at about 3.5:1, U5) */
   border-color: #ff9800;
 }
 
@@ -4525,7 +4540,7 @@ html[lang="zh"] {
 .alert-details {
   font-size: var(--font-size-sm);
   font-weight: 400;
-  opacity: 0.9;
+  /* No dimming: the alert colour on its tint is already near 4.5:1 (U5). */
 }
 
 /* OS-level dark preference only applies when no explicit theme is set */
@@ -4829,14 +4844,15 @@ html[data-theme="dark"] .alert-banner.low {
   text-align: center;
 }
 
+/* Text mixed 30% towards the body text colour to keep 4.5:1 on the tint (U5). */
 .data-source-live {
-  color: var(--success-color);
+  color: color-mix(in srgb, var(--success-color) 70%, var(--text-color));
   border: 1px solid color-mix(in srgb, var(--success-color) 40%, transparent);
   background-color: color-mix(in srgb, var(--success-color) 10%, transparent);
 }
 
 .data-source-synthetic {
-  color: var(--warning-color);
+  color: color-mix(in srgb, var(--warning-color) 70%, var(--text-color));
   border: 1px solid color-mix(in srgb, var(--warning-color) 40%, transparent);
   background-color: color-mix(in srgb, var(--warning-color) 10%, transparent);
 }

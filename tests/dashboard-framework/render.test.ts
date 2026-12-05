@@ -1,0 +1,223 @@
+/**
+ * @file tests/dashboard-framework/render.test.ts
+ * @description The dashboard layout and states (U5, AC4.1.1, AC4.1.2, AC4.2.1,
+ * AC4.3.1, AC4.4.1, AC4.4.2, AC1.7.2): the section order, a period change that
+ * redraws the heading, figures, chart and table together, a table with every
+ * value, the free CSV download, the missing-data state, the load-failure state
+ * with Try again (no empty chart is drawn: the scope regression), `?period=`
+ * read and written, and a single period shown as text. Chart.js is a stub that
+ * records the configurations it is given.
+ *
+ * @author Hack23 AB
+ * @license Apache-2.0
+ */
+
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { renderDashboard, type RenderOptions } from '../../src/browser/dashboard-framework/render.js';
+import type { DashboardView, LoadResult, LoadedTables } from '../../src/browser/dashboard-framework/types.js';
+import type { ChartConfigLike } from '../../src/browser/dashboard-framework/chart.js';
+import { echoText } from './helpers.js';
+
+interface StubChart { config: ChartConfigLike; destroyed: boolean }
+const charts: StubChart[] = [];
+
+class ChartStub {
+  readonly record: StubChart;
+  constructor(_canvas: HTMLCanvasElement, config: ChartConfigLike) {
+    this.record = { config, destroyed: false };
+    charts.push(this.record);
+  }
+  destroy(): void {
+    this.record.destroyed = true;
+  }
+}
+
+/** Votes per party and year; 2025 has a header-only file's worth of rows (none). */
+const TABLES: LoadedTables = {
+  votes: [
+    { year: '2023', party: 'S', votes: '100' },
+    { year: '2023', party: 'M', votes: '80' },
+    { year: '2024', party: 'S', votes: '120' },
+    { year: '2024', party: 'M', votes: '90' },
+  ],
+};
+
+const view: DashboardView<LoadedTables> = {
+  id: 'test-view',
+  sources: { votes: { path: '/cia-data/voting/votes.csv' }, other: { path: '/cia-data/other.csv' } },
+  periods: () => [{ id: '2023', label: '2023' }, { id: '2024', label: '2024' }, { id: '2025', label: '2025' }],
+  defaultPeriod: () => '2024',
+  build: (data, period) => {
+    const rows = (data.votes ?? []).filter((r) => r.year === period);
+    if (rows.length === 0) return { empty: true };
+    const total = rows.reduce((sum, r) => sum + Number(r.votes), 0);
+    return {
+      finding: `S cast the most votes in ${period}`,
+      figures: [{ key: 'total', label: 'Votes cast', value: total, unit: 'count' }],
+      chart: {
+        type: 'bar',
+        labels: rows.map((r) => r.party!),
+        series: [{ label: 'Votes', data: rows.map((r) => Number(r.votes)) }],
+        unit: 'count',
+        labelHeading: 'Party',
+      },
+      explainer: `Based on ${rows.length} parties`,
+    };
+  },
+};
+
+let container: HTMLElement;
+let replaceState: ReturnType<typeof vi.fn<(data: unknown, unused: string, url: string) => void>>;
+
+function options(overrides: Partial<RenderOptions> = {}): RenderOptions {
+  return {
+    text: echoText,
+    lang: 'en',
+    load: async (): Promise<LoadResult> => ({ ok: true, tables: TABLES }),
+    location: { href: 'https://riksdagsmonitor.com/dashboards/parties.html', search: '' },
+    history: { replaceState },
+    ...overrides,
+  };
+}
+
+const part = (name: string): HTMLElement | null => container.querySelector(`[data-rm-part="${name}"]`);
+const heading = (): string => container.querySelector('h1')?.textContent ?? '';
+const tableText = (): string[][] =>
+  [...container.querySelectorAll('tbody tr')].map((tr) => [...tr.children].map((cell) => cell.textContent ?? ''));
+
+beforeEach(() => {
+  charts.length = 0;
+  vi.stubGlobal('Chart', ChartStub);
+  replaceState = vi.fn<(data: unknown, unused: string, url: string) => void>();
+  container = document.createElement('section');
+  document.body.append(container);
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.body.replaceChildren();
+});
+
+describe('renderDashboard', () => {
+  it('shows the finding, period control, figures, chart with "What this shows", table and download, in that order', async () => {
+    const handle = await renderDashboard(view, container, options());
+    expect(handle.ok).toBe(true);
+    const order = ['heading', 'period', 'figures', 'chart', 'explainer', 'table', 'download'];
+    const nodes = order.map((name) => part(name));
+    expect(nodes.every((n) => n !== null)).toBe(true);
+    for (let i = 1; i < nodes.length; i++) {
+      expect(nodes[i - 1]!.compareDocumentPosition(nodes[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    expect(container.querySelector('h1')?.textContent).toBe('S cast the most votes in 2024');
+    expect(part('explainer')?.tagName).toBe('ASIDE');
+    expect(part('explainer')?.textContent).toContain('dashboardFramework.explainerHeading');
+    const canvas = container.querySelector('figure canvas');
+    expect(canvas?.getAttribute('role')).toBe('img');
+    expect(canvas?.getAttribute('aria-label')).toBe('S cast the most votes in 2024');
+    expect(part('table')?.classList.contains('rm-table-scroll')).toBe(true);
+  });
+
+  it('gives each key figure its value and its change against the previous period', async () => {
+    await renderDashboard(view, container, options());
+    const figure = container.querySelector('.rm-dashboard-figure');
+    expect(figure?.querySelector('dt')?.textContent).toBe('Votes cast');
+    expect([...(figure?.querySelectorAll('dd') ?? [])].map((dd) => dd.textContent)).toEqual([
+      '210',
+      'dashboardFramework.change.value change=+30',
+    ]);
+  });
+
+  it('puts every chart value in the table', async () => {
+    await renderDashboard(view, container, options());
+    expect([...container.querySelectorAll('thead th')].map((th) => th.textContent)).toEqual(['Party', 'Votes']);
+    expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
+    expect(container.querySelector('tbody th')?.getAttribute('scope')).toBe('row');
+  });
+
+  it('redraws the heading, figures, chart and table together when the period changes, and writes ?period=', async () => {
+    await renderDashboard(view, container, options());
+    const select = container.querySelector<HTMLSelectElement>('select[data-testid="dashboard-period-select"]')!;
+    expect(select.value).toBe('2024');
+    select.value = '2023';
+    select.dispatchEvent(new Event('change'));
+    expect(heading()).toBe('S cast the most votes in 2023');
+    expect(container.querySelector('.rm-dashboard-figure dd')?.textContent).toBe('180');
+    expect(tableText()).toEqual([['S', '100'], ['M', '80']]);
+    expect(charts).toHaveLength(2);
+    expect(charts[0]?.destroyed).toBe(true);
+    expect(charts[1]?.config.data.datasets[0]?.data).toEqual([100, 80]);
+    expect(replaceState).toHaveBeenCalledWith(null, '', 'https://riksdagsmonitor.com/dashboards/parties.html?period=2023');
+  });
+
+  it('offers the CSV it loaded as a free download', async () => {
+    await renderDashboard(view, container, options());
+    const link = container.querySelector<HTMLAnchorElement>('a[data-testid="dashboard-download"]');
+    expect(link?.getAttribute('href')).toBe('/cia-data/voting/votes.csv');
+    expect(link?.getAttribute('download')).toBe('votes.csv');
+    expect(link?.textContent).toBe('dashboardFramework.download');
+  });
+
+  it('opens on the period in ?period=, and shows the descriptive title and a message for a period with no data', async () => {
+    const handle = await renderDashboard(view, container, options({
+      location: { href: 'https://riksdagsmonitor.com/dashboards/parties.html?period=2025', search: '?period=2025' },
+    }));
+    expect(handle.ok).toBe(true);
+    expect(heading()).toBe('dashboardViews.testView.title');
+    expect(part('status')?.textContent).toBe('dashboardFramework.noData');
+    expect(part('status')?.getAttribute('aria-live')).toBe('polite');
+    expect(container.querySelector('canvas')).toBeNull();
+    expect(container.querySelector('table')).toBeNull();
+    expect(part('figures')).toBeNull();
+    expect(container.querySelector('select')?.value).toBe('2025');
+    expect(part('download')).not.toBeNull();
+    expect(charts).toHaveLength(0);
+  });
+
+  it('draws no chart when the data fails to load, says so, and Try again loads it again', async () => {
+    const load = vi.fn<() => Promise<LoadResult>>()
+      .mockResolvedValueOnce({ ok: false, reason: 'Could not load /cia-data/voting/votes.csv', file: '/cia-data/voting/votes.csv' })
+      .mockResolvedValueOnce({ ok: true, tables: TABLES });
+    const onLoaded = vi.fn();
+    const handle = await renderDashboard(view, container, options({ load, onLoaded }));
+    expect(handle.ok).toBe(false);
+    expect(heading()).toBe('dashboardViews.testView.title');
+    expect(container.querySelector('canvas')).toBeNull();
+    expect(charts).toHaveLength(0);
+    expect(part('status')?.textContent).toBe('dashboardFramework.loadError');
+    expect(onLoaded).not.toHaveBeenCalled();
+
+    const retry = container.querySelector<HTMLButtonElement>('button[data-testid="dashboard-retry"]')!;
+    expect(retry.textContent).toBe('dashboardFramework.retry');
+    retry.click();
+    await vi.waitFor(() => expect(onLoaded).toHaveBeenCalledTimes(1));
+    expect(load).toHaveBeenCalledTimes(2);
+    expect(heading()).toBe('S cast the most votes in 2024');
+    expect(container.querySelector('canvas')).not.toBeNull();
+    expect(container.querySelector('button[data-testid="dashboard-retry"]')).toBeNull();
+  });
+
+  it('shows a single period as text under the same label, and keeps the table when Chart.js is missing', async () => {
+    vi.stubGlobal('Chart', undefined);
+    const single: DashboardView<LoadedTables> = { ...view, periods: () => [{ id: '2024', label: '2024' }] };
+    await renderDashboard(single, container, options());
+    expect(container.querySelector('select')).toBeNull();
+    expect(part('period')?.textContent).toContain('dashboardFramework.period.label');
+    expect(container.querySelector('[data-testid="dashboard-period-value"]')?.textContent).toBe('2024');
+    expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
+  });
+
+  it('gives a view with extra controls a place for them under the table', async () => {
+    const extra = vi.fn((host: HTMLElement) => host.append(document.createElement('form')));
+    const withExtra: DashboardView<LoadedTables> = {
+      ...view,
+      build: (data, period, context) => {
+        const result = view.build(data, period, context);
+        return result.empty ? result : { ...result, extra };
+      },
+    };
+    await renderDashboard(withExtra, container, options());
+    expect(extra).toHaveBeenCalledTimes(1);
+    expect(part('extra')?.querySelector('form')).not.toBeNull();
+  });
+});

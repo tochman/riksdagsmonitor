@@ -37,6 +37,8 @@ export interface BallotPartyRecord {
   noVotes: number;
   partyYesVotes: number;
   partyNoVotes: number;
+  /** The party's abstentions (`party_abstain_votes`); 0 when an older export lacks the column. */
+  partyAbstainVotes: number;
   partyAbsentVotes: number;
   partyTotalVotes: number;
 }
@@ -153,12 +155,23 @@ const BALLOT_NUMBER_KEYS = [
   'yes_votes', 'no_votes', 'party_yes_votes', 'party_no_votes', 'party_absent_votes', 'party_total_votes',
 ] as const;
 
+/**
+ * A count column that older exports may not have: a missing or empty value is 0, anything else must
+ * be a number (`null` means the row is malformed).
+ */
+function optionalCount(row: CsvRow, key: string): number | null {
+  const value = row[key];
+  if (value === null || value === undefined || (typeof value === 'string' && value.trim() === '')) return 0;
+  return num(row, key);
+}
+
 export function parseBallotPartyRows(rows: readonly CsvRow[]): ParseResult<BallotPartyRecord> {
   return parseRows(rows, (row): RowResult<BallotPartyRecord> => {
     const ballotId = text(row, 'ballot_id');
     if (!ballotId) return 'missing-id';
     const counts = nums(row, BALLOT_NUMBER_KEYS);
-    if (!counts) return 'non-numeric';
+    const partyAbstainVotes = optionalCount(row, 'party_abstain_votes');
+    if (!counts || partyAbstainVotes === null) return 'non-numeric';
     const voteDate = toIsoDate(text(row, 'vote_date'));
     if (!voteDate) return 'invalid-date';
     const party = text(row, 'embedded_id_party');
@@ -178,6 +191,7 @@ export function parseBallotPartyRows(rows: readonly CsvRow[]): ParseResult<Ballo
       noVotes,
       partyYesVotes,
       partyNoVotes,
+      partyAbstainVotes,
       partyAbsentVotes,
       partyTotalVotes,
     };

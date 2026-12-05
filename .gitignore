@@ -74,6 +74,9 @@ scripts/__pycache__/
 #current-*.png
 # Site search index (scripts/build-search-index.ts), rebuilt on every prebuild.
 /data/search-index.json
+# Self-hosted fonts copied from the pinned Fontsource packages by
+# scripts/copy-vendor-fonts.ts (prebuild / predev).
+/public/fonts/
 
 # Workflow lock files (runtime artifacts, not committed)
 news/metadata/locks/*.lock/

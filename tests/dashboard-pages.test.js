@@ -171,27 +171,31 @@ describe('Specialised dashboard pages — structural contract', () => {
       });
 
       // Regression guard: every dashboard page MUST carry the
-      // theme-toggle + back-to-top + mermaid bootstrap inject block
-      // that index.html ships. The toggle button is in the header on
-      // every page, but without /js/theme-toggle.js the click handler
-      // is never attached and dark/light mode switching is dead.
-      // Previously these pages only had the main entry script, so
-      // dark-mode switching silently failed.
-      it('ships /js/theme-toggle.js + /js/back-to-top.js + /js/lib/mermaid-init.mjs bootstrap', () => {
+      // back-to-top + mermaid bootstrap inject block that index.html
+      // ships. The old /js/theme-toggle.js is gone (U2): the frame's
+      // theme switch is wired by the bundled src/browser/frame module.
+      it('ships the /js/back-to-top.js + /js/lib/mermaid-init.mjs bootstrap, without the old theme toggle', () => {
         html ||= readPage(filename);
-        expect(html, `${filename} missing /js/theme-toggle.js bootstrap`).toContain('/js/theme-toggle.js');
+        expect(html, `${filename} still loads /js/theme-toggle.js`).not.toContain('/js/theme-toggle.js');
         expect(html, `${filename} missing /js/back-to-top.js bootstrap`).toContain('/js/back-to-top.js');
         expect(html, `${filename} missing /js/lib/mermaid-init.mjs bootstrap`).toContain('/js/lib/mermaid-init.mjs');
         // The bootstrap must be the documented imperative-inject IIFE
         // (so Vite's HTML transformer does not try to bundle the
         // referenced modules). Anchor on the IIFE entry-point and the
-        // three inject() calls in that order.
+        // two inject() calls in that order.
         expect(html, `${filename} bootstrap is missing the inject() IIFE wrapper`).toMatch(
           /function inject\(src,\s*isModule\)/,
         );
         expect(html, `${filename} bootstrap inject() calls missing/reordered`).toMatch(
-          /(?:if \(document\.querySelector\((["'])pre\.mermaid\1\)\) )?inject\((["'])\/js\/lib\/mermaid-init\.mjs\2,\s*true\);\s*inject\((["'])\/js\/back-to-top\.js\3,\s*true\);\s*inject\((["'])\/js\/theme-toggle\.js\4,\s*false\);/s,
+          /(?:if \(document\.querySelector\((["'])pre\.mermaid\1\)\) )?inject\((["'])\/js\/lib\/mermaid-init\.mjs\2,\s*true\);\s*inject\((["'])\/js\/back-to-top\.js\3,\s*true\);/s,
         );
+      });
+
+      it('carries the Direction A frame with the theme switch', () => {
+        html ||= readPage(filename);
+        expect(html, `${filename} missing the frame header`).toContain('data-rm-frame="header"');
+        expect(html, `${filename} missing the theme switch`).toContain('data-rm-theme-switch');
+        expect(html, `${filename} missing the frame footer`).toContain('data-rm-frame="footer"');
       });
     });
   });
@@ -267,30 +271,165 @@ describe('W5 — EN dashboard pages preserve their English topic seed (no over-c
   });
 });
 
-describe('index.html hub — political-intelligence-dashboards section', () => {
-  describe.each(LANGUAGES)('$hreflang variant', ({ suffix }) => {
-    const filename = suffix === '' ? 'index.html' : `index${suffix}.html`;
-    let html;
+// U4: the homepage no longer holds the dashboard list; the dashboard hub does.
+describe('dashboard/index.html hub — specialised dashboards section', () => {
+  let html;
 
-    it('hub section exists', () => {
-      html = readPage(filename);
-      expect(html).toContain('id="political-intelligence-dashboards"');
-    });
+  it('hub section exists', () => {
+    html = readPage('dashboard/index.html');
+    expect(html).toContain('id="rm-specialised-dashboards"');
+  });
 
-    it('hub links to every dashboard in the matching language', () => {
-      html ||= readPage(filename);
-      // Extract just the hub section to scope the assertion
-      const hubMatch = html.match(/id="political-intelligence-dashboards"[\s\S]*?<\/section>/);
-      expect(hubMatch, 'hub section markup missing').toBeTruthy();
-      const hub = hubMatch[0];
+  it('hub links to every dashboard', () => {
+    html ||= readPage('dashboard/index.html');
+    // Extract just the hub section to scope the assertion
+    const hubMatch = html.match(/id="rm-specialised-dashboards"[\s\S]*?<\/section>/);
+    expect(hubMatch, 'hub section markup missing').toBeTruthy();
+    const hub = hubMatch[0];
 
-      for (const { slug } of DASHBOARDS) {
-        const expectedHref =
-          suffix === '' ? `dashboards/${slug}.html` : `dashboards/${slug}${suffix}.html`;
-        expect(hub, `hub missing link to ${expectedHref}`).toContain(`href="${expectedHref}"`);
-        expect(hub).toContain(`data-rm-dashboard-slug="${slug}"`);
+    for (const { slug } of DASHBOARDS) {
+      const expectedHref = `../dashboards/${slug}.html`;
+      expect(hub, `hub missing link to ${expectedHref}`).toContain(`href="${expectedHref}"`);
+      expect(hub).toContain(`data-rm-dashboard-slug="${slug}"`);
+    }
+  });
+});
+
+// U5: the four new views on the shared dashboard framework (US5.1–US5.4).
+// Each page has the frame, a dashboard main column, the framework section the
+// view renders into, and nothing that asks the reader to sign in (AC5.4.2,
+// AC8.9.1). The hub and the site lists link every one of them.
+const NEW_VIEWS = [
+  { slug: 'government-alignment', id: 'government-alignment-dashboard' },
+  { slug: 'close-votes', id: 'close-votes-dashboard' },
+  { slug: 'attendance', id: 'attendance-dashboard' },
+  { slug: 'committee-workload', id: 'committee-workload-dashboard' },
+];
+
+describe('U5 new view pages', () => {
+  describe.each(NEW_VIEWS)('$slug', ({ slug, id }) => {
+    const filename = `dashboards/${slug}.html`;
+    const read = () => readPage(filename);
+
+    it('exists with the language head script, canonical and the 14 ?lang= alternates', () => {
+      expect(existsSync(resolve(ROOT, filename)), `Missing: ${filename}`).toBe(true);
+      const html = read();
+      expect(html).toMatch(/<html\s+lang="en"\s+dir="ltr"/);
+      expect(html).toContain('<script data-rm-i18n-head>');
+      const base = `https://riksdagsmonitor.com/dashboards/${slug}.html`;
+      expect(html).toContain(`<link rel="canonical" href="${base}">`);
+      for (const [code, tag] of UI_LANGUAGES) {
+        const href = code === 'en' ? base : `${base}?lang=${code}`;
+        expect(html).toContain(`<link rel="alternate" hreflang="${tag}" href="${href}">`);
       }
     });
+
+    it('carries the Direction A frame', () => {
+      const html = read();
+      expect(html).toContain('data-rm-frame="header"');
+      expect(html).toContain('data-rm-theme-switch');
+      expect(html).toContain('data-rm-frame="footer"');
+      expect(html).toContain('data-i18n="frame.menu.dashboards"');
+    });
+
+    it('has a dashboard main column holding the framework section the view renders into', () => {
+      const html = read();
+      expect(html).toMatch(/<main id="main-content" class="rm-page rm-page--dashboard"/);
+      expect(html).toMatch(new RegExp(`<section id="${id}" class="rm-dashboard" data-rm-dashboard="${slug}"`));
+      expect(html).toContain(`data-i18n="dashboardViews.${slug.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())}.title"`);
+      expect(html).toContain('<script type="module" src="/src/browser/main.ts"></script>');
+    });
+
+    it('asks for no sign-in and carries no paywall', () => {
+      const html = read();
+      const main = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+      expect(main).not.toMatch(/sign.?in|log.?in|subscribe|paywall|data-rm-members-only/i);
+    });
+  });
+
+  it('the hub links every new view', () => {
+    const html = readPage('dashboard/index.html');
+    const hub = html.match(/id="rm-specialised-dashboards"[\s\S]*?<\/section>/)?.[0] ?? '';
+    for (const { slug } of NEW_VIEWS) {
+      expect(hub, `hub missing ${slug}`).toContain(`href="../dashboards/${slug}.html"`);
+      expect(hub).toContain(`data-rm-dashboard-slug="${slug}"`);
+    }
+  });
+
+  it('the sitemap, the page lists and the lazy loader register every new view', () => {
+    const sitemap = readPage('scripts/sitemap-xml/render/sitemap.ts');
+    const staticPages = readPage('scripts/i18n-static-pages.ts');
+    const chrome = readPage('scripts/normalize-static-html-chrome/constants.ts');
+    const main = readPage('src/browser/main.ts');
+    for (const { slug, id } of NEW_VIEWS) {
+      expect(sitemap, `sitemap.ts missing ${slug}`).toContain(`'${slug}'`);
+      expect(staticPages, `i18n-static-pages.ts missing ${slug}`).toContain(`'${slug}'`);
+      expect(chrome, `normalize-static-html-chrome missing ${slug}`).toContain(`'${slug}'`);
+      expect(main, `LAZY_DASHBOARDS missing ${id}`).toContain(`containerId: '${id}'`);
+    }
+  });
+});
+
+// U5: the hub, the nine dashboards and the politician dashboard on the
+// framework. The framework section comes first in a dashboard main column,
+// before the page's other charts (AC4.1.1).
+const FRAMEWORK_PAGES = [
+  { file: 'dashboard/index.html', view: 'hub' },
+  { file: 'politician-dashboard.html', view: 'politician' },
+  ...DASHBOARDS.map(({ slug }) => ({ file: `dashboards/${slug}.html`, view: slug })),
+];
+
+describe('U5 existing dashboards on the framework', () => {
+  describe.each(FRAMEWORK_PAGES)('$file', ({ file, view }) => {
+    it('has a dashboard main column', () => {
+      expect(readPage(file)).toMatch(/<main\b[^>]*class="[^"]*\brm-page rm-page--dashboard\b/);
+    });
+
+    it('opens the main column with the framework section, before any other chart', () => {
+      const html = readPage(file);
+      const main = html.slice(html.search(/<main\b/), html.indexOf('</main>'));
+      const section = main.search(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"`));
+      expect(section, `framework section for ${view}`).toBeGreaterThan(-1);
+      const firstChart = main.search(/<canvas\b|class="chart-card"|<svg\b/);
+      if (firstChart > -1) expect(section).toBeLessThan(firstChart);
+    });
+
+    it('has the page\'s finding as its only h1', () => {
+      const html = readPage(file);
+      const h1s = html.match(/<h1\b/g) ?? [];
+      expect(h1s).toHaveLength(1);
+      const main = html.slice(html.search(/<main\b/), html.indexOf('</main>'));
+      expect(main).toMatch(/<h1\b/);
+    });
+  });
+});
+
+// D3 charts whose nodes, bars or cells are focusable are groups, not images:
+// an image may not hold interactive controls (WCAG 2.1 4.1.2, axe
+// nested-interactive), found by the U5 whole-page axe check.
+describe('U5 interactive D3 containers are groups', () => {
+  const containers = [
+    ['dashboards/coalitions.html', 'coalitionNetwork'],
+    ['dashboards/committees.html', 'committeeNetwork'],
+    ['dashboards/committees.html', 'productivityMatrix'],
+    ['dashboards/ministers.html', 'ministryRiskHeatMap'],
+    ['dashboards/risk.html', 'riskHeatMap'],
+  ];
+  it.each(containers)('%s #%s has role="group"', (file, id) => {
+    expect(readPage(file)).toMatch(new RegExp(`<div id="${id}" role="group" aria-label="`));
+  });
+});
+
+// The static framework section is a placeholder until the view has loaded,
+// so it starts busy; the framework clears aria-busy when it has drawn the
+// view or its error (AC1.7.2, and what the Cypress specs wait for).
+describe('U5 framework sections start busy', () => {
+  const pages = [
+    ...FRAMEWORK_PAGES,
+    ...NEW_VIEWS.map(({ slug }) => ({ file: `dashboards/${slug}.html`, view: slug })),
+  ];
+  it.each(pages)('$file marks its framework section aria-busy="true"', ({ file, view }) => {
+    expect(readPage(file)).toMatch(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"[^>]*aria-busy="true"`));
   });
 });
 

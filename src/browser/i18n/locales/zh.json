@@ -196,7 +196,10 @@
       "sort": "排序：",
       "newest": "最新优先",
       "oldest": "最旧优先",
-      "titleSort": "标题"
+      "titleSort": "标题",
+      "kind": "类型",
+      "more": "更多筛选",
+      "label": "筛选"
     },
     "noResults": "没有与过滤器匹配的文章",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "显示英文文章",
       "showSwedish": "显示瑞典文文章"
     },
-    "availableIn": "可用语言"
+    "availableIn": "可用语言",
+    "clearSearch": "清除搜索",
+    "articleLanguageNote": {
+      "en": "本文为英文。",
+      "sv": "本文为瑞典文。"
+    }
   },
   "home": {
-    "skip_to_main_content": "跳转到主要内容",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">瑞典选举情报平台 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "实时议会监控 · 联盟预测 · 45 条风险规则 · 50+ 年数据",
-    "election_in_13_september_2026": "距离选举: <span id=\"countdown\">2026 年 9 月 13 日（9 月第二个星期日）</span>",
-    "t_13_september_2026_second_sunday": "2026 年 9 月 13 日（9 月第二个星期日）",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> 监控的政治人物",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> 议会投票",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> 已处理文件",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> 政府法案",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> 委员会决定",
+    "page_title": "Riksdagsmonitor | 2026年瑞典大选情报平台 | 议会监测",
     "attr": {
       "aria_label_news": "新闻",
       "aria_label_news_coverage_types": "新闻报道类型",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "返回顶部",
       "title_back_to_top": "返回顶部"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> AI驱动的政治新闻",
-    "ai_generated_political_intelligence_coverage": "以AI生成的政治情报报道瑞典议会，由AI代理每日使用公民情报局OSINT数据生成。自动分析政府法案、委员会报告、反对党动议、议会质询和晚间深度分析——以14种语言发布。",
-    "committee_reports": "📋 委员会报告",
-    "government_propositions": "📜 政府法案",
-    "opposition_motions": "✊ 反对党动议",
-    "parliamentary_questions": "❓ 议会质询",
-    "evening_analysis": "🌙 晚间分析",
-    "t_14_languages": "🌍 14种语言",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>阅读新闻</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> 情报仪表板",
-    "explore_interactive_visualizations_powered_by": "探索公民情报局的交互式可视化 — 2026年选举预测、政党表现分析、针对349名议员的45条规则风险评估、联盟稳定性和委员会网络分析。",
-    "election_2026_predictions": "🗳️ 2026年选举预测",
-    "party_performance": "📈 政党表现",
-    "risk_assessment": "⚠️ 风险评估",
-    "coalition_analysis": "🤝 联盟分析",
-    "committee_networks": "🏛️ 委员会网络",
-    "mp_rankings": "👥 议员排名",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>打开仪表板</span>",
-    "current_coalition_tido_agreement": "当前联盟：Tidö协议",
-    "formation_october_2022_status_active": "组建时间: 2022年10月 | 状态: 进行中 | 多数席位: 176席（共349席）",
-    "coalition_stability_assessment": "联盟稳定性评估",
-    "majority_margin_1_seat_narrow": "<strong>多数席位优势:</strong> 1席（较窄）",
-    "cia_risk_assessment_12_major": "<strong>CIA 风险评估:</strong> 最近90天检测到12个重大告警和5个严重告警",
-    "fragility_indicators_ideological_tensions_between": "<strong>脆弱性指标:</strong> SD 与 L 之间存在意识形态紧张关系，易受倒戈影响",
-    "stability_score_moderate_risk_72": "<strong>稳定性评分:</strong> 中等风险（72%）",
-    "political_intelligence_dashboards": "📊 政治情报仪表板",
-    "nine_specialised_dashboards_covering_election": "九个专业仪表板，涵盖选举周期、政党表现、委员会、联盟、季节性模式、选前监控、异常检测、部长和风险 — 基于 Citizen Intelligence Agency OSINT 数据和瑞典国会开放数据 API 构建。",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/parties_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/committees_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/coalitions_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/seasonal-patterns_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/pre-election_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/anomaly-detection_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/ministers_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a> <a href=\"dashboards/risk_zh.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">打开仪表板 →</span></span></a>",
-    "comprehensive_intelligence_platform": "综合情报平台",
-    "cia_delivers_systematic_political_transparency": "CIA 通过覆盖 4 个领域的 45 条风险规则和 5 类分析框架，系统性提升政治透明度。",
-    "real_time_monitoring": "🔍 实时监测",
-    "coalition_prediction": "📊 联盟预测",
-    "t_4_election_scenarios_modeled": "建模 4 种选举情景",
-    "historical_pattern_analysis_1971_2024": "历史模式分析（1971-2024）",
-    "party_discipline_tracking": "党纪跟踪",
-    "defection_probability_estimation": "倒戈概率估计",
-    "government_formation_simulation": "政府组建模拟",
-    "fact_checking_infrastructure": "✅ 事实核查基础设施",
-    "politician_claims_vs_voting_records": "政治人物言论与投票记录交叉核验",
-    "party_platform_consistency_analysis": "党平台一致性分析",
-    "campaign_promise_tracking": "竞选承诺追踪",
-    "real_time_debate_verification": "实时辩论核验",
-    "historical_accountability_metrics": "历史问责指标",
-    "t_45_behavioral_risk_rules_active": "45 条行为风险规则已启用",
-    "minor_major_critical_severity_levels": "轻微/重大/严重三级严重度",
-    "automated_alert_system": "自动化告警系统",
-    "trend_analysis_for_context": "趋势分析提供上下文",
-    "transparent_methodology": "方法论透明可追溯",
-    "t_45_risk_rules_across_4": "4 个领域的 45 条风险规则",
-    "politician_level_20_rules_attendance": "<strong>政治人物层级（20 条规则）：</strong> 出勤、投票一致性、角色冲突、生产力",
-    "party_level_12_rules_coalition": "<strong>党级（12 条规则）：</strong> 联盟纪律、意识形态漂移、内部冲突",
-    "committee_level_8_rules_legislative": "<strong>委员会层级（8 条规则）：</strong> 立法生产力、党派僵局、专家证词",
-    "ministry_level_5_rules_budget": "<strong>部委层级（5 条规则）：</strong> 预算超支、政策失误、问责缺失",
-    "t_5_analytical_frameworks": "5 大分析框架",
-    "temporal_analysis_trend_detection_across": "<strong>时间分析：</strong> 跨时段趋势识别",
-    "comparative_analysis_cross_party_mp": "<strong>比较分析：</strong> 跨党派/议员基准对比",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>模式识别：</strong> 行为异常检测",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>预测智能：</strong> 选举结果预测、联盟建模",
-    "network_analysis_influence_mapping_collaboration": "<strong>网络分析：</strong> 影响力映射与协作模式",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agency 数据产品",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor 由<a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a>— 一个开源 OSINT 平台，可将瑞典议会数据处理成可操作的情报产品。",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> 风险评估报告",
-    "t_45_risk_rules_across_4_2": "基于 4 个领域的 45 条风险规则，实时分析政治人物行为、政党纪律、委员会效能和部委问责。",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> 季节性活动分析",
-    "z_score_anomaly_detection_identifies": "通过 Z 分数异常检测识别各季度异常议会活动模式，历史基线覆盖 2002 年至今。",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> 选举周期情报",
-    "performance_tracking_across_9_election": "覆盖 9 个以上选举周期（1994–2034）的绩效追踪，并提供预测性风险预报、政党分层分析与联盟概率建模。",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> 开放数据整合",
-    "all_intelligence_products_are_derived": "所有情报产品均来自官方开放数据源。可视化内容通过夜间数据管道自动更新，并采用 24 小时缓存。",
-    "all_data_products_available_through": "所有数据产品均可通过公民情报局平台获取，并通过瑞典议会开放数据 API 进行实时更新。",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> 数据来源与整合",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor 整合了多个瑞典和国际权威数据源：",
-    "swedish_parliament_riksdagen": "瑞典议会 (Riksdagen)",
-    "official_parliamentary_data_including_votes": "官方议会数据，包括投票、文档、委员会工作与议员信息。",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "瑞典选举局",
-    "historical_election_results_voter_turnout": "提供历次全国选举结果、投票率与选举统计数据。",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "财政管理局（ESV）",
-    "government_budget_data_public_spending": "提供政府预算数据、公共支出分析与财政问责报告。",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "世界银行开放数据",
-    "country_level_economic_and_development": "提供国家级经济与发展指标，用于国际比较分析。",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI 驱动的新闻情报生产",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitor 的代理式新闻生成流水线，是全球首个专注议会监测的全自动 AI 政治情报新闻室。依托通过 GitHub Copilot Coding Agent 调用的 Claude Opus，我们的 10 条专业工作流（9 条定时任务 + 1 条按需触发）可以自主生成深度政治分析——不是浅层摘要，而是包含来源核查、多党派视角平衡，并遵循 GDPR 的 OSINT 方法论的结构化情报产品。",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> 政治情报",
-    "deep_dive_analysis_of_swedish": "深入分析瑞典议会动态、政党策略和立法趋势。",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> 导航政党动态",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> 跟踪立法提案",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> 监控风险指标",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> 调查投票模式",
-    "explore_intelligence_products": "探索情报产品 →",
-    "page_title": "Riksdagsmonitor | 2026年瑞典大选情报平台 | 议会监测"
+    "hero": {
+      "title": "瑞典议会本周做出了哪些决定",
+      "lead": "用浅显的语言解释瑞典议会的表决、辩论和决定，并附上背后的数据。"
+    },
+    "seats": {
+      "summary": "瑞典议会的349个席位（按政党）：",
+      "caption": "各党席位",
+      "vacant": "空缺",
+      "independent": "无党派"
+    },
+    "thisWeek": {
+      "title": "本周议会全体会议",
+      "quiet": "本周全体会议没有做出决定。以下是最近的决定。",
+      "none": "目前还没有关于决定的文章。",
+      "allNews": "全部新闻"
+    },
+    "search": {
+      "title": "查证记录",
+      "label": "搜索表决、议员和文件",
+      "button": "搜索",
+      "noMatch": "没有找到匹配的结果。请改用数据面板或开放数据。",
+      "unavailable": "搜索暂时无法使用。请改用数据面板或开放数据。",
+      "kinds": {
+        "member": "议员",
+        "vote": "表决",
+        "document": "文件"
+      },
+      "votes": "每一次表决，按政党和议员",
+      "votesLink": "表决",
+      "dashboards": "政党和委员会数据面板",
+      "dashboardsLink": "数据面板",
+      "download": "下载 CSV 格式的数据",
+      "downloadLink": "开放数据"
+    },
+    "steps": {
+      "title": "法案如何成为法律",
+      "lead": "每项决定都要经过四个步骤。每一步都链接到一节附有讨论问题的简短课程。",
+      "bill": {
+        "title": "法案或动议",
+        "text": "政府提出法案，议员以动议回应。"
+      },
+      "committee": {
+        "title": "委员会",
+        "text": "15个委员会之一审查后撰写报告。"
+      },
+      "debate": {
+        "title": "辩论",
+        "text": "议员在全体会议上辩论报告。"
+      },
+      "vote": {
+        "title": "表决",
+        "text": "全部349名议员都可以投票，由多数决定。"
+      }
+    },
+    "subscribe": {
+      "title": "每周更深入的分析",
+      "text": "订阅者每周收到简报、议员投票记录和委员会预测。可随时取消。",
+      "button": "开始订阅",
+      "price": "每月9欧元"
+    },
+    "parties": {
+      "V": "左翼党",
+      "S": "社会民主党",
+      "MP": "环境党",
+      "C": "中间党",
+      "L": "自由党",
+      "KD": "基督教民主党",
+      "M": "温和党",
+      "SD": "瑞典民主党"
+    }
   },
   "politicians": {
     "skip_to_main_content": "跳转到主要内容",
@@ -757,6 +732,235 @@
     "language": {
       "label": "语言",
       "select": "选择语言"
+    }
+  },
+  "frame": {
+    "skipLink": "跳到正文",
+    "menuLabel": "主菜单",
+    "menu": {
+      "news": "新闻",
+      "dashboards": "数据看板",
+      "learn": "学习",
+      "members": "会员专区"
+    },
+    "theme": {
+      "label": "深色主题",
+      "on": "深色主题已开启",
+      "off": "深色主题已关闭"
+    },
+    "subscribe": "订阅",
+    "account": "你的账户",
+    "footer": {
+      "label": "网站信息",
+      "about": "关于",
+      "openData": "开放数据",
+      "privacy": "隐私",
+      "accessibility": "无障碍",
+      "sitemap": "网站地图",
+      "sourceCode": "源代码",
+      "credit": "Riksdagsmonitor 是开源项目。数据来自瑞典议会（Riksdag）和 Citizen Intelligence Agency。"
+    }
+  },
+  "learn": {
+    "title": "学习",
+    "lead": "五节简短课程，介绍瑞典议会如何运作。每节课都围绕一次真实表决展开，并附有讨论问题。",
+    "empty": {
+      "title": "课程提供英文和瑞典文版本",
+      "body": "课程以英文和瑞典文写成。请选择其中一种语言阅读。",
+      "showEnglish": "英文课程",
+      "showSwedish": "瑞典文课程"
+    }
+  },
+  "openData": {
+    "title": "开放数据",
+    "lead": "本网站背后的所有数据表，均以 CSV 文件提供，可用任何电子表格软件打开。",
+    "file": "文件",
+    "size": "大小",
+    "download": "下载",
+    "source": "数据来自瑞典议会的开放数据，由开源项目 Citizen Intelligence Agency 整理成表。",
+    "riksdagen": "瑞典议会自己的开放数据"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "最新数据",
+      "label": "期间",
+      "session": "会期 {{session}}",
+      "term": "任期 {{term}}",
+      "all": "全部数据"
+    },
+    "change": {
+      "points": "比上一期间 {{change}} 个百分点",
+      "value": "比上一期间 {{change}}",
+      "same": "与上一期间相同",
+      "none": "没有可比较的上一期间"
+    },
+    "figure": {
+      "seats": "议会席位",
+      "parties": "拥有席位的政党",
+      "votesCast": "记录的投票",
+      "documents": "文件",
+      "committees": "委员会",
+      "pairs": "比较的政党组合",
+      "votesHeld": "举行的表决",
+      "perYear": "每年表决数",
+      "unusualQuarters": "异常季度",
+      "criticalQuarters": "非常异常的季度",
+      "bills": "政府法案",
+      "members": "统计的议员",
+      "highest": "最高：{{name}}",
+      "lowest": "最低：{{name}}",
+      "votesCounted": "计入的表决",
+      "votes": "期间内的表决",
+      "smallestMargin": "最小差距"
+    },
+    "labels": {
+      "score": "分数",
+      "term": "任期",
+      "approval": "批准率",
+      "severity": "异常程度",
+      "member": "议员",
+      "rule": "规则",
+      "noParty": "无党派",
+      "seats": "席位",
+      "votesCast": "记录的投票",
+      "documents": "文件",
+      "votedAlike": "投票相同的比例",
+      "pair": "政党组合",
+      "sharedVotes": "两党都参与的表决",
+      "votesHeld": "举行的表决",
+      "quarter": "第{{quarter}}季度",
+      "quarterHeading": "季度",
+      "kind": "类型",
+      "bills": "政府法案",
+      "riskScore": "平均风险分数",
+      "riskLevel": "风险等级",
+      "ministry": "部委",
+      "category": "类别",
+      "party": "政党",
+      "shareWithGovernment": "与政府一致的投票比例",
+      "votesWithGovernment": "与政府一致的投票",
+      "votesCounted": "计入的表决",
+      "matter": "事项",
+      "date": "日期",
+      "yes": "赞成",
+      "no": "反对",
+      "margin": "差距",
+      "attendance": "出席",
+      "received": "收到的事项",
+      "reported": "提交的报告",
+      "committee": "委员会",
+      "year": "年份",
+      "value": "数值"
+    },
+    "explainerHeading": "这显示了什么",
+    "download": "下载数据 (CSV)",
+    "noData": "此期间没有数据。",
+    "loadError": "无法加载数据。请重试。",
+    "retry": "重试",
+    "loading": "正在加载数据…",
+    "moreCharts": "更多图表",
+    "showValues": "显示数值"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "议会席位",
+      "finding": "席位最多的是{{party}}：{{total}}席中的{{seats}}席",
+      "explainer": "各党议员目前在瑞典议会拥有的席位。统计的席位：{{total}}。"
+    },
+    "parties": {
+      "title": "各党记录的投票",
+      "finding": "{{period}}：记录投票最多的是{{party}}的议员（{{count}}）",
+      "explainer": "各党一年内记录的投票：赞成、反对、弃权和缺席。较大的政党投票更多。记录的投票：{{total}}。"
+    },
+    "committees": {
+      "title": "各委员会的文件",
+      "finding": "{{period}}：处理文件最多的是{{committee}}（{{count}}）",
+      "explainer": "各委员会一年内处理的文件。统计的文件：{{total}}。"
+    },
+    "coalitions": {
+      "title": "政党投票相同的频率",
+      "finding": "投票相同最频繁的是{{pair}}：在两党都参与的表决中占{{share}}",
+      "explainer": "每对政党在两党都参与的表决中投票相同的比例。无党派议员不计入。比较的组合：{{pairs}}。"
+    },
+    "electionCycle": {
+      "title": "每届任期各年的表决",
+      "finding": "{{period}}：表决最多的年份是{{year}}年（{{count}}）",
+      "explainer": "任期内每年举行的表决。一年计入它开始时所在的任期。统计的年份：{{years}}。"
+    },
+    "seasonalPatterns": {
+      "title": "每季度的表决",
+      "finding": "{{period}}：最忙的季度是{{quarter}}（{{count}}次表决）",
+      "explainer": "一年中每个季度举行的表决。统计的表决：{{total}}。"
+    },
+    "preElection": {
+      "title": "选举前每年的最后一个季度",
+      "finding": "{{year}}年最后一个季度的表决：{{count}}",
+      "explainer": "选举前每年10月至12月的季度，与前一年比较。统计的年份：{{years}}。"
+    },
+    "anomalyDetection": {
+      "title": "异常季度",
+      "finding": "最常见的类型：{{type}}（{{total}}个异常季度中的{{count}}个）",
+      "explainer": "表决、出席或文件与该时期正常水平相差很大的季度。异常季度：{{total}}。",
+      "types": {
+        "attendance": "出席异常",
+        "votes": "表决数量异常",
+        "document": "文件数量异常",
+        "votesAndAttendance": "表决和出席异常"
+      }
+    },
+    "ministers": {
+      "title": "各部的产出",
+      "finding": "{{period}}：产出文件最多的是{{ministry}}（{{count}}）",
+      "findingOne": "{{period}}：{{ministry}}产出了{{count}}份文件",
+      "explainer": "一年中每个季度产出的文件和政府法案。数据中的部门：{{ministries}}。"
+    },
+    "risk": {
+      "title": "各党的平均风险分数",
+      "finding": "平均风险分数最高的是{{party}}的议员：{{score}}",
+      "explainer": "各党议员的平均风险分数，按议员人数加权。无党派议员不计入。统计的议员：{{members}}。"
+    },
+    "politician": {
+      "title": "各风险等级的议员",
+      "finding": "大多数议员的风险等级：{{level}}（{{total}}人中的{{count}}人）",
+      "explainer": "风险等级为低、中、高的议员人数。统计的议员：{{total}}。",
+      "levels": {
+        "low": "低",
+        "medium": "中",
+        "high": "高"
+      }
+    },
+    "related": "更多仪表板",
+    "allDashboards": "全部仪表板",
+    "newViews": "表决、出席与委员会",
+    "governmentAlignment": {
+      "title": "与政府一致的投票",
+      "pageTitle": "与政府一致的投票 | Riksdagsmonitor",
+      "finding": "{{period}}：{{party}} 在 {{share}} 的表决中与政府投票一致",
+      "explainer": "各政党与执政党投票一致的表决比例。计入的表决：{{votes}}。表决较少时，一次表决就可能使比例大幅变化。"
+    },
+    "closeVotes": {
+      "title": "最接近的表决",
+      "pageTitle": "最接近的表决 | Riksdagsmonitor",
+      "finding": "{{period}}：最接近的表决是关于 {{matter}}，差距为 {{margin}}",
+      "narrow": "差距不超过 {{margin}}",
+      "explainer": "每次表决中议会全体会议赞成与反对的差距，从小到大排列。期间内的表决：{{votes}}。每个事项都链接到相关文章，或 data.riksdagen.se 上的表决。"
+    },
+    "attendance": {
+      "title": "出席",
+      "pageTitle": "出席 | Riksdagsmonitor",
+      "finding": "{{period}}：{{party}} 出席率最高，出席了 {{share}} 的表决",
+      "explainer": "各政党投票中议员出席的比例。计入的表决：{{votes}}。可在下方查找议员。",
+      "lookupLabel": "查找议员",
+      "lookupButton": "显示出席情况",
+      "member": "{{name}} 在此期间出席了 {{share}} 的表决。",
+      "memberNone": "此期间没有 {{name}} 的表决记录。",
+      "memberUnknown": "没有该姓名的议员。请从列表中选择姓名。"
+    },
+    "committeeWorkload": {
+      "title": "委员会工作量",
+      "pageTitle": "委员会工作量 | Riksdagsmonitor",
+      "finding": "{{period}}：{{committee}} 收到的事项最多（{{count}}）",
+      "explainer": "各委员会当年收到的事项和提交的报告。收到的事项：{{received}}。提交的报告：{{reported}}。"
     }
   }
 }

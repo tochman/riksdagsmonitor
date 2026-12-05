@@ -1,0 +1,10 @@
+embedded_id_party,committee_report,rm,title,ballot_id,embedded_id_concern,vote_date,total_votes,yes_votes,no_votes,abstain_votes,absent_votes,party_total_votes,party_yes_votes,party_no_votes,party_abstain_votes,party_absent_votes
+S,KU12,2023/24,Valfrågor,A-2024,SAKFRÅGAN,2024-05-15,349,241,62,19,27,106,93,0,0,13
+SD,KU12,2023/24,Valfrågor,A-2024,SAKFRÅGAN,2024-05-15,349,241,62,19,27,72,0,61,0,11
+M,KU12,2023/24,Valfrågor,A-2024,SAKFRÅGAN,2024-05-15,349,241,62,19,27,68,60,0,0,8
+C,KU12,2023/24,Valfrågor,A-2024,SAKFRÅGAN,2024-05-15,349,241,62,19,27,24,0,0,19,5
+S,FiU20,2018/19,Statens budget,B-2019,SAKFRÅGAN,2019-03-20,349,180,150,0,19,100,90,0,0,10
+M,FiU20,2018/19,Statens budget,B-2019,SAKFRÅGAN,2019-03-20,349,180,150,0,19,70,0,62,0,8
+S,TU6,2024/25,Färdtjänst,C-2025,SAKFRÅGAN,2025-02-26,349,200,21,79,49,106,93,0,0,13
+SD,TU6,2024/25,Färdtjänst,C-2025,SAKFRÅGAN,2025-02-26,349,200,21,79,49,72,0,0,63,9
+V,TU6,2024/25,Färdtjänst,C-2025,SAKFRÅGAN,2025-02-26,349,200,21,79,49,24,19,0,0,5

@@ -1,0 +1,290 @@
+{
+  "language": "en",
+  "lessons": [
+    {
+      "number": 1,
+      "slug": "who-the-349-members-are",
+      "title": "Who the 349 members are",
+      "summary": "How Sweden elects its parliament, and who sits in it today.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "The Riksdag is Sweden's parliament. It has 349 members. Every four years, in September, people in Sweden vote for a party, and the seats are shared out so that each party gets about the same share of seats as its share of the votes."
+        },
+        {
+          "type": "paragraph",
+          "text": "A party needs at least 4 percent of the votes across the country to get seats. A party can also get seats with 12 percent of the votes in one of the 29 constituencies, but that rule is rarely used."
+        },
+        {
+          "type": "heading",
+          "text": "Members and parties"
+        },
+        {
+          "type": "paragraph",
+          "text": "Each member is elected on a party list, but the seat belongs to the member. A member who leaves their party keeps the seat and sits as an independent until the next election."
+        },
+        {
+          "type": "paragraph",
+          "text": "When a member leaves the Riksdag between elections, the next person on the same party list takes the seat. So the number of seats per party usually stays the same for the whole term."
+        },
+        {
+          "type": "heading",
+          "text": "A real vote"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vote below is from May 2024, on how incidents in elections should be reported. Look at how each party voted, and at the independents: one voted yes and one voted no."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Yes and no are counted for each member who pressed a button.",
+            "Abstained means the member was there but chose neither side.",
+            "Absent means the member did not vote, for example because of other duties."
+          ]
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../index.html",
+          "label": "Seats by party on the homepage"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Party dashboard"
+        }
+      ],
+      "discussionQuestions": [
+        "Why do you think a party needs 4 percent of the votes to get seats?",
+        "Should a member who leaves their party keep their seat? Give a reason for and a reason against.",
+        "In the vote above, which party voted differently from the others? What would you want to know before judging that?"
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "how-a-bill-becomes-law",
+      "title": "How a bill becomes law",
+      "summary": "The four steps every decision passes through, from proposal to vote.",
+      "readingMinutes": 6,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Most new laws start with the government. It writes a bill, called a proposition, and sends it to the Riksdag. Members of the Riksdag can also propose changes in a motion."
+        },
+        {
+          "type": "heading",
+          "text": "The four steps"
+        },
+        {
+          "type": "list",
+          "items": [
+            "A bill or motion: the government proposes a bill, and members answer with motions.",
+            "Committee: one of the 15 committees studies the matter and writes a report with its proposal.",
+            "Debate: members debate the report in the chamber.",
+            "Vote: all 349 members can vote, and a majority decides."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In a vote, yes usually means yes to the committee's proposal. Parties that disagree with the committee can put forward their own proposal, and members then choose between them."
+        },
+        {
+          "type": "paragraph",
+          "text": "When the Riksdag has decided, the government publishes the new law. Changes to the constitution need two decisions with an election in between, so that voters can have their say."
+        },
+        {
+          "type": "heading",
+          "text": "A real vote"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vote below is from February 2025, on mobility services for people who cannot use ordinary buses and trains. A clear majority voted yes to the committee's proposal. Notice the two parties that abstained."
+        }
+      ],
+      "votes": [
+        "A-2024:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Party dashboard"
+        },
+        {
+          "href": "../news/index.html",
+          "label": "News about the latest decisions"
+        }
+      ],
+      "discussionQuestions": [
+        "Why do you think a bill goes to a committee before the whole Riksdag votes on it?",
+        "Why might a party abstain rather than vote no?",
+        "Changing the constitution needs two decisions with an election in between. Is that a good idea? Why?"
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "what-a-committee-does",
+      "title": "What a committee does",
+      "summary": "Where the detailed work on every matter happens before the vote.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "The Riksdag has 15 committees. Each one deals with an area, such as education, health, transport or the budget. Each committee has 17 members, and the parties share the places in about the same way as they share the seats in the chamber."
+        },
+        {
+          "type": "paragraph",
+          "text": "Every bill and motion goes to a committee. The committee reads it, can ask experts and government agencies for their views, and then writes a report with a proposal for the whole Riksdag."
+        },
+        {
+          "type": "heading",
+          "text": "When parties disagree"
+        },
+        {
+          "type": "paragraph",
+          "text": "Members who do not agree with the committee's proposal can write a reservation: their own proposal, printed in the same report. In the chamber, members then vote between the committee's proposal and the reservation."
+        },
+        {
+          "type": "heading",
+          "text": "A real vote"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vote below is from May 2024 and comes from a report by the Committee on Education about teachers and pupils. This part was about pupils' mental health. The vote was closer than most: compare the yes and no totals, and see which party abstained."
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/committees.html",
+          "label": "Committee dashboard"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Party dashboard"
+        }
+      ],
+      "discussionQuestions": [
+        "Why do you think committees share their places in the same way as the chamber?",
+        "What is a reservation, and why might a party write one?",
+        "In the vote above, the result was closer than usual. What could explain that?"
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "how-a-government-is-formed",
+      "title": "How a government is formed",
+      "summary": "How a prime minister is chosen, and why governments need support in the Riksdag.",
+      "readingMinutes": 6,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "After an election, the Speaker of the Riksdag talks to the party leaders and then proposes a candidate for prime minister. The Riksdag votes on the proposal."
+        },
+        {
+          "type": "paragraph",
+          "text": "The candidate does not need a majority voting yes. The candidate is accepted unless more than half of the members, 175 or more, vote no. This means a government can work even when its own parties have fewer than half of the seats."
+        },
+        {
+          "type": "paragraph",
+          "text": "If the Riksdag says no to four proposals in a row, there must be a new election. The prime minister who is accepted then chooses the ministers who make up the government."
+        },
+        {
+          "type": "heading",
+          "text": "Governments and support parties"
+        },
+        {
+          "type": "paragraph",
+          "text": "A government whose parties have fewer than half of the seats needs other parties to vote with it, or at least not against it. After the 2022 election, the Moderates, the Christian Democrats and the Liberals formed a government with the support of the Sweden Democrats, based on a written agreement."
+        },
+        {
+          "type": "heading",
+          "text": "A real vote"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vote below is from June 2024, on support for buying a car for people with disabilities. The three government parties voted yes, and so did most of the opposition. The support party voted no. A support party does not have to vote with the government on every matter."
+        }
+      ],
+      "votes": [
+        "A-2024:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/coalitions.html",
+          "label": "Coalition dashboard"
+        },
+        {
+          "href": "../dashboards/ministers.html",
+          "label": "Ministers dashboard"
+        }
+      ],
+      "discussionQuestions": [
+        "Why can a prime minister be accepted even if fewer than half of the members vote yes?",
+        "What does a support party get, and what does it give, in an agreement with a government?",
+        "In the vote above, the support party voted against the government parties. Does that make the government weaker? Why or why not?"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "reading-the-data-yourself",
+      "title": "Reading the data yourself",
+      "summary": "Where the numbers on this site come from, and how to check them.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Every number on this site comes from public records. The Riksdag publishes its votes, documents and members as open data, and the Citizen Intelligence Agency, an open source project, collects them into tables."
+        },
+        {
+          "type": "paragraph",
+          "text": "You can download the same tables as CSV files from the open data page. A CSV file opens in any spreadsheet program. Each row is one record, and the first row names the columns."
+        },
+        {
+          "type": "heading",
+          "text": "How to read a vote"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Find the vote: the title, the committee report (for example FiU22) and the date tell you which decision it was.",
+            "Read each party's row: how many members voted yes, no, abstained or were absent.",
+            "Add up the totals and check that they match the result.",
+            "Compare with the news: does the article describe the vote the way the numbers show it?"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "A real vote"
+        },
+        {
+          "type": "paragraph",
+          "text": "The vote below is from April 2023, on access to money for businesses in all parts of the country. Look at the abstentions: one large party abstained almost as a whole. Abstaining is a choice too, and the data shows it."
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../open-data/index.html",
+          "label": "Download the data as CSV"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Party dashboard"
+        }
+      ],
+      "discussionQuestions": [
+        "Why is it useful that votes are published as open data?",
+        "Pick one party in the vote above. Write one sentence that describes how it voted, using only the numbers.",
+        "What can the numbers not tell you about why a party voted as it did?"
+      ]
+    }
+  ]
+}

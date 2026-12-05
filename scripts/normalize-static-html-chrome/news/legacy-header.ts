@@ -59,7 +59,7 @@ export function legacyNewsHeader(lang: Language): string {
  * `rm-site-header` chrome is detected.
  */
 export function normalizeLegacyNewsChrome(html: string, lang: Language): string {
-  if (html.includes('class="rm-site-header"')) return html;
+  if (html.includes('class="rm-site-header"') || html.includes('data-rm-frame="header"')) return html;
   let next = html;
   if (/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i.test(next)) {
     next = next.replace(/<header\b[^>]*class="[^"]*\bsite-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/i, legacyNewsHeader(lang));

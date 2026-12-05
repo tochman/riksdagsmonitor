@@ -1,0 +1,580 @@
+/* ==================================================
+   Direction A public pages (U4): the homepage bands and hemicycle, the
+   news list layout, article votes, Learn, the contents list and the
+   open-data table.
+
+   Built only from the --rm-* tokens. Logical properties throughout, so
+   right-to-left pages mirror (AC1.5.1). Mobile first: side panels stack
+   below the content under 600 px (AC1.7.3), and nothing is wider than
+   the screen (AC1.7.2).
+
+   Contrast (WCAG 2.1 AA): text on the tinted and dark bands is at least
+   4.5:1, and field borders and the focus ring on them at least 3:1. The
+   tinted band uses --rm-color-label for field borders (7.6:1 on
+   --rm-color-band in the light theme) instead of --rm-color-input-border
+   (2.7:1 there), and the dark band uses --rm-color-dark-band-text for the
+   focus ring (12:1) instead of --rm-color-focus (2.2:1 there). These are
+   the two U2 gaps this unit must not repeat.
+   ================================================== */
+
+/* ---------- Homepage ---------- */
+
+.rm-home .rm-wrap {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--rm-page-width);
+  margin-inline: auto;
+  padding-inline: var(--rm-space-5);
+}
+
+.rm-home h1,
+.rm-home h2,
+.rm-home h3 {
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-ink);
+}
+
+.rm-home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-6);
+  padding-block: var(--rm-space-7);
+}
+
+.rm-home-hero h1 {
+  margin: 0 0 var(--rm-space-4);
+  font-size: var(--rm-font-size-2xl);
+}
+
+.rm-home-lead {
+  max-inline-size: var(--rm-measure);
+  margin: 0;
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+.rm-home-chamber {
+  margin: 0;
+}
+
+.rm-hemicycle {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 36rem;
+  block-size: auto;
+}
+
+.rm-hemicycle .rm-seat--vacant {
+  stroke: var(--rm-color-label);
+  stroke-width: 1;
+}
+
+.rm-hemicycle-total {
+  fill: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+}
+
+.rm-seat-list-caption {
+  margin-block: var(--rm-space-4) var(--rm-space-2);
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-seat-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: var(--rm-space-1) var(--rm-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-seat-item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rm-space-2);
+  padding-block: var(--rm-space-1);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-seat-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (min-width: 900px) {
+  .rm-home-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .rm-home-hero h1 {
+    font-size: var(--rm-font-size-3xl);
+  }
+}
+
+/* Bands: the tinted band holds "This week" and the search; the dark band
+   the subscription. */
+.rm-band {
+  padding-block: var(--rm-space-7);
+}
+
+.rm-band--tinted {
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+.rm-band--tinted input,
+.rm-band--tinted select {
+  border-color: var(--rm-color-label);
+}
+
+.rm-band--dark {
+  background: var(--rm-color-dark-band);
+  color: var(--rm-color-dark-band-text);
+}
+
+.rm-band--dark h2 {
+  color: var(--rm-color-dark-band-text);
+}
+
+.rm-band--dark a {
+  color: var(--rm-color-dark-band-text);
+}
+
+.rm-band--dark :where(a, button, input):focus-visible {
+  outline-color: var(--rm-color-dark-band-text);
+}
+
+.rm-home-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-7);
+}
+
+@media (min-width: 900px) {
+  .rm-home-band {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.rm-home-band h2,
+.rm-home-steps h2,
+.rm-home-subscribe h2 {
+  margin: 0 0 var(--rm-space-4);
+  font-size: var(--rm-font-size-xl);
+}
+
+.rm-week-quiet,
+.rm-week-none {
+  margin: 0 0 var(--rm-space-4);
+  color: var(--rm-color-secondary);
+}
+
+.rm-week-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-week-item {
+  display: grid;
+  gap: var(--rm-space-1);
+  padding-block: var(--rm-space-4);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-week-item time {
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rm-week-title {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-link);
+}
+
+.rm-week-summary {
+  margin: 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-home-more {
+  margin-block: var(--rm-space-4) 0;
+}
+
+.rm-home-search-form label {
+  display: block;
+  margin-block-end: var(--rm-space-2);
+  font-weight: 600;
+}
+
+.rm-home-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2);
+}
+
+.rm-home-search-row input {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-3);
+  border: 2px solid var(--rm-color-label);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+.rm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-5);
+  border: 0;
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rm-button--on-dark,
+.rm-band--dark .rm-button--on-dark {
+  background: var(--rm-color-dark-band-text);
+  color: var(--rm-color-dark-band);
+}
+
+.rm-home-search-results:not(:empty) {
+  margin-block-start: var(--rm-space-4);
+}
+
+.rm-home-search-results h3 {
+  margin: var(--rm-space-4) 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+}
+
+.rm-home-search-results ul,
+.rm-home-search-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-home-search-results li,
+.rm-home-search-links li {
+  padding-block: var(--rm-space-1);
+}
+
+.rm-home-search-links {
+  margin-block-start: var(--rm-space-5);
+}
+
+.rm-home-steps {
+  padding-block: var(--rm-space-7);
+}
+
+.rm-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-5);
+  margin: var(--rm-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 600px) {
+  .rm-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .rm-steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.rm-step {
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-current-width) solid var(--rm-color-accent);
+}
+
+.rm-step-number {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-xl);
+  color: var(--rm-color-label);
+}
+
+.rm-step h3 {
+  margin: var(--rm-space-2) 0;
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-step p {
+  margin: 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-home-price {
+  font-size: var(--rm-font-size-lg);
+  font-weight: 600;
+}
+
+/* ---------- News list ---------- */
+
+.rm-news-layout {
+  margin-block-start: var(--rm-space-5);
+}
+
+@media (min-width: 600px) {
+  /* The panel comes after the list in the page, so it stacks below on
+     phones; from 600 px it moves to the inline-start column. */
+  .rm-news-layout {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  }
+
+  .rm-news-layout > .rm-news-filters {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .rm-news-layout > .rm-news-main {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+.rm-news-main,
+.rm-news-filters {
+  min-inline-size: 0;
+}
+
+#articles-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#filter-kinds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#filter-kinds label {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+}
+
+/* ---------- Articles: party votes and related dashboard ---------- */
+
+.rm-article-votes,
+.rm-article-related {
+  margin-block: var(--rm-space-7);
+}
+
+.rm-vote {
+  margin-block: var(--rm-space-5);
+}
+
+.rm-vote-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-vote-table caption {
+  padding-block-end: var(--rm-space-2);
+  text-align: start;
+  font-weight: 600;
+}
+
+.rm-vote-table th,
+.rm-vote-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+}
+
+.rm-vote-table td {
+  text-align: end;
+}
+
+.rm-vote-bar {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 8rem;
+  block-size: 0.5rem;
+  margin-block-start: var(--rm-space-1);
+}
+
+/* Decoration only (the counts are text in the row), so the bars use the
+   theme's own colours: yes in the accent, no in the ink colour. */
+.rm-vote-bar-yes { fill: var(--rm-color-accent); }
+.rm-vote-bar-no { fill: var(--rm-color-ink); }
+.rm-vote-bar-abstain { fill: var(--rm-color-label); }
+.rm-vote-bar-absent { fill: var(--rm-color-rule); }
+
+.rm-vote-result {
+  margin-block: var(--rm-space-2) 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-article-language-note:not([hidden]) {
+  margin-block: var(--rm-space-3);
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+/* Article tables that scroll get a visible focus ring (they are
+   focusable so keyboard users can scroll them). */
+.rm-table-wrap:focus-visible {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+/* ---------- Long-text pages: contents list ---------- */
+
+.rm-lead {
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+.rm-toc {
+  margin-block: var(--rm-space-5) var(--rm-space-6);
+  padding: var(--rm-space-4) var(--rm-space-5);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+}
+
+.rm-toc h2 {
+  margin: 0 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+  color: var(--rm-color-ink);
+}
+
+.rm-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+}
+
+.rm-page--long-text section,
+.rm-page--long-text p {
+  max-inline-size: var(--rm-measure);
+}
+
+/* ---------- Learn ---------- */
+
+/* The index carries both lesson lists and the empty state; the interface
+   language the head script puts on <html data-rm-lang> picks one
+   (AC9.1.1, AC9.3.1). English is the default before the script runs. */
+[data-rm-learn-list="sv"],
+[data-rm-learn-empty] {
+  display: none;
+}
+
+html[data-rm-lang="sv"] [data-rm-learn-list="en"] {
+  display: none;
+}
+
+html[data-rm-lang="sv"] [data-rm-learn-list="sv"] {
+  display: block;
+}
+
+html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-list] {
+  display: none;
+}
+
+html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-empty] {
+  display: block;
+}
+
+.rm-lesson-list {
+  margin: var(--rm-space-5) 0 0;
+  padding-inline-start: var(--rm-space-5);
+}
+
+.rm-lesson-item {
+  padding-block: var(--rm-space-4);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-lesson-title {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-link);
+}
+
+.rm-lesson-summary {
+  margin: var(--rm-space-1) 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-lesson-time,
+.rm-lesson-eyebrow {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-lesson-links,
+.rm-lesson-questions {
+  margin-block: var(--rm-space-6);
+}
+
+.rm-lesson-questions {
+  padding: var(--rm-space-4) var(--rm-space-5);
+  background: var(--rm-color-band);
+}
+
+.rm-lesson-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-4);
+  margin: var(--rm-space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-lesson-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+}
+
+/* ---------- Open data ---------- */
+
+.rm-open-data-table th,
+.rm-open-data-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-open-data-table code {
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+}

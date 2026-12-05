@@ -196,7 +196,10 @@
       "sort": "الترتيب:",
       "newest": "الأحدث أولاً",
       "oldest": "الأقدم أولاً",
-      "titleSort": "العنوان"
+      "titleSort": "العنوان",
+      "kind": "النوع",
+      "more": "مزيد من عوامل التصفية",
+      "label": "عوامل التصفية"
     },
     "noResults": "لا توجد مقالات تطابق الفلاتر",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "عرض المقالات الإنجليزية",
       "showSwedish": "عرض المقالات السويدية"
     },
-    "availableIn": "متاح في"
+    "availableIn": "متاح في",
+    "clearSearch": "مسح البحث",
+    "articleLanguageNote": {
+      "en": "هذا المقال باللغة الإنجليزية.",
+      "sv": "هذا المقال باللغة السويدية."
+    }
   },
   "home": {
-    "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">منصة استخبارات الانتخابات السويدية 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "مراقبة برلمانية فورية · توقعات ائتلافية · 45 قاعدة مخاطر · أكثر من 50 عاماً من البيانات",
-    "election_in_13_september_2026": "الانتخابات بعد: <span id=\"countdown\">13 سبتمبر 2026 (الأحد الثاني من سبتمبر)</span>",
-    "t_13_september_2026_second_sunday": "13 سبتمبر 2026 (الأحد الثاني من سبتمبر)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> سياسيون تتم مراقبتهم",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> تصويتات الريكسداغ",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> وثائق تمت معالجتها",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> مشاريع قوانين حكومية",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> قرارات اللجان",
+    "page_title": "Riksdagsmonitor | منصة استخبارات الانتخابات السويدية 2026 | مراقبة البرلمان",
     "attr": {
       "aria_label_news": "الأخبار",
       "aria_label_news_coverage_types": "أنواع التغطية الإخبارية",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "العودة إلى الأعلى",
       "title_back_to_top": "العودة إلى الأعلى"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> صحافة سياسية مدعومة بالذكاء الاصطناعي",
-    "ai_generated_political_intelligence_coverage": "تغطية استخبارات سياسية مولّدة بالذكاء الاصطناعي للريكسداغ السويدي، يتم إنشاؤها يوميًا بواسطة وكلاء الذكاء الاصطناعي باستخدام بيانات OSINT من وكالة استخبارات المواطن. تحليل آلي لمقترحات الحكومة وتقارير اللجان ومقترحات المعارضة والأسئلة البرلمانية والتحليلات المسائية — بـ 14 لغة.",
-    "committee_reports": "📋 تقارير اللجان",
-    "government_propositions": "📜 مقترحات الحكومة",
-    "opposition_motions": "✊ مقترحات المعارضة",
-    "parliamentary_questions": "❓ أسئلة برلمانية",
-    "evening_analysis": "🌙 تحليل مسائي",
-    "t_14_languages": "🌍 14 لغة",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>اقرأ الأخبار</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> لوحة الاستخبارات",
-    "explore_interactive_visualizations_powered_by": "استكشف التصورات التفاعلية من وكالة استخبارات المواطن — توقعات انتخابات 2026، تحليل أداء الأحزاب، تقييم المخاطر بـ 45 قاعدة لـ 349 نائبًا، استقرار الائتلاف، وتحليل شبكات اللجان.",
-    "election_2026_predictions": "🗳️ توقعات انتخابات 2026",
-    "party_performance": "📈 أداء الأحزاب",
-    "risk_assessment": "⚠️ تقييم المخاطر",
-    "coalition_analysis": "🤝 تحليل الائتلاف",
-    "committee_networks": "🏛️ شبكات اللجان",
-    "mp_rankings": "👥 تصنيف النواب",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>افتح اللوحة</span>",
-    "current_coalition_tido_agreement": "الائتلاف الحالي: اتفاق تيدو",
-    "formation_october_2022_status_active": "التشكيل: أكتوبر 2022 | الحالة: نشط | الأغلبية: 176 مقعداً (من أصل 349)",
-    "coalition_stability_assessment": "تقييم استقرار الائتلاف",
-    "majority_margin_1_seat_narrow": "<strong>هامش الأغلبية:</strong> مقعد واحد (ضيق)",
-    "cia_risk_assessment_12_major": "<strong>تقييم مخاطر CIA:</strong> تم رصد 12 تنبيهاً كبيراً و5 تنبيهات حرجة (آخر 90 يوماً)",
-    "fragility_indicators_ideological_tensions_between": "<strong>مؤشرات الهشاشة:</strong> توترات أيديولوجية بين SD وL، وقابلية للانشقاقات",
-    "stability_score_moderate_risk_72": "<strong>درجة الاستقرار:</strong> مخاطر متوسطة (72%)",
-    "political_intelligence_dashboards": "📊 لوحات معلومات الاستخبارات السياسية",
-    "nine_specialised_dashboards_covering_election": "تسع لوحات معلومات متخصصة تغطي الدورات الانتخابية وأداء الأحزاب واللجان والائتلافات والأنماط الموسمية والرصد قبل الانتخابات واكتشاف الشذوذ والوزراء والمخاطر — مبنية على بيانات OSINT من Citizen Intelligence Agency وواجهة بيانات الريكسداج السويدي المفتوحة.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/parties_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/committees_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/coalitions_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/seasonal-patterns_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/pre-election_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/anomaly-detection_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/ministers_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a> <a href=\"dashboards/risk_ar.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">افتح اللوحة ←</span></span></a>",
-    "comprehensive_intelligence_platform": "منصة استخبارات شاملة",
-    "cia_delivers_systematic_political_transparency": "تقدّم CIA شفافية سياسية منهجية عبر 45 قاعدة مخاطر ضمن 4 مجالات و5 أطر تحليلية.",
-    "real_time_monitoring": "🔍 المراقبة الفورية",
-    "coalition_prediction": "📊 التنبؤ بالائتلافات",
-    "t_4_election_scenarios_modeled": "نمذجة 4 سيناريوهات انتخابية",
-    "historical_pattern_analysis_1971_2024": "تحليل الأنماط التاريخية (1971-2024)",
-    "party_discipline_tracking": "تتبّع انضباط الأحزاب",
-    "defection_probability_estimation": "تقدير احتمالية الانشقاق",
-    "government_formation_simulation": "محاكاة تشكيل الحكومة",
-    "fact_checking_infrastructure": "✅ بنية تحتية للتحقق من الحقائق",
-    "politician_claims_vs_voting_records": "مطابقة ادعاءات السياسيين مع سجلات التصويت",
-    "party_platform_consistency_analysis": "تحليل اتساق برامج الأحزاب",
-    "campaign_promise_tracking": "تتبّع الوعود الانتخابية",
-    "real_time_debate_verification": "تحقق فوري من النقاشات",
-    "historical_accountability_metrics": "مؤشرات مساءلة تاريخية",
-    "t_45_behavioral_risk_rules_active": "45 قاعدة مخاطر سلوكية نشطة",
-    "minor_major_critical_severity_levels": "مستويات شدة: طفيفة/كبرى/حرجة",
-    "automated_alert_system": "نظام تنبيه آلي",
-    "trend_analysis_for_context": "تحليل اتجاهات للسياق",
-    "transparent_methodology": "منهجية شفافة",
-    "t_45_risk_rules_across_4": "45 قاعدة مخاطر عبر 4 مجالات",
-    "politician_level_20_rules_attendance": "<strong>مستوى السياسي (20 قاعدة):</strong> الحضور، اتساق التصويت، تعارض الأدوار، الإنتاجية",
-    "party_level_12_rules_coalition": "<strong>مستوى الحزب (12 قاعدة):</strong> انضباط الائتلاف، الانحراف الأيديولوجي، الخلافات الداخلية",
-    "committee_level_8_rules_legislative": "<strong>مستوى اللجنة (8 قواعد):</strong> الإنتاجية التشريعية، الجمود الحزبي، إفادات الخبراء",
-    "ministry_level_5_rules_budget": "<strong>مستوى الوزارة (5 قواعد):</strong> تجاوزات الميزانية، إخفاقات السياسات، ثغرات المساءلة",
-    "t_5_analytical_frameworks": "5 أطر تحليلية",
-    "temporal_analysis_trend_detection_across": "<strong>التحليل الزمني:</strong> اكتشاف الاتجاهات عبر الفترات الزمنية",
-    "comparative_analysis_cross_party_mp": "<strong>التحليل المقارن:</strong> المقارنة المعيارية بين الأحزاب والنواب",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>التعرّف على الأنماط:</strong> كشف الشذوذات السلوكية",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>الاستخبارات التنبؤية:</strong> توقع نتائج الانتخابات ونمذجة الائتلافات",
-    "network_analysis_influence_mapping_collaboration": "<strong>تحليل الشبكات:</strong> رسم خرائط التأثير وأنماط التعاون",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> منتجات بيانات وكالة استخبارات المواطنين",
-    "riksdagsmonitor_is_powered_by_the": "يعتمد Riksdagsmonitor على <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">وكالة استخبارات المواطنين (CIA)</a> — وهي منصة OSINT مفتوحة المصدر تحول بيانات البرلمان السويدي إلى منتجات استخباراتية قابلة للاستخدام.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> تقارير تقييم المخاطر",
-    "t_45_risk_rules_across_4_2": "تحلل 45 قاعدة مخاطر عبر 4 مجالات سلوك السياسيين وانضباط الأحزاب وفعالية اللجان ومساءلة الوزارات بشكل فوري.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> تحليل النشاط الموسمي",
-    "z_score_anomaly_detection_identifies": "يكشف تحليل الشذوذ بدرجة Z أنماط النشاط البرلماني غير المعتادة حسب الربع، مع خطوط أساس تاريخية من 2002 حتى الآن.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> استخبارات الدورات الانتخابية",
-    "performance_tracking_across_9_election": "تتبّع الأداء عبر أكثر من 9 دورات انتخابية (1994–2034) مع تنبؤ استباقي بالمخاطر وتحليل مستويات الأحزاب ونمذجة احتمالات الائتلاف.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> تكامل البيانات المفتوحة",
-    "all_intelligence_products_are_derived": "جميع المنتجات الاستخباراتية مشتقة من مصادر بيانات مفتوحة رسمية. تُحدَّث التصورات تلقائياً عبر خطوط بيانات ليلية مع تخزين مؤقت لمدة 24 ساعة.",
-    "all_data_products_available_through": "جميع منتجات البيانات متاحة عبر منصة وكالة استخبارات المواطنين مع تحديثات فورية من واجهات بيانات البرلمان السويدي المفتوحة.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> مصادر البيانات والتكامل",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "يدمج Riksdagsmonitor عدة مصادر بيانات سويدية ودولية موثوقة:",
-    "swedish_parliament_riksdagen": "البرلمان السويدي (الريكسداغ)",
-    "official_parliamentary_data_including_votes": "بيانات برلمانية رسمية تشمل التصويت والوثائق وأعمال اللجان ومعلومات النواب.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "هيئة الانتخابات السويدية",
-    "historical_election_results_voter_turnout": "نتائج انتخابية تاريخية ونسب مشاركة الناخبين وإحصاءات انتخابية لجميع الانتخابات الوطنية.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "هيئة الإدارة المالية (ESV)",
-    "government_budget_data_public_spending": "بيانات الميزانية الحكومية وتحليل الإنفاق العام وتقارير المساءلة المالية.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "البيانات المفتوحة للبنك الدولي",
-    "country_level_economic_and_development": "مؤشرات اقتصادية وتنموية على مستوى الدول من أجل التحليل المقارن الدولي.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> إنتاج الأخبار المعطَّل بالذكاء الاصطناعي",
-    "riksdagsmonitor_s_agentic_news_generation": "خط إنتاج الأخبار الذكي في Riksdagsmonitor هو أول غرفة أخبار استخبارات سياسية في العالم تعمل بالكامل بالذكاء الاصطناعي لمراقبة البرلمانات. مدعوم بنموذج Claude Opus عبر GitHub Copilot Coding Agent، تقوم 10 مسارات عمل متخصصة (9 مجدولة + 1 حسب الطلب) بإنتاج تحليلات سياسية معمّقة بشكل ذاتي — ليست ملخصات سطحية، بل منتجات استخباراتية منظمة مع تحقق من المصادر، وتوازن بين جميع الأحزاب، ومنهجية OSINT متوافقة مع اللائحة العامة لحماية البيانات (GDPR).",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> الاستخبارات السياسية",
-    "deep_dive_analysis_of_swedish": "تحليل معمق للديناميكيات البرلمانية السويدية واستراتيجيات الأحزاب والاتجاهات التشريعية.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> تصفح ديناميكيات الأحزاب",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> تتبع المقترحات التشريعية",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> راقب مؤشرات المخاطر",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> تحقق من أنماط التصويت",
-    "explore_intelligence_products": "استكشف منتجات الاستخبارات →",
-    "page_title": "Riksdagsmonitor | منصة استخبارات الانتخابات السويدية 2026 | مراقبة البرلمان"
+    "hero": {
+      "title": "ما الذي قرره البرلمان السويدي هذا الأسبوع",
+      "lead": "شروح بسيطة للتصويتات والنقاشات والقرارات في البرلمان السويدي، مع البيانات التي تقف وراءها."
+    },
+    "seats": {
+      "summary": "مقاعد البرلمان السويدي الـ349 حسب الحزب:",
+      "caption": "المقاعد حسب الحزب",
+      "vacant": "شاغر",
+      "independent": "مستقل"
+    },
+    "thisWeek": {
+      "title": "هذا الأسبوع في القاعة",
+      "quiet": "لا توجد قرارات في القاعة هذا الأسبوع. هذه أحدث القرارات.",
+      "none": "لا توجد مقالات عن القرارات بعد.",
+      "allNews": "كل الأخبار"
+    },
+    "search": {
+      "title": "تحقّق من السجل",
+      "label": "ابحث في التصويتات والأعضاء والوثائق",
+      "button": "بحث",
+      "noMatch": "لم يطابق أي شيء بحثك. جرّب لوحات المعلومات أو البيانات المفتوحة بدلاً من ذلك.",
+      "unavailable": "البحث غير متاح الآن. جرّب لوحات المعلومات أو البيانات المفتوحة بدلاً من ذلك.",
+      "kinds": {
+        "member": "الأعضاء",
+        "vote": "التصويتات",
+        "document": "الوثائق"
+      },
+      "votes": "كل تصويت، حسب الحزب والعضو",
+      "votesLink": "التصويتات",
+      "dashboards": "لوحات معلومات الأحزاب واللجان",
+      "dashboardsLink": "لوحات المعلومات",
+      "download": "نزّل البيانات بصيغة CSV",
+      "downloadLink": "البيانات المفتوحة"
+    },
+    "steps": {
+      "title": "كيف يصبح مشروع القانون قانوناً",
+      "lead": "أربع خطوات يمر بها كل قرار. تؤدي كل خطوة إلى درس قصير مع أسئلة للنقاش.",
+      "bill": {
+        "title": "مشروع قانون أو اقتراح",
+        "text": "تقدّم الحكومة مشروع قانون، ويرد الأعضاء باقتراحات."
+      },
+      "committee": {
+        "title": "اللجنة",
+        "text": "تدرسه إحدى اللجان الخمس عشرة وتكتب تقريراً."
+      },
+      "debate": {
+        "title": "النقاش",
+        "text": "يناقش الأعضاء التقرير في القاعة."
+      },
+      "vote": {
+        "title": "التصويت",
+        "text": "يمكن لجميع الأعضاء الـ349 التصويت، والأغلبية تقرر."
+      }
+    },
+    "subscribe": {
+      "title": "تحليل أعمق كل أسبوع",
+      "text": "يحصل المشتركون على ملخص أسبوعي وسجل تصويت الأعضاء وتوقعات اللجان. يمكنك الإلغاء في أي وقت.",
+      "button": "ابدأ الاشتراك",
+      "price": "9 يورو شهرياً"
+    },
+    "parties": {
+      "V": "حزب اليسار",
+      "S": "الاشتراكيون الديمقراطيون",
+      "MP": "حزب الخضر",
+      "C": "حزب الوسط",
+      "L": "الليبراليون",
+      "KD": "الديمقراطيون المسيحيون",
+      "M": "المعتدلون",
+      "SD": "ديمقراطيو السويد"
+    }
   },
   "politicians": {
     "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -757,6 +732,235 @@
     "language": {
       "label": "اللغة",
       "select": "اختر اللغة"
+    }
+  },
+  "frame": {
+    "skipLink": "انتقل إلى المحتوى",
+    "menuLabel": "القائمة الرئيسية",
+    "menu": {
+      "news": "الأخبار",
+      "dashboards": "لوحات البيانات",
+      "learn": "تعلّم",
+      "members": "منطقة الأعضاء"
+    },
+    "theme": {
+      "label": "الوضع الداكن",
+      "on": "الوضع الداكن مفعّل",
+      "off": "الوضع الداكن غير مفعّل"
+    },
+    "subscribe": "اشترك",
+    "account": "حسابك",
+    "footer": {
+      "label": "معلومات الموقع",
+      "about": "من نحن",
+      "openData": "البيانات المفتوحة",
+      "privacy": "الخصوصية",
+      "accessibility": "إمكانية الوصول",
+      "sitemap": "خريطة الموقع",
+      "sourceCode": "الشيفرة المصدرية",
+      "credit": "Riksdagsmonitor مفتوح المصدر. البيانات من البرلمان السويدي (Riksdag) ومن Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "تعلّم",
+    "lead": "خمسة دروس قصيرة عن طريقة عمل البرلمان السويدي، يقوم كل منها على تصويت حقيقي، مع أسئلة للنقاش.",
+    "empty": {
+      "title": "الدروس متاحة بالإنجليزية والسويدية",
+      "body": "الدروس مكتوبة بالإنجليزية والسويدية. اختر إحدى اللغتين للقراءة.",
+      "showEnglish": "الدروس بالإنجليزية",
+      "showSwedish": "الدروس بالسويدية"
+    }
+  },
+  "openData": {
+    "title": "البيانات المفتوحة",
+    "lead": "كل الجداول التي يقوم عليها هذا الموقع، في ملفات CSV يمكنك فتحها في أي برنامج جداول بيانات.",
+    "file": "الملف",
+    "size": "الحجم",
+    "download": "تنزيل",
+    "source": "تأتي البيانات من البيانات المفتوحة للبرلمان السويدي، ويجمعها في جداول مشروع Citizen Intelligence Agency مفتوح المصدر.",
+    "riksdagen": "البيانات المفتوحة للبرلمان السويدي"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "أحدث البيانات",
+      "label": "الفترة",
+      "session": "الدورة {{session}}",
+      "term": "الولاية {{term}}",
+      "all": "كل البيانات"
+    },
+    "change": {
+      "points": "{{change}} نقطة مقارنة بالفترة السابقة",
+      "value": "{{change}} مقارنة بالفترة السابقة",
+      "same": "مثل الفترة السابقة",
+      "none": "لا توجد فترة سابقة للمقارنة"
+    },
+    "figure": {
+      "seats": "المقاعد في الريكسداغ",
+      "parties": "الأحزاب التي لها مقاعد",
+      "votesCast": "الأصوات المسجلة",
+      "documents": "الوثائق",
+      "committees": "اللجان",
+      "pairs": "أزواج الأحزاب المقارنة",
+      "votesHeld": "عمليات التصويت",
+      "perYear": "عمليات التصويت في السنة",
+      "unusualQuarters": "أرباع غير عادية",
+      "criticalQuarters": "أرباع غير عادية جدًا",
+      "bills": "مشاريع قوانين الحكومة",
+      "members": "الأعضاء المحسوبون",
+      "highest": "الأعلى: {{name}}",
+      "lowest": "الأدنى: {{name}}",
+      "votesCounted": "عمليات التصويت المحسوبة",
+      "votes": "عمليات التصويت في الفترة",
+      "smallestMargin": "أصغر فارق"
+    },
+    "labels": {
+      "score": "الدرجة",
+      "term": "الدورة البرلمانية",
+      "approval": "نسبة الموافقة",
+      "severity": "مدى عدم الاعتياد",
+      "member": "العضو",
+      "rule": "القاعدة",
+      "noParty": "بلا حزب",
+      "seats": "المقاعد",
+      "votesCast": "الأصوات المسجلة",
+      "documents": "الوثائق",
+      "votedAlike": "صوّتا بالطريقة نفسها",
+      "pair": "زوج الأحزاب",
+      "sharedVotes": "عمليات التصويت التي شارك فيها الاثنان",
+      "votesHeld": "عمليات التصويت",
+      "quarter": "الربع {{quarter}}",
+      "quarterHeading": "الربع",
+      "kind": "النوع",
+      "bills": "مشاريع قوانين الحكومة",
+      "riskScore": "متوسط درجة المخاطر",
+      "riskLevel": "مستوى المخاطر",
+      "ministry": "الوزارة",
+      "category": "الفئة",
+      "party": "الحزب",
+      "shareWithGovernment": "نسبة التصويت مع الحكومة",
+      "votesWithGovernment": "الأصوات مع الحكومة",
+      "votesCounted": "عمليات التصويت المحسوبة",
+      "matter": "الموضوع",
+      "date": "التاريخ",
+      "yes": "نعم",
+      "no": "لا",
+      "margin": "الفارق",
+      "attendance": "الحضور",
+      "received": "المسائل الواردة",
+      "reported": "التقارير المقدمة",
+      "committee": "اللجنة",
+      "year": "السنة",
+      "value": "القيمة"
+    },
+    "explainerHeading": "ماذا يبيّن هذا",
+    "download": "تنزيل البيانات (CSV)",
+    "noData": "لا توجد بيانات لهذه الفترة.",
+    "loadError": "تعذّر تحميل البيانات. حاول مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "loading": "جارٍ تحميل البيانات…",
+    "moreCharts": "مزيد من الرسوم البيانية",
+    "showValues": "إظهار القيم"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "المقاعد في الريكسداغ",
+      "finding": "{{party}} لديه أكبر عدد من المقاعد: {{seats}} من {{total}}",
+      "explainer": "المقاعد التي يشغلها الآن أعضاء كل حزب في الريكسداغ. المقاعد المحسوبة: {{total}}."
+    },
+    "parties": {
+      "title": "الأصوات المسجلة لكل حزب",
+      "finding": "{{period}}: كان لأعضاء {{party}} أكبر عدد من الأصوات المسجلة ({{count}})",
+      "explainer": "الأصوات المسجلة لكل حزب خلال السنة: نعم ولا وامتناع وغياب. الأحزاب الأكبر تسجل أصواتًا أكثر. الأصوات المسجلة: {{total}}."
+    },
+    "committees": {
+      "title": "الوثائق لكل لجنة",
+      "finding": "{{period}}: عالجت {{committee}} أكبر عدد من الوثائق ({{count}})",
+      "explainer": "الوثائق التي عالجتها كل لجنة خلال السنة. الوثائق المحسوبة: {{total}}."
+    },
+    "coalitions": {
+      "title": "كم مرة تصوّت الأحزاب بالطريقة نفسها",
+      "finding": "صوّت {{pair}} بالطريقة نفسها أكثر من غيرهما: في {{share}} من عمليات التصويت التي شارك فيها الاثنان",
+      "explainer": "لكل زوج من الأحزاب، نسبة عمليات التصويت التي صوّت فيها الاثنان بالطريقة نفسها. لا يُحسب الأعضاء بلا حزب. الأزواج المقارنة: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "عمليات التصويت في كل سنة من الدورة البرلمانية",
+      "finding": "{{period}}: جرى أكبر عدد من عمليات التصويت في {{year}} ({{count}})",
+      "explainer": "عمليات التصويت في كل سنة من الدورة البرلمانية. تُحسب السنة في الدورة التي تبدأ فيها. السنوات المحسوبة: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "عمليات التصويت لكل ربع",
+      "finding": "{{period}}: كان الربع الأكثر نشاطًا {{quarter}} ({{count}} عملية تصويت)",
+      "explainer": "عمليات التصويت في كل ربع من السنة. عمليات التصويت المحسوبة: {{total}}."
+    },
+    "preElection": {
+      "title": "الربع الأخير من كل سنة قبل الانتخابات",
+      "finding": "عمليات التصويت في الربع الأخير من {{year}}: {{count}}",
+      "explainer": "ربع أكتوبر إلى ديسمبر من كل سنة قبل الانتخابات، مقارنة بالسنة السابقة. السنوات المحسوبة: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "أرباع غير عادية",
+      "finding": "الأكثر شيوعًا: {{type}} ({{count}} من {{total}} أرباع غير عادية)",
+      "explainer": "أرباع كانت فيها عمليات التصويت أو الحضور أو الوثائق بعيدة عن المعتاد في ذلك الوقت من السنة. الأرباع غير العادية: {{total}}.",
+      "types": {
+        "attendance": "حضور غير عادي",
+        "votes": "عدد غير عادي من عمليات التصويت",
+        "document": "عدد غير عادي من الوثائق",
+        "votesAndAttendance": "تصويت وحضور غير عاديين"
+      }
+    },
+    "ministers": {
+      "title": "إنتاج الوزارات",
+      "finding": "{{period}}: أنتجت {{ministry}} أكبر عدد من الوثائق ({{count}})",
+      "findingOne": "{{period}}: أنتجت {{ministry}} {{count}} وثيقة",
+      "explainer": "الوثائق ومشاريع القوانين الحكومية التي أُنتجت في كل ربع من السنة. الوزارات في البيانات: {{ministries}}."
+    },
+    "risk": {
+      "title": "متوسط درجة المخاطر لكل حزب",
+      "finding": "لدى أعضاء {{party}} أعلى متوسط لدرجة المخاطر: {{score}}",
+      "explainer": "متوسط درجة المخاطر لأعضاء كل حزب، مرجّحًا بعدد الأعضاء. لا يُحسب الأعضاء بلا حزب. الأعضاء المحسوبون: {{members}}."
+    },
+    "politician": {
+      "title": "الأعضاء حسب مستوى المخاطر",
+      "finding": "مستوى المخاطر لدى معظم الأعضاء: {{level}} ({{count}} من {{total}})",
+      "explainer": "كم عضوًا لديه مستوى مخاطر منخفض أو متوسط أو مرتفع. الأعضاء المحسوبون: {{total}}.",
+      "levels": {
+        "low": "منخفض",
+        "medium": "متوسط",
+        "high": "مرتفع"
+      }
+    },
+    "related": "لوحات أخرى",
+    "allDashboards": "كل اللوحات",
+    "newViews": "التصويت والحضور واللجان",
+    "governmentAlignment": {
+      "title": "التصويت مع الحكومة",
+      "pageTitle": "التصويت مع الحكومة | Riksdagsmonitor",
+      "finding": "{{period}}: صوّت {{party}} مع الحكومة في {{share}} من عمليات التصويت",
+      "explainer": "نسبة عمليات التصويت التي صوّت فيها كل حزب مثل أحزاب الحكومة. عمليات التصويت المحسوبة: {{votes}}. عندما تكون عمليات التصويت قليلة، قد يغيّر تصويت واحد النسبة كثيرًا."
+    },
+    "closeVotes": {
+      "title": "أقرب عمليات التصويت",
+      "pageTitle": "أقرب عمليات التصويت | Riksdagsmonitor",
+      "finding": "{{period}}: كان أقرب تصويت حول {{matter}}، بفارق {{margin}}",
+      "narrow": "فارق {{margin}} أو أقل",
+      "explainer": "الفرق بين نعم ولا في القاعة في كل تصويت، الأصغر أولًا. عمليات التصويت في الفترة: {{votes}}. يرتبط كل موضوع بالمقال الذي يتناوله أو بالتصويت على data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "الحضور",
+      "pageTitle": "الحضور | Riksdagsmonitor",
+      "finding": "{{period}}: كان لدى {{party}} أفضل حضور، حاضرًا في {{share}} من عمليات التصويت",
+      "explainer": "نسبة أصوات كل حزب التي كان فيها أعضاؤه حاضرين. عمليات التصويت المحسوبة: {{votes}}. ابحث عن عضو أدناه.",
+      "lookupLabel": "البحث عن عضو",
+      "lookupButton": "إظهار الحضور",
+      "member": "كان {{name}} حاضرًا في {{share}} من عمليات التصويت في هذه الفترة.",
+      "memberNone": "لا توجد عمليات تصويت مسجلة لـ {{name}} في هذه الفترة.",
+      "memberUnknown": "لا يوجد عضو بهذا الاسم. اختر اسمًا من القائمة."
+    },
+    "committeeWorkload": {
+      "title": "عبء عمل اللجان",
+      "pageTitle": "عبء عمل اللجان | Riksdagsmonitor",
+      "finding": "{{period}}: تلقت {{committee}} أكبر عدد من المسائل ({{count}})",
+      "explainer": "المسائل التي تلقتها كل لجنة والتقارير التي قدمتها خلال السنة. المسائل الواردة: {{received}}. التقارير المقدمة: {{reported}}."
     }
   }
 }

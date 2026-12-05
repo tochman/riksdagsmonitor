@@ -23,6 +23,10 @@
 import { logger, safeSetItem, showDataSourceDisclaimer } from '../shared/index.js';
 import type { CSVRow, ChartLike } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { committeesView } from '../dashboard-views/existing/committees.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 /* ------------------------------------------------------------------ */
 /*  Global library references (loaded via <script> tags)              */
@@ -316,7 +320,8 @@ class NetworkDiagram {
       .append('svg')
       .attr('width', width)
       .attr('height', height)
-      .attr('role', 'img')
+      // A group, not an image: its committee nodes are focusable buttons.
+      .attr('role', 'group')
       .attr('aria-label', 'Committee network connections diagram')
       .attr('viewBox', `0 0 ${width} ${height}`)
       .style('background', 'var(--card-bg)') as unknown as import('d3').Selection<SVGSVGElement, unknown, HTMLElement, unknown>;
@@ -350,7 +355,7 @@ class NetworkDiagram {
       .append('g')
       .attr('tabindex', '0')
       .attr('role', 'button')
-      .attr('aria-label', (d: NetworkNode) => `${d.name} committee with ${d.productivity} productivity score`)
+      .attr('aria-label', (d: NetworkNode) => `${d.code}: ${d.name} committee with ${d.productivity} productivity score`)
       .call(
         d3.drag<SVGGElement, NetworkNode>()
           .on('start', (event: { active: boolean; subject: NetworkNode }) => this.dragStarted(event))
@@ -365,8 +370,11 @@ class NetworkDiagram {
       .attr('stroke', 'var(--card-bg)')
       .attr('stroke-width', 2);
 
+    // The node's aria-label names the committee (WCAG 2.5.3); the drawn code
+    // repeats it, so it is hidden from assistive technology.
     node
       .append('text')
+      .attr('aria-hidden', 'true')
       .attr('dy', 4)
       .attr('text-anchor', 'middle')
       .attr('font-size', '12px')
@@ -559,7 +567,8 @@ class ProductivityHeatMap {
       .append('svg')
       .attr('width', width)
       .attr('height', height)
-      .attr('role', 'img')
+      // A group, not an image: its cells are focusable.
+      .attr('role', 'group')
       .attr('aria-label', 'Committee productivity matrix over time')
       .attr('viewBox', `0 0 ${width} ${height}`)
       .style('background', 'var(--card-bg)') as unknown as import('d3').Selection<SVGSVGElement, unknown, HTMLElement, unknown>;
@@ -569,6 +578,17 @@ class ProductivityHeatMap {
       .attr('transform', `translate(${margin.left},${margin.top})`);
 
     const { matrix, years, committees } = this.processHeatMapData();
+    // Every cell of the heat map as a "Show the values" table (U5, AC4.2.1).
+    d3ValuesTable(container, {
+      caption: headingCaption(container, 'Committee productivity matrix over time'),
+      columns: [
+        uiText('dashboardFramework.labels.committee'),
+        uiText('dashboardFramework.labels.year'),
+        uiText('dashboardFramework.labels.score'),
+      ],
+      rows: matrix.map((cell) => [cell.committee, cell.year, cell.value]),
+      unit: 'score',
+    });
 
     const xScale = d3.scaleBand().domain(years).range([0, innerWidth]).padding(0.05);
     const yScale = d3.scaleBand().domain(committees).range([0, innerHeight]).padding(0.05);
@@ -1083,6 +1103,7 @@ async function initializeDashboard(): Promise<void> {
 /*  Public API                                                        */
 /* ------------------------------------------------------------------ */
 
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
-  await initializeDashboard();
+  await mountWithCharts(committeesView, initializeDashboard);
 }

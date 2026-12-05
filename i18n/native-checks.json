@@ -1,0 +1,4 @@
+{
+  "$comment": "One record per non-English interface language, written by the maintainer after a native speaker has checked that language (FR7.3, AC7.2.2, AC7.2.3). keysVersion is printed by `npm run check:interface-text -- --release`. AI agents never add records here.",
+  "checks": []
+}

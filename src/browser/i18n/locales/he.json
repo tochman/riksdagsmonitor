@@ -196,7 +196,10 @@
       "sort": "מיון:",
       "newest": "החדש ביותר",
       "oldest": "הישן ביותר",
-      "titleSort": "כותרת"
+      "titleSort": "כותרת",
+      "kind": "סוג",
+      "more": "מסננים נוספים",
+      "label": "מסננים"
     },
     "noResults": "אין מאמרים שתואמים את הסינון",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "הצגת כתבות באנגלית",
       "showSwedish": "הצגת כתבות בשוודית"
     },
-    "availableIn": "זמין ב"
+    "availableIn": "זמין ב",
+    "clearSearch": "ניקוי החיפוש",
+    "articleLanguageNote": {
+      "en": "המאמר הזה כתוב באנגלית.",
+      "sv": "המאמר הזה כתוב בשוודית."
+    }
   },
   "home": {
-    "skip_to_main_content": "דלג לתוכן הראשי",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">פלטפורמת מודיעין לבחירות שוודיה 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "ניטור פרלמנטרי בזמן אמת · תחזיות קואליציה · 45 כללי סיכון · נתונים של 50+ שנים",
-    "election_in_13_september_2026": "הבחירות בעוד: <span id=\"countdown\">13 בספטמבר 2026 (יום ראשון השני בספטמבר)</span>",
-    "t_13_september_2026_second_sunday": "13 בספטמבר 2026 (יום ראשון השני בספטמבר)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> פוליטיקאים בניטור",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> הצבעות הריקסדאג",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> מסמכים שעובדו",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> הצעות חוק ממשלתיות",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> החלטות ועדות",
+    "page_title": "Riksdagsmonitor | פלטפורמת מודיעין לבחירות שוודיה 2026 | ניטור הפרלמנט",
     "attr": {
       "aria_label_news": "חדשות",
       "aria_label_news_coverage_types": "סוגי כיסוי חדשותי",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "חזרה למעלה",
       "title_back_to_top": "חזרה למעלה"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> עיתונות פוליטית מונעת בינה מלאכותית",
-    "ai_generated_political_intelligence_coverage": "סיקור מודיעין פוליטי מבוסס AI של הריקסדאג השוודי, מופק מדי יום על ידי סוכני AI באמצעות נתוני OSINT של סוכנות מודיעין האזרח. ניתוח אוטומטי של הצעות ממשלה, דוחות ועדות, הצעות אופוזיציה, שאילתות פרלמנטריות וניתוחי ערב — ב-14 שפות.",
-    "committee_reports": "📋 דוחות ועדות",
-    "government_propositions": "📜 הצעות ממשלה",
-    "opposition_motions": "✊ הצעות אופוזיציה",
-    "parliamentary_questions": "❓ שאילתות פרלמנטריות",
-    "evening_analysis": "🌙 ניתוח ערב",
-    "t_14_languages": "🌍 14 שפות",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>קרא חדשות</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> לוח מודיעין",
-    "explore_interactive_visualizations_powered_by": "חקרו הדמיות אינטראקטיביות של Citizen Intelligence Agency — תחזית בחירות 2026, ניתוח ביצועי מפלגות, הערכת סיכונים ב-45 כללים ל-349 חברי פרלמנט, יציבות קואליציה וניתוח רשתות ועדות.",
-    "election_2026_predictions": "🗳️ תחזית בחירות 2026",
-    "party_performance": "📈 ביצועי מפלגות",
-    "risk_assessment": "⚠️ הערכת סיכונים",
-    "coalition_analysis": "🤝 ניתוח קואליציה",
-    "committee_networks": "🏛️ רשתות ועדות",
-    "mp_rankings": "👥 דירוג חברי כנסת",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>פתח את הלוח</span>",
-    "current_coalition_tido_agreement": "קואליציה נוכחית: הסכם טידו",
-    "formation_october_2022_status_active": "הוקמה: אוקטובר 2022 | סטטוס: פעילה | רוב: 176 מושבים (מתוך 349)",
-    "coalition_stability_assessment": "הערכת יציבות הקואליציה",
-    "majority_margin_1_seat_narrow": "<strong>מרווח רוב:</strong> מושב אחד (צר)",
-    "cia_risk_assessment_12_major": "<strong>הערכת סיכונים של CIA:</strong> זוהו 12 התראות משמעותיות ו-5 התראות קריטיות (ב-90 הימים האחרונים)",
-    "fragility_indicators_ideological_tensions_between": "<strong>מדדי שבריריות:</strong> מתחים אידאולוגיים בין SD ל-L ופגיעות לעריקות",
-    "stability_score_moderate_risk_72": "<strong>ציון יציבות:</strong> סיכון בינוני (72%)",
-    "political_intelligence_dashboards": "📊 לוחות מחוונים של מודיעין פוליטי",
-    "nine_specialised_dashboards_covering_election": "תשעה לוחות מחוונים מתמחים המכסים מחזורי בחירות, ביצועי מפלגות, ועדות, קואליציות, דפוסים עונתיים, ניטור לפני בחירות, זיהוי חריגות, שרים וסיכון — בנויים על נתוני OSINT של Citizen Intelligence Agency ועל ה-API הפתוח של ה-Riksdag השוודי.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/parties_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/committees_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/coalitions_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/seasonal-patterns_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/pre-election_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/anomaly-detection_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/ministers_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a> <a href=\"dashboards/risk_he.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">פתח לוח מחוונים ←</span></span></a>",
-    "comprehensive_intelligence_platform": "פלטפורמת מודיעין מקיפה",
-    "cia_delivers_systematic_political_transparency": "CIA מספקת שקיפות פוליטית שיטתית באמצעות 45 כללי סיכון ב-4 תחומים ו-5 מסגרות אנליטיות.",
-    "real_time_monitoring": "🔍 ניטור בזמן אמת",
-    "coalition_prediction": "📊 תחזית קואליציה",
-    "t_4_election_scenarios_modeled": "4 תרחישי בחירות ממודלים",
-    "historical_pattern_analysis_1971_2024": "ניתוח דפוסים היסטוריים (1971-2024)",
-    "party_discipline_tracking": "מעקב אחר משמעת מפלגתית",
-    "defection_probability_estimation": "הערכת הסתברות לעריקה",
-    "government_formation_simulation": "סימולציית הקמת ממשלה",
-    "fact_checking_infrastructure": "✅ תשתית בדיקת עובדות",
-    "politician_claims_vs_voting_records": "השוואת הצהרות פוליטיקאים מול רישומי הצבעה",
-    "party_platform_consistency_analysis": "ניתוח עקביות מצע מפלגתי",
-    "campaign_promise_tracking": "מעקב אחר הבטחות קמפיין",
-    "real_time_debate_verification": "אימות דיונים בזמן אמת",
-    "historical_accountability_metrics": "מדדי אחריותיות היסטוריים",
-    "t_45_behavioral_risk_rules_active": "45 כללי סיכון התנהגותיים פעילים",
-    "minor_major_critical_severity_levels": "רמות חומרה MINOR/MAJOR/CRITICAL",
-    "automated_alert_system": "מערכת התרעות אוטומטית",
-    "trend_analysis_for_context": "ניתוח מגמות להקשר",
-    "transparent_methodology": "מתודולוגיה שקופה",
-    "t_45_risk_rules_across_4": "45 כללי סיכון ב-4 תחומים",
-    "politician_level_20_rules_attendance": "<strong>רמת פוליטיקאי (20 כללים):</strong> נוכחות, עקביות הצבעה, ניגודי תפקידים, פרודוקטיביות",
-    "party_level_12_rules_coalition": "<strong>רמת מפלגה (12 כללים):</strong> משמעת קואליציונית, סטייה אידאולוגית ועימותים פנימיים",
-    "committee_level_8_rules_legislative": "<strong>רמת ועדה (8 כללים):</strong> פרודוקטיביות חקיקתית, מבוי סתום מפלגתי, עדות מומחים",
-    "ministry_level_5_rules_budget": "<strong>רמת משרד (5 כללים):</strong> חריגות תקציב, כשלי מדיניות, כשלים באחריותיות",
-    "t_5_analytical_frameworks": "5 מסגרות אנליטיות",
-    "temporal_analysis_trend_detection_across": "<strong>ניתוח זמני:</strong> זיהוי מגמות לאורך תקופות זמן",
-    "comparative_analysis_cross_party_mp": "<strong>ניתוח השוואתי:</strong> בנצ'מרק בין-מפלגתי/חברי פרלמנט",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>זיהוי תבניות:</strong> זיהוי חריגות התנהגותיות",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>מודיעין חיזוי:</strong> חיזוי תוצאות בחירות ומידול קואליציות",
-    "network_analysis_influence_mapping_collaboration": "<strong>ניתוח רשת:</strong> מיפוי השפעה ודפוסי שיתוף פעולה",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> מוצרי נתונים של Citizen Intelligence Agency",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor מופעל על ידי<a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a>- פלטפורמת OSINT בקוד פתוח המעבדת נתונים פרלמנטריים שוודיים למוצרי מודיעין ניתנים לפעולה.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> דוחות הערכת סיכון",
-    "t_45_risk_rules_across_4_2": "45 כללי סיכון בארבעה תחומים מנתחים בזמן אמת התנהגות פוליטיקאים, משמעת מפלגתית, אפקטיביות ועדות ואחריותיות משרדית.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> ניתוח פעילות עונתית",
-    "z_score_anomaly_detection_identifies": "זיהוי אנומליות בציון Z מאתר דפוסי פעילות פרלמנטרית חריגים לפי רבעון, עם קווי בסיס היסטוריים מ-2002 ועד היום.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> מודיעין מחזורי בחירות",
-    "performance_tracking_across_9_election": "מעקב ביצועים לאורך יותר מ-9 מחזורי בחירות (1994–2034) עם חיזוי סיכונים, ניתוח שכבות מפלגה ומידול הסתברות קואליציונית.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> אינטגרציית נתונים פתוחים",
-    "all_intelligence_products_are_derived": "כל מוצרי המודיעין נגזרים ממקורות נתונים פתוחים רשמיים. הוויזואליזציות מתעדכנות אוטומטית באמצעות צינורות נתונים ליליים עם קאשינג של 24 שעות.",
-    "all_data_products_available_through": "כל מוצרי הנתונים הזמינים דרך פלטפורמת Citizen Intelligence Agency עם עדכונים בזמן אמת מהפרלמנט השוודי ממשקי API פתוחים של נתונים.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> מקורות נתונים ואינטגרציה",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor משלב מספר מקורות נתונים שבדיים ובינלאומיים סמכותיים:",
-    "swedish_parliament_riksdagen": "הפרלמנט השוודי (Riksdagen)",
-    "official_parliamentary_data_including_votes": "נתונים פרלמנטריים רשמיים הכוללים הצבעות, מסמכים, עבודת ועדות ומידע על חברי פרלמנט.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "רשות הבחירות השוודית",
-    "historical_election_results_voter_turnout": "תוצאות בחירות היסטוריות, שיעורי הצבעה וסטטיסטיקות בחירות לכלל הבחירות הלאומיות.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "הרשות לניהול פיננסי (ESV)",
-    "government_budget_data_public_spending": "נתוני תקציב ממשלתי, ניתוח הוצאות ציבוריות ודיווח על אחריותיות פיננסית.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "נתונים פתוחים של הבנק העולמי",
-    "country_level_economic_and_development": "מדדים כלכליים ופיתוחיים ברמת מדינה לצורך ניתוח השוואתי בינלאומי.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> חדר חדשות פוליטיות מונע בינה מלאכותית",
-    "riksdagsmonitor_s_agentic_news_generation": "צינור יצירת החדשות האוטונומי של Riksdagsmonitor הוא חדר החדשות הראשון בעולם לניטור פרלמנטרי שמופעל כולו בבינה מלאכותית. בעזרת Claude Opus דרך GitHub Copilot Coding Agent, עשרה תזרימי עבודה מתמחים (9 מתוזמנים + 1 לפי דרישה) מייצרים באופן עצמאי ניתוח פוליטי עמוק — לא תקצירים שטחיים, אלא מוצרי מודיעין מובנים עם אימות מקורות, איזון בין מפלגות ומתודולוגיית OSINT התואמת ל-GDPR.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> מודיעין פוליטי",
-    "deep_dive_analysis_of_swedish": "ניתוח מעמיק של הדינמיקה הפרלמנטרית השוודית, אסטרטגיות מפלגתיות ומגמות חקיקה.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> נווט בדינמיקת מפלגות",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> עקוב אחרי הצעות חוק",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> נטר אינדיקטורי סיכון",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> חקור דפוסי הצבעה",
-    "explore_intelligence_products": "חקור מוצרי מודיעין →",
-    "page_title": "Riksdagsmonitor | פלטפורמת מודיעין לבחירות שוודיה 2026 | ניטור הפרלמנט"
+    "hero": {
+      "title": "מה החליט הפרלמנט השוודי השבוע",
+      "lead": "הסברים פשוטים על ההצבעות, הדיונים וההחלטות בפרלמנט השוודי, עם הנתונים שמאחוריהם."
+    },
+    "seats": {
+      "summary": "349 המושבים של הפרלמנט השוודי לפי מפלגה:",
+      "caption": "מושבים לפי מפלגה",
+      "vacant": "פנוי",
+      "independent": "עצמאי"
+    },
+    "thisWeek": {
+      "title": "השבוע במליאה",
+      "quiet": "אין החלטות במליאה השבוע. אלה ההחלטות האחרונות.",
+      "none": "עדיין אין מאמרים על החלטות.",
+      "allNews": "כל החדשות"
+    },
+    "search": {
+      "title": "בדקו את העובדות",
+      "label": "חיפוש הצבעות, חברי פרלמנט ומסמכים",
+      "button": "חיפוש",
+      "noMatch": "שום דבר לא תאם את החיפוש. נסו את לוחות המידע או את הנתונים הפתוחים.",
+      "unavailable": "החיפוש אינו זמין כרגע. נסו את לוחות המידע או את הנתונים הפתוחים.",
+      "kinds": {
+        "member": "חברי פרלמנט",
+        "vote": "הצבעות",
+        "document": "מסמכים"
+      },
+      "votes": "כל הצבעה, לפי מפלגה וחבר פרלמנט",
+      "votesLink": "הצבעות",
+      "dashboards": "לוחות מידע של מפלגות וועדות",
+      "dashboardsLink": "לוחות מידע",
+      "download": "הורדת הנתונים כקובץ CSV",
+      "downloadLink": "נתונים פתוחים"
+    },
+    "steps": {
+      "title": "איך הצעת חוק הופכת לחוק",
+      "lead": "ארבעה שלבים שכל החלטה עוברת. כל שלב מוביל לשיעור קצר עם שאלות לדיון.",
+      "bill": {
+        "title": "הצעת חוק או הצעה",
+        "text": "הממשלה מגישה הצעת חוק, וחברי הפרלמנט עונים בהצעות."
+      },
+      "committee": {
+        "title": "ועדה",
+        "text": "אחת מ-15 הוועדות בוחנת אותה וכותבת דוח."
+      },
+      "debate": {
+        "title": "דיון",
+        "text": "חברי הפרלמנט דנים בדוח במליאה."
+      },
+      "vote": {
+        "title": "הצבעה",
+        "text": "כל 349 חברי הפרלמנט יכולים להצביע, והרוב מחליט."
+      }
+    },
+    "subscribe": {
+      "title": "ניתוח מעמיק, כל שבוע",
+      "text": "המנויים מקבלים סיכום שבועי, היסטוריית הצבעות של חברי הפרלמנט ותחזיות לוועדות. אפשר לבטל בכל עת.",
+      "button": "להתחיל מינוי",
+      "price": "9 אירו לחודש"
+    },
+    "parties": {
+      "V": "מפלגת השמאל",
+      "S": "הסוציאל-דמוקרטים",
+      "MP": "המפלגה הירוקה",
+      "C": "מפלגת המרכז",
+      "L": "הליברלים",
+      "KD": "הנוצרים-דמוקרטים",
+      "M": "המתונים",
+      "SD": "דמוקרטי שוודיה"
+    }
   },
   "politicians": {
     "skip_to_main_content": "דלג לתוכן הראשי",
@@ -757,6 +732,235 @@
     "language": {
       "label": "שפה",
       "select": "בחירת שפה"
+    }
+  },
+  "frame": {
+    "skipLink": "דילוג לתוכן",
+    "menuLabel": "תפריט ראשי",
+    "menu": {
+      "news": "חדשות",
+      "dashboards": "לוחות נתונים",
+      "learn": "ללמוד",
+      "members": "אזור החברים"
+    },
+    "theme": {
+      "label": "ערכת נושא כהה",
+      "on": "ערכת הנושא הכהה פעילה",
+      "off": "ערכת הנושא הכהה כבויה"
+    },
+    "subscribe": "הרשמה למינוי",
+    "account": "החשבון שלך",
+    "footer": {
+      "label": "מידע על האתר",
+      "about": "אודות",
+      "openData": "נתונים פתוחים",
+      "privacy": "פרטיות",
+      "accessibility": "נגישות",
+      "sitemap": "מפת האתר",
+      "sourceCode": "קוד מקור",
+      "credit": "Riksdagsmonitor הוא קוד פתוח. הנתונים מהפרלמנט השוודי (Riksdag) ומ־Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "ללמוד",
+    "lead": "חמישה שיעורים קצרים על אופן פעולתו של הפרלמנט השוודי, כל אחד סביב הצבעה אמיתית, עם שאלות לדיון.",
+    "empty": {
+      "title": "השיעורים זמינים באנגלית ובשוודית",
+      "body": "השיעורים כתובים באנגלית ובשוודית. בחרו באחת השפות כדי לקרוא.",
+      "showEnglish": "שיעורים באנגלית",
+      "showSwedish": "שיעורים בשוודית"
+    }
+  },
+  "openData": {
+    "title": "נתונים פתוחים",
+    "lead": "כל הטבלאות שמאחורי האתר, כקובצי CSV שאפשר לפתוח בכל תוכנת גיליונות.",
+    "file": "קובץ",
+    "size": "גודל",
+    "download": "הורדה",
+    "source": "הנתונים מגיעים מהנתונים הפתוחים של הפרלמנט השוודי, ומרוכזים בטבלאות על ידי Citizen Intelligence Agency, פרויקט קוד פתוח.",
+    "riksdagen": "הנתונים הפתוחים של הפרלמנט השוודי"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "הנתונים העדכניים",
+      "label": "תקופה",
+      "session": "מושב {{session}}",
+      "term": "כהונה {{term}}",
+      "all": "כל הנתונים"
+    },
+    "change": {
+      "points": "{{change}} נקודות לעומת התקופה הקודמת",
+      "value": "{{change}} לעומת התקופה הקודמת",
+      "same": "זהה לתקופה הקודמת",
+      "none": "אין תקופה קודמת להשוואה"
+    },
+    "figure": {
+      "seats": "מושבים בריקסדאג",
+      "parties": "מפלגות עם מושבים",
+      "votesCast": "קולות רשומים",
+      "documents": "מסמכים",
+      "committees": "ועדות",
+      "pairs": "זוגות מפלגות שהושוו",
+      "votesHeld": "הצבעות שהתקיימו",
+      "perYear": "הצבעות בשנה",
+      "unusualQuarters": "רבעונים חריגים",
+      "criticalQuarters": "רבעונים חריגים מאוד",
+      "bills": "הצעות חוק של הממשלה",
+      "members": "חברים שנספרו",
+      "highest": "הגבוה ביותר: {{name}}",
+      "lowest": "הנמוך ביותר: {{name}}",
+      "votesCounted": "הצבעות שנספרו",
+      "votes": "הצבעות בתקופה",
+      "smallestMargin": "הפער הקטן ביותר"
+    },
+    "labels": {
+      "score": "ציון",
+      "term": "קדנציה",
+      "approval": "שיעור אישור",
+      "severity": "מידת החריגות",
+      "member": "חבר",
+      "rule": "כלל",
+      "noParty": "ללא מפלגה",
+      "seats": "מושבים",
+      "votesCast": "קולות רשומים",
+      "documents": "מסמכים",
+      "votedAlike": "הצביעו באותו אופן",
+      "pair": "זוג מפלגות",
+      "sharedVotes": "הצבעות שבהן השתתפו שתיהן",
+      "votesHeld": "הצבעות שהתקיימו",
+      "quarter": "רבעון {{quarter}}",
+      "quarterHeading": "רבעון",
+      "kind": "סוג",
+      "bills": "הצעות חוק של הממשלה",
+      "riskScore": "ציון סיכון ממוצע",
+      "riskLevel": "רמת סיכון",
+      "ministry": "משרד ממשלתי",
+      "category": "קטגוריה",
+      "party": "מפלגה",
+      "shareWithGovernment": "שיעור ההצבעות עם הממשלה",
+      "votesWithGovernment": "הצבעות עם הממשלה",
+      "votesCounted": "הצבעות שנספרו",
+      "matter": "נושא",
+      "date": "תאריך",
+      "yes": "בעד",
+      "no": "נגד",
+      "margin": "פער",
+      "attendance": "נוכחות",
+      "received": "עניינים שהתקבלו",
+      "reported": "דוחות שהוגשו",
+      "committee": "ועדה",
+      "year": "שנה",
+      "value": "ערך"
+    },
+    "explainerHeading": "מה זה מראה",
+    "download": "הורדת הנתונים (CSV)",
+    "noData": "אין נתונים לתקופה זו.",
+    "loadError": "לא ניתן היה לטעון את הנתונים. נסו שוב.",
+    "retry": "נסו שוב",
+    "loading": "טוען את הנתונים…",
+    "moreCharts": "תרשימים נוספים",
+    "showValues": "הצגת הערכים"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "מושבים בריקסדאג",
+      "finding": "ל-{{party}} יש הכי הרבה מושבים: {{seats}} מתוך {{total}}",
+      "explainer": "המושבים שבידי חברי כל מפלגה בריקסדאג כעת. מושבים שנספרו: {{total}}."
+    },
+    "parties": {
+      "title": "קולות רשומים לפי מפלגה",
+      "finding": "{{period}}: לחברי {{party}} היו הכי הרבה קולות רשומים ({{count}})",
+      "explainer": "הקולות הרשומים של כל מפלגה בשנה: בעד, נגד, נמנע ונעדר. למפלגות גדולות יש יותר קולות. קולות רשומים: {{total}}."
+    },
+    "committees": {
+      "title": "מסמכים לפי ועדה",
+      "finding": "{{period}}: {{committee}} טיפלה בהכי הרבה מסמכים ({{count}})",
+      "explainer": "המסמכים שכל ועדה טיפלה בהם בשנה. מסמכים שנספרו: {{total}}."
+    },
+    "coalitions": {
+      "title": "באיזו תדירות מפלגות מצביעות באותו אופן",
+      "finding": "{{pair}} הצביעו באותו אופן הכי הרבה: ב-{{share}} מההצבעות שבהן השתתפו שתיהן",
+      "explainer": "לכל זוג מפלגות, שיעור ההצבעות שבהן שתיהן הצביעו באותו אופן. חברים ללא מפלגה אינם נספרים. זוגות שהושוו: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "הצבעות בכל שנה בקדנציה",
+      "finding": "{{period}}: הכי הרבה הצבעות התקיימו ב-{{year}} ({{count}})",
+      "explainer": "ההצבעות בכל שנה של הקדנציה. שנה נספרת בקדנציה שבה היא מתחילה. שנים שנספרו: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "הצבעות לפי רבעון",
+      "finding": "{{period}}: הרבעון העמוס ביותר היה {{quarter}} ({{count}} הצבעות)",
+      "explainer": "ההצבעות בכל רבעון של השנה. הצבעות שנספרו: {{total}}."
+    },
+    "preElection": {
+      "title": "הרבעון האחרון של כל שנה לפני הבחירות",
+      "finding": "הצבעות ברבעון האחרון של {{year}}: {{count}}",
+      "explainer": "רבעון אוקטובר עד דצמבר של כל שנה לפני הבחירות, בהשוואה לשנה הקודמת. שנים שנספרו: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "רבעונים חריגים",
+      "finding": "הנפוץ ביותר: {{type}} ({{count}} מתוך {{total}} רבעונים חריגים)",
+      "explainer": "רבעונים שבהם ההצבעות, הנוכחות או המסמכים היו רחוקים מהרגיל לאותה עונה. רבעונים חריגים: {{total}}.",
+      "types": {
+        "attendance": "נוכחות חריגה",
+        "votes": "מספר הצבעות חריג",
+        "document": "מספר מסמכים חריג",
+        "votesAndAttendance": "הצבעות ונוכחות חריגות"
+      }
+    },
+    "ministers": {
+      "title": "תפוקת המשרדים",
+      "finding": "{{period}}: {{ministry}} הפיק הכי הרבה מסמכים ({{count}})",
+      "findingOne": "{{period}}: {{ministry}} הפיק {{count}} מסמכים",
+      "explainer": "המסמכים והצעות החוק של הממשלה שהופקו בכל רבעון של השנה. משרדים בנתונים: {{ministries}}."
+    },
+    "risk": {
+      "title": "ציון סיכון ממוצע לפי מפלגה",
+      "finding": "לחברי {{party}} יש את ציון הסיכון הממוצע הגבוה ביותר: {{score}}",
+      "explainer": "ציון הסיכון הממוצע של חברי כל מפלגה, משוקלל לפי מספר החברים. חברים ללא מפלגה אינם נספרים. חברים שנספרו: {{members}}."
+    },
+    "politician": {
+      "title": "חברים לפי רמת סיכון",
+      "finding": "רמת הסיכון של רוב החברים: {{level}} ({{count}} מתוך {{total}})",
+      "explainer": "כמה חברים יש להם רמת סיכון נמוכה, בינונית או גבוהה. חברים שנספרו: {{total}}.",
+      "levels": {
+        "low": "נמוכה",
+        "medium": "בינונית",
+        "high": "גבוהה"
+      }
+    },
+    "related": "לוחות נוספים",
+    "allDashboards": "כל הלוחות",
+    "newViews": "הצבעות, נוכחות וועדות",
+    "governmentAlignment": {
+      "title": "הצבעות עם הממשלה",
+      "pageTitle": "הצבעות עם הממשלה | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} הצביעה עם הממשלה ב-{{share}} מההצבעות",
+      "explainer": "שיעור ההצבעות שבהן כל מפלגה הצביעה כמו מפלגות הממשלה. הצבעות שנספרו: {{votes}}. כשיש מעט הצבעות, הצבעה אחת יכולה לשנות שיעור הרבה."
+    },
+    "closeVotes": {
+      "title": "ההצבעות הצמודות ביותר",
+      "pageTitle": "ההצבעות הצמודות ביותר | Riksdagsmonitor",
+      "finding": "{{period}}: ההצבעה הצמודה ביותר הייתה על {{matter}}, בפער של {{margin}}",
+      "narrow": "פער של {{margin}} או פחות",
+      "explainer": "הפער בין בעד לנגד במליאה בכל הצבעה, הקטן ביותר ראשון. הצבעות בתקופה: {{votes}}. כל נושא מקושר לכתבה עליו או להצבעה באתר data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "נוכחות",
+      "pageTitle": "נוכחות | Riksdagsmonitor",
+      "finding": "{{period}}: ל-{{party}} הייתה הנוכחות הטובה ביותר, נוכחות ב-{{share}} מההצבעות",
+      "explainer": "שיעור ההצבעות של כל מפלגה שבהן חבריה היו נוכחים. הצבעות שנספרו: {{votes}}. חפשו חבר פרלמנט למטה.",
+      "lookupLabel": "חיפוש חבר פרלמנט",
+      "lookupButton": "הצגת נוכחות",
+      "member": "{{name}} נכח ב-{{share}} מההצבעות בתקופה זו.",
+      "memberNone": "אין הצבעות רשומות עבור {{name}} בתקופה זו.",
+      "memberUnknown": "אין חבר פרלמנט בשם הזה. בחרו שם מהרשימה."
+    },
+    "committeeWorkload": {
+      "title": "עומס העבודה של הוועדות",
+      "pageTitle": "עומס העבודה של הוועדות | Riksdagsmonitor",
+      "finding": "{{period}}: {{committee}} קיבלה הכי הרבה עניינים ({{count}})",
+      "explainer": "העניינים שכל ועדה קיבלה והדוחות שהגישה בשנה. עניינים שהתקבלו: {{received}}. דוחות שהוגשו: {{reported}}."
     }
   }
 }

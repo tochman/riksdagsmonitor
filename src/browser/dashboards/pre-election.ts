@@ -30,6 +30,8 @@ import {
 } from '../shared/index.js';
 
 import type { CSVRow } from '../shared/index.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { preElectionView } from '../dashboard-views/existing/pre-election.js';
 
 const Chart = (globalThis as unknown as { Chart: { new(ctx: HTMLCanvasElement | CanvasRenderingContext2D | null, config: Record<string, unknown>): unknown; register(...items: unknown[]): void } }).Chart;
 
@@ -631,7 +633,13 @@ function updateStatusCards(dataManager: PreElectionDataManager): void {
 
 export { PreElectionDataManager, PreElectionCharts };
 
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
+  await mountWithCharts(preElectionView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   const dashboard = document.getElementById('pre-election-dashboard');
   if (!dashboard) return;
 

@@ -29,11 +29,17 @@ const PAGE = `<!DOCTYPE html>
 </html>`;
 
 describe('UI_PAGES', () => {
-  it('lists the home, politician, dashboard hub, nine dashboards and news list', () => {
+  it('lists the home, politician, dashboard hub, nine dashboards, four new views (U5), news list, Learn and open data', () => {
     expect(UI_PAGES).toContain('index.html');
     expect(UI_PAGES).toContain('news/index.html');
     expect(UI_PAGES).toContain('dashboards/parties.html');
-    expect(UI_PAGES).toHaveLength(13);
+    expect(UI_PAGES).toContain('dashboards/government-alignment.html');
+    expect(UI_PAGES).toContain('dashboards/close-votes.html');
+    expect(UI_PAGES).toContain('dashboards/attendance.html');
+    expect(UI_PAGES).toContain('dashboards/committee-workload.html');
+    expect(UI_PAGES).toContain('learn/index.html');
+    expect(UI_PAGES).toContain('open-data/index.html');
+    expect(UI_PAGES).toHaveLength(19);
   });
 });
 

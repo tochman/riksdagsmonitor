@@ -307,8 +307,9 @@ Cypress.Commands.add('assertNoConsoleErrors', () => {
 });
 
 /**
- * Assert the page's `#theme-toggle` button is wired up by
- * `/js/theme-toggle.js` and successfully flips
+ * Assert the page's `#theme-toggle` button (the frame's theme switch,
+ * wired by `src/browser/frame/theme-switch.ts` since U2; formerly
+ * `/js/theme-toggle.js`) successfully flips
  * `document.documentElement[data-theme]` between `dark` and `light`.
  *
  * Regression guard for the dashboard-build-script bug where
@@ -373,6 +374,23 @@ Cypress.Commands.add('stubConsoleError', () => {
 });
 
 /**
+ * Remove the service worker and its caches for the site's origin, so the
+ * next visit fetches its CSVs from the network and `cy.intercept` sees them.
+ * `sw.js` serves `/cia-data/*.csv` stale-while-revalidate, so a CSV cached by
+ * an earlier test would otherwise bypass an intercepted failure or empty
+ * file (U5). Chromium browsers only (Chrome and Electron), as the specs run.
+ */
+Cypress.Commands.add('clearOfflineCache', () => {
+  cy.wrap(Cypress.automation('remote:debugger:protocol', {
+    command: 'Storage.clearDataForOrigin',
+    params: {
+      origin: Cypress.config('baseUrl'),
+      storageTypes: 'service_workers,cache_storage',
+    },
+  }), { log: false });
+});
+
+/**
  * Intercept and stub API calls
  */
 Cypress.Commands.add('stubCIAData', () => {
@@ -403,6 +421,70 @@ Cypress.Commands.add('checkConsoleErrors', () => {
     cy.spy(win.console, 'error');
   });
 });
+
+/**
+ * Run axe-core (WCAG 2.1 A and AA rules) on the Direction A frame — the
+ * header, skip link and footer — and fail listing every violation
+ * (AC1.2.4). axe-core is injected from `node_modules` (no CDN). cypress-axe
+ * is not used: its peer range stops at Cypress 15 and this project runs
+ * Cypress 16.
+ */
+Cypress.Commands.add('checkFrameA11y', () => {
+  runAxe(
+    '[data-rm-frame]',
+    { include: [['header[data-rm-frame="header"]'], ['footer[data-rm-frame="footer"]'], ['[data-rm-frame-item="skip"]']] },
+    'axe WCAG 2.1 AA violations in the frame',
+  );
+});
+
+/**
+ * Run axe-core (WCAG 2.1 A and AA rules) on the whole page and fail listing
+ * every violation (U4 public pages).
+ */
+Cypress.Commands.add('checkPageA11y', () => {
+  runAxe(null, null, 'axe WCAG 2.1 AA violations');
+});
+
+/**
+ * Inject axe-core and run it on `context` (the whole document when null).
+ * Colour transitions inside `animated` (every animation when null) are
+ * jumped to their end first, so axe measures the settled theme rather than
+ * a colour halfway between themes.
+ */
+function runAxe(animated, context, label) {
+  cy.document({ log: false }).then((doc) => {
+    doc.getAnimations().forEach((animation) => {
+      const target = animation.effect && animation.effect.target;
+      // An endless animation (a pulsing marker, a spinner) has no end to jump
+      // to and is not a theme transition, so it is left running.
+      const timing = animation.effect && animation.effect.getComputedTiming();
+      if (timing && timing.endTime === Infinity) return;
+      if (!animated || (target && target.closest && target.closest(animated))) animation.finish();
+    });
+  });
+  cy.readFile('node_modules/axe-core/axe.min.js', { log: false }).then((source) => {
+    // Dashboards keep the main thread busy drawing charts, so axe can take
+    // longer than the default 5 s there.
+    cy.window({ log: false }).then({ timeout: 30000 }, (win) => {
+      // An inline <script> rather than eval: the pages' CSP allows
+      // 'unsafe-inline' but not 'unsafe-eval'.
+      if (!win.axe) {
+        const script = win.document.createElement('script');
+        script.textContent = source;
+        win.document.head.appendChild(script);
+      }
+      return win.axe.run(
+        context ?? win.document,
+        { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } },
+      );
+    }).then((results) => {
+      const summary = results.violations.map(
+        (v) => `${v.id} (${v.impact}): ${v.help} — ${v.nodes.map((n) => `${n.target.join(' ')}: ${n.failureSummary}`).join('; ')}`,
+      );
+      expect(summary, label).to.deep.equal([]);
+    });
+  });
+}
 
 /**
  * Test back-to-top button

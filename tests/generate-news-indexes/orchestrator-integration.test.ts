@@ -197,23 +197,22 @@ describe('generateAllIndexes', () => {
       expect(enContent).toMatch(/<!-- app-version: v\d+\.\d+\.\d+ -->/);
     });
 
-    it('should include the unified `rm-site-footer` 3-column trust block', () => {
-      // Legacy `.footer-disclaimer` row is replaced by the canonical
-      // 3-column rm-footer trust block (parity with article + sitemap + PI).
-      expect(enContent).toContain('class="rm-footer-col rm-footer-trust"');
-      expect(enContent).toContain('Transparency &amp; compliance');
-      // GitHub issues link still appears via the navigate column.
+    it('should include the Direction A frame footer (parity with article + sitemap + PI)', () => {
+      expect(enContent).toContain('data-rm-frame="footer"');
+      expect(enContent).toContain('>Open data</a>');
+      // The source-code link points at the repository.
       expect(enContent).toContain('https://github.com/Hack23/riksdagsmonitor');
     });
 
-    it('should include the unified `rm-site-header` chrome with theme toggle', () => {
-      expect(enContent).toContain('class="rm-site-header"');
+    it('should include the Direction A frame header with the theme switch', () => {
+      expect(enContent).toContain('data-rm-frame="header"');
       expect(enContent).toContain('id="theme-toggle"');
-      // Legacy `.theme-toggle-btn` is replaced by `.rm-theme-toggle`.
-      expect(enContent).toContain('class="rm-theme-toggle"');
+      expect(enContent).toContain('data-rm-theme-switch');
       expect(enContent).not.toContain('class="theme-toggle-btn"');
+      // The news list is the current section.
+      expect(enContent).toMatch(/data-rm-frame-item="news"[^>]*aria-current="page"/);
       // Browser-filled language picker slot (replaces the <details> switcher).
-      expect(enContent).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+      expect(enContent).toContain('<span class="rm-lang-picker-slot" data-rm-language-slot>');
       expect(enContent).not.toContain('class="rm-lang-switcher"');
       expect(enContent).toContain('/src/browser/i18n-entry.ts');
     });

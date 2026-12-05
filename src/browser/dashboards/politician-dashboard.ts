@@ -39,6 +39,8 @@ import {
 
 import type { CSVRow } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { politicianView } from '../dashboard-views/existing/politician.js';
 
 const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
 
@@ -639,6 +641,11 @@ function showError(message: string): void {
  * computes Top-10 lists, and renders Chart.js visualizations.
  */
 export async function init(): Promise<void> {
+  await mountWithCharts(politicianView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   logger.debug('Initializing Politician Dashboard...');
 
   try {

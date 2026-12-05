@@ -14,6 +14,7 @@
 
 import type { Language } from '../../types/language.js';
 import type { FAQItem } from '../../types/editorial.js';
+import type { FrameSection } from '../../../src/browser/frame/current-section.js';
 
 /**
  * One breadcrumb node. The last item in the array is rendered with
@@ -58,12 +59,21 @@ export interface ChromeOptions {
    */
   readonly ogType?: 'article' | 'website';
   /**
-   * Custom breadcrumb path used by `buildChrome` to render the sub-navigation
-   * row. The last item is the current page. When omitted, `buildChrome`
-   * falls back to the legacy 3-tier `Home > Political Intelligence > {title}`
-   * breadcrumb used by individual articles.
+   * @deprecated The Direction A frame has no breadcrumb row, so this is
+   * ignored by the header. Kept so existing callers still compile; the
+   * BreadcrumbList JSON-LD in the head is unaffected.
    */
   readonly breadcrumb?: readonly BreadcrumbItem[];
+  /**
+   * The id of the page's `<main>`, which the skip link targets (AC1.2.1).
+   * Defaults to `main`.
+   */
+  readonly mainId?: string;
+  /**
+   * The main-menu section marked `aria-current="page"` (AC1.1.2). `null`
+   * marks none. When omitted, it is worked out from `canonicalPath`.
+   */
+  readonly currentSection?: FrameSection | null;
   /**
    * Filename used by the lang-switcher fallback (when an explicit
    * `hreflangAlternates` entry for a given language is not supplied). For

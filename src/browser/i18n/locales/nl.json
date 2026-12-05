@@ -196,7 +196,10 @@
       "sort": "Sorteren:",
       "newest": "Nieuwste eerst",
       "oldest": "Oudste eerst",
-      "titleSort": "Titel"
+      "titleSort": "Titel",
+      "kind": "Soort",
+      "more": "Meer filters",
+      "label": "Filters"
     },
     "noResults": "Geen artikelen voldeden aan de filters",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "Engelse artikelen tonen",
       "showSwedish": "Zweedse artikelen tonen"
     },
-    "availableIn": "Beschikbaar in"
+    "availableIn": "Beschikbaar in",
+    "clearSearch": "Zoekopdracht wissen",
+    "articleLanguageNote": {
+      "en": "Dit artikel is in het Engels.",
+      "sv": "Dit artikel is in het Zweeds."
+    }
   },
   "home": {
-    "skip_to_main_content": "Ga naar hoofdinhoud",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">Zweeds verkiezingsinlichtingenplatform 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "Realtime parlementaire monitoring · Coalitievoorspellingen · 45 risicoregels · 50+ jaar gegevens",
-    "election_in_13_september_2026": "Verkiezingen over: <span id=\"countdown\">13 september 2026 (Tweede zondag van september)</span>",
-    "t_13_september_2026_second_sunday": "13 september 2026 (Tweede zondag van september)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> Politici gevolgd",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> Riksdag-stemmingen",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> Documenten verwerkt",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> Regeringsvoorstellen",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> Commissiebesluiten",
+    "page_title": "Riksdagsmonitor | Zweeds verkiezingsintelligentieplatform 2026 | Parlementaire monitoring",
     "attr": {
       "aria_label_news": "Nieuws",
       "aria_label_news_coverage_types": "Typen nieuwsverslaggeving",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "Terug naar boven",
       "title_back_to_top": "Terug naar boven"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> Door AI vernieuwde politieke journalistiek",
-    "ai_generated_political_intelligence_coverage": "AI-gegenereerde politieke inlichtingenverslaggeving over de Zweedse Riksdag, dagelijks geproduceerd door AI-agenten met Citizen Intelligence Agency OSINT-data. Geautomatiseerde analyse van regeringsvoorstellen, commissierapporten, oppositiemoties, parlementaire vragen en avondverdiepingen — in 14 talen.",
-    "committee_reports": "📋 Commissierapporten",
-    "government_propositions": "📜 Regeringsvoorstellen",
-    "opposition_motions": "✊ Oppositiemoties",
-    "parliamentary_questions": "❓ Parlementaire vragen",
-    "evening_analysis": "🌙 Avondanalyse",
-    "t_14_languages": "🌍 14 talen",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>Lees het nieuws</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> Inlichtingendashboard",
-    "explore_interactive_visualizations_powered_by": "Verken interactieve visualisaties van Citizen Intelligence Agency — verkiezingsprognose 2026, partijprestatieanalyse, 45-regels risicobeoordeling voor 349 parlementsleden, coalitiestabiliteit en commissienetwerkanalyse.",
-    "election_2026_predictions": "🗳️ Verkiezingsprognose 2026",
-    "party_performance": "📈 Partijprestatie",
-    "risk_assessment": "⚠️ Risicobeoordeling",
-    "coalition_analysis": "🤝 Coalitieanalyse",
-    "committee_networks": "🏛️ Commissienetwerken",
-    "mp_rankings": "👥 Parlementsranking",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>Dashboard openen</span>",
-    "current_coalition_tido_agreement": "Huidige coalitie: Tidö-akkoord",
-    "formation_october_2022_status_active": "Vorming: oktober 2022 | Status: actief | Meerderheid: 176 zetels (van 349 totaal)",
-    "coalition_stability_assessment": "Beoordeling van coalitiestabiliteit",
-    "majority_margin_1_seat_narrow": "<strong>Meerderheidsmarge:</strong> 1 zetel (smal)",
-    "cia_risk_assessment_12_major": "<strong>CIA-risicobeoordeling:</strong> 12 GROTE waarschuwingen, 5 KRITIEKE waarschuwingen gedetecteerd (laatste 90 dagen)",
-    "fragility_indicators_ideological_tensions_between": "<strong>Fragiliteitsindicatoren:</strong> ideologische spanningen tussen SD en L, kwetsbaar voor overlopen",
-    "stability_score_moderate_risk_72": "<strong>Stabiliteitsscore:</strong> Matig risico (72%)",
-    "political_intelligence_dashboards": "📊 Politieke inlichtingen-dashboards",
-    "nine_specialised_dashboards_covering_election": "Negen gespecialiseerde dashboards voor verkiezingscycli, partijprestaties, commissies, coalities, seizoenpatronen, pre-electorale monitoring, anomaliedetectie, ministers en risico — gebouwd op Citizen Intelligence Agency OSINT-data en de open-data-API van de Zweedse Riksdag.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/parties_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/committees_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/coalitions_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/seasonal-patterns_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/pre-election_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/anomaly-detection_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/ministers_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a> <a href=\"dashboards/risk_nl.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Open dashboard →</span></span></a>",
-    "comprehensive_intelligence_platform": "Uitgebreid intelligenceplatform",
-    "cia_delivers_systematic_political_transparency": "CIA levert systematische politieke transparantie via 45 risicoregels over 4 domeinen en 5 analytische kaders.",
-    "real_time_monitoring": "🔍 Realtime monitoring",
-    "coalition_prediction": "📊 Coalitievoorspelling",
-    "t_4_election_scenarios_modeled": "4 verkiezingsscenario’s gemodelleerd",
-    "historical_pattern_analysis_1971_2024": "Analyse van historische patronen (1971-2024)",
-    "party_discipline_tracking": "Volgen van partijdiscipline",
-    "defection_probability_estimation": "Schatting van kans op overlopen",
-    "government_formation_simulation": "Simulatie van regeringsvorming",
-    "fact_checking_infrastructure": "✅ Factcheck-infrastructuur",
-    "politician_claims_vs_voting_records": "Uitspraken van politici vs. stemregisters",
-    "party_platform_consistency_analysis": "Analyse van consistentie van partijprogramma’s",
-    "campaign_promise_tracking": "Volgen van campagnebeloften",
-    "real_time_debate_verification": "Realtime verificatie van debatten",
-    "historical_accountability_metrics": "Historische verantwoordingsmetrics",
-    "t_45_behavioral_risk_rules_active": "45 gedragsmatige risicoregels actief",
-    "minor_major_critical_severity_levels": "MINOR/MAJOR/CRITICAL severity levels",
-    "automated_alert_system": "Geautomatiseerd waarschuwingssysteem",
-    "trend_analysis_for_context": "Trendanalyse voor context",
-    "transparent_methodology": "Transparante methodologie",
-    "t_45_risk_rules_across_4": "45 risicoregels over 4 domeinen",
-    "politician_level_20_rules_attendance": "<strong>Politicusniveau (20 regels):</strong> Aanwezigheid, stemconsistentie, rolconflicten, productiviteit",
-    "party_level_12_rules_coalition": "<strong>Partijniveau (12 regels):</strong> Coalitiediscipline, ideologische verschuiving, interne conflicten",
-    "committee_level_8_rules_legislative": "<strong>Commissieniveau (8 regels):</strong> Wetgevende productiviteit, partijpolitieke impasse, expertgetuigenis",
-    "ministry_level_5_rules_budget": "<strong>Ministerieniveau (5 regels):</strong> Budgetoverschrijdingen, beleidsfalen, tekortschietende verantwoording",
-    "t_5_analytical_frameworks": "5 analytische kaders",
-    "temporal_analysis_trend_detection_across": "<strong>Temporele analyse:</strong> Trenddetectie over tijdsperioden",
-    "comparative_analysis_cross_party_mp": "<strong>Vergelijkende analyse:</strong> Benchmarking tussen partijen/parlementariërs",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>Patroonherkenning:</strong> Detectie van gedragsanomalieën",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>Voorspellende intelligence:</strong> Voorspellen van verkiezingsuitkomsten en coalitiemodellering",
-    "network_analysis_influence_mapping_collaboration": "<strong>Netwerkanalyse:</strong> Invloed in kaart brengen en samenwerkingspatronen",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Dataproducten van Citizen Intelligence Agency",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor wordt aangedreven door de <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a> — een open-source OSINT-platform dat Zweedse parlementaire data omzet in bruikbare intelligenceproducten.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> Risicobeoordelingsrapporten",
-    "t_45_risk_rules_across_4_2": "45 risicoregels over 4 domeinen analyseren in realtime het gedrag van politici, partijdiscipline, commissie-effectiviteit en ministeriële verantwoording.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> Analyse van seizoensactiviteit",
-    "z_score_anomaly_detection_identifies": "Z-score-anomaliedetectie identificeert ongebruikelijke parlementaire activiteitspatronen per kwartaal, met historische baselines van 2002 tot nu.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> Verkiezingscyclus-intelligence",
-    "performance_tracking_across_9_election": "Prestatiemonitoring over 9+ verkiezingscycli (1994–2034) met voorspellende risicoprognose, analyse van partijniveaus en modellering van coalitiekansen.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> Integratie van open data",
-    "all_intelligence_products_are_derived": "Alle intelligenceproducten zijn afgeleid van officiële open databronnen. Visualisaties worden automatisch bijgewerkt via nachtelijke datapijplijnen met 24-uurs caching.",
-    "all_data_products_available_through": "Alle dataproducten zijn beschikbaar via het Citizen Intelligence Agency-platform met realtime updates vanuit open data-API’s van het Zweedse parlement.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> Databronnen en integratie",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor integreert meerdere gezaghebbende Zweedse en internationale databronnen:",
-    "swedish_parliament_riksdagen": "Zweeds parlement (Riksdagen)",
-    "official_parliamentary_data_including_votes": "Officiële parlementaire data, waaronder stemmingen, documenten, commissiewerk en informatie over parlementariërs.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "Zweedse verkiezingsautoriteit",
-    "historical_election_results_voter_turnout": "Historische verkiezingsresultaten, opkomst en verkiezingsstatistieken voor alle nationale verkiezingen.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "Financiële beheerautoriteit (ESV)",
-    "government_budget_data_public_spending": "Overheidsbudgetdata, analyse van publieke uitgaven en rapportage over financiële verantwoording.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "Open data van de Wereldbank",
-    "country_level_economic_and_development": "Economische en ontwikkelingsindicatoren op landniveau voor internationale vergelijkende analyse.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI-gestuurde nieuwsproductie",
-    "riksdagsmonitor_s_agentic_news_generation": "De agentische nieuwsproductiepijplijn van Riksdagsmonitor is 's werelds eerste volledig AI-gestuurde politieke-intelligentie-nieuwsredactie voor parlementaire monitoring. Aangedreven door Claude Opus via de GitHub Copilot Coding Agent produceren onze 10 gespecialiseerde workflows (9 gepland + 1 on-demand) autonoom diepgaande politieke analyses — geen oppervlakkige samenvattingen, maar gestructureerde inlichtingenproducten met bronverificatie, meerpartijenbalans en een AVG-conforme OSINT-methodologie.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> Politieke Inlichtingen",
-    "deep_dive_analysis_of_swedish": "Diepteanalyse van Zweedse parlementaire dynamiek, partijstrategieën en wetgevingstrends.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> Navigeer partidynamiek",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> Volg wetsvoorstellen",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> Monitor risico-indicatoren",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> Onderzoek stempatronen",
-    "explore_intelligence_products": "Inlichtingenproducten verkennen →",
-    "page_title": "Riksdagsmonitor | Zweeds verkiezingsintelligentieplatform 2026 | Parlementaire monitoring"
+    "hero": {
+      "title": "Wat het Zweedse parlement deze week besloot",
+      "lead": "Eenvoudige uitleg over de stemmingen, debatten en besluiten in de Riksdag, met de gegevens erachter."
+    },
+    "seats": {
+      "summary": "De 349 zetels van de Riksdag, per partij:",
+      "caption": "Zetels per partij",
+      "vacant": "Vacant",
+      "independent": "Onafhankelijk"
+    },
+    "thisWeek": {
+      "title": "Deze week in de zaal",
+      "quiet": "De zaal heeft deze week geen besluiten. Dit zijn de meest recente.",
+      "none": "Er zijn nog geen artikelen over besluiten.",
+      "allNews": "Al het nieuws"
+    },
+    "search": {
+      "title": "Controleer de feiten",
+      "label": "Zoek stemmingen, leden en documenten",
+      "button": "Zoeken",
+      "noMatch": "Niets gevonden. Probeer de overzichten of de open data.",
+      "unavailable": "Zoeken werkt nu niet. Probeer de overzichten of de open data.",
+      "kinds": {
+        "member": "Leden",
+        "vote": "Stemmingen",
+        "document": "Documenten"
+      },
+      "votes": "Elke stemming, per partij en lid",
+      "votesLink": "Stemmingen",
+      "dashboards": "Overzichten van partijen en commissies",
+      "dashboardsLink": "Overzichten",
+      "download": "Download de gegevens als CSV",
+      "downloadLink": "Open data"
+    },
+    "steps": {
+      "title": "Hoe een wetsvoorstel wet wordt",
+      "lead": "Vier stappen die elk besluit doorloopt. Elke stap leidt naar een korte les met vragen om te bespreken.",
+      "bill": {
+        "title": "Wetsvoorstel of motie",
+        "text": "De regering dient een wetsvoorstel in, en leden reageren met moties."
+      },
+      "committee": {
+        "title": "Commissie",
+        "text": "Een van de 15 commissies bestudeert het en schrijft een verslag."
+      },
+      "debate": {
+        "title": "Debat",
+        "text": "De leden debatteren over het verslag in de zaal."
+      },
+      "vote": {
+        "title": "Stemming",
+        "text": "Alle 349 leden kunnen stemmen, en de meerderheid beslist."
+      }
+    },
+    "subscribe": {
+      "title": "Diepere analyse, elke week",
+      "text": "Abonnees krijgen een wekelijks overzicht, het stemgedrag van leden en verwachtingen voor de commissies. Altijd opzegbaar.",
+      "button": "Start een abonnement",
+      "price": "€ 9 per maand"
+    },
+    "parties": {
+      "V": "Linkse Partij",
+      "S": "Sociaaldemocraten",
+      "MP": "Groene Partij",
+      "C": "Centrumpartij",
+      "L": "Liberalen",
+      "KD": "Christendemocraten",
+      "M": "Gematigden",
+      "SD": "Zweedse Democraten"
+    }
   },
   "politicians": {
     "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -757,6 +732,235 @@
     "language": {
       "label": "Taal",
       "select": "Kies taal"
+    }
+  },
+  "frame": {
+    "skipLink": "Naar de inhoud",
+    "menuLabel": "Hoofdmenu",
+    "menu": {
+      "news": "Nieuws",
+      "dashboards": "Overzichten",
+      "learn": "Leren",
+      "members": "Ledengedeelte"
+    },
+    "theme": {
+      "label": "Donker thema",
+      "on": "Donker thema staat aan",
+      "off": "Donker thema staat uit"
+    },
+    "subscribe": "Abonneren",
+    "account": "Je account",
+    "footer": {
+      "label": "Informatie over de site",
+      "about": "Over ons",
+      "openData": "Open data",
+      "privacy": "Privacy",
+      "accessibility": "Toegankelijkheid",
+      "sitemap": "Sitemap",
+      "sourceCode": "Broncode",
+      "credit": "Riksdagsmonitor is open source. Gegevens van de Riksdag en de Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "Leren",
+    "lead": "Vijf korte lessen over hoe het Zweedse parlement werkt, elk rond een echte stemming, met vragen om te bespreken.",
+    "empty": {
+      "title": "De lessen zijn in het Engels en het Zweeds",
+      "body": "De lessen zijn geschreven in het Engels en het Zweeds. Kies een van die talen om ze te lezen.",
+      "showEnglish": "Lessen in het Engels",
+      "showSwedish": "Lessen in het Zweeds"
+    }
+  },
+  "openData": {
+    "title": "Open data",
+    "lead": "Alle tabellen achter deze site, als CSV-bestanden die u in elk spreadsheetprogramma kunt openen.",
+    "file": "Bestand",
+    "size": "Grootte",
+    "download": "Downloaden",
+    "source": "De gegevens komen uit de open data van de Riksdag en worden in tabellen gezet door Citizen Intelligence Agency, een opensourceproject.",
+    "riksdagen": "De eigen open data van de Riksdag"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "Nieuwste gegevens",
+      "label": "Periode",
+      "session": "Zitting {{session}}",
+      "term": "Zittingsperiode {{term}}",
+      "all": "Alle gegevens"
+    },
+    "change": {
+      "points": "{{change}} procentpunt ten opzichte van de vorige periode",
+      "value": "{{change}} ten opzichte van de vorige periode",
+      "same": "Gelijk aan de vorige periode",
+      "none": "Geen eerdere periode om mee te vergelijken"
+    },
+    "figure": {
+      "seats": "Zetels in de Riksdag",
+      "parties": "Partijen met zetels",
+      "votesCast": "Geregistreerde stemmen",
+      "documents": "Documenten",
+      "committees": "Commissies",
+      "pairs": "Vergeleken partijparen",
+      "votesHeld": "Gehouden stemmingen",
+      "perYear": "Stemmingen per jaar",
+      "unusualQuarters": "Ongewone kwartalen",
+      "criticalQuarters": "Zeer ongewone kwartalen",
+      "bills": "Wetsvoorstellen van de regering",
+      "members": "Getelde leden",
+      "highest": "Hoogste: {{name}}",
+      "lowest": "Laagste: {{name}}",
+      "votesCounted": "Getelde stemmingen",
+      "votes": "Stemmingen in de periode",
+      "smallestMargin": "Kleinste verschil"
+    },
+    "labels": {
+      "score": "Score",
+      "term": "Zittingsperiode",
+      "approval": "Goedkeuringspercentage",
+      "severity": "Hoe ongewoon",
+      "member": "Lid",
+      "rule": "Regel",
+      "noParty": "Geen partij",
+      "seats": "Zetels",
+      "votesCast": "Geregistreerde stemmen",
+      "documents": "Documenten",
+      "votedAlike": "Hetzelfde gestemd",
+      "pair": "Partijpaar",
+      "sharedVotes": "Stemmingen met beide",
+      "votesHeld": "Gehouden stemmingen",
+      "quarter": "Kwartaal {{quarter}}",
+      "quarterHeading": "Kwartaal",
+      "kind": "Soort",
+      "bills": "Wetsvoorstellen van de regering",
+      "riskScore": "Gemiddelde risicoscore",
+      "riskLevel": "Risiconiveau",
+      "ministry": "Ministerie",
+      "category": "Categorie",
+      "party": "Partij",
+      "shareWithGovernment": "Aandeel stemmen met de regering",
+      "votesWithGovernment": "Stemmen met de regering",
+      "votesCounted": "Getelde stemmingen",
+      "matter": "Onderwerp",
+      "date": "Datum",
+      "yes": "Voor",
+      "no": "Tegen",
+      "margin": "Verschil",
+      "attendance": "Aanwezigheid",
+      "received": "Ontvangen zaken",
+      "reported": "Uitgebrachte verslagen",
+      "committee": "Commissie",
+      "year": "Jaar",
+      "value": "Waarde"
+    },
+    "explainerHeading": "Wat dit laat zien",
+    "download": "De gegevens downloaden (CSV)",
+    "noData": "Er zijn geen gegevens voor deze periode.",
+    "loadError": "De gegevens konden niet worden geladen. Probeer het opnieuw.",
+    "retry": "Opnieuw proberen",
+    "loading": "Gegevens laden…",
+    "moreCharts": "Meer grafieken",
+    "showValues": "De waarden tonen"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "Zetels in de Riksdag",
+      "finding": "{{party}} heeft de meeste zetels: {{seats}} van {{total}}",
+      "explainer": "De zetels die de leden van elke partij nu in de Riksdag hebben. Getelde zetels: {{total}}."
+    },
+    "parties": {
+      "title": "Geregistreerde stemmen per partij",
+      "finding": "{{period}}: leden van {{party}} hadden de meeste geregistreerde stemmen ({{count}})",
+      "explainer": "De geregistreerde stemmen van elke partij in het jaar: voor, tegen, onthouding en afwezig. Grotere partijen hebben meer stemmen. Geregistreerde stemmen: {{total}}."
+    },
+    "committees": {
+      "title": "Documenten per commissie",
+      "finding": "{{period}}: {{committee}} behandelde de meeste documenten ({{count}})",
+      "explainer": "De documenten die elke commissie in het jaar behandelde. Getelde documenten: {{total}}."
+    },
+    "coalitions": {
+      "title": "Hoe vaak partijen hetzelfde stemmen",
+      "finding": "{{pair}} stemden het vaakst hetzelfde: in {{share}} van de stemmingen met beide",
+      "explainer": "Voor elk partijpaar het deel van de stemmingen waarin beide hetzelfde stemden. Leden zonder partij tellen niet mee. Vergeleken paren: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "Stemmingen per jaar in elke zittingsperiode",
+      "finding": "{{period}}: de meeste stemmingen waren in {{year}} ({{count}})",
+      "explainer": "De stemmingen in elk jaar van de zittingsperiode. Een jaar telt mee in de periode waarin het begint. Getelde jaren: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "Stemmingen per kwartaal",
+      "finding": "{{period}}: het drukste kwartaal was {{quarter}} ({{count}} stemmingen)",
+      "explainer": "De stemmingen in elk kwartaal van het jaar. Getelde stemmingen: {{total}}."
+    },
+    "preElection": {
+      "title": "Het laatste kwartaal van elk jaar voor de verkiezingen",
+      "finding": "Stemmingen in het laatste kwartaal van {{year}}: {{count}}",
+      "explainer": "Het kwartaal oktober tot december van elk jaar voor de verkiezingen, vergeleken met het jaar ervoor. Getelde jaren: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "Ongewone kwartalen",
+      "finding": "Meest voorkomend: {{type}} ({{count}} van {{total}} ongewone kwartalen)",
+      "explainer": "Kwartalen waarin stemmingen, aanwezigheid of documenten ver van normaal lagen voor die tijd van het jaar. Ongewone kwartalen: {{total}}.",
+      "types": {
+        "attendance": "Ongewone aanwezigheid",
+        "votes": "Ongewoon aantal stemmingen",
+        "document": "Ongewoon aantal documenten",
+        "votesAndAttendance": "Ongewone stemmingen en aanwezigheid"
+      }
+    },
+    "ministers": {
+      "title": "Productie van de ministeries",
+      "finding": "{{period}}: {{ministry}} maakte de meeste documenten ({{count}})",
+      "findingOne": "{{period}}: {{ministry}} maakte {{count}} documenten",
+      "explainer": "De documenten en wetsvoorstellen die in elk kwartaal van het jaar zijn gemaakt. Ministeries in de gegevens: {{ministries}}."
+    },
+    "risk": {
+      "title": "Gemiddelde risicoscore per partij",
+      "finding": "Leden van {{party}} hebben de hoogste gemiddelde risicoscore: {{score}}",
+      "explainer": "De gemiddelde risicoscore van de leden van elke partij, gewogen naar het aantal leden. Leden zonder partij tellen niet mee. Getelde leden: {{members}}."
+    },
+    "politician": {
+      "title": "Leden per risiconiveau",
+      "finding": "Risiconiveau van de meeste leden: {{level}} ({{count}} van {{total}})",
+      "explainer": "Hoeveel leden een laag, gemiddeld of hoog risiconiveau hebben. Getelde leden: {{total}}.",
+      "levels": {
+        "low": "Laag",
+        "medium": "Gemiddeld",
+        "high": "Hoog"
+      }
+    },
+    "related": "Meer overzichten",
+    "allDashboards": "Alle overzichten",
+    "newViews": "Stemmingen, aanwezigheid en commissies",
+    "governmentAlignment": {
+      "title": "Stemmen met de regering",
+      "pageTitle": "Stemmen met de regering | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} stemde in {{share}} van de stemmingen met de regering",
+      "explainer": "Het aandeel stemmingen waarin elke partij hetzelfde stemde als de regeringspartijen. Getelde stemmingen: {{votes}}. Bij weinig stemmingen kan één stemming een aandeel sterk veranderen."
+    },
+    "closeVotes": {
+      "title": "Spannendste stemmingen",
+      "pageTitle": "Spannendste stemmingen | Riksdagsmonitor",
+      "finding": "{{period}}: de spannendste stemming ging over {{matter}}, met een verschil van {{margin}}",
+      "narrow": "Verschil van {{margin}} of minder",
+      "explainer": "Het verschil tussen voor en tegen in de vergadering bij elke stemming, kleinste eerst. Stemmingen in de periode: {{votes}}. Elk onderwerp linkt naar het artikel erover of naar de stemming op data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "Aanwezigheid",
+      "pageTitle": "Aanwezigheid | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} had de beste aanwezigheid, aanwezig bij {{share}} van de stemmingen",
+      "explainer": "Het aandeel van de stemmen van elke partij waarbij haar leden aanwezig waren. Getelde stemmingen: {{votes}}. Zoek hieronder een lid op.",
+      "lookupLabel": "Een lid opzoeken",
+      "lookupButton": "Aanwezigheid tonen",
+      "member": "{{name}} was aanwezig bij {{share}} van de stemmingen in deze periode.",
+      "memberNone": "Geen geregistreerde stemmingen voor {{name}} in deze periode.",
+      "memberUnknown": "Geen lid met die naam. Kies een naam uit de lijst."
+    },
+    "committeeWorkload": {
+      "title": "Werklast van de commissies",
+      "pageTitle": "Werklast van de commissies | Riksdagsmonitor",
+      "finding": "{{period}}: {{committee}} ontving de meeste zaken ({{count}})",
+      "explainer": "De zaken die elke commissie ontving en de verslagen die ze in het jaar uitbracht. Ontvangen zaken: {{received}}. Uitgebrachte verslagen: {{reported}}."
     }
   }
 }

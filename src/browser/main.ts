@@ -18,6 +18,8 @@
 // ─── UI Components ───────────────────────────────────────────────────────────
 import { initBackToTop } from './ui/back-to-top.js';
 import { initI18n } from './i18n/index.js';
+import { initFrame } from './frame/index.js';
+import { initHome } from './home/index.js';
 
 // ─── Eager Dashboard: stats-loader (above-the-fold hero stats, no chart libs) ──
 import { init as initStats } from './dashboards/stats-loader.js';
@@ -87,6 +89,23 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     containerId: 'politician-dashboard',
     loader: () => loadDashboard(() => import('./dashboards/politician-dashboard.js')),
   },
+  // The four views built on the shared dashboard framework (U5).
+  {
+    containerId: 'government-alignment-dashboard',
+    loader: () => loadDashboard(() => import('./dashboard-views/pages/government-alignment.js')),
+  },
+  {
+    containerId: 'close-votes-dashboard',
+    loader: () => loadDashboard(() => import('./dashboard-views/pages/close-votes.js')),
+  },
+  {
+    containerId: 'attendance-dashboard',
+    loader: () => loadDashboard(() => import('./dashboard-views/pages/attendance.js')),
+  },
+  {
+    containerId: 'committee-workload-dashboard',
+    loader: () => loadDashboard(() => import('./dashboard-views/pages/committee-workload.js')),
+  },
 ];
 
 // ─── Initialization ─────────────────────────────────────────────────────────
@@ -100,8 +119,13 @@ async function initAll(): Promise<void> {
   const start = performance.now();
 
   initBackToTop();
+  // The frame's theme switch and signed-in state (does not wait for i18n).
+  void initFrame();
   // Translate the page before dashboards render (they read the language once).
   await initI18n().catch((error: unknown) => logger.error('i18n failed to load', error));
+  // The Direction A homepage (U4): "This week" for the interface language
+  // and the search box. Does nothing on other pages.
+  initHome();
 
   // Pages dedicated to a single dashboard (`/dashboards/<slug>.html`,
   // `/politician-dashboard*.html`) need the generous 2000 px pre-fetch
@@ -126,17 +150,10 @@ async function initAll(): Promise<void> {
   });
   void _lazyObserver;
 
-  // Start pages (`/`, `/index.html`, `/index_<lang>.html`) have their
-  // `data-stat-id="…"` placeholders baked at deploy time by
-  // `scripts/bake-stats-html.ts`, so the runtime CSV fetch is pure
-  // wasted work there — it would re-fetch ≈ 15 KiB, re-parse, and
-  // overwrite DOM nodes with the identical value. Skip it on those
-  // pages to cut TBT/LCP on the homepage. Every other page (notably
-  // `/dashboards/*.html`, which also embed `data-stat-id` markers but
-  // are NOT in the bake scope) still runs the original runtime path.
-  const isBakedStartPage = /^\/(index(_[a-z]{2,3})?\.html)?$/i.test(pathname);
-
-  if (!isBakedStartPage) {
+  // The stats CSV is fetched only on pages that carry `data-stat-id`
+  // placeholders (the dashboard pages). Since U4 the homepage is
+  // generated without them, so it pays no CSV fetch at all.
+  if (document.querySelector('[data-stat-id]')) {
     try {
       await initStats();
       logger.debug('✓ stats initialized');
@@ -144,7 +161,7 @@ async function initAll(): Promise<void> {
       logger.error('✗ stats failed:', error);
     }
   } else {
-    logger.debug('✓ stats baked at deploy time — runtime fetch skipped');
+    logger.debug('✓ no stat placeholders — runtime fetch skipped');
   }
 
   const elapsed = (performance.now() - start).toFixed(0);

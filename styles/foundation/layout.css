@@ -1,0 +1,60 @@
+/* ==================================================
+   Direction A page shells (DesignSystem, U2).
+
+   Shared layout rules for the article, dashboard and long-text pages
+   that U4 and U5 move onto Direction A. Mobile first: rows wrap, tables
+   scroll in their own box, side panels stack below the main content
+   under 600 px (AC1.7.2, AC1.7.3). Logical properties only, so right to
+   left mirrors (AC1.5.1).
+   ================================================== */
+
+.rm-page {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--rm-page-width);
+  margin-inline: auto;
+  padding-inline: var(--rm-space-5);
+  padding-block: var(--rm-space-7) var(--rm-space-8);
+}
+
+/* Article and long-text pages: one readable column. */
+.rm-page--article,
+.rm-page--long-text {
+  max-inline-size: calc(var(--rm-measure) + 2 * var(--rm-space-5));
+}
+
+/* Dashboard pages: main column with a side panel that stacks below
+   600 px. */
+.rm-page--dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-6);
+}
+
+.rm-with-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-6);
+}
+
+@media (min-width: 600px) {
+  .rm-with-panel {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+/* Wide tables scroll inside their own box, never the page. */
+.rm-table-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-table-scroll > table {
+  /* The box scrolls, not the table: the legacy mobile rule in styles.css
+     makes every table a scroll box that keyboard users cannot reach (U5). */
+  display: table;
+  overflow: visible;
+  min-inline-size: 100%;
+  border-collapse: collapse;
+}

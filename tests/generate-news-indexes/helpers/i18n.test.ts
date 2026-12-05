@@ -5,19 +5,25 @@
  * from `scripts/generate-news-indexes/template.ts`:
  * - generateHreflangTags (lines 788-812 in the original)
  * - generateRTLStyles    (lines 814-830)
- * - generateLanguageNotice (lines 832-880)
+ * - the empty state that replaced generateLanguageNotice (U4)
  *
  * Plus the build-language list contract (see the "language list" block at
  * the bottom). Articles are built in English and Swedish only.
  */
 
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 import { describe, it, expect } from 'vitest';
 
+import * as template from '../../../scripts/generate-news-indexes/template.js';
 import {
   generateHreflangTags,
+  generateIndexHTML,
   generateRTLStyles,
-  generateLanguageNotice,
 } from '../../../scripts/generate-news-indexes/template.js';
+
+const LOCALES = join(process.cwd(), 'src', 'browser', 'i18n', 'locales');
 import { LANGUAGES } from '../../../scripts/generate-news-indexes/constants/languages.js';
 
 describe('generate-news-indexes/template — generateHreflangTags', () => {
@@ -64,46 +70,27 @@ describe('generate-news-indexes/template — generateRTLStyles', () => {
   });
 });
 
-describe('generate-news-indexes/template — generateLanguageNotice', () => {
-  it('returns empty string for unsupported language key', () => {
-    expect(generateLanguageNotice('xx')).toBe('');
-    expect(generateLanguageNotice('en')).toBe(''); // EN has no notice
+// U4: the unused "available in English/Swedish" notice (template/language-notice.ts)
+// is gone. The news list's empty state now tells readers in the 12 other
+// languages that articles are written in English and Swedish (AC3.2.1).
+describe('generate-news-indexes/template — no per-language notice', () => {
+  const html = generateIndexHTML([]);
+
+  it('no longer exports generateLanguageNotice', () => {
+    expect((template as Record<string, unknown>).generateLanguageNotice).toBeUndefined();
   });
 
-  it('returns a notice for Danish', () => {
-    const notice = generateLanguageNotice('da');
-    expect(notice).toContain('class="language-notice"');
-    expect(notice).toContain('dansk');
-  });
-
-  it('returns a notice for Norwegian', () => {
-    const notice = generateLanguageNotice('no');
-    expect(notice).toContain('class="language-notice"');
-    expect(notice).toContain('norsk');
-  });
-
-  it('returns a notice for Arabic with dir="ltr" on the EN badge', () => {
-    const notice = generateLanguageNotice('ar');
-    expect(notice).toContain('class="language-notice"');
-    expect(notice).toContain('dir="ltr"');
-  });
-
-  it('returns a notice for Hebrew with dir="ltr" on the EN badge', () => {
-    const notice = generateLanguageNotice('he');
-    expect(notice).toContain('dir="ltr"');
-  });
-
-  it('notices for non-RTL languages do not include dir="ltr" on the badge', () => {
-    const notice = generateLanguageNotice('fi');
-    expect(notice).not.toContain('dir="ltr"');
+  it('renders the empty state instead of a language notice', () => {
+    expect(html).not.toContain('language-notice');
+    expect(html).toContain('id="no-articles"');
+    expect(html).toContain('data-i18n="news.emptyLanguage.body"');
   });
 
   it.each(['da', 'no', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh'])(
-    'returns a non-empty notice for every non-EN/SV language: %s',
+    'has an empty-state text for every non-EN/SV language: %s',
     (lang) => {
-      const notice = generateLanguageNotice(lang);
-      expect(notice.length).toBeGreaterThan(0);
-      expect(notice).toContain('language-notice');
+      const locale = JSON.parse(readFileSync(join(LOCALES, `${lang}.json`), 'utf8')) as { news: { emptyLanguage: { body: string } } };
+      expect(locale.news.emptyLanguage.body.length).toBeGreaterThan(0);
     },
   );
 });

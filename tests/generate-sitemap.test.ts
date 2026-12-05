@@ -109,6 +109,28 @@ describe('Sitemap Generation', () => {
       expect(xml).toContain('news/');
     });
 
+    // U4: Learn, the privacy page and the open-data page. Like the
+    // political-intelligence page, each is listed when its file exists.
+    it('should include the Learn, privacy and open-data pages that exist', () => {
+      const xml = module.generateSitemap();
+      const pages = ['learn/index.html', 'privacy.html', 'privacy_sv.html', 'open-data/index.html'];
+      const lessons = fs.existsSync('learn')
+        ? fs.readdirSync('learn').filter((f) => /^\d-[a-z0-9-]+-(en|sv)\.html$/.test(f)).map((f) => `learn/${f}`)
+        : [];
+      for (const page of [...pages, ...lessons]) {
+        if (fs.existsSync(page)) {
+          expect(xml).toContain(`<loc>https://riksdagsmonitor.com/${page}</loc>`);
+        }
+      }
+    });
+
+    it('should link each lesson to its other language', () => {
+      const xml = module.generateSitemap();
+      if (fs.existsSync('learn/1-who-the-349-members-are-en.html')) {
+        expect(xml).toContain('hreflang="sv" href="https://riksdagsmonitor.com/learn/1-who-the-349-members-are-sv.html"');
+      }
+    });
+
     it('should include all 14 news index languages when they exist', () => {
       const xml = module.generateSitemap();
       // ja/ko/zh were previously omitted from the hardcoded list.

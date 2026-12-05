@@ -1,12 +1,13 @@
 /**
- * Surgical post-processor that injects the Sponsor Hack23 / Transparency &
- * Security CTAs into the modern `.rm-site-header` and the new Hack23 ISMS
- * column + trust-badges row into the modern `.rm-site-footer` for HTML files
+ * Surgical post-processor that injects the Hack23 ISMS column +
+ * trust-badges row into the old modern `.rm-site-footer` for HTML files
  * that were rendered by an older revision of `scripts/render-lib/chrome.ts`
  * (typically pre-translated language variants of news articles which we do
  * not re-translate on every build).
  *
- * Idempotent: pages that already contain the new markers are skipped.
+ * Idempotent: pages that already contain the new markers, or carry the
+ * Direction A frame footer, are skipped. Header CTAs are no longer added
+ * (the frame header has none); `headerPatched` therefore stays 0.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -32,27 +33,6 @@ function detectLang(html: string): Language {
   const primary = raw.split('-')[0];
   if (SUPPORTED_LANGS.has(primary)) return primary as Language;
   return 'en';
-}
-
-function headerCtas(lang: Language): string {
-  const cs = chromeStrings(lang);
-  return `        <a class="rm-header-cta rm-header-cta-transparency"
-           href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md"
-           target="_blank" rel="noopener noreferrer"
-           title="${cs.transparencyTitle}"
-           aria-label="${cs.transparencyTitle}">
-          <span class="rm-header-cta-icon" aria-hidden="true">🔐</span>
-          <span class="rm-header-cta-label">${cs.transparencyLabel}</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-sponsor"
-           href="https://github.com/sponsors/Hack23"
-           target="_blank" rel="noopener noreferrer"
-           title="${cs.sponsorTitle}"
-           aria-label="${cs.sponsorTitle}">
-          <span class="rm-header-cta-icon" aria-hidden="true">💖</span>
-          <span class="rm-header-cta-label">${cs.sponsorLabel}</span>
-        </a>
-`;
 }
 
 function ismsColumn(lang: Language): string {
@@ -107,30 +87,9 @@ interface Stats {
   noModernChrome: number;
 }
 
-function injectLegacyTranslatedHeaderCtas(html: string, lang: Language): { html: string; changed: boolean } {
-  if (html.includes('rm-header-cta-sponsor')) return { html, changed: false };
-  const bannerHeader = html.match(/<header[^>]*role="banner"[^>]*>([\s\S]*?)<\/header>/i);
-  if (!bannerHeader) return { html, changed: false };
-  const inner = bannerHeader[1];
-  if (!/<nav[^>]*role="navigation"[^>]*>([\s\S]*?)<\/nav>/i.test(inner)) {
-    return { html, changed: false };
-  }
-  const cs = chromeStrings(lang);
-  const ctas = `\n    <a class="rm-header-cta rm-header-cta-transparency" href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer" title="${cs.transparencyTitle}" aria-label="${cs.transparencyTitle}"><span class="rm-header-cta-icon" aria-hidden="true">🔐</span> <span class="rm-header-cta-label">${cs.transparencyLabel}</span></a>\n    <a class="rm-header-cta rm-header-cta-sponsor" href="https://github.com/sponsors/Hack23" target="_blank" rel="noopener noreferrer" title="${cs.sponsorTitle}" aria-label="${cs.sponsorTitle}"><span class="rm-header-cta-icon" aria-hidden="true">💖</span> <span class="rm-header-cta-label">${cs.sponsorLabel}</span></a>\n  `;
-  const newInner = inner.replace(/(<\/nav>)/i, `${ctas}$1`);
-  if (newInner === inner) return { html, changed: false };
-  const next = html.replace(bannerHeader[0], bannerHeader[0].replace(inner, newInner));
-  return { html: next, changed: true };
-}
-
-function injectModernHeaderCtas(html: string, lang: Language): { html: string; changed: boolean } {
-  if (!html.includes('class="rm-site-header"')) return { html, changed: false };
-  if (html.includes('rm-header-cta-sponsor')) return { html, changed: false };
-  const themeTogglePattern = /(\s*)<button id="theme-toggle" class="rm-theme-toggle"/;
-  if (!themeTogglePattern.test(html)) return { html, changed: false };
-  const next = html.replace(themeTogglePattern, `\n${headerCtas(lang)}$1<button id="theme-toggle" class="rm-theme-toggle"`);
-  return { html: next, changed: true };
-}
+// The header CTA injectors were removed in U2: the Direction A frame header
+// carries no calls to action (News, Dashboards, Learn, language, theme and
+// Subscribe only), so the backfill no longer adds them to any header.
 
 function injectFooterIsmsAndBadges(html: string, lang: Language): { html: string; changed: boolean } {
   if (!html.includes('class="rm-site-footer"')) return { html, changed: false };
@@ -189,23 +148,12 @@ function main(): void {
   for (const absolute of walkHtml(newsDir)) {
     stats.scanned += 1;
     const before = fs.readFileSync(absolute, 'utf8');
-    if (before.includes('rm-header-cta-sponsor') && before.includes('rm-footer-trust-badges')) {
+    if (before.includes('data-rm-frame="footer"') || before.includes('rm-footer-trust-badges')) {
       stats.alreadyCurrent += 1;
       continue;
     }
     const lang = detectLang(before);
     let after = before;
-    const modernHeader = injectModernHeaderCtas(after, lang);
-    if (modernHeader.changed) {
-      stats.headerPatched += 1;
-      after = modernHeader.html;
-    } else {
-      const legacyHeader = injectLegacyTranslatedHeaderCtas(after, lang);
-      if (legacyHeader.changed) {
-        stats.headerPatched += 1;
-        after = legacyHeader.html;
-      }
-    }
     const footerStep = injectFooterIsmsAndBadges(after, lang);
     if (footerStep.changed) {
       stats.footerPatched += 1;

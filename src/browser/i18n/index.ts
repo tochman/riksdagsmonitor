@@ -32,7 +32,8 @@ type LocaleModule = { default: Record<string, unknown> };
 
 const LOCALE_LOADERS = import.meta.glob<LocaleModule>('./locales/*.json');
 
-async function loadLocale(lang: UiLanguage): Promise<Record<string, unknown>> {
+/** A locale's messages, loaded as its own chunk. */
+export async function loadLocale(lang: UiLanguage): Promise<Record<string, unknown>> {
   const loader = LOCALE_LOADERS[`./locales/${lang}.json`];
   if (!loader) throw new Error(`No locale file for "${lang}"`);
   return (await loader()).default;

@@ -1,0 +1,17 @@
+{
+  "checks": [
+    { "language": "sv", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "da", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "no", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "fi", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "de", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "fr", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "es", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "nl", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "ar", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "he", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "ja", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "ko", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "zh", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" }
+  ]
+}

@@ -8,7 +8,56 @@
  */
 
 import type { ModernTarget } from '../constants.js';
+import { modernCanonicalFor } from '../targets.js';
+import { buildFrameHeader, DEFAULT_MAIN_ID } from '../../render-lib/chrome/header.js';
+import { buildFrameFooter } from '../../render-lib/chrome/footer.js';
 import { renderModernChromeBlock } from './chrome-block.js';
+
+/** True when the page already carries the modern header, old or Direction A. */
+export function hasModernChrome(html: string): boolean {
+  return /class="rm-site-header"/.test(html) || /data-rm-frame="header"/.test(html);
+}
+
+/** The modern header element (old `rm-site-header` or the Direction A frame). */
+const MODERN_HEADER_RE = /<header\b[^>]*(?:class="rm-site-header"|data-rm-frame="header")[^>]*>[\s\S]*?<\/header>/i;
+/** Skip links written by the old chrome, the page itself or the frame. */
+const SKIP_LINK_RE = /[ \t]*<a\b[^>]*class="(?:rm-)?skip-link"[^>]*>[\s\S]*?<\/a>[ \t]*\n?/gi;
+/** The page footer: the static footer, the old modern footer or the frame footer. */
+const PAGE_FOOTER_RE = /<footer\b[^>]*(?:role="contentinfo"|data-rm-frame="footer")[^>]*>[\s\S]*?<\/footer>/i;
+
+/**
+ * Give the page's first `<main>` the id `main` when it has none, and return
+ * the id the skip link must target (the existing one, if any).
+ */
+export function ensureMainId(html: string): { readonly html: string; readonly mainId: string } {
+  const open = html.match(/<main\b[^>]*>/i);
+  if (!open) return { html, mainId: DEFAULT_MAIN_ID };
+  const existing = open[0].match(/\bid\s*=\s*"([^"]+)"/i);
+  if (existing) return { html, mainId: existing[1]! };
+  const withId = open[0].replace(/^<main\b/i, `<main id="${DEFAULT_MAIN_ID}"`);
+  return {
+    html: html.slice(0, open.index!) + withId + html.slice(open.index! + open[0].length),
+    mainId: DEFAULT_MAIN_ID,
+  };
+}
+
+/**
+ * Put the Direction A frame on a page that already carries modern chrome:
+ * the skip link (to the page's main id) and frame header replace the old
+ * skip link and header, and the frame footer replaces the page footer. The
+ * hero banner and everything inside `<main>` are kept. Idempotent.
+ */
+export function refreshFrame(html: string, target: ModernTarget): string {
+  if (!MODERN_HEADER_RE.test(html)) return html;
+  const { html: withMain, mainId } = ensureMainId(html);
+  const canonicalPath = modernCanonicalFor(target.family, target.slug, target.lang);
+  const header = buildFrameHeader({ lang: target.lang, canonicalPath, mainId }).replace(/^\s+/, '');
+  let next = withMain.replace(SKIP_LINK_RE, '');
+  next = next.replace(MODERN_HEADER_RE, () => header);
+  const footer = buildFrameFooter({ lang: target.lang, canonicalPath }).replace(/^\s+/, '');
+  next = next.replace(PAGE_FOOTER_RE, () => footer);
+  return next;
+}
 
 /**
  * Extract the "preserved" content from inside the legacy `<header>` —
@@ -41,7 +90,7 @@ export function extractPreservedHeaderContent(headerInner: string): string {
  * the input unchanged if the page is already modernized.
  */
 export function migrateToModernChrome(html: string, target: ModernTarget): string {
-  if (/class="rm-site-header"/.test(html)) return html;
+  if (hasModernChrome(html)) return html;
   // Must have legacy chrome markers to convert.
   if (!/data-rm-static-primary-nav="true"/.test(html)) return html;
 

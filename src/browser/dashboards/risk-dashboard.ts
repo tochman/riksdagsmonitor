@@ -33,6 +33,10 @@ import { createChart } from '../shared/chart-factory.js';
 
 import { logger } from '../shared/index.js';
 import type { CSVRow, ChartTooltipContext } from '../shared/index.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { riskView } from '../dashboard-views/existing/risk.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 // D3 is loaded as a global <script> for its DOM manipulation / SVG features.
 // Its surface is too broad to retype structurally without forcing @types/d3
@@ -340,6 +344,23 @@ function createHeatMap(data: RiskScore[]): void {
 
   const politicians = [...new Set(data.map(d => d.politician))];
   const rules = [...new Set(data.map(d => String(d.rule)))].sort();
+
+  // Every cell of the heat map as a "Show the values" table (U5, AC4.2.1).
+  // It has thousands of rows, so it is built when the reader opens it.
+  const host = document.getElementById('riskHeatMap');
+  if (host) {
+    d3ValuesTable(host, () => ({
+      caption: headingCaption(host, 'Risk heat map'),
+      columns: [
+        uiText('dashboardFramework.labels.member'),
+        uiText('dashboardFramework.labels.party'),
+        uiText('dashboardFramework.labels.rule'),
+        uiText('dashboardFramework.labels.score'),
+      ],
+      rows: data.map((d) => [d.politician, d.party, d.ruleName, Math.round(d.score * 10) / 10]),
+      unit: 'score',
+    }));
+  }
 
   const xScale = d3
     .scaleBand()
@@ -936,6 +957,11 @@ function createTop10Lists(riskData: RiskScore[]): void {
  * the relevant DOM section has been rendered.
  */
 export async function init(): Promise<void> {
+  await mountWithCharts(riskView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   logger.debug('Initializing Risk Assessment Dashboard...');
 
   let riskData: RiskScore[];
@@ -961,7 +987,7 @@ export async function init(): Promise<void> {
         'Unable to load risk assessment data from CIA Platform.',
         () => {
           errContainer.remove();
-          init().catch((err) =>
+          drawCharts().catch((err) =>
             logger.error('Retry failed during risk dashboard re-initialization:', err),
           );
         },

@@ -1,0 +1,5 @@
+{
+  "terms": [
+    { "term": "account", "reason": "Fixture: makes the clean frame.account text fail the jargon check." }
+  ]
+}

@@ -18,6 +18,16 @@ import { titleWindowForLanguage } from '../aggregator/seo/serp-budgets.js';
 import { BASE_URL, LANGUAGES } from '../constants.js';
 import type { ChromeOptions } from './types.js';
 import { depth, renderHreflangBlock } from './helpers.js';
+import { THEME_INIT_SCRIPT_TAG } from '../../shared/theme-init.js';
+
+/**
+ * Preloads for the two Direction A text faces (latin subset), self-hosted
+ * under `/fonts/` by `scripts/copy-vendor-fonts.ts` (AC1.3.1).
+ */
+export const FONT_PRELOADS = [
+  'public-sans-latin-wght-normal.woff2',
+  'source-serif-4-latin-wght-normal.woff2',
+].map((file) => `    <link rel="preload" href="/fonts/${file}" as="font" type="font/woff2" crossorigin>`).join('\n');
 
 /**
  * Brand suffix appended to non-branded titles. Kept in sync with the
@@ -221,6 +231,7 @@ export function renderChromeHead(opts: ChromeOptions): string {
     <link rel="dns-prefetch" href="https://github.com">
     <link rel="preconnect" href="https://www.hack23.com" crossorigin>
 
+${FONT_PRELOADS}
     <link rel="stylesheet" type="text/css" href="${depth(opts.canonicalPath)}styles.css">
 
 ${hreflangHtml}
@@ -257,11 +268,9 @@ ${articleMetaBlock}
 
 ${jsonLdBlocks}
 ${opts.extraHead ?? ''}
-    <!-- Anti-flash theme bootstrap: applies the user's saved/preferred
-         theme to <html data-theme> before first paint. Same storage key
-         (\`riksdagsmonitor-theme\`) and resolution rules as the legacy
-         article pages so the toggle button stays in sync. -->
-    <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+    <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
+         scripts/shared/theme-init.ts): saved choice, else light. -->
+    ${THEME_INIT_SCRIPT_TAG}
     <!-- Translation layer + language picker (src/browser/i18n). -->
     <script type="module" src="/src/browser/i18n-entry.ts"></script>
 ${opts.extraStyle ? `    <style>${opts.extraStyle}</style>` : ''}

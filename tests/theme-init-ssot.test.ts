@@ -41,13 +41,14 @@ describe('shared/theme-init (single source of truth)', () => {
     const must = [
       'localStorage.getItem',
       'localStorage.removeItem',
-      'matchMedia',
-      'prefers-color-scheme',
       "setAttribute('data-theme'",
     ];
     for (const token of must) {
       expect(THEME_INIT_INLINE).toContain(token);
     }
+    // Light is the default (AC1.6.1): the system preference is not read.
+    expect(THEME_INIT_INLINE).not.toContain('prefers-color-scheme');
+    expect(CANONICAL).not.toContain('prefers-color-scheme');
   });
 
   it('minified output is syntactically valid JavaScript (IIFE executes)', () => {

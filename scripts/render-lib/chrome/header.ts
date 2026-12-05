@@ -1,26 +1,37 @@
 /**
  * @module Infrastructure/RenderLib/Chrome/Header
  * @category Intelligence Operations / Supporting Infrastructure
- * @name HTML site header builder (nav, language switcher, CTAs, breadcrumb)
+ * @name Direction A frame header builder
  *
  * @description
  * Pure, stateless string builder for the `<body>…<header>…</header>` block
- * including skip-link, site navigation, a slot for the browser language
- * picker (filled by src/browser/i18n), CTA buttons, breadcrumb row and
- * hero banner.
+ * of the Direction A page frame (US1.1). In order: the skip link (the first
+ * focusable element, to the page's main id), the name written left to right,
+ * the main menu (News, Dashboards, Learn) with the current section marked
+ * `aria-current="page"`, the language picker slot (filled by
+ * `src/browser/i18n/switcher.ts`), the theme switch (wired by
+ * `src/browser/frame/theme-switch.ts`) and the Subscribe link, which
+ * `src/browser/frame/session-state.ts` swaps for "Your account" when signed in.
+ *
+ * Every label comes from the `frame` namespace of the locale files and
+ * carries its `data-i18n` key, so the browser shows it in the reader's
+ * interface language. The hero banner below the header is kept.
  *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
  */
 
 import { LANGUAGE_META, escapeHtml } from '../../sitemap-html/index.js';
-import { GITHUB_BLOB } from '../constants.js';
-import { chromeStrings } from '../chrome-i18n.js';
-import type { BreadcrumbItem, ChromeOptions } from './types.js';
+import type { Language } from '../../types/language.js';
+import { FRAME_MENU, sectionForPath, type FrameSection } from '../../../src/browser/frame/current-section.js';
+import type { ChromeOptions } from './types.js';
 import { depth } from './helpers.js';
+import { frameText } from './frame-text.js';
 
 const RESPONSIVE_BANNER_WIDTHS = [480, 768, 1024, 1536] as const;
-const RESPONSIVE_LOGO_WIDTHS = [48, 96, 180] as const;
+
+/** The default id of the page's `<main>`. */
+export const DEFAULT_MAIN_ID = 'main';
 
 function imageVariantPath(prefix: string, imagePath: string, width: number, format: 'avif' | 'webp'): string {
   return `${prefix}${imagePath.replace(/\.webp$/u, `-${width}w.${format}`)}`;
@@ -28,11 +39,6 @@ function imageVariantPath(prefix: string, imagePath: string, width: number, form
 
 function responsiveSrcset(prefix: string, imagePath: string, widths: readonly number[], format: 'avif' | 'webp'): string {
   return widths.map((width) => `${imageVariantPath(prefix, imagePath, width, format)} ${width}w`).join(', ');
-}
-
-function renderResponsiveLogo(prefix: string): string {
-  const logoPath = 'images/riksdagsmonitor-logo.webp';
-  return `<img class="rm-logo-img" data-rm-logo-img="true" src="${prefix}${logoPath}" srcset="${responsiveSrcset(prefix, logoPath, RESPONSIVE_LOGO_WIDTHS, 'webp')}" sizes="48px" alt="" width="48" height="48" loading="eager" decoding="async">`;
 }
 
 function renderHeroBanner(prefix: string, imagePath: string): string {
@@ -47,114 +53,78 @@ function renderHeroBanner(prefix: string, imagePath: string): string {
       </picture>`;
 }
 
+/** What the frame header needs to know about a page. */
+export interface FrameHeaderOptions {
+  readonly lang: Language;
+  /** Site-root-relative path of the page, used for relative links and the section. */
+  readonly canonicalPath: string;
+  /** The id of the page's `<main>`. Defaults to {@link DEFAULT_MAIN_ID}. */
+  readonly mainId?: string;
+  /** The section to mark as current; `null` marks none; omitted means worked out from the path. */
+  readonly currentSection?: FrameSection | null;
+}
+
+/** `?lang=sv` for Swedish pages; English pages carry no query. */
+export function langQuery(lang: Language): string {
+  return lang === 'en' ? '' : `?lang=${lang}`;
+}
+
 /**
- * Build the complete `<body>…<header>…</header>` + hero
- * + breadcrumb + `<main>` opening tag.
+ * Build the skip link and the frame `<header>`, without the `<body>` and
+ * `<main>` tags around them. The static-page pass uses this directly.
+ */
+export function buildFrameHeader(opts: FrameHeaderOptions): string {
+  const text = frameText(opts.lang);
+  const meta = LANGUAGE_META[opts.lang];
+  const prefix = depth(opts.canonicalPath);
+  const query = langQuery(opts.lang);
+  const mainId = opts.mainId ?? DEFAULT_MAIN_ID;
+  const current = opts.currentSection === undefined ? sectionForPath(opts.canonicalPath) : opts.currentSection;
+
+  const menuItems = FRAME_MENU.map((item) => {
+    const label = text.menu[item.section];
+    const currentAttr = item.section === current ? ' aria-current="page"' : '';
+    return `            <li><a href="${prefix}${item.path}${query}" data-rm-frame-item="${item.section}"${currentAttr} data-i18n="${item.key}">${escapeHtml(label)}</a></li>`;
+  }).join('\n');
+
+  return `    <a class="rm-skip-link" href="#${escapeHtml(mainId)}" data-rm-frame-item="skip" data-i18n="frame.skipLink">${escapeHtml(text.skipLink)}</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="${prefix}index.html${query}" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span></a>
+        <nav class="rm-frame-menu" aria-label="${escapeHtml(text.menuLabel)}" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="${escapeHtml(text.menu.members)}">
+${menuItems}
+          </ul>
+        </nav>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">${escapeHtml(meta.nativeName)}</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">${escapeHtml(text.theme.label)}</button>
+          <a class="rm-frame-account" href="${prefix}subscribe/index.html${query}" data-rm-account-link data-rm-account-label="${escapeHtml(text.account)}" data-rm-frame-item="account" data-i18n="frame.subscribe">${escapeHtml(text.subscribe)}</a>
+        </div>
+      </div>
+    </header>`;
+}
+
+/**
+ * Build the complete `<body>` opening, the frame header, the hero banner
+ * and the `<main>` opening tag.
  */
 export function buildHeaderHtml(opts: ChromeOptions): string {
-  const meta = LANGUAGE_META[opts.lang];
-  const t = meta.translations;
-  const cs = chromeStrings(opts.lang);
   const prefix = depth(opts.canonicalPath);
-  // Home, news, dashboards and politicians are one page each, translated in
-  // the browser; `?lang=` carries a Swedish reader's language there.
-  // Sitemap and political-intelligence keep static English/Swedish pages.
-  const langQuery = opts.lang === 'en' ? '' : `?lang=${opts.lang}`;
-  const indexFile = `index.html${langQuery}`;
-  const sitemapFile = opts.lang === 'en' ? 'sitemap.html' : `sitemap_${opts.lang}.html`;
-  const piFile = opts.lang === 'en' ? 'political-intelligence.html' : `political-intelligence_${opts.lang}.html`;
-  const politiciansFile = `politician-dashboard.html${langQuery}`;
-  const newsFile = `news/index.html${langQuery}`;
-  const dashboardFile = `dashboard/index.html${langQuery}`;
-  const apiDocsHref = 'https://riksdagsmonitor.com/docs/api/index.html';
-
-  const tagline = cs.headerTagline;
+  const mainId = opts.mainId ?? DEFAULT_MAIN_ID;
   const heroBannerImage = opts.heroBannerImage ?? 'images/riksdagsmonitor-banner.webp';
-
-  const breadcrumbItems: readonly BreadcrumbItem[] = opts.breadcrumb ?? [
-    { label: t.home, href: `${prefix}${indexFile}` },
-    { label: cs.politicalIntelligence, href: `${prefix}${piFile}` },
-    { label: opts.title },
-  ];
-  const breadcrumbLis = breadcrumbItems
-    .map((item, idx) => {
-      const isLast = idx === breadcrumbItems.length - 1;
-      if (isLast || !item.href) {
-        return `            <li aria-current="page">${escapeHtml(item.label)}</li>`;
-      }
-      return `            <li><a href="${item.href}">${escapeHtml(item.label)}</a></li>`;
-    })
-    .join('\n');
+  const frame = buildFrameHeader({
+    lang: opts.lang,
+    canonicalPath: opts.canonicalPath,
+    mainId,
+    ...(opts.currentSection !== undefined ? { currentSection: opts.currentSection } : {}),
+  });
 
   return `<body class="rm-article-body${opts.bodyClass ? ' ' + escapeHtml(opts.bodyClass) : ''}">
-    <a class="skip-link" href="#main">${escapeHtml(cs.skipToMain)}</a>
-    <header class="rm-site-header" role="banner">
-      <div class="rm-site-header-inner">
-        <a class="rm-logo" href="${prefix}${indexFile}" aria-label="Riksdagsmonitor ${escapeHtml(t.home)}">
-          ${renderResponsiveLogo(prefix)}
-          <span class="rm-logo-glyph" aria-hidden="true">🇸🇪</span>
-          <span class="rm-logo-text">
-            <span class="rm-logo-brand">Riksdagsmonitor</span>
-            <span class="rm-logo-tagline">${escapeHtml(tagline)}</span>
-          </span>
-        </a>
-        <nav class="rm-site-nav" aria-label="${escapeHtml(cs.mainNav)}">
-          <a href="${prefix}${indexFile}">${escapeHtml(t.home)}</a>
-          <a href="${prefix}${newsFile}">${escapeHtml(cs.news)}</a>
-          <a href="${prefix}${dashboardFile}">${escapeHtml(cs.dashboard)}</a>
-          <a href="${prefix}${politiciansFile}">👤 ${escapeHtml(cs.politicians)}</a>
-          <a href="${prefix}${piFile}">🧠 ${escapeHtml(cs.politicalIntelligence)}</a>
-          <a href="${prefix}${sitemapFile}">${escapeHtml(t.siteMap)}</a>
-          <a href="${apiDocsHref}">${escapeHtml(t.apiDocs)}</a>
-        </nav>
-        <div class="rm-lang-picker" data-rm-language-slot>
-          <span class="rm-lang-picker-current" aria-hidden="true">${meta.flag} ${escapeHtml(meta.nativeName)}</span>
-        </div>
-        <a class="rm-header-cta rm-header-cta-pi"
-           href="${prefix}${piFile}"
-           title="${escapeHtml(cs.politicalIntelligenceTitle)}"
-           aria-label="${escapeHtml(cs.politicalIntelligenceTitle)}">
-          <span class="rm-header-cta-icon" aria-hidden="true">🧠</span>
-          <span class="rm-header-cta-label">${escapeHtml(cs.politicalIntelligenceLabel)}</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-transparency"
-           href="${GITHUB_BLOB}/SECURITY.md"
-           target="_blank" rel="noopener noreferrer"
-           title="${escapeHtml(cs.transparencyTitle)}"
-           aria-label="${escapeHtml(cs.transparencyTitle)}">
-          <span class="rm-header-cta-icon" aria-hidden="true">🔐</span>
-          <span class="rm-header-cta-label">${cs.transparencyLabel}</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-sponsor"
-           href="https://github.com/sponsors/Hack23"
-           target="_blank" rel="noopener noreferrer"
-           title="${escapeHtml(cs.sponsorTitle)}"
-           aria-label="${escapeHtml(cs.sponsorTitle)}">
-          <span class="rm-header-cta-icon" aria-hidden="true">💖</span>
-          <span class="rm-header-cta-label">${escapeHtml(cs.sponsorLabel)}</span>
-        </a>
-        <button id="theme-toggle" class="rm-theme-toggle" type="button"
-                aria-pressed="false"
-                aria-label="${escapeHtml(cs.themeAria)}"
-                title="${escapeHtml(cs.themeAria)}"
-                data-label-dark="${escapeHtml(cs.themeToLight)}"
-                data-label-light="${escapeHtml(cs.themeToDark)}">
-          <span class="rm-theme-toggle-icon" aria-hidden="true">🌓</span>
-          <span class="rm-theme-toggle-label">${escapeHtml(cs.themeLabel)}</span>
-        </button>
-      </div>
-      <div class="rm-site-subnav" aria-label="${escapeHtml(cs.pageContext)}">
-        <nav class="rm-breadcrumb" aria-label="${escapeHtml(cs.breadcrumb)}">
-          <ol>
-${breadcrumbLis}
-          </ol>
-        </nav>
-        ${opts.publishedIso ? `<time class="rm-article-published" datetime="${opts.publishedIso}">${opts.publishedIso.slice(0, 10)}</time>` : ''}
-      </div>
-    </header>${(opts.heroBanner ?? true) ? `
+${frame}${(opts.heroBanner ?? true) ? `
     <div class="hero-banner" aria-hidden="true">
       ${renderHeroBanner(prefix, heroBannerImage)}
     </div>` : ''}
 ${opts.breadcrumbHtml ?? ''}
-    <main id="main" class="rm-article-main" tabindex="-1">`;
+    <main id="${escapeHtml(mainId)}" class="rm-article-main" tabindex="-1">`;
 }

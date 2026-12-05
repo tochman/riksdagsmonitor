@@ -19,7 +19,11 @@ import {
   STAT_MAPPINGS,
   buildStatLookup,
   bakeHtml,
+  bakeStatsHtml,
+  isBakeTarget,
 } from '../scripts/bake-stats-html.js';
+import { STATS_TARGET_FILES } from '../scripts/update-stats-from-cia.js';
+import { tempDir } from './public-pages/fixtures.js';
 
 describe('bake-stats-html', () => {
   it('mirrors the browser stats-loader STAT_MAPPINGS exactly', () => {
@@ -109,5 +113,40 @@ describe('bake-stats-html', () => {
     // the original DOM so we never accidentally swallow a child node.
     expect(out).toBe(html);
     expect(replaced).toBe(0);
+  });
+});
+
+// Since U4 the homepage is generated (scripts/generate-homepage.ts) and has
+// no stat placeholders; the dashboard pages are the pages that carry them.
+describe('bake-stats-html scope (U4)', () => {
+  it('targets the dashboard pages, not the homepage', () => {
+    expect(isBakeTarget('index.html')).toBe(false);
+    expect(isBakeTarget('index_sv.html')).toBe(false);
+    expect(isBakeTarget('dashboards/parties.html')).toBe(true);
+    expect(isBakeTarget('dashboards/risk.html')).toBe(true);
+    expect(isBakeTarget('dashboards/notes.txt')).toBe(false);
+  });
+
+  it('bakes the dashboard pages in dist and leaves the homepage alone', () => {
+    const dist = tempDir('bake');
+    const span = '<span data-stat-id="stat-historical-persons">—</span>';
+    fs.writeFileSync(path.join(dist, 'index.html'), span);
+    fs.mkdirSync(path.join(dist, 'dashboards'));
+    fs.writeFileSync(path.join(dist, 'dashboards', 'parties.html'), span);
+    const result = bakeStatsHtml({ distDir: dist, csvPath: path.resolve('cia-data/extraction_summary_report.csv') });
+    expect(result.files.map((f) => f.path)).toEqual(['dashboards/parties.html']);
+    expect(result.totalReplaced).toBe(1);
+    expect(fs.readFileSync(path.join(dist, 'index.html'), 'utf8')).toBe(span);
+    expect(fs.readFileSync(path.join(dist, 'dashboards', 'parties.html'), 'utf8')).not.toContain('>—<');
+  });
+
+  it('fails clearly when the CSV is missing', () => {
+    expect(() => bakeStatsHtml({ distDir: tempDir('bake'), csvPath: 'missing.csv' })).toThrow(/CSV not found at missing\.csv/);
+  });
+});
+
+describe('update-stats-from-cia scope (U4)', () => {
+  it('no longer rewrites the generated homepage', () => {
+    expect(STATS_TARGET_FILES).not.toContain('index.html');
   });
 });

@@ -56,14 +56,14 @@ interface GenerateNewsIndexesModule {
         expect(enContent).toContain('class="filter-bar"');
       });
 
-      it('should include clear-filters button with localized English label', () => {
-        expect(enContent).toContain('id="clear-filters-btn"');
+      it('should include the clear-search button in the no-match state (U4, AC3.1.3)', () => {
+        expect(enContent).toMatch(/<div id="no-results"[\s\S]*?id="clear-filters-btn"[\s\S]*?<\/div>/);
         expect(enContent).toContain('class="clear-filters-btn"');
-        expect(enContent).toContain('Clear filters');
+        expect(enContent).toContain('Clear search');
       });
 
-      it('should tag the clear-filters label for browser translation', () => {
-        expect(enContent).toContain('data-i18n="news.clearFilters"');
+      it('should tag the clear-search label for browser translation', () => {
+        expect(enContent).toContain('data-i18n="news.clearSearch"');
       });
 
       it('should include filter-active-count badge with aria-live', () => {
@@ -88,7 +88,8 @@ interface GenerateNewsIndexesModule {
         // Skeletons are decorative — must be hidden from AT.
         // Use a regex that tolerates attribute reordering / whitespace so the
         // assertion is not coupled to the generator's output formatting.
-        const skeletonWithAriaHidden = /<div\b[^>]*\bclass="[^"]*\barticle-card-skeleton\b[^"]*"[^>]*\baria-hidden="true"[^>]*>|<div\b[^>]*\baria-hidden="true"[^>]*\bclass="[^"]*\barticle-card-skeleton\b[^"]*"[^>]*>/;
+        // Since U4 the list is an `<ol>`, so each skeleton is an `<li>`.
+        const skeletonWithAriaHidden = /<li\b[^>]*\bclass="[^"]*\barticle-card-skeleton\b[^"]*"[^>]*\baria-hidden="true"[^>]*>|<li\b[^>]*\baria-hidden="true"[^>]*\bclass="[^"]*\barticle-card-skeleton\b[^"]*"[^>]*>/;
         expect(enContent).toMatch(skeletonWithAriaHidden);
       });
 
@@ -129,7 +130,11 @@ interface GenerateNewsIndexesModule {
 
       it('should include updateFilterChrome function in client script', () => {
         expect(enContent).toContain('function updateFilterChrome(');
-        expect(enContent).toContain("clearBtn.hidden = activeCount === 0");
+        // Since U4 the clear-search button sits inside #no-results, so it
+        // shows exactly when nothing matches; the active-filter count no
+        // longer toggles it.
+        expect(enContent).not.toContain('clearBtn.hidden = activeCount === 0');
+        expect(enContent).toContain('countBadge.hidden = activeCount === 0');
       });
 
       it('should include clearAllFilters function in client script', () => {
@@ -157,8 +162,8 @@ interface GenerateNewsIndexesModule {
       });
 
       it('should include filter-bar with all four filter groups', () => {
-        // type, topic, sort, search — four filter groups
-        expect(enContent).toContain('id="filter-type"');
+        // kind (checkboxes, U4), topic, sort, search — four filter groups
+        expect(enContent).toContain('id="filter-kinds"');
         expect(enContent).toContain('id="filter-topic"');
         expect(enContent).toContain('id="filter-sort"');
         expect(enContent).toContain('id="search-input"');

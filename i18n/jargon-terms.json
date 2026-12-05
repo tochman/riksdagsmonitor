@@ -1,0 +1,10 @@
+{
+  "$comment": "Banned jargon for the English and Swedish interface texts (AC7.1.2). Each term is matched as a whole word or phrase, ignoring case. Add a reason so the next writer knows what to say instead. Checked by scripts/check-interface-text.ts; see TRANSLATION_GUIDE.md.",
+  "terms": [
+    { "term": "political intelligence", "reason": "Sounds like spying. Say what the page shows: votes, members, decisions." },
+    { "term": "intelligence products", "reason": "Trade jargon. Name the thing: briefing, dashboard, article." },
+    { "term": "OSINT", "reason": "An acronym most readers don't know. Say open data or public records." },
+    { "term": "politisk underrättelse", "reason": "Swedish for political intelligence. Say what the page shows: omröstningar, ledamöter, beslut." },
+    { "term": "underrättelseprodukter", "reason": "Swedish for intelligence products. Name the thing: genomgång, översikt, artikel." }
+  ]
+}

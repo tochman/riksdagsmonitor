@@ -1,0 +1,5 @@
+party1,party2,shared_votes,aligned_votes,opposed_votes,alignment_rate,coalition_likelihood,bloc_relationship
+KD,M,10790,9115,1675,0.84,STRONG_COALITION,N/A
+MP,S,10790,7553,3237,0.70,LIKELY,N/A
+S,SD,7522,3310,4212,0.44,UNLIKELY,N/A
+-,SD,5456,2237,3219,0.41,UNLIKELY,N/A

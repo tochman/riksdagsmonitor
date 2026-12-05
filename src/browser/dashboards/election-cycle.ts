@@ -37,6 +37,10 @@ import {
 
 import type { CSVRow, ChartLike } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { electionCycleView } from '../dashboard-views/existing/election-cycle.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 const d3 = (globalThis as unknown as { d3: typeof import('d3') }).d3;
 const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
@@ -342,6 +346,18 @@ class ElectionCycleCharts {
       });
     });
 
+    // Every cell of the heat map as a "Show the values" table (U5, AC4.2.1).
+    d3ValuesTable(container, {
+      caption: headingCaption(container, this.translations.filters.cycle),
+      columns: [
+        uiText('dashboardFramework.labels.party'),
+        uiText('dashboardFramework.labels.term'),
+        uiText('dashboardFramework.labels.approval'),
+      ],
+      rows: heatmapData.map((cell) => [cell.party, cell.cycle, Math.round(cell.approval)]),
+      unit: 'percent',
+    });
+
     const margin = { top: 60, right: 30, bottom: 60, left: 80 };
     const cellSize = 50;
     const width = cycles.length * cellSize + margin.left + margin.right;
@@ -548,7 +564,7 @@ export class ElectionCycleDashboard {
 // EXPORTED INIT
 // ============================================================================
 
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
-  const dashboard = new ElectionCycleDashboard();
-  await dashboard.init();
+  await mountWithCharts(electionCycleView, () => new ElectionCycleDashboard().init());
 }

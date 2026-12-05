@@ -43,6 +43,10 @@ import {
 
 import type { CSVRow, DataSourceType, ChartLike } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { anomalyDetectionView } from '../dashboard-views/existing/anomaly-detection.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 const d3 = (globalThis as unknown as { d3: typeof import('d3') }).d3;
 const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
@@ -836,6 +840,18 @@ class AnomalyDetectionCharts {
 
     const cells = svg.selectAll('g').data(data).enter().append('g');
 
+    // Every cell of the heat map as a "Show the values" table (U5, AC4.2.1),
+    // with the severity as the heat map's legend names it.
+    d3ValuesTable(container, {
+      caption: headingCaption(container, 'Severity heat map'),
+      columns: [
+        uiText('dashboardFramework.labels.year'),
+        uiText('dashboardFramework.labels.quarterHeading'),
+        uiText('dashboardFramework.labels.severity'),
+      ],
+      rows: data.map((row) => [String(row.year ?? ''), String(row.quarter ?? ''), String(row.anomaly_severity ?? '—')]),
+    });
+
     cells
       .append('rect')
       .attr('x', (d: CSVRow) => margin.left + (parseInt(d.quarter) - 1) * cellWidth)
@@ -1162,6 +1178,11 @@ function showDashboardError(message: string): void {
  * alert banner for CRITICAL/HIGH anomalies in recent quarters.
  */
 export async function init(): Promise<void> {
+  await mountWithCharts(anomalyDetectionView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   logger.debug('Initializing Anomaly Detection Dashboard...');
 
   const dataManager = new AnomalyDetectionDataManager();

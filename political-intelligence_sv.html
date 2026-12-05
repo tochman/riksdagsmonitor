@@ -23,6 +23,8 @@
     <link rel="dns-prefetch" href="https://github.com">
     <link rel="preconnect" href="https://www.hack23.com" crossorigin>
 
+    <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" href="styles.css">
 
     <link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/political-intelligence.html">
@@ -44,7 +46,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor Politisk underrättelse">
-    <meta property="og:updated_time" content="2026-12-04T10:24:53.618Z">
+    <meta property="og:updated_time" content="2026-12-05T17:08:24.033Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -70,15 +72,13 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Vad är politisk underrättelse?","acceptedAnswer":{"@type":"Answer","text":"Politisk underrättelse är systematisk insamling, analys och rapportering av offentliga källor om parlaments- och regeringsaktivitet — här tillämpat på Sveriges riksdag och regering."}},{"@type":"Question","name":"Hur produceras analyserna?","acceptedAnswer":{"@type":"Answer","text":"Varje analys följer AI-FIRST-principen: en GitHub Copilot-agent gör en första analys och läser sedan om hela produkten för att förfina varje avsnitt. Minst två kompletta iterationer krävs före publicering."}},{"@type":"Question","name":"Vad betyder AI-FIRST?","acceptedAnswer":{"@type":"Answer","text":"AI-FIRST betyder att vi aldrig accepterar förstahandskvalitet. Varje analys utvärderas och förbättras minst en gång till, och arbetsflödet utnyttjar hela sin 60-minutersbudget innan publicering."}},{"@type":"Question","name":"Är källorna granskningsbara?","acceptedAnswer":{"@type":"Answer","text":"Ja. Varje metod, mall och daglig artefakt länkar tillbaka till sin källfil på GitHub. Vem som helst kan köra om det agentiska arbetsflödet och verifiera OSINT/INTOP-kedjan."}},{"@type":"Question","name":"Vilka metoder används?","acceptedAnswer":{"@type":"Answer","text":"Plattformen tillämpar STRIDE / SWOT / Devil's Advocacy / Red Team-analys plus Riksdagsmonitor-specifika ramverk (politisk riskpoängsättning, koalitionsmatematik, IMF-ekonomisk kontext med vintage-medvetenhet)."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://riksdagsmonitor.com/political-intelligence_sv.html","inLanguage":"sv","speakable":{"@type":"SpeakableSpecification","cssSelector":[".pi-page-hero h1",".pi-page-hero .pi-subtitle"]},"isPartOf":{"@type":"WebSite","@id":"https://riksdagsmonitor.com/#website"}}</script>
 
-    <!-- Anti-flash theme bootstrap: applies the user's saved/preferred
-         theme to <html data-theme> before first paint. Same storage key
-         (`riksdagsmonitor-theme`) and resolution rules as the legacy
-         article pages so the toggle button stays in sync. -->
-    <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+    <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
+         scripts/shared/theme-init.ts): saved choice, else light. -->
+    <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t='light';}document.documentElement.setAttribute('data-theme',t);}());</script>
     <!-- Translation layer + language picker (src/browser/i18n). -->
     <script type="module" src="/src/browser/i18n-entry.ts"></script>
     <style>
-        .pi-container { max-width: 1280px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .pi-container { padding-block: 2rem 4rem; }
         .pi-page-hero {
             text-align: center;
             padding: 3.25rem 1rem 3rem;
@@ -116,7 +116,6 @@
         }
         .pi-page-hero p.pi-intro {
             color: var(--light-text, #e0e0e0);
-            max-width: 900px;
             margin: 1rem auto 0;
             line-height: 1.7;
         }
@@ -132,22 +131,6 @@
         }
         .pi-stat:hover { transform: translateY(-1px); border-color: rgba(0, 217, 255, 0.55); box-shadow: 0 4px 14px rgba(0, 217, 255, 0.18); }
         .pi-stat strong { color: var(--primary-cyan, #00d9ff); font-size: 1.15rem; margin-right: 0.35rem; font-variant-numeric: tabular-nums; }
-        .toc-nav {
-            background: var(--mid-bg, #1a1e3d);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--primary-cyan, #00d9ff);
-        }
-        .toc-nav h2 {
-            font-family: var(--font-heading, 'Orbitron', sans-serif);
-            color: var(--primary-cyan, #00d9ff);
-            font-size: 1.1rem;
-            margin: 0 0 0.75rem;
-        }
-        .toc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem; }
-        .toc-list a { color: var(--primary-cyan, #00d9ff); text-decoration: none; padding: 0.35rem 0; display: inline-block; }
-        .toc-list a:hover, .toc-list a:focus { text-decoration: underline; }
 
         .pi-section { margin-bottom: 3.5rem; }
         .pi-section-header {
@@ -169,7 +152,8 @@
             text-decoration: none;
         }
         .pi-section-header .pi-section-link a:hover { text-decoration: underline; }
-        .pi-section-desc { color: var(--muted-text, #a0a3bd); max-width: 900px; line-height: 1.6; margin: 0.5rem 0 1.5rem; }
+        .pi-section-desc { color: var(--muted-text, #a0a3bd); line-height: 1.6; margin: 0.5rem 0 1.5rem; }
+        .pi-subheading { font-size: 1.1rem; margin-block-start: 1.5rem; }
 
         .pi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
         .pi-card {
@@ -246,81 +230,32 @@
         .pi-older-content[hidden] { display: none; }
 
         @media (max-width: 640px) {
-            .pi-container { padding: 1rem 0.5rem 3rem; }
+            .pi-container { padding-block: 1rem 3rem; }
             .pi-page-hero { padding: 2rem 0.75rem; }
             .pi-grid { grid-template-columns: 1fr; }
             .pi-streams { grid-template-columns: 1fr; }
         }
 
         [dir="rtl"] .pi-day-github { margin-left: 0; margin-right: auto; }
-        [dir="rtl"] .toc-nav { border-left: none; border-right: 4px solid var(--primary-cyan, #00d9ff); }
 </style>
 </head>
 <body class="rm-article-body">
-    <a class="skip-link" href="#main">Hoppa till huvudinnehåll</a>
-    <header class="rm-site-header" role="banner">
-      <div class="rm-site-header-inner">
-        <a class="rm-logo" href="index.html?lang=sv" aria-label="Riksdagsmonitor Hem">
-          <img class="rm-logo-img" data-rm-logo-img="true" src="images/riksdagsmonitor-logo.webp" srcset="images/riksdagsmonitor-logo-48w.webp 48w, images/riksdagsmonitor-logo-96w.webp 96w, images/riksdagsmonitor-logo-180w.webp 180w" sizes="48px" alt="" width="48" height="48" loading="eager" decoding="async">
-          <span class="rm-logo-glyph" aria-hidden="true">🇸🇪</span>
-          <span class="rm-logo-text">
-            <span class="rm-logo-brand">Riksdagsmonitor</span>
-            <span class="rm-logo-tagline">Svensk parlamentarisk underrättelse · Öppen källkod · Apache-2.0</span>
-          </span>
-        </a>
-        <nav class="rm-site-nav" aria-label="Huvudplattform">
-          <a href="index.html?lang=sv">Hem</a>
-          <a href="news/index.html?lang=sv">Nyheter</a>
-          <a href="dashboard/index.html?lang=sv">Instrumentpanel</a>
-          <a href="politician-dashboard.html?lang=sv">👤 Politiker</a>
-          <a href="political-intelligence_sv.html">🧠 Politisk underrättelse</a>
-          <a href="sitemap_sv.html">Webbplatskarta</a>
-          <a href="https://riksdagsmonitor.com/docs/api/index.html">API-dokumentation</a>
+    <a class="rm-skip-link" href="#main" data-rm-frame-item="skip" data-i18n="frame.skipLink">Hoppa till innehållet</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="index.html?lang=sv" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span></a>
+        <nav class="rm-frame-menu" aria-label="Huvudmeny" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Medlemssidor">
+            <li><a href="news/index.html?lang=sv" data-rm-frame-item="news" data-i18n="frame.menu.news">Nyheter</a></li>
+            <li><a href="dashboard/index.html?lang=sv" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Översikter</a></li>
+            <li><a href="learn/index.html?lang=sv" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Lär dig</a></li>
+          </ul>
         </nav>
-        <div class="rm-lang-picker" data-rm-language-slot>
-          <span class="rm-lang-picker-current" aria-hidden="true">🇸🇪 Svenska</span>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">Svenska</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Mörkt tema</button>
+          <a class="rm-frame-account" href="subscribe/index.html?lang=sv" data-rm-account-link data-rm-account-label="Ditt konto" data-rm-frame-item="account" data-i18n="frame.subscribe">Prenumerera</a>
         </div>
-        <a class="rm-header-cta rm-header-cta-pi"
-           href="political-intelligence_sv.html"
-           title="Djupgående politisk analys och underrättelserapporter"
-           aria-label="Djupgående politisk analys och underrättelserapporter">
-          <span class="rm-header-cta-icon" aria-hidden="true">🧠</span>
-          <span class="rm-header-cta-label">Politisk underrättelse</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-transparency"
-           href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md"
-           target="_blank" rel="noopener noreferrer"
-           title="Hack23:s åtagande för transparens och säkerhet"
-           aria-label="Hack23:s åtagande för transparens och säkerhet">
-          <span class="rm-header-cta-icon" aria-hidden="true">🔐</span>
-          <span class="rm-header-cta-label">Transparens &amp; Säkerhet</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-sponsor"
-           href="https://github.com/sponsors/Hack23"
-           target="_blank" rel="noopener noreferrer"
-           title="Bli sponsor för Hack23 på GitHub"
-           aria-label="Bli sponsor för Hack23 på GitHub">
-          <span class="rm-header-cta-icon" aria-hidden="true">💖</span>
-          <span class="rm-header-cta-label">Sponsra Hack23</span>
-        </a>
-        <button id="theme-toggle" class="rm-theme-toggle" type="button"
-                aria-pressed="false"
-                aria-label="Byt tema"
-                title="Byt tema"
-                data-label-dark="Byt till ljust tema"
-                data-label-light="Byt till mörkt tema">
-          <span class="rm-theme-toggle-icon" aria-hidden="true">🌓</span>
-          <span class="rm-theme-toggle-label">Tema</span>
-        </button>
-      </div>
-      <div class="rm-site-subnav" aria-label="Sidkontext">
-        <nav class="rm-breadcrumb" aria-label="Brödsmulor">
-          <ol>
-            <li><a href="index.html?lang=sv">Hem</a></li>
-            <li aria-current="page">Politisk underrättelse</li>
-          </ol>
-        </nav>
-        <time class="rm-article-published" datetime="2026-06-13T00:00:00Z">2026-06-13</time>
       </div>
     </header>
     <div class="hero-banner" aria-hidden="true">
@@ -332,7 +267,7 @@
     </div>
 
     <main id="main" class="rm-article-main" tabindex="-1">
-    <div class="pi-container">
+    <div class="rm-page rm-page--long-text pi-container">
         <header class="pi-page-hero">
             <h1><span aria-hidden="true">🧠</span> Politisk underrättelse</h1>
             <p class="pi-subtitle">Metoder, mallar och Riksdagsmonitors fullständiga dagliga analysunderlag</p>
@@ -345,13 +280,14 @@
             </div>
         </header>
 
-        <nav class="toc-nav" aria-label="Snabbnavigering">
-            <h2>Snabbnavigering</h2>
-            <ul class="toc-list">
-                <li><a href="#methodologies"><span aria-hidden="true">📚</span> Metoder</a></li>
-                <li><a href="#templates"><span aria-hidden="true">📋</span> Analysmallar</a></li>
-                <li><a href="#daily"><span aria-hidden="true">📅</span> Dagliga analysartefakter</a></li>
-                <li><a href="/sitemap_sv.html"><span aria-hidden="true">🗺️</span> Webbplatskarta</a></li>
+        <nav class="rm-toc" aria-labelledby="pi-toc-title">
+            <h2 id="pi-toc-title">Snabbnavigering</h2>
+            <ul>
+                <li><a href="#methodologies">Metoder</a></li>
+                <li><a href="#templates">Analysmallar</a></li>
+                <li><a href="#daily">Dagliga analysartefakter</a></li>
+                <li><a href="#faq">Vanliga frågor</a></li>
+                <li><a href="/sitemap_sv.html">Webbplatskarta</a></li>
             </ul>
         </nav>
 
@@ -878,7 +814,7 @@
             </div>
             <p class="pi-section-desc">Varje artefakt som publiceras under analysis/daily/, grupperad efter datum och innehållsström (propositioner, motioner, interpellationer, betänkanden, kvällsanalyser, realtidsavbildningar, djupgranskningar m.fl.).</p>
 
-            <h3 style="font-family: var(--font-heading, 'Orbitron', sans-serif); color: var(--primary-yellow, #ffbe0b); font-size: 1.1rem; margin-top: 1.5rem;">Senaste analysdagarna</h3>
+            <h3 class="pi-subheading">Senaste analysdagarna</h3>
 
       <article class="pi-day">
         <header class="pi-day-header">
@@ -21989,140 +21925,27 @@
         </section>
     </div>
     </main>
-    <footer class="rm-site-footer" role="contentinfo">
-      <div class="rm-site-footer-inner">
-        <section class="rm-footer-col rm-footer-brand" aria-labelledby="rm-ft-about">
-          <h2 id="rm-ft-about" class="rm-footer-heading">Riksdagsmonitor</h2>
-          <p>Sveriges val 2026 live: Realtidsövervakning, koalitionsprognoser, omfattande parlamentarisk analys.</p>
-          <p>Svenskt cybersäkerhetskonsultbolag specialiserat på politisk transparens och öppen källkod-underrättelse.</p>
-          <p class="rm-footer-attribution">
-            Drivs av
-            <a href="https://github.com/Hack23/cia" target="_blank" rel="noopener noreferrer">CIA-plattformen</a>
-            · Byggd av
-            <a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23 AB</a>
-          </p>
-          <p class="rm-footer-updated"><small>Senast uppdaterad: <time datetime="2026-12-04T10:24:53.618Z">2026-12-04 10:24 UTC</time></small></p>
-        </section>
-        <section class="rm-footer-col rm-footer-navigate" aria-labelledby="rm-ft-nav">
-          <h2 id="rm-ft-nav" class="rm-footer-heading">Snabblänkar</h2>
-          <ul>
-            <li><a href="index.html?lang=sv">Hem</a></li>
-            <li><a href="news/index.html?lang=sv">Nyheter</a></li>
-            <li><a href="dashboard/index.html?lang=sv">Instrumentpanel</a></li>
-            <li><a href="politician-dashboard.html?lang=sv"><span aria-hidden="true">👤</span> Politiker</a></li>
-            <li><a href="political-intelligence_sv.html"><span aria-hidden="true">🧠</span> Politisk underrättelse</a></li>
-            <li><a href="sitemap_sv.html"><span aria-hidden="true">🗺️</span> Webbplatskarta</a></li>
-            <li><a href="https://riksdagsmonitor.com/docs/api/index.html"><span aria-hidden="true">📚</span> API-dokumentation (TypeDoc)</a></li>
-            <li><a href="https://github.com/Hack23/cia" target="_blank" rel="noopener noreferrer">CIA-plattformen</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer">GitHub-repository</a></li>
-            <li><a href="https://www.riksdagen.se" target="_blank" rel="noopener noreferrer">Sveriges Riksdag</a></li>
-            <li><a href="/rss.xml" type="application/rss+xml" rel="alternate"><span aria-hidden="true">📡</span> RSS-flöde</a></li>
+    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Webbplatsinformation" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">Om oss</a></li>
+            <li><a href="open-data/index.html" data-i18n="frame.footer.openData">Öppna data</a></li>
+            <li><a href="privacy_sv.html" data-i18n="frame.footer.privacy">Integritet</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Tillgänglighet</a></li>
+            <li><a href="sitemap_sv.html" data-i18n="frame.footer.sitemap">Webbplatskarta</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Källkod</a></li>
           </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-trust" aria-labelledby="rm-ft-trust">
-          <h2 id="rm-ft-trust" class="rm-footer-heading">Byggd av Hack23 AB</h2>
-          <ul>
-            <li><a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23.com</a></li>
-            <li><a href="https://www.hack23.com/riksdagsmonitor.html" target="_blank" rel="noopener noreferrer">Hack23 · Riksdagsmonitor</a></li>
-            <li><a href="https://www.hack23.com/riksdagsmonitor-features.html" target="_blank" rel="noopener noreferrer">Hack23 · Funktioner</a></li>
-            <li><a href="https://github.com/sponsors/Hack23" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span> Sponsra Hack23</a></li>
-            <li><a href="https://www.linkedin.com/company/hack23/" target="_blank" rel="noopener noreferrer">Företaget på LinkedIn</a></li>
-            <li><a href="https://www.euparliamentmonitor.com" target="_blank" rel="noopener noreferrer">EU-parlamentsövervakaren</a></li>
-            <li><a href="https://www.hack23.com/blog.html" target="_blank" rel="noopener noreferrer">Hack23-bloggen</a></li>
-            <li><a href="https://github.com/Hack23" target="_blank" rel="noopener noreferrer">Hack23 GitHub-organisation</a></li>
-            <li><a href="mailto:info@hack23.com">Kontakta oss</a></li>
-          </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-isms" aria-labelledby="rm-ft-isms">
-          <h2 id="rm-ft-isms" class="rm-footer-heading"><span aria-hidden="true">🛡️</span> Hack23 ISMS</h2>
-          <p class="rm-footer-isms-tagline">Publikt ISMS i linje med ISO 27001:2022, NIST CSF 2.0, CIS Controls v8.1, EU CRA &amp; NIS2.</p>
-          <ul>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer">Publik ISMS-repository</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Information_Security_Policy.md" target="_blank" rel="noopener noreferrer">Informationssäkerhetspolicy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Privacy_Policy.md" target="_blank" rel="noopener noreferrer">Integritetspolicy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer">Policy för säker utveckling</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/AI_Policy.md" target="_blank" rel="noopener noreferrer">AI-policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Threat_Modeling.md" target="_blank" rel="noopener noreferrer">Hotmodellering</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Vulnerability_Management.md" target="_blank" rel="noopener noreferrer">Sårbarhetshantering</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Incident_Response_Plan.md" target="_blank" rel="noopener noreferrer">Incidentresponsplan</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Access_Control_Policy.md" target="_blank" rel="noopener noreferrer">Åtkomstkontrollpolicy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Cryptography_Policy.md" target="_blank" rel="noopener noreferrer">Kryptografipolicy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Open_Source_Policy.md" target="_blank" rel="noopener noreferrer">Policy för öppen källkod</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Change_Management.md" target="_blank" rel="noopener noreferrer">Ändringshantering</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md" target="_blank" rel="noopener noreferrer">Klassificering</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Security_Metrics.md" target="_blank" rel="noopener noreferrer">Säkerhetsmått</a></li>
-          </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-trust" aria-labelledby="rm-ft-compliance">
-          <h2 id="rm-ft-compliance" class="rm-footer-heading"><span aria-hidden="true">🔐</span> Transparens &amp; efterlevnad</h2>
-          <ul>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Säkerhetspolicy</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CRA-ASSESSMENT.md" target="_blank" rel="noopener noreferrer">EU CRA-bedömning</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Hotmodell</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/TRANSLATION_GUIDE.md" target="_blank" rel="noopener noreferrer">Översättningsguide</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Bidra</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Uppförandekod</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Ändringslogg</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Licens (Apache-2.0)</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/issues/new/choose" target="_blank" rel="noopener noreferrer">Rapportera ett GitHub-ärende</a></li>
-          </ul>
-        </section>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor är öppen källkod. Data från Riksdagen och Citizen Intelligence Agency.</p>
       </div>
-      <nav class="rm-footer-trust-badges" aria-label="Öppna märken för förtroende, kvalitet och säkerhet">
-        <a href="https://www.npmjs.com/package/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor on npmjs">
-          <img src="https://img.shields.io/npm/v/riksdagsmonitor.svg?logo=npm&label=npm" alt="Riksdagsmonitor on npmjs" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://scorecard.dev/viewer/?uri=github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Scorecard">
-          <img src="https://api.securityscorecards.dev/projects/github.com/Hack23/riksdagsmonitor/badge" alt="OpenSSF Scorecard" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://www.bestpractices.dev/projects/12069" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Best Practices">
-          <img src="https://www.bestpractices.dev/projects/12069/badge" alt="OpenSSF Best Practices" width="124" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml" target="_blank" rel="noopener noreferrer" aria-label="CodeQL workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml/badge.svg" alt="CodeQL workflow status" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml" target="_blank" rel="noopener noreferrer" aria-label="Quality checks workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml/badge.svg" alt="Quality checks workflow status" width="160" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml" target="_blank" rel="noopener noreferrer" aria-label="Dependency review workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml/badge.svg" alt="Dependency review workflow status" width="170" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-label="Apache-2.0 License">
-          <img src="https://img.shields.io/github/license/Hack23/riksdagsmonitor" alt="Apache-2.0 License" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer" aria-label="Hack23 ISMS-PUBLIC">
-          <img src="https://img.shields.io/badge/Hack23-ISMS-blue?logo=shield" alt="Hack23 ISMS-PUBLIC" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="ISO 27001:2022 alignment">
-          <img src="https://img.shields.io/badge/ISO-27001:2022-purple" alt="ISO 27001:2022 alignment" width="110" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 alignment">
-          <img src="https://img.shields.io/badge/NIST-CSF_2.0-orange" alt="NIST CSF 2.0 alignment" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="CIS Controls v8.1 alignment">
-          <img src="https://img.shields.io/badge/CIS-Controls_v8.1-red" alt="CIS Controls v8.1 alignment" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://riksdagsmonitor.com" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor.com website status">
-          <img src="https://img.shields.io/website?url=https%3A%2F%2Friksdagsmonitor.com" alt="Riksdagsmonitor.com website status" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-      </nav>
-      <nav class="rm-footer-langs" aria-label="Byt språk">
-        <span class="rm-footer-langs-label" aria-hidden="true">🌐</span>
-          <a href="political-intelligence.html" lang="en" title="English"><span aria-hidden="true">🇬🇧</span> <span class="rm-lang-code">EN</span></a>
-      </nav>
-      <p class="rm-footer-legal">
-        © 2026 Hack23 AB · Apache-2.0 · Endast offentliga politiska data — GDPR art. 9(2)(e,g). Inga cookies, ingen spårning, ingen reklam.
-      </p>
     </footer>
-    <!-- Mermaid + back-to-top + theme toggle bootstrap.
+    <!-- Mermaid + back-to-top bootstrap.
          The src strings below are imperatively assembled at runtime so that
          Vite's HTML/script-tag transformer does NOT try to bundle, hash and
-         re-emit the underlying modules under `/assets/…` (which previously
-         caused 404s like `/assets/mermaid.esm.min-XXXX.mjs` whenever the
-         pinned `mermaid` devDependency was upgraded between deploys).
-         The unhashed runtime files live under `/js/lib/` and `/js/` and are
-         deployed verbatim to S3 by the "Copy JS libraries to build output"
-         step in `.github/workflows/deploy-s3.yml`. -->
+         re-emit the underlying modules under `/assets/…`. The unhashed
+         runtime files live under `/js/lib/` and `/js/` and are deployed
+         verbatim to S3 by `.github/workflows/deploy-s3.yml`. -->
     <script>
       (function () {
         function inject(src, isModule) {
@@ -22134,7 +21957,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

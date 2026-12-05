@@ -1,0 +1,290 @@
+{
+  "language": "sv",
+  "lessons": [
+    {
+      "number": 1,
+      "slug": "who-the-349-members-are",
+      "title": "Vilka de 349 ledamöterna är",
+      "summary": "Hur Sverige väljer sin riksdag, och vilka som sitter där i dag.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Riksdagen är Sveriges parlament. Den har 349 ledamöter. Vart fjärde år, i september, röstar människor i Sverige på ett parti, och platserna fördelas så att varje parti får ungefär lika stor andel av platserna som av rösterna."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ett parti behöver minst 4 procent av rösterna i hela landet för att få platser. Ett parti kan också få platser med 12 procent av rösterna i en av de 29 valkretsarna, men den regeln används sällan."
+        },
+        {
+          "type": "heading",
+          "text": "Ledamöter och partier"
+        },
+        {
+          "type": "paragraph",
+          "text": "Varje ledamot väljs på ett partis lista, men platsen tillhör ledamoten. En ledamot som lämnar sitt parti behåller platsen och sitter som politisk vilde fram till nästa val."
+        },
+        {
+          "type": "paragraph",
+          "text": "När en ledamot lämnar riksdagen mellan två val tar nästa person på samma partis lista över platsen. Därför brukar antalet platser per parti vara detsamma under hela mandatperioden."
+        },
+        {
+          "type": "heading",
+          "text": "En verklig omröstning"
+        },
+        {
+          "type": "paragraph",
+          "text": "Omröstningen nedan är från maj 2024 och handlar om hur incidenter i val ska rapporteras. Titta på hur varje parti röstade, och på de politiska vildarna: en röstade ja och en röstade nej."
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ja och nej räknas för varje ledamot som tryckte på en knapp.",
+            "Avstod betyder att ledamoten var där men inte valde någon sida.",
+            "Frånvarande betyder att ledamoten inte röstade, till exempel på grund av andra uppdrag."
+          ]
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../index.html",
+          "label": "Platser per parti på startsidan"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Partiöversikt"
+        }
+      ],
+      "discussionQuestions": [
+        "Varför tror du att ett parti behöver 4 procent av rösterna för att få platser?",
+        "Ska en ledamot som lämnar sitt parti få behålla sin plats? Ge ett skäl för och ett skäl emot.",
+        "Vilket parti röstade annorlunda än de andra i omröstningen ovan? Vad skulle du vilja veta innan du bedömer det?"
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "how-a-bill-becomes-law",
+      "title": "Hur ett lagförslag blir lag",
+      "summary": "De fyra steg som varje beslut går igenom, från förslag till omröstning.",
+      "readingMinutes": 6,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "De flesta nya lagar börjar hos regeringen. Den skriver ett lagförslag, en proposition, och skickar det till riksdagen. Riksdagens ledamöter kan också föreslå ändringar i en motion."
+        },
+        {
+          "type": "heading",
+          "text": "De fyra stegen"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Proposition eller motion: regeringen lägger fram ett förslag, och ledamöterna svarar med motioner.",
+            "Utskott: ett av de 15 utskotten går igenom frågan och skriver ett betänkande med sitt förslag.",
+            "Debatt: ledamöterna debatterar betänkandet i kammaren.",
+            "Omröstning: alla 349 ledamöter kan rösta, och majoriteten bestämmer."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "I en omröstning betyder ja oftast ja till utskottets förslag. Partier som inte håller med utskottet kan lägga fram ett eget förslag, och då väljer ledamöterna mellan dem."
+        },
+        {
+          "type": "paragraph",
+          "text": "När riksdagen har bestämt sig ger regeringen ut den nya lagen. Ändringar i grundlagen kräver två beslut med ett val emellan, så att väljarna får säga sitt."
+        },
+        {
+          "type": "heading",
+          "text": "En verklig omröstning"
+        },
+        {
+          "type": "paragraph",
+          "text": "Omröstningen nedan är från februari 2025 och handlar om färdtjänst för den som inte kan åka vanlig buss och tåg. En klar majoritet röstade ja till utskottets förslag. Lägg märke till de två partier som avstod."
+        }
+      ],
+      "votes": [
+        "A-2024:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Partiöversikt"
+        },
+        {
+          "href": "../news/index.html",
+          "label": "Nyheter om de senaste besluten"
+        }
+      ],
+      "discussionQuestions": [
+        "Varför tror du att ett lagförslag går till ett utskott innan hela riksdagen röstar om det?",
+        "Varför kan ett parti välja att avstå i stället för att rösta nej?",
+        "En ändring i grundlagen kräver två beslut med ett val emellan. Är det en bra idé? Varför?"
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "what-a-committee-does",
+      "title": "Vad ett utskott gör",
+      "summary": "Där det noggranna arbetet med varje fråga görs före omröstningen.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Riksdagen har 15 utskott. Vart och ett har ett område, till exempel utbildning, vård, trafik eller statens budget. Varje utskott har 17 ledamöter, och partierna delar på platserna på ungefär samma sätt som på platserna i kammaren."
+        },
+        {
+          "type": "paragraph",
+          "text": "Varje proposition och motion går till ett utskott. Utskottet läser förslaget, kan fråga experter och myndigheter vad de tycker och skriver sedan ett betänkande med ett förslag till hela riksdagen."
+        },
+        {
+          "type": "heading",
+          "text": "När partierna inte är överens"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ledamöter som inte håller med om utskottets förslag kan skriva en reservation: ett eget förslag som trycks i samma betänkande. I kammaren röstar ledamöterna sedan mellan utskottets förslag och reservationen."
+        },
+        {
+          "type": "heading",
+          "text": "En verklig omröstning"
+        },
+        {
+          "type": "paragraph",
+          "text": "Omröstningen nedan är från maj 2024 och kommer från ett betänkande av utbildningsutskottet om lärare och elever. Den här delen handlade om elevers psykiska hälsa. Omröstningen var jämnare än de flesta: jämför antalet ja och nej, och se vilket parti som avstod."
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/committees.html",
+          "label": "Utskottsöversikt"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Partiöversikt"
+        }
+      ],
+      "discussionQuestions": [
+        "Varför tror du att utskotten delar på platserna på samma sätt som kammaren?",
+        "Vad är en reservation, och varför kan ett parti vilja skriva en?",
+        "Resultatet i omröstningen ovan var jämnare än vanligt. Vad kan förklara det?"
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "how-a-government-is-formed",
+      "title": "Hur en regering bildas",
+      "summary": "Hur en statsminister väljs, och varför regeringar behöver stöd i riksdagen.",
+      "readingMinutes": 6,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Efter ett val pratar riksdagens talman med partiledarna och föreslår sedan en person som statsminister. Riksdagen röstar om förslaget."
+        },
+        {
+          "type": "paragraph",
+          "text": "Det behövs ingen majoritet som röstar ja. Personen godkänns om inte mer än hälften av ledamöterna, 175 eller fler, röstar nej. Det betyder att en regering kan arbeta även när dess egna partier har färre än hälften av platserna."
+        },
+        {
+          "type": "paragraph",
+          "text": "Om riksdagen säger nej till fyra förslag i rad måste det bli ett nyval. Den statsminister som godkänns väljer sedan de ministrar som tillsammans är regeringen."
+        },
+        {
+          "type": "heading",
+          "text": "Regeringar och stödpartier"
+        },
+        {
+          "type": "paragraph",
+          "text": "En regering vars partier har färre än hälften av platserna behöver att andra partier röstar med den, eller i alla fall inte emot den. Efter valet 2022 bildade Moderaterna, Kristdemokraterna och Liberalerna regering med stöd av Sverigedemokraterna, enligt en skriftlig överenskommelse."
+        },
+        {
+          "type": "heading",
+          "text": "En verklig omröstning"
+        },
+        {
+          "type": "paragraph",
+          "text": "Omröstningen nedan är från juni 2024 och handlar om bidrag till bil för personer med funktionsnedsättning. De tre regeringspartierna röstade ja, och det gjorde också större delen av oppositionen. Stödpartiet röstade nej. Ett stödparti måste inte rösta med regeringen i varje fråga."
+        }
+      ],
+      "votes": [
+        "A-2024:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../dashboards/coalitions.html",
+          "label": "Översikt över samarbeten"
+        },
+        {
+          "href": "../dashboards/ministers.html",
+          "label": "Ministeröversikt"
+        }
+      ],
+      "discussionQuestions": [
+        "Varför kan en statsminister godkännas även om färre än hälften av ledamöterna röstar ja?",
+        "Vad får ett stödparti, och vad ger det, i en överenskommelse med en regering?",
+        "I omröstningen ovan röstade stödpartiet emot regeringspartierna. Blir regeringen svagare av det? Varför eller varför inte?"
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "reading-the-data-yourself",
+      "title": "Läs datan själv",
+      "summary": "Var siffrorna på sajten kommer ifrån, och hur du kan kontrollera dem.",
+      "readingMinutes": 5,
+      "body": [
+        {
+          "type": "paragraph",
+          "text": "Varje siffra på sajten kommer från offentliga uppgifter. Riksdagen publicerar sina omröstningar, dokument och ledamöter som öppna data, och Citizen Intelligence Agency, ett projekt med öppen källkod, samlar dem i tabeller."
+        },
+        {
+          "type": "paragraph",
+          "text": "Du kan ladda ner samma tabeller som CSV-filer från sidan om öppna data. En CSV-fil går att öppna i alla kalkylprogram. Varje rad är en uppgift, och den första raden talar om vad kolumnerna heter."
+        },
+        {
+          "type": "heading",
+          "text": "Så läser du en omröstning"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Hitta omröstningen: titeln, betänkandet (till exempel FiU22) och datumet visar vilket beslut det gäller.",
+            "Läs varje partis rad: hur många som röstade ja, nej, avstod eller var frånvarande.",
+            "Räkna ihop summorna och kontrollera att de stämmer med resultatet.",
+            "Jämför med nyheterna: beskriver artikeln omröstningen så som siffrorna visar den?"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "En verklig omröstning"
+        },
+        {
+          "type": "paragraph",
+          "text": "Omröstningen nedan är från april 2023 och handlar om att företag i hela landet ska kunna få pengar till sin verksamhet. Titta på dem som avstod: ett stort parti avstod nästan helt. Att avstå är också ett val, och datan visar det."
+        }
+      ],
+      "votes": [
+        "C-2025:SAKFRÅGAN"
+      ],
+      "links": [
+        {
+          "href": "../open-data/index.html",
+          "label": "Ladda ner datan som CSV"
+        },
+        {
+          "href": "../dashboards/parties.html",
+          "label": "Partiöversikt"
+        }
+      ],
+      "discussionQuestions": [
+        "Varför är det bra att omröstningar publiceras som öppna data?",
+        "Välj ett parti i omröstningen ovan. Skriv en mening som beskriver hur det röstade, med bara siffrorna.",
+        "Vad kan siffrorna inte berätta om varför ett parti röstade som det gjorde?"
+      ]
+    }
+  ]
+}

@@ -26,10 +26,19 @@ import { registerBrowserGlobals } from './shared/register-globals.js';
 // ─── CIA Dashboard Modules ──────────────────────────────────────────────────
 import { startDashboard } from './cia/dashboard-init.js';
 import { initI18n } from './i18n/index.js';
+import { initFrame } from './frame/index.js';
+import { mountDashboard } from './dashboard-framework/mount.js';
+import { hubView } from './dashboard-views/existing/hub.js';
 
 // `registerBrowserGlobals` is re-imported and referenced (no-op call) so the
 // `cia-dashboard-entry-contract.test.ts` tree-shaking contract still asserts
 // that the canonical bootstrap symbol is reachable from the production entry.
 void registerBrowserGlobals;
-void initI18n();
+void initFrame();
+// The hub's framework section (U5, US4.1) reads its texts once, so it waits
+// for i18n; the page's other charts start straight away.
+void initI18n()
+  .catch((error: unknown) => console.error('i18n failed to load', error))
+  .then(() => mountDashboard(hubView))
+  .catch((error: unknown) => console.error('Dashboard hub section failed', error));
 startDashboard();

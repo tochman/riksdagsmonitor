@@ -1,0 +1,6 @@
+{
+  "checks": [
+    { "language": "sv", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:dd00df822bf4cc4e609165ef740e42eb6849551448a8d4b402a6ba9510bd4b56" },
+    { "language": "da", "checkedBy": "Fixture reviewer", "checkedOn": "2026-12-01", "keysVersion": "sha256:0000000000000000000000000000000000000000000000000000000000000000" }
+  ]
+}

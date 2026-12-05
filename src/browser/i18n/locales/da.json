@@ -196,7 +196,10 @@
       "sort": "Sorter:",
       "newest": "Nyeste først",
       "oldest": "Ældste først",
-      "titleSort": "Titel"
+      "titleSort": "Titel",
+      "kind": "Type",
+      "more": "Flere filtre",
+      "label": "Filtre"
     },
     "noResults": "Ingen artikler matchede filtrene",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "Vis engelske artikler",
       "showSwedish": "Vis svenske artikler"
     },
-    "availableIn": "Tilgængelig på"
+    "availableIn": "Tilgængelig på",
+    "clearSearch": "Ryd søgningen",
+    "articleLanguageNote": {
+      "en": "Denne artikel er på engelsk.",
+      "sv": "Denne artikel er på svensk."
+    }
   },
   "home": {
-    "skip_to_main_content": "Spring til hovedindhold",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">Svensk valgefterretningsplatform 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "Parlamentsovervågning i realtid · Koalitionsforudsigelser · 45 risikoregler · 50+ års data",
-    "election_in_13_september_2026": "Valg om: <span id=\"countdown\">13. september 2026 (Anden søndag i september)</span>",
-    "t_13_september_2026_second_sunday": "13. september 2026 (Anden søndag i september)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> Politikere overvåget",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> Rigsdagsafstemninger",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> Dokumenter behandlet",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> Regeringsforslag",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> Udvalgsafgørelser",
+    "page_title": "Riksdagsmonitor | Svensk valefterretningsplatform 2026 | Parlamentsovervågning",
     "attr": {
       "aria_label_news": "Nyheder",
       "aria_label_news_coverage_types": "Typer af nyhedsdækning",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "Tilbage til toppen",
       "title_back_to_top": "Tilbage til toppen"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> AI-drevet politisk journalistik",
-    "ai_generated_political_intelligence_coverage": "AI-genereret politisk efterretningsdækning af Sveriges Riksdag, produceret dagligt af AI-agenter via Citizen Intelligence Agency OSINT-data. Automatiseret analyse af regeringsforslag, udvalgsrapporter, oppositionsforslag, parlamentsspørgsmål og aftendybdegående analyser — på 14 sprog.",
-    "committee_reports": "📋 Udvalgsrapporter",
-    "government_propositions": "📜 Regeringsforslag",
-    "opposition_motions": "✊ Oppositionsforslag",
-    "parliamentary_questions": "❓ Parlamentsspørgsmål",
-    "evening_analysis": "🌙 Aftenanalyse",
-    "t_14_languages": "🌍 14 sprog",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>Læs seneste nyheder</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> Efterretningspanel",
-    "explore_interactive_visualizations_powered_by": "Udforsk interaktive visualiseringer drevet af Citizen Intelligence Agency — valgprognose 2026, partiperformanceanalyse, 45-reglers risikovurdering for 349 parlamentsmedlemmer, koalitionsstabilitet og udvalgsnetværksanalyse.",
-    "election_2026_predictions": "🗳️ Valgprognose 2026",
-    "party_performance": "📈 Partiperformance",
-    "risk_assessment": "⚠️ Risikovurdering",
-    "coalition_analysis": "🤝 Koalitionsanalyse",
-    "committee_networks": "🏛️ Udvalgsnetværk",
-    "mp_rankings": "👥 Medlemsranking",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>Åbn panelet</span>",
-    "current_coalition_tido_agreement": "Nuværende koalition: Tidö-aftalen",
-    "formation_october_2022_status_active": "Dannelse: oktober 2022 | Status: Aktiv | Flertal: 176 mandater (af 349 i alt)",
-    "coalition_stability_assessment": "Koalitionsstabilitetsvurdering",
-    "majority_margin_1_seat_narrow": "<strong>Flertalsmargin:</strong> 1 mandat (snæver)",
-    "cia_risk_assessment_12_major": "<strong>CIA Risikovurdering:</strong> 12 ALVORLIGE advarsler, 5 KRITISKE advarsler opdaget (seneste 90 dage)",
-    "fragility_indicators_ideological_tensions_between": "<strong>Sårbarhedsindikatorer:</strong> Ideologiske spændinger mellem SD og L, sårbar over for frafald",
-    "stability_score_moderate_risk_72": "<strong>Stabilitetsscore:</strong> Moderat risiko (72%)",
-    "political_intelligence_dashboards": "📊 Politiske efterretningspaneler",
-    "nine_specialised_dashboards_covering_election": "Ni specialiserede paneler, der dækker valgcyklusser, partipræstation, udvalg, koalitioner, sæsonmønstre, overvågning før valg, anomalidetektion, ministre og risiko — bygget på Citizen Intelligence Agency OSINT-data og det svenske Riksdags åbne data-API.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/parties_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/committees_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/coalitions_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/seasonal-patterns_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/pre-election_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/anomaly-detection_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/ministers_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a> <a href=\"dashboards/risk_da.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Åbn panel →</span></span></a>",
-    "comprehensive_intelligence_platform": "Omfattende efterretningsplatform",
-    "cia_delivers_systematic_political_transparency": "CIA leverer systematisk politisk gennemsigtighed gennem 45 risikoregler inden for 4 domæner og 5 analytiske rammer.",
-    "real_time_monitoring": "🔍 Overvågning i realtid",
-    "coalition_prediction": "📊 Koalitionsforudsigelse",
-    "t_4_election_scenarios_modeled": "4 valgscenarier modelleret",
-    "historical_pattern_analysis_1971_2024": "Historisk mønsteranalyse (1971-2024)",
-    "party_discipline_tracking": "Partidisciplinopfølgning",
-    "defection_probability_estimation": "Frafaldssandsynlighedsvurdering",
-    "government_formation_simulation": "Regeringsdannelsessimulering",
-    "fact_checking_infrastructure": "✅ Faktakontrolinfrastruktur",
-    "politician_claims_vs_voting_records": "Politikeres påstande versus afstemningsprotokoller",
-    "party_platform_consistency_analysis": "Partiplatformkonsistensanalyse",
-    "campaign_promise_tracking": "Valgløfteopfølgning",
-    "real_time_debate_verification": "Debatverificering i realtid",
-    "historical_accountability_metrics": "Historiske ansvarlighedsmål",
-    "t_45_behavioral_risk_rules_active": "45 adfærdsrisikoregler aktive",
-    "minor_major_critical_severity_levels": "MINDRE/ALVORLIG/KRITISK alvorlighedsgrader",
-    "automated_alert_system": "Automatiseret advarselssystem",
-    "trend_analysis_for_context": "Tendensanalyse for kontekst",
-    "transparent_methodology": "Gennemsigtig metodik",
-    "t_45_risk_rules_across_4": "45 risikoregler inden for 4 domæner",
-    "politician_level_20_rules_attendance": "<strong>Politikerniveau (20 regler):</strong> Fremmøde, afstemningskonsistens, rollekonflikter, produktivitet",
-    "party_level_12_rules_coalition": "<strong>Partiniveau (12 regler):</strong> Koalitionsdisciplin, ideologisk forskydning, interne konflikter",
-    "committee_level_8_rules_legislative": "<strong>Udvalgsniveau (8 regler):</strong> Lovgivningsproduktivitet, partipolitisk dødvande, ekspertudtalelser",
-    "ministry_level_5_rules_budget": "<strong>Ministerieniveau (5 regler):</strong> Budgetoverskridelser, politikfejl, manglende ansvarlighed",
-    "t_5_analytical_frameworks": "5 analytiske rammer",
-    "temporal_analysis_trend_detection_across": "<strong>Temporalanalyse:</strong> Tendensdetektion over tidsperioder",
-    "comparative_analysis_cross_party_mp": "<strong>Sammenlignende analyse:</strong> Tværparti/medlemsbenchmarking",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>Mønstergenkendelse:</strong> Adfærdsanomalidetektion",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>Forudsigelig efterretning:</strong> Valgprognoser, koalitionsmodellering",
-    "network_analysis_influence_mapping_collaboration": "<strong>Netværksanalyse:</strong> Indflydelseskortlægning, samarbejdsmønstre",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agencys dataprodukter",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor drives af <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a> — en open source OSINT-platform, der omdanner svenske parlamentariske data til handlingsrettede efterretningsprodukter.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> Risikovurderingsrapporter",
-    "t_45_risk_rules_across_4_2": "45 risikoregler inden for 4 domæner analyserer politikeradfærd, partidisciplin, udvalgseffektivitet og ministerieansvar i realtid.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> Sæsonbetonet aktivitetsanalyse",
-    "z_score_anomaly_detection_identifies": "Z-score anomalidetektion identificerer usædvanlige parlamentariske aktivitetsmønstre pr. kvartal, med historiske basislinjer fra 2002 til i dag.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> Valgcyklusefterretning",
-    "performance_tracking_across_9_election": "Ydelsessporing over 9+ valgcyklusser (1994–2034) med forudsigelig risikoprognose, partiniveauanalyse og koalitionssandsynlighedsmodellering.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> Åben dataintegration",
-    "all_intelligence_products_are_derived": "Alle efterretningsprodukter er afledt af officielle åbne datakilder. Visualiseringer opdateres automatisk via natlige datapipelines med 24-timers caching.",
-    "all_data_products_available_through": "Alle dataprodukter tilgængelige via Citizen Intelligence Agency-platformen med realtidsopdateringer fra Sveriges riksdags åbne data-API'er.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> Datakilder &amp; integration",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor integrerer flere autoritative svenske og internationale datakilder:",
-    "swedish_parliament_riksdagen": "Sveriges riksdag",
-    "official_parliamentary_data_including_votes": "Officielle parlamentariske data inklusive afstemninger, dokumenter, udvalgsarbejde og medlemsoplysninger.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "Den svenske valmyndighed",
-    "historical_election_results_voter_turnout": "Historiske valgresultater, valgdeltagelse og valgstatistik for samtlige nationale valg.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "Ekonomistyrningsverket (ESV)",
-    "government_budget_data_public_spending": "Statsbudgetdata, analyse af offentlige udgifter og finansiel ansvarsrapportering.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "Verdensbankens åbne data",
-    "country_level_economic_and_development": "Økonomiske indikatorer og udviklingsindikatorer på landsniveau for international sammenlignende analyse.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI-disrupteret nyhedsgenerering",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitors agentbaserede nyhedsgenereringspipeline er verdens første fuldt AI-drevne politiske efterretningsnyhedsredaktion til parlamentarisk overvågning. Drevet af Claude Opus via GitHub Copilot Coding Agent producerer vores 10 specialiserede arbejdsgange (9 planlagte + 1 on-demand) autonomt dybdegående politiske analyser — ikke overfladiske resuméer, men strukturerede efterretningsprodukter med kildeverificering, flerpartisk balance og GDPR-kompatibel OSINT-metodologi.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> Politisk Efterretning",
-    "deep_dive_analysis_of_swedish": "Dybdeanalyse af svensk parlamentarisk dynamik, partistrategier og lovgivningstendenser.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> Naviger partidynamik",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> Spor lovforslag",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> Overvåg risikoindikatorer",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> Undersøg afstemningsmønstre",
-    "explore_intelligence_products": "Udforsk efterretningsprodukter →",
-    "page_title": "Riksdagsmonitor | Svensk valefterretningsplatform 2026 | Parlamentsovervågning"
+    "hero": {
+      "title": "Hvad Sveriges parlament besluttede i denne uge",
+      "lead": "Enkle forklaringer af afstemninger, debatter og beslutninger i Riksdagen, med dataene bag dem."
+    },
+    "seats": {
+      "summary": "Riksdagens 349 pladser, fordelt på partier:",
+      "caption": "Pladser pr. parti",
+      "vacant": "Ledig",
+      "independent": "Løsgænger"
+    },
+    "thisWeek": {
+      "title": "Denne uge i salen",
+      "quiet": "Salen har ingen beslutninger i denne uge. Her er de seneste.",
+      "none": "Der er endnu ingen artikler om beslutninger.",
+      "allNews": "Alle nyheder"
+    },
+    "search": {
+      "title": "Tjek fakta",
+      "label": "Søg i afstemninger, medlemmer og dokumenter",
+      "button": "Søg",
+      "noMatch": "Intet matchede din søgning. Prøv oversigterne eller de åbne data i stedet.",
+      "unavailable": "Søgningen virker ikke lige nu. Prøv oversigterne eller de åbne data i stedet.",
+      "kinds": {
+        "member": "Medlemmer",
+        "vote": "Afstemninger",
+        "document": "Dokumenter"
+      },
+      "votes": "Hver afstemning, pr. parti og medlem",
+      "votesLink": "Afstemninger",
+      "dashboards": "Oversigter over partier og udvalg",
+      "dashboardsLink": "Oversigter",
+      "download": "Hent dataene som CSV",
+      "downloadLink": "Åbne data"
+    },
+    "steps": {
+      "title": "Sådan bliver et lovforslag til lov",
+      "lead": "Fire trin, som hver beslutning går igennem. Hvert trin fører til en kort lektion med spørgsmål til diskussion.",
+      "bill": {
+        "title": "Lovforslag eller beslutningsforslag",
+        "text": "Regeringen fremsætter et lovforslag, og medlemmerne svarer med forslag."
+      },
+      "committee": {
+        "title": "Udvalg",
+        "text": "Et af 15 udvalg gennemgår forslaget og skriver en betænkning."
+      },
+      "debate": {
+        "title": "Debat",
+        "text": "Medlemmerne debatterer betænkningen i salen."
+      },
+      "vote": {
+        "title": "Afstemning",
+        "text": "Alle 349 medlemmer kan stemme, og flertallet bestemmer."
+      }
+    },
+    "subscribe": {
+      "title": "Grundigere analyse hver uge",
+      "text": "Abonnenter får en ugentlig orientering, medlemmernes stemmehistorik og prognoser for udvalgene. Opsig når som helst.",
+      "button": "Start et abonnement",
+      "price": "9 € om måneden"
+    },
+    "parties": {
+      "V": "Venstrepartiet",
+      "S": "Socialdemokraterne",
+      "MP": "Miljøpartiet",
+      "C": "Centerpartiet",
+      "L": "Liberalerne",
+      "KD": "Kristendemokraterne",
+      "M": "Moderaterne",
+      "SD": "Sverigedemokraterne"
+    }
   },
   "politicians": {
     "skip_to_main_content": "Spring til hovedindhold",
@@ -757,6 +732,235 @@
     "language": {
       "label": "Sprog",
       "select": "Vælg sprog"
+    }
+  },
+  "frame": {
+    "skipLink": "Spring til indhold",
+    "menuLabel": "Hovedmenu",
+    "menu": {
+      "news": "Nyheder",
+      "dashboards": "Oversigter",
+      "learn": "Lær",
+      "members": "Medlemsområde"
+    },
+    "theme": {
+      "label": "Mørkt tema",
+      "on": "Mørkt tema er slået til",
+      "off": "Mørkt tema er slået fra"
+    },
+    "subscribe": "Abonnér",
+    "account": "Din konto",
+    "footer": {
+      "label": "Om webstedet",
+      "about": "Om os",
+      "openData": "Åbne data",
+      "privacy": "Privatliv",
+      "accessibility": "Tilgængelighed",
+      "sitemap": "Oversigt over webstedet",
+      "sourceCode": "Kildekode",
+      "credit": "Riksdagsmonitor er open source. Data fra Riksdagen og Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "Lær",
+    "lead": "Fem korte lektioner om, hvordan Sveriges parlament arbejder, hver bygget op om en rigtig afstemning, med spørgsmål til diskussion.",
+    "empty": {
+      "title": "Lektionerne er på engelsk og svensk",
+      "body": "Lektionerne er skrevet på engelsk og svensk. Vælg et af sprogene for at læse dem.",
+      "showEnglish": "Lektioner på engelsk",
+      "showSwedish": "Lektioner på svensk"
+    }
+  },
+  "openData": {
+    "title": "Åbne data",
+    "lead": "Alle tabeller bag sitet som CSV-filer, du kan åbne i ethvert regnearksprogram.",
+    "file": "Fil",
+    "size": "Størrelse",
+    "download": "Hent",
+    "source": "Dataene kommer fra Riksdagens åbne data og samles i tabeller af Citizen Intelligence Agency, et open source-projekt.",
+    "riksdagen": "Riksdagens egne åbne data"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "Seneste data",
+      "label": "Periode",
+      "session": "Samling {{session}}",
+      "term": "Valgperiode {{term}}",
+      "all": "Alle data"
+    },
+    "change": {
+      "points": "{{change}} procentpoint i forhold til forrige periode",
+      "value": "{{change}} i forhold til forrige periode",
+      "same": "Samme som forrige periode",
+      "none": "Ingen tidligere periode at sammenligne med"
+    },
+    "figure": {
+      "seats": "Pladser i Riksdagen",
+      "parties": "Partier med pladser",
+      "votesCast": "Registrerede stemmer",
+      "documents": "Dokumenter",
+      "committees": "Udvalg",
+      "pairs": "Sammenlignede partipar",
+      "votesHeld": "Afstemninger",
+      "perYear": "Afstemninger pr. år",
+      "unusualQuarters": "Usædvanlige kvartaler",
+      "criticalQuarters": "Meget usædvanlige kvartaler",
+      "bills": "Regeringsforslag",
+      "members": "Talte medlemmer",
+      "highest": "Højest: {{name}}",
+      "lowest": "Lavest: {{name}}",
+      "votesCounted": "Talte afstemninger",
+      "votes": "Afstemninger i perioden",
+      "smallestMargin": "Mindste margin"
+    },
+    "labels": {
+      "score": "Score",
+      "term": "Valgperiode",
+      "approval": "Andel vedtaget",
+      "severity": "Hvor usædvanligt",
+      "member": "Medlem",
+      "rule": "Regel",
+      "noParty": "Intet parti",
+      "seats": "Pladser",
+      "votesCast": "Registrerede stemmer",
+      "documents": "Dokumenter",
+      "votedAlike": "Stemte ens",
+      "pair": "Partipar",
+      "sharedVotes": "Afstemninger med begge",
+      "votesHeld": "Afstemninger",
+      "quarter": "Kvartal {{quarter}}",
+      "quarterHeading": "Kvartal",
+      "kind": "Type",
+      "bills": "Regeringsforslag",
+      "riskScore": "Gennemsnitlig risikoscore",
+      "riskLevel": "Risikoniveau",
+      "ministry": "Ministerium",
+      "category": "Kategori",
+      "party": "Parti",
+      "shareWithGovernment": "Andel stemmer med regeringen",
+      "votesWithGovernment": "Stemmer med regeringen",
+      "votesCounted": "Talte afstemninger",
+      "matter": "Sag",
+      "date": "Dato",
+      "yes": "Ja",
+      "no": "Nej",
+      "margin": "Margin",
+      "attendance": "Fremmøde",
+      "received": "Modtagne sager",
+      "reported": "Afgivne betænkninger",
+      "committee": "Udvalg",
+      "year": "År",
+      "value": "Værdi"
+    },
+    "explainerHeading": "Hvad dette viser",
+    "download": "Hent dataene (CSV)",
+    "noData": "Der er ingen data for denne periode.",
+    "loadError": "Dataene kunne ikke indlæses. Prøv igen.",
+    "retry": "Prøv igen",
+    "loading": "Indlæser dataene…",
+    "moreCharts": "Flere diagrammer",
+    "showValues": "Vis værdierne"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "Pladser i Riksdagen",
+      "finding": "{{party}} har flest pladser: {{seats}} af {{total}}",
+      "explainer": "De pladser, hvert partis medlemmer har i Riksdagen nu. Talte pladser: {{total}}."
+    },
+    "parties": {
+      "title": "Registrerede stemmer pr. parti",
+      "finding": "{{period}}: medlemmer fra {{party}} havde flest registrerede stemmer ({{count}})",
+      "explainer": "Hvert partis registrerede stemmer i året: ja, nej, hverken for eller imod og fraværende. Større partier har flere stemmer. Registrerede stemmer: {{total}}."
+    },
+    "committees": {
+      "title": "Dokumenter pr. udvalg",
+      "finding": "{{period}}: {{committee}} behandlede flest dokumenter ({{count}})",
+      "explainer": "De dokumenter, hvert udvalg behandlede i året. Talte dokumenter: {{total}}."
+    },
+    "coalitions": {
+      "title": "Hvor ofte partier stemmer ens",
+      "finding": "{{pair}} stemte oftest ens: i {{share}} af afstemningerne med begge",
+      "explainer": "For hvert partipar andelen af afstemninger, hvor begge stemte ens. Medlemmer uden parti tælles ikke. Sammenlignede par: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "Afstemninger pr. år i hver valgperiode",
+      "finding": "{{period}}: flest afstemninger var i {{year}} ({{count}})",
+      "explainer": "Afstemningerne i hvert år af valgperioden. Et år tæller i den periode, det begynder i. Talte år: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "Afstemninger pr. kvartal",
+      "finding": "{{period}}: det travleste kvartal var {{quarter}} ({{count}} afstemninger)",
+      "explainer": "Afstemningerne i hvert kvartal af året. Talte afstemninger: {{total}}."
+    },
+    "preElection": {
+      "title": "Sidste kvartal i hvert år før valget",
+      "finding": "Afstemninger i sidste kvartal af {{year}}: {{count}}",
+      "explainer": "Kvartalet oktober til december i hvert år før valget, sammenlignet med året før. Talte år: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "Usædvanlige kvartaler",
+      "finding": "Mest almindeligt: {{type}} ({{count}} af {{total}} usædvanlige kvartaler)",
+      "explainer": "Kvartaler, hvor afstemninger, fremmøde eller dokumenter lå langt fra det normale for årstiden. Usædvanlige kvartaler: {{total}}.",
+      "types": {
+        "attendance": "Usædvanligt fremmøde",
+        "votes": "Usædvanligt antal afstemninger",
+        "document": "Usædvanligt antal dokumenter",
+        "votesAndAttendance": "Usædvanlige afstemninger og fremmøde"
+      }
+    },
+    "ministers": {
+      "title": "Ministeriernes produktion",
+      "finding": "{{period}}: {{ministry}} lavede flest dokumenter ({{count}})",
+      "findingOne": "{{period}}: {{ministry}} lavede {{count}} dokumenter",
+      "explainer": "De dokumenter og regeringsforslag, der blev lavet i hvert kvartal af året. Ministerier i data: {{ministries}}."
+    },
+    "risk": {
+      "title": "Gennemsnitlig risikoscore pr. parti",
+      "finding": "Medlemmer fra {{party}} har den højeste gennemsnitlige risikoscore: {{score}}",
+      "explainer": "Den gennemsnitlige risikoscore for hvert partis medlemmer, vægtet efter antallet af medlemmer. Medlemmer uden parti tælles ikke. Talte medlemmer: {{members}}."
+    },
+    "politician": {
+      "title": "Medlemmer pr. risikoniveau",
+      "finding": "Risikoniveau for flest medlemmer: {{level}} ({{count}} af {{total}})",
+      "explainer": "Hvor mange medlemmer der har lavt, middel eller højt risikoniveau. Talte medlemmer: {{total}}.",
+      "levels": {
+        "low": "Lav",
+        "medium": "Middel",
+        "high": "Høj"
+      }
+    },
+    "related": "Flere oversigter",
+    "allDashboards": "Alle oversigter",
+    "newViews": "Afstemninger, fremmøde og udvalg",
+    "governmentAlignment": {
+      "title": "Stemmer med regeringen",
+      "pageTitle": "Stemmer med regeringen | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} stemte med regeringen i {{share}} af afstemningerne",
+      "explainer": "Andelen af afstemninger, hvor hvert parti stemte som regeringspartierne. Talte afstemninger: {{votes}}. Med få afstemninger kan en enkelt afstemning flytte en andel meget."
+    },
+    "closeVotes": {
+      "title": "De tætteste afstemninger",
+      "pageTitle": "De tætteste afstemninger | Riksdagsmonitor",
+      "finding": "{{period}}: den tætteste afstemning gjaldt {{matter}}, med en margin på {{margin}}",
+      "narrow": "Margin på {{margin}} eller mindre",
+      "explainer": "Forskellen mellem ja og nej i salen for hver afstemning, mindste først. Afstemninger i perioden: {{votes}}. Hver sag linker til artiklen om den eller til afstemningen på data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "Fremmøde",
+      "pageTitle": "Fremmøde | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}} havde det bedste fremmøde, til stede ved {{share}} af afstemningerne",
+      "explainer": "Andelen af hvert partis stemmer, hvor medlemmerne var til stede. Talte afstemninger: {{votes}}. Slå et medlem op nedenfor.",
+      "lookupLabel": "Slå et medlem op",
+      "lookupButton": "Vis fremmøde",
+      "member": "{{name}} var til stede ved {{share}} af afstemningerne i perioden.",
+      "memberNone": "Ingen registrerede afstemninger for {{name}} i perioden.",
+      "memberUnknown": "Intet medlem med det navn. Vælg et navn på listen."
+    },
+    "committeeWorkload": {
+      "title": "Udvalgenes arbejdsbyrde",
+      "pageTitle": "Udvalgenes arbejdsbyrde | Riksdagsmonitor",
+      "finding": "{{period}}: {{committee}} modtog flest sager ({{count}})",
+      "explainer": "Sager, som hvert udvalg modtog, og betænkninger, det afgav i året. Modtagne sager: {{received}}. Afgivne betænkninger: {{reported}}."
     }
   }
 }

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<title data-i18n="dashboardViews.committeeWorkload.pageTitle">Committee workload | Riksdagsmonitor</title>
+<meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
+<script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t='light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../styles.css">
+<link rel="canonical" href="https://riksdagsmonitor.com/dashboards/committee-workload.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/dashboards/committee-workload.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/committee-workload.html">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="description" content="The matters each Riksdag committee received and the reports it delivered, year by year. Free to use, with the data as a CSV.">
+<meta name="keywords" content="committee workload, Riksdag committees, committee reports, riksdagsmonitor">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<meta name="author" content="James Pether Sörling, CISSP, CISM">
+<meta name="application-name" content="Riksdagsmonitor">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://riksdagsmonitor.com/dashboards/committee-workload.html">
+<meta property="og:site_name" content="Riksdagsmonitor">
+<meta property="og:title" content="Committee workload | Riksdagsmonitor">
+<meta property="og:description" content="The matters each Riksdag committee received and the reports it delivered, year by year.">
+<meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Committee workload | Riksdagsmonitor">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Committee workload | Riksdagsmonitor">
+<meta name="twitter:description" content="The matters each Riksdag committee received and the reports it delivered, year by year.">
+<meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
+<meta name="twitter:image:alt" content="Committee workload | Riksdagsmonitor">
+<meta name="twitter:site" content="@riksdagsmonitor">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://riksdagsmonitor.com/dashboards/committee-workload.html#webpage",
+      "name": "Committee workload | Riksdagsmonitor",
+      "description": "The matters each Riksdag committee received and the reports it delivered, year by year.",
+      "url": "https://riksdagsmonitor.com/dashboards/committee-workload.html",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "name": "Riksdagsmonitor", "url": "https://riksdagsmonitor.com" },
+      "isAccessibleForFree": true,
+      "breadcrumb": { "@id": "https://riksdagsmonitor.com/dashboards/committee-workload.html#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://riksdagsmonitor.com/dashboards/committee-workload.html#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
+        { "@type": "ListItem", "position": 3, "name": "Committee workload", "item": "https://riksdagsmonitor.com/dashboards/committee-workload.html" }
+      ]
+    },
+    {
+      "@type": "Dataset",
+      "name": "Committee workload",
+      "description": "Matters received and reports delivered per Riksdag committee and year.",
+      "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
+      "publisher": { "@type": "Organization", "name": "Hack23 AB" },
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+</head>
+<body class="rm-article-body rm-dashboard-page rm-dashboard-committee-workload">
+    <a class="rm-skip-link" href="#main-content" data-rm-frame-item="skip" data-i18n="frame.skipLink">Skip to content</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="../index.html" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span></a>
+        <nav class="rm-frame-menu" aria-label="Main menu" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Members&#039; area">
+            <li><a href="../news/index.html" data-rm-frame-item="news" data-i18n="frame.menu.news">News</a></li>
+            <li><a href="../dashboard/index.html" data-rm-frame-item="dashboards" aria-current="page" data-i18n="frame.menu.dashboards">Dashboards</a></li>
+            <li><a href="../learn/index.html" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Learn</a></li>
+          </ul>
+        </nav>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">English</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Dark theme</button>
+          <a class="rm-frame-account" href="../subscribe/index.html" data-rm-account-link data-rm-account-label="Your account" data-rm-frame-item="account" data-i18n="frame.subscribe">Subscribe</a>
+        </div>
+      </div>
+    </header>
+
+<main id="main-content" class="rm-page rm-page--dashboard" role="main">
+<section id="committee-workload-dashboard" class="rm-dashboard" data-rm-dashboard="committee-workload" aria-labelledby="committee-workload-title" aria-busy="true">
+<h1 id="committee-workload-title" data-i18n="dashboardViews.committeeWorkload.title">Committee workload</h1>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+
+<nav class="rm-dashboard-related" aria-labelledby="committee-workload-related">
+<h2 id="committee-workload-related" data-i18n="dashboardViews.related">More dashboards</h2>
+<ul class="rm-dashboard-tiles" role="list">
+<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-i18n="dashboardViews.governmentAlignment.title">Votes with the government</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-i18n="dashboardViews.closeVotes.title">Closest votes</a></li>
+<li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-i18n="dashboardViews.attendance.title">Attendance</a></li>
+<li><a href="../dashboard/index.html" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
+</ul>
+</nav>
+</main>
+
+<footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Site information" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">About</a></li>
+            <li><a href="../open-data/index.html" data-i18n="frame.footer.openData">Open data</a></li>
+            <li><a href="../privacy.html" data-i18n="frame.footer.privacy">Privacy</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Accessibility</a></li>
+            <li><a href="../sitemap.html" data-i18n="frame.footer.sitemap">Site map</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Source code</a></li>
+          </ul>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</p>
+      </div>
+    </footer>
+
+<!-- Main application entry point -->
+    <script type="module" src="/src/browser/main.ts"></script>
+    <script>
+      (function () {
+        function inject(src, isModule) {
+          var s = document.createElement('script');
+          if (isModule) s.type = 'module';
+          else s.defer = true;
+          s.src = src;
+          document.head.appendChild(s);
+        }
+        if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
+      })();
+    </script>
+</body>
+</html>

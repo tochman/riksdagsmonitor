@@ -58,9 +58,10 @@ describe('client-script-runtime — rendering fragment', () => {
 });
 
 describe('client-script-runtime — filtering fragment', () => {
-  it('wires the type and topic filter selects', () => {
-    expect(FILTERING).toContain('filter-type');
+  it('wires the kind checkboxes and the topic filter select (U4)', () => {
+    expect(FILTERING).toContain('input[name="kind"]');
     expect(FILTERING).toContain('filter-topic');
+    expect(FILTERING).not.toContain('filter-type');
   });
 });
 

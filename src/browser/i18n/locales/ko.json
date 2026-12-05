@@ -196,7 +196,10 @@
       "sort": "정렬:",
       "newest": "최신순",
       "oldest": "오래된 순",
-      "titleSort": "제목"
+      "titleSort": "제목",
+      "kind": "종류",
+      "more": "필터 더 보기",
+      "label": "필터"
     },
     "noResults": "필터와 일치하는 기사가 없습니다",
     "i18n": {
@@ -228,19 +231,15 @@
       "showEnglish": "영어 기사 보기",
       "showSwedish": "스웨덴어 기사 보기"
     },
-    "availableIn": "사용 가능 언어"
+    "availableIn": "사용 가능 언어",
+    "clearSearch": "검색 지우기",
+    "articleLanguageNote": {
+      "en": "이 기사는 영어로 되어 있습니다.",
+      "sv": "이 기사는 스웨덴어로 되어 있습니다."
+    }
   },
   "home": {
-    "skip_to_main_content": "본문으로 건너뛰기",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">스웨덴 선거 인텔리전스 플랫폼 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "실시간 의회 모니터링 · 연정 예측 · 45개 위험 규칙 · 50년 이상의 데이터",
-    "election_in_13_september_2026": "선거까지: <span id=\"countdown\">2026년 9월 13일 (9월 둘째 일요일)</span>",
-    "t_13_september_2026_second_sunday": "2026년 9월 13일 (9월 둘째 일요일)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> 모니터링 중인 정치인",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> 릭스다그 투표",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> 처리된 문서",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> 정부 법안",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> 위원회 결정",
+    "page_title": "Riksdagsmonitor | 2026 스웨덴 총선 인텔리전스 플랫폼 | 의회 모니터링",
     "attr": {
       "aria_label_news": "뉴스",
       "aria_label_news_coverage_types": "뉴스 보도 유형",
@@ -251,100 +250,76 @@
       "aria_label_back_to_top": "맨 위로",
       "title_back_to_top": "맨 위로"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> AI 기반 정치 저널리즘",
-    "ai_generated_political_intelligence_coverage": "OSINT/INTOP 데이터 기반 AI 생성 정치 인텔리전스 보도를 Citizen Intelligence Agency OSINT 데이터를 사용하여 AI 에이전트가 매일 생성합니다. 정부 법안, 위원회 보고서, 야당 동의안, 의회 질문, 저녁 심층 분석 자동 분석 — 14개 언어로 제공.",
-    "committee_reports": "📋 위원회 보고서",
-    "government_propositions": "📜 정부 법안",
-    "opposition_motions": "✊ 야당 동의안",
-    "parliamentary_questions": "❓ 의회 질문",
-    "evening_analysis": "🌙 저녁 분석",
-    "t_14_languages": "🌍 14개 언어",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>뉴스 읽기</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> 정보 대시보드",
-    "explore_interactive_visualizations_powered_by": "Citizen Intelligence Agency의 인터랙티브 시각화 탐색 — 2026 선거 예측, 정당 성과 분석, 349명 의원에 대한 45개 규칙 리스크 평가, 연합 안정성 및 위원회 네트워크 분석.",
-    "election_2026_predictions": "🗳️ 2026 선거 예측",
-    "party_performance": "📈 정당 성과",
-    "risk_assessment": "⚠️ 리스크 평가",
-    "coalition_analysis": "🤝 연합 분석",
-    "committee_networks": "🏛️ 위원회 네트워크",
-    "mp_rankings": "👥 의원 순위",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>대시보드 열기</span>",
-    "current_coalition_tido_agreement": "현재 연정: 티되 협정",
-    "formation_october_2022_status_active": "출범: 2022년 10월 | 상태: 운영 중 | 과반: 176석 (총 349석)",
-    "coalition_stability_assessment": "연정 안정성 평가",
-    "majority_margin_1_seat_narrow": "<strong>과반 여유:</strong> 1석 (박빙)",
-    "cia_risk_assessment_12_major": "<strong>CIA 위험 평가:</strong> 최근 90일간 주요 경보 12건, 치명적 경보 5건 탐지",
-    "fragility_indicators_ideological_tensions_between": "<strong>취약성 지표:</strong> SD와 L 사이의 이념적 긴장, 이탈에 취약",
-    "stability_score_moderate_risk_72": "<strong>안정성 점수:</strong> 중간 위험 (72%)",
-    "political_intelligence_dashboards": "📊 정치 인텔리전스 대시보드",
-    "nine_specialised_dashboards_covering_election": "선거 주기, 정당 성과, 위원회, 연립, 계절 패턴, 선거 전 모니터링, 이상 탐지, 장관, 위험을 다루는 9 개의 전문 대시보드 — Citizen Intelligence Agency OSINT 데이터와 스웨덴 국회 공개 데이터 API를 기반으로 구축되었습니다.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/parties_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 정당 성과 및 효과성</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/committees_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/coalitions_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 연정 및 투표 패턴 분석</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/seasonal-patterns_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 계절별 활동 패턴(2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/pre-election_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/anomaly-detection_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/ministers_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a> <a href=\"dashboards/risk_ko.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ 위험 평가 및 이상 탐지</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">대시보드 열기 →</span></span></a>",
-    "comprehensive_intelligence_platform": "종합 인텔리전스 플랫폼",
-    "cia_delivers_systematic_political_transparency": "CIA는 4개 영역의 45개 위험 규칙과 5개 분석 프레임워크를 통해 정치적 투명성을 체계적으로 제공합니다.",
-    "real_time_monitoring": "🔍 실시간 모니터링",
-    "coalition_prediction": "📊 연합 예측",
-    "t_4_election_scenarios_modeled": "4가지 선거 시나리오 모델링",
-    "historical_pattern_analysis_1971_2024": "역사 패턴 분석(1971-2024)",
-    "party_discipline_tracking": "정당 규율 추적",
-    "defection_probability_estimation": "이탈 확률 추정",
-    "government_formation_simulation": "정부 구성 시뮬레이션",
-    "fact_checking_infrastructure": "✅ 팩트체크 인프라",
-    "politician_claims_vs_voting_records": "정치인 발언과 투표 기록 대조",
-    "party_platform_consistency_analysis": "파티 플랫폼 일관성 분석",
-    "campaign_promise_tracking": "공약 이행 추적",
-    "real_time_debate_verification": "실시간 토론 검증",
-    "historical_accountability_metrics": "역사적 책임성 지표",
-    "t_45_behavioral_risk_rules_active": "45개 행동 기반 위험 규칙 운영",
-    "minor_major_critical_severity_levels": "MINOR/MAJOR/CRITICAL 심각도 체계",
-    "automated_alert_system": "자동 경보 시스템",
-    "trend_analysis_for_context": "맥락 기반 추세 분석",
-    "transparent_methodology": "투명한 방법론",
-    "t_45_risk_rules_across_4": "4개 영역의 45개 위험 규칙",
-    "politician_level_20_rules_attendance": "<strong>정치인 수준(20개 규칙):</strong> 출석, 투표 일관성, 역할 충돌, 생산성",
-    "party_level_12_rules_coalition": "<strong>파티 수준(12개 규칙):</strong> 연정 규율, 이념적 이탈, 내부 갈등",
-    "committee_level_8_rules_legislative": "<strong>위원회 수준(8개 규칙):</strong> 입법 생산성, 당파적 교착, 전문가 증언",
-    "ministry_level_5_rules_budget": "<strong>부처 수준(5개 규칙):</strong> 예산 초과, 정책 실패, 책임성 결여",
-    "t_5_analytical_frameworks": "5개 분석 프레임워크",
-    "temporal_analysis_trend_detection_across": "<strong>시간 분석:</strong> 기간별 추세 탐지",
-    "comparative_analysis_cross_party_mp": "<strong>비교 분석:</strong> 정당/의원 간 벤치마킹",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>패턴 인식:</strong> 행동 이상 탐지",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>예측 지능:</strong> 선거 결과 예측, 연정 모델링",
-    "network_analysis_influence_mapping_collaboration": "<strong>네트워크 분석:</strong> 영향력 매핑, 협업 패턴",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agency 데이터 제품",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor는<a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a>— 스웨덴 의회 데이터를 실행 가능한 정보 제품으로 처리하는 오픈 소스 OSINT 플랫폼입니다.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> 위험 평가 보고서",
-    "t_45_risk_rules_across_4_2": "4개 영역의 45개 위험 규칙으로 정치인 행동, 정당 규율, 위원회 효과성, 부처 책임성을 실시간 분석합니다.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> 계절별 활동 분석",
-    "z_score_anomaly_detection_identifies": "Z-점수 이상 탐지를 통해 분기별 비정상 의회 활동 패턴을 식별하며, 2002년부터 현재까지의 역사 기준선을 사용합니다.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> 선거 주기 인텔리전스",
-    "performance_tracking_across_9_election": "9개 이상 선거 주기(1994–2034)의 성과를 추적하고, 예측 위험 전망·정당 등급 분석·연정 확률 모델링을 제공합니다.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> 오픈데이터 통합",
-    "all_intelligence_products_are_derived": "모든 인텔리전스 제품은 공식 오픈데이터 소스를 기반으로 합니다. 시각화는 야간 데이터 파이프라인을 통해 자동으로 업데이트되며 24시간 캐시됩니다.",
-    "all_data_products_available_through": "스웨덴 의회 개방형 데이터 API의 실시간 업데이트와 함께 시민 정보국 플랫폼을 통해 모든 데이터 제품을 사용할 수 있습니다.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> 데이터 소스 및 통합",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor는 여러 권위 있는 스웨덴 및 국제 데이터 소스를 통합합니다.",
-    "swedish_parliament_riksdagen": "스웨덴 의회(Riksdagen)",
-    "official_parliamentary_data_including_votes": "표결, 문서, 위원회 활동, 의원 정보를 포함한 공식 의회 데이터입니다.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "스웨덴 선거 당국",
-    "historical_election_results_voter_turnout": "전국 선거의 역사적 결과, 투표율, 선거 통계를 제공합니다.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "재정관리청(ESV)",
-    "government_budget_data_public_spending": "정부 예산 데이터, 공공지출 분석, 재정 책임성 보고를 제공합니다.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "세계은행 오픈데이터",
-    "country_level_economic_and_development": "국가 단위 경제·개발 지표를 제공하여 국제 비교 분석에 활용합니다.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI 혁신 뉴스 생성",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitor의 에이전트형 뉴스 생성 파이프라인은 의회 모니터링을 위한 세계 최초의 완전 AI 기반 정치 인텔리전스 뉴스룸입니다. GitHub Copilot Coding Agent를 통해 Claude Opus로 구동되며, 10개의 전문 워크플로(예약 9개 + 주문형 1개)가 자율적으로 심층 정치 분석을 생성합니다. 이는 단순 요약이 아니라 출처 검증, 다당제 균형, GDPR을 준수하는 OSINT 방법론을 갖춘 구조화된 인텔리전스 리포트입니다.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> 정치 인텔리전스",
-    "deep_dive_analysis_of_swedish": "스웨덴 의회 역학, 정당 전략 및 입법 동향에 대한 심층 분석.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> 정당 역학 탐색",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> 법안 추적",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> 위험 지표 모니터링",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> 투표 패턴 조사",
-    "explore_intelligence_products": "인텔리전스 제품 탐색 →",
-    "page_title": "Riksdagsmonitor | 2026 스웨덴 총선 인텔리전스 플랫폼 | 의회 모니터링"
+    "hero": {
+      "title": "이번 주 스웨덴 의회가 결정한 것",
+      "lead": "스웨덴 의회의 표결, 토론, 결정을 쉽게 설명하고 그 바탕이 된 데이터도 함께 보여 줍니다."
+    },
+    "seats": {
+      "summary": "스웨덴 의회 349석, 정당별:",
+      "caption": "정당별 의석",
+      "vacant": "공석",
+      "independent": "무소속"
+    },
+    "thisWeek": {
+      "title": "이번 주 본회의",
+      "quiet": "이번 주에는 본회의 결정이 없습니다. 최근 결정을 보여 드립니다.",
+      "none": "아직 결정에 관한 기사가 없습니다.",
+      "allNews": "모든 뉴스"
+    },
+    "search": {
+      "title": "기록 확인하기",
+      "label": "표결, 의원, 문서 검색",
+      "button": "검색",
+      "noMatch": "검색과 일치하는 항목이 없습니다. 대시보드나 공개 데이터를 이용해 보세요.",
+      "unavailable": "지금은 검색을 사용할 수 없습니다. 대시보드나 공개 데이터를 이용해 보세요.",
+      "kinds": {
+        "member": "의원",
+        "vote": "표결",
+        "document": "문서"
+      },
+      "votes": "모든 표결, 정당별·의원별",
+      "votesLink": "표결",
+      "dashboards": "정당 및 위원회 대시보드",
+      "dashboardsLink": "대시보드",
+      "download": "CSV로 데이터 내려받기",
+      "downloadLink": "공개 데이터"
+    },
+    "steps": {
+      "title": "법안이 법이 되는 과정",
+      "lead": "모든 결정이 거치는 네 단계입니다. 단계마다 토론할 질문이 있는 짧은 수업으로 이어집니다.",
+      "bill": {
+        "title": "법안 또는 동의안",
+        "text": "정부가 법안을 내고, 의원들은 동의안으로 답합니다."
+      },
+      "committee": {
+        "title": "위원회",
+        "text": "15개 위원회 중 하나가 검토하고 보고서를 씁니다."
+      },
+      "debate": {
+        "title": "토론",
+        "text": "의원들이 본회의에서 보고서를 토론합니다."
+      },
+      "vote": {
+        "title": "표결",
+        "text": "349명의 의원 모두가 투표할 수 있으며, 다수가 결정합니다."
+      }
+    },
+    "subscribe": {
+      "title": "매주 더 깊이 있는 분석",
+      "text": "구독자는 주간 요약, 의원 표결 기록, 위원회 전망을 받습니다. 언제든지 해지할 수 있습니다.",
+      "button": "구독 시작하기",
+      "price": "월 9유로"
+    },
+    "parties": {
+      "V": "좌파당",
+      "S": "사회민주당",
+      "MP": "녹색당",
+      "C": "중앙당",
+      "L": "자유당",
+      "KD": "기독민주당",
+      "M": "온건당",
+      "SD": "스웨덴민주당"
+    }
   },
   "politicians": {
     "skip_to_main_content": "본문으로 건너뛰기",
@@ -757,6 +732,235 @@
     "language": {
       "label": "언어",
       "select": "언어 선택"
+    }
+  },
+  "frame": {
+    "skipLink": "본문으로 건너뛰기",
+    "menuLabel": "주 메뉴",
+    "menu": {
+      "news": "뉴스",
+      "dashboards": "대시보드",
+      "learn": "배우기",
+      "members": "회원 공간"
+    },
+    "theme": {
+      "label": "어두운 테마",
+      "on": "어두운 테마가 켜져 있습니다",
+      "off": "어두운 테마가 꺼져 있습니다"
+    },
+    "subscribe": "구독하기",
+    "account": "내 계정",
+    "footer": {
+      "label": "사이트 정보",
+      "about": "소개",
+      "openData": "공개 데이터",
+      "privacy": "개인정보",
+      "accessibility": "접근성",
+      "sitemap": "사이트맵",
+      "sourceCode": "소스 코드",
+      "credit": "Riksdagsmonitor는 오픈 소스입니다. 데이터 출처: 스웨덴 의회(Riksdag)와 Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "배우기",
+    "lead": "스웨덴 의회가 어떻게 일하는지 알려 주는 짧은 수업 다섯 개입니다. 각 수업은 실제 표결을 바탕으로 하며 토론할 질문이 있습니다.",
+    "empty": {
+      "title": "수업은 영어와 스웨덴어로 되어 있습니다",
+      "body": "수업은 영어와 스웨덴어로 쓰여 있습니다. 두 언어 중 하나를 고르세요.",
+      "showEnglish": "영어 수업",
+      "showSwedish": "스웨덴어 수업"
+    }
+  },
+  "openData": {
+    "title": "공개 데이터",
+    "lead": "이 사이트의 바탕이 되는 모든 표를 어떤 스프레드시트 프로그램에서도 열 수 있는 CSV 파일로 제공합니다.",
+    "file": "파일",
+    "size": "크기",
+    "download": "내려받기",
+    "source": "데이터는 스웨덴 의회의 공개 데이터이며, 오픈 소스 프로젝트인 Citizen Intelligence Agency가 표로 정리합니다.",
+    "riksdagen": "스웨덴 의회의 공개 데이터"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "최신 데이터",
+      "label": "기간",
+      "session": "회기 {{session}}",
+      "term": "임기 {{term}}",
+      "all": "전체 데이터"
+    },
+    "change": {
+      "points": "이전 기간 대비 {{change}}%p",
+      "value": "이전 기간 대비 {{change}}",
+      "same": "이전 기간과 같음",
+      "none": "비교할 이전 기간이 없음"
+    },
+    "figure": {
+      "seats": "릭스다그 의석",
+      "parties": "의석이 있는 정당",
+      "votesCast": "기록된 표",
+      "documents": "문서",
+      "committees": "위원회",
+      "pairs": "비교한 정당 쌍",
+      "votesHeld": "실시된 표결",
+      "perYear": "연간 표결",
+      "unusualQuarters": "이례적인 분기",
+      "criticalQuarters": "매우 이례적인 분기",
+      "bills": "정부 법안",
+      "members": "집계된 의원",
+      "highest": "최고: {{name}}",
+      "lowest": "최저: {{name}}",
+      "votesCounted": "집계한 표결",
+      "votes": "기간 중 표결",
+      "smallestMargin": "가장 작은 차이"
+    },
+    "labels": {
+      "score": "점수",
+      "term": "임기",
+      "approval": "승인율",
+      "severity": "이례적인 정도",
+      "member": "의원",
+      "rule": "규칙",
+      "noParty": "무소속",
+      "seats": "의석",
+      "votesCast": "기록된 표",
+      "documents": "문서",
+      "votedAlike": "같은 표를 던진 비율",
+      "pair": "정당 쌍",
+      "sharedVotes": "두 정당이 참여한 표결",
+      "votesHeld": "실시된 표결",
+      "quarter": "{{quarter}}분기",
+      "quarterHeading": "분기",
+      "kind": "종류",
+      "bills": "정부 법안",
+      "riskScore": "평균 위험 점수",
+      "riskLevel": "위험 수준",
+      "ministry": "부처",
+      "category": "구분",
+      "party": "정당",
+      "shareWithGovernment": "정부와 같은 표의 비율",
+      "votesWithGovernment": "정부와 같은 표",
+      "votesCounted": "집계한 표결",
+      "matter": "안건",
+      "date": "날짜",
+      "yes": "찬성",
+      "no": "반대",
+      "margin": "차이",
+      "attendance": "출석",
+      "received": "접수한 안건",
+      "reported": "제출한 보고서",
+      "committee": "위원회",
+      "year": "연도",
+      "value": "값"
+    },
+    "explainerHeading": "이 그래프가 보여 주는 것",
+    "download": "데이터 내려받기 (CSV)",
+    "noData": "이 기간의 데이터가 없습니다.",
+    "loadError": "데이터를 불러올 수 없습니다. 다시 시도하세요.",
+    "retry": "다시 시도",
+    "loading": "데이터를 불러오는 중…",
+    "moreCharts": "그래프 더 보기",
+    "showValues": "값 보기"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "릭스다그 의석",
+      "finding": "의석이 가장 많은 정당은 {{party}}: {{total}}석 중 {{seats}}석",
+      "explainer": "각 정당 의원이 현재 릭스다그에서 가진 의석입니다. 집계된 의석: {{total}}."
+    },
+    "parties": {
+      "title": "정당별 기록된 표",
+      "finding": "{{period}}: 기록된 표가 가장 많은 정당은 {{party}} ({{count}})",
+      "explainer": "한 해 동안 각 정당의 기록된 표: 찬성, 반대, 기권, 불참. 큰 정당일수록 표가 많습니다. 기록된 표: {{total}}."
+    },
+    "committees": {
+      "title": "위원회별 문서",
+      "finding": "{{period}}: 가장 많은 문서를 다룬 위원회는 {{committee}} ({{count}})",
+      "explainer": "각 위원회가 한 해 동안 다룬 문서입니다. 집계된 문서: {{total}}."
+    },
+    "coalitions": {
+      "title": "정당들이 같은 표를 던지는 빈도",
+      "finding": "가장 자주 같은 표를 던진 쌍은 {{pair}}: 두 정당이 참여한 표결의 {{share}}",
+      "explainer": "정당 쌍마다 두 정당이 같은 표를 던진 표결의 비율입니다. 무소속 의원은 집계하지 않습니다. 비교한 쌍: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "임기 중 연도별 표결",
+      "finding": "{{period}}: 표결이 가장 많았던 해는 {{year}}년 ({{count}})",
+      "explainer": "임기의 각 연도에 실시된 표결입니다. 연도는 시작되는 임기에 포함됩니다. 집계된 연도: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "분기별 표결",
+      "finding": "{{period}}: 가장 바빴던 분기는 {{quarter}} (표결 {{count}}건)",
+      "explainer": "한 해의 각 분기에 실시된 표결입니다. 집계된 표결: {{total}}."
+    },
+    "preElection": {
+      "title": "선거 전 각 해의 마지막 분기",
+      "finding": "{{year}}년 마지막 분기의 표결: {{count}}",
+      "explainer": "선거 전 각 해의 10월부터 12월까지 분기를 전년과 비교합니다. 집계된 연도: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "이례적인 분기",
+      "finding": "가장 흔한 종류: {{type}} (이례적인 분기 {{total}}건 중 {{count}}건)",
+      "explainer": "표결, 출석 또는 문서가 그 시기의 평소와 크게 달랐던 분기입니다. 이례적인 분기: {{total}}.",
+      "types": {
+        "attendance": "이례적인 출석",
+        "votes": "이례적인 표결 수",
+        "document": "이례적인 문서 수",
+        "votesAndAttendance": "이례적인 표결과 출석"
+      }
+    },
+    "ministers": {
+      "title": "부처의 성과",
+      "finding": "{{period}}: 가장 많은 문서를 만든 부처는 {{ministry}} ({{count}})",
+      "findingOne": "{{period}}: {{ministry}}는 문서 {{count}}건을 만들었습니다",
+      "explainer": "한 해의 각 분기에 만들어진 문서와 정부 법안입니다. 데이터에 있는 부처: {{ministries}}."
+    },
+    "risk": {
+      "title": "정당별 평균 위험 점수",
+      "finding": "평균 위험 점수가 가장 높은 정당은 {{party}}: {{score}}",
+      "explainer": "각 정당 의원의 평균 위험 점수로, 의원 수로 가중했습니다. 무소속 의원은 집계하지 않습니다. 집계된 의원: {{members}}."
+    },
+    "politician": {
+      "title": "위험 수준별 의원",
+      "finding": "가장 많은 의원의 위험 수준: {{level}} ({{total}}명 중 {{count}}명)",
+      "explainer": "위험 수준이 낮음, 중간, 높음인 의원 수입니다. 집계된 의원: {{total}}.",
+      "levels": {
+        "low": "낮음",
+        "medium": "중간",
+        "high": "높음"
+      }
+    },
+    "related": "다른 대시보드",
+    "allDashboards": "모든 대시보드",
+    "newViews": "표결, 출석, 위원회",
+    "governmentAlignment": {
+      "title": "정부와 같은 표",
+      "pageTitle": "정부와 같은 표 | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}}은(는) 표결의 {{share}}에서 정부와 같이 투표했습니다",
+      "explainer": "각 정당이 여당과 같이 투표한 표결의 비율입니다. 집계한 표결: {{votes}}. 표결 수가 적으면 한 번의 표결로 비율이 크게 바뀔 수 있습니다."
+    },
+    "closeVotes": {
+      "title": "가장 접전이었던 표결",
+      "pageTitle": "가장 접전이었던 표결 | Riksdagsmonitor",
+      "finding": "{{period}}: 가장 접전이었던 표결은 {{matter}}이며, 차이는 {{margin}}였습니다",
+      "narrow": "차이 {{margin}} 이하",
+      "explainer": "각 표결에서 본회의의 찬성과 반대 차이이며, 작은 순서입니다. 기간 중 표결: {{votes}}. 각 안건은 관련 기사 또는 data.riksdagen.se의 표결로 연결됩니다."
+    },
+    "attendance": {
+      "title": "출석",
+      "pageTitle": "출석 | Riksdagsmonitor",
+      "finding": "{{period}}: {{party}}의 출석률이 가장 높았으며, 표결의 {{share}}에 출석했습니다",
+      "explainer": "각 정당의 표 가운데 의원이 출석한 비율입니다. 집계한 표결: {{votes}}. 아래에서 의원을 찾아보세요.",
+      "lookupLabel": "의원 찾기",
+      "lookupButton": "출석 보기",
+      "member": "{{name}}은(는) 이 기간 표결의 {{share}}에 출석했습니다.",
+      "memberNone": "이 기간에 {{name}}의 표결 기록이 없습니다.",
+      "memberUnknown": "그 이름의 의원이 없습니다. 목록에서 이름을 고르세요."
+    },
+    "committeeWorkload": {
+      "title": "위원회 업무량",
+      "pageTitle": "위원회 업무량 | Riksdagsmonitor",
+      "finding": "{{period}}: {{committee}}이(가) 가장 많은 안건을 접수했습니다 ({{count}})",
+      "explainer": "각 위원회가 그해 접수한 안건과 제출한 보고서입니다. 접수한 안건: {{received}}. 제출한 보고서: {{reported}}."
     }
   }
 }

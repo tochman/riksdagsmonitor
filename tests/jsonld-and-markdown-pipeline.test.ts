@@ -309,6 +309,13 @@ describe('markdown pipeline — independent from chrome', () => {
     const html = await renderMarkdownToHtml(md);
     expect(html).toContain('rm-table-wrap');
   });
+
+  // U4: a box that scrolls must be reachable by keyboard (axe
+  // scrollable-region-focusable, WCAG 2.1.1).
+  it('makes the table box focusable so keyboard users can scroll it', async () => {
+    const html = await renderMarkdownToHtml('| Col |\n|---|\n| Val |');
+    expect(html).toMatch(/<div class="rm-table-wrap" tabindex="0">\s*<table>/);
+  });
 });
 
 // ---------------------------------------------------------------------------

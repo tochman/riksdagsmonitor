@@ -256,7 +256,7 @@ describe('chrome/head — JSON-LD', () => {
 describe('chrome/header — accessibility', () => {
   it('includes skip-link targeting #main', () => {
     const header = buildHeaderHtml(minimalOpts());
-    expect(header).toContain('class="skip-link"');
+    expect(header).toContain('class="rm-skip-link"');
     expect(header).toContain('href="#main"');
   });
 
@@ -270,15 +270,16 @@ describe('chrome/header — accessibility', () => {
     expect(header).toContain('<main id="main" class="rm-article-main" tabindex="-1">');
   });
 
-  it('breadcrumb nav has aria-label', () => {
+  it('main menu nav has aria-label', () => {
     const header = buildHeaderHtml(minimalOpts());
-    expect(header).toContain('class="rm-breadcrumb"');
-    expect(header).toMatch(/aria-label="[^"]+"/);
+    expect(header).toMatch(/<nav class="rm-frame-menu" aria-label="Main menu"/);
+    expect(header).not.toContain('class="rm-breadcrumb"');
   });
 
-  it('last breadcrumb item has aria-current="page"', () => {
+  it('marks the current section with aria-current="page"', () => {
     const header = buildHeaderHtml(minimalOpts());
-    expect(header).toContain('aria-current="page"');
+    expect(header.match(/aria-current="page"/g)).toHaveLength(1);
+    expect(header).toMatch(/data-rm-frame-item="news"[^>]*aria-current="page"/);
   });
 
   it('hides the no-JS current-language placeholder from assistive technology', () => {
@@ -295,7 +296,7 @@ describe('chrome/header — language picker', () => {
   it('renders a single picker slot and no language links', () => {
     const header = buildHeaderHtml(minimalOpts('en'));
     expect(header.match(/data-rm-language-slot/g)).toHaveLength(1);
-    expect(header).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+    expect(header).toContain('<span class="rm-lang-picker-slot" data-rm-language-slot>');
     expect(header).not.toContain('role="menuitem"');
     expect(header).not.toContain('rm-lang-switcher');
   });
@@ -305,7 +306,7 @@ describe('chrome/header — language picker', () => {
     expect(buildHeaderHtml(minimalOpts('sv'))).toMatch(/rm-lang-picker-current[^>]*>[^<]*Svenska</);
   });
 
-  it('uses explicit hreflangAlternates in the footer language row', () => {
+  it('keeps explicit hreflangAlternates in the head only (no footer language row)', () => {
     const opts: ChromeOptions = {
       ...minimalOpts('en'),
       hreflangAlternates: {
@@ -314,7 +315,8 @@ describe('chrome/header — language picker', () => {
       },
     };
     expect(buildHeaderHtml(opts)).not.toContain('news/test-sv.html');
-    expect(buildFooterHtml(opts)).toContain('news/test-sv.html');
+    expect(buildFooterHtml(opts)).not.toContain('news/test-sv.html');
+    expect(renderChromeHead(opts)).toContain('news/test-sv.html');
   });
 });
 
@@ -328,26 +330,23 @@ describe('chrome/footer — structure', () => {
     expect(footer).toContain('role="contentinfo"');
   });
 
-  it('includes ISMS section with policies', () => {
+  it('includes the Direction A footer links', () => {
     const footer = buildFooterHtml(minimalOpts());
-    expect(footer).toContain('rm-footer-isms');
-    expect(footer).toContain('ISMS-PUBLIC');
+    for (const label of ['About', 'Open data', 'Accessibility', 'Source code']) {
+      expect(footer).toContain(`>${label}</a>`);
+    }
   });
 
-  it('includes trust badges with external links', () => {
+  it('no longer carries the ISMS columns, trust badges or language row', () => {
     const footer = buildFooterHtml(minimalOpts());
-    expect(footer).toContain('rm-footer-trust-badges');
-    expect(footer).toContain('OpenSSF');
+    expect(footer).not.toContain('rm-footer-isms');
+    expect(footer).not.toContain('rm-footer-trust-badges');
+    expect(footer).not.toContain('rm-footer-langs');
   });
 
-  it('includes secondary language row', () => {
+  it('credits the data sources and states the site is open source', () => {
     const footer = buildFooterHtml(minimalOpts());
-    expect(footer).toContain('rm-footer-langs');
-  });
-
-  it('includes copyright with current year', () => {
-    const footer = buildFooterHtml(minimalOpts());
-    expect(footer).toContain(`© ${new Date().getFullYear()}`);
+    expect(footer).toContain('Riksdagsmonitor is open source.');
   });
 
   it('closes with </body></html>', () => {
@@ -356,11 +355,11 @@ describe('chrome/footer — structure', () => {
     expect(footer).toContain('</html>');
   });
 
-  it('includes Mermaid/theme bootstrap scripts', () => {
+  it('includes the Mermaid and back-to-top bootstrap but not the old theme toggle', () => {
     const footer = buildFooterHtml(minimalOpts());
     expect(footer).toContain('mermaid-init.mjs');
     expect(footer).toContain('back-to-top.js');
-    expect(footer).toContain('theme-toggle.js');
+    expect(footer).not.toContain('theme-toggle.js');
   });
 });
 
@@ -393,7 +392,7 @@ describe('chrome/header — hero banner', () => {
     expect(header).toContain('hero-banner');
     expect(header).toContain('hero-banner-picture');
     expect(header).toContain('riksdagsmonitor-banner-1536w.avif');
-    expect(header).toContain('riksdagsmonitor-logo-96w.webp');
+    expect(header).not.toContain('riksdagsmonitor-logo-96w.webp');
     expect(header).toContain('aria-hidden="true"');
   });
 

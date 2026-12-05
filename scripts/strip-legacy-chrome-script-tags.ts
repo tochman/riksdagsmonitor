@@ -6,6 +6,12 @@
  * and `<script src="…js/back-to-top.js">` tags and replace them with the
  * modern dynamic-inject block emitted by `scripts/render-lib/chrome.ts`.
  *
+ * Since U2 (Direction A frame) it also removes the `inject('/js/theme-toggle.js')`
+ * line from existing inject blocks (the script is deleted; the theme switch
+ * is bundled in `src/browser/frame/`) and replaces older inline anti-flash
+ * copies that followed `prefers-color-scheme` with the shared tag from
+ * `scripts/shared/theme-init.ts` (light by default, AC1.6.1).
+ *
  * ## Why
  *
  * Pre-translated articles, the hand-authored landing pages (`index*.html`,
@@ -61,6 +67,8 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
+import { THEME_INIT_SCRIPT_TAG } from './shared/theme-init.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -71,7 +79,7 @@ const ROOT_DIR = path.resolve(__dirname, '..');
  * freshly-rendered ones. Indentation chosen to match the typical
  * `</footer>` indent observed in the legacy pages — purely cosmetic.
  */
-const INJECT_BLOCK = `    <!-- Mermaid + back-to-top + theme toggle bootstrap.
+const INJECT_BLOCK = `    <!-- Mermaid + back-to-top bootstrap.
          Imperatively assembled so Vite's HTML transformer does not try to
          bundle / hash / re-emit the underlying modules. -->
     <script>
@@ -85,20 +93,31 @@ const INJECT_BLOCK = `    <!-- Mermaid + back-to-top + theme toggle bootstrap.
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
 `;
 
 /**
- * Inline anti-flash theme bootstrap. Byte-identical to the snippet
- * emitted in `<head>` by `scripts/render-lib/chrome.ts`'s
- * `renderChromeHead`. Replaces the legacy external
- * `<script src="…js/theme-init.js"></script>` tag, which Vite cannot
- * bundle and which adds a network round-trip that the inline version
- * eliminates. Synchronous execution before first paint is preserved.
+ * Inline anti-flash theme bootstrap: the single shared tag from
+ * `scripts/shared/theme-init.ts`, byte-identical to the one
+ * `renderChromeHead` emits (saved choice, else light). Replaces the legacy
+ * external `<script src="…js/theme-init.js"></script>` tag and the older
+ * inline copies that followed `prefers-color-scheme`.
  */
-const INLINE_THEME_INIT = `<script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>`;
+const INLINE_THEME_INIT = THEME_INIT_SCRIPT_TAG;
+
+/**
+ * The older inline anti-flash copies (`var k=` or `var key=`) that followed
+ * the system colour scheme. Replaced by {@link INLINE_THEME_INIT} (AC1.6.1).
+ */
+const OLD_INLINE_THEME_INIT_RE =
+  /<script>\(function\(\)\{var (?:k|key)='riksdagsmonitor-theme';[^<]*?prefers-color-scheme[^<]*?\}\(\)\);<\/script>/g;
+
+/**
+ * The old theme toggle line inside an existing inject block. The script it
+ * loaded is gone; the theme switch is wired by `src/browser/frame/`.
+ */
+const THEME_TOGGLE_INJECT_RE = /^[ \t]*inject\((["'])\/js\/theme-toggle\.js\1,\s*false\);\r?\n/gm;
 
 /**
  * Match every legacy variant we have observed for theme-toggle.js /
@@ -141,6 +160,7 @@ interface SweepStats {
   noChromeScripts: number;
   patched: number;
   themeInitInlined: number;
+  themeToggleRemoved: number;
   sriStripped: number;
   patchedFiles: string[];
 }
@@ -199,6 +219,11 @@ const TARGETS: readonly SweepTarget[] = [
     dir: 'dashboard',
     match: (f) => /^index(?:_[a-z]{2,3})?\.html$/.test(f),
   },
+  // The nine single-topic dashboards (`dashboards/risk.html`, …).
+  {
+    dir: 'dashboards',
+    match: (f) => /^[a-z-]+(?:_[a-z]{2,3})?\.html$/.test(f),
+  },
 ];
 
 function* walk(dir: string, recursive: boolean): IterableIterator<string> {
@@ -249,6 +274,20 @@ function processFile(file: string, stats: SweepStats): void {
   }
   LEGACY_THEME_INIT_RE.lastIndex = 0;
 
+  const withSharedInit = html.replace(OLD_INLINE_THEME_INIT_RE, INLINE_THEME_INIT);
+  if (withSharedInit !== html) {
+    html = withSharedInit;
+    stats.themeInitInlined++;
+    modified = true;
+  }
+
+  const withoutToggle = html.replace(THEME_TOGGLE_INJECT_RE, '');
+  if (withoutToggle !== html) {
+    html = withoutToggle;
+    stats.themeToggleRemoved++;
+    modified = true;
+  }
+
   if (!html.includes(INJECT_MARKER) && LEGACY_TAG_RE.test(html)) {
     LEGACY_TAG_RE.lastIndex = 0;
     html = html.replace(LEGACY_TAG_RE, '');
@@ -280,6 +319,7 @@ function main(): void {
     noChromeScripts: 0,
     patched: 0,
     themeInitInlined: 0,
+    themeToggleRemoved: 0,
     sriStripped: 0,
     patchedFiles: [],
   };
@@ -304,6 +344,7 @@ function main(): void {
       `scanned=${stats.scanned} ` +
       `patched=${stats.patched} ` +
       `themeInitInlined=${stats.themeInitInlined} ` +
+      `themeToggleRemoved=${stats.themeToggleRemoved} ` +
       `sriStripped=${stats.sriStripped} ` +
       `alreadyModern=${stats.alreadyModern} ` +
       `noChromeScripts=${stats.noChromeScripts}`,
