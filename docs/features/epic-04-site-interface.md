@@ -77,6 +77,16 @@ How the site looks and feels: the shared header and footer, the visual design, t
   - [ ] Given the homepage, when it loads, then its top section matches the Direction A mockup, and the old banner image and gradient hero are gone
   - [ ] Given any page with cards, when it loads, then the cards share one size system, spacing and alignment on a common grid
   - [ ] Given any page with a repeating background, when it is viewed at any width, then the background shows no visible seams or misalignment where it repeats
+  - [ ] Given any page, when it loads at 360 px and 1600 px, then every section (hero, cards, bands) shares one content width and edges, and cards in a row start at the same top with their headings on one line
+  - [ ] Given any page body, when it renders, then headings use Source Serif 4 without hyphenation, body text uses Public Sans, and no old `styles.css` rule (list bullets, hero gradient, section numbers) shows through
   - [ ] Given the Direction A canvas pages (`A-*.dc.html`), when each redesigned page is compared side by side, then the header, footer, type, colours and layout match, and every difference is listed and agreed by the maintainer
-- **Notes:** Raised by the maintainer on 2026-12-05 during US-0403 (persona UI redesign intent). They called it "the overall feel": the hero image differs from the mockup, the cards are not consistent and well aligned, the background does not line up where it repeats, and the site "needs an overhaul and a professional design". Also covers the U2 frame differences: the header tagline and footer language row were removed, and the dark-mode Subscribe colour differs. Deferred until the redesign intent is finished.
+- **Notes:** Raised by the maintainer on 2026-12-05 during US-0403 (persona UI redesign intent). They called it "the overall feel": the hero image differs from the mockup, the cards are not consistent and well aligned, the background does not line up where it repeats, and the site "needs an overhaul and a professional design". Also covers the U2 frame differences: the header tagline and footer language row were removed, and the dark-mode Subscribe colour differs. Their screenshot of the Swedish homepage (2026-12-05) shows the problems:
+  - the green background stops in a hard line under the hero;
+  - the two cards are inset about 24 px from the hero's edges, start 32 px apart vertically, and have unequal widths;
+  - old green list bullets show in the seat list and the search hints;
+  - the hero heading is a heavy rounded sans and is hyphenated;
+  - the section numbers are almost invisible;
+  - the hemicycle is cut off and its "349" label is tiny.
+
+  Those come from U4's homepage body, which passed its review without a side-by-side check against the mockup. Deferred until the redesign intent is finished.
 - **Dependencies:** US-0403.
