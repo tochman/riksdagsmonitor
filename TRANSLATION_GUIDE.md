@@ -682,6 +682,27 @@ language. Avoid plurals that change with the number; write "Votes counted:
 headings, `anomalyDetection.types.*` and `politician.levels.*` are listed in
 `sentenceCaseKeys`.
 
+### Billing texts (`billing.*`)
+
+The Subscribe page and the plan section of the account page (see
+`ARCHITECTURE.md`, "Billing Pattern") take their texts from `billing.*`,
+covered by `checkedKeys`. English and Swedish were written by hand; the other
+12 languages are AI drafts that still need a native check.
+
+| Keys | What they are |
+|---|---|
+| `billing.subscribe.*` | The Subscribe page heading and lead. |
+| `billing.compare.*` | The free and subscriber comparison: its heading, column headings, "Included" and "Not included" (read by screen readers in place of the ✓ and – marks), and one row per feature under `rows.*`. |
+| `billing.plans.*` | The plan choice: legend, plan names, and `perMonth` and `perYear`, which take a `{{price}}` the page formats for the interface language (for example `€9` or `9 €`). |
+| `billing.form.*` | The email field (shown only to signed-out visitors, who sign in before paying), its help and error text, the "email me a sign-in link" button and its busy text, the Continue button and its busy text, and the line saying payment happens on the payment provider's page. |
+| `billing.notice.*` | The messages for each `?checkout=` return and status: cancelled, being confirmed, still being confirmed, failed, unavailable, sign in to finish, check your email, already active, payment failed, ended. `cancelsOn` takes a `{{date}}` the page formats. |
+| `billing.links.*` | The next-step links under a message: sign in, members' area, the plans, check again. |
+| `billing.account.*` | The plan section: headings, the "Renews on", "Ends on" and "Ended on" labels, "Change or cancel plan" and its help, and the signed-out, no-plan and unavailable messages. |
+
+Say "payment provider" rather than naming the company, and keep prices and
+dates as placeholders. The headings, column headings, plan names, buttons and
+links are listed in `sentenceCaseKeys`.
+
 ---
 
 ## 📰 Political Intelligence Vocabulary (From News Articles)

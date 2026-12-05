@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} mottok flest saker ({{count}})",
       "explainer": "Saker hver komité mottok og innstillinger den avga i året. Mottatte saker: {{received}}. Avgitte innstillinger: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Abonner",
+      "lead": "Alt på nettstedet er gratis å lese. Et abonnement gir deg i tillegg en ukentlig gjennomgang, hver representants fullstendige voteringshistorikk og prognoser for komiteene."
+    },
+    "compare": {
+      "title": "Gratis og for abonnenter",
+      "feature": "Funksjon",
+      "free": "Gratis",
+      "subscriber": "Abonnent",
+      "included": "Inkludert",
+      "notIncluded": "Ikke inkludert",
+      "rows": {
+        "news": "Nyheter og analyser",
+        "dashboards": "Oversikter og diagrammer",
+        "openData": "Åpne data til nedlasting",
+        "learn": "Leksjonene i Lær",
+        "briefing": "Ukentlig gjennomgang på e-post",
+        "histories": "Hver representants fullstendige voteringshistorikk",
+        "forecasts": "Prognoser for komiteene",
+        "alerts": "Lagrede søk med varsel på e-post"
+      }
+    },
+    "plans": {
+      "legend": "Velg en plan",
+      "monthly": "Månedlig",
+      "yearly": "Årlig",
+      "perMonth": "{{price}} i måneden",
+      "perYear": "{{price}} i året",
+      "yearlyNote": "To måneder gratis sammenlignet med å betale månedlig."
+    },
+    "form": {
+      "email": "E-postadresse",
+      "emailHelp": "Logg inn før du betaler. Vi sender deg en lenke på e-post. Åpne den, så kommer du tilbake hit og betaler for planen du valgte.",
+      "sendLink": "Send meg en innloggingslenke",
+      "sendingLink": "Sender lenken …",
+      "invalidEmail": "Skriv inn en gyldig e-postadresse, for eksempel navn@example.org.",
+      "continue": "Fortsett til betaling",
+      "busy": "Åpner betalingssiden …",
+      "secure": "Du betaler på betalingstjenestens sikre side, og kortopplysningene dine når aldri dette nettstedet. Mva. legges til der landet ditt krever det. Du kan si opp når som helst."
+    },
+    "notice": {
+      "cancelled": "Ingen betaling ble gjennomført. Velg en plan nedenfor for å prøve igjen.",
+      "confirming": "Betalingen din blir bekreftet. Medlemsområdet åpnes så snart det er gjort.",
+      "stillConfirming": "Betalingen din blir fortsatt bekreftet. Det kan ta noen minutter.",
+      "failed": "Betalingen gikk ikke gjennom, og ingen abonnement ble startet. Prøv igjen, eller bruk et annet kort.",
+      "unavailable": "Det er midlertidig ikke mulig å tegne abonnement. Resten av nettstedet fungerer som vanlig. Prøv igjen senere.",
+      "checkEmail": "Sjekk e-posten din. Vi har sendt deg en innloggingslenke. Åpne den på denne enheten for å gå videre til betaling.",
+      "signin": "Logg inn for å fullføre. Skriv inn e-postadressen din nedenfor, så sender vi deg en innloggingslenke.",
+      "alreadyActive": "Du har allerede et abonnement.",
+      "paymentFailed": "Den siste betalingen din mislyktes. Oppdater kortet ditt under Endre eller si opp plan for å beholde abonnementet.",
+      "subscriptionEnded": "Abonnementet ditt er avsluttet. Velg en plan for å abonnere igjen.",
+      "cancelsOn": "Abonnementet ditt avsluttes {{date}}. Du har full tilgang frem til da."
+    },
+    "links": {
+      "signIn": "Logg inn",
+      "members": "Åpne medlemsområdet",
+      "plans": "Se planene",
+      "reload": "Sjekk igjen"
+    },
+    "account": {
+      "title": "Kontoen din",
+      "planTitle": "Planen din",
+      "loading": "Henter planen din …",
+      "plan": "Plan",
+      "renewsOn": "Fornyes",
+      "endsOn": "Avsluttes",
+      "endedOn": "Avsluttet",
+      "manage": "Endre eller si opp plan",
+      "manageHelp": "Du endrer eller sier opp planen på betalingstjenestens side og kommer så tilbake hit.",
+      "signedOut": "Logg inn for å se kontoen din.",
+      "noPlan": "Du har ikke noe abonnement.",
+      "unavailable": "Planen din kan ikke vises akkurat nå. Prøv igjen senere.",
+      "portalUnavailable": "Det er midlertidig ikke mulig å endre plan. Prøv igjen senere."
+    }
   }
 }

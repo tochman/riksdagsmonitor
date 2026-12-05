@@ -42,7 +42,7 @@ const LESSON_FILE = /^(\d+-[a-z0-9-]+)-(en|sv)\.html$/;
 /**
  * The U4 public pages that exist on disk: Learn and its lessons (each
  * lesson linked to its other language), the privacy page in English and
- * Swedish, and the open-data page.
+ * Swedish, and the open-data page; and the U6 Subscribe page.
  */
 function publicPageEntries(): string {
   let xml = '';
@@ -68,6 +68,9 @@ function publicPageEntries(): string {
   entry('privacy.html', 'monthly', '0.3', privacyAlternates);
   entry('privacy_sv.html', 'monthly', '0.3', privacyAlternates);
   entry('open-data/index.html', 'weekly', '0.6');
+  // U6: the Subscribe page. The account page is personal (noindex) and is
+  // left out on purpose.
+  entry('subscribe/index.html', 'monthly', '0.5');
   return xml;
 }
 

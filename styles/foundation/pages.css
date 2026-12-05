@@ -578,3 +578,163 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   font-size: var(--rm-font-size-xs);
   color: var(--rm-color-label);
 }
+
+/* ---------- Billing: Subscribe and account (U6) ---------- */
+
+/* `hidden` wins over the display of `.rm-button` and the layout rules below. */
+.rm-billing [hidden] {
+  display: none;
+}
+
+.rm-billing-notice {
+  margin-block: var(--rm-space-4);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+.rm-billing-notice[data-rm-tone="error"] {
+  border-inline-start-color: var(--rm-color-ink);
+}
+
+.rm-billing-notice p {
+  margin: 0;
+}
+
+.rm-billing-notice p + p {
+  margin-block-start: var(--rm-space-2);
+}
+
+.rm-billing-compare {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+
+.rm-billing-compare th,
+.rm-billing-compare td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-billing-compare td {
+  text-align: center;
+}
+
+.rm-billing-form {
+  display: grid;
+  gap: var(--rm-space-4);
+  margin-block-start: var(--rm-space-6);
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-billing-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--rm-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rm-billing-plans legend {
+  margin-block-end: var(--rm-space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.rm-billing-plan {
+  display: flex;
+  gap: var(--rm-space-3);
+  align-items: flex-start;
+  min-block-size: var(--rm-touch);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  cursor: pointer;
+}
+
+.rm-billing-plan:has(input:checked) {
+  border-color: var(--rm-color-accent);
+}
+
+.rm-billing-plan input {
+  margin-block-start: var(--rm-space-1);
+}
+
+.rm-billing-plan-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-1);
+}
+
+.rm-billing-plan-name {
+  font-weight: 600;
+}
+
+.rm-billing-price {
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-billing-plan-note,
+.rm-billing-help {
+  margin: 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-billing-field {
+  display: grid;
+  gap: var(--rm-space-2);
+}
+
+.rm-billing-field label,
+.rm-billing-details dt {
+  font-weight: 600;
+}
+
+.rm-billing-field input {
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-3);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+.rm-billing-field input[aria-invalid="true"] {
+  border-color: var(--rm-color-ink);
+}
+
+.rm-billing-error {
+  margin: 0;
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+.rm-billing-form .rm-button {
+  justify-self: start;
+}
+
+.rm-billing-form .rm-button:disabled,
+.rm-billing-section .rm-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.rm-billing-details {
+  display: grid;
+  gap: var(--rm-space-3);
+  margin: var(--rm-space-4) 0;
+}
+
+.rm-billing-details dd {
+  margin: 0;
+}
+
+.rm-billing-section .rm-button {
+  margin-block-end: var(--rm-space-2);
+}

@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} ontving de meeste zaken ({{count}})",
       "explainer": "De zaken die elke commissie ontving en de verslagen die ze in het jaar uitbracht. Ontvangen zaken: {{received}}. Uitgebrachte verslagen: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Abonneren",
+      "lead": "Alles op deze site is gratis te lezen. Een abonnement geeft je daarnaast een wekelijks overzicht, de volledige stemgeschiedenis van elk Kamerlid en prognoses voor de commissies."
+    },
+    "compare": {
+      "title": "Gratis en voor abonnees",
+      "feature": "Functie",
+      "free": "Gratis",
+      "subscriber": "Abonnee",
+      "included": "Inbegrepen",
+      "notIncluded": "Niet inbegrepen",
+      "rows": {
+        "news": "Nieuws en analyses",
+        "dashboards": "Overzichten en grafieken",
+        "openData": "Open data om te downloaden",
+        "learn": "Lessen in Leren",
+        "briefing": "Wekelijks overzicht per e-mail",
+        "histories": "Volledige stemgeschiedenis van elk Kamerlid",
+        "forecasts": "Prognoses voor de commissies",
+        "alerts": "Opgeslagen zoekopdrachten met meldingen per e-mail"
+      }
+    },
+    "plans": {
+      "legend": "Kies een abonnement",
+      "monthly": "Maandelijks",
+      "yearly": "Jaarlijks",
+      "perMonth": "{{price}} per maand",
+      "perYear": "{{price}} per jaar",
+      "yearlyNote": "Twee maanden gratis vergeleken met maandelijks betalen."
+    },
+    "form": {
+      "email": "E-mailadres",
+      "emailHelp": "Meld je aan voordat je betaalt. We mailen je een link; open die en je komt hier terug om het gekozen abonnement te betalen.",
+      "sendLink": "Mail mij een aanmeldlink",
+      "sendingLink": "De link wordt verstuurd…",
+      "invalidEmail": "Vul een geldig e-mailadres in, bijvoorbeeld naam@example.org.",
+      "continue": "Verder naar betalen",
+      "busy": "De betaalpagina wordt geopend…",
+      "secure": "Je betaalt op de beveiligde pagina van de betaaldienst, en je kaartgegevens bereiken deze site nooit. Belasting wordt toegevoegd waar jouw land dat vereist. Je kunt op elk moment opzeggen."
+    },
+    "notice": {
+      "cancelled": "Er is niet betaald. Kies hieronder een abonnement om het opnieuw te proberen.",
+      "confirming": "Je betaling wordt bevestigd. Het ledengedeelte opent zodra dat klaar is.",
+      "stillConfirming": "Je betaling wordt nog bevestigd. Dit kan een paar minuten duren.",
+      "failed": "De betaling is niet gelukt en er is geen abonnement gestart. Probeer het opnieuw of gebruik een andere kaart.",
+      "unavailable": "Abonneren is tijdelijk niet mogelijk. De rest van de site werkt gewoon. Probeer het later opnieuw.",
+      "checkEmail": "Kijk in je e-mail. We hebben je een aanmeldlink gestuurd. Open die op dit apparaat om verder te gaan naar betalen.",
+      "signin": "Meld je aan om af te ronden. Vul hieronder je e-mailadres in, dan sturen we je een aanmeldlink.",
+      "alreadyActive": "Je hebt al een abonnement.",
+      "paymentFailed": "Je laatste betaling is mislukt. Werk je kaart bij onder Abonnement wijzigen of opzeggen om je abonnement te houden.",
+      "subscriptionEnded": "Je abonnement is afgelopen. Kies een abonnement om opnieuw te abonneren.",
+      "cancelsOn": "Je abonnement eindigt op {{date}}. Tot die tijd heb je volledige toegang."
+    },
+    "links": {
+      "signIn": "Aanmelden",
+      "members": "Open het ledengedeelte",
+      "plans": "Bekijk de abonnementen",
+      "reload": "Opnieuw controleren"
+    },
+    "account": {
+      "title": "Je account",
+      "planTitle": "Je abonnement",
+      "loading": "Je abonnement wordt geladen…",
+      "plan": "Abonnement",
+      "renewsOn": "Wordt verlengd op",
+      "endsOn": "Eindigt op",
+      "endedOn": "Eindigde op",
+      "manage": "Abonnement wijzigen of opzeggen",
+      "manageHelp": "Je wijzigt of zegt je abonnement op bij de betaaldienst en komt daarna hier terug.",
+      "signedOut": "Meld je aan om je account te zien.",
+      "noPlan": "Je hebt geen abonnement.",
+      "unavailable": "Je abonnement kan nu niet worden getoond. Probeer het later opnieuw.",
+      "portalUnavailable": "Abonnementswijzigingen zijn tijdelijk niet mogelijk. Probeer het later opnieuw."
+    }
   }
 }

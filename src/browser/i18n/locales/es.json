@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} recibió más asuntos ({{count}})",
       "explainer": "Los asuntos que recibió cada comisión y los informes que entregó en el año. Asuntos recibidos: {{received}}. Informes entregados: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Suscribirse",
+      "lead": "Todo el contenido del sitio es gratuito. Una suscripción añade un informe semanal, el historial completo de votaciones de cada diputado y previsiones para las comisiones."
+    },
+    "compare": {
+      "title": "Gratis y para suscriptores",
+      "feature": "Función",
+      "free": "Gratis",
+      "subscriber": "Suscriptor",
+      "included": "Incluido",
+      "notIncluded": "No incluido",
+      "rows": {
+        "news": "Noticias y análisis",
+        "dashboards": "Paneles y gráficos",
+        "openData": "Descarga de datos abiertos",
+        "learn": "Lecciones de Aprender",
+        "briefing": "Informe semanal por correo electrónico",
+        "histories": "Historial completo de votaciones de cada diputado",
+        "forecasts": "Previsiones para las comisiones",
+        "alerts": "Búsquedas guardadas con avisos por correo electrónico"
+      }
+    },
+    "plans": {
+      "legend": "Elige un plan",
+      "monthly": "Mensual",
+      "yearly": "Anual",
+      "perMonth": "{{price}} al mes",
+      "perYear": "{{price}} al año",
+      "yearlyNote": "Dos meses gratis en comparación con el pago mensual."
+    },
+    "form": {
+      "email": "Correo electrónico",
+      "emailHelp": "Inicia sesión antes de pagar. Te enviamos un enlace por correo; ábrelo y volverás aquí para pagar el plan que elegiste.",
+      "sendLink": "Enviarme un enlace de acceso",
+      "sendingLink": "Enviando el enlace…",
+      "invalidEmail": "Escribe una dirección de correo válida, por ejemplo nombre@example.org.",
+      "continue": "Continuar al pago",
+      "busy": "Abriendo la página de pago…",
+      "secure": "Pagas en la página segura del proveedor de pagos, y los datos de tu tarjeta nunca llegan a este sitio. Se añaden impuestos donde tu país lo exige. Puedes cancelar cuando quieras."
+    },
+    "notice": {
+      "cancelled": "No se realizó ningún pago. Elige un plan abajo para volver a intentarlo.",
+      "confirming": "Tu pago se está confirmando. El área de miembros se abrirá en cuanto termine.",
+      "stillConfirming": "Tu pago todavía se está confirmando. Puede tardar unos minutos.",
+      "failed": "El pago no se completó y no se inició ninguna suscripción. Inténtalo de nuevo o usa otra tarjeta.",
+      "unavailable": "La suscripción no está disponible temporalmente. El resto del sitio funciona con normalidad. Inténtalo de nuevo más tarde.",
+      "checkEmail": "Revisa tu correo. Te hemos enviado un enlace de acceso. Ábrelo en este dispositivo para continuar con el pago.",
+      "signin": "Inicia sesión para terminar. Escribe tu correo abajo y te enviaremos un enlace de acceso.",
+      "alreadyActive": "Ya tienes una suscripción.",
+      "paymentFailed": "Tu último pago no se completó. Actualiza tu tarjeta en Cambiar o cancelar plan para mantener tu suscripción.",
+      "subscriptionEnded": "Tu suscripción ha terminado. Elige un plan para volver a suscribirte.",
+      "cancelsOn": "Tu suscripción termina el {{date}}. Mantienes el acceso completo hasta entonces."
+    },
+    "links": {
+      "signIn": "Iniciar sesión",
+      "members": "Abrir el área de miembros",
+      "plans": "Ver los planes",
+      "reload": "Comprobar de nuevo"
+    },
+    "account": {
+      "title": "Tu cuenta",
+      "planTitle": "Tu plan",
+      "loading": "Cargando tu plan…",
+      "plan": "Plan",
+      "renewsOn": "Se renueva el",
+      "endsOn": "Termina el",
+      "endedOn": "Terminó el",
+      "manage": "Cambiar o cancelar plan",
+      "manageHelp": "Cambias o cancelas tu plan en la página del proveedor de pagos y luego vuelves aquí.",
+      "signedOut": "Inicia sesión para ver tu cuenta.",
+      "noPlan": "No tienes ninguna suscripción.",
+      "unavailable": "Tu plan no se puede mostrar en este momento. Inténtalo de nuevo más tarde.",
+      "portalUnavailable": "Los cambios de plan no están disponibles temporalmente. Inténtalo de nuevo más tarde."
+    }
   }
 }

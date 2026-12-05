@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} erhielt die meisten Vorlagen ({{count}})",
       "explainer": "Die Vorlagen, die jeder Ausschuss im Jahr erhielt, und die Berichte, die er vorlegte. Eingegangene Vorlagen: {{received}}. Vorgelegte Berichte: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Abonnieren",
+      "lead": "Alles auf dieser Seite ist kostenlos lesbar. Ein Abonnement bietet zusätzlich ein wöchentliches Briefing, den vollständigen Abstimmungsverlauf jedes Abgeordneten und Prognosen für die Ausschüsse."
+    },
+    "compare": {
+      "title": "Kostenlos und für Abonnenten",
+      "feature": "Funktion",
+      "free": "Kostenlos",
+      "subscriber": "Abonnent",
+      "included": "Enthalten",
+      "notIncluded": "Nicht enthalten",
+      "rows": {
+        "news": "Nachrichten und Analysen",
+        "dashboards": "Übersichten und Diagramme",
+        "openData": "Offene Daten zum Herunterladen",
+        "learn": "Lektionen unter Lernen",
+        "briefing": "Wöchentliches Briefing per E-Mail",
+        "histories": "Vollständiger Abstimmungsverlauf jedes Abgeordneten",
+        "forecasts": "Prognosen für die Ausschüsse",
+        "alerts": "Gespeicherte Suchen mit Benachrichtigung per E-Mail"
+      }
+    },
+    "plans": {
+      "legend": "Tarif wählen",
+      "monthly": "Monatlich",
+      "yearly": "Jährlich",
+      "perMonth": "{{price}} im Monat",
+      "perYear": "{{price}} im Jahr",
+      "yearlyNote": "Zwei Monate gratis im Vergleich zur monatlichen Zahlung."
+    },
+    "form": {
+      "email": "E-Mail-Adresse",
+      "emailHelp": "Melden Sie sich vor dem Bezahlen an. Wir schicken Ihnen einen Link per E-Mail. Öffnen Sie ihn, dann kommen Sie hierher zurück und bezahlen den gewählten Tarif.",
+      "sendLink": "Anmeldelink per E-Mail senden",
+      "sendingLink": "Der Link wird gesendet …",
+      "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.org.",
+      "continue": "Weiter zur Zahlung",
+      "busy": "Die Zahlungsseite wird geöffnet …",
+      "secure": "Sie zahlen auf der sicheren Seite des Zahlungsdienstes, und Ihre Kartendaten erreichen diese Seite nie. Steuern werden hinzugefügt, wo Ihr Land es verlangt. Sie können jederzeit kündigen."
+    },
+    "notice": {
+      "cancelled": "Es wurde keine Zahlung geleistet. Wählen Sie unten einen Tarif, um es erneut zu versuchen.",
+      "confirming": "Ihre Zahlung wird bestätigt. Der Mitgliederbereich öffnet sich, sobald das erledigt ist.",
+      "stillConfirming": "Ihre Zahlung wird noch bestätigt. Das kann einige Minuten dauern.",
+      "failed": "Die Zahlung ist nicht durchgegangen, und es wurde kein Abonnement gestartet. Versuchen Sie es erneut oder verwenden Sie eine andere Karte.",
+      "unavailable": "Ein Abonnement ist vorübergehend nicht möglich. Der Rest der Seite funktioniert wie gewohnt. Bitte versuchen Sie es später erneut.",
+      "checkEmail": "Sehen Sie in Ihre E-Mails. Wir haben Ihnen einen Anmeldelink geschickt. Öffnen Sie ihn auf diesem Gerät, um zur Zahlung weiterzugehen.",
+      "signin": "Melden Sie sich an, um abzuschließen. Geben Sie unten Ihre E-Mail-Adresse ein, dann schicken wir Ihnen einen Anmeldelink.",
+      "alreadyActive": "Sie haben bereits ein Abonnement.",
+      "paymentFailed": "Ihre letzte Zahlung ist fehlgeschlagen. Aktualisieren Sie Ihre Karte unter Tarif ändern oder kündigen, um Ihr Abonnement zu behalten.",
+      "subscriptionEnded": "Ihr Abonnement ist abgelaufen. Wählen Sie einen Tarif, um erneut zu abonnieren.",
+      "cancelsOn": "Ihr Abonnement endet am {{date}}. Bis dahin haben Sie vollen Zugang."
+    },
+    "links": {
+      "signIn": "Anmelden",
+      "members": "Mitgliederbereich öffnen",
+      "plans": "Tarife ansehen",
+      "reload": "Erneut prüfen"
+    },
+    "account": {
+      "title": "Ihr Konto",
+      "planTitle": "Ihr Tarif",
+      "loading": "Ihr Tarif wird geladen …",
+      "plan": "Tarif",
+      "renewsOn": "Verlängert sich am",
+      "endsOn": "Endet am",
+      "endedOn": "Endete am",
+      "manage": "Tarif ändern oder kündigen",
+      "manageHelp": "Sie ändern oder kündigen Ihren Tarif auf der Seite des Zahlungsdienstes und kehren danach hierher zurück.",
+      "signedOut": "Melden Sie sich an, um Ihr Konto zu sehen.",
+      "noPlan": "Sie haben kein Abonnement.",
+      "unavailable": "Ihr Tarif kann gerade nicht angezeigt werden. Bitte versuchen Sie es später erneut.",
+      "portalUnavailable": "Tarifänderungen sind vorübergehend nicht möglich. Bitte versuchen Sie es später erneut."
+    }
   }
 }

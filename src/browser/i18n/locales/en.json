@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} received the most matters ({{count}})",
       "explainer": "The matters each committee received and the reports it delivered in the year. Matters received: {{received}}. Reports delivered: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Subscribe",
+      "lead": "Everything on this site is free to read. A subscription adds a weekly briefing, every member's full voting history and committee forecasts."
+    },
+    "compare": {
+      "title": "Free and subscriber features",
+      "feature": "Feature",
+      "free": "Free",
+      "subscriber": "Subscriber",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "rows": {
+        "news": "News and analysis",
+        "dashboards": "Dashboards and charts",
+        "openData": "Open data downloads",
+        "learn": "Lessons in Learn",
+        "briefing": "Weekly briefing by email",
+        "histories": "Every member's full voting history",
+        "forecasts": "Committee forecasts",
+        "alerts": "Saved searches with email alerts"
+      }
+    },
+    "plans": {
+      "legend": "Choose a plan",
+      "monthly": "Monthly",
+      "yearly": "Yearly",
+      "perMonth": "{{price}} a month",
+      "perYear": "{{price}} a year",
+      "yearlyNote": "Two months free compared with paying monthly."
+    },
+    "form": {
+      "email": "Email address",
+      "emailHelp": "Sign in before you pay. We email you a link; open it and you come back here to pay for the plan you chose.",
+      "sendLink": "Email me a sign-in link",
+      "sendingLink": "Sending the link…",
+      "invalidEmail": "Enter a valid email address, for example name@example.org.",
+      "continue": "Continue to payment",
+      "busy": "Opening the payment page…",
+      "secure": "You pay on the payment provider's secure page, and your card details never reach this site. Tax is added where your country requires it. You can cancel at any time."
+    },
+    "notice": {
+      "cancelled": "No payment was made. Choose a plan below to try again.",
+      "confirming": "Your payment is being confirmed. The members' area opens as soon as it is done.",
+      "stillConfirming": "Your payment is still being confirmed. This can take a few minutes.",
+      "failed": "The payment did not go through, and no subscription was started. Try again, or use another card.",
+      "unavailable": "Sign-up is temporarily unavailable. The rest of the site works as usual. Please try again later.",
+      "checkEmail": "Check your email. We sent you a sign-in link. Open it on this device to go on to payment.",
+      "signin": "Sign in to finish. Enter your email below, and we send you a sign-in link.",
+      "alreadyActive": "You already have a subscription.",
+      "paymentFailed": "Your last payment failed. Update your card under Change or cancel plan to keep your subscription.",
+      "subscriptionEnded": "Your subscription has ended. Choose a plan to subscribe again.",
+      "cancelsOn": "Your subscription ends on {{date}}. You keep full access until then."
+    },
+    "links": {
+      "signIn": "Sign in",
+      "members": "Open the members' area",
+      "plans": "See the plans",
+      "reload": "Check again"
+    },
+    "account": {
+      "title": "Your account",
+      "planTitle": "Your plan",
+      "loading": "Loading your plan…",
+      "plan": "Plan",
+      "renewsOn": "Renews on",
+      "endsOn": "Ends on",
+      "endedOn": "Ended on",
+      "manage": "Change or cancel plan",
+      "manageHelp": "You change or cancel your plan on the payment provider's page, then come back here.",
+      "signedOut": "Sign in to see your account.",
+      "noPlan": "You don't have a subscription.",
+      "unavailable": "Your plan can't be shown right now. Please try again later.",
+      "portalUnavailable": "Plan changes are temporarily unavailable. Please try again later."
+    }
   }
 }

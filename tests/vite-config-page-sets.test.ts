@@ -94,4 +94,10 @@ describe('vite.config.js — staticPagesPlugin pageSets', () => {
       ).toBe(true);
     }
   });
+
+  it('registers the billing pages (U6) in the public-pages set', () => {
+    expect(VITE_CONFIG).toMatch(
+      /label:\s*['"]public-pages['"][\s\S]{0,400}path:\s*['"]subscribe['"],\s*recurse:\s*true[\s\S]{0,80}path:\s*['"]account['"],\s*recurse:\s*true/,
+    );
+  });
 });

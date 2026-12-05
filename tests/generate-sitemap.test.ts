@@ -124,6 +124,15 @@ describe('Sitemap Generation', () => {
       }
     });
 
+    // U6: the Subscribe page is listed; the personal account page never is.
+    it('should include the Subscribe page and leave out the account page', () => {
+      const xml = module.generateSitemap();
+      if (fs.existsSync('subscribe/index.html')) {
+        expect(xml).toContain('<loc>https://riksdagsmonitor.com/subscribe/index.html</loc>');
+      }
+      expect(xml).not.toContain('account/index.html');
+    });
+
     it('should link each lesson to its other language', () => {
       const xml = module.generateSitemap();
       if (fs.existsSync('learn/1-who-the-349-members-are-en.html')) {

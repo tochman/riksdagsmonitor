@@ -292,13 +292,17 @@ export default defineConfig({
           // the open-data list and the privacy page in English and Swedish
           // (scripts/generate-content-pages). They load
           // `/src/browser/i18n-entry.ts`, which this plugin rewrites to the
-          // hashed i18n-entry chunk.
+          // hashed i18n-entry chunk. The billing pages (U6), Subscribe and
+          // the account page, load `/src/browser/main.ts` instead, which
+          // lazy-loads their modules; it is rewritten the same way.
           label: 'public-pages',
           sources: [
             { path: 'learn', recurse: true },
             { path: 'open-data', recurse: true },
             { path: 'privacy.html' },
             { path: 'privacy_sv.html' },
+            { path: 'subscribe', recurse: true },
+            { path: 'account', recurse: true },
           ],
         },
       ],

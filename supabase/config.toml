@@ -21,6 +21,16 @@
 #   SIGNAL_ERROR_RATE_THRESHOLD  error-rate alert threshold as a fraction
 #                                (optional, default 0.05 over 60 minutes)
 #
+# Billing (unit U6) adds four Stripe secrets, used only by the billing
+# functions (billing-checkout, billing-return, stripe-webhook,
+# subscription-status, billing-portal); the browser never sees them:
+#   STRIPE_SECRET_KEY            Stripe secret API key (sk_live_... in
+#                                production, sk_test_... in test mode)
+#   STRIPE_WEBHOOK_SECRET        signing secret of the stripe-webhook
+#                                endpoint (whsec_...)
+#   STRIPE_PRICE_MONTHLY         price id of the EUR 9 monthly price
+#   STRIPE_PRICE_YEARLY          price id of the EUR 90 yearly price
+#
 # Email link: the magic-link email template must link to the callback with
 # the token hash, for example
 #   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
@@ -71,5 +81,29 @@ verify_jwt = false
 import_map = "./functions/deno.json"
 
 [functions.ops-health]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Billing (unit U6). The browser calls these with the session cookies, and
+# Stripe calls stripe-webhook with no JWT at all (it checks the
+# Stripe-Signature header itself), so the platform JWT check is off for
+# all five.
+[functions.billing-checkout]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.billing-return]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.stripe-webhook]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.subscription-status]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.billing-portal]
 verify_jwt = false
 import_map = "./functions/deno.json"

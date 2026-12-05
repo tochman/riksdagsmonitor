@@ -963,5 +963,81 @@
       "finding": "{{period}} : {{committee}} a reçu le plus d'affaires ({{count}})",
       "explainer": "Les affaires reçues par chaque commission et les rapports qu'elle a remis dans l'année. Affaires reçues : {{received}}. Rapports remis : {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "S'abonner",
+      "lead": "Tout le contenu du site est gratuit. Un abonnement ajoute un point hebdomadaire, l'historique complet des votes de chaque député et des prévisions pour les commissions."
+    },
+    "compare": {
+      "title": "Gratuit et pour les abonnés",
+      "feature": "Fonctionnalité",
+      "free": "Gratuit",
+      "subscriber": "Abonné",
+      "included": "Inclus",
+      "notIncluded": "Non inclus",
+      "rows": {
+        "news": "Actualités et analyses",
+        "dashboards": "Tableaux de bord et graphiques",
+        "openData": "Téléchargement des données ouvertes",
+        "learn": "Leçons de la rubrique Apprendre",
+        "briefing": "Point hebdomadaire par e-mail",
+        "histories": "Historique complet des votes de chaque député",
+        "forecasts": "Prévisions pour les commissions",
+        "alerts": "Recherches enregistrées avec alertes par e-mail"
+      }
+    },
+    "plans": {
+      "legend": "Choisissez une formule",
+      "monthly": "Mensuelle",
+      "yearly": "Annuelle",
+      "perMonth": "{{price}} par mois",
+      "perYear": "{{price}} par an",
+      "yearlyNote": "Deux mois offerts par rapport au paiement mensuel."
+    },
+    "form": {
+      "email": "Adresse e-mail",
+      "emailHelp": "Connectez-vous avant de payer. Nous vous envoyons un lien par e-mail ; ouvrez-le pour revenir ici et payer la formule choisie.",
+      "sendLink": "M'envoyer un lien de connexion",
+      "sendingLink": "Envoi du lien…",
+      "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.org.",
+      "continue": "Passer au paiement",
+      "busy": "Ouverture de la page de paiement…",
+      "secure": "Vous payez sur la page sécurisée du prestataire de paiement, et vos données de carte n'arrivent jamais sur ce site. Les taxes sont ajoutées là où votre pays l'exige. Vous pouvez résilier à tout moment."
+    },
+    "notice": {
+      "cancelled": "Aucun paiement n'a été effectué. Choisissez une formule ci-dessous pour réessayer.",
+      "confirming": "Votre paiement est en cours de confirmation. L'espace membres s'ouvrira dès que ce sera fait.",
+      "stillConfirming": "Votre paiement est toujours en cours de confirmation. Cela peut prendre quelques minutes.",
+      "failed": "Le paiement n'a pas abouti et aucun abonnement n'a été créé. Réessayez ou utilisez une autre carte.",
+      "unavailable": "L'abonnement est temporairement indisponible. Le reste du site fonctionne normalement. Veuillez réessayer plus tard.",
+      "checkEmail": "Consultez vos e-mails. Nous vous avons envoyé un lien de connexion. Ouvrez-le sur cet appareil pour passer au paiement.",
+      "signin": "Connectez-vous pour terminer. Saisissez votre adresse e-mail ci-dessous et nous vous enverrons un lien de connexion.",
+      "alreadyActive": "Vous avez déjà un abonnement.",
+      "paymentFailed": "Votre dernier paiement a échoué. Mettez à jour votre carte sous Modifier ou résilier la formule pour garder votre abonnement.",
+      "subscriptionEnded": "Votre abonnement a pris fin. Choisissez une formule pour vous réabonner.",
+      "cancelsOn": "Votre abonnement prend fin le {{date}}. Vous gardez un accès complet jusque-là."
+    },
+    "links": {
+      "signIn": "Se connecter",
+      "members": "Ouvrir l'espace membres",
+      "plans": "Voir les formules",
+      "reload": "Vérifier à nouveau"
+    },
+    "account": {
+      "title": "Votre compte",
+      "planTitle": "Votre formule",
+      "loading": "Chargement de votre formule…",
+      "plan": "Formule",
+      "renewsOn": "Renouvellement le",
+      "endsOn": "Prend fin le",
+      "endedOn": "A pris fin le",
+      "manage": "Modifier ou résilier la formule",
+      "manageHelp": "Vous modifiez ou résiliez votre formule sur la page du prestataire de paiement, puis revenez ici.",
+      "signedOut": "Connectez-vous pour voir votre compte.",
+      "noPlan": "Vous n'avez pas d'abonnement.",
+      "unavailable": "Votre formule ne peut pas être affichée pour le moment. Veuillez réessayer plus tard.",
+      "portalUnavailable": "Les changements de formule sont temporairement indisponibles. Veuillez réessayer plus tard."
+    }
   }
 }

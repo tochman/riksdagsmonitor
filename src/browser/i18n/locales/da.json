@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} modtog flest sager ({{count}})",
       "explainer": "Sager, som hvert udvalg modtog, og betænkninger, det afgav i året. Modtagne sager: {{received}}. Afgivne betænkninger: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Abonnér",
+      "lead": "Alt på siden er gratis at læse. Et abonnement giver dig også en ugentlig gennemgang, hvert medlems fulde afstemningshistorik og prognoser for udvalgene."
+    },
+    "compare": {
+      "title": "Gratis og for abonnenter",
+      "feature": "Funktion",
+      "free": "Gratis",
+      "subscriber": "Abonnent",
+      "included": "Inkluderet",
+      "notIncluded": "Ikke inkluderet",
+      "rows": {
+        "news": "Nyheder og analyser",
+        "dashboards": "Oversigter og diagrammer",
+        "openData": "Åbne data til download",
+        "learn": "Lektionerne i Lær",
+        "briefing": "Ugentlig gennemgang på e-mail",
+        "histories": "Hvert medlems fulde afstemningshistorik",
+        "forecasts": "Prognoser for udvalgene",
+        "alerts": "Gemte søgninger med besked på e-mail"
+      }
+    },
+    "plans": {
+      "legend": "Vælg en plan",
+      "monthly": "Månedlig",
+      "yearly": "Årlig",
+      "perMonth": "{{price}} om måneden",
+      "perYear": "{{price}} om året",
+      "yearlyNote": "To måneder gratis i forhold til at betale månedligt."
+    },
+    "form": {
+      "email": "E-mailadresse",
+      "emailHelp": "Log ind, før du betaler. Vi sender dig et link på e-mail. Åbn det, så kommer du tilbage hertil og betaler for den plan, du valgte.",
+      "sendLink": "Send mig et login-link",
+      "sendingLink": "Sender linket …",
+      "invalidEmail": "Skriv en gyldig e-mailadresse, for eksempel navn@example.org.",
+      "continue": "Fortsæt til betaling",
+      "busy": "Åbner betalingssiden …",
+      "secure": "Du betaler på betalingstjenestens sikre side, og dine kortoplysninger når aldrig denne side. Moms lægges til, hvor dit land kræver det. Du kan opsige når som helst."
+    },
+    "notice": {
+      "cancelled": "Der blev ikke gennemført nogen betaling. Vælg en plan nedenfor for at prøve igen.",
+      "confirming": "Din betaling bliver bekræftet. Medlemsområdet åbner, så snart det er sket.",
+      "stillConfirming": "Din betaling bliver stadig bekræftet. Det kan tage et par minutter.",
+      "failed": "Betalingen gik ikke igennem, og intet abonnement blev startet. Prøv igen, eller brug et andet kort.",
+      "unavailable": "Det er midlertidigt ikke muligt at tegne abonnement. Resten af siden fungerer som normalt. Prøv igen senere.",
+      "checkEmail": "Tjek din e-mail. Vi har sendt dig et login-link. Åbn det på denne enhed for at gå videre til betaling.",
+      "signin": "Log ind for at gøre det færdigt. Skriv din e-mail nedenfor, så sender vi dig et login-link.",
+      "alreadyActive": "Du har allerede et abonnement.",
+      "paymentFailed": "Din seneste betaling mislykkedes. Opdater dit kort under Skift eller opsig plan for at beholde dit abonnement.",
+      "subscriptionEnded": "Dit abonnement er udløbet. Vælg en plan for at abonnere igen.",
+      "cancelsOn": "Dit abonnement udløber den {{date}}. Du har fuld adgang indtil da."
+    },
+    "links": {
+      "signIn": "Log ind",
+      "members": "Åbn medlemsområdet",
+      "plans": "Se planerne",
+      "reload": "Tjek igen"
+    },
+    "account": {
+      "title": "Din konto",
+      "planTitle": "Din plan",
+      "loading": "Henter din plan …",
+      "plan": "Plan",
+      "renewsOn": "Fornyes den",
+      "endsOn": "Udløber den",
+      "endedOn": "Udløb den",
+      "manage": "Skift eller opsig plan",
+      "manageHelp": "Du skifter eller opsiger din plan på betalingstjenestens side og kommer derefter tilbage hertil.",
+      "signedOut": "Log ind for at se din konto.",
+      "noPlan": "Du har ikke noget abonnement.",
+      "unavailable": "Din plan kan ikke vises lige nu. Prøv igen senere.",
+      "portalUnavailable": "Det er midlertidigt ikke muligt at ændre plan. Prøv igen senere."
+    }
   }
 }

@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} tog emot flest ärenden ({{count}})",
       "explainer": "Ärenden som varje utskott tog emot och betänkanden det lämnade under året. Mottagna ärenden: {{received}}. Lämnade betänkanden: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Prenumerera",
+      "lead": "Allt på sajten är gratis att läsa. Med en prenumeration får du dessutom en veckogenomgång, varje ledamots fullständiga röstningshistorik och prognoser för utskotten."
+    },
+    "compare": {
+      "title": "Gratis och för prenumeranter",
+      "feature": "Funktion",
+      "free": "Gratis",
+      "subscriber": "Prenumerant",
+      "included": "Ingår",
+      "notIncluded": "Ingår inte",
+      "rows": {
+        "news": "Nyheter och analyser",
+        "dashboards": "Översikter och diagram",
+        "openData": "Öppna data att ladda ner",
+        "learn": "Lektionerna i Lär dig",
+        "briefing": "Veckogenomgång via e-post",
+        "histories": "Varje ledamots fullständiga röstningshistorik",
+        "forecasts": "Prognoser för utskotten",
+        "alerts": "Sparade sökningar med bevakning via e-post"
+      }
+    },
+    "plans": {
+      "legend": "Välj en plan",
+      "monthly": "Månadsvis",
+      "yearly": "Årsvis",
+      "perMonth": "{{price}} i månaden",
+      "perYear": "{{price}} om året",
+      "yearlyNote": "Två månader gratis jämfört med att betala varje månad."
+    },
+    "form": {
+      "email": "E-postadress",
+      "emailHelp": "Logga in innan du betalar. Vi mejlar dig en länk. Öppna den, så kommer du tillbaka hit och betalar för planen du valde.",
+      "sendLink": "Mejla mig en inloggningslänk",
+      "sendingLink": "Skickar länken …",
+      "invalidEmail": "Skriv en giltig e-postadress, till exempel namn@example.org.",
+      "continue": "Fortsätt till betalning",
+      "busy": "Öppnar betalsidan …",
+      "secure": "Du betalar på betaltjänstens säkra sida, och dina kortuppgifter når aldrig den här sajten. Moms läggs till där ditt land kräver det. Du kan säga upp prenumerationen när du vill."
+    },
+    "notice": {
+      "cancelled": "Ingen betalning gjordes. Välj en plan nedan för att försöka igen.",
+      "confirming": "Din betalning bekräftas. Medlemssidorna öppnas så snart det är klart.",
+      "stillConfirming": "Din betalning bekräftas fortfarande. Det kan ta några minuter.",
+      "failed": "Betalningen gick inte igenom, och ingen prenumeration startades. Försök igen eller använd ett annat kort.",
+      "unavailable": "Det går inte att teckna en prenumeration just nu. Resten av sajten fungerar som vanligt. Försök igen senare.",
+      "checkEmail": "Titta i din e-post. Vi har skickat en inloggningslänk till dig. Öppna den på den här enheten för att gå vidare till betalningen.",
+      "signin": "Logga in för att slutföra. Skriv din e-postadress nedan, så skickar vi en inloggningslänk.",
+      "alreadyActive": "Du har redan en prenumeration.",
+      "paymentFailed": "Din senaste betalning gick inte igenom. Uppdatera ditt kort under Ändra eller säg upp plan för att behålla prenumerationen.",
+      "subscriptionEnded": "Din prenumeration har upphört. Välj en plan för att prenumerera igen.",
+      "cancelsOn": "Din prenumeration upphör den {{date}}. Du har full tillgång fram till dess."
+    },
+    "links": {
+      "signIn": "Logga in",
+      "members": "Öppna medlemssidorna",
+      "plans": "Se planerna",
+      "reload": "Kontrollera igen"
+    },
+    "account": {
+      "title": "Ditt konto",
+      "planTitle": "Din plan",
+      "loading": "Hämtar din plan …",
+      "plan": "Plan",
+      "renewsOn": "Förnyas den",
+      "endsOn": "Upphör den",
+      "endedOn": "Upphörde den",
+      "manage": "Ändra eller säg upp plan",
+      "manageHelp": "Du byter eller säger upp din plan på betaltjänstens sida och kommer sedan tillbaka hit.",
+      "signedOut": "Logga in för att se ditt konto.",
+      "noPlan": "Du har ingen prenumeration.",
+      "unavailable": "Din plan kan inte visas just nu. Försök igen senare.",
+      "portalUnavailable": "Det går inte att ändra plan just nu. Försök igen senare."
+    }
   }
 }

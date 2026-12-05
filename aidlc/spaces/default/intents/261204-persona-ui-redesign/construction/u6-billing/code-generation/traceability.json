@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-billing",
+  "upstream_ids": ["AC8.1.1", "AC8.1.2", "AC8.2.1", "AC8.2.2", "AC8.2.3", "AC8.3.1", "AC8.3.3", "AC8.7.1", "AC8.7.2", "AC8.7.3", "AC8.8.1", "AC8.8.2", "AC8.9.2", "AC8.3.2", "AC8.9.1"],
+  "coverage": [
+    { "id": "AC8.1.1", "status": "OK", "target": "src/browser/billing/subscribe.ts" },
+    { "id": "AC8.1.2", "status": "OK", "target": "supabase/functions/_shared/billing/handlers.ts" },
+    { "id": "AC8.2.1", "status": "OK", "target": "supabase/functions/_shared/billing/handlers.ts" },
+    { "id": "AC8.2.2", "status": "Deferred", "target": "Checkout sends automatic_tax and required billing address (supabase/functions/_shared/billing/handlers.ts, tested); the per-country tax amounts for Sweden, Germany and the US are a manual Stripe test-mode check by the maintainer (code-summary.md, setup step 7)" },
+    { "id": "AC8.2.3", "status": "OK", "target": "src/browser/billing/subscribe.ts" },
+    { "id": "AC8.3.1", "status": "OK", "target": "supabase/functions/_shared/billing/handlers.ts" },
+    { "id": "AC8.3.3", "status": "OK", "target": "src/browser/billing/subscribe.ts" },
+    { "id": "AC8.7.1", "status": "OK", "target": "src/browser/billing/account.ts" },
+    { "id": "AC8.7.2", "status": "OK", "target": "supabase/functions/_shared/billing/handlers.ts" },
+    { "id": "AC8.7.3", "status": "OK", "target": "supabase/functions/_shared/billing/status.ts" },
+    { "id": "AC8.8.1", "status": "OK", "target": "src/browser/billing/subscribe.ts" },
+    { "id": "AC8.8.2", "status": "OK", "target": "src/browser/i18n/locales/sv.json" },
+    { "id": "AC8.9.2", "status": "OK", "target": "src/browser/billing/subscribe.ts" },
+    { "id": "AC8.3.2", "status": "OK", "target": "src/browser/frame/session-state.ts" },
+    { "id": "AC8.9.1", "status": "OK", "target": "src/browser/dashboard-framework/render.ts" }
+  ]
+}

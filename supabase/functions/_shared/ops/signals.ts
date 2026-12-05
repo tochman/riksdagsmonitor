@@ -1,7 +1,9 @@
 /**
  * @module supabase/functions/_shared/ops/signals
- * @description OpsSignals (NFR9): records sign-in and sign-up outcomes as
- * `SignalEvent`s (kind, outcome, time; never an email or token) in the
+ * @description OpsSignals (NFR9): records sign-in and sign-up outcomes (U1)
+ * and checkout, payment and subscription-status outcomes (U6) as
+ * `SignalEvent`s (kind, outcome, time; never an email, token, customer id
+ * or amount) in the
  * `signal_events` table, computes success, failure and error rates over a
  * window, decides when the error rate is over the threshold, and serves the
  * bearer-protected `ops-health` report. A signal store outage is logged and
@@ -22,7 +24,19 @@ import {
   type Logger,
 } from '../http.ts';
 
-export const SIGNAL_KINDS = ['sign_in_link', 'sign_in', 'sign_up', 'session_refresh'] as const;
+/**
+ * Signal kinds. U1 records the sign-in kinds; U6 adds `checkout`, `payment`
+ * and `subscription_status` (migration `20261205000001_billing.sql`).
+ */
+export const SIGNAL_KINDS = [
+  'sign_in_link',
+  'sign_in',
+  'sign_up',
+  'session_refresh',
+  'checkout',
+  'payment',
+  'subscription_status',
+] as const;
 export const SIGNAL_OUTCOMES = ['success', 'failure', 'error'] as const;
 
 export type SignalKind = (typeof SIGNAL_KINDS)[number];
@@ -122,8 +136,11 @@ export interface OpsHealthDeps {
   config: { healthToken: string; errorRateThreshold: number; windowMinutes: number };
 }
 
-/** Compares in time independent of where the strings first differ. */
-function timingSafeEqual(left: string, right: string): boolean {
+/**
+ * Compares in time independent of where the strings first differ. Also used
+ * by the Stripe webhook signature check (U6).
+ */
+export function timingSafeEqual(left: string, right: string): boolean {
   if (left.length !== right.length) return false;
   let difference = 0;
   for (let index = 0; index < left.length; index += 1) {

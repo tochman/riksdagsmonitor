@@ -70,7 +70,9 @@ describe('recordSignal', () => {
     expect(logger.error.mock.calls[0][1]).toMatchObject({ kind: 'sign_in_link', outcome: 'error', reason: 'db down' });
   });
 
-  it('uses exactly the kinds the migration allows', () => {
+  it('starts with the kinds the first migration allows; later migrations only add kinds', () => {
+    // The billing migration (U6) replaces the check with the full list; its
+    // own test checks that list against SIGNAL_KINDS.
     const sql = readFileSync(
       resolve(process.cwd(), 'supabase/migrations/20261204000001_accounts_signals.sql'),
       'utf8',
@@ -78,7 +80,7 @@ describe('recordSignal', () => {
     const match = /kind text not null check \(kind in \(([^)]+)\)\)/.exec(sql);
     expect(match).not.toBeNull();
     const sqlKinds = (match?.[1] ?? '').split(',').map((kind) => kind.trim().replace(/'/g, ''));
-    expect(sqlKinds).toEqual([...SIGNAL_KINDS]);
+    expect(SIGNAL_KINDS.slice(0, sqlKinds.length)).toEqual(sqlKinds);
   });
 });
 

@@ -120,6 +120,15 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     containerId: 'committee-workload-dashboard',
     loader: () => loadFrameworkView(() => import('./dashboard-views/pages/committee-workload.js')),
   },
+  // The billing pages (U6): no chart libraries, only their own module.
+  {
+    containerId: 'billing-subscribe',
+    loader: () => import('./billing/subscribe.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'billing-account',
+    loader: () => import('./billing/account.js').then(({ init }) => init()),
+  },
 ];
 
 // ─── Initialization ─────────────────────────────────────────────────────────

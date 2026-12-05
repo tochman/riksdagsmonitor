@@ -963,5 +963,81 @@
       "finding": "{{period}}: {{committee}} sai eniten asioita ({{count}})",
       "explainer": "Asiat, jotka kukin valiokunta sai, ja mietinnöt, jotka se antoi vuoden aikana. Saapuneet asiat: {{received}}. Annetut mietinnöt: {{reported}}."
     }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Tilaa",
+      "lead": "Kaikki sivuston sisältö on ilmaista luettavaa. Tilaus tuo lisäksi viikoittaisen katsauksen, jokaisen kansanedustajan koko äänestyshistorian ja valiokuntien ennusteet."
+    },
+    "compare": {
+      "title": "Ilmaiset ja tilaajien ominaisuudet",
+      "feature": "Ominaisuus",
+      "free": "Ilmainen",
+      "subscriber": "Tilaaja",
+      "included": "Sisältyy",
+      "notIncluded": "Ei sisälly",
+      "rows": {
+        "news": "Uutiset ja analyysit",
+        "dashboards": "Koosteet ja kaaviot",
+        "openData": "Avoimen datan lataukset",
+        "learn": "Opi-osion oppitunnit",
+        "briefing": "Viikkokatsaus sähköpostiin",
+        "histories": "Jokaisen kansanedustajan koko äänestyshistoria",
+        "forecasts": "Valiokuntien ennusteet",
+        "alerts": "Tallennetut haut ja sähköposti-ilmoitukset"
+      }
+    },
+    "plans": {
+      "legend": "Valitse tilaus",
+      "monthly": "Kuukausittain",
+      "yearly": "Vuosittain",
+      "perMonth": "{{price}} kuukaudessa",
+      "perYear": "{{price}} vuodessa",
+      "yearlyNote": "Kaksi kuukautta ilmaiseksi verrattuna kuukausimaksuun."
+    },
+    "form": {
+      "email": "Sähköpostiosoite",
+      "emailHelp": "Kirjaudu sisään ennen maksamista. Lähetämme sinulle linkin sähköpostiin. Avaa se, niin palaat tänne maksamaan valitsemasi tilauksen.",
+      "sendLink": "Lähetä minulle kirjautumislinkki",
+      "sendingLink": "Lähetetään linkkiä…",
+      "invalidEmail": "Anna kelvollinen sähköpostiosoite, esimerkiksi nimi@example.org.",
+      "continue": "Jatka maksamaan",
+      "busy": "Avataan maksusivua…",
+      "secure": "Maksat maksupalvelun suojatulla sivulla, eivätkä korttitietosi koskaan tule tälle sivustolle. Vero lisätään, jos maasi sitä edellyttää. Voit peruuttaa milloin tahansa."
+    },
+    "notice": {
+      "cancelled": "Maksua ei tehty. Valitse tilaus alta ja yritä uudelleen.",
+      "confirming": "Maksuasi vahvistetaan. Jäsenalue avautuu heti, kun vahvistus on valmis.",
+      "stillConfirming": "Maksuasi vahvistetaan yhä. Tämä voi kestää muutaman minuutin.",
+      "failed": "Maksu ei mennyt läpi, eikä tilausta aloitettu. Yritä uudelleen tai käytä toista korttia.",
+      "unavailable": "Tilaaminen ei ole juuri nyt mahdollista. Muu sivusto toimii normaalisti. Yritä myöhemmin uudelleen.",
+      "checkEmail": "Tarkista sähköpostisi. Lähetimme sinulle kirjautumislinkin. Avaa se tällä laitteella jatkaaksesi maksuun.",
+      "signin": "Kirjaudu sisään viimeistelläksesi. Anna sähköpostiosoitteesi alla, niin lähetämme kirjautumislinkin.",
+      "alreadyActive": "Sinulla on jo tilaus.",
+      "paymentFailed": "Viimeisin maksusi epäonnistui. Päivitä korttisi kohdassa Muuta tai peruuta tilaus, jotta tilauksesi jatkuu.",
+      "subscriptionEnded": "Tilauksesi on päättynyt. Valitse tilaus tilataksesi uudelleen.",
+      "cancelsOn": "Tilauksesi päättyy {{date}}. Sinulla on täysi pääsy siihen asti."
+    },
+    "links": {
+      "signIn": "Kirjaudu sisään",
+      "members": "Avaa jäsenalue",
+      "plans": "Katso tilaukset",
+      "reload": "Tarkista uudelleen"
+    },
+    "account": {
+      "title": "Tilisi",
+      "planTitle": "Tilauksesi",
+      "loading": "Haetaan tilaustasi…",
+      "plan": "Tilaus",
+      "renewsOn": "Uusiutuu",
+      "endsOn": "Päättyy",
+      "endedOn": "Päättyi",
+      "manage": "Muuta tai peruuta tilaus",
+      "manageHelp": "Muutat tai peruutat tilauksesi maksupalvelun sivulla ja palaat sitten tänne.",
+      "signedOut": "Kirjaudu sisään nähdäksesi tilisi.",
+      "noPlan": "Sinulla ei ole tilausta.",
+      "unavailable": "Tilaustasi ei voi näyttää juuri nyt. Yritä myöhemmin uudelleen.",
+      "portalUnavailable": "Tilauksen muuttaminen ei ole juuri nyt mahdollista. Yritä myöhemmin uudelleen."
+    }
   }
 }

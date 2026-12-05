@@ -28,12 +28,14 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe('runGenerateContentPages', () => {
-  it('writes the privacy and open-data pages and returns 0', () => {
+  it('writes the privacy, open-data, Subscribe and account pages and returns 0', () => {
     const outDir = tempDir('cli-content');
     expect(runGenerateContentPages({ outDir, dataDir: fixturePath('cia-data') })).toBe(0);
     expect(existsSync(join(outDir, 'privacy_sv.html'))).toBe(true);
     expect(existsSync(join(outDir, 'open-data', 'index.html'))).toBe(true);
-    expect(String(log.mock.calls[0]?.[0])).toContain('wrote 3 pages');
+    expect(existsSync(join(outDir, 'subscribe', 'index.html'))).toBe(true);
+    expect(existsSync(join(outDir, 'account', 'index.html'))).toBe(true);
+    expect(String(log.mock.calls[0]?.[0])).toContain('wrote 5 pages');
   });
 
   it('returns 1 and names the folder when the data folder is missing', () => {
