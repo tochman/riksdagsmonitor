@@ -22,8 +22,13 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const STATS_FILE = path.join(__dirname, '..', 'cia-data', 'production-stats.json');
-const INDEX_FILES: readonly string[] = [
-  'index.html',
+/**
+ * The hand-maintained pages whose head metadata carries the counts. Since
+ * U4 `index.html` is generated (`scripts/generate-homepage.ts`) and is no
+ * longer rewritten here; the translated start pages no longer exist, so
+ * missing files are reported and skipped.
+ */
+export const STATS_TARGET_FILES: readonly string[] = [
   'index_sv.html',
   'index_da.html',
   'index_no.html',
@@ -309,11 +314,11 @@ async function main(): Promise<void> {
   console.log(`  Last Updated: ${stats.metadata.last_updated}`);
   console.log();
 
-  console.log(`Updating ${INDEX_FILES.length} language files...`);
+  console.log(`Updating ${STATS_TARGET_FILES.length} language files...`);
   console.log();
 
   const results: UpdateResult[] = [];
-  for (const file of INDEX_FILES) {
+  for (const file of STATS_TARGET_FILES) {
     const filePath = path.join(__dirname, '..', file);
     if (fs.existsSync(filePath)) {
       const result = updateHTMLFile(filePath, stats);
@@ -339,7 +344,7 @@ async function main(): Promise<void> {
   const updatedCount = results.filter((r) => r.updated).length;
   const totalChanges = results.reduce((sum, r) => sum + r.changes, 0);
 
-  console.log(`Files updated: ${updatedCount}/${INDEX_FILES.length}`);
+  console.log(`Files updated: ${updatedCount}/${STATS_TARGET_FILES.length}`);
   console.log(`Total changes: ${totalChanges}`);
   console.log();
 

@@ -18,10 +18,10 @@ import type {
   NewsArticleMetadata,
 } from '../types.js';
 import { appVersionMarker } from './constants.js';
-import { heroMetricLabels, localizeClearFilters } from './i18n.js';
+import { heroMetricLabels } from './i18n.js';
 import { buildAllJsonLd } from './schema-ld.js';
 import { renderHero } from './hero.js';
-import { renderFilterBar } from './filters.js';
+import { countKinds, renderFilterBar } from './filters.js';
 import { renderArticleGrid } from './article-grid.js';
 import { renderClientScript } from './client-script.js';
 import { renderSeoFallback } from './seo-fallback.js';
@@ -101,8 +101,11 @@ export function generateIndexHTML(articles: readonly NewsArticleMetadata[]): str
   });
 
   const hero = renderHero(lang, metricLabels, enArticles.length, latestDate);
-  const filters = renderFilterBar(lang, localizeClearFilters('en'));
-  const grid = renderArticleGrid(lang);
+  const filters = renderFilterBar(lang, countKinds(enArticles));
+  const grid = renderArticleGrid(lang, {
+    en: enArticles.length,
+    sv: articles.filter((a) => a.lang === 'sv').length,
+  });
   const script = renderClientScript({ displayData });
   const seoFallback = renderSeoFallback(lang, 'en', enArticles);
   const aiNewsroom = renderAiNewsroomSection(lang);
@@ -114,11 +117,17 @@ export function generateIndexHTML(articles: readonly NewsArticleMetadata[]): str
   const body = `  <div class="container">
 ${hero}
 
-    <!-- Filter Bar (sticky on scroll, collapsible on mobile via <details>) -->
-${filters}
-
-    <!-- Articles Grid (skeleton state until client JS hydrates) -->
+    <!-- The list and its filter panel (U4, Direction A). The panel comes
+         after the list, so under 600 px it stacks below it (AC1.7.3). -->
+    <div class="rm-with-panel rm-news-layout">
+      <div class="rm-news-main">
+<!-- Articles Grid (skeleton state until client JS hydrates) -->
 ${grid}
+      </div>
+      <aside class="rm-news-filters" aria-label="Filters" data-i18n-attr="aria-label:news.filters.label">
+${filters}
+      </aside>
+    </div>
   </div>
 
 ${script}

@@ -60,16 +60,30 @@ jobs:
           TARGET_URL="${{ github.event.inputs.url || 'https://riksdagsmonitor.com' }}"
           echo "target_url=$TARGET_URL" >> $GITHUB_OUTPUT
           
-          # Construct Swedish URL for production base only
+          # On the production base, also audit the news list, one article,
+          # Learn and the privacy page (U4, AC1.7.1), and the dashboard hub,
+          # the party dashboard and one new view (U5, AC1.7.1). index_sv.html
+          # no longer exists: the homepage is translated in the browser.
           PROD_BASE_URL="https://riksdagsmonitor.com"
           NORMALIZED_TARGET="${TARGET_URL%/}"
           if [ "$NORMALIZED_TARGET" = "$PROD_BASE_URL" ]; then
-            SWEDISH_URL="$NORMALIZED_TARGET/index_sv.html"
-            echo "swedish_url=$SWEDISH_URL" >> $GITHUB_OUTPUT
-            echo "📍 Auditing: $TARGET_URL + $SWEDISH_URL"
+            echo "news_url=$NORMALIZED_TARGET/news/" >> $GITHUB_OUTPUT
+            echo "article_url=$NORMALIZED_TARGET/news/2026-04-19-deep-inspection-en.html" >> $GITHUB_OUTPUT
+            echo "learn_url=$NORMALIZED_TARGET/learn/" >> $GITHUB_OUTPUT
+            echo "privacy_url=$NORMALIZED_TARGET/privacy.html" >> $GITHUB_OUTPUT
+            echo "hub_url=$NORMALIZED_TARGET/dashboard/" >> $GITHUB_OUTPUT
+            echo "parties_url=$NORMALIZED_TARGET/dashboards/parties.html" >> $GITHUB_OUTPUT
+            echo "view_url=$NORMALIZED_TARGET/dashboards/government-alignment.html" >> $GITHUB_OUTPUT
+            echo "📍 Auditing: $TARGET_URL + news list, article, Learn, privacy, dashboard hub, parties, votes with the government"
           else
-            echo "swedish_url=" >> $GITHUB_OUTPUT
-            echo "📍 Auditing: $TARGET_URL (custom URL, skipping Swedish)"
+            echo "news_url=" >> $GITHUB_OUTPUT
+            echo "article_url=" >> $GITHUB_OUTPUT
+            echo "learn_url=" >> $GITHUB_OUTPUT
+            echo "privacy_url=" >> $GITHUB_OUTPUT
+            echo "hub_url=" >> $GITHUB_OUTPUT
+            echo "parties_url=" >> $GITHUB_OUTPUT
+            echo "view_url=" >> $GITHUB_OUTPUT
+            echo "📍 Auditing: $TARGET_URL (custom URL only)"
           fi
       
       - name: Audit URLs using Lighthouse
@@ -78,7 +92,13 @@ jobs:
         with:
           urls: |
             ${{ steps.urls.outputs.target_url }}
-            ${{ steps.urls.outputs.swedish_url }}
+            ${{ steps.urls.outputs.news_url }}
+            ${{ steps.urls.outputs.article_url }}
+            ${{ steps.urls.outputs.learn_url }}
+            ${{ steps.urls.outputs.privacy_url }}
+            ${{ steps.urls.outputs.hub_url }}
+            ${{ steps.urls.outputs.parties_url }}
+            ${{ steps.urls.outputs.view_url }}
           budgetPath: ./budget.json  # Baseline budgets (current performance + 15% buffer). Future optimizations should lower these values.
           uploadArtifacts: true
           temporaryPublicStorage: true

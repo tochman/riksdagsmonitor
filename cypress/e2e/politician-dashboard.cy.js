@@ -30,8 +30,12 @@ describe('Politician Dashboard', () => {
     });
 
     it('should have dashboard header', () => {
+      // The framework's finding is the page heading (U5, AC4.1.1); the old
+      // header now opens "More charts", below the demo-data notice.
+      cy.get('[data-rm-dashboard="politician"] h1').should('be.visible');
       cy.get('.dashboard-header').should('be.visible');
-      cy.get('.dashboard-header h1').should('be.visible');
+      cy.get('.dashboard-header h2.rm-more-charts').should('be.visible');
+      cy.get('.wip-banner').should('be.visible');
     });
 
     it('should have chart cards container', () => {
@@ -205,7 +209,7 @@ describe('Politician Dashboard', () => {
 
     it('should have sufficient color contrast', () => {
       // Visual check - ensure text is visible
-      cy.get('.dashboard-header h1').should('be.visible');
+      cy.get('[data-rm-dashboard="politician"] h1').should('be.visible');
       cy.get('.chart-card').first().then(($card) => {
         if ($card.length > 0) {
           cy.wrap($card).should('be.visible');

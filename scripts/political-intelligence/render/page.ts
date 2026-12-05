@@ -227,7 +227,7 @@ export function generatePoliticalIntelligenceHtml(lang: Language): string {
     speakableSelectors: ['.pi-page-hero h1', '.pi-page-hero .pi-subtitle'],
   });
 
-  const body = `    <div class="pi-container">
+  const body = `    <div class="rm-page rm-page--long-text pi-container">
         <header class="pi-page-hero">
             <h1><span aria-hidden="true">🧠</span> ${escapeHtml(t.title)}</h1>
             <p class="pi-subtitle">${escapeHtml(t.subtitle)}</p>
@@ -240,13 +240,14 @@ export function generatePoliticalIntelligenceHtml(lang: Language): string {
             </div>
         </header>
 
-        <nav class="toc-nav" aria-label="${escapeHtml(t.quickJumpTo)}">
-            <h2>${escapeHtml(t.quickJumpTo)}</h2>
-            <ul class="toc-list">
-                <li><a href="#methodologies"><span aria-hidden="true">📚</span> ${escapeHtml(t.methodologies)}</a></li>
-                <li><a href="#templates"><span aria-hidden="true">📋</span> ${escapeHtml(t.templates)}</a></li>
-                <li><a href="#daily"><span aria-hidden="true">📅</span> ${escapeHtml(t.dailyArtifacts)}</a></li>
-                <li><a href="/${sitemapFile}"><span aria-hidden="true">🗺️</span> ${escapeHtml(t.sitemap)}</a></li>
+        <nav class="rm-toc" aria-labelledby="pi-toc-title">
+            <h2 id="pi-toc-title">${escapeHtml(t.quickJumpTo)}</h2>
+            <ul>
+                <li><a href="#methodologies">${escapeHtml(t.methodologies)}</a></li>
+                <li><a href="#templates">${escapeHtml(t.templates)}</a></li>
+                <li><a href="#daily">${escapeHtml(t.dailyArtifacts)}</a></li>
+                <li><a href="#faq">${escapeHtml(FAQ_HEADING[lang])}</a></li>
+                <li><a href="/${sitemapFile}">${escapeHtml(t.sitemap)}</a></li>
             </ul>
         </nav>
 
@@ -279,7 +280,7 @@ ${templateCardsHtml}
             </div>
             <p class="pi-section-desc">${escapeHtml(t.dailyArtifactsDesc)}</p>
 
-            <h3 style="font-family: var(--font-heading, 'Orbitron', sans-serif); color: var(--primary-yellow, #ffbe0b); font-size: 1.1rem; margin-top: 1.5rem;">${escapeHtml(t.recentDays)}</h3>
+            <h3 class="pi-subheading">${escapeHtml(t.recentDays)}</h3>
 ${recentDaysHtml}
 ${olderDays.length > 0 ? `
             <details class="pi-older-details" id="pi-older-days-wrapper">

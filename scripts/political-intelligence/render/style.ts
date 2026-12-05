@@ -5,8 +5,11 @@
  *
  * @description
  * Pure string export — the CSS for the political-intelligence page
- * (hero, TOC, cards, day grids, artifact `<details>` toggle, RTL
- * adjustments, mobile breakpoints). Chrome owns header/footer styling.
+ * (hero, cards, day grids, artifact `<details>` toggle, RTL adjustments,
+ * mobile breakpoints). Chrome owns header/footer styling. Since U4 the
+ * page sits in the long-text column (`.rm-page--long-text`, AC6.1.1): the
+ * column width and the contents list (`nav.rm-toc`) come from
+ * `styles/foundation/`, so this sheet sets no widths of its own.
  *
  * Round-6 split: extracted from `scripts/generate-political-intelligence.ts`.
  *
@@ -16,7 +19,7 @@
 
 /** Inline CSS for the political-intelligence dashboard. */
 export const PI_EXTRA_STYLE: string = `
-        .pi-container { max-width: 1280px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+        .pi-container { padding-block: 2rem 4rem; }
         .pi-page-hero {
             text-align: center;
             padding: 3.25rem 1rem 3rem;
@@ -54,7 +57,6 @@ export const PI_EXTRA_STYLE: string = `
         }
         .pi-page-hero p.pi-intro {
             color: var(--light-text, #e0e0e0);
-            max-width: 900px;
             margin: 1rem auto 0;
             line-height: 1.7;
         }
@@ -70,22 +72,6 @@ export const PI_EXTRA_STYLE: string = `
         }
         .pi-stat:hover { transform: translateY(-1px); border-color: rgba(0, 217, 255, 0.55); box-shadow: 0 4px 14px rgba(0, 217, 255, 0.18); }
         .pi-stat strong { color: var(--primary-cyan, #00d9ff); font-size: 1.15rem; margin-right: 0.35rem; font-variant-numeric: tabular-nums; }
-        .toc-nav {
-            background: var(--mid-bg, #1a1e3d);
-            border-radius: 8px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--primary-cyan, #00d9ff);
-        }
-        .toc-nav h2 {
-            font-family: var(--font-heading, 'Orbitron', sans-serif);
-            color: var(--primary-cyan, #00d9ff);
-            font-size: 1.1rem;
-            margin: 0 0 0.75rem;
-        }
-        .toc-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem; }
-        .toc-list a { color: var(--primary-cyan, #00d9ff); text-decoration: none; padding: 0.35rem 0; display: inline-block; }
-        .toc-list a:hover, .toc-list a:focus { text-decoration: underline; }
 
         .pi-section { margin-bottom: 3.5rem; }
         .pi-section-header {
@@ -107,7 +93,8 @@ export const PI_EXTRA_STYLE: string = `
             text-decoration: none;
         }
         .pi-section-header .pi-section-link a:hover { text-decoration: underline; }
-        .pi-section-desc { color: var(--muted-text, #a0a3bd); max-width: 900px; line-height: 1.6; margin: 0.5rem 0 1.5rem; }
+        .pi-section-desc { color: var(--muted-text, #a0a3bd); line-height: 1.6; margin: 0.5rem 0 1.5rem; }
+        .pi-subheading { font-size: 1.1rem; margin-block-start: 1.5rem; }
 
         .pi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
         .pi-card {
@@ -184,12 +171,11 @@ export const PI_EXTRA_STYLE: string = `
         .pi-older-content[hidden] { display: none; }
 
         @media (max-width: 640px) {
-            .pi-container { padding: 1rem 0.5rem 3rem; }
+            .pi-container { padding-block: 1rem 3rem; }
             .pi-page-hero { padding: 2rem 0.75rem; }
             .pi-grid { grid-template-columns: 1fr; }
             .pi-streams { grid-template-columns: 1fr; }
         }
 
         [dir="rtl"] .pi-day-github { margin-left: 0; margin-right: auto; }
-        [dir="rtl"] .toc-nav { border-left: none; border-right: 4px solid var(--primary-cyan, #00d9ff); }
 `;

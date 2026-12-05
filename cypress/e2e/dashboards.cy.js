@@ -171,6 +171,8 @@ describe('Dashboard Functionality', () => {
     
     it('should handle data loading failures without crashing', () => {
       cy.clearLocalStorage();
+      // sw.js would otherwise answer from CSVs cached by the earlier tests.
+      cy.clearOfflineCache();
       cy.intercept('GET', '**/cia-data/**/*.csv', {
         statusCode: 404,
         body: 'Not Found'
@@ -181,9 +183,11 @@ describe('Dashboard Functionality', () => {
       });
       cy.visit('/dashboards/parties.html');
       cy.get('#party-dashboard').should('exist');
+      // The framework section shows its own error with a retry button (U5).
+      cy.get('[data-rm-dashboard="parties"] [data-testid="dashboard-retry"]', { timeout: 20000 }).should('be.visible');
 
       cy.get('body').then(($body) => {
-        const hasErrorState = $body.find('.error-message, .dashboard-error').length > 0;
+        const hasErrorState = $body.find('.error-message, .dashboard-error, [data-testid="dashboard-retry"]').length > 0;
         const hasChartState = $body.find(partyChartSelectors).length > 0;
         expect(hasErrorState || hasChartState).to.be.true;
       });

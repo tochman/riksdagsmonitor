@@ -242,11 +242,8 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
   }
 
   const extraStyle = `
-        .sitemap-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 2rem 1rem;
-        }
+        .sitemap-container { padding-block: 2rem; }
+        .sitemap-description--spaced { margin-block-end: 1.5rem; }
 
         .sitemap-page-hero {
             text-align: center;
@@ -341,47 +338,9 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
         .language-grid li { margin-bottom: 0; }
 
         @media (max-width: 768px) {
-            .sitemap-container { padding: 1rem 0.5rem; }
+            .sitemap-container { padding-block: 1rem; }
             .language-grid { grid-template-columns: 1fr; }
         }
-
-        .toc-nav {
-            background: var(--mid-bg);
-            border-radius: 8px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            border-left: 4px solid var(--primary-cyan);
-        }
-
-        .toc-nav h2 {
-            font-family: var(--font-heading);
-            color: var(--primary-cyan);
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-            border: none;
-            padding: 0;
-        }
-
-        .toc-list {
-            list-style: none;
-            padding: 0;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0.5rem;
-        }
-
-        .toc-list li { margin: 0; padding: 0; }
-
-        .toc-list a {
-            color: var(--primary-cyan);
-            text-decoration: none;
-            display: inline-block;
-            padding: 0.5rem 0;
-            transition: transform 0.2s ease;
-        }
-
-        .toc-list a:hover { transform: translateX(5px); text-decoration: underline; }
-        .toc-list a:focus { outline: 2px solid var(--primary-cyan); outline-offset: 2px; }
 `;
 
   const chrome = buildChrome({
@@ -405,16 +364,16 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
     modifiedIso: buildIso,
   });
 
-  const body = `    <div class="sitemap-container">
+  const body = `    <div class="rm-page rm-page--long-text sitemap-container">
         <header class="sitemap-page-hero">
             <h1>${escapeHtml(t.siteMap)}</h1>
             <p>${escapeHtml(t.completeNavigation)}</p>
         </header>
 
         <!-- Quick Navigation -->
-        <nav class="toc-nav" aria-label="${escapeHtml(t.quickJumpTo)}">
-            <h2>${escapeHtml(t.quickJumpTo)}</h2>
-            <ul class="toc-list">
+        <nav class="rm-toc" aria-labelledby="sitemap-toc-title">
+            <h2 id="sitemap-toc-title">${escapeHtml(t.quickJumpTo)}</h2>
+            <ul>
                 <li><a href="#main-platform">${escapeHtml(t.mainPlatform)}</a></li>
                 <li><a href="#dashboards">${escapeHtml(t.dashboards)}</a></li>
                 <li><a href="#news">${escapeHtml(t.newsAnalysis)}</a></li>
@@ -422,6 +381,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
                 <li><a href="#documentation">${escapeHtml(t.documentation)}</a></li>` : ''}
                 <li><a href="#resources">${escapeHtml(t.resources)}</a></li>
                 <li><a href="#sitemap-languages">${escapeHtml(t.sitemapLanguages)}</a></li>
+                <li><a href="#faq">${escapeHtml(FAQ_HEADING[lang])}</a></li>
             </ul>
         </nav>
 
@@ -472,7 +432,7 @@ ${articleListHtml}
         <!-- Multi-Language Section -->
         <section class="sitemap-section" id="languages">
             <h2>${escapeHtml(t.multiLanguage)}</h2>
-            <p class="sitemap-description" style="margin-bottom: 1.5rem;">${escapeHtml(t.accessPlatform)}</p>
+            <p class="sitemap-description sitemap-description--spaced">${escapeHtml(t.accessPlatform)}</p>
             <ul class="sitemap-list language-grid">
 ${multiLangLinks}
             </ul>

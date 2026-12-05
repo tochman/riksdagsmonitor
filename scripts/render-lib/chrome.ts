@@ -70,3 +70,15 @@ export function buildChrome(opts: ChromeOptions): SiteChrome {
     footerHtml: buildFooterHtml(opts),
   };
 }
+
+/**
+ * A whole page: the chrome for `opts` around `body` (the page content that
+ * goes between the frame header and footer).
+ */
+export function renderChromedPage(opts: ChromeOptions, body: string): string {
+  const chrome = buildChrome(opts);
+  return `${chrome.head}
+${chrome.headerHtml}
+${body}
+${chrome.footerHtml}`;
+}

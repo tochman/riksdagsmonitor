@@ -286,6 +286,21 @@ export default defineConfig({
           label: 'dashboards',
           sources: [{ path: 'dashboards', recurse: false }],
         },
+        {
+          // The public pages written by the U4 generators: Learn (index
+          // plus one page per lesson and language, scripts/generate-learn),
+          // the open-data list and the privacy page in English and Swedish
+          // (scripts/generate-content-pages). They load
+          // `/src/browser/i18n-entry.ts`, which this plugin rewrites to the
+          // hashed i18n-entry chunk.
+          label: 'public-pages',
+          sources: [
+            { path: 'learn', recurse: true },
+            { path: 'open-data', recurse: true },
+            { path: 'privacy.html' },
+            { path: 'privacy_sv.html' },
+          ],
+        },
       ],
     }),
 

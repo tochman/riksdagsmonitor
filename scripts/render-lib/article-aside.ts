@@ -127,7 +127,7 @@ export function renderReaderNavigation(input: ReaderNavigationInput): string {
       <section class="rm-reader-guide" aria-labelledby="rm-reader-guide-heading">
         <h2 id="rm-reader-guide-heading"><span class="rm-icon" aria-hidden="true">🧭</span> ${escapeHtml(guideChrome.heading)}</h2>
         <p class="rm-reader-guide-desc">${escapeHtml(guideChrome.preamble)}</p>
-        <div class="rm-table-wrap">
+        <div class="rm-table-wrap" tabindex="0">
           <table class="rm-reader-guide-table">
             <thead>
               <tr>

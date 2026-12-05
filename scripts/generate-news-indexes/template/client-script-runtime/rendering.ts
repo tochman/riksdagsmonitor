@@ -38,7 +38,7 @@ export const RENDERING = `
       const recencyBadge = recency ? \`<span class="recency-badge" data-recency="\${recency}">\${esc(localizeRecency(recency))}</span>\` : '';
 
       return \`
-      <article class="article-card" data-type="\${esc(article.type)}" data-topic="\${esc(primaryTopic)}"\${recencyAttr}>
+      <li class="rm-news-item"><article class="article-card" data-type="\${esc(article.type)}" data-topic="\${esc(primaryTopic)}"\${recencyAttr}>
         <div class="article-meta">
           <time class="article-date" datetime="\${esc(article.date)}">\${formatDate(article.date)}</time>
           <span class="article-type" data-type="\${esc(article.type)}">\${typeIcon(article.type)} \${localizeType(article.type)}</span>
@@ -53,7 +53,7 @@ export const RENDERING = `
         <div class="article-tags">
           \${article.tags.filter(Boolean).map(tag => \`<span class="tag">\${esc(tag)}</span>\`).join('')}
         </div>
-      </article>
+      </article></li>
     \`;
     }
 

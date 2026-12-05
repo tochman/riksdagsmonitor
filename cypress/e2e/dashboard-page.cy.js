@@ -25,8 +25,11 @@ describe('Dashboard Page - Main English Version', () => {
   });
   
   it('should display page heading', () => {
-    cy.get('h1').should('be.visible');
-    cy.get('h1').should('contain.text', 'Dashboard');
+    // The framework's finding is the page heading (U5, AC4.1.1): it names
+    // the party with the most seats, or falls back to the view title
+    // ("Seats in the Riksdag") when the stubbed data has no seat column.
+    cy.get('[data-rm-dashboard="hub"] h1', { timeout: 20000 }).should('be.visible')
+      .invoke('text').should('match', /seats/i);
   });
   
   it('should have navigation menu', () => {
@@ -44,11 +47,12 @@ describe('Dashboard Page - Main English Version', () => {
   });
   
   it('should have CIA data visualization containers', () => {
-    // Dashboard page initially shows loading state, then dashboard-content
-    // We should wait for content to be visible or just check it exists in DOM
-    cy.get('#loading-state').should('exist');
-    
-    // Key sections should exist in the DOM (even if hidden initially)
+    // The framework section comes first and shows the loading state and
+    // any error itself (U5); the hub's own loading box is gone.
+    cy.get('main [data-rm-dashboard="hub"]').should('exist');
+    cy.get('#dashboard-content').should('be.visible');
+
+    // Key sections should exist in the DOM
     cy.get('#key-metrics').should('exist');
     cy.get('#party-performance').should('exist');
     cy.get('#election-forecast').should('exist');

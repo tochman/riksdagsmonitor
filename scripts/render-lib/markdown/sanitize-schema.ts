@@ -71,7 +71,7 @@ export const sanitizeSchema: typeof defaultSchema = {
     code: [...(defaultSchema.attributes?.code ?? []), ['className', /^language-/], ['className', 'mermaid']],
     a: [...(defaultSchema.attributes?.a ?? []), ['className', 'anchor', 'heading-anchor'], 'ariaHidden', 'tabIndex'],
     span: [...(defaultSchema.attributes?.span ?? []), ['className', 'icon', 'icon-link']],
-    div: [...(defaultSchema.attributes?.div ?? []), ['className', 'rm-table-wrap']],
+    div: [...(defaultSchema.attributes?.div ?? []), ['className', 'rm-table-wrap'], 'tabIndex'],
     abbr: [
       ...(defaultSchema.attributes?.abbr ?? []),
       ['className', 'rm-glossary-term'],

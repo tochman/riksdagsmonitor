@@ -268,13 +268,14 @@
   border-radius: var(--border-radius-sm);
 }
 
+/* Text mixed 30% towards the body text colour to keep 4.5:1 on the tint (U5). */
 .seats-change.positive {
-  color: var(--success-color);
+  color: color-mix(in srgb, var(--success-color) 70%, var(--text-color));
   background: rgba(0, 136, 56, 0.1);
 }
 
 .seats-change.negative {
-  color: var(--danger-color);
+  color: color-mix(in srgb, var(--danger-color) 70%, var(--text-color));
   background: rgba(220, 53, 69, 0.1);
 }
 
@@ -353,14 +354,15 @@
   margin-top: var(--spacing-sm);
 }
 
+/* Text mixed 30% towards the body text colour to keep 4.5:1 on the tint (U5). */
 .scenario-majority.yes {
   background: rgba(0, 136, 56, 0.2);
-  color: var(--success-color);
+  color: color-mix(in srgb, var(--success-color) 70%, var(--text-color));
 }
 
 .scenario-majority.no {
   background: rgba(220, 53, 69, 0.2);
-  color: var(--danger-color);
+  color: color-mix(in srgb, var(--danger-color) 70%, var(--text-color));
 }
 
 /* Rankings List */

@@ -41,6 +41,14 @@ import { buildChrome } from './chrome.js';
 import { buildBreadcrumbListLd, buildNewsArticleLd, buildSpeakableWebPageLd, BREADCRUMB_TITLE_MAX_LENGTH, BREADCRUMB_ELLIPSIS_OVERHEAD } from './jsonld.js';
 
 import { articleTypeIcon } from './article-type-i18n.js';
+import { relatedDashboardFor, renderRelatedDashboard } from './article-related.js';
+import {
+  ArticleVoteError,
+  renderVoteSection,
+  resolveArticleVotes,
+  voteIdsFromFrontMatter,
+  type VoteLookup,
+} from './article-votes.js';
 import { computeArticleHeadMetadata } from './article-head-metadata.js';
 import {
   readFirstHeading,
@@ -69,6 +77,7 @@ import { titleWindowForLanguage } from './aggregator/seo/serp-budgets.js';
  * import sites (notably `tests/render-lib-architecture.test.ts`).
  */
 export { parseFrontMatterDate, inferArticleType } from './article-head-metadata.js';
+export { relatedDashboardFor } from './article-related.js';
 import {
   renderReaderNavigation,
   renderAnalysisArtifactsReference,
@@ -141,6 +150,13 @@ export interface RenderArticleInput {
    * empty string disables that scrub.
    */
   readonly subfolderSlug?: string;
+  /**
+   * The CIA ballot export as a vote lookup (`loadBallotVotes`). Needed when
+   * the front matter names `votes:`; those votes render as "How each party
+   * voted" (U4, AC3.3.2). An article that names votes without this input,
+   * or names a vote the lookup lacks, fails naming the article and the id.
+   */
+  readonly ballotVotes?: VoteLookup;
 }
 
 function canonicalizeMarkdownHrefTarget(
@@ -541,6 +557,24 @@ export async function renderArticleHtml(input: RenderArticleInput): Promise<stri
     briefDerivedEntities: briefOverrides.entities,
   });
   const { rawTitle: title, date, articleTypeId, articleTypeLabel: localizedArticleTypeLabel, seo } = head;
+
+  // U4: votes named in the front matter, resolved against the ballot export
+  // (fails naming the article and the id), and the related dashboard.
+  const frontMatter = parsed.data as Record<string, unknown>;
+  const voteIds = voteIdsFromFrontMatter(frontMatter);
+  if (voteIds.length > 0 && !input.ballotVotes) {
+    throw new ArticleVoteError(`${input.canonicalPath} names votes but no ballot data was given to the renderer`);
+  }
+  const voteSectionHtml = renderVoteSection(
+    voteIds.length > 0 && input.ballotVotes ? resolveArticleVotes(voteIds, input.ballotVotes, input.canonicalPath) : [],
+    input.lang,
+    { headingId: 'rm-article-votes-title' },
+  );
+  const relatedHtml = renderRelatedDashboard(
+    relatedDashboardFor(input.subfolderSlug || articleTypeId, frontMatter),
+    input.lang,
+    input.canonicalPath,
+  );
   const publishedIso = `${date}T00:00:00Z`;
   const modifiedIso = new Date().toISOString();
   const articleType = { type: articleTypeId, label: localizedArticleTypeLabel };
@@ -651,6 +685,8 @@ ${readerNavigationHtml}${politicalContextHtml}${restHtml ? `
         <div class="rm-article-body rm-article-body-rest">
 ${restHtml}
         </div>` : ''}
+${voteSectionHtml}
+${relatedHtml}
 ${analysisArtifactsHtml}${methodsReferenceHtml}${methodologyFooterHtml}`;
 
   // With a TOC, lay out a two-column grid (sticky sidebar TOC + content).
@@ -668,13 +704,14 @@ ${contentHtml}
 ${chrome.headerHtml}
       <article class="rm-article rm-article-type-${escapeHtml(articleType.type)}${tocHtml ? ' rm-article--with-toc' : ''}" data-article-type="${escapeHtml(articleType.type)}" lang="${LANGUAGE_META[input.lang].hreflang}">
         <header class="rm-article-header">
-          <p class="rm-article-eyebrow"><span class="rm-icon" aria-hidden="true">${articleTypeIcon(articleType.type)}</span> ${escapeHtml(localizedArticleTypeLabel)}</p>
           <h1>${escapeHtml(title)}</h1>
-          <p class="rm-article-dek">${escapeHtml(seo.description)}</p>
           <p class="rm-article-meta">
             <time datetime="${publishedIso}"><span class="rm-icon" aria-hidden="true">📅</span> ${escapeHtml(date)}</time>
             · <span class="rm-article-lang">${LANGUAGE_META[input.lang].flag} ${LANGUAGE_META[input.lang].nativeName}</span>
           </p>
+          <p class="rm-article-eyebrow"><span class="rm-icon" aria-hidden="true">${articleTypeIcon(articleType.type)}</span> ${escapeHtml(localizedArticleTypeLabel)}</p>
+          <p class="rm-article-language-note" data-rm-article-language-note="${input.lang}" role="note" hidden></p>
+          <p class="rm-article-dek">${escapeHtml(seo.description)}</p>
           <ul class="rm-article-trust-badges" aria-label="${escapeHtml(LANGUAGE_META[input.lang].translations.articleTrustAriaLabel)}">
             <li><span class="rm-icon" aria-hidden="true">🏛️</span> ${escapeHtml(LANGUAGE_META[input.lang].translations.articleTrustPublicSources)}</li>
             <li><span class="rm-icon" aria-hidden="true">🤖</span> ${escapeHtml(LANGUAGE_META[input.lang].translations.articleTrustAiFirst)}</li>

@@ -8,9 +8,12 @@ on:
     paths:
       - 'src/browser/**'
       - 'dashboard/**'
+      - 'dashboards/**'
+      - 'politician-dashboard.html'
       - 'cypress/e2e/dashboard-page.cy.js'
       - 'cypress/e2e/dashboards.cy.js'
       - 'cypress/e2e/politician-dashboard.cy.js'
+      - 'cypress/e2e/dashboard-framework.cy.js'
       - '.github/workflows/test-dashboard.yml'
   pull_request:
     branches:
@@ -19,9 +22,12 @@ on:
     paths:
       - 'src/browser/**'
       - 'dashboard/**'
+      - 'dashboards/**'
+      - 'politician-dashboard.html'
       - 'cypress/e2e/dashboard-page.cy.js'
       - 'cypress/e2e/dashboards.cy.js'
       - 'cypress/e2e/politician-dashboard.cy.js'
+      - 'cypress/e2e/dashboard-framework.cy.js'
   workflow_dispatch:
 
 permissions:
@@ -134,7 +140,7 @@ jobs:
           wait-on: 'http://localhost:4173'
           wait-on-timeout: 30
           browser: chrome
-          spec: 'cypress/e2e/dashboard-page.cy.js,cypress/e2e/dashboards.cy.js,cypress/e2e/politician-dashboard.cy.js'
+          spec: 'cypress/e2e/dashboard-page.cy.js,cypress/e2e/dashboards.cy.js,cypress/e2e/politician-dashboard.cy.js,cypress/e2e/dashboard-framework.cy.js'
           config: video=false
           quiet: true
           # Skip the action's bundled `npm install` — we already ran

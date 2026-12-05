@@ -13,15 +13,15 @@
 /** Filter dispatcher (incl. sort switch) + URL-param restorer. */
 export const SEARCH = `
     function filterArticles() {
-      const typeFilter = document.getElementById('filter-type').value;
+      const kinds = selectedKinds();
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
 
       let filtered = [...articles];
 
-      if (typeFilter !== 'all') {
-        filtered = filtered.filter(article => article.type === typeFilter);
+      if (kinds.length > 0) {
+        filtered = filtered.filter(article => kinds.indexOf(article.type) !== -1);
       }
 
       if (topicFilter !== 'all') {
@@ -66,7 +66,10 @@ export const SEARCH = `
         }
       }
 
-      if (params.has('type')) safeSetSelect('filter-type', params.get('type'));
+      if (params.has('type')) {
+        const wanted = String(params.get('type')).split(',');
+        kindBoxes().forEach(function (box) { box.checked = wanted.indexOf(box.value) !== -1; });
+      }
       if (params.has('topic')) safeSetSelect('filter-topic', params.get('topic'));
       if (params.has('sort')) safeSetSelect('filter-sort', params.get('sort'));
       const searchInput = document.getElementById('search-input');
@@ -80,7 +83,7 @@ export const SEARCH = `
       }
     }
 
-    document.getElementById('filter-type').addEventListener('change', filterArticles);
+    document.getElementById('filter-kinds').addEventListener('change', filterArticles);
     document.getElementById('filter-topic').addEventListener('change', filterArticles);
     document.getElementById('filter-sort').addEventListener('change', filterArticles);
     document.getElementById('load-more-btn').addEventListener('click', loadMore);
@@ -94,5 +97,6 @@ export const SEARCH = `
     });
 
     readURLParams();
+    updateKindCounts();
     filterArticles();
 `;

@@ -116,6 +116,9 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       });
       
       it('should have dashboard heading', () => {
+        // The page's h1 is the framework finding (U5, AC4.1.1); the old
+        // dashboard heading is now "More charts" above the other charts.
+        cy.get(`main [data-rm-dashboard="${dashboard.slug}"] h1`).should('be.visible');
         cy.get(`#${dashboard.id} h2, #${dashboard.id} h3`).first().should('be.visible');
       });
       
@@ -228,12 +231,15 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       expect(slugs).to.have.length(9);
     });
 
-    it('home page hub should link to every dashboard slug', () => {
+    it('home page links the dashboard hub, and the hub links every dashboard slug', () => {
+      // The homepage redesign (U4) replaced its list of dashboards with one
+      // link to the hub; the hub's list now names every dashboard (U5).
       cy.visit('/');
-      cy.get('#political-intelligence-dashboards').should('exist');
+      cy.get('main a[href$="dashboard/index.html"], main a[href$="dashboard/"]').should('exist');
+      cy.visit('/dashboard/index.html');
       dashboards.forEach(dashboard => {
         cy.get(
-          `#political-intelligence-dashboards a[href$="dashboards/${dashboard.slug}.html"]`,
+          `#rm-specialised-dashboards a[href$="dashboards/${dashboard.slug}.html"]`,
         ).should('exist');
       });
     });

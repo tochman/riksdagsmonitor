@@ -653,6 +653,26 @@ sequenceDiagram
 - Apply responsive CSS styling
 - Handle user interactions (clicks, navigation)
 
+#### Dashboard framework and views
+
+Every dashboard page opens with the same framework section, in a fixed
+order: the finding as the page's only `h1`, the period control, the key
+figures with the change on the previous period, the main chart with "What
+this shows" beside it, a table of every value, and a link to download the
+CSV it uses. The page's older charts follow under "More charts".
+
+| Part | Where | What it does |
+|---|---|---|
+| Framework | `src/browser/dashboard-framework/` | `render.ts` draws a view into a `[data-rm-dashboard]` section; `mount.ts` finds that section and, through `mountWithCharts`, starts it before a dashboard's other charts; `periods.ts` holds the year, session and term options and the `?period=` parameter; `chart.ts` turns a view's chart into Chart.js with a dash pattern and point style per series and value labels; `load.ts` reads the CSVs (local first, then the CIA repository); `values-table.ts` puts a "Show the values" table after every other chart: a Chart.js plugin registered in `shared/register-globals.ts`, and `d3ValuesTable` for D3 charts. |
+| Views | `src/browser/dashboard-views/` | A view names its CSVs and turns their rows into the finding, figures, chart and table for a period, using the U3 analytics in `src/browser/shared/analytics/`. The four new views (votes with the government, closest votes, attendance, committee workload) have their own pages; `existing/` holds the views of the hub, the nine dashboards and the politician dashboard. |
+| Styles | `styles/foundation/dashboard.css` | Design tokens and logical properties only; the explainer stacks under the chart below 600 px and tables scroll in their own box. |
+
+A view whose data cannot support an honest finding says less rather than
+more: with one ministry in the data, the ministers view states that
+ministry's output instead of calling it the busiest. Texts live in the
+`dashboardFramework.*` and `dashboardViews.*` keys of the 14 locale files
+(see `TRANSLATION_GUIDE.md`).
+
 ### Layer 2: 📊 Data Layer
 
 **Purpose:** Data storage and retrieval
@@ -770,6 +790,16 @@ sequenceDiagram
 - JavaScript libraries hosted locally on CloudFront/S3
 - Client-side CSV parsing with Papa Parse
 - No dynamic backend dependencies
+
+**Public-page generators in `prebuild` (since December 2026):** three generators run after `generate-political-intelligence` and before `generate-rss`, in this order:
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| 1 | `scripts/generate-content-pages.ts` (`scripts/generate-content-pages/`) | `cia-data/` (every CSV, titles from `data-manifest.json`) | `privacy.html`, `privacy_sv.html`, `open-data/index.html` |
+| 2 | `scripts/generate-learn.ts` (`scripts/generate-learn/`) | `content/learn/{en,sv}.json`, the CIA ballot export | `learn/index.html` and ten lesson pages |
+| 3 | `scripts/generate-homepage.ts` (`scripts/generate-homepage/`) | the CIA party summary (seats), the ballot export (term label), `news/` (the "This week" lists) | the `<main>` of `index.html`, between the `rm-home:start` and `rm-home:end` markers |
+
+Each generator exits 1 with the reason when an input is missing, a lesson names an unknown vote or a vote outside the term, or the homepage markers are gone, so the build stops instead of shipping a half-written page. The homepage hemicycle is an inline SVG that needs no script. In the browser, `src/browser/home/` shows the English or Swedish "This week" list and runs the search box, which fetches `/data/search-index.json` (copied into `dist/data/` by `postbuild`) on first use. `src/browser/news/article-language.ts` shows a note when an article's language differs from the interface language. `render-articles.ts` resolves an article's optional `votes:` front matter against the ballot export to render "How each party voted", and `bake-stats-html.ts` now bakes the stat placeholders of `dist/dashboards/*.html` because the generated homepage has none.
 
 ### 📊 Data Pipeline Pattern
 
