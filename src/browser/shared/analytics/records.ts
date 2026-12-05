@@ -1,5 +1,8 @@
 /**
  * @module Shared/Analytics/Records
+ * @description Typed records for the CIA exports the analytics use, and their row parsers. Each parser
+ * takes rows from the existing `parseCSV`, maps valid rows to records, and skips malformed rows with a
+ * counted reason instead of throwing. Also the government-party lookup for a date.
  */
 import { toIsoDate } from './periods.js';
 
@@ -109,13 +112,29 @@ function num(row: CsvRow, key: string): number | null {
   return null;
 }
 
-type RowResult<T> = T | SkipReason;
+/**
+ * A Riksdag person id (intressent_id). Every id in the CIA exports starts with a single `0`, which
+ * `parseCSV`'s dynamic typing drops when it turns the id into a number; this puts it back, so ids join
+ * across files and link to the Riksdag's own pages. Ids vary in length, so padding would be wrong.
+ */
+function personIdText(row: CsvRow, key: string): string {
+  const value = row[key];
+  if (typeof value === 'number') return Number.isSafeInteger(value) && value > 0 ? `0${value}` : '';
+  return text(row, key);
+}
 
-function parseRows<T>(rows: readonly CsvRow[], mapRow: (row: CsvRow) => RowResult<T>): ParseResult<T> {
+/** A mapped record, or the reason its row was skipped. Records are always objects. */
+type RowResult<T extends object> = T | SkipReason;
+
+function isSkipped<T extends object>(mapped: RowResult<T>): mapped is SkipReason {
+  return typeof mapped === 'string';
+}
+
+function parseRows<T extends object>(rows: readonly CsvRow[], mapRow: (row: CsvRow) => RowResult<T>): ParseResult<T> {
   const result: ParseResult<T> = { records: [], skipped: 0, reasons: {} };
   for (const row of rows) {
     const mapped = mapRow(row);
-    if (typeof mapped === 'string') {
+    if (isSkipped(mapped)) {
       result.skipped++;
       result.reasons[mapped] = (result.reasons[mapped] ?? 0) + 1;
     } else {
@@ -165,6 +184,23 @@ export function parseBallotPartyRows(rows: readonly CsvRow[]): ParseResult<Ballo
   });
 }
 
+/**
+ * The party rows of each vote, keyed by vote id, then by party. A row repeated for the same party and
+ * vote is kept once (the first), so duplicated export rows never count twice.
+ */
+export function groupPartyRowsByVote(rows: readonly BallotPartyRecord[]): Map<string, Map<string, BallotPartyRecord>> {
+  const votes = new Map<string, Map<string, BallotPartyRecord>>();
+  for (const row of rows) {
+    let parties = votes.get(row.voteId);
+    if (!parties) {
+      parties = new Map();
+      votes.set(row.voteId, parties);
+    }
+    if (!parties.has(row.party)) parties.set(row.party, row);
+  }
+  return votes;
+}
+
 export function parseGovernmentRoles(rows: readonly CsvRow[]): ParseResult<GovernmentRole> {
   return parseRows(rows, (row): RowResult<GovernmentRole> => {
     const party = text(row, 'party');
@@ -174,15 +210,23 @@ export function parseGovernmentRoles(rows: readonly CsvRow[]): ParseResult<Gover
     const rawTo = text(row, 'to_date');
     const toDate = rawTo ? toIsoDate(rawTo) : null;
     if (!fromDate || (rawTo && !toDate)) return 'invalid-date';
-    return { personId: text(row, 'person_id'), party, roleCode, fromDate, toDate };
+    return { personId: personIdText(row, 'person_id'), party, roleCode, fromDate, toDate };
   });
 }
 
+/**
+ * Minister titles in the CIA export: `Statsminister`, `Vice statsminister` and the many named ministers
+ * (`Finansminister`, `Minister för civilt försvar`, and a title truncated to `…ministe`). Matches none of
+ * the non-minister roles such as `Statssekreterare`.
+ */
+const MINISTER_TITLE = /minist/i;
+
 /** True for a role that makes its holder a member of the government. */
 export function isMinisterRole(roleCode: string): boolean {
-  return roleCode === 'Statsråd' || /minist/i.test(roleCode);
+  return roleCode === 'Statsråd' || MINISTER_TITLE.test(roleCode);
 }
 
+/** The parties holding at least one minister role on the date (both role ends inclusive). */
 export function governmentPartiesOn(roles: readonly GovernmentRole[], isoDate: string): Set<string> {
   const parties = new Set<string>();
   for (const role of roles) {
@@ -196,7 +240,7 @@ export function governmentPartiesOn(roles: readonly GovernmentRole[], isoDate: s
 
 export function parseMemberBehaviour(rows: readonly CsvRow[]): ParseResult<MemberBehaviour> {
   return parseRows(rows, (row): RowResult<MemberBehaviour> => {
-    const personId = text(row, 'person_id');
+    const personId = personIdText(row, 'person_id');
     if (!personId) return 'missing-id';
     const periodStart = toIsoDate(text(row, 'period_start'));
     const periodEnd = toIsoDate(text(row, 'period_end'));
@@ -239,7 +283,7 @@ export function parseCommitteeDecisions(rows: readonly CsvRow[]): ParseResult<Co
 
 export function parsePoliticians(rows: readonly CsvRow[]): ParseResult<Politician> {
   return parseRows(rows, (row): RowResult<Politician> => {
-    const personId = text(row, 'person_id');
+    const personId = personIdText(row, 'person_id');
     if (!personId) return 'missing-id';
     const firstName = text(row, 'first_name');
     const lastName = text(row, 'last_name');

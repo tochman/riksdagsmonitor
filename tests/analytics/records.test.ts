@@ -67,7 +67,7 @@ describe('parseGovernmentRoles and governmentPartiesOn', () => {
     expect(skipped).toBe(1);
     expect(reasons).toEqual({ 'invalid-date': 1 });
     expect(roles.find(r => r.party === 'M')).toEqual({
-      personId: '100000000013',
+      personId: '0100000000013',
       party: 'M',
       roleCode: 'Statsminister',
       fromDate: '2022-10-18',
@@ -94,7 +94,7 @@ describe('parseMemberBehaviour', () => {
     expect(result.records).toHaveLength(3);
     expect(result.reasons).toEqual({ 'invalid-date': 1 });
     expect(result.records[1]).toEqual({
-      personId: '100000000001',
+      personId: '0100000000001',
       periodStart: '2026-06-01',
       periodEnd: '2026-06-30',
       totalBallots: 93,
@@ -140,7 +140,7 @@ describe('parsePoliticians', () => {
     expect(result.records).toHaveLength(4);
     expect(result.reasons).toEqual({ 'missing-id': 1 });
     expect(result.records[1]).toEqual({
-      personId: '100000000002',
+      personId: '0100000000002',
       firstName: 'Bo',
       lastName: 'Ågren',
       party: 'M',
@@ -148,5 +148,13 @@ describe('parsePoliticians', () => {
       lastAssignmentDate: '2026-09-28',
     });
     expect(result.records[2].active).toBe(false);
+  });
+
+  it('restores the leading zero that dynamic CSV typing drops from a Riksdag person id', () => {
+    const { records } = parsePoliticians([
+      { person_id: 440673458216, first_name: 'A', last_name: 'B', party: 'C', active: 't' },
+      { person_id: '0698463786600', first_name: 'D', last_name: 'E', party: 'S', active: 'f' },
+    ]);
+    expect(records.map(r => r.personId)).toEqual(['0440673458216', '0698463786600']);
   });
 });

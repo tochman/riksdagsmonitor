@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-parliament-analytics",
+  "upstream_ids": ["AC2.4.1", "AC2.4.2", "AC2.4.3", "AC5.1.1", "AC5.1.2", "AC5.2.1", "AC5.2.2", "AC5.3.1", "AC5.3.2", "AC5.4.1", "AC5.4.2", "AC8.11.1", "AC8.11.2", "AC8.11.3", "AC8.11.4"],
+  "coverage": [
+    { "id": "AC2.4.1", "status": "Deferred", "target": "The search box on every page is built in u4 (code-generation-plan.md: AC2.4.1 is page-level, the search box belongs to U4)" },
+    { "id": "AC2.4.2", "status": "OK", "target": "src/browser/shared/analytics/search.ts" },
+    { "id": "AC2.4.3", "status": "OK", "target": "src/browser/shared/analytics/search.ts" },
+    { "id": "AC5.1.1", "status": "OK", "target": "src/browser/shared/analytics/alignment.ts" },
+    { "id": "AC5.1.2", "status": "OK", "target": "src/browser/shared/analytics/alignment.ts" },
+    { "id": "AC5.2.1", "status": "OK", "target": "src/browser/shared/analytics/close-votes.ts" },
+    { "id": "AC5.2.2", "status": "OK", "target": "src/browser/shared/analytics/close-votes.ts" },
+    { "id": "AC5.3.1", "status": "OK", "target": "src/browser/shared/analytics/attendance.ts" },
+    { "id": "AC5.3.2", "status": "OK", "target": "src/browser/shared/analytics/attendance.ts" },
+    { "id": "AC5.4.1", "status": "OK", "target": "src/browser/shared/analytics/workload.ts" },
+    { "id": "AC5.4.2", "status": "Deferred", "target": "The workload view is built in u5 (code-generation-plan.md: AC5.4.2 is page-level and checked in U5)" },
+    { "id": "AC8.11.1", "status": "Deferred", "target": "The members-area forecast view is built in u8 (code-generation-plan.md: AC8.11.1 is page-level and checked in U8)" },
+    { "id": "AC8.11.2", "status": "OK", "target": "src/browser/shared/analytics/forecast.ts" },
+    { "id": "AC8.11.3", "status": "OK", "target": "src/browser/shared/analytics/forecast.ts" },
+    { "id": "AC8.11.4", "status": "OK", "target": "src/browser/shared/analytics/forecast.ts" }
+  ]
+}

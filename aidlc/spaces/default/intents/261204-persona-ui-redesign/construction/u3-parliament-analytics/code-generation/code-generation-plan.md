@@ -69,16 +69,16 @@ Changed (named here because the work can't be built without them):
 
   Record the failing output. (US5.1–US5.4, US8.11)
 - [x] **Step 4** Data model, Green.
-- [ ] **Step 5** Data model, Refactor while green.
-- [ ] **Step 6** Data access, Red: `build-search-index.test.ts`, with a temporary directory holding fixture CSV files.
+- [x] **Step 5** Data model, Refactor while green.
+- [x] **Step 6** Data access, Red: `build-search-index.test.ts`, with a temporary directory holding fixture CSV files.
   - The step reads the sources and writes the index file with the expected entry count and shape.
   - A missing source file or zero valid rows exits non-zero with the file named, and writes no file.
   - Entries before the index start date are left out.
 
   Record the failing output. (US2.4)
-- [ ] **Step 7** Data access, Green.
-- [ ] **Step 8** Data access, Refactor while green.
-- [ ] **Step 9** Business logic, Red, each against fixtures with precomputed expected values:
+- [x] **Step 7** Data access, Green.
+- [x] **Step 8** Data access, Refactor while green.
+- [x] **Step 9** Business logic, Red, each against fixtures with precomputed expected values:
   - `alignment.test.ts`: shares per party, per session and per term match the fixture (AC5.1.2); a party absent from a ballot is left out of that ballot; with no government data for a date, that ballot is skipped and counted.
   - `close-votes.test.ts`: smallest margin first; ties broken by date, newest first; yes, no, margin, title and report present (AC5.2.1); duplicate party rows of one ballot count once.
   - `attendance.test.ts`: party percentages weighted by votes; a member with no row or zero ballots returns `null`, not 0 (AC5.3.2).
@@ -86,9 +86,9 @@ Changed (named here because the work can't be built without them):
   - `forecast.test.ts`: expected weeks match the fixture (AC8.11.3); fewer than five reported matters gives too little data (AC8.11.4); the basis is returned (AC8.11.2); an even count uses the mean of the two middle values; matters reported before the term are ignored.
 
   Record the failing output.
-- [ ] **Step 10** Business logic, Green.
-- [ ] **Step 11** Business logic, Refactor while green: shared grouping helpers and no duplicated period logic.
-- [ ] **Step 12** API, Red, `search.test.ts` and the public surface:
+- [x] **Step 10** Business logic, Green.
+- [x] **Step 11** Business logic, Refactor while green: shared grouping helpers and no duplicated period logic.
+- [x] **Step 12** API, Red, `search.test.ts` and the public surface:
   - Search by a member's name returns that member's entry, by a vote title that vote, and by a document number (`FiU23`, `2024/25:FiU23`) that document (AC2.4.2).
   - Matching is case-insensitive and keeps å, ä and ö.
   - Multi-word queries need every word.
@@ -98,11 +98,11 @@ Changed (named here because the work can't be built without them):
   - `index.ts` exports every figure and the matcher.
 
   Record the failing output.
-- [ ] **Step 13** API, Green.
-- [ ] **Step 14** API, Refactor while green.
-- [ ] **Step 15** Frontend behaviour: none in this unit. U4 builds the search box and U5 the views.
-- [ ] **Step 16** Environment and build configuration: run `npx tsx scripts/build-search-index.ts` against the real `cia-data/` and record the entry counts and file size; run `npx tsc -p tsconfig.browser.json --noEmit`, `npx tsc -p tsconfig.scripts.json --noEmit` and `npx eslint src/browser/shared/analytics scripts/build-search-index.ts tests/analytics`.
-- [ ] **Step 17** Documentation and traceability: `@module` headers on every new module, plus `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 13** API, Green.
+- [x] **Step 14** API, Refactor while green.
+- [x] **Step 15** Frontend behaviour: none in this unit. U4 builds the search box and U5 the views.
+- [x] **Step 16** Environment and build configuration: run `npx tsx scripts/build-search-index.ts` against the real `cia-data/` and record the entry counts and file size; run `npx tsc -p tsconfig.browser.json --noEmit`, `npx tsc -p tsconfig.scripts.json --noEmit` and `npx eslint src/browser/shared/analytics scripts/build-search-index.ts tests/analytics`.
+- [x] **Step 17** Documentation and traceability: `@module` headers on every new module, plus `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story traceability
 

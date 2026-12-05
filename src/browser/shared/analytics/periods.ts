@@ -1,5 +1,7 @@
 /**
  * @module Shared/Analytics/Periods
+ * @description Dates and periods for the analytics: ISO dates, terms (from the dates the new Riksdag
+ * met), sessions, ISO weeks, and the shared helpers that group figures by period and party.
  */
 
 /** A parliamentary term (mandatperiod), from the day the new Riksdag meets. */
@@ -31,6 +33,9 @@ export interface IsoWeek {
   /** For example `2025-W01`. */
   label: string;
 }
+
+/** In a year without an election, the Riksdag session (riksmöte) changes on this month and day. */
+const SESSION_START_MONTH_DAY = '09-01';
 
 const MS_PER_DAY = 86_400_000;
 const ISO_DATE_PREFIX = /^(\d{4})-(\d{2})-(\d{2})/;
@@ -76,12 +81,40 @@ export function termFor(isoDate: string): Term | null {
   };
 }
 
+/**
+ * The session (`rm`, for example `2024/25`) a date falls in. In an election year the session changes
+ * when the new Riksdag meets; in other years on 1 September.
+ */
 export function sessionFor(isoDate: string): string {
   const year = Number(isoDate.slice(0, 4));
   const electionStart = TERM_STARTS.find(start => start.startsWith(`${year}-`));
-  const boundary = electionStart ?? `${year}-09-01`;
+  const boundary = electionStart ?? `${year}-${SESSION_START_MONTH_DAY}`;
   const startYear = isoDate >= boundary ? year : year - 1;
   return `${startYear}/${String((startYear + 1) % 100).padStart(2, '0')}`;
+}
+
+/** How figures are grouped over time. */
+export type PeriodKind = 'session' | 'term';
+
+/**
+ * The period id a vote falls in: its session (`2024/25`, taken from the row's own `rm` when it has one)
+ * or its term (`2022–2026`, empty before the first known term).
+ */
+export function periodOfVote(vote: { voteDate: string; rm: string }, by: PeriodKind): string {
+  if (by === 'term') return termFor(vote.voteDate)?.id ?? '';
+  return vote.rm || sessionFor(vote.voteDate);
+}
+
+/** Sort order for per-party figures: period, then party, both ascending. */
+export function byPeriodThenParty(a: { period: string; party: string }, b: { period: string; party: string }): number {
+  if (a.period !== b.period) return a.period < b.period ? -1 : 1;
+  if (a.party !== b.party) return a.party < b.party ? -1 : 1;
+  return 0;
+}
+
+/** A Map key built from several parts, which cannot collide however the parts are spelled. */
+export function groupKey(...parts: readonly (string | number)[]): string {
+  return parts.join('\u0000');
 }
 
 export function isoWeek(isoDate: string): IsoWeek {

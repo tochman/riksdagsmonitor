@@ -1,0 +1,13 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-parliament-analytics",
+  "version": 1,
+  "writes": [
+    { "path": "src/browser/shared/analytics/" },
+    { "path": "scripts/build-search-index.ts" },
+    { "path": "tests/analytics/" },
+    { "path": "tests/fixtures/analytics/" },
+    { "path": "package.json" },
+    { "path": ".gitignore" }
+  ]
+}
