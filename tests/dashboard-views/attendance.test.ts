@@ -16,17 +16,19 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { attendanceView, lookUpMember } from '../../src/browser/dashboard-views/attendance.js';
 import type { ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { attendanceSummary } from '../../src/browser/dashboard-views/summaries.js';
-import { ballotFixture, echoText, emptyTables, fixtureTables, summaryRows } from '../dashboard-framework/helpers.js';
+import { attendanceMembersSummary, attendanceSummary } from '../../src/browser/dashboard-views/summaries.js';
+import { parsePoliticians } from '../../src/browser/shared/analytics/records.js';
+import { ballotFixture, echoText, emptyTables, fixtureRows, fixtureTables, summaryRows } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
-// The party figures come from the summary the prebuild writes (Step 17a),
-// here built from U3's fixture, so the expected values below are unchanged.
+// The party figures (Step 17a) and the member list (Step 17b) come from the
+// summaries the prebuild writes, here built from U3's fixtures, so the
+// expected values below are unchanged.
 const tables = {
   summary: summaryRows(attendanceSummary(ballotFixture().rows)),
+  members: summaryRows(attendanceMembersSummary(parsePoliticians(fixtureRows('analytics', 'politicians.csv')).records)),
   ...fixtureTables({
     behaviour: ['dashboard-views', 'attendance-behaviour.csv'],
-    members: ['analytics', 'politicians.csv'],
   }),
 };
 const data = attendanceView.prepare!(tables);
@@ -103,5 +105,11 @@ describe('attendanceView', () => {
     expect(Object.values(attendanceView.sources).map((s) => s.path))
       .not.toContain('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
     expect(attendanceView.fullSource?.path).toBe('/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv');
+  });
+
+  it('reads the member list from its small summary, not the 60-column member export (Step 17b)', () => {
+    const paths = Object.values(attendanceView.sources).map((s) => s.path);
+    expect(paths).toContain('/cia-data/summaries/attendance-members.csv');
+    expect(paths).not.toContain('/cia-data/view_riksdagen_politician_sample.csv');
   });
 });

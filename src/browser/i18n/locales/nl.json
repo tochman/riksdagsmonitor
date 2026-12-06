@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Stemmen met de regering",
       "pageTitle": "Stemmen met de regering | Riksdagsmonitor",
+      "lead": "Hoe vaak elke partij hetzelfde stemt als de regering.",
       "finding": "{{period}}: {{party}} stemde in {{share}} van de stemmingen met de regering",
       "explainer": "Het aandeel stemmingen waarin elke partij hetzelfde stemde als de regeringspartijen. Getelde stemmingen: {{votes}}. Bij weinig stemmingen kan één stemming een aandeel sterk veranderen."
     },
     "closeVotes": {
       "title": "Spannendste stemmingen",
       "pageTitle": "Spannendste stemmingen | Riksdagsmonitor",
+      "lead": "De stemmingen in de Riksdag met het kleinste verschil tussen voor en tegen.",
       "finding": "{{period}}: de spannendste stemming ging over {{matter}}, met een verschil van {{margin}}",
       "narrow": "Verschil van {{margin}} of minder",
       "explainer": "Het verschil tussen voor en tegen in de vergadering bij elke stemming, kleinste eerst. Stemmingen in de periode: {{votes}}. Elk onderwerp linkt naar het artikel erover of naar de stemming op data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Aanwezigheid",
       "pageTitle": "Aanwezigheid | Riksdagsmonitor",
+      "lead": "Hoe vaak de leden van elke partij aanwezig waren bij stemmingen in de Riksdag.",
       "finding": "{{period}}: {{party}} had de beste aanwezigheid, aanwezig bij {{share}} van de stemmingen",
       "explainer": "Het aandeel van de stemmen van elke partij waarbij haar leden aanwezig waren. Getelde stemmingen: {{votes}}. Zoek hieronder een lid op.",
       "lookupLabel": "Een lid opzoeken",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Werklast van de commissies",
       "pageTitle": "Werklast van de commissies | Riksdagsmonitor",
+      "lead": "De zaken die elke commissie van de Riksdag ontving en de verslagen die ze uitbracht.",
       "finding": "{{period}}: {{committee}} ontving de meeste zaken ({{count}})",
       "explainer": "De zaken die elke commissie ontving en de verslagen die ze in het jaar uitbracht. Ontvangen zaken: {{received}}. Uitgebrachte verslagen: {{reported}}."
     }

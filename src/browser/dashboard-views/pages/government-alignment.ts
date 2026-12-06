@@ -7,10 +7,11 @@
  * @license Apache-2.0
  */
 
+import type { FrameworkViewInitOptions } from '../../dashboard-framework/lazy-view.js';
 import { mountDashboard } from '../../dashboard-framework/mount.js';
 import { governmentAlignmentView } from '../government-alignment.js';
 
-/** Draw the "Votes with the government" view. */
-export async function init(): Promise<void> {
-  await mountDashboard(governmentAlignmentView);
+/** Draw the "Votes with the government" view; the chart waits for `options.chartReady` (Step 17b). */
+export async function init(options: FrameworkViewInitOptions = {}): Promise<void> {
+  await mountDashboard(governmentAlignmentView, options);
 }

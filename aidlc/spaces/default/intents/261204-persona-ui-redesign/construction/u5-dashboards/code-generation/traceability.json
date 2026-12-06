@@ -18,7 +18,7 @@
     { "id": "AC5.3.2", "status": "OK", "target": "src/browser/dashboard-views/attendance.ts" },
     { "id": "AC5.4.1", "status": "OK", "target": "src/browser/dashboard-views/committee-workload.ts" },
     { "id": "AC5.4.2", "status": "OK", "target": "cypress/e2e/dashboard-framework.cy.js" },
-    { "id": "AC1.7.1", "status": "Deferred", "target": "Met on votes with the government (90) and parties (94) through scripts/build-dashboard-summaries/build.ts; closest votes (89), attendance (83) and the hub (74) are carried forward at the person's request (code-summary.md: Open points)" },
+    { "id": "AC1.7.1", "status": "OK", "target": "scripts/build-dashboard-summaries/build.ts, src/browser/cia/hub-loader.ts, src/browser/dashboard-framework/lazy-view.ts, src/browser/dashboard-framework/render.ts (static lead kept under the heading), dashboards/{government-alignment,close-votes,attendance,committee-workload}.html (static lead line): after Step 17b Lighthouse mobile gives parties 93, votes with the government 92 and committee workload 94; after round 3 (three runs each) attendance 95-96, closest votes 94-95 and the hub 90-93 (code-summary.md: Step 17b)" },
     { "id": "AC1.7.2", "status": "OK", "target": "styles/foundation/dashboard.css" },
     { "id": "AC1.7.3", "status": "OK", "target": "styles/foundation/dashboard.css" }
   ]

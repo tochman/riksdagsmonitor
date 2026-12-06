@@ -7,10 +7,11 @@
  * @license Apache-2.0
  */
 
+import type { FrameworkViewInitOptions } from '../../dashboard-framework/lazy-view.js';
 import { mountDashboard } from '../../dashboard-framework/mount.js';
 import { closeVotesView } from '../close-votes.js';
 
-/** Draw the "Closest votes" view. */
-export async function init(): Promise<void> {
-  await mountDashboard(closeVotesView);
+/** Draw the "Closest votes" view; the chart waits for `options.chartReady` (Step 17b). */
+export async function init(options: FrameworkViewInitOptions = {}): Promise<void> {
+  await mountDashboard(closeVotesView, options);
 }

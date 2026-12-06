@@ -46,6 +46,13 @@ export interface RenderOptions {
   readonly onLoaded?: () => void;
   /** Series colours for the main chart; defaults to the theme palette. */
   readonly colours?: readonly string[];
+  /**
+   * Settles when Chart.js is ready (Step 17b). Until then the finding,
+   * figures and table are shown and the chart waits; when it rejects, the
+   * chart is left out and the table keeps every value. Without it the chart
+   * is drawn at once.
+   */
+  readonly chartReady?: Promise<unknown>;
 }
 
 /** The rendered dashboard. */
@@ -123,6 +130,54 @@ function renderFigures(figures: readonly ResolvedFigure[], context: ViewContext)
   return list;
 }
 
+/**
+ * The section's heading: the page's own static `h1` when it has one (Step 17b),
+ * otherwise a new one. The static heading paints with the page, before any
+ * data, and the finding is later written into that same element, so the
+ * browser never sees a second, later heading as the largest paint (NFR2).
+ * Its `data-i18n` key is dropped, so the page translator cannot write the
+ * title back over the finding; the framework translates its texts itself.
+ */
+function adoptHeading(container: HTMLElement, fallbackId: string, title: string): HTMLElement {
+  const existing = container.querySelector<HTMLElement>(':scope > h1');
+  const heading = existing ?? el('h1', { id: fallbackId }, title);
+  if (!heading.id) heading.id = fallbackId;
+  heading.setAttribute('data-rm-part', 'heading');
+  heading.setAttribute('data-testid', 'dashboard-finding');
+  heading.removeAttribute('data-i18n');
+  return heading;
+}
+
+/**
+ * The page's static lead sentence (`p[data-rm-part="lead"]`) that follows the
+ * heading, or `null` when the page has none. It paints with the page and
+ * keeps its `data-i18n` key, so the page translator translates it.
+ */
+function findLead(container: HTMLElement): HTMLElement | null {
+  return container.querySelector<HTMLElement>(':scope > p[data-rm-part="lead"]');
+}
+
+/**
+ * Make `heading` the section's first element, then the static `lead` when
+ * there is one, and `nodes` the rest, without taking the heading or the lead
+ * out of the page when they are already there.
+ */
+function replaceAfterHeading(
+  container: HTMLElement,
+  heading: HTMLElement,
+  lead: HTMLElement | null,
+  nodes: readonly Node[],
+): void {
+  if (heading.parentNode !== container) container.prepend(heading);
+  while (heading.previousSibling) heading.previousSibling.remove();
+  const last = lead && lead.parentNode === container ? lead : heading;
+  if (last === lead) {
+    while (heading.nextSibling && heading.nextSibling !== lead) heading.nextSibling.remove();
+  }
+  while (last.nextSibling) last.nextSibling.remove();
+  container.append(...nodes);
+}
+
 /** Draw the dashboard of `view` into `container`. */
 export async function renderDashboard<D>(
   view: DashboardView<D>,
@@ -146,13 +201,21 @@ export async function renderDashboard<D>(
   let loaded = false;
 
   container.classList.add('rm-dashboard');
-  container.setAttribute('aria-labelledby', `${id}-heading`);
-
-  const heading = el('h1', { id: `${id}-heading`, 'data-rm-part': 'heading', 'data-testid': 'dashboard-finding' }, title);
+  const heading = adoptHeading(container, `${id}-heading`, title);
+  container.setAttribute('aria-labelledby', heading.id);
+  const lead = findLead(container);
+  /** Show `nodes` under the heading and the static lead, which stay where they are. */
+  const showUnderHeading = (...nodes: Node[]): void => replaceAfterHeading(container, heading, lead, nodes);
   const status = el('p', { class: 'rm-dashboard-status', 'data-rm-part': 'status', 'aria-live': 'polite', role: 'status' });
   const body = el('div', { class: 'rm-dashboard-body' });
 
+  // Step 17b: until Chart.js is ready, the chart of the period shown waits
+  // for it. Each new draw (or clear) makes an earlier waiting draw stale.
+  let chartLibrary: Promise<unknown> | null = options.chartReady ?? null;
+  let drawToken = 0;
+
   const clearChart = (): void => {
+    drawToken++;
     chart?.destroy();
     chart = null;
   };
@@ -197,6 +260,23 @@ export async function renderDashboard<D>(
       console.warn('Dashboard chart not drawn:', error);
       figure.remove();
     }
+  };
+
+  /** Draw the main chart now, or once Chart.js is ready if the period is still shown then. */
+  const drawWhenReady = (figure: HTMLElement, canvas: HTMLCanvasElement, result: ViewResult): void => {
+    const token = ++drawToken;
+    const waiting = chartLibrary;
+    if (!waiting) {
+      drawMain(figure, canvas, result);
+      return;
+    }
+    void waiting
+      .catch((error: unknown) => console.warn('Chart.js could not be loaded:', error))
+      .then(() => {
+        // Settled either way: later periods draw at once (or fail at once, keeping the table).
+        if (chartLibrary === waiting) chartLibrary = null;
+        if (token === drawToken && canvas.isConnected) drawMain(figure, canvas, result);
+      });
   };
 
   const showPeriod = (): void => {
@@ -244,7 +324,7 @@ export async function renderDashboard<D>(
       result.extra(extra);
     }
     body.append(downloadLink());
-    drawMain(figure, canvas, result);
+    drawWhenReady(figure, canvas, result);
   };
 
   function setPeriod(next: string): void {
@@ -263,13 +343,13 @@ export async function renderDashboard<D>(
       retry.disabled = true;
       void start();
     });
-    container.replaceChildren(heading, status, retry);
+    showUnderHeading(status, retry);
   };
 
   async function start(): Promise<void> {
     container.setAttribute('aria-busy', 'true');
     status.textContent = text('dashboardFramework.loading');
-    container.replaceChildren(heading, status);
+    showUnderHeading(status);
     const outcome = await load(view.sources);
     container.removeAttribute('aria-busy');
     if (!outcome.ok) {
@@ -289,7 +369,7 @@ export async function renderDashboard<D>(
     periodId = choosePeriod(periods, readPeriodParam(location.search), view.defaultPeriod?.(periods));
     ok = true;
     loaded = true;
-    container.replaceChildren(heading, periodControl(), status, body);
+    showUnderHeading(periodControl(), status, body);
     showPeriod();
     options.onLoaded?.();
   }

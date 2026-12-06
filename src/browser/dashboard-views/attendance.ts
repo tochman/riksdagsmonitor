@@ -5,7 +5,9 @@
  * export, and a lookup for any member, from U3's `memberAttendance` over the
  * members' monthly voting records (AC5.3.1). The party figures come from
  * `cia-data/summaries/attendance.csv`, which the prebuild computes from the
- * export (Step 17a). A member with no recorded votes in the period is told
+ * export (Step 17a); the lookup's member list from
+ * `cia-data/summaries/attendance-members.csv`, the serving members with only
+ * the columns it reads (Step 17b). A member with no recorded votes in the period is told
  * so, never shown as 0% (AC5.3.2).
  *
  * @author Hack23 AB
@@ -137,7 +139,7 @@ function build(data: AttendanceData, periodId: string, context: ViewContext): Vi
 /** The "Attendance" view. */
 export const attendanceView: DashboardView<AttendanceData> = {
   id: ID,
-  sources: { summary: SUMMARY_SOURCES.attendance, behaviour: SOURCES.memberBehaviour, members: SOURCES.members },
+  sources: { summary: SUMMARY_SOURCES.attendance, behaviour: SOURCES.memberBehaviour, members: SUMMARY_SOURCES.attendanceMembers },
   fullSource: SOURCES.ballots,
   prepare: (tables) => ({
     rows: parseAttendanceSummary(tables.summary ?? []),

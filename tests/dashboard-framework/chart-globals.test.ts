@@ -42,6 +42,21 @@ describe('registerChartGlobals', () => {
   });
 });
 
+describe('registerPapaGlobal (Step 17b)', () => {
+  it('sets Papa only, so a framework view can read its CSVs before Chart.js arrives', async () => {
+    const { registerPapaGlobal } = await import('../../src/browser/shared/register-papa-global.js');
+    delete globals.Chart;
+    registerPapaGlobal();
+    expect(typeof (globals.Papa as { parse?: unknown } | undefined)?.parse).toBe('function');
+    expect(globals.Chart).toBeUndefined();
+  });
+
+  it('imports neither Chart.js nor d3', () => {
+    const source = readFileSync(resolve(process.cwd(), 'src/browser/shared/register-papa-global.ts'), 'utf8');
+    expect(source).not.toMatch(/from ['"](chart\.js[^'"]*|d3)['"]/);
+  });
+});
+
 describe('registerBrowserGlobals (legacy dashboards)', () => {
   it('still sets Chart, Papa and d3', async () => {
     const { registerBrowserGlobals } = await import('../../src/browser/shared/register-globals.js');

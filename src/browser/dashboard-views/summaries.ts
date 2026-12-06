@@ -9,6 +9,12 @@
  * parsers below. Because the builders call the same analytics the views used
  * to call in the browser, the figures are unchanged.
  *
+ * Step 17b (Build and Test loop-back 1) adds two more: *committee workload*
+ * reads `committee-workload.csv` (counts per committee and year) instead of
+ * the 11 MB committee-decisions export, and the *attendance* member lookup
+ * reads `attendance-members.csv` (serving members, five columns) instead of
+ * the 60-column member export.
+ *
  * The builders are pure and shared by the prebuild, the views' tests and the
  * summary tests; the browser bundle uses only the parsers.
  *
@@ -20,7 +26,15 @@ import { governmentAlignment } from '../shared/analytics/alignment.js';
 import { partyAttendance } from '../shared/analytics/attendance.js';
 import { closestVotes, type CloseVote } from '../shared/analytics/close-votes.js';
 import { periodOfVote, type PeriodKind } from '../shared/analytics/periods.js';
-import { groupPartyRowsByVote, type BallotPartyRecord, type GovernmentRole } from '../shared/analytics/records.js';
+import {
+  groupPartyRowsByVote,
+  type AnnualCommitteeDocuments,
+  type BallotPartyRecord,
+  type CommitteeDecision,
+  type GovernmentRole,
+  type Politician,
+} from '../shared/analytics/records.js';
+import { committeeWorkload, type CommitteeWorkload } from '../shared/analytics/workload.js';
 import { sessionRange } from '../dashboard-framework/periods.js';
 import type { CsvSource } from '../dashboard-framework/types.js';
 import type { CSVRow } from '../shared/types.js';
@@ -37,6 +51,8 @@ export const SUMMARY_FILES = {
   governmentAlignment: 'summaries/government-alignment.csv',
   closeVotes: 'summaries/close-votes.csv',
   attendance: 'summaries/attendance.csv',
+  attendanceMembers: 'summaries/attendance-members.csv',
+  committeeWorkload: 'summaries/committee-workload.csv',
 } as const;
 
 /**
@@ -47,6 +63,8 @@ export const SUMMARY_SOURCES = {
   governmentAlignment: { path: `/cia-data/${SUMMARY_FILES.governmentAlignment}` },
   closeVotes: { path: `/cia-data/${SUMMARY_FILES.closeVotes}` },
   attendance: { path: `/cia-data/${SUMMARY_FILES.attendance}` },
+  attendanceMembers: { path: `/cia-data/${SUMMARY_FILES.attendanceMembers}` },
+  committeeWorkload: { path: `/cia-data/${SUMMARY_FILES.committeeWorkload}` },
 } as const satisfies Record<string, CsvSource>;
 
 /** A summary as columns and rows, ready to write as CSV. */
@@ -153,6 +171,33 @@ export function attendanceSummary(rows: readonly BallotPartyRecord[]): SummaryTa
   return { columns: ['session', 'party', 'present_share', 'party_votes', 'session_votes'], rows: out };
 }
 
+/**
+ * Matters received and reports delivered per committee and year (Step 17b):
+ * U3's `committeeWorkload` over the yearly document counts and the 11 MB
+ * committee-decisions export, so the view reads a few hundred rows.
+ */
+export function workloadSummary(
+  documents: readonly AnnualCommitteeDocuments[],
+  decisions: readonly CommitteeDecision[],
+): SummaryTable {
+  return {
+    columns: ['year', 'committee', 'received', 'reported'],
+    rows: committeeWorkload(documents, decisions).map((row) => [row.year, row.committee, row.received, row.reported]),
+  };
+}
+
+/**
+ * The serving members, with only the columns the attendance member lookup
+ * reads (Step 17b), from the 60-column member export. The columns keep the
+ * export's names, so `parsePoliticians` reads the summary as it read the export.
+ */
+export function attendanceMembersSummary(politicians: readonly Politician[]): SummaryTable {
+  return {
+    columns: ['person_id', 'first_name', 'last_name', 'party', 'active'],
+    rows: politicians.filter((p) => p.active).map((p) => [p.personId, p.firstName, p.lastName, p.party, 't']),
+  };
+}
+
 function csvCell(value: string | number): string {
   const cell = String(value);
   return /[",\r\n]/.test(cell) ? `"${cell.replace(/"/g, '""')}"` : cell;
@@ -205,6 +250,17 @@ export function parseCloseVotesSummary(rows: readonly CSVRow[]): CloseVoteSummar
       sessionVotes,
       sessionNarrow,
     }];
+  });
+}
+
+/** Rows of `committee-workload.csv`; unreadable rows are skipped, never counted as 0. */
+export function parseWorkloadSummary(rows: readonly CSVRow[]): CommitteeWorkload[] {
+  return rows.flatMap((row) => {
+    const counts = numbers(row, ['year', 'received', 'reported']);
+    const committee = cellText(row, 'committee');
+    if (!counts || !committee) return [];
+    const [year, received, reported] = counts as [number, number, number];
+    return [{ committee, year, received, reported }];
   });
 }
 

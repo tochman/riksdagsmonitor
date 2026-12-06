@@ -433,6 +433,62 @@ describe('U5 framework sections start busy', () => {
   });
 });
 
+// Step 17b (NFR2, AC1.7.1): the finding heading is in the page's HTML before
+// any data loads, so the largest text paints with the page instead of after
+// the CSV (Lighthouse measured it as the LCP element). It is the heading the
+// framework writes the finding into: the framework adopts it in place. It
+// carries the view title's i18n key, so it is translated into all 14
+// languages, and its English text is the English title.
+describe('U5 static finding headings (Step 17b)', () => {
+  const en = JSON.parse(readPage('src/browser/i18n/locales/en.json'));
+  const camel = (slug) => slug.replace(/-([a-z])/g, (_m, c) => c.toUpperCase());
+  const pages = [
+    ...FRAMEWORK_PAGES,
+    ...NEW_VIEWS.map(({ slug }) => ({ file: `dashboards/${slug}.html`, view: slug })),
+  ];
+
+  it.each(pages)('$file opens its framework section with the static finding heading', ({ file, view }) => {
+    const html = readPage(file);
+    const section = html.match(new RegExp(`<section\\b([^>]*data-rm-dashboard="${view}"[^>]*)>\\s*(<h1\\b([^>]*)>([^<]*)</h1>)`));
+    expect(section, `${file}: the section's first element is its h1`).not.toBeNull();
+    const [, sectionAttrs, , h1Attrs, text] = section;
+    const key = `dashboardViews.${camel(view)}.title`;
+    expect(h1Attrs).toContain('data-testid="dashboard-finding"');
+    expect(h1Attrs).toContain('data-rm-part="heading"');
+    expect(h1Attrs).toContain(`data-i18n="${key}"`);
+    expect(text.trim()).toBe(en.dashboardViews[camel(view)].title);
+    const id = h1Attrs.match(/\bid="([^"]+)"/)?.[1];
+    expect(id, 'the heading has an id').toBeTruthy();
+    expect(sectionAttrs).toContain(`aria-labelledby="${id}"`);
+  });
+
+  // Each new view has a short static lead right under its heading, so the
+  // page paints a sentence of context before the data loads. Its key is
+  // dashboardViews.<id>.lead in all 14 locales; the English page text is the
+  // English lead.
+  const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
+
+  it.each(NEW_VIEWS)('the $slug page has the static lead under its heading', ({ slug }) => {
+    const html = readPage(`dashboards/${slug}.html`);
+    const key = `dashboardViews.${camel(slug)}.lead`;
+    const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h1\\b[^>]*>[^<]*</h1>\\s*<p\\b([^>]*)>([^<]*)</p>`));
+    expect(match, `${slug}: a <p> follows the h1`).not.toBeNull();
+    const [, attrs, text] = match;
+    expect(attrs).toContain('class="rm-dashboard-lead"');
+    expect(attrs).toContain('data-rm-part="lead"');
+    expect(attrs).toContain(`data-i18n="${key}"`);
+    expect(text.trim()).toBe(en.dashboardViews[camel(slug)].lead);
+  });
+
+  it.each(NEW_VIEWS)('every locale has a non-empty lead for $slug', ({ slug }) => {
+    for (const lang of LOCALES) {
+      const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
+      const lead = locale.dashboardViews?.[camel(slug)]?.lead;
+      expect(typeof lead === 'string' && lead.trim().length > 0, `${lang}: dashboardViews.${camel(slug)}.lead`).toBe(true);
+    }
+  });
+});
+
 describe('sitemap source — dashboard page registration', () => {
   // The sitemap.xml is generated dynamically at build time (not committed
   // to the tree). Instead we assert that the TypeScript source registers

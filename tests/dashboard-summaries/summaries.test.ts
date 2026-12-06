@@ -20,22 +20,29 @@ import {
   CLOSE_VOTES_LIMIT,
   NARROW_MARGIN,
   alignmentSummary,
+  attendanceMembersSummary,
   attendanceSummary,
   closeVotesSummary,
   parseAlignmentSummary,
   parseAttendanceSummary,
   parseCloseVotesSummary,
+  parseWorkloadSummary,
   summaryCsv,
+  workloadSummary,
   type SummaryTable,
 } from '../../src/browser/dashboard-views/summaries.js';
 import { governmentAlignment } from '../../src/browser/shared/analytics/alignment.js';
 import { partyAttendance } from '../../src/browser/shared/analytics/attendance.js';
 import { closestVotes } from '../../src/browser/shared/analytics/close-votes.js';
 import { periodOfVote } from '../../src/browser/shared/analytics/periods.js';
+import { committeeWorkload } from '../../src/browser/shared/analytics/workload.js';
 import {
   groupPartyRowsByVote,
+  parseAnnualCommitteeDocuments,
   parseBallotPartyRows,
+  parseCommitteeDecisions,
   parseGovernmentRoles,
+  parsePoliticians,
   type BallotPartyRecord,
 } from '../../src/browser/shared/analytics/records.js';
 import { sessionRange } from '../../src/browser/dashboard-framework/periods.js';
@@ -154,6 +161,60 @@ describe('attendanceSummary (attendance)', () => {
   });
 });
 
+// Step 17b (Build and Test loop-back 1): committee workload read the 11 MB
+// committee-decisions export in the browser. Its summary keeps one row per
+// committee and year with the two counts the view shows.
+describe('workloadSummary (committee workload)', () => {
+  const documents = parseAnnualCommitteeDocuments(fixtureRows('analytics', 'annual-committee-documents.csv')).records;
+  const decisions = parseCommitteeDecisions(fixtureRows('analytics', 'committee-decisions.csv')).records;
+  const table = workloadSummary(documents, decisions);
+  const summary = parseWorkloadSummary(reparse(table));
+
+  it('holds only the counts per committee and year', () => {
+    expect(table.columns).toEqual(['year', 'committee', 'received', 'reported']);
+  });
+
+  it('gives the same rows as committeeWorkload over the full sources', () => {
+    expect(summary).toEqual(committeeWorkload(documents, decisions));
+  });
+
+  it('keeps the totals of the sources: every document counted, every committee report once', () => {
+    const received = summary.reduce((sum, row) => sum + row.received, 0);
+    const reported = summary.reduce((sum, row) => sum + row.reported, 0);
+    expect(received).toBe(documents.reduce((sum, doc) => sum + doc.docCount, 0));
+    expect(reported).toBe(new Set(decisions.map((d) => `${d.rm}|${d.committeeReport}`)).size);
+  });
+
+  it('skips rows whose counts cannot be read, instead of counting them as 0', () => {
+    expect(parseWorkloadSummary([{ year: '2024', committee: 'FIU', received: 'x', reported: '1' }])).toEqual([]);
+    expect(parseWorkloadSummary([{ year: '', committee: 'FIU', received: '1', reported: '1' }])).toEqual([]);
+    expect(parseWorkloadSummary([{ year: '2024', committee: '', received: '1', reported: '1' }])).toEqual([]);
+  });
+});
+
+// Step 17b: attendance read the 554 KB member export (60 columns) for a list
+// of names. Its summary keeps the serving members and the columns the lookup reads.
+describe('attendanceMembersSummary (attendance member lookup)', () => {
+  const politicians = parsePoliticians(fixtureRows('analytics', 'politicians.csv')).records;
+  const table = attendanceMembersSummary(politicians);
+  const members = parsePoliticians(reparse(table)).records;
+
+  it('holds only the columns the member lookup reads', () => {
+    expect(table.columns).toEqual(['person_id', 'first_name', 'last_name', 'party', 'active']);
+  });
+
+  it('keeps every serving member, and only those, with their ids as written', () => {
+    const serving = politicians.filter((p) => p.active);
+    expect(serving.length).toBeLessThan(politicians.length);
+    expect(members.map((m) => [m.personId, m.firstName, m.lastName, m.party, m.active]))
+      .toEqual(serving.map((m) => [m.personId, m.firstName, m.lastName, m.party, true]));
+  });
+
+  it('is empty, not an error, when no member is serving', () => {
+    expect(attendanceMembersSummary(politicians.filter((p) => !p.active)).rows).toEqual([]);
+  });
+});
+
 describe('parsers', () => {
   it('skip rows whose numbers cannot be read, instead of counting them as 0', () => {
     expect(parseAttendanceSummary([{ session: '2024/25', party: 'S', present_share: 'x', party_votes: '1', session_votes: '1' }]))
@@ -180,5 +241,29 @@ describe.runIf(existsSync(REAL_BALLOTS) && existsSync(REAL_ROLES))('on the real 
     const csv = summaryCsv(make());
     expect(csv.split('\n').length).toBeGreaterThan(2);
     expect(Buffer.byteLength(csv, 'utf8')).toBeLessThan(200 * 1024);
+  });
+});
+
+const REAL_DOCUMENTS = join(ROOT, 'cia-data', 'distribution_annual_committee_documents.csv');
+const REAL_DECISIONS = join(ROOT, 'cia-data', 'view_riksdagen_committee_decisions.csv');
+const REAL_MEMBERS = join(ROOT, 'cia-data', 'view_riksdagen_politician_sample.csv');
+
+describe.runIf([REAL_DOCUMENTS, REAL_DECISIONS, REAL_MEMBERS].every(existsSync))('on the real committee and member exports (Step 17b)', () => {
+  const parse = (path: string): CSVRow[] => Papa.parse<CSVRow>(readFileSync(path, 'utf8'), { header: true, skipEmptyLines: true }).data;
+
+  it('committee-workload stays under 200 KB, holding years and committees', () => {
+    const table = workloadSummary(
+      parseAnnualCommitteeDocuments(parse(REAL_DOCUMENTS)).records,
+      parseCommitteeDecisions(parse(REAL_DECISIONS)).records,
+    );
+    const csv = summaryCsv(table);
+    expect(table.rows.length).toBeGreaterThan(10);
+    expect(Buffer.byteLength(csv, 'utf8')).toBeLessThan(200 * 1024);
+  });
+
+  it('attendance-members stays under 200 KB, holding the serving members', () => {
+    const table = attendanceMembersSummary(parsePoliticians(parse(REAL_MEMBERS)).records);
+    expect(table.rows.length).toBeGreaterThan(100);
+    expect(Buffer.byteLength(summaryCsv(table), 'utf8')).toBeLessThan(200 * 1024);
   });
 });

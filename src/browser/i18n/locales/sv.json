@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Röster med regeringen",
       "pageTitle": "Röster med regeringen | Riksdagsmonitor",
+      "lead": "Hur ofta varje parti röstar som regeringen.",
       "finding": "{{period}}: {{party}} röstade med regeringen i {{share}} av omröstningarna",
       "explainer": "Andelen omröstningar där varje parti röstade som regeringspartierna. Räknade omröstningar: {{votes}}. Med få omröstningar kan en enda omröstning ändra en andel mycket."
     },
     "closeVotes": {
       "title": "Jämnaste omröstningarna",
       "pageTitle": "Jämnaste omröstningarna | Riksdagsmonitor",
+      "lead": "Riksdagens omröstningar med minst skillnad mellan ja och nej.",
       "finding": "{{period}}: den jämnaste omröstningen gällde {{matter}}, med en marginal på {{margin}}",
       "narrow": "Marginal på {{margin}} eller mindre",
       "explainer": "Skillnaden mellan ja och nej i kammaren för varje omröstning, minst först. Omröstningar under perioden: {{votes}}. Varje ärende länkar till artikeln om det, eller till omröstningen på data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Närvaro",
       "pageTitle": "Närvaro | Riksdagsmonitor",
+      "lead": "Hur ofta varje partis ledamöter var närvarande vid riksdagens omröstningar.",
       "finding": "{{period}}: {{party}} hade bäst närvaro, närvarande i {{share}} av omröstningarna",
       "explainer": "Andelen av varje partis röster där ledamöterna var närvarande. Räknade omröstningar: {{votes}}. Sök upp en ledamot nedan.",
       "lookupLabel": "Sök upp en ledamot",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Utskottens arbetsbörda",
       "pageTitle": "Utskottens arbetsbörda | Riksdagsmonitor",
+      "lead": "De ärenden varje utskott i riksdagen tog emot och de betänkanden det lämnade.",
       "finding": "{{period}}: {{committee}} tog emot flest ärenden ({{count}})",
       "explainer": "Ärenden som varje utskott tog emot och betänkanden det lämnade under året. Mottagna ärenden: {{received}}. Lämnade betänkanden: {{reported}}."
     }

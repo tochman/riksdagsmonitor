@@ -26,8 +26,8 @@ export const SOURCES = {
   ballots: ciaSource('view_riksdagen_committee_ballot_decision_party_summary.csv',
     'view_riksdagen_committee_ballot_decision_party_summary_sample.csv'),
   memberBehaviour: ciaSource('politician/view_politician_behavioral_trends_sample.csv'),
-  members: ciaSource('view_riksdagen_politician_sample.csv'),
-  committeeDocuments: ciaSource('distribution_annual_committee_documents.csv'),
+  // The full export behind `summaries/committee-workload.csv` (Step 17b),
+  // linked under "What this shows".
   committeeDecisions: ciaSource('view_riksdagen_committee_decisions.csv', 'view_riksdagen_committee_decisions_sample.csv'),
 } as const;
 /** The text key `dashboardViews.<camelCase id>.<name>`. */

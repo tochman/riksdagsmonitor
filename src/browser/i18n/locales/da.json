@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Stemmer med regeringen",
       "pageTitle": "Stemmer med regeringen | Riksdagsmonitor",
+      "lead": "Hvor ofte hvert parti stemmer som regeringen.",
       "finding": "{{period}}: {{party}} stemte med regeringen i {{share}} af afstemningerne",
       "explainer": "Andelen af afstemninger, hvor hvert parti stemte som regeringspartierne. Talte afstemninger: {{votes}}. Med få afstemninger kan en enkelt afstemning flytte en andel meget."
     },
     "closeVotes": {
       "title": "De tætteste afstemninger",
       "pageTitle": "De tætteste afstemninger | Riksdagsmonitor",
+      "lead": "Riksdagens afstemninger med den mindste forskel mellem ja og nej.",
       "finding": "{{period}}: den tætteste afstemning gjaldt {{matter}}, med en margin på {{margin}}",
       "narrow": "Margin på {{margin}} eller mindre",
       "explainer": "Forskellen mellem ja og nej i salen for hver afstemning, mindste først. Afstemninger i perioden: {{votes}}. Hver sag linker til artiklen om den eller til afstemningen på data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Fremmøde",
       "pageTitle": "Fremmøde | Riksdagsmonitor",
+      "lead": "Hvor ofte hvert partis medlemmer var til stede ved Riksdagens afstemninger.",
       "finding": "{{period}}: {{party}} havde det bedste fremmøde, til stede ved {{share}} af afstemningerne",
       "explainer": "Andelen af hvert partis stemmer, hvor medlemmerne var til stede. Talte afstemninger: {{votes}}. Slå et medlem op nedenfor.",
       "lookupLabel": "Slå et medlem op",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Udvalgenes arbejdsbyrde",
       "pageTitle": "Udvalgenes arbejdsbyrde | Riksdagsmonitor",
+      "lead": "De sager hvert udvalg i Riksdagen modtog, og de betænkninger det afgav.",
       "finding": "{{period}}: {{committee}} modtog flest sager ({{count}})",
       "explainer": "Sager, som hvert udvalg modtog, og betænkninger, det afgav i året. Modtagne sager: {{received}}. Afgivne betænkninger: {{reported}}."
     }

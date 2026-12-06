@@ -4,16 +4,19 @@
  * year, the matters each committee received and the reports it delivered,
  * from U3's `committeeWorkload` over the yearly document counts and the
  * committee decisions (AC5.4.1). Free to use, like every dashboard (AC5.4.2).
+ * The counts come from `cia-data/summaries/committee-workload.csv`, which the
+ * prebuild computes with `committeeWorkload` (Step 17b), so the browser no
+ * longer downloads the 11 MB decisions export; "What this shows" links it.
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { parseAnnualCommitteeDocuments, parseCommitteeDecisions } from '../shared/analytics/records.js';
-import { committeeWorkload, type CommitteeWorkload } from '../shared/analytics/workload.js';
+import type { CommitteeWorkload } from '../shared/analytics/workload.js';
 import { periodLabel, yearOptions } from '../dashboard-framework/periods.js';
 import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../dashboard-framework/types.js';
 import { SOURCES, rankDescending, show, viewKey } from './shared.js';
+import { SUMMARY_SOURCES, parseWorkloadSummary } from './summaries.js';
 
 const ID = 'committee-workload';
 
@@ -62,13 +65,9 @@ function build(data: WorkloadData, periodId: string, context: ViewContext): View
 /** The "Committee workload" view. */
 export const committeeWorkloadView: DashboardView<WorkloadData> = {
   id: ID,
-  sources: { documents: SOURCES.committeeDocuments, decisions: SOURCES.committeeDecisions },
-  prepare: (tables) => ({
-    rows: committeeWorkload(
-      parseAnnualCommitteeDocuments(tables.documents ?? []).records,
-      parseCommitteeDecisions(tables.decisions ?? []).records,
-    ),
-  }),
+  sources: { summary: SUMMARY_SOURCES.committeeWorkload },
+  fullSource: SOURCES.committeeDecisions,
+  prepare: (tables) => ({ rows: parseWorkloadSummary(tables.summary ?? []) }),
   periods: (data) => yearOptions(data.rows.map((r) => r.year)),
   build,
 };

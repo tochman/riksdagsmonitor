@@ -13,13 +13,16 @@ import { describe, expect, it } from 'vitest';
 
 import { committeeWorkloadView } from '../../src/browser/dashboard-views/committee-workload.js';
 import type { ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
+import { workloadSummary } from '../../src/browser/dashboard-views/summaries.js';
+import { parseAnnualCommitteeDocuments, parseCommitteeDecisions } from '../../src/browser/shared/analytics/records.js';
+import { echoText, emptyTables, fixtureRows, summaryRows } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
-const tables = fixtureTables({
-  documents: ['analytics', 'annual-committee-documents.csv'],
-  decisions: ['analytics', 'committee-decisions.csv'],
-});
+// The view reads the summary the prebuild writes (Step 17b), here built from
+// U3's fixtures, so the expected values below are unchanged.
+const documents = parseAnnualCommitteeDocuments(fixtureRows('analytics', 'annual-committee-documents.csv')).records;
+const decisions = parseCommitteeDecisions(fixtureRows('analytics', 'committee-decisions.csv')).records;
+const tables = { summary: summaryRows(workloadSummary(documents, decisions)) };
 const data = committeeWorkloadView.prepare!(tables);
 
 function build(period: string): ViewResult {
@@ -52,18 +55,21 @@ describe('committeeWorkloadView', () => {
     expect(result.explainer).toBe('dashboardViews.committeeWorkload.explainer received=130 reported=2');
   });
 
-  it('loads the yearly document counts first, so the download is the workload table', () => {
-    expect(Object.values(committeeWorkloadView.sources)[0]?.path).toBe('/cia-data/distribution_annual_committee_documents.csv');
+  it('loads only its small summary, so the download is the CSV the chart uses, and names the full export (Step 17b, AC4.3.1)', () => {
+    const paths = Object.values(committeeWorkloadView.sources).map((s) => s.path);
+    expect(paths).toEqual(['/cia-data/summaries/committee-workload.csv']);
+    expect(paths).not.toContain('/cia-data/view_riksdagen_committee_decisions.csv');
+    expect(committeeWorkloadView.fullSource?.path).toBe('/cia-data/view_riksdagen_committee_decisions.csv');
   });
 
   it('is empty for a year with no matters, and offers no years without data', () => {
     expect(committeeWorkloadView.build(data, '2019', CONTEXT)).toEqual({ empty: true });
-    const none = committeeWorkloadView.prepare!(emptyTables(['documents', 'decisions']));
+    const none = committeeWorkloadView.prepare!(emptyTables(['summary']));
     expect(committeeWorkloadView.periods(none, CONTEXT)).toEqual([]);
   });
 
   it('is empty, not "busiest with 0", when the matters received are missing and only reports remain', () => {
-    const reportsOnly = committeeWorkloadView.prepare!({ ...tables, documents: [] });
+    const reportsOnly = committeeWorkloadView.prepare!({ summary: summaryRows(workloadSummary([], decisions)) });
     for (const option of committeeWorkloadView.periods(reportsOnly, CONTEXT)) {
       expect(committeeWorkloadView.build(reportsOnly, option.id, CONTEXT)).toEqual({ empty: true });
     }

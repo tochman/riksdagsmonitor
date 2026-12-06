@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Votos con el Gobierno",
       "pageTitle": "Votos con el Gobierno | Riksdagsmonitor",
+      "lead": "Con qué frecuencia cada partido vota igual que el Gobierno.",
       "finding": "{{period}}: {{party}} votó con el Gobierno en el {{share}} de las votaciones",
       "explainer": "El porcentaje de votaciones en que cada partido votó igual que los partidos del Gobierno. Votaciones contadas: {{votes}}. Con pocas votaciones, una sola puede cambiar mucho un porcentaje."
     },
     "closeVotes": {
       "title": "Votaciones más ajustadas",
       "pageTitle": "Votaciones más ajustadas | Riksdagsmonitor",
+      "lead": "Las votaciones del Riksdag con la menor diferencia entre sí y no.",
       "finding": "{{period}}: la votación más ajustada fue sobre {{matter}}, con un margen de {{margin}}",
       "narrow": "Margen de {{margin}} o menos",
       "explainer": "La diferencia entre sí y no en el pleno en cada votación, la menor primero. Votaciones en el periodo: {{votes}}. Cada asunto enlaza al artículo que trata de él o a la votación en data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Asistencia",
       "pageTitle": "Asistencia | Riksdagsmonitor",
+      "lead": "Con qué frecuencia los diputados de cada partido estuvieron presentes en las votaciones del Riksdag.",
       "finding": "{{period}}: {{party}} tuvo la mejor asistencia, presente en el {{share}} de las votaciones",
       "explainer": "El porcentaje de los votos de cada partido en que sus diputados estuvieron presentes. Votaciones contadas: {{votes}}. Busque un diputado abajo.",
       "lookupLabel": "Buscar un diputado",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Carga de trabajo de las comisiones",
       "pageTitle": "Carga de trabajo de las comisiones | Riksdagsmonitor",
+      "lead": "Los asuntos que recibió cada comisión del Riksdag y los informes que presentó.",
       "finding": "{{period}}: {{committee}} recibió más asuntos ({{count}})",
       "explainer": "Los asuntos que recibió cada comisión y los informes que entregó en el año. Asuntos recibidos: {{received}}. Informes entregados: {{reported}}."
     }

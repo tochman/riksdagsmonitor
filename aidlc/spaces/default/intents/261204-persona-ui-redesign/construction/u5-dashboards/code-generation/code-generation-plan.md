@@ -101,18 +101,18 @@ Each is a `DashboardView` on a new page in `dashboards/`, loaded through the exi
 
 Each step names the stories it serves.
 
-- [x] **Step 1** Project structure (all stories): create `src/browser/dashboard-framework/` (`index.ts`, `types.ts`) and `src/browser/dashboard-views/` (`index.ts`), with `@module` headers and the `DashboardView`, `ViewResult` and `LoadResult` types only. Add the empty `styles/foundation/dashboard.css` and its import in `styles.css`.
-- [x] **Step 2** Verify the test runner and record the unit-scoped command from `unit-test-instructions.md`. Run it once and record that it finds no tests yet.
-- [x] **Step 3** Data access — Red (US4.3, US4.4): `tests/dashboard-framework/load.test.ts`. Cover: CSV loaded and parsed, empty file, failed fetch (returns `ok:false` with the file named, logs a warning), multiple CSVs, and the download path being the loaded path. Record the failing output.
-- [x] **Step 4** Data access — Green: `load.ts` on top of `shared/data-loader.ts` `loadCSV`.
-- [x] **Step 5** Data access — Refactor while green.
-- [x] **Step 6** Business logic — Red (US4.1, US4.2, US4.4, US5.1–US5.4):
+- [ ] **Step 1** Project structure (all stories): create `src/browser/dashboard-framework/` (`index.ts`, `types.ts`) and `src/browser/dashboard-views/` (`index.ts`), with `@module` headers and the `DashboardView`, `ViewResult` and `LoadResult` types only. Add the empty `styles/foundation/dashboard.css` and its import in `styles.css`.
+- [ ] **Step 2** Verify the test runner and record the unit-scoped command from `unit-test-instructions.md`. Run it once and record that it finds no tests yet.
+- [ ] **Step 3** Data access — Red (US4.3, US4.4): `tests/dashboard-framework/load.test.ts`. Cover: CSV loaded and parsed, empty file, failed fetch (returns `ok:false` with the file named, logs a warning), multiple CSVs, and the download path being the loaded path. Record the failing output.
+- [ ] **Step 4** Data access — Green: `load.ts` on top of `shared/data-loader.ts` `loadCSV`.
+- [ ] **Step 5** Data access — Refactor while green.
+- [ ] **Step 6** Business logic — Red (US4.1, US4.2, US4.4, US5.1–US5.4):
   - Framework: `tests/dashboard-framework/{model,chart-table,patterns,periods}.test.ts` cover the finding and its fallback, figure change against the previous period and with none, period options, `chartTable` for line and bar charts with several series, distinct dash and point patterns per series, and the empty result.
   - New views: `tests/dashboard-views/{government-alignment,close-votes,attendance,committee-workload}.test.ts` run against fixtures in `tests/fixtures/dashboard-views/`. They reuse U3's alignment fixture for AC5.1.2, and cover the member with no votes (`null`) and the article-or-Riksdagen link for a close vote.
   - Record the failing output.
-- [x] **Step 7** Business logic — Green: `model.ts`, `chart.ts` (`chartTable`, patterns), `periods.ts`, and the four views in `src/browser/dashboard-views/`.
-- [x] **Step 8** Business logic — Refactor while green.
-- [x] **Step 9** Frontend framework — Red (US4.1–US4.4, US1.7): `tests/dashboard-framework/render.test.ts` (happy-dom, Chart.js stubbed). Cover:
+- [ ] **Step 7** Business logic — Green: `model.ts`, `chart.ts` (`chartTable`, patterns), `periods.ts`, and the four views in `src/browser/dashboard-views/`.
+- [ ] **Step 8** Business logic — Refactor while green.
+- [ ] **Step 9** Frontend framework — Red (US4.1–US4.4, US1.7): `tests/dashboard-framework/render.test.ts` (happy-dom, Chart.js stubbed). Cover:
   - the section order;
   - a period change updating the heading, figures, chart and table;
   - the table holding every value;
@@ -123,32 +123,32 @@ Each step names the stories it serves.
   - the single-period control shown as text.
 
   Also `tests/design-foundation/tokens.test.ts` gains: `dashboard.css` sets no raw colour. Record the failing output.
-- [x] **Step 10** Frontend framework — Green: `render.ts`, `dashboard.css`, the `dashboardFramework.*` keys in all 14 locales, and `i18n/text-rules.json`.
-- [x] **Step 11** Frontend framework — Refactor while green.
-- [x] **Step 12** New view pages — Red (US5.1–US5.4, US8.9):
+- [ ] **Step 10** Frontend framework — Green: `render.ts`, `dashboard.css`, the `dashboardFramework.*` keys in all 14 locales, and `i18n/text-rules.json`.
+- [ ] **Step 11** Frontend framework — Refactor while green.
+- [ ] **Step 12** New view pages — Red (US5.1–US5.4, US8.9):
   - `tests/dashboard-pages.test.js` is extended: the four new pages exist, have the frame, `main.rm-page--dashboard`, the view container and no sign-in, and the hub links them.
   - New `cypress/e2e/dashboard-framework.cy.js`, for each new view: the section order, figures and table present, period change, member lookup with no votes, close vote link, CSV download `href` returns 200, failure state with the CSV intercepted to 500, empty state with the CSV intercepted to headers only, 360 px with no page scroll, and axe with no WCAG 2.1 AA violations.
   - Record the failing output (the Cypress part after a build).
-- [x] **Step 13** New view pages — Green: the four `dashboards/*.html` pages (frame markup copied from an existing dashboard page and kept by `normalize-static-html-chrome`), their `LAZY_DASHBOARDS` entries, the `dashboardViews.*` keys in 14 locales, `DASHBOARD_SLUGS`, the sitemap entries and the hub tiles.
-- [x] **Step 14** Existing dashboards — Red (US4.1–US4.4, US1.7):
+- [ ] **Step 13** New view pages — Green: the four `dashboards/*.html` pages (frame markup copied from an existing dashboard page and kept by `normalize-static-html-chrome`), their `LAZY_DASHBOARDS` entries, the `dashboardViews.*` keys in 14 locales, `DASHBOARD_SLUGS`, the sitemap entries and the hub tiles.
+- [ ] **Step 14** Existing dashboards — Red (US4.1–US4.4, US1.7):
   - `tests/dashboard-views/existing.test.ts` gives each of the 11 view definitions a fixture CSV and checks the finding, figures, table, CSV path and empty result. That is at least 5 cases per view across its `describe`.
   - `tests/dashboard-framework/secondary-charts.test.ts` checks that `createChart` adds a values table and patterns, and that `d3ValuesTable` lists every row.
   - `tests/dashboard-pages.test.js` checks every one of the 11 pages has `main.rm-page--dashboard` and the framework container before its secondary charts.
   - The Cypress spec gains a loop over all 15 pages for the section order, CSV link, a values table for every `canvas` or `svg[role=img]`, and axe.
   - Record the failing output.
-- [x] **Step 15** Existing dashboards — Green:
+- [ ] **Step 15** Existing dashboards — Green:
   - Write the 11 view definitions.
   - Each module's init calls `renderDashboard` first and drops its own heading, spinner and error box.
   - Direct `new Chart` calls move to `createChart`, and D3 charts get `d3ValuesTable`.
   - The pages get `rm-page rm-page--dashboard` and the framework container.
   - The existing dashboard Vitest and Cypress specs (`risk-dashboard`, `coalition-dashboard`, `party-dashboard`, `committees-dashboard`, `dashboard-page.cy.js`, `dashboards.cy.js`, `all-dashboards.cy.js`, `politician-dashboard.cy.js`) are updated where they assert removed headings or spinners: rewritten to the framework equivalents, never deleted.
-- [x] **Step 16** Existing dashboards — Refactor while green: remove the duplicated loading and error code the framework replaced, and keep the per-module fetch code only where a secondary chart still needs extra CSVs.
-- [x] **Step 17** Frontend behaviour check (US1.7, all stories):
+- [ ] **Step 16** Existing dashboards — Refactor while green: remove the duplicated loading and error code the framework replaced, and keep the per-module fetch code only where a secondary chart still needs extra CSVs.
+- [ ] **Step 17** Frontend behaviour check (US1.7, all stories):
   - Run `npm run build`.
   - Run the Cypress specs from the instructions against `vite preview`.
   - Run Lighthouse 12 on mobile for the hub, `dashboards/parties.html` and `dashboards/government-alignment.html`, recording performance and accessibility (target 90) and the budget comparison.
   - Fix what fails, and record any target not met honestly without lowering it.
-- [x] **Step 17a** Performance fix (US1.7 AC1.7.1, added at the person's request on 2026-12-05 after Step 17 measured *votes with the government* at 34):
+- [ ] **Step 17a** Performance fix (US1.7 AC1.7.1, added at the person's request on 2026-12-05 after Step 17 measured *votes with the government* at 34):
   - **Red:** `tests/dashboard-summaries/*.test.ts` checks the summary each view gets:
     - per view: only the columns and rows it needs, totals equal to the full CSV for the U3 fixture, the same shares as before (AC5.1.2), and under 200 KB on the real data;
     - a missing or unreadable source fails the prebuild with the file named.
@@ -156,11 +156,22 @@ Each step names the stories it serves.
     - Those views load and offer for download their summary CSV, which is "the same CSV the dashboard uses" (AC4.3.1).
     - The "What this shows" panel links the full source CSV as well.
   - **Then:** rebuild, re-run the affected Cypress specs, and re-run Lighthouse on mobile for all three views plus the hub and parties. Record the scores. The hub's 74 comes from the legacy CIA charts and is recorded, not fixed here.
-- [x] **Step 18** Build and workflow configuration:
+- [x] **Step 17b** Performance fix from Build and Test loop-back 1 (NFR2, AC1.7.1; 2026-12-06). Build and Test measured *committee workload* at 53, *attendance* at 82 and the hub at 78 on Lighthouse mobile (`construction/build-and-test/test-results.md`).
+  - **Red:**
+    - `tests/dashboard-summaries/` gains tests for a `committee-workload.csv` summary from `view_riksdagen_committee_decisions.csv`: per committee and year counts only (amended: the view's periods are years), totals equal to the source for a fixture, under 200 KB on the real data, and a missing source naming the file. It also gains tests for an attendance member summary from `view_riksdagen_politician_sample.csv` with only the columns the view reads.
+    - `tests/dashboard-views/` checks that both views load their summary CSV and offer it for download.
+    - `tests/dashboard-pages.test.js` checks every dashboard page has its finding heading as static text in the HTML, before any data loads.
+    - A hub test checks the banner image is `loading="eager"` with `fetchpriority="high"`, and that d3 and the chart bundle are not imported before the first view.
+  - **Green:**
+    - extend `scripts/build-dashboard-summaries/` and point the two views and their download links at the summaries, with the full source still linked in "What this shows";
+    - write the static finding headings into the dashboard pages;
+    - on the hub, load the banner eagerly and lazy-load d3 and the chart bundle (dynamic `import()` after first paint or when their section scrolls into view).
+  - **Then:** run `npm run build` and the dashboard Cypress specs, and re-run Lighthouse mobile on the hub, *committee workload*, *attendance*, *close votes*, *votes with the government* and parties. Each must reach at least 90. Record the scores.
+- [ ] **Step 18** Build and workflow configuration:
   - `lighthouse-ci.yml` (URL list only);
   - `test-dashboard.yml` (add `dashboards/**` to the paths and the new spec to the list; no `uses:` change);
   - confirm `postbuild` serves the CSVs at the paths the download links use.
-- [x] **Step 19** Documentation and traceability:
+- [ ] **Step 19** Documentation and traceability:
   - `@module` headers on every new module;
   - extend `ARCHITECTURE.md` (the dashboard framework and views) and `TRANSLATION_GUIDE.md` (the `dashboardFramework.*` and `dashboardViews.*` keys);
   - write `code-summary.md`, `source-manifest.json` and `traceability.json`.

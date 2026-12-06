@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Äänet hallituksen kanssa",
       "pageTitle": "Äänet hallituksen kanssa | Riksdagsmonitor",
+      "lead": "Kuinka usein kukin puolue äänestää samoin kuin hallitus.",
       "finding": "{{period}}: {{party}} äänesti hallituksen kanssa {{share}} äänestyksistä",
       "explainer": "Osuus äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet. Lasketut äänestykset: {{votes}}. Kun äänestyksiä on vähän, yksi äänestys voi muuttaa osuutta paljon."
     },
     "closeVotes": {
       "title": "Tiukimmat äänestykset",
       "pageTitle": "Tiukimmat äänestykset | Riksdagsmonitor",
+      "lead": "Riksdagin äänestykset, joissa jaa- ja ei-äänten ero oli pienin.",
       "finding": "{{period}}: tiukin äänestys koski asiaa {{matter}}, ero {{margin}}",
       "narrow": "Ero enintään {{margin}}",
       "explainer": "Jaa- ja ei-äänten ero täysistunnossa kussakin äänestyksessä, pienin ensin. Äänestykset jaksolla: {{votes}}. Jokainen asia linkittää sitä käsittelevään artikkeliin tai äänestykseen sivustolla data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Läsnäolo",
       "pageTitle": "Läsnäolo | Riksdagsmonitor",
+      "lead": "Kuinka usein kunkin puolueen jäsenet olivat läsnä Riksdagin äänestyksissä.",
       "finding": "{{period}}: {{party}} oli parhaiten läsnä, {{share}} äänestyksistä",
       "explainer": "Osuus kunkin puolueen äänistä, joissa sen jäsenet olivat läsnä. Lasketut äänestykset: {{votes}}. Hae jäsentä alta.",
       "lookupLabel": "Hae jäsentä",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Valiokuntien työmäärä",
       "pageTitle": "Valiokuntien työmäärä | Riksdagsmonitor",
+      "lead": "Asiat, jotka kukin Riksdagin valiokunta sai, ja mietinnöt, jotka se antoi.",
       "finding": "{{period}}: {{committee}} sai eniten asioita ({{count}})",
       "explainer": "Asiat, jotka kukin valiokunta sai, ja mietinnöt, jotka se antoi vuoden aikana. Saapuneet asiat: {{received}}. Annetut mietinnöt: {{reported}}."
     }

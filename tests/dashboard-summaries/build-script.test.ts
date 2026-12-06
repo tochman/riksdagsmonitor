@@ -39,6 +39,10 @@ beforeEach(() => {
   errors = [];
   copyFileSync(join(FIXTURES, 'ballots.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.ballots));
   copyFileSync(join(FIXTURES, 'government-roles.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.roles));
+  // Step 17b: committee workload and the attendance member list.
+  copyFileSync(join(FIXTURES, 'annual-committee-documents.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDocuments));
+  copyFileSync(join(FIXTURES, 'committee-decisions.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDecisions));
+  copyFileSync(join(FIXTURES, 'politicians.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
 });
 
 afterEach(() => {
@@ -48,7 +52,9 @@ afterEach(() => {
 describe('build-dashboard-summaries', () => {
   it('writes one summary per view, each with a header and rows, and reports their sizes', () => {
     expect(main({ ciaDir, outDir, log })).toBe(0);
-    expect(Object.values(SUMMARY_OUTPUTS).sort()).toEqual(['attendance.csv', 'close-votes.csv', 'government-alignment.csv']);
+    expect(Object.values(SUMMARY_OUTPUTS).sort()).toEqual([
+      'attendance-members.csv', 'attendance.csv', 'close-votes.csv', 'committee-workload.csv', 'government-alignment.csv',
+    ]);
     for (const file of Object.values(SUMMARY_OUTPUTS)) {
       const csv = readFileSync(join(outDir, file), 'utf8');
       expect(csv.split('\n').filter(Boolean).length, file).toBeGreaterThan(1);
@@ -62,6 +68,28 @@ describe('build-dashboard-summaries', () => {
     expect(main({ ciaDir, outDir, log })).toBe(1);
     expect(errors.join('\n')).toContain(DASHBOARD_SUMMARY_SOURCES.roles);
     expect(existsSync(outDir)).toBe(false);
+  });
+
+  it.each([
+    ['committee decisions', 'committeeDecisions'],
+    ['yearly committee documents', 'committeeDocuments'],
+    ['members', 'members'],
+  ] as const)('fails with the file named and writes nothing when the %s source is missing (Step 17b)', (_name, key) => {
+    unlinkSync(join(ciaDir, DASHBOARD_SUMMARY_SOURCES[key]));
+    expect(main({ ciaDir, outDir, log })).toBe(1);
+    expect(errors.join('\n')).toContain(DASHBOARD_SUMMARY_SOURCES[key]);
+    expect(existsSync(outDir)).toBe(false);
+  });
+
+  it('writes the committee workload summary with the counts per committee and year (Step 17b)', () => {
+    expect(main({ ciaDir, outDir, log })).toBe(0);
+    const csv = readFileSync(join(outDir, SUMMARY_OUTPUTS.committeeWorkload), 'utf8');
+    expect(csv.split('\n')[0]).toBe('year,committee,received,reported');
+    expect(csv).toContain('2025,FIU,100,1\n');
+    const members = readFileSync(join(outDir, SUMMARY_OUTPUTS.attendanceMembers), 'utf8');
+    expect(members.split('\n')[0]).toBe('person_id,first_name,last_name,party,active');
+    expect(members).toContain('0100000000001,Anna,Andersson,S,t\n');
+    expect(members).not.toContain('Lindqvist');
   });
 
   it('fails with the file named when a source has no readable rows', () => {
@@ -98,7 +126,7 @@ describe('build-dashboard-summaries', () => {
   it('logs to the console when no log is given', () => {
     const info = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     expect(main({ ciaDir, outDir })).toBe(0);
-    expect(info).toHaveBeenCalledTimes(3);
+    expect(info).toHaveBeenCalledTimes(5);
     info.mockRestore();
   });
 

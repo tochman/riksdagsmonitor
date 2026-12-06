@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "정부와 같은 표",
       "pageTitle": "정부와 같은 표 | Riksdagsmonitor",
+      "lead": "각 정당이 정부와 같이 투표하는 빈도입니다.",
       "finding": "{{period}}: {{party}}은(는) 표결의 {{share}}에서 정부와 같이 투표했습니다",
       "explainer": "각 정당이 여당과 같이 투표한 표결의 비율입니다. 집계한 표결: {{votes}}. 표결 수가 적으면 한 번의 표결로 비율이 크게 바뀔 수 있습니다."
     },
     "closeVotes": {
       "title": "가장 접전이었던 표결",
       "pageTitle": "가장 접전이었던 표결 | Riksdagsmonitor",
+      "lead": "찬성과 반대의 차이가 가장 작았던 의회 표결입니다.",
       "finding": "{{period}}: 가장 접전이었던 표결은 {{matter}}이며, 차이는 {{margin}}였습니다",
       "narrow": "차이 {{margin}} 이하",
       "explainer": "각 표결에서 본회의의 찬성과 반대 차이이며, 작은 순서입니다. 기간 중 표결: {{votes}}. 각 안건은 관련 기사 또는 data.riksdagen.se의 표결로 연결됩니다."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "출석",
       "pageTitle": "출석 | Riksdagsmonitor",
+      "lead": "각 정당 의원들이 의회 표결에 출석한 빈도입니다.",
       "finding": "{{period}}: {{party}}의 출석률이 가장 높았으며, 표결의 {{share}}에 출석했습니다",
       "explainer": "각 정당의 표 가운데 의원이 출석한 비율입니다. 집계한 표결: {{votes}}. 아래에서 의원을 찾아보세요.",
       "lookupLabel": "의원 찾기",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "위원회 업무량",
       "pageTitle": "위원회 업무량 | Riksdagsmonitor",
+      "lead": "의회 각 위원회가 접수한 안건과 제출한 보고서입니다.",
       "finding": "{{period}}: {{committee}}이(가) 가장 많은 안건을 접수했습니다 ({{count}})",
       "explainer": "각 위원회가 그해 접수한 안건과 제출한 보고서입니다. 접수한 안건: {{received}}. 제출한 보고서: {{reported}}."
     }

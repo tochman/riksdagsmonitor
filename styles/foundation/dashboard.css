@@ -76,6 +76,14 @@
   font: inherit;
 }
 
+/* Static lead sentence under the heading (in the page HTML, so it paints
+   before the data loads). */
+.rm-dashboard-lead {
+  margin: 0;
+  max-inline-size: 65ch;
+  color: var(--rm-color-ink);
+}
+
 .rm-dashboard-status:empty {
   display: none;
 }

@@ -222,6 +222,140 @@ describe('renderDashboard', () => {
     expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
   });
 
+  // Step 17b (NFR2, AC1.7.1): the page's HTML already holds the heading, so the
+  // largest text paints before any data. The framework writes the finding
+  // into that same element and never takes it out of the page, so the browser
+  // does not count a second, later heading as the largest paint.
+  describe('with the page\'s static heading', () => {
+    let staticHeading: HTMLHeadingElement;
+    let removed: Node[];
+    let observer: MutationObserver;
+
+    beforeEach(() => {
+      container.setAttribute('aria-labelledby', 'test-view-title');
+      container.innerHTML = '\n<h1 id="test-view-title" data-rm-part="heading" data-testid="dashboard-finding" '
+        + 'data-i18n="dashboardViews.testView.title">Votes per party</h1>\n<p class="rm-dashboard-status">Loading</p>\n';
+      staticHeading = container.querySelector('h1')!;
+      removed = [];
+      observer = new MutationObserver((records) => {
+        for (const record of records) removed.push(...record.removedNodes);
+      });
+      observer.observe(container, { childList: true });
+    });
+
+    afterEach(() => observer.disconnect());
+
+    it('writes the finding into the static heading and keeps it the only h1, first in the section', async () => {
+      await renderDashboard(view, container, options());
+      expect(container.querySelectorAll('h1')).toHaveLength(1);
+      expect(container.querySelector('h1')).toBe(staticHeading);
+      expect(container.firstElementChild).toBe(staticHeading);
+      expect(staticHeading.textContent).toBe('S cast the most votes in 2024');
+      expect(container.getAttribute('aria-labelledby')).toBe('test-view-title');
+      expect(container.querySelector('.rm-dashboard-status:not([data-rm-part])')).toBeNull();
+    });
+
+    it('never takes the heading out of the page, through loading, a period change and a failure', async () => {
+      const load = vi.fn<() => Promise<LoadResult>>()
+        .mockResolvedValueOnce({ ok: true, tables: TABLES })
+        .mockResolvedValueOnce({ ok: false, reason: 'gone', file: '/cia-data/voting/votes.csv' });
+      const handle = await renderDashboard(view, container, options({ load }));
+      handle.setPeriod('2023');
+      expect(staticHeading.textContent).toBe('S cast the most votes in 2023');
+      await renderDashboard(view, container, options({ load }));
+      for (const record of observer.takeRecords()) removed.push(...record.removedNodes);
+      expect(removed.length).toBeGreaterThan(0);
+      expect(removed).not.toContain(staticHeading);
+      expect(staticHeading.isConnected).toBe(true);
+    });
+
+    it('stops the page translator from writing the title back over the finding', async () => {
+      await renderDashboard(view, container, options());
+      expect(staticHeading.hasAttribute('data-i18n')).toBe(false);
+    });
+
+    // The page's static lead sentence stays right under the heading, through
+    // loading, a period change and a failure, and keeps its i18n key.
+    describe('and a static lead', () => {
+      let lead: HTMLParagraphElement;
+
+      beforeEach(() => {
+        staticHeading.insertAdjacentHTML('afterend',
+          '\n<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.testView.lead">What this shows.</p>');
+        lead = container.querySelector('p[data-rm-part="lead"]')!;
+      });
+
+      it('keeps the lead as the element after the heading once the data is shown', async () => {
+        await renderDashboard(view, container, options());
+        expect(staticHeading.nextElementSibling).toBe(lead);
+        expect(container.querySelectorAll('[data-rm-part="lead"]')).toHaveLength(1);
+        expect(lead.getAttribute('data-i18n')).toBe('dashboardViews.testView.lead');
+        expect(lead.textContent).toBe('What this shows.');
+        expect(container.querySelector('[data-rm-part="period"]')).not.toBeNull();
+      });
+
+      it('never takes the lead out of the page, through a period change and a failure', async () => {
+        const load = vi.fn<() => Promise<LoadResult>>()
+          .mockResolvedValueOnce({ ok: true, tables: TABLES })
+          .mockResolvedValueOnce({ ok: false, reason: 'gone', file: '/cia-data/voting/votes.csv' });
+        const handle = await renderDashboard(view, container, options({ load }));
+        handle.setPeriod('2023');
+        await renderDashboard(view, container, options({ load }));
+        for (const record of observer.takeRecords()) removed.push(...record.removedNodes);
+        expect(removed).not.toContain(lead);
+        expect(staticHeading.nextElementSibling).toBe(lead);
+        expect(container.querySelector('[data-rm-part="retry"], button')).not.toBeNull();
+      });
+    });
+  });
+
+  // Step 17b, round 2 (NFR2, AC1.7.1): the figures and table do not wait for
+  // Chart.js (70 KB); the chart is drawn when it has arrived.
+  describe('while Chart.js is still loading', () => {
+    function deferred(): { promise: Promise<void>; resolve: () => void; reject: (error: Error) => void } {
+      let resolve = (): void => undefined;
+      let reject = (_error: Error): void => undefined;
+      const promise = new Promise<void>((res, rej) => { resolve = res; reject = rej; });
+      return { promise, resolve, reject };
+    }
+
+    it('shows the finding, figures and table at once, and draws the chart when Chart.js arrives', async () => {
+      const library = deferred();
+      await renderDashboard(view, container, options({ chartReady: library.promise }));
+      expect(heading()).toBe('S cast the most votes in 2024');
+      expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
+      expect(part('figures')).not.toBeNull();
+      expect(container.querySelector('figure canvas')).not.toBeNull();
+      expect(charts).toHaveLength(0);
+      library.resolve();
+      await vi.waitFor(() => expect(charts).toHaveLength(1));
+      expect(charts[0]?.config.data.datasets[0]?.data).toEqual([120, 90]);
+    });
+
+    it('draws only the period shown when the reader changed it before Chart.js arrived', async () => {
+      const library = deferred();
+      const handle = await renderDashboard(view, container, options({ chartReady: library.promise }));
+      handle.setPeriod('2023');
+      library.resolve();
+      await vi.waitFor(() => expect(charts).toHaveLength(1));
+      await library.promise;
+      expect(charts).toHaveLength(1);
+      expect(charts[0]?.config.data.datasets[0]?.data).toEqual([100, 80]);
+    });
+
+    it('keeps the table and leaves the chart out when Chart.js fails to load', async () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+      const library = deferred();
+      vi.stubGlobal('Chart', undefined);
+      await renderDashboard(view, container, options({ chartReady: library.promise }));
+      library.reject(new Error('offline'));
+      await vi.waitFor(() => expect(container.querySelector('figure canvas')).toBeNull());
+      expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
+      expect(warn).toHaveBeenCalled();
+      warn.mockRestore();
+    });
+  });
+
   it('gives a view with extra controls a place for them under the table', async () => {
     const extra = vi.fn((host: HTMLElement) => host.append(document.createElement('form')));
     const withExtra: DashboardView<LoadedTables> = {

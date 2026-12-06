@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Stemmer med regjeringen",
       "pageTitle": "Stemmer med regjeringen | Riksdagsmonitor",
+      "lead": "Hvor ofte hvert parti stemmer som regjeringen.",
       "finding": "{{period}}: {{party}} stemte med regjeringen i {{share}} av voteringene",
       "explainer": "Andelen voteringer der hvert parti stemte som regjeringspartiene. Talte voteringer: {{votes}}. Med få voteringer kan én votering flytte en andel mye."
     },
     "closeVotes": {
       "title": "De jevneste voteringene",
       "pageTitle": "De jevneste voteringene | Riksdagsmonitor",
+      "lead": "Riksdagens voteringer med minst forskjell mellom ja og nei.",
       "finding": "{{period}}: den jevneste voteringen gjaldt {{matter}}, med en margin på {{margin}}",
       "narrow": "Margin på {{margin}} eller mindre",
       "explainer": "Forskjellen mellom ja og nei i salen for hver votering, minste først. Voteringer i perioden: {{votes}}. Hver sak lenker til artikkelen om den eller til voteringen på data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Oppmøte",
       "pageTitle": "Oppmøte | Riksdagsmonitor",
+      "lead": "Hvor ofte hvert partis medlemmer var til stede ved Riksdagens voteringer.",
       "finding": "{{period}}: {{party}} hadde best oppmøte, til stede ved {{share}} av voteringene",
       "explainer": "Andelen av hvert partis stemmer der medlemmene var til stede. Talte voteringer: {{votes}}. Slå opp et medlem nedenfor.",
       "lookupLabel": "Slå opp et medlem",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Komiteenes arbeidsmengde",
       "pageTitle": "Komiteenes arbeidsmengde | Riksdagsmonitor",
+      "lead": "Sakene hver komité i Riksdagen mottok, og innstillingene den avga.",
       "finding": "{{period}}: {{committee}} mottok flest saker ({{count}})",
       "explainer": "Saker hver komité mottok og innstillinger den avga i året. Mottatte saker: {{received}}. Avgitte innstillinger: {{reported}}."
     }

@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Votes with the government",
       "pageTitle": "Votes with the government | Riksdagsmonitor",
+      "lead": "How often each party votes the same way as the government.",
       "finding": "{{period}}: {{party}} voted with the government in {{share}} of votes",
       "explainer": "The share of votes where each party voted the same way as the government parties. Votes counted: {{votes}}. With few votes, a single vote can move a share a lot."
     },
     "closeVotes": {
       "title": "Closest votes",
       "pageTitle": "Closest votes | Riksdagsmonitor",
+      "lead": "The Riksdag votes with the smallest gap between yes and no.",
       "finding": "{{period}}: the closest vote was on {{matter}}, with a margin of {{margin}}",
       "narrow": "Margin of {{margin}} or less",
       "explainer": "The gap between yes and no in the chamber for each vote, smallest first. Votes in the period: {{votes}}. Each matter links to the article about it, or to the vote on data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Attendance",
       "pageTitle": "Attendance | Riksdagsmonitor",
+      "lead": "How often each party's members were present for Riksdag votes.",
       "finding": "{{period}}: {{party}} had the best attendance, present for {{share}} of votes",
       "explainer": "The share of each party's votes where its members were present. Votes counted: {{votes}}. Look up a member below.",
       "lookupLabel": "Look up a member",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Committee workload",
       "pageTitle": "Committee workload | Riksdagsmonitor",
+      "lead": "The matters each Riksdag committee received and the reports it delivered.",
       "finding": "{{period}}: {{committee}} received the most matters ({{count}})",
       "explainer": "The matters each committee received and the reports it delivered in the year. Matters received: {{received}}. Reports delivered: {{reported}}."
     }

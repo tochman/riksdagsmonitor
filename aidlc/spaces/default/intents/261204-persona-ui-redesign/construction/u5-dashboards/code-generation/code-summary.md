@@ -95,6 +95,97 @@ Most of U5 was committed in 21cc50f3c5 and 68a5e44327, because a U2 commit was m
 - **Accessibility fixes in old secondary content:** these were needed to meet WCAG 2.1 AA on the pages U5 now checks.
 - **Two finding texts reworded** to avoid plural forms.
 
+## Step 17b (loop-back 1)
+
+Build and Test measured Lighthouse mobile performance at 53 on *committee workload*, 82 on *attendance* and 78 on the hub (NFR2, AC1.7.1). This step fixes the causes it found.
+
+**What changed**
+
+- **Two more summary CSVs.** `scripts/build-dashboard-summaries/build.ts` now also writes:
+  - `cia-data/summaries/committee-workload.csv`: matters received and reports delivered per committee and year, 6.7 KB in place of the 11 MB committee-decisions export.
+  - `cia-data/summaries/attendance-members.csv`: the serving members, with the five columns the lookup reads, 14 KB in place of the 554 KB member export.
+  - The builders `workloadSummary` and `attendanceMembersSummary` and the parser `parseWorkloadSummary` are in `src/browser/dashboard-views/summaries.ts`.
+  - A missing source fails the prebuild with the file named, and nothing is written.
+  - Rows are per committee and **year**, not per session as the plan said, because the view's periods are years (AC5.4.1).
+- **Views on the summaries.**
+  - `committee-workload.ts` loads only its summary and offers it as the download. "What this shows" links the full decisions export.
+  - `attendance.ts` reads its member list from the new summary.
+- **Static headings.** Each of the 15 dashboard pages' framework `h1` now carries `data-rm-part="heading"` and `data-testid="dashboard-finding"`.
+  - `render.ts` writes the finding into that same element and never takes it out of the page, so it paints before any data.
+  - It drops the `data-i18n` key on adoption, so the translator cannot write the title back over the finding. The other 13 languages still get the title from i18n before the finding arrives.
+- **Hub loading order.** `cia-entry.ts` no longer imports chart code.
+  - `cia/hub-loader.ts` loads Chart.js after the first paint for the framework section.
+  - The legacy CIA charts (`cia/hub-charts.ts`, with D3 and the bootstrap import) load when `#dashboard-content` comes within 400 px of the viewport, or after the first paint where IntersectionObserver is missing.
+  - The banner already had `loading="eager"` and `fetchpriority="high"`; a test now holds that.
+- **Round 2: Chart.js no longer blocks the view.** `dashboard-framework/lazy-view.ts` (used by `main.ts`) starts a view once its module and Papa Parse (`shared/register-papa-global.ts`) are there, and passes the Chart.js promise as `chartReady`.
+  - `render.ts` shows the finding, figures and table at once and draws the chart when Chart.js arrives, for the period shown at that moment only.
+  - If Chart.js fails, the chart is left out and the table keeps every value.
+  - The four page modules pass the promise on.
+- **Tests rewritten to the new contract, none deleted:**
+  - `tests/cia-dashboard-entry-contract.test.ts`: the bootstrap rules now apply to `hub-charts.ts`.
+  - `tests/dashboard-bundle-integrity.test.ts`: `cia-entry` imports no chart, d3 or register-globals chunk; the `hub-charts` chunk imports and calls register-globals.
+  - `cypress/e2e/dashboard-framework.cy.js`: committee workload downloads its summary and links the decisions export. The all-pages loop scrolls the hub's chart section into view. A new hub test checks that D3 loads only after that scroll.
+
+**Red → Green**
+
+- **Red, round 1.** 9 test files failed: 36 tests, plus 4 files that could not import. The new builders, `hub-loader.ts` and `hub-charts.ts` did not exist, and no page heading had the finding attributes. The new committee-workload and attendance assertions were in the 4 files that could not import.
+- **Green, round 1.** Every one of those files passed. Among them: the summary and view tests (50), the render tests (14) and the hub loading tests (11). The bundle checks (35) passed after the build.
+- **Red, round 2.** 6 tests failed: two `chartReady` render tests and four page tests. `lazy-view.test.ts` and `chart-globals.test.ts` could not import.
+- **Green, round 2.** Targeted run of the unit command plus the touched files: 34 files, 1,022 tests passed.
+- **Coverage on the unit's folders:** 97.12% lines and 84.52% branches (target 90 and 80).
+- **Static checks:** both `tsc` checks and eslint on the touched files are clean, and HTMLHint finds no errors on the 15 pages.
+
+**Build and browser tests**
+
+- `npm run build` exited 0 (`builds/bt/build-17b.log`). Afterwards `tests/dashboard-bundle-integrity.test.ts` passed 35 of 35.
+- Cypress: 403 of 403 passed in seven specs:
+  - `dashboard-framework`, `dashboard-page`, `dashboards`, `all-dashboards`, `dashboards-no-scroll`, `accessibility`;
+  - `dashboards-per-chart/cia-hub`.
+
+**Lighthouse 12, mobile** (local preview, `builds/bt/lh/*.json`; performance / accessibility)
+
+| Page | Before | After |
+|---|---|---|
+| Hub | 78 / 100 | 93 / 100 |
+| Committee workload | 53 / 100 | 94 / 100 |
+| Attendance | 82 / 100 | 90 / 100 (88–90 over six runs) |
+| Closest votes | 90 / 100 | 96 / 100 |
+| Votes with the government | 90 / 100 | 92 / 100 |
+| Parties | 92 / 100 | 93 / 100 |
+
+The other nine pages stayed at 92 or more.
+
+**Why attendance sat on the line (88–90) after round 2.**
+- Its LCP element is the figure's change text, "+8.3 points on the previous period" (7,806 px² at 412 px wide). It paints after the data, at 3.3 s simulated.
+- The static heading "Attendance" is one word (4,962 px²), so it loses.
+- On *closest votes* the static heading wins by a small margin (5,567 against 5,163 px²). On *committee workload* and *votes with the government* it wins clearly (9,168 and 11,645).
+- Two more rounds did not move LCP:
+  - preloading the three CSVs (tried and removed);
+  - not waiting for Chart.js (kept, because it lowered total blocking time from about 120 ms to 50–70 ms).
+- The person chose the fix in round 3: a static lead line under each new view's heading.
+
+**Round 3: static lead line under the heading**
+
+- **What changed.**
+  - Each of the four new view pages (`dashboards/{government-alignment,close-votes,attendance,committee-workload}.html`) has a `<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.<id>.lead">` right after its `h1`. The English text is in the HTML, so it paints with the page.
+  - The new key `dashboardViews.<id>.lead` is in all 14 locale files. English and Swedish are written for use. The other 12 are AI drafts. `dashboardViews.*` is already in `checkedKeys` in `i18n/text-rules.json`, so the leads count in the native-check `keysVersion`; those languages stay on the native-check list until a native speaker records a check.
+  - `render.ts` keeps the lead under the heading through loading, period changes and a failure (`findLead`, and a `lead` argument to `replaceAfterHeading`). The lead keeps its `data-i18n` key, so the page translator translates it.
+  - `styles/foundation/dashboard.css` adds `.rm-dashboard-lead` (no margin, at most 65 characters wide, ink colour).
+- **Red.** 10 tests failed: 4 page tests (no lead after the h1), 4 locale tests (no `lead` key) in `tests/dashboard-pages.test.js`, and 2 render tests in `tests/dashboard-framework/render.test.ts` (the lead was removed when the data was shown).
+- **Green.** Those 2 files passed 260 of 260. With `tests/dashboard-views`, `tests/dashboard-framework` and the 3 i18n test files: 21 files, 513 tests passed.
+- **Checks.** `npx tsx scripts/check-interface-text.ts` passed. Both `tsc` checks, eslint on the touched files and HTMLHint on the four pages are clean.
+- **Build and Cypress.** `npm run build` exited 0 (`builds/bt/build-17b-lead.log`). Cypress passed 378 of 378 in `dashboard-framework`, `dashboard-page`, `dashboards`, `all-dashboards`, `dashboards-no-scroll` and `accessibility` (`builds/bt/cypress-17b-lead.log`).
+- **Lighthouse 12, mobile, three runs each** (`builds/bt/lh-lead/*.json`; performance / accessibility):
+
+| Page | Round 2 | Round 3 (range over three runs) | LCP element now |
+|---|---|---|---|
+| Attendance | 88–90 / 100 | 95–96 / 100 | the static lead |
+| Closest votes | 96 / 100 | 94–95 / 100 | the static lead |
+| Hub | 93 / 100 | 90–93 / 100 | the hero banner image (unchanged; the hub has no lead) |
+
+- On attendance, LCP moved from 3.3 s to 2.1–2.3 s simulated. The lead is now the largest text and is in the HTML.
+- The hub was not changed in round 3. Its 90–93 range is run-to-run noise around the banner image's LCP (2.7–3.2 s). It stays at 90 or more but has the least margin of the six pages.
+
 ## Open points (carried forward; the person asked to move on)
 
 - **Lighthouse below 90 on three pages:**

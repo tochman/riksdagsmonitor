@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "政府と同じ投票",
       "pageTitle": "政府と同じ投票 | Riksdagsmonitor",
+      "lead": "各政党が政府と同じ投票をする頻度です。",
       "finding": "{{period}}: {{party}} は採決の {{share}} で政府と同じ投票をしました",
       "explainer": "各政党が与党と同じ投票をした採決の割合です。集計した採決: {{votes}}。採決が少ないと、1 回の採決で割合が大きく変わることがあります。"
     },
     "closeVotes": {
       "title": "最も接戦だった採決",
       "pageTitle": "最も接戦だった採決 | Riksdagsmonitor",
+      "lead": "賛成と反対の差が最も小さかった国会の採決です。",
       "finding": "{{period}}: 最も接戦だった採決は {{matter}} で、差は {{margin}} でした",
       "narrow": "差が {{margin}} 以下",
       "explainer": "各採決における本会議での賛成と反対の差で、小さい順です。期間中の採決: {{votes}}。各案件は関連記事、または data.riksdagen.se の採決にリンクしています。"
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "出席",
       "pageTitle": "出席 | Riksdagsmonitor",
+      "lead": "各政党の議員が国会の採決に出席した頻度です。",
       "finding": "{{period}}: {{party}} の出席率が最も高く、採決の {{share}} に出席しました",
       "explainer": "各政党の投票のうち、議員が出席していた割合です。集計した採決: {{votes}}。下で議員を検索できます。",
       "lookupLabel": "議員を検索",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "委員会の作業量",
       "pageTitle": "委員会の作業量 | Riksdagsmonitor",
+      "lead": "国会の各委員会が受け付けた案件と提出した報告書です。",
       "finding": "{{period}}: {{committee}} が最も多くの案件を受け付けました ({{count}})",
       "explainer": "各委員会がその年に受け付けた案件と提出した報告です。受け付けた案件: {{received}}。提出した報告: {{reported}}。"
     }

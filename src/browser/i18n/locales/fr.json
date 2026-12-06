@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "Votes avec le gouvernement",
       "pageTitle": "Votes avec le gouvernement | Riksdagsmonitor",
+      "lead": "À quelle fréquence chaque parti vote comme le gouvernement.",
       "finding": "{{period}} : {{party}} a voté avec le gouvernement dans {{share}} des votes",
       "explainer": "La part des votes où chaque parti a voté comme les partis du gouvernement. Votes comptés : {{votes}}. Avec peu de votes, un seul vote peut beaucoup changer une part."
     },
     "closeVotes": {
       "title": "Votes les plus serrés",
       "pageTitle": "Votes les plus serrés | Riksdagsmonitor",
+      "lead": "Les votes du Riksdag avec le plus petit écart entre oui et non.",
       "finding": "{{period}} : le vote le plus serré portait sur {{matter}}, avec un écart de {{margin}}",
       "narrow": "Écart de {{margin}} ou moins",
       "explainer": "L'écart entre oui et non en séance pour chaque vote, le plus petit d'abord. Votes sur la période : {{votes}}. Chaque objet renvoie à l'article qui en parle, ou au vote sur data.riksdagen.se."
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "Présence",
       "pageTitle": "Présence | Riksdagsmonitor",
+      "lead": "À quelle fréquence les députés de chaque parti étaient présents aux votes du Riksdag.",
       "finding": "{{period}} : {{party}} a la meilleure présence, présent pour {{share}} des votes",
       "explainer": "La part des votes de chaque parti où ses députés étaient présents. Votes comptés : {{votes}}. Recherchez un député ci-dessous.",
       "lookupLabel": "Rechercher un député",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "Charge de travail des commissions",
       "pageTitle": "Charge de travail des commissions | Riksdagsmonitor",
+      "lead": "Les affaires reçues par chaque commission du Riksdag et les rapports qu'elle a rendus.",
       "finding": "{{period}} : {{committee}} a reçu le plus d'affaires ({{count}})",
       "explainer": "Les affaires reçues par chaque commission et les rapports qu'elle a remis dans l'année. Affaires reçues : {{received}}. Rapports remis : {{reported}}."
     }

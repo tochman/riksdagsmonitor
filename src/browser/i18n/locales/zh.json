@@ -936,12 +936,14 @@
     "governmentAlignment": {
       "title": "与政府一致的投票",
       "pageTitle": "与政府一致的投票 | Riksdagsmonitor",
+      "lead": "各政党与政府投票一致的频率。",
       "finding": "{{period}}：{{party}} 在 {{share}} 的表决中与政府投票一致",
       "explainer": "各政党与执政党投票一致的表决比例。计入的表决：{{votes}}。表决较少时，一次表决就可能使比例大幅变化。"
     },
     "closeVotes": {
       "title": "最接近的表决",
       "pageTitle": "最接近的表决 | Riksdagsmonitor",
+      "lead": "议会中赞成与反对差距最小的表决。",
       "finding": "{{period}}：最接近的表决是关于 {{matter}}，差距为 {{margin}}",
       "narrow": "差距不超过 {{margin}}",
       "explainer": "每次表决中议会全体会议赞成与反对的差距，从小到大排列。期间内的表决：{{votes}}。每个事项都链接到相关文章，或 data.riksdagen.se 上的表决。"
@@ -949,6 +951,7 @@
     "attendance": {
       "title": "出席",
       "pageTitle": "出席 | Riksdagsmonitor",
+      "lead": "各政党议员出席议会表决的频率。",
       "finding": "{{period}}：{{party}} 出席率最高，出席了 {{share}} 的表决",
       "explainer": "各政党投票中议员出席的比例。计入的表决：{{votes}}。可在下方查找议员。",
       "lookupLabel": "查找议员",
@@ -960,6 +963,7 @@
     "committeeWorkload": {
       "title": "委员会工作量",
       "pageTitle": "委员会工作量 | Riksdagsmonitor",
+      "lead": "议会各委员会收到的事项和提交的报告。",
       "finding": "{{period}}：{{committee}} 收到的事项最多（{{count}}）",
       "explainer": "各委员会当年收到的事项和提交的报告。收到的事项：{{received}}。提交的报告：{{reported}}。"
     }

@@ -29,6 +29,7 @@ import { initLazyDashboards, DEFAULT_ROOT_MARGIN, DEFAULT_THRESHOLD, HOMEPAGE_RO
 import type { LazyDashboard } from './lazy-loader.js';
 
 import { logger } from './shared/logger.js';
+import { loadFrameworkView as startFrameworkView, type FrameworkViewModule } from './dashboard-framework/lazy-view.js';
 
 // ─── Lazy Dashboard Helper ────────────────────────────────────────────────────
 // Loads register-globals (Chart.js, D3, PapaParse — cached after first call)
@@ -44,16 +45,15 @@ async function loadDashboard(
 
 // The views on the shared dashboard framework (U5) draw only with Chart.js,
 // so they register Chart.js and PapaParse without D3 (Step 17a). The view
-// module loads alongside, not after, the globals.
-async function loadFrameworkView(
-  moduleLoader: () => Promise<{ init: () => Promise<void> }>,
-): Promise<void> {
-  const [{ registerChartGlobals }, { init }] = await Promise.all([
-    import('./shared/register-chart-globals.js'),
-    moduleLoader(),
-  ]);
-  registerChartGlobals();
-  await init();
+// starts once its module and PapaParse are there; Chart.js loads alongside
+// and the view draws its chart when it arrives (Step 17b).
+function loadFrameworkView(moduleLoader: () => Promise<FrameworkViewModule>): Promise<void> {
+  return startFrameworkView({
+    loadModule: moduleLoader,
+    loadCsvParser: () => import('./shared/register-papa-global.js').then(({ registerPapaGlobal }) => registerPapaGlobal()),
+    loadChartLibrary: () =>
+      import('./shared/register-chart-globals.js').then(({ registerChartGlobals }) => registerChartGlobals()),
+  });
 }
 
 // ─── Lazy Dashboard Registry ─────────────────────────────────────────────────

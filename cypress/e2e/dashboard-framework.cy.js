@@ -17,14 +17,16 @@
  * @license Apache-2.0
  */
 
-// Three views read a small summary the prebuild writes from the 14 MB ballot
-// export (Step 17a) and link the export itself under "What this shows".
+// Every new view reads a small summary the prebuild writes from a large CIA
+// export (the 14 MB ballot export, Step 17a; the 11 MB committee decisions,
+// Step 17b) and links the export itself under "What this shows".
 const FULL_BALLOTS = '/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv';
+const FULL_DECISIONS = '/cia-data/view_riksdagen_committee_decisions.csv';
 const NEW_VIEWS = [
   { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS },
   { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS },
   { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_BALLOTS },
-  { path: '/dashboards/committee-workload.html', csv: 'distribution_annual_committee_documents', full: null },
+  { path: '/dashboards/committee-workload.html', csv: 'summaries/committee-workload', full: FULL_DECISIONS },
 ];
 
 const ALL_PAGES = [
@@ -185,6 +187,20 @@ describe('Dashboard framework — the four new views', () => {
   });
 });
 
+// Step 17b (NFR2, AC1.7.1): the hub paints before D3 and its legacy charts
+// load; they arrive when the reader scrolls towards them.
+describe('Dashboard hub — loading order', () => {
+  it('loads D3 and the legacy charts only when their section nears the viewport', () => {
+    cy.viewport(360, 640);
+    cy.visit('/dashboard/index.html');
+    waitForDashboard();
+    cy.window().its('d3').should('not.exist');
+    cy.get('#party-seats-chart').should('exist');
+    cy.get('#dashboard-content').scrollIntoView();
+    cy.window({ timeout: LOAD_TIMEOUT }).its('d3').should('exist');
+  });
+});
+
 describe('Dashboard framework — every dashboard page', () => {
   ALL_PAGES.forEach((path) => {
     it(`${path}: framework section in order, CSV link, a values table for every chart, and axe`, () => {
@@ -192,6 +208,11 @@ describe('Dashboard framework — every dashboard page', () => {
       waitForDashboard();
       expectOrder();
       cy.get('a[data-testid="dashboard-download"]').should('have.attr', 'href').and('match', /\.csv$/);
+      // The hub's legacy charts load only when their section nears the
+      // viewport (Step 17b), as a reader scrolling down would bring it.
+      cy.get('body').then(($body) => {
+        if ($body.find('#dashboard-content').length > 0) cy.get('#dashboard-content').scrollIntoView();
+      });
       // Give the secondary charts time to draw, then every chart needs its values.
       cy.wait(2000);
       cy.get('main canvas, main svg[role="img"]').each(($chart) => {
