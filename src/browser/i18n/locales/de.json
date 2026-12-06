@@ -1039,5 +1039,22 @@
       "unavailable": "Ihr Tarif kann gerade nicht angezeigt werden. Bitte versuchen Sie es später erneut.",
       "portalUnavailable": "Tarifänderungen sind vorübergehend nicht möglich. Bitte versuchen Sie es später erneut."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Diese Suche speichern",
+      "busy": "Wird gespeichert …",
+      "saved": "Gespeichert – Ihre gespeicherten Suchen finden Sie im Mitgliederbereich.",
+      "signedOut": "Abonnenten können zu dieser Suche Benachrichtigungen erhalten",
+      "ended": "Ihr Abonnement ist abgelaufen. Verlängern Sie es, um Benachrichtigungen zu dieser Suche zu erhalten.",
+      "limit": "Sie haben bereits 25 gespeicherte Suchen, das Maximum. Löschen Sie eine im Mitgliederbereich, um diese zu speichern.",
+      "invalid": "Eine gespeicherte Suche muss 2 bis 200 Zeichen haben.",
+      "failed": "Die Suche konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+      "retry": "Erneut versuchen"
+    },
+    "links": {
+      "savedSearches": "Ihre gespeicherten Suchen",
+      "renew": "Abonnement verlängern"
+    }
   }
 }

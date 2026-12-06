@@ -1039,5 +1039,22 @@
       "unavailable": "Din plan kan inte visas just nu. Försök igen senare.",
       "portalUnavailable": "Det går inte att ändra plan just nu. Försök igen senare."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Spara sökningen",
+      "busy": "Sparar…",
+      "saved": "Sparad – se dina sparade sökningar i medlemsområdet.",
+      "signedOut": "Prenumeranter kan få bevakning av den här sökningen",
+      "ended": "Din prenumeration har upphört. Förnya den för att få bevakning av den här sökningen.",
+      "limit": "Du har redan 25 sparade sökningar, vilket är max. Ta bort en i medlemsområdet för att spara den här.",
+      "invalid": "En sparad sökning måste ha 2 till 200 tecken.",
+      "failed": "Sökningen kunde inte sparas. Försök igen.",
+      "retry": "Försök igen"
+    },
+    "links": {
+      "savedSearches": "Dina sparade sökningar",
+      "renew": "Förnya prenumerationen"
+    }
   }
 }

@@ -11,7 +11,8 @@
  * Labels come from hidden `[data-rm-search-text]` spans in the page, which
  * the translation layer has already translated, so this module holds no
  * text of its own. Results are built with DOM APIs (`textContent`), never
- * as markup.
+ * as markup. U7's "Save this search" button ({@link initSaveSearch}) is
+ * mounted under the results.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -24,6 +25,7 @@ import {
   type SearchIndexFile,
   type SearchKind,
 } from '../shared/analytics/search.js';
+import { initSaveSearch, type SaveSearchOptions } from './save-search.js';
 
 /** Where the build puts the search index (`postbuild` copies it to `dist/data/`). */
 export const SEARCH_INDEX_URL = '/data/search-index.json';
@@ -36,6 +38,8 @@ export interface HomeSearchOptions {
   readonly fetchIndex?: () => Promise<SearchIndexFile>;
   /** Report a failed load; defaults to `console.warn`. */
   readonly warn?: (message: string, error: unknown) => void;
+  /** Options for U7's "Save this search" button under the results. */
+  readonly saveSearch?: SaveSearchOptions;
 }
 
 /** The wired search box. */
@@ -129,5 +133,6 @@ export function initHomeSearch(root: ParentNode = document, options: HomeSearchO
     event.preventDefault();
     void run(input.value);
   });
+  initSaveSearch(form, options.saveSearch);
   return { run };
 }

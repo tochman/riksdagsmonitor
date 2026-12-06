@@ -117,7 +117,7 @@ function checkoutRedirect(deps: BillingDeps, state: CheckoutState): HttpResult {
   return redirect(deps, `${SUBSCRIBE_PATH}?checkout=${state}`);
 }
 
-type SessionState =
+export type SessionState =
   | { kind: 'signed_in'; user: AuthUser; cookies: string[] }
   | { kind: 'signed_out' }
   | { kind: 'unavailable' };
@@ -127,9 +127,14 @@ type SessionState =
  * refreshed (the renewed cookies are passed back), because the frame's own
  * `/api/session` refresh may not have run yet. With `refresh: false` (the
  * return, which sets no cookies) an expired access token counts as signed
- * out, because a refresh rotates the refresh token.
+ * out, because a refresh rotates the refresh token. Also used by U7's
+ * saved-searches API.
  */
-async function resolveSession(request: IncomingRequest, deps: BillingDeps, options: { refresh: boolean } = { refresh: true }): Promise<SessionState> {
+export async function resolveSession(
+  request: IncomingRequest,
+  deps: Pick<BillingDeps, 'auth'>,
+  options: { refresh: boolean } = { refresh: true },
+): Promise<SessionState> {
   const { accessToken, refreshToken } = readSessionCookies(request.headers);
   if (accessToken) {
     const user = await deps.auth.getUser(accessToken);

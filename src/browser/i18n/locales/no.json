@@ -1039,5 +1039,22 @@
       "unavailable": "Planen din kan ikke vises akkurat nå. Prøv igjen senere.",
       "portalUnavailable": "Det er midlertidig ikke mulig å endre plan. Prøv igjen senere."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Lagre dette søket",
+      "busy": "Lagrer…",
+      "saved": "Lagret – se de lagrede søkene dine i medlemsområdet.",
+      "signedOut": "Abonnenter kan få varsler for dette søket",
+      "ended": "Abonnementet ditt er avsluttet. Forny det for å få varsler for dette søket.",
+      "limit": "Du har allerede 25 lagrede søk, som er maksimum. Slett ett i medlemsområdet for å lagre dette.",
+      "invalid": "Et lagret søk må ha 2 til 200 tegn.",
+      "failed": "Søket kunne ikke lagres. Prøv igjen.",
+      "retry": "Prøv igjen"
+    },
+    "links": {
+      "savedSearches": "Dine lagrede søk",
+      "renew": "Forny abonnementet"
+    }
   }
 }

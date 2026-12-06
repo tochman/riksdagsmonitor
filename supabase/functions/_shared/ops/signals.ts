@@ -26,7 +26,9 @@ import {
 
 /**
  * Signal kinds. U1 records the sign-in kinds; U6 adds `checkout`, `payment`
- * and `subscription_status` (migration `20261205000001_billing.sql`).
+ * and `subscription_status` (migration `20261205000001_billing.sql`); U7
+ * adds `email` (each send) and `alert` (each saved-search digest)
+ * (migration `20261206000001_email_alerts.sql`).
  */
 export const SIGNAL_KINDS = [
   'sign_in_link',
@@ -36,6 +38,8 @@ export const SIGNAL_KINDS = [
   'checkout',
   'payment',
   'subscription_status',
+  'email',
+  'alert',
 ] as const;
 export const SIGNAL_OUTCOMES = ['success', 'failure', 'error'] as const;
 

@@ -940,6 +940,38 @@ Text fallback: the signed-in browser posts the plan; the function creates a Chec
 
 **Rules:** an account is active while its status is `active`, `trialing` or `past_due` and the paid period has not ended. The browser only follows addresses on `checkout.stripe.com`, `billing.stripe.com` or the site's own origin. Stripe price ids, keys and the webhook secret are Edge Function secrets, never in the repository.
 
+### ✉️ Email Pattern (saved-search alerts and the weekly briefing)
+
+**Description:** Subscribers save searches and get one digest email a day when something new matches; the maintainer publishes a weekly briefing that goes to every active subscriber. Email goes through Resend's HTTP API. Nothing runs in the browser except the save button; sending runs in two GitHub Actions jobs.
+
+**Parts:**
+- **Save button:** `src/browser/home/save-search.ts`, mounted by the homepage search (`src/browser/home/search.ts`). After a search it asks `/api/subscription-status` once and shows "Save this search" (active), a Subscribe link (signed out) or a renew message (lapsed). Texts are the `alerts.*` keys in the 14 interface locales.
+- **Edge Function:** `saved-searches` (GET list, POST save, DELETE remove), runtime-neutral handler in `supabase/functions/_shared/alerts/handlers.ts`. It reuses the accounts unit's session cookies and Origin check and billing's `isActive`; at most 25 searches per account (409 `too_many_searches`), 2 to 200 characters, alert language `en` or `sv`.
+- **Nightly alerts:** `.github/workflows/nightly-alerts.yml` (05:00 UTC, plus manual dispatch) downloads the deployed `/data/search-index.json` and runs `scripts/send-alerts.ts`. `supabase/functions/_shared/alerts/digest.ts` matches each saved search with the site search's own `matchQuery`, keeps items published on or after the last match day that have not been sent, and plans at most one digest per search per UTC day (20 items at most). Lapsed accounts get nothing.
+- **Weekly briefing:** `.github/workflows/publish-briefing.yml` (manual dispatch with a Markdown file and an ISO week, gated by the `briefing` environment) runs `scripts/publish-briefing.ts`. `supabase/functions/_shared/briefings/` parses the bilingual file (front matter `title_en`/`title_sv`, `<!-- en -->`/`<!-- sv -->` sections), stores the issue once per week, records the subscribers active at publication as `pending` deliveries, and emails those recipients in English with a link to the Swedish version on the site. Exit code 2 means some sends failed; a re-run sends only to recorded recipients still `failed` or `pending`, never to someone who subscribed after publication.
+- **Notifier:** `supabase/functions/_shared/notify/` renders the HTML and text emails (every value escaped, links only to `https:` addresses), sends through Resend with a 10 s timeout, one retry on a 5xx, network error or 429 (after `Retry-After`, at most 10 s) and an idempotency key, and logs every attempt in `email_deliveries`. Failure reasons never contain an email address. Each run records an `email` or `alert` operational signal.
+- **Data:** migration `20261206000001_email_alerts.sql`: `saved_searches`, `alert_digests` (one per search per day), `briefing_issues` (one per week) and `email_deliveries` (one per issue and account; `pending` until sent), all RLS-on with no client access and deleted with the account.
+
+**Flow:**
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant F as saved-searches (/api)
+    participant J as GitHub Actions job
+    participant D as Supabase Postgres
+    participant R as Resend
+    B->>F: POST saved search (query, language)
+    F->>D: insert (max 25, active subscribers only)
+    J->>D: read saved searches and subscriptions
+    J->>J: match against the deployed search index
+    J->>D: record digest for the day
+    J->>R: send email (idempotency key)
+    J->>D: log delivery, advance match window
+```
+Text fallback: the browser saves a search through the Edge Function; each night the job reads the saved searches, matches them against the deployed search index, records a digest for the day, sends it through Resend and logs the delivery; the briefing job does the same for one issue per week to every active subscriber.
+
+**Rules:** only active subscribers get email. The service-role key, the Resend key, the sender address and the site origin are GitHub secrets used only by these two jobs, never in the repository. The jobs' egress is limited to Supabase, Resend and the site.
+
 ---
 
 ## 📊 Data Architecture

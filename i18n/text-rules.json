@@ -61,9 +61,12 @@
     "billing.account.title",
     "billing.account.planTitle",
     "billing.account.plan",
-    "billing.account.manage"
+    "billing.account.manage",
+    "alerts.save.button",
+    "alerts.save.retry",
+    "alerts.links.*"
   ],
-  "checkedKeys": ["frame.*", "dashboardFramework.*", "dashboardViews.*", "billing.*"],
+  "checkedKeys": ["frame.*", "dashboardFramework.*", "dashboardViews.*", "billing.*", "alerts.*"],
   "allowedCapitalisedWords": [
     "Riksdag",
     "Riksdagen",

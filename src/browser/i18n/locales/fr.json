@@ -1039,5 +1039,22 @@
       "unavailable": "Votre formule ne peut pas être affichée pour le moment. Veuillez réessayer plus tard.",
       "portalUnavailable": "Les changements de formule sont temporairement indisponibles. Veuillez réessayer plus tard."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Enregistrer cette recherche",
+      "busy": "Enregistrement…",
+      "saved": "Enregistrée – retrouvez vos recherches enregistrées dans l'espace membres.",
+      "signedOut": "Les abonnés peuvent recevoir des alertes pour cette recherche",
+      "ended": "Votre abonnement a pris fin. Renouvelez-le pour recevoir des alertes pour cette recherche.",
+      "limit": "Vous avez déjà 25 recherches enregistrées, le maximum autorisé. Supprimez-en une dans l'espace membres pour enregistrer celle-ci.",
+      "invalid": "Une recherche enregistrée doit comporter de 2 à 200 caractères.",
+      "failed": "La recherche n'a pas pu être enregistrée. Veuillez réessayer.",
+      "retry": "Réessayer"
+    },
+    "links": {
+      "savedSearches": "Vos recherches enregistrées",
+      "renew": "Renouveler votre abonnement"
+    }
   }
 }

@@ -118,12 +118,15 @@ describe('billing migration', () => {
     }
   });
 
-  it('extends the signal_events kind check to exactly SIGNAL_KINDS', () => {
+  it('extends the signal_events kind check with the billing kinds, in SIGNAL_KINDS order', () => {
+    // Later migrations (U7) replace the check with a longer list; their own
+    // test checks the full list against SIGNAL_KINDS.
     const sql = loadNormalisedSql();
     expect(sql).toContain('alter table public.signal_events drop constraint if exists signal_events_kind_check;');
     const match = /alter table public\.signal_events add constraint signal_events_kind_check check \(kind in \(([^)]+)\)\);/.exec(sql);
     expect(match).not.toBeNull();
-    expect(quotedList(match?.[1] ?? '')).toEqual([...SIGNAL_KINDS]);
+    const sqlKinds = quotedList(match?.[1] ?? '');
+    expect(SIGNAL_KINDS.slice(0, sqlKinds.length)).toEqual(sqlKinds);
     for (const kind of ['checkout', 'payment', 'subscription_status']) expect(SIGNAL_KINDS).toContain(kind);
   });
 });

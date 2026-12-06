@@ -1039,5 +1039,22 @@
       "unavailable": "Your plan can't be shown right now. Please try again later.",
       "portalUnavailable": "Plan changes are temporarily unavailable. Please try again later."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Save this search",
+      "busy": "Saving…",
+      "saved": "Saved — see your saved searches in the members' area.",
+      "signedOut": "Subscribers can get alerts for this search",
+      "ended": "Your subscription has ended. Renew it to get alerts for this search.",
+      "limit": "You already have 25 saved searches, the most allowed. Delete one in the members' area to save this one.",
+      "invalid": "A saved search needs 2 to 200 characters.",
+      "failed": "The search could not be saved. Please try again.",
+      "retry": "Try again"
+    },
+    "links": {
+      "savedSearches": "Your saved searches",
+      "renew": "Renew your subscription"
+    }
   }
 }

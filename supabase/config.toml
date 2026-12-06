@@ -31,6 +31,19 @@
 #   STRIPE_PRICE_MONTHLY         price id of the EUR 9 monthly price
 #   STRIPE_PRICE_YEARLY          price id of the EUR 90 yearly price
 #
+# Email and alerts (unit U7). The saved-searches function needs only
+# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY and SITE_ORIGIN
+# above. The email jobs run in GitHub Actions, not as Edge Functions, and
+# read these as GitHub repository secrets (never function secrets):
+#   SUPABASE_URL                 project API URL
+#   SUPABASE_SERVICE_ROLE_KEY    service role key (reads saved searches,
+#                                subscriptions and recipient addresses)
+#   RESEND_API_KEY               Resend API key (re_...)
+#   EMAIL_FROM                   sender, for example
+#                                "Riksdagsmonitor <briefings@example.org>"
+#                                on the domain verified in Resend
+#   SITE_ORIGIN                  https://riksdagsmonitor.com (links in emails)
+#
 # Email link: the magic-link email template must link to the callback with
 # the token hash, for example
 #   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
@@ -105,5 +118,11 @@ verify_jwt = false
 import_map = "./functions/deno.json"
 
 [functions.billing-portal]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Saved searches (unit U7): the browser calls it with the session cookies,
+# so the platform JWT check is off and the function checks the cookies.
+[functions.saved-searches]
 verify_jwt = false
 import_map = "./functions/deno.json"

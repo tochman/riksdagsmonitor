@@ -703,6 +703,23 @@ Say "payment provider" rather than naming the company, and keep prices and
 dates as placeholders. The headings, column headings, plan names, buttons and
 links are listed in `sentenceCaseKeys`.
 
+### Alert texts (`alerts.*`)
+
+The "Save this search" button under the homepage search
+(`src/browser/home/save-search.ts`, unit U7; `ARCHITECTURE.md`, "Email
+Pattern") takes its texts from `alerts.*`. English and Swedish are written by
+hand; the other 12 languages are AI drafts that still need a native check.
+
+| Key group | What it holds |
+|---|---|
+| `alerts.save.*` | The button and its busy text, the confirmation, the signed-out link text ("Subscribers can get alerts for this search"), the ended, at-the-limit (25), invalid-length and failed messages, and the Try again button. |
+| `alerts.links.*` | The links under a message: your saved searches (in the members' area) and renew your subscription. |
+
+The alert and briefing emails themselves are not interface texts: they are
+written in English and Swedish only, in
+`supabase/functions/_shared/notify/templates/`. The button, Try again and the
+links are listed in `sentenceCaseKeys`.
+
 ---
 
 ## 📰 Political Intelligence Vocabulary (From News Articles)

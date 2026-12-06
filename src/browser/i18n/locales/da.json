@@ -1039,5 +1039,22 @@
       "unavailable": "Din plan kan ikke vises lige nu. Prøv igen senere.",
       "portalUnavailable": "Det er midlertidigt ikke muligt at ændre plan. Prøv igen senere."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Gem denne søgning",
+      "busy": "Gemmer…",
+      "saved": "Gemt – se dine gemte søgninger i medlemsområdet.",
+      "signedOut": "Abonnenter kan få besked om denne søgning",
+      "ended": "Dit abonnement er udløbet. Forny det for at få besked om denne søgning.",
+      "limit": "Du har allerede 25 gemte søgninger, hvilket er det maksimale. Slet en i medlemsområdet for at gemme denne.",
+      "invalid": "En gemt søgning skal have 2 til 200 tegn.",
+      "failed": "Søgningen kunne ikke gemmes. Prøv igen.",
+      "retry": "Prøv igen"
+    },
+    "links": {
+      "savedSearches": "Dine gemte søgninger",
+      "renew": "Forny dit abonnement"
+    }
   }
 }

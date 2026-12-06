@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-06T04:00:00Z",
+  "startDate": "2018-09-24",
+  "counts": { "member": 1, "vote": 3, "document": 1 },
+  "entries": [
+    { "id": "member:1", "kind": "member", "title": "Magdalena Andersson (S)", "url": "https://data.riksdagen.se/personlista/?iid=1&utformat=html", "terms": ["magdalena", "andersson", "s"], "publishedOn": "2026-12-05" },
+    { "id": "vote:A", "kind": "vote", "title": "FiU1 Statens budget 2027", "url": "https://data.riksdagen.se/votering/A/html", "terms": ["fiu1", "statens", "budget", "2027"], "publishedOn": "2026-12-05" },
+    { "id": "vote:B", "kind": "vote", "title": "SkU1 Skatt på arbete", "url": "https://data.riksdagen.se/votering/B/html", "terms": ["sku1", "skatt", "på", "arbete"], "publishedOn": "2026-12-06" },
+    { "id": "vote:C", "kind": "vote", "title": "FiU2 Budget for older years", "url": "https://data.riksdagen.se/votering/C/html", "terms": ["fiu2", "budget", "for", "older", "years"], "publishedOn": "2026-11-20" },
+    { "id": "document:D", "kind": "document", "title": "2026/27:FiU1 Statens budget", "url": "https://data.riksdagen.se/dokument/D.html", "terms": ["2026/27:fiu1", "fiu1", "statens", "budget"], "publishedOn": "2026-12-06" }
+  ]
+}

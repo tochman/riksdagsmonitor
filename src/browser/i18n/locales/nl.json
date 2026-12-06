@@ -1039,5 +1039,22 @@
       "unavailable": "Je abonnement kan nu niet worden getoond. Probeer het later opnieuw.",
       "portalUnavailable": "Abonnementswijzigingen zijn tijdelijk niet mogelijk. Probeer het later opnieuw."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Deze zoekopdracht opslaan",
+      "busy": "Bezig met opslaan…",
+      "saved": "Opgeslagen – bekijk je opgeslagen zoekopdrachten in het ledengedeelte.",
+      "signedOut": "Abonnees kunnen meldingen krijgen voor deze zoekopdracht",
+      "ended": "Je abonnement is beëindigd. Verleng het om meldingen voor deze zoekopdracht te krijgen.",
+      "limit": "Je hebt al 25 opgeslagen zoekopdrachten, het maximum. Verwijder er een in het ledengedeelte om deze op te slaan.",
+      "invalid": "Een opgeslagen zoekopdracht moet 2 tot 200 tekens hebben.",
+      "failed": "De zoekopdracht kon niet worden opgeslagen. Probeer het opnieuw.",
+      "retry": "Opnieuw proberen"
+    },
+    "links": {
+      "savedSearches": "Je opgeslagen zoekopdrachten",
+      "renew": "Abonnement verlengen"
+    }
   }
 }

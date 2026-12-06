@@ -1039,5 +1039,22 @@
       "unavailable": "Tu plan no se puede mostrar en este momento. Inténtalo de nuevo más tarde.",
       "portalUnavailable": "Los cambios de plan no están disponibles temporalmente. Inténtalo de nuevo más tarde."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Guardar esta búsqueda",
+      "busy": "Guardando…",
+      "saved": "Guardada: consulta tus búsquedas guardadas en el área de miembros.",
+      "signedOut": "Los suscriptores pueden recibir alertas de esta búsqueda",
+      "ended": "Tu suscripción ha terminado. Renuévala para recibir alertas de esta búsqueda.",
+      "limit": "Ya tienes 25 búsquedas guardadas, el máximo permitido. Elimina una en el área de miembros para guardar esta.",
+      "invalid": "Una búsqueda guardada debe tener entre 2 y 200 caracteres.",
+      "failed": "No se pudo guardar la búsqueda. Inténtalo de nuevo.",
+      "retry": "Intentar de nuevo"
+    },
+    "links": {
+      "savedSearches": "Tus búsquedas guardadas",
+      "renew": "Renovar tu suscripción"
+    }
   }
 }

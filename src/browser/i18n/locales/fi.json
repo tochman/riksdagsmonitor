@@ -1039,5 +1039,22 @@
       "unavailable": "Tilaustasi ei voi näyttää juuri nyt. Yritä myöhemmin uudelleen.",
       "portalUnavailable": "Tilauksen muuttaminen ei ole juuri nyt mahdollista. Yritä myöhemmin uudelleen."
     }
+  },
+  "alerts": {
+    "save": {
+      "button": "Tallenna tämä haku",
+      "busy": "Tallennetaan…",
+      "saved": "Tallennettu – näet tallennetut hakusi jäsenalueella.",
+      "signedOut": "Tilaajat voivat saada ilmoituksia tästä hausta",
+      "ended": "Tilauksesi on päättynyt. Uusi se saadaksesi ilmoituksia tästä hausta.",
+      "limit": "Sinulla on jo 25 tallennettua hakua, mikä on enimmäismäärä. Poista yksi jäsenalueella tallentaaksesi tämän.",
+      "invalid": "Tallennetussa haussa on oltava 2–200 merkkiä.",
+      "failed": "Hakua ei voitu tallentaa. Yritä uudelleen.",
+      "retry": "Yritä uudelleen"
+    },
+    "links": {
+      "savedSearches": "Tallennetut hakusi",
+      "renew": "Uusi tilauksesi"
+    }
   }
 }
