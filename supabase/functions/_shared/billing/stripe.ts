@@ -76,6 +76,12 @@ export interface StripePort {
   createPortalSession(request: { customerId: string; returnUrl: string }): Promise<StripeResult<{ url: string }>>;
   /** A cheap read (the monthly price) that tells whether Stripe answers. */
   ping(): Promise<StripeResult<null>>;
+  /**
+   * Cancels a subscription at once (`DELETE /v1/subscriptions/:id`), used by
+   * U8's account deletion. A subscription that is already cancelled or gone
+   * counts as cancelled.
+   */
+  cancelSubscription(subscriptionId: string): Promise<StripeResult<'canceled'>>;
   /** Reads a subscription object from a webhook payload with this account's price ids. */
   readSubscription(raw: unknown): StripeSubscription | null;
 }
@@ -85,7 +91,7 @@ export type FormValue = string | number | boolean | null | undefined | FormValue
 /** The parts of `fetch` the adapter uses; Web `fetch` satisfies it. */
 export type FetchLike = (
   url: string,
-  init: { method: 'GET' | 'POST'; headers: Record<string, string>; body?: string },
+  init: { method: 'GET' | 'POST' | 'DELETE'; headers: Record<string, string>; body?: string },
 ) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>;
 
 function appendForm(params: URLSearchParams, key: string, value: FormValue): void {
@@ -191,7 +197,7 @@ export function createStripeFetchPort(options: {
   const fetchFn: FetchLike = options.fetchFn ?? ((url, init) => fetch(url, init));
 
   async function call<T>(
-    method: 'GET' | 'POST',
+    method: 'GET' | 'POST' | 'DELETE',
     path: string,
     parse: (body: unknown) => T | null,
     form?: Record<string, FormValue>,
@@ -250,5 +256,15 @@ export function createStripeFetchPort(options: {
     },
 
     readSubscription: (raw) => parseSubscription(raw, prices),
+
+    cancelSubscription: async (subscriptionId) => {
+      const result = await call('DELETE', `/subscriptions/${encodeURIComponent(subscriptionId)}`, (body) =>
+        asRecord(body) ? ('canceled' as const) : null);
+      // Already cancelled or deleted: Stripe answers 404, or 400 `resource_missing`.
+      if (!result.ok && (result.reason === 'not_found' || (result.reason === 'invalid' && result.code === 'resource_missing'))) {
+        return { ok: true, value: 'canceled' };
+      }
+      return result;
+    },
   };
 }

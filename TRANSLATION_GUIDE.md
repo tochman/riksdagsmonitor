@@ -720,6 +720,32 @@ written in English and Swedish only, in
 `supabase/functions/_shared/notify/templates/`. The button, Try again and the
 links are listed in `sentenceCaseKeys`.
 
+### Members' area, sign-in and your data (`members.*`, `signIn.*`, `privacy.*`)
+
+The members' area pages (`src/browser/members/`), the sign-in page
+(`src/browser/sign-in/sign-in.ts`) and the "Your data" section of the account
+page (`src/browser/billing/account.ts`), all unit U8 (`ARCHITECTURE.md`,
+"Members' Area Pattern"), take their texts from these three namespaces.
+English and Swedish are written by hand; the other 12 languages are AI drafts
+that still need a native check.
+
+| Key group | What it holds |
+|---|---|
+| `members.gate.*` | The access messages every members page shares: checking, signed out, session ended, subscription ended with its renew link, and unavailable. |
+| `members.hub.*` | The hub's title, lead, the count of new alert items (`{{count}}`), and the four links. |
+| `members.history.*` | The voting history page: the member search box and its help, the match count, the seat date (`{{date}}`), the table caption (`{{name}}`, `{{count}}`), column headings, the four vote choices, and the loading, missing, failed and no-votes messages. |
+| `members.forecasts.*` | The forecasts page: the week (`{{week}}`, `{{year}}`; put them in the order your language uses), "Expected in …", the basis with its matter count, "Too little data to estimate", and the empty message. |
+| `members.briefings.*` | The briefings page: the read button and its label (`{{title}}`), and the empty, loading and failed messages. |
+| `members.searches.*` | The saved searches page: the "New" mark, the new-item count, the saved date, the delete button and its label (`{{query}}`; use your language's quotation marks), and the deleted, failed and empty messages. |
+| `signIn.*` | The sign-in page: the email form, the sent message, the invalid-email and unavailable messages, and the expired-link and failed-sign-in messages from the email link. |
+| `privacy.account.*` | "Your data" on the account page: download, delete, the confirmation dialog, and the downloaded, deleted and failed messages. |
+
+Counts are written as "label: {{count}}" rather than as a plural sentence, so
+no language needs plural forms. The word DELETE that the reader types to
+confirm deletion is checked exactly, so it stays in English in every
+language; the sentence around it is translated. Headings, column headings,
+buttons and links are listed in `sentenceCaseKeys`.
+
 ---
 
 ## 📰 Political Intelligence Vocabulary (From News Articles)

@@ -1,0 +1,46 @@
+{
+  "voteringlista": {
+    "@antal": "3",
+    "votering": [
+      {
+        "rm": "2026/27",
+        "beteckning": "FiU1",
+        "punkt": "2",
+        "votering_id": "AAAA0001-0000-0000-0000-000000000001",
+        "intressent_id": "0999000000001",
+        "namn": "Test Ledamot",
+        "parti": "S",
+        "rost": "Ja",
+        "avser": "sakfrågan",
+        "votering": "huvud",
+        "systemdatum": "2026-11-25 15:42:10"
+      },
+      {
+        "rm": "2026/27",
+        "beteckning": "UbU3",
+        "punkt": "1",
+        "votering_id": "AAAA0001-0000-0000-0000-000000000002",
+        "intressent_id": "0999000000001",
+        "namn": "Test Ledamot",
+        "parti": "S",
+        "rost": "Nej",
+        "avser": "sakfrågan",
+        "votering": "huvud",
+        "systemdatum": "2026-12-02 16:05:00"
+      },
+      {
+        "rm": "2026/27",
+        "beteckning": "JuU5",
+        "punkt": "4",
+        "votering_id": "AAAA0001-0000-0000-0000-000000000003",
+        "intressent_id": "0999000000001",
+        "namn": "Test Ledamot",
+        "parti": "S",
+        "rost": "Frånvarande",
+        "avser": "motivering",
+        "votering": "huvud",
+        "systemdatum": "2026-10-14 14:00:00"
+      }
+    ]
+  }
+}

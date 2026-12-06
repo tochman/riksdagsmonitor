@@ -1056,5 +1056,116 @@
       "savedSearches": "Tus búsquedas guardadas",
       "renew": "Renovar tu suscripción"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Comprobando tu suscripción…",
+      "signedOut": "Inicia sesión para abrir el área de miembros.",
+      "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión para continuar.",
+      "ended": "Tu suscripción ha terminado. Renuévala para volver a abrir el área de miembros.",
+      "renew": "Renovar tu suscripción",
+      "unavailable": "El área de miembros no está disponible temporalmente. Inténtalo de nuevo más tarde."
+    },
+    "hub": {
+      "title": "Área de miembros",
+      "lead": "Todo lo que añade tu suscripción, en un solo lugar.",
+      "newCount": "Elementos nuevos en tus últimas alertas: {{count}}",
+      "links": {
+        "history": "Historiales de votación",
+        "forecasts": "Previsiones de las comisiones",
+        "briefings": "Boletines semanales",
+        "searches": "Búsquedas guardadas"
+      }
+    },
+    "history": {
+      "title": "Historiales de votación",
+      "lead": "Cada voto que un diputado ha emitido en esta legislatura, del más reciente al más antiguo.",
+      "searchLabel": "Buscar un diputado",
+      "searchHelp": "Escribe parte de un nombre y elige un diputado de la lista.",
+      "matches": "Diputados que coinciden: {{count}}",
+      "loading": "Cargando los votos…",
+      "missing": "Todavía no hay historial de votación para este diputado. Se añadirá en la próxima actualización nocturna.",
+      "failed": "No se pudieron cargar los votos. Inténtalo de nuevo.",
+      "noVotes": "Este diputado aún no ha votado en esta legislatura.",
+      "tookSeat": "Ocupó su escaño el {{date}}.",
+      "caption": "Votos de {{name}} en esta legislatura: {{count}}",
+      "columns": {
+        "date": "Fecha",
+        "matter": "Asunto",
+        "subject": "Objeto",
+        "vote": "Voto"
+      },
+      "votes": {
+        "yes": "Sí",
+        "no": "No",
+        "abstain": "Abstención",
+        "absent": "Ausente"
+      }
+    },
+    "forecasts": {
+      "title": "Previsiones de las comisiones",
+      "lead": "Cuándo se espera que cada comisión emita su dictamen sobre sus asuntos abiertos, según lo que ha tardado en esta legislatura.",
+      "week": "semana {{week}}, {{year}}",
+      "expected": "Previsto para la {{week}}",
+      "basis": "Según la mediana del tiempo de tramitación de la comisión en esta legislatura ({{count}} asuntos)",
+      "tooLittleData": "Hay muy pocos datos para estimar",
+      "empty": "Ninguna comisión tiene asuntos abiertos en este momento."
+    },
+    "briefings": {
+      "title": "Boletines semanales",
+      "lead": "Todos los números del boletín semanal, del más reciente al más antiguo.",
+      "empty": "Todavía no hay boletines. El primero llega esta semana.",
+      "read": "Leer",
+      "readLabel": "Leer {{title}}",
+      "loading": "Cargando el boletín…",
+      "failed": "No se pudo cargar el boletín. Inténtalo de nuevo."
+    },
+    "searches": {
+      "title": "Búsquedas guardadas",
+      "lead": "Te enviamos un correo cuando algo nuevo coincide con una búsqueda guardada.",
+      "listTitle": "Tus búsquedas guardadas",
+      "new": "Nuevo",
+      "newCount": "Elementos nuevos en la última alerta: {{count}}",
+      "savedOn": "Guardada el {{date}}",
+      "delete": "Eliminar",
+      "deleteLabel": "Eliminar la búsqueda guardada «{{query}}»",
+      "deleted": "La búsqueda guardada se ha eliminado.",
+      "deleteFailed": "No se pudo eliminar la búsqueda guardada. Inténtalo de nuevo.",
+      "empty": "No tienes búsquedas guardadas. Busca en la página de inicio y elige guardar la búsqueda.",
+      "failed": "No se pudieron cargar tus búsquedas guardadas. Inténtalo de nuevo."
+    }
+  },
+  "signIn": {
+    "title": "Iniciar sesión",
+    "lead": "Te enviamos un enlace por correo. Ábrelo en este dispositivo y habrás iniciado sesión; no hay contraseña.",
+    "email": "Correo electrónico",
+    "submit": "Enviarme un enlace de acceso",
+    "noAccount": "¿Aún no tienes suscripción?",
+    "invalidEmail": "Escribe un correo electrónico válido, por ejemplo nombre@example.org.",
+    "sent": "Revisa tu correo. Te hemos enviado un enlace de acceso; ábrelo en este dispositivo.",
+    "unavailable": "El inicio de sesión no está disponible temporalmente. Inténtalo de nuevo más tarde.",
+    "errors": {
+      "linkExpired": "El enlace de acceso ha caducado o ya se ha usado. Escribe tu correo para recibir uno nuevo.",
+      "unavailable": "El inicio de sesión no ha funcionado ahora. Inténtalo de nuevo."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Tus datos",
+      "downloadHelp": "Descarga en un solo archivo todo lo que guardamos sobre ti.",
+      "download": "Descargar mis datos",
+      "downloaded": "Tus datos se han descargado.",
+      "downloadFailed": "No se pudieron descargar tus datos. Inténtalo de nuevo.",
+      "deleteHelp": "Al eliminar tu cuenta, tu suscripción se cancela de inmediato y se borran tus búsquedas guardadas y alertas. No se puede deshacer.",
+      "delete": "Eliminar mi cuenta",
+      "dialogTitle": "¿Eliminar tu cuenta?",
+      "dialogHelp": "Tu suscripción se cancela ahora y se eliminan tu cuenta, tus búsquedas guardadas y tus alertas. Escribe DELETE para confirmar.",
+      "confirmLabel": "Escribe DELETE",
+      "confirm": "Eliminar mi cuenta",
+      "cancel": "Cancelar",
+      "deleted": "Tu cuenta se ha eliminado.",
+      "deleteFailed": "Tu cuenta no se ha eliminado. Inténtalo de nuevo más tarde.",
+      "home": "Ir a la página de inicio"
+    }
   }
 }

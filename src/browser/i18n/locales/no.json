@@ -1056,5 +1056,116 @@
       "savedSearches": "Dine lagrede søk",
       "renew": "Forny abonnementet"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Sjekker abonnementet ditt…",
+      "signedOut": "Logg inn for å åpne medlemsområdet.",
+      "sessionExpired": "Økten din er utløpt. Logg inn igjen for å fortsette.",
+      "ended": "Abonnementet ditt er avsluttet. Forny det for å åpne medlemsområdet igjen.",
+      "renew": "Forny abonnementet",
+      "unavailable": "Medlemsområdet er midlertidig utilgjengelig. Prøv igjen senere."
+    },
+    "hub": {
+      "title": "Medlemsområde",
+      "lead": "Alt abonnementet ditt gir, samlet på ett sted.",
+      "newCount": "Nye treff i de siste varslene dine: {{count}}",
+      "links": {
+        "history": "Voteringshistorikk",
+        "forecasts": "Prognoser for komiteene",
+        "briefings": "Ukentlige nyhetsbrev",
+        "searches": "Lagrede søk"
+      }
+    },
+    "history": {
+      "title": "Voteringshistorikk",
+      "lead": "Hver stemme et medlem har avgitt i denne valgperioden, nyeste først.",
+      "searchLabel": "Finn et medlem",
+      "searchHelp": "Skriv en del av et navn, og velg deretter et medlem i listen.",
+      "matches": "Medlemmer som passer: {{count}}",
+      "loading": "Henter stemmene…",
+      "missing": "Det finnes ingen voteringshistorikk for dette medlemmet ennå. Den legges til ved neste nattlige oppdatering.",
+      "failed": "Stemmene kunne ikke hentes. Prøv igjen.",
+      "noVotes": "Dette medlemmet har ikke stemt ennå i denne valgperioden.",
+      "tookSeat": "Tok sete den {{date}}.",
+      "caption": "Stemmer avgitt av {{name}} i denne valgperioden: {{count}}",
+      "columns": {
+        "date": "Dato",
+        "matter": "Sak",
+        "subject": "Gjelder",
+        "vote": "Stemme"
+      },
+      "votes": {
+        "yes": "Ja",
+        "no": "Nei",
+        "abstain": "Avsto",
+        "absent": "Fraværende"
+      }
+    },
+    "forecasts": {
+      "title": "Prognoser for komiteene",
+      "lead": "Når hver komité ventes å avgi innstilling i sine åpne saker, ut fra hvor lang tid det har tatt i denne valgperioden.",
+      "week": "uke {{week}}, {{year}}",
+      "expected": "Ventet i {{week}}",
+      "basis": "Ut fra komiteens median behandlingstid i denne valgperioden ({{count}} saker)",
+      "tooLittleData": "For lite data til en prognose",
+      "empty": "Ingen komité har åpne saker akkurat nå."
+    },
+    "briefings": {
+      "title": "Ukentlige nyhetsbrev",
+      "lead": "Alle utgaver av det ukentlige nyhetsbrevet, nyeste først.",
+      "empty": "Det finnes ingen nyhetsbrev ennå. Det første kommer denne uken.",
+      "read": "Les",
+      "readLabel": "Les {{title}}",
+      "loading": "Henter nyhetsbrevet…",
+      "failed": "Nyhetsbrevet kunne ikke hentes. Prøv igjen."
+    },
+    "searches": {
+      "title": "Lagrede søk",
+      "lead": "Vi sender deg en e-post når noe nytt passer med et lagret søk.",
+      "listTitle": "Dine lagrede søk",
+      "new": "Ny",
+      "newCount": "Nye treff i det siste varselet: {{count}}",
+      "savedOn": "Lagret {{date}}",
+      "delete": "Slett",
+      "deleteLabel": "Slett det lagrede søket «{{query}}»",
+      "deleted": "Det lagrede søket ble slettet.",
+      "deleteFailed": "Det lagrede søket kunne ikke slettes. Prøv igjen.",
+      "empty": "Du har ingen lagrede søk. Søk på forsiden, og velg deretter å lagre søket.",
+      "failed": "De lagrede søkene dine kunne ikke hentes. Prøv igjen."
+    }
+  },
+  "signIn": {
+    "title": "Logg inn",
+    "lead": "Vi sender deg en lenke på e-post. Åpne den på denne enheten, så er du logget inn; det finnes ikke noe passord.",
+    "email": "E-postadresse",
+    "submit": "Send meg en innloggingslenke",
+    "noAccount": "Ikke abonnement ennå?",
+    "invalidEmail": "Skriv inn en gyldig e-postadresse, for eksempel navn@example.org.",
+    "sent": "Sjekk e-posten din. Vi har sendt deg en innloggingslenke; åpne den på denne enheten.",
+    "unavailable": "Innlogging er midlertidig utilgjengelig. Prøv igjen senere.",
+    "errors": {
+      "linkExpired": "Innloggingslenken er utløpt eller allerede brukt. Skriv inn e-posten din for å få en ny.",
+      "unavailable": "Innloggingen fungerte ikke akkurat nå. Prøv igjen."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Dine data",
+      "downloadHelp": "Last ned alt vi lagrer om deg, som én fil.",
+      "download": "Last ned dataene mine",
+      "downloaded": "Dataene dine er lastet ned.",
+      "downloadFailed": "Dataene dine kunne ikke lastes ned. Prøv igjen.",
+      "deleteHelp": "Når du sletter kontoen din, avsluttes abonnementet med en gang, og de lagrede søkene og varslene dine fjernes. Det kan ikke angres.",
+      "delete": "Slett kontoen min",
+      "dialogTitle": "Slette kontoen din?",
+      "dialogHelp": "Abonnementet avsluttes nå, og kontoen din, de lagrede søkene og varslene slettes. Skriv DELETE for å bekrefte.",
+      "confirmLabel": "Skriv DELETE",
+      "confirm": "Slett kontoen min",
+      "cancel": "Avbryt",
+      "deleted": "Kontoen din er slettet.",
+      "deleteFailed": "Kontoen din ble ikke slettet. Prøv igjen senere.",
+      "home": "Gå til forsiden"
+    }
   }
 }

@@ -84,6 +84,7 @@ function makeDeps() {
     })),
     ping: vi.fn<StripePort['ping']>(async () => ({ ok: true, value: null })),
     readSubscription: vi.fn<StripePort['readSubscription']>((raw) => parseSubscription(raw, PRICES)),
+    cancelSubscription: vi.fn<StripePort['cancelSubscription']>(async () => ({ ok: true, value: 'canceled' })),
   };
   const store: Fake<SubscriptionStore> = {
     findByAccount: vi.fn<SubscriptionStore['findByAccount']>(async () => ({ ok: true, value: null })),

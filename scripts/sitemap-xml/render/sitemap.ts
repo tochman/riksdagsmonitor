@@ -69,7 +69,8 @@ function publicPageEntries(): string {
   entry('privacy_sv.html', 'monthly', '0.3', privacyAlternates);
   entry('open-data/index.html', 'weekly', '0.6');
   // U6: the Subscribe page. The account page is personal (noindex) and is
-  // left out on purpose.
+  // left out on purpose, as are U8's members' area (`members/`) and
+  // sign-in page (`sign-in/`).
   entry('subscribe/index.html', 'monthly', '0.5');
   return xml;
 }

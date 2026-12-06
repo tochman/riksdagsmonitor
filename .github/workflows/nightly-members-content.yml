@@ -1,0 +1,63 @@
+name: Nightly members' content
+
+# Unit U8 (US8.6, US8.11): builds the members' files and uploads them to the
+# private "members" Supabase Storage bucket, which only the members-file
+# Edge Function reads, after its access check:
+#   - one voting history per seated member, from the Riksdag open-data vote
+#     list (at most four requests a second, one retry), and the member index;
+#   - the committee forecasts, from cia-data/ with U3's forecastReportWeek.
+# Runs at 04:30 UTC, after the 03:30 data refresh and before the 05:00
+# alerts. Each file is uploaded only once it is fully built, so a failed run
+# leaves yesterday's files in place. Exit status 2 (some members failed,
+# each named in the log) fails the run so it is noticed.
+on:
+  schedule:
+    - cron: '30 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-members-content
+  cancel-in-progress: false
+
+jobs:
+  build-members-content:
+    name: Build and upload members' files
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            data.riksdagen.se:443
+            *.supabase.co:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build and upload members' files
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npx --no-install tsx scripts/build-members-content.ts --cia-dir cia-data

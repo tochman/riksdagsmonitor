@@ -1056,5 +1056,116 @@
       "savedSearches": "Je opgeslagen zoekopdrachten",
       "renew": "Abonnement verlengen"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Je abonnement wordt gecontroleerd…",
+      "signedOut": "Log in om het ledengedeelte te openen.",
+      "sessionExpired": "Je sessie is verlopen. Log opnieuw in om verder te gaan.",
+      "ended": "Je abonnement is beëindigd. Verleng het om het ledengedeelte weer te openen.",
+      "renew": "Abonnement verlengen",
+      "unavailable": "Het ledengedeelte is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+    },
+    "hub": {
+      "title": "Ledengedeelte",
+      "lead": "Alles wat je abonnement toevoegt, op één plek.",
+      "newCount": "Nieuwe items in je laatste meldingen: {{count}}",
+      "links": {
+        "history": "Stemgeschiedenis",
+        "forecasts": "Prognoses voor de commissies",
+        "briefings": "Wekelijkse nieuwsbrieven",
+        "searches": "Opgeslagen zoekopdrachten"
+      }
+    },
+    "history": {
+      "title": "Stemgeschiedenis",
+      "lead": "Elke stem die een lid in deze zittingsperiode heeft uitgebracht, de nieuwste eerst.",
+      "searchLabel": "Zoek een lid",
+      "searchHelp": "Typ een deel van een naam en kies dan een lid uit de lijst.",
+      "matches": "Passende leden: {{count}}",
+      "loading": "De stemmen worden geladen…",
+      "missing": "Er is nog geen stemgeschiedenis voor dit lid. Die wordt bij de volgende nachtelijke update toegevoegd.",
+      "failed": "De stemmen konden niet worden geladen. Probeer het opnieuw.",
+      "noVotes": "Dit lid heeft in deze zittingsperiode nog niet gestemd.",
+      "tookSeat": "Nam zitting op {{date}}.",
+      "caption": "Stemmen van {{name}} in deze zittingsperiode: {{count}}",
+      "columns": {
+        "date": "Datum",
+        "matter": "Zaak",
+        "subject": "Onderwerp",
+        "vote": "Stem"
+      },
+      "votes": {
+        "yes": "Voor",
+        "no": "Tegen",
+        "abstain": "Onthouden",
+        "absent": "Afwezig"
+      }
+    },
+    "forecasts": {
+      "title": "Prognoses voor de commissies",
+      "lead": "Wanneer elke commissie naar verwachting verslag uitbrengt over haar open zaken, op basis van hoe lang dat in deze zittingsperiode duurde.",
+      "week": "week {{week}}, {{year}}",
+      "expected": "Verwacht in {{week}}",
+      "basis": "Op basis van de mediane behandeltijd van de commissie in deze zittingsperiode ({{count}} zaken)",
+      "tooLittleData": "Te weinig gegevens voor een schatting",
+      "empty": "Geen enkele commissie heeft op dit moment open zaken."
+    },
+    "briefings": {
+      "title": "Wekelijkse nieuwsbrieven",
+      "lead": "Alle nummers van de wekelijkse nieuwsbrief, de nieuwste eerst.",
+      "empty": "Er zijn nog geen nieuwsbrieven. De eerste komt deze week.",
+      "read": "Lezen",
+      "readLabel": "{{title}} lezen",
+      "loading": "De nieuwsbrief wordt geladen…",
+      "failed": "De nieuwsbrief kon niet worden geladen. Probeer het opnieuw."
+    },
+    "searches": {
+      "title": "Opgeslagen zoekopdrachten",
+      "lead": "We mailen je wanneer iets nieuws bij een opgeslagen zoekopdracht past.",
+      "listTitle": "Je opgeslagen zoekopdrachten",
+      "new": "Nieuw",
+      "newCount": "Nieuwe items in de laatste melding: {{count}}",
+      "savedOn": "Opgeslagen op {{date}}",
+      "delete": "Verwijderen",
+      "deleteLabel": "Opgeslagen zoekopdracht ‘{{query}}’ verwijderen",
+      "deleted": "De opgeslagen zoekopdracht is verwijderd.",
+      "deleteFailed": "De opgeslagen zoekopdracht kon niet worden verwijderd. Probeer het opnieuw.",
+      "empty": "Je hebt geen opgeslagen zoekopdrachten. Zoek op de startpagina en kies dan om de zoekopdracht op te slaan.",
+      "failed": "Je opgeslagen zoekopdrachten konden niet worden geladen. Probeer het opnieuw."
+    }
+  },
+  "signIn": {
+    "title": "Inloggen",
+    "lead": "We mailen je een link. Open die op dit apparaat en je bent ingelogd; er is geen wachtwoord.",
+    "email": "E-mailadres",
+    "submit": "Mail mij een inloglink",
+    "noAccount": "Nog geen abonnement?",
+    "invalidEmail": "Vul een geldig e-mailadres in, bijvoorbeeld naam@example.org.",
+    "sent": "Kijk in je e-mail. We hebben je een inloglink gestuurd; open die op dit apparaat.",
+    "unavailable": "Inloggen is tijdelijk niet mogelijk. Probeer het later opnieuw.",
+    "errors": {
+      "linkExpired": "Die inloglink is verlopen of al gebruikt. Vul je e-mailadres in om een nieuwe te krijgen.",
+      "unavailable": "Inloggen lukte zojuist niet. Probeer het opnieuw."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Je gegevens",
+      "downloadHelp": "Download alles wat we over je bewaren als één bestand.",
+      "download": "Mijn gegevens downloaden",
+      "downloaded": "Je gegevens zijn gedownload.",
+      "downloadFailed": "Je gegevens konden niet worden gedownload. Probeer het opnieuw.",
+      "deleteHelp": "Als je je account verwijdert, stopt je abonnement meteen en worden je opgeslagen zoekopdrachten en meldingen verwijderd. Dit kan niet ongedaan worden gemaakt.",
+      "delete": "Mijn account verwijderen",
+      "dialogTitle": "Je account verwijderen?",
+      "dialogHelp": "Je abonnement stopt nu, en je account, opgeslagen zoekopdrachten en meldingen worden verwijderd. Typ DELETE om te bevestigen.",
+      "confirmLabel": "Typ DELETE",
+      "confirm": "Mijn account verwijderen",
+      "cancel": "Annuleren",
+      "deleted": "Je account is verwijderd.",
+      "deleteFailed": "Je account is niet verwijderd. Probeer het later opnieuw.",
+      "home": "Naar de startpagina"
+    }
   }
 }

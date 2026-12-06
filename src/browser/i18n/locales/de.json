@@ -1056,5 +1056,116 @@
       "savedSearches": "Ihre gespeicherten Suchen",
       "renew": "Abonnement verlängern"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Ihr Abonnement wird geprüft…",
+      "signedOut": "Melden Sie sich an, um den Mitgliederbereich zu öffnen.",
+      "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, um fortzufahren.",
+      "ended": "Ihr Abonnement ist beendet. Verlängern Sie es, um den Mitgliederbereich wieder zu öffnen.",
+      "renew": "Abonnement verlängern",
+      "unavailable": "Der Mitgliederbereich ist vorübergehend nicht erreichbar. Bitte versuchen Sie es später erneut."
+    },
+    "hub": {
+      "title": "Mitgliederbereich",
+      "lead": "Alles, was Ihr Abonnement bietet, an einem Ort.",
+      "newCount": "Neue Treffer in Ihren letzten Benachrichtigungen: {{count}}",
+      "links": {
+        "history": "Abstimmungsverläufe",
+        "forecasts": "Prognosen für die Ausschüsse",
+        "briefings": "Wöchentliche Briefings",
+        "searches": "Gespeicherte Suchen"
+      }
+    },
+    "history": {
+      "title": "Abstimmungsverläufe",
+      "lead": "Jede Stimme, die ein Mitglied in dieser Wahlperiode abgegeben hat, die neueste zuerst.",
+      "searchLabel": "Mitglied suchen",
+      "searchHelp": "Geben Sie einen Teil eines Namens ein und wählen Sie dann ein Mitglied aus der Liste.",
+      "matches": "Passende Mitglieder: {{count}}",
+      "loading": "Die Stimmen werden geladen…",
+      "missing": "Für dieses Mitglied gibt es noch keinen Abstimmungsverlauf. Er wird bei der nächsten nächtlichen Aktualisierung ergänzt.",
+      "failed": "Die Stimmen konnten nicht geladen werden. Bitte versuchen Sie es erneut.",
+      "noVotes": "Dieses Mitglied hat in dieser Wahlperiode noch nicht abgestimmt.",
+      "tookSeat": "Hat das Mandat am {{date}} angetreten.",
+      "caption": "Stimmen von {{name}} in dieser Wahlperiode: {{count}}",
+      "columns": {
+        "date": "Datum",
+        "matter": "Vorlage",
+        "subject": "Betrifft",
+        "vote": "Stimme"
+      },
+      "votes": {
+        "yes": "Ja",
+        "no": "Nein",
+        "abstain": "Enthalten",
+        "absent": "Abwesend"
+      }
+    },
+    "forecasts": {
+      "title": "Prognosen für die Ausschüsse",
+      "lead": "Wann jeder Ausschuss voraussichtlich über seine offenen Vorlagen berichtet, ausgehend von der bisherigen Dauer in dieser Wahlperiode.",
+      "week": "Woche {{week}}, {{year}}",
+      "expected": "Erwartet in {{week}}",
+      "basis": "Auf Grundlage der mittleren Bearbeitungszeit des Ausschusses in dieser Wahlperiode ({{count}} Vorlagen)",
+      "tooLittleData": "Zu wenige Daten für eine Schätzung",
+      "empty": "Derzeit hat kein Ausschuss offene Vorlagen."
+    },
+    "briefings": {
+      "title": "Wöchentliche Briefings",
+      "lead": "Alle Ausgaben des wöchentlichen Briefings, die neueste zuerst.",
+      "empty": "Es gibt noch keine Briefings. Das erste erscheint diese Woche.",
+      "read": "Lesen",
+      "readLabel": "{{title}} lesen",
+      "loading": "Das Briefing wird geladen…",
+      "failed": "Das Briefing konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+    },
+    "searches": {
+      "title": "Gespeicherte Suchen",
+      "lead": "Wir schicken Ihnen eine E-Mail, wenn etwas Neues zu einer gespeicherten Suche passt.",
+      "listTitle": "Ihre gespeicherten Suchen",
+      "new": "Neu",
+      "newCount": "Neue Treffer in der letzten Benachrichtigung: {{count}}",
+      "savedOn": "Gespeichert am {{date}}",
+      "delete": "Löschen",
+      "deleteLabel": "Gespeicherte Suche „{{query}}“ löschen",
+      "deleted": "Die gespeicherte Suche wurde gelöscht.",
+      "deleteFailed": "Die gespeicherte Suche konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.",
+      "empty": "Sie haben keine gespeicherten Suchen. Suchen Sie auf der Startseite und speichern Sie dann die Suche.",
+      "failed": "Ihre gespeicherten Suchen konnten nicht geladen werden. Bitte versuchen Sie es erneut."
+    }
+  },
+  "signIn": {
+    "title": "Anmelden",
+    "lead": "Wir schicken Ihnen einen Link per E-Mail. Öffnen Sie ihn auf diesem Gerät, dann sind Sie angemeldet; ein Passwort gibt es nicht.",
+    "email": "E-Mail-Adresse",
+    "submit": "Anmeldelink per E-Mail senden",
+    "noAccount": "Noch kein Abonnement?",
+    "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein, zum Beispiel name@example.org.",
+    "sent": "Sehen Sie in Ihre E-Mails. Wir haben Ihnen einen Anmeldelink geschickt; öffnen Sie ihn auf diesem Gerät.",
+    "unavailable": "Die Anmeldung ist vorübergehend nicht möglich. Bitte versuchen Sie es später erneut.",
+    "errors": {
+      "linkExpired": "Der Anmeldelink ist abgelaufen oder wurde schon verwendet. Geben Sie Ihre E-Mail-Adresse ein, um einen neuen zu erhalten.",
+      "unavailable": "Die Anmeldung hat gerade nicht funktioniert. Bitte versuchen Sie es erneut."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Ihre Daten",
+      "downloadHelp": "Laden Sie alles, was wir über Sie speichern, als eine Datei herunter.",
+      "download": "Meine Daten herunterladen",
+      "downloaded": "Ihre Daten wurden heruntergeladen.",
+      "downloadFailed": "Ihre Daten konnten nicht heruntergeladen werden. Bitte versuchen Sie es erneut.",
+      "deleteHelp": "Wenn Sie Ihr Konto löschen, endet Ihr Abonnement sofort, und Ihre gespeicherten Suchen und Benachrichtigungen werden entfernt. Das lässt sich nicht rückgängig machen.",
+      "delete": "Mein Konto löschen",
+      "dialogTitle": "Ihr Konto löschen?",
+      "dialogHelp": "Ihr Abonnement endet jetzt, und Ihr Konto, Ihre gespeicherten Suchen und Benachrichtigungen werden gelöscht. Geben Sie zur Bestätigung DELETE ein.",
+      "confirmLabel": "DELETE eingeben",
+      "confirm": "Mein Konto löschen",
+      "cancel": "Abbrechen",
+      "deleted": "Ihr Konto wurde gelöscht.",
+      "deleteFailed": "Ihr Konto wurde nicht gelöscht. Bitte versuchen Sie es später erneut.",
+      "home": "Zur Startseite"
+    }
   }
 }

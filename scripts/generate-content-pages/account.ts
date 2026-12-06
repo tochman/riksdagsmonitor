@@ -8,8 +8,10 @@
  * `data-i18n` keys; `src/browser/billing/account.ts` fills it in.
  *
  * The page is personal, so it is kept out of search engines (`noindex`) and
- * out of the sitemap. Later units add the data download and account
- * deletion to the same page.
+ * out of the sitemap. Unit U8 adds the "Your data" section: the data
+ * download (AC8.10.3) and account deletion with a typed confirmation in a
+ * dialog (AC8.10.4), filled in by `initAccountPrivacy`. The generator
+ * writes the members' area and the sign-in page too ({@link generateBillingPages}).
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -27,7 +29,7 @@ export const ACCOUNT_PAGE_PATH = 'account/index.html';
 export function renderAccountBody(): string {
   return `    <div class="rm-page rm-billing" id="billing-account">
       <h1 data-i18n="billing.account.title">Your account</h1>
-      <section class="rm-billing-section" aria-labelledby="billing-plan-title">
+      <section class="rm-billing-section" aria-labelledby="billing-plan-title" data-rm-billing-plan-section>
         <h2 id="billing-plan-title" data-i18n="billing.account.planTitle">Your plan</h2>
         <p class="rm-billing-help" data-rm-billing-loading data-i18n="billing.account.loading">Loading your plan…</p>
         <div class="rm-billing-notice" data-rm-billing-notice role="status" aria-live="polite" hidden></div>
@@ -37,6 +39,30 @@ export function renderAccountBody(): string {
         </dl>
         <button type="button" class="rm-button" data-rm-billing-portal hidden data-i18n="billing.account.manage">Change or cancel plan</button>
         <p class="rm-billing-help" data-rm-billing-portal-help hidden data-i18n="billing.account.manageHelp">You change or cancel your plan on the payment provider's page, then come back here.</p>
+      </section>
+      <section class="rm-billing-section" aria-labelledby="privacy-account-title">
+        <h2 id="privacy-account-title" data-i18n="privacy.account.title">Your data</h2>
+        <div class="rm-billing-notice" data-rm-privacy-notice role="status" aria-live="polite" tabindex="-1" hidden></div>
+        <div class="rm-billing-privacy" data-rm-privacy-controls>
+          <p class="rm-billing-help" data-i18n="privacy.account.downloadHelp">Download everything we store about you as one file.</p>
+          <button type="button" class="rm-button" data-rm-privacy-download data-i18n="privacy.account.download">Download my data</button>
+          <p class="rm-billing-help" data-i18n="privacy.account.deleteHelp">Deleting your account cancels your subscription at once and removes your saved searches and alerts. It cannot be undone.</p>
+          <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-delete data-i18n="privacy.account.delete">Delete my account</button>
+        </div>
+        <dialog class="rm-billing-dialog" data-rm-privacy-dialog aria-labelledby="privacy-dialog-title" aria-describedby="privacy-dialog-help">
+          <form method="dialog" class="rm-billing-form">
+            <h2 id="privacy-dialog-title" data-i18n="privacy.account.dialogTitle">Delete your account?</h2>
+            <p id="privacy-dialog-help" data-i18n="privacy.account.dialogHelp">This cancels your subscription now and deletes your account, saved searches and alerts. Type DELETE to confirm.</p>
+            <div class="rm-billing-field">
+              <label for="privacy-confirm" data-i18n="privacy.account.confirmLabel">Type DELETE</label>
+              <input id="privacy-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-rm-privacy-confirm-input>
+            </div>
+            <div class="rm-billing-actions">
+              <button type="button" class="rm-button" data-rm-privacy-confirm disabled data-i18n="privacy.account.confirm">Delete my account</button>
+              <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-cancel data-i18n="privacy.account.cancel">Cancel</button>
+            </div>
+          </form>
+        </dialog>
       </section>
     </div>`;
 }

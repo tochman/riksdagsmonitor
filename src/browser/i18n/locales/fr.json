@@ -1056,5 +1056,116 @@
       "savedSearches": "Vos recherches enregistrées",
       "renew": "Renouveler votre abonnement"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Vérification de votre abonnement…",
+      "signedOut": "Connectez-vous pour ouvrir l'espace membres.",
+      "sessionExpired": "Votre session a expiré. Reconnectez-vous pour continuer.",
+      "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir l'espace membres.",
+      "renew": "Renouveler votre abonnement",
+      "unavailable": "L'espace membres est temporairement indisponible. Veuillez réessayer plus tard."
+    },
+    "hub": {
+      "title": "Espace membres",
+      "lead": "Tout ce que votre abonnement apporte, au même endroit.",
+      "newCount": "Nouveaux éléments dans vos dernières alertes : {{count}}",
+      "links": {
+        "history": "Historiques de vote",
+        "forecasts": "Prévisions des commissions",
+        "briefings": "Lettres hebdomadaires",
+        "searches": "Recherches enregistrées"
+      }
+    },
+    "history": {
+      "title": "Historiques de vote",
+      "lead": "Chaque vote exprimé par un député pendant cette législature, du plus récent au plus ancien.",
+      "searchLabel": "Trouver un député",
+      "searchHelp": "Saisissez une partie d'un nom, puis choisissez un député dans la liste.",
+      "matches": "Députés correspondants : {{count}}",
+      "loading": "Chargement des votes…",
+      "missing": "Il n'y a pas encore d'historique de vote pour ce député. Il sera ajouté lors de la prochaine mise à jour nocturne.",
+      "failed": "Les votes n'ont pas pu être chargés. Veuillez réessayer.",
+      "noVotes": "Ce député n'a pas encore voté pendant cette législature.",
+      "tookSeat": "A pris son siège le {{date}}.",
+      "caption": "Votes de {{name}} pendant cette législature : {{count}}",
+      "columns": {
+        "date": "Date",
+        "matter": "Dossier",
+        "subject": "Objet",
+        "vote": "Vote"
+      },
+      "votes": {
+        "yes": "Pour",
+        "no": "Contre",
+        "abstain": "Abstention",
+        "absent": "Absent"
+      }
+    },
+    "forecasts": {
+      "title": "Prévisions des commissions",
+      "lead": "Quand chaque commission devrait rendre son rapport sur ses dossiers ouverts, d'après la durée observée pendant cette législature.",
+      "week": "semaine {{week}}, {{year}}",
+      "expected": "Attendu en {{week}}",
+      "basis": "D'après la durée médiane de traitement de la commission pendant cette législature ({{count}} dossiers)",
+      "tooLittleData": "Trop peu de données pour estimer",
+      "empty": "Aucune commission n'a de dossier ouvert pour le moment."
+    },
+    "briefings": {
+      "title": "Lettres hebdomadaires",
+      "lead": "Tous les numéros de la lettre hebdomadaire, du plus récent au plus ancien.",
+      "empty": "Il n'y a pas encore de lettre. La première arrive cette semaine.",
+      "read": "Lire",
+      "readLabel": "Lire {{title}}",
+      "loading": "Chargement de la lettre…",
+      "failed": "La lettre n'a pas pu être chargée. Veuillez réessayer."
+    },
+    "searches": {
+      "title": "Recherches enregistrées",
+      "lead": "Nous vous envoyons un e-mail quand un nouvel élément correspond à une recherche enregistrée.",
+      "listTitle": "Vos recherches enregistrées",
+      "new": "Nouveau",
+      "newCount": "Nouveaux éléments dans la dernière alerte : {{count}}",
+      "savedOn": "Enregistrée le {{date}}",
+      "delete": "Supprimer",
+      "deleteLabel": "Supprimer la recherche enregistrée « {{query}} »",
+      "deleted": "La recherche enregistrée a été supprimée.",
+      "deleteFailed": "La recherche enregistrée n'a pas pu être supprimée. Veuillez réessayer.",
+      "empty": "Vous n'avez aucune recherche enregistrée. Lancez une recherche sur la page d'accueil, puis choisissez de l'enregistrer.",
+      "failed": "Vos recherches enregistrées n'ont pas pu être chargées. Veuillez réessayer."
+    }
+  },
+  "signIn": {
+    "title": "Se connecter",
+    "lead": "Nous vous envoyons un lien par e-mail. Ouvrez-le sur cet appareil et vous êtes connecté ; il n'y a pas de mot de passe.",
+    "email": "Adresse e-mail",
+    "submit": "M'envoyer un lien de connexion",
+    "noAccount": "Pas encore d'abonnement ?",
+    "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.org.",
+    "sent": "Consultez vos e-mails. Nous vous avons envoyé un lien de connexion ; ouvrez-le sur cet appareil.",
+    "unavailable": "La connexion est temporairement indisponible. Veuillez réessayer plus tard.",
+    "errors": {
+      "linkExpired": "Ce lien de connexion a expiré ou a déjà été utilisé. Saisissez votre e-mail pour en recevoir un nouveau.",
+      "unavailable": "La connexion n'a pas fonctionné pour le moment. Veuillez réessayer."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Vos données",
+      "downloadHelp": "Téléchargez en un seul fichier tout ce que nous conservons à votre sujet.",
+      "download": "Télécharger mes données",
+      "downloaded": "Vos données ont été téléchargées.",
+      "downloadFailed": "Vos données n'ont pas pu être téléchargées. Veuillez réessayer.",
+      "deleteHelp": "Supprimer votre compte met fin immédiatement à votre abonnement et efface vos recherches enregistrées et vos alertes. Cette action est irréversible.",
+      "delete": "Supprimer mon compte",
+      "dialogTitle": "Supprimer votre compte ?",
+      "dialogHelp": "Votre abonnement prend fin maintenant, et votre compte, vos recherches enregistrées et vos alertes sont supprimés. Saisissez DELETE pour confirmer.",
+      "confirmLabel": "Saisissez DELETE",
+      "confirm": "Supprimer mon compte",
+      "cancel": "Annuler",
+      "deleted": "Votre compte a été supprimé.",
+      "deleteFailed": "Votre compte n'a pas été supprimé. Veuillez réessayer plus tard.",
+      "home": "Aller à la page d'accueil"
+    }
   }
 }

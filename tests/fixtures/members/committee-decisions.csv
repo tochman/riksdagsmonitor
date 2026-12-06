@@ -1,0 +1,11 @@
+embedded_id_id,title,header,committee_report,rm,org,created_date,public_date,decision_type
+HA01FiU1,Statens budget 1,Rubrik,FiU1,2026/27,FIU,2026-10-21,2026-10-01,röstning
+HA01FiU2,Statens budget 2,Rubrik,FiU2,2026/27,FIU,2026-10-25,2026-10-01,acklamation
+HA01FiU3,Statens budget 3,Rubrik,FiU3,2026/27,FIU,2026-10-15,2026-10-01,acklamation
+HA01FiU4,Statens budget 4,Rubrik,FiU4,2026/27,FIU,2026-10-31,2026-10-01,röstning
+HA01FiU5,Statens budget 5,Rubrik,FiU5,2026/27,FIU,2026-10-29,2026-10-01,acklamation
+HA01FiU6,Öppen fråga om skatter,Rubrik,FiU6,2026/27,FIU,2026-11-20,2026-11-02,
+HA01UbU1,Reformerad skola,Rubrik,UbU1,2026/27,UBU,2026-11-10,2026-10-20,acklamation
+HA01UbU2,Öppen fråga om högskolan,Rubrik,UbU2,2026/27,UBU,2026-11-25,2026-11-05,-
+HA01XX1,Inte ett utskott,Rubrik,XX1,2026/27,KAMMAREN,2026-11-10,2026-11-01,
+GA01FiU9,Gammal öppen fråga,Rubrik,FiU9,2021/22,FIU,2022-01-20,2022-01-10,

@@ -522,6 +522,29 @@ The renderer emits the manifest contents into the `NewsArticle.citation[]` JSON-
 - CIS Controls v8.1 **16.10** (Apply Secure Design Principles in Application Architectures) — input validation and output encoding at every trust boundary
 - CIS Controls v8.1 **16.11** (Leverage Vetted Modules or Services) — `unified`/`remark`/`rehype`/`gray-matter` are vetted, pinned, and Dependabot-grouped
 
+### 2.5.2 Members' Area Access Gate and Personal Data Requests
+
+The members' area (unit U8; `ARCHITECTURE.md`, "Members' Area Pattern") keeps subscriber-only content out of the public site entirely and lets readers download or delete their data.
+
+**Access gate (server side, every request):**
+- Members' files (voting histories, the member index, committee forecasts) are stored in a private Supabase Storage bucket `members` (`public = false`). Its only policy allows the `service_role`; `anon` and `authenticated` have no access (migration `20261206000002_members_store.sql`, checked by `tests/supabase/migrations/members-store.test.ts`).
+- Only the `members-file` and `members-briefings` Edge Functions read them. Each request first checks the session cookies (unit U1) and the active subscription (unit U6's `isActive`): no session answers 401 `signed_out`, an ended session 401 `session_expired`, a lapsed subscription 403 `subscription_ended`, all before Storage or the database is read.
+- `members-file` serves only paths on an allow-list (`forecasts.json`, `voting-history/index.json`, `voting-history/<digits>.json`); anything else, including `..`, encoded slashes and other accounts' files, is 400 `invalid_path` without a Storage call.
+- Answers are `Cache-Control: private, no-store` with `X-Content-Type-Options: nosniff`, so neither CloudFront nor a shared cache keeps members' content. The members' pages are static shells with no members' content in their HTML, `noindex` and out of the sitemap; the browser check only chooses which notice to show.
+
+**Personal data requests:**
+- `account-export` (`GET`, signed in) returns everything stored about the reader as a JSON attachment, built from one store read per table filtered by the account id; card data is never stored by the site and so is never in it.
+- `account-delete` (`POST`) requires the site's `Origin` (403 otherwise), a signed-in session (401) and the typed confirmation `{ "confirm": "DELETE" }` (400). It cancels the Stripe subscription first and deletes nothing if Stripe fails (503), then deletes the auth user through the admin API (foreign keys cascade to the subscription, saved searches, alert digests and email deliveries), removes the account's members' files and clears both session cookies. A replay after deletion answers 401.
+
+**Nightly job:** `.github/workflows/nightly-members-content.yml` is SHA-pinned, runs `step-security/harden-runner` first with `egress-policy: block` (GitHub, npm, Node.js, `data.riksdagen.se`, `*.supabase.co`), grants only `contents: read`, and reads only the secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (contract test `tests/workflows/members-workflow.test.ts`). It uploads each file only once complete.
+
+**Control Mapping:**
+- ISO 27001:2022 **A.5.15** (Access control) and **A.8.3** (Information access restriction) — server-side check on every request; private bucket, service role only
+- ISO 27001:2022 **A.5.34** (Privacy and protection of PII) — data download and account deletion; Stripe keeps only its legally required billing records
+- NIST CSF 2.0 **PR.AA-05** (Access permissions enforced) — subscription checked per request, never cached
+- NIST CSF 2.0 **PR.DS-01** (Data-at-rest protected) — members' files never on the public S3 origin or CDN
+- CIS Controls v8.1 **3.3** (Configure Data Access Control Lists) and **3.12** (Segment data processing and storage based on sensitivity)
+
 ### 2.6 Monitoring & Logging
 
 **Security Monitoring:**

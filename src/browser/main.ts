@@ -129,6 +129,31 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     containerId: 'billing-account',
     loader: () => import('./billing/account.js').then(({ init }) => init()),
   },
+  // The members' area and the sign-in page (U8): their own modules only.
+  {
+    containerId: 'members-hub',
+    loader: () => import('./members/hub.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-voting-history',
+    loader: () => import('./members/voting-history.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-forecasts',
+    loader: () => import('./members/forecasts.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-briefings',
+    loader: () => import('./members/briefings.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-saved-searches',
+    loader: () => import('./members/saved-searches.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'sign-in',
+    loader: () => import('./sign-in/sign-in.js').then(({ init }) => init()),
+  },
 ];
 
 // ─── Initialization ─────────────────────────────────────────────────────────

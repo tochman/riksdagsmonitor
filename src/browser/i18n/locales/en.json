@@ -1056,5 +1056,116 @@
       "savedSearches": "Your saved searches",
       "renew": "Renew your subscription"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Checking your subscription…",
+      "signedOut": "Sign in to open the members' area.",
+      "sessionExpired": "Your session has ended. Sign in again to go on.",
+      "ended": "Your subscription has ended. Renew it to open the members' area again.",
+      "renew": "Renew your subscription",
+      "unavailable": "The members' area is temporarily unavailable. Please try again later."
+    },
+    "hub": {
+      "title": "Members' area",
+      "lead": "Everything your subscription adds, in one place.",
+      "newCount": "New items in your latest alerts: {{count}}",
+      "links": {
+        "history": "Voting histories",
+        "forecasts": "Committee forecasts",
+        "briefings": "Weekly briefings",
+        "searches": "Saved searches"
+      }
+    },
+    "history": {
+      "title": "Voting histories",
+      "lead": "Every vote a member has cast this term, newest first.",
+      "searchLabel": "Find a member",
+      "searchHelp": "Type part of a name, then choose a member from the list.",
+      "matches": "Matching members: {{count}}",
+      "loading": "Loading the votes…",
+      "missing": "There is no voting history for this member yet. It is added after the next nightly update.",
+      "failed": "The votes could not be loaded. Please try again.",
+      "noVotes": "This member has not voted yet this term.",
+      "tookSeat": "Took their seat on {{date}}.",
+      "caption": "Votes by {{name}} this term: {{count}}",
+      "columns": {
+        "date": "Date",
+        "matter": "Matter",
+        "subject": "Subject",
+        "vote": "Vote"
+      },
+      "votes": {
+        "yes": "Yes",
+        "no": "No",
+        "abstain": "Abstained",
+        "absent": "Absent"
+      }
+    },
+    "forecasts": {
+      "title": "Committee forecasts",
+      "lead": "When each committee is expected to report on its open matters, from how long it has taken this term.",
+      "week": "week {{week}}, {{year}}",
+      "expected": "Expected in {{week}}",
+      "basis": "Based on the committee's median handling time this term ({{count}} matters)",
+      "tooLittleData": "Too little data to estimate",
+      "empty": "No committee has open matters right now."
+    },
+    "briefings": {
+      "title": "Weekly briefings",
+      "lead": "Every issue of the weekly briefing, newest first.",
+      "empty": "There are no briefings yet. The first one arrives this week.",
+      "read": "Read",
+      "readLabel": "Read {{title}}",
+      "loading": "Loading the briefing…",
+      "failed": "The briefing could not be loaded. Please try again."
+    },
+    "searches": {
+      "title": "Saved searches",
+      "lead": "We email you when something new matches a saved search.",
+      "listTitle": "Your saved searches",
+      "new": "New",
+      "newCount": "New items in the latest alert: {{count}}",
+      "savedOn": "Saved on {{date}}",
+      "delete": "Delete",
+      "deleteLabel": "Delete the saved search “{{query}}”",
+      "deleted": "The saved search was deleted.",
+      "deleteFailed": "The saved search could not be deleted. Please try again.",
+      "empty": "You have no saved searches. Search on the homepage, then choose to save the search.",
+      "failed": "Your saved searches could not be loaded. Please try again."
+    }
+  },
+  "signIn": {
+    "title": "Sign in",
+    "lead": "We email you a link. Open it on this device and you are signed in; there is no password.",
+    "email": "Email address",
+    "submit": "Email me a sign-in link",
+    "noAccount": "No subscription yet?",
+    "invalidEmail": "Enter a valid email address, for example name@example.org.",
+    "sent": "Check your email. We sent you a sign-in link; open it on this device.",
+    "unavailable": "Sign-in is temporarily unavailable. Please try again later.",
+    "errors": {
+      "linkExpired": "That sign-in link has expired or was already used. Enter your email to get a new one.",
+      "unavailable": "Sign-in did not work just now. Please try again."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Your data",
+      "downloadHelp": "Download everything we store about you as one file.",
+      "download": "Download my data",
+      "downloaded": "Your data was downloaded.",
+      "downloadFailed": "Your data could not be downloaded. Please try again.",
+      "deleteHelp": "Deleting your account cancels your subscription at once and removes your saved searches and alerts. It cannot be undone.",
+      "delete": "Delete my account",
+      "dialogTitle": "Delete your account?",
+      "dialogHelp": "This cancels your subscription now and deletes your account, saved searches and alerts. Type DELETE to confirm.",
+      "confirmLabel": "Type DELETE",
+      "confirm": "Delete my account",
+      "cancel": "Cancel",
+      "deleted": "Your account has been deleted.",
+      "deleteFailed": "Your account was not deleted. Please try again later.",
+      "home": "Go to the homepage"
+    }
   }
 }

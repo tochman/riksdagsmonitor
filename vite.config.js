@@ -294,7 +294,8 @@ export default defineConfig({
           // `/src/browser/i18n-entry.ts`, which this plugin rewrites to the
           // hashed i18n-entry chunk. The billing pages (U6), Subscribe and
           // the account page, load `/src/browser/main.ts` instead, which
-          // lazy-loads their modules; it is rewritten the same way.
+          // lazy-loads their modules; it is rewritten the same way. The
+          // members' area and the sign-in page (U8) do the same.
           label: 'public-pages',
           sources: [
             { path: 'learn', recurse: true },
@@ -303,6 +304,8 @@ export default defineConfig({
             { path: 'privacy_sv.html' },
             { path: 'subscribe', recurse: true },
             { path: 'account', recurse: true },
+            { path: 'members', recurse: true },
+            { path: 'sign-in', recurse: true },
           ],
         },
       ],

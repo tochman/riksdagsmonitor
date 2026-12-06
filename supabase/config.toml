@@ -126,3 +126,37 @@ import_map = "./functions/deno.json"
 [functions.saved-searches]
 verify_jwt = false
 import_map = "./functions/deno.json"
+
+# Members' area and personal data (unit U8). The browser calls all four with
+# the session cookies, so the platform JWT check is off and each function
+# checks the cookies itself (U1) and, for members-file and
+# members-briefings, the active subscription (U6's isActive).
+#   members-file       SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY (reads the private
+#                      "members" Storage bucket)
+#   members-briefings  SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY
+#   account-export     SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY
+#   account-delete     SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY, SITE_ORIGIN (Origin check),
+#                      STRIPE_SECRET_KEY, STRIPE_PRICE_MONTHLY,
+#                      STRIPE_PRICE_YEARLY (cancels the subscription first)
+# The nightly members-content job runs in GitHub Actions
+# (.github/workflows/nightly-members-content.yml) and reads only the GitHub
+# repository secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+[functions.members-file]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.members-briefings]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.account-export]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.account-delete]
+verify_jwt = false
+import_map = "./functions/deno.json"

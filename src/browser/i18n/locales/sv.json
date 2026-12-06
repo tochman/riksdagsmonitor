@@ -1056,5 +1056,116 @@
       "savedSearches": "Dina sparade sökningar",
       "renew": "Förnya prenumerationen"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Kontrollerar din prenumeration…",
+      "signedOut": "Logga in för att öppna medlemssidorna.",
+      "sessionExpired": "Din inloggning har gått ut. Logga in igen för att fortsätta.",
+      "ended": "Din prenumeration har upphört. Förnya den för att öppna medlemssidorna igen.",
+      "renew": "Förnya prenumerationen",
+      "unavailable": "Medlemssidorna går inte att nå just nu. Försök igen senare."
+    },
+    "hub": {
+      "title": "Medlemssidor",
+      "lead": "Allt som ingår i din prenumeration, på ett ställe.",
+      "newCount": "Nya träffar i dina senaste bevakningar: {{count}}",
+      "links": {
+        "history": "Röstningshistorik",
+        "forecasts": "Prognoser för utskotten",
+        "briefings": "Veckobrev",
+        "searches": "Sparade sökningar"
+      }
+    },
+    "history": {
+      "title": "Röstningshistorik",
+      "lead": "Varje röst en ledamot har lagt under mandatperioden, den senaste först.",
+      "searchLabel": "Sök en ledamot",
+      "searchHelp": "Skriv en del av ett namn och välj sedan en ledamot i listan.",
+      "matches": "Ledamöter som matchar: {{count}}",
+      "loading": "Hämtar rösterna…",
+      "missing": "Det finns ingen röstningshistorik för den här ledamoten än. Den läggs till vid nästa nattliga uppdatering.",
+      "failed": "Rösterna kunde inte hämtas. Försök igen.",
+      "noVotes": "Den här ledamoten har inte röstat än under mandatperioden.",
+      "tookSeat": "Tog plats i riksdagen den {{date}}.",
+      "caption": "Röster av {{name}} under mandatperioden: {{count}}",
+      "columns": {
+        "date": "Datum",
+        "matter": "Ärende",
+        "subject": "Gäller",
+        "vote": "Röst"
+      },
+      "votes": {
+        "yes": "Ja",
+        "no": "Nej",
+        "abstain": "Avstod",
+        "absent": "Frånvarande"
+      }
+    },
+    "forecasts": {
+      "title": "Prognoser för utskotten",
+      "lead": "När varje utskott väntas lämna betänkande om sina öppna ärenden, utifrån hur lång tid det har tagit under mandatperioden.",
+      "week": "vecka {{week}}, {{year}}",
+      "expected": "Väntas {{week}}",
+      "basis": "Utifrån utskottets mediantid för handläggning under mandatperioden ({{count}} ärenden)",
+      "tooLittleData": "För lite underlag för en prognos",
+      "empty": "Inget utskott har öppna ärenden just nu."
+    },
+    "briefings": {
+      "title": "Veckobrev",
+      "lead": "Alla nummer av veckobrevet, det senaste först.",
+      "empty": "Det finns inga veckobrev än. Det första kommer den här veckan.",
+      "read": "Läs",
+      "readLabel": "Läs {{title}}",
+      "loading": "Hämtar veckobrevet…",
+      "failed": "Veckobrevet kunde inte hämtas. Försök igen."
+    },
+    "searches": {
+      "title": "Sparade sökningar",
+      "lead": "Vi mejlar dig när något nytt matchar en sparad sökning.",
+      "listTitle": "Dina sparade sökningar",
+      "new": "Nytt",
+      "newCount": "Nya träffar i den senaste bevakningen: {{count}}",
+      "savedOn": "Sparad den {{date}}",
+      "delete": "Ta bort",
+      "deleteLabel": "Ta bort den sparade sökningen ”{{query}}”",
+      "deleted": "Den sparade sökningen togs bort.",
+      "deleteFailed": "Den sparade sökningen kunde inte tas bort. Försök igen.",
+      "empty": "Du har inga sparade sökningar. Sök på startsidan och välj sedan att spara sökningen.",
+      "failed": "Dina sparade sökningar kunde inte hämtas. Försök igen."
+    }
+  },
+  "signIn": {
+    "title": "Logga in",
+    "lead": "Vi mejlar dig en länk. Öppna den på den här enheten så är du inloggad; det finns inget lösenord.",
+    "email": "E-postadress",
+    "submit": "Mejla mig en inloggningslänk",
+    "noAccount": "Ingen prenumeration än?",
+    "invalidEmail": "Skriv en giltig e-postadress, till exempel namn@example.org.",
+    "sent": "Titta i din e-post. Vi har skickat en inloggningslänk; öppna den på den här enheten.",
+    "unavailable": "Inloggningen fungerar inte just nu. Försök igen senare.",
+    "errors": {
+      "linkExpired": "Inloggningslänken har gått ut eller har redan använts. Skriv din e-postadress för att få en ny.",
+      "unavailable": "Inloggningen fungerade inte just nu. Försök igen."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Dina uppgifter",
+      "downloadHelp": "Ladda ner allt vi sparar om dig som en fil.",
+      "download": "Ladda ner mina uppgifter",
+      "downloaded": "Dina uppgifter har laddats ner.",
+      "downloadFailed": "Dina uppgifter kunde inte laddas ner. Försök igen.",
+      "deleteHelp": "Om du tar bort ditt konto avslutas prenumerationen direkt och dina sparade sökningar och bevakningar tas bort. Det går inte att ångra.",
+      "delete": "Ta bort mitt konto",
+      "dialogTitle": "Ta bort ditt konto?",
+      "dialogHelp": "Prenumerationen avslutas nu och ditt konto, dina sparade sökningar och bevakningar tas bort. Skriv DELETE för att bekräfta.",
+      "confirmLabel": "Skriv DELETE",
+      "confirm": "Ta bort mitt konto",
+      "cancel": "Avbryt",
+      "deleted": "Ditt konto har tagits bort.",
+      "deleteFailed": "Ditt konto togs inte bort. Försök igen senare.",
+      "home": "Gå till startsidan"
+    }
   }
 }

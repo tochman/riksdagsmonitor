@@ -100,4 +100,13 @@ describe('vite.config.js — staticPagesPlugin pageSets', () => {
       /label:\s*['"]public-pages['"][\s\S]{0,400}path:\s*['"]subscribe['"],\s*recurse:\s*true[\s\S]{0,80}path:\s*['"]account['"],\s*recurse:\s*true/,
     );
   });
+
+  it('registers the members\' area and the sign-in page (U8) in the public-pages set', () => {
+    expect(VITE_CONFIG).toMatch(
+      /label:\s*['"]public-pages['"][\s\S]{0,600}path:\s*['"]members['"],\s*recurse:\s*true[\s\S]{0,80}path:\s*['"]sign-in['"],\s*recurse:\s*true/,
+    );
+    for (const page of ['members/index.html', 'members/voting-history/index.html', 'members/forecasts/index.html', 'members/briefings/index.html', 'members/saved-searches/index.html', 'sign-in/index.html']) {
+      expect(fs.existsSync(path.join(process.cwd(), page)), `Missing ${page}; run the content-page generator`).toBe(true);
+    }
+  });
 });

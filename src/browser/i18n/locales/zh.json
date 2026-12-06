@@ -1056,5 +1056,116 @@
       "savedSearches": "您保存的搜索",
       "renew": "续订"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "正在核实你的订阅…",
+      "signedOut": "请登录以打开会员专区。",
+      "sessionExpired": "你的会话已过期。请重新登录以继续。",
+      "ended": "你的订阅已结束。续订后即可再次打开会员专区。",
+      "renew": "续订",
+      "unavailable": "会员专区暂时无法使用。请稍后再试。"
+    },
+    "hub": {
+      "title": "会员专区",
+      "lead": "订阅带来的所有内容，集中在一处。",
+      "newCount": "最近提醒中的新条目：{{count}}",
+      "links": {
+        "history": "投票记录",
+        "forecasts": "委员会预测",
+        "briefings": "每周简报",
+        "searches": "已保存的搜索"
+      }
+    },
+    "history": {
+      "title": "投票记录",
+      "lead": "议员在本届任期内投出的每一票，最新的在前。",
+      "searchLabel": "查找议员",
+      "searchHelp": "输入姓名的一部分，然后从列表中选择一位议员。",
+      "matches": "匹配的议员：{{count}}",
+      "loading": "正在加载投票…",
+      "missing": "该议员暂无投票记录。将在下一次夜间更新时添加。",
+      "failed": "无法加载投票。请重试。",
+      "noVotes": "该议员在本届任期内尚未投票。",
+      "tookSeat": "于{{date}}就任。",
+      "caption": "{{name}}本届任期内的投票：{{count}}",
+      "columns": {
+        "date": "日期",
+        "matter": "议案",
+        "subject": "事项",
+        "vote": "投票"
+      },
+      "votes": {
+        "yes": "赞成",
+        "no": "反对",
+        "abstain": "弃权",
+        "absent": "缺席"
+      }
+    },
+    "forecasts": {
+      "title": "委员会预测",
+      "lead": "根据本届任期内的处理时长，各委员会预计何时就未决议案提交报告。",
+      "week": "{{year}}年第{{week}}周",
+      "expected": "预计：{{week}}",
+      "basis": "基于该委员会本届任期内处理时长的中位数（{{count}}项议案）",
+      "tooLittleData": "数据太少，无法估计",
+      "empty": "目前没有委员会有未决议案。"
+    },
+    "briefings": {
+      "title": "每周简报",
+      "lead": "每周简报的所有期号，最新的在前。",
+      "empty": "还没有简报。第一期将于本周发出。",
+      "read": "阅读",
+      "readLabel": "阅读{{title}}",
+      "loading": "正在加载简报…",
+      "failed": "无法加载简报。请重试。"
+    },
+    "searches": {
+      "title": "已保存的搜索",
+      "lead": "当有新内容与已保存的搜索匹配时，我们会给你发邮件。",
+      "listTitle": "你保存的搜索",
+      "new": "新",
+      "newCount": "最近提醒中的新条目：{{count}}",
+      "savedOn": "保存于{{date}}",
+      "delete": "删除",
+      "deleteLabel": "删除已保存的搜索“{{query}}”",
+      "deleted": "已删除该保存的搜索。",
+      "deleteFailed": "无法删除该保存的搜索。请重试。",
+      "empty": "你没有保存的搜索。在首页搜索后，选择保存该搜索。",
+      "failed": "无法加载你保存的搜索。请重试。"
+    }
+  },
+  "signIn": {
+    "title": "登录",
+    "lead": "我们会通过邮件发送一个链接。在这台设备上打开即可登录；无需密码。",
+    "email": "电子邮箱",
+    "submit": "给我发送登录链接",
+    "noAccount": "还没有订阅？",
+    "invalidEmail": "请输入有效的电子邮箱，例如 name@example.org。",
+    "sent": "请查看你的邮箱。我们已发送登录链接；请在这台设备上打开。",
+    "unavailable": "登录暂时无法使用。请稍后再试。",
+    "errors": {
+      "linkExpired": "该登录链接已过期或已被使用。输入你的邮箱以获取新链接。",
+      "unavailable": "登录暂时未成功。请重试。"
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "你的数据",
+      "downloadHelp": "将我们保存的关于你的所有信息下载为一个文件。",
+      "download": "下载我的数据",
+      "downloaded": "你的数据已下载。",
+      "downloadFailed": "无法下载你的数据。请重试。",
+      "deleteHelp": "删除账户会立即取消订阅，并移除你保存的搜索和提醒。此操作无法撤销。",
+      "delete": "删除我的账户",
+      "dialogTitle": "删除你的账户？",
+      "dialogHelp": "你的订阅将立即取消，账户、保存的搜索和提醒将被删除。输入 DELETE 以确认。",
+      "confirmLabel": "输入 DELETE",
+      "confirm": "删除我的账户",
+      "cancel": "取消",
+      "deleted": "你的账户已删除。",
+      "deleteFailed": "你的账户未被删除。请稍后再试。",
+      "home": "前往首页"
+    }
   }
 }

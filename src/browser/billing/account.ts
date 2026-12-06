@@ -10,6 +10,15 @@
  *  - signed out, it asks the person to sign in; without a subscription it
  *    links to the plans; when the status does not answer, it says so.
  *
+ * And the privacy section (unit U8, US8.10), {@link initAccountPrivacy}:
+ *  - "Download my data" fetches `/api/account-export` and saves it as
+ *    `riksdagsmonitor-data.json` (AC8.10.3);
+ *  - "Delete my account" opens a native modal `<dialog>` (focus stays in
+ *    it; Escape or Cancel closes it) where the reader types DELETE before
+ *    the confirm button works; it posts `{ "confirm": "DELETE" }` to
+ *    `/api/account-delete` and then says the account is deleted, with a
+ *    link to the homepage (AC8.10.4).
+ *
  * Loaded lazily by `src/browser/main.ts` into `#billing-account`.
  *
  * @author Hack23 AB
@@ -154,7 +163,150 @@ export async function initAccount(options: AccountOptions = {}): Promise<void> {
   els.portal.addEventListener('click', () => void openPortal(els, fetchFn, navigate, origin));
 }
 
+export const EXPORT_ENDPOINT = '/api/account-export';
+export const DELETE_ENDPOINT = '/api/account-delete';
+export const EXPORT_FILENAME = 'riksdagsmonitor-data.json';
+/** The word the reader types to confirm deletion; the server checks it too. */
+export const DELETE_CONFIRMATION = 'DELETE';
+
+export interface AccountPrivacyOptions {
+  readonly fetchFn?: BillingFetch;
+  /** Saves a downloaded file; defaults to a temporary link with `download`. */
+  readonly saveFile?: (blob: Blob, name: string) => void;
+  readonly root?: ParentNode;
+}
+
+/** Save `blob` as `name` through a temporary object URL. */
+export function defaultSaveFile(blob: Blob, name: string): void {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+interface PrivacyElements {
+  readonly controls: HTMLElement;
+  readonly notice: HTMLElement;
+  readonly download: HTMLButtonElement;
+  readonly remove: HTMLButtonElement;
+  readonly dialog: HTMLDialogElement;
+  readonly input: HTMLInputElement;
+  readonly confirm: HTMLButtonElement;
+  readonly cancel: HTMLButtonElement;
+}
+
+function findPrivacyElements(root: ParentNode): PrivacyElements | null {
+  const controls = root.querySelector<HTMLElement>('[data-rm-privacy-controls]');
+  const notice = root.querySelector<HTMLElement>('[data-rm-privacy-notice]');
+  const download = root.querySelector<HTMLButtonElement>('[data-rm-privacy-download]');
+  const remove = root.querySelector<HTMLButtonElement>('[data-rm-privacy-delete]');
+  const dialog = root.querySelector<HTMLDialogElement>('[data-rm-privacy-dialog]');
+  const input = root.querySelector<HTMLInputElement>('[data-rm-privacy-confirm-input]');
+  const confirm = root.querySelector<HTMLButtonElement>('[data-rm-privacy-confirm]');
+  const cancel = root.querySelector<HTMLButtonElement>('[data-rm-privacy-cancel]');
+  if (!controls || !notice || !download || !remove || !dialog || !input || !confirm || !cancel) return null;
+  return { controls, notice, download, remove, dialog, input, confirm, cancel };
+}
+
+/** `fetchFn`, with a network failure reported as `null` instead of thrown. */
+async function fetchOrNull(fetchFn: BillingFetch, url: string, init: RequestInit): Promise<Response | null> {
+  try {
+    return await fetchFn(url, init);
+  } catch {
+    return null;
+  }
+}
+
+function signedOutNotice(notice: HTMLElement): void {
+  showNotice(notice, 'info', t('billing.account.signedOut'), { href: signInHref(ACCOUNT_PATH), labelKey: 'billing.links.signIn' });
+}
+
+async function downloadData(els: PrivacyElements, fetchFn: BillingFetch, saveFile: (blob: Blob, name: string) => void): Promise<void> {
+  els.download.disabled = true;
+  els.download.setAttribute('aria-busy', 'true');
+  hideNotice(els.notice);
+  const response = await fetchOrNull(fetchFn, EXPORT_ENDPOINT, { method: 'GET', credentials: 'include', headers: { Accept: 'application/json' } });
+  els.download.disabled = false;
+  els.download.removeAttribute('aria-busy');
+  if (response?.status === 401) {
+    signedOutNotice(els.notice);
+    return;
+  }
+  if (!response?.ok) {
+    showNotice(els.notice, 'error', t('privacy.account.downloadFailed'));
+    return;
+  }
+  saveFile(await response.blob(), EXPORT_FILENAME);
+  showNotice(els.notice, 'info', t('privacy.account.downloaded'));
+}
+
+function openDialog(els: PrivacyElements): void {
+  els.input.value = '';
+  els.confirm.disabled = true;
+  if (typeof els.dialog.showModal === 'function') els.dialog.showModal();
+  else els.dialog.setAttribute('open', '');
+  els.input.focus();
+}
+
+function closeDialog(els: PrivacyElements): void {
+  if (typeof els.dialog.close === 'function') els.dialog.close();
+  els.dialog.removeAttribute('open');
+}
+
+async function deleteAccountNow(els: PrivacyElements, fetchFn: BillingFetch): Promise<void> {
+  if (els.input.value !== DELETE_CONFIRMATION) return;
+  els.confirm.disabled = true;
+  els.confirm.setAttribute('aria-busy', 'true');
+  const response = await fetchOrNull(fetchFn, DELETE_ENDPOINT, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ confirm: DELETE_CONFIRMATION }),
+  });
+  els.confirm.removeAttribute('aria-busy');
+  closeDialog(els);
+  if (response?.ok) {
+    els.controls.hidden = true;
+    document.querySelector<HTMLElement>('[data-rm-billing-plan-section]')?.setAttribute('hidden', '');
+    showNotice(els.notice, 'info', t('privacy.account.deleted'), { href: '/', labelKey: 'privacy.account.home' });
+    els.notice.focus();
+    return;
+  }
+  if (response?.status === 401) {
+    signedOutNotice(els.notice);
+    return;
+  }
+  showNotice(els.notice, 'error', t('privacy.account.deleteFailed'));
+  els.remove.focus();
+}
+
+/** Set up the privacy section of the account page. Does nothing when it is not on the page. */
+export function initAccountPrivacy(options: AccountPrivacyOptions = {}): void {
+  const els = findPrivacyElements(options.root ?? document);
+  if (!els) return;
+  const fetchFn = options.fetchFn ?? defaultFetch;
+  const saveFile = options.saveFile ?? defaultSaveFile;
+  hideNotice(els.notice);
+  els.download.addEventListener('click', () => void downloadData(els, fetchFn, saveFile));
+  els.remove.addEventListener('click', () => openDialog(els));
+  els.cancel.addEventListener('click', () => {
+    closeDialog(els);
+    els.remove.focus();
+  });
+  els.input.addEventListener('input', () => {
+    els.confirm.disabled = els.input.value !== DELETE_CONFIRMATION;
+  });
+  els.dialog.addEventListener('submit', (event) => event.preventDefault());
+  els.confirm.addEventListener('click', () => void deleteAccountNow(els, fetchFn));
+}
+
 /** Entry point for the lazy loader in `src/browser/main.ts`. */
 export async function init(): Promise<void> {
+  initAccountPrivacy();
   await initAccount();
 }

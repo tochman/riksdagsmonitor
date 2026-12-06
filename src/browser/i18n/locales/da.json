@@ -1056,5 +1056,116 @@
       "savedSearches": "Dine gemte søgninger",
       "renew": "Forny dit abonnement"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Tjekker dit abonnement…",
+      "signedOut": "Log ind for at åbne medlemsområdet.",
+      "sessionExpired": "Din session er udløbet. Log ind igen for at fortsætte.",
+      "ended": "Dit abonnement er ophørt. Forny det for at åbne medlemsområdet igen.",
+      "renew": "Forny dit abonnement",
+      "unavailable": "Medlemsområdet er midlertidigt utilgængeligt. Prøv igen senere."
+    },
+    "hub": {
+      "title": "Medlemsområde",
+      "lead": "Alt, hvad dit abonnement giver, samlet ét sted.",
+      "newCount": "Nye emner i dine seneste advarsler: {{count}}",
+      "links": {
+        "history": "Afstemningshistorik",
+        "forecasts": "Prognoser for udvalgene",
+        "briefings": "Ugentlige nyhedsbreve",
+        "searches": "Gemte søgninger"
+      }
+    },
+    "history": {
+      "title": "Afstemningshistorik",
+      "lead": "Hver stemme et medlem har afgivet i denne valgperiode, nyeste først.",
+      "searchLabel": "Find et medlem",
+      "searchHelp": "Skriv en del af et navn, og vælg derefter et medlem på listen.",
+      "matches": "Medlemmer, der passer: {{count}}",
+      "loading": "Henter stemmerne…",
+      "missing": "Der er endnu ingen afstemningshistorik for dette medlem. Den tilføjes ved næste natlige opdatering.",
+      "failed": "Stemmerne kunne ikke hentes. Prøv igen.",
+      "noVotes": "Dette medlem har endnu ikke stemt i denne valgperiode.",
+      "tookSeat": "Indtrådte den {{date}}.",
+      "caption": "Stemmer afgivet af {{name}} i denne valgperiode: {{count}}",
+      "columns": {
+        "date": "Dato",
+        "matter": "Sag",
+        "subject": "Emne",
+        "vote": "Stemme"
+      },
+      "votes": {
+        "yes": "Ja",
+        "no": "Nej",
+        "abstain": "Undlod",
+        "absent": "Fraværende"
+      }
+    },
+    "forecasts": {
+      "title": "Prognoser for udvalgene",
+      "lead": "Hvornår hvert udvalg forventes at afgive betænkning om sine åbne sager, ud fra hvor lang tid det har taget i denne valgperiode.",
+      "week": "uge {{week}}, {{year}}",
+      "expected": "Forventet i {{week}}",
+      "basis": "Ud fra udvalgets mediane behandlingstid i denne valgperiode ({{count}} sager)",
+      "tooLittleData": "For få data til en prognose",
+      "empty": "Intet udvalg har åbne sager lige nu."
+    },
+    "briefings": {
+      "title": "Ugentlige nyhedsbreve",
+      "lead": "Alle udgaver af det ugentlige nyhedsbrev, nyeste først.",
+      "empty": "Der er endnu ingen nyhedsbreve. Det første kommer i denne uge.",
+      "read": "Læs",
+      "readLabel": "Læs {{title}}",
+      "loading": "Henter nyhedsbrevet…",
+      "failed": "Nyhedsbrevet kunne ikke hentes. Prøv igen."
+    },
+    "searches": {
+      "title": "Gemte søgninger",
+      "lead": "Vi sender dig en e-mail, når noget nyt matcher en gemt søgning.",
+      "listTitle": "Dine gemte søgninger",
+      "new": "Ny",
+      "newCount": "Nye emner i den seneste advarsel: {{count}}",
+      "savedOn": "Gemt den {{date}}",
+      "delete": "Slet",
+      "deleteLabel": "Slet den gemte søgning “{{query}}”",
+      "deleted": "Den gemte søgning blev slettet.",
+      "deleteFailed": "Den gemte søgning kunne ikke slettes. Prøv igen.",
+      "empty": "Du har ingen gemte søgninger. Søg på forsiden, og vælg derefter at gemme søgningen.",
+      "failed": "Dine gemte søgninger kunne ikke hentes. Prøv igen."
+    }
+  },
+  "signIn": {
+    "title": "Log ind",
+    "lead": "Vi sender dig et link på e-mail. Åbn det på denne enhed, så er du logget ind; der er ingen adgangskode.",
+    "email": "E-mailadresse",
+    "submit": "Send mig et login-link",
+    "noAccount": "Intet abonnement endnu?",
+    "invalidEmail": "Indtast en gyldig e-mailadresse, for eksempel navn@example.org.",
+    "sent": "Tjek din e-mail. Vi har sendt dig et login-link; åbn det på denne enhed.",
+    "unavailable": "Login er midlertidigt utilgængeligt. Prøv igen senere.",
+    "errors": {
+      "linkExpired": "Login-linket er udløbet eller allerede brugt. Indtast din e-mail for at få et nyt.",
+      "unavailable": "Login virkede ikke lige nu. Prøv igen."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Dine data",
+      "downloadHelp": "Download alt, hvad vi gemmer om dig, som én fil.",
+      "download": "Download mine data",
+      "downloaded": "Dine data er downloadet.",
+      "downloadFailed": "Dine data kunne ikke downloades. Prøv igen.",
+      "deleteHelp": "Når du sletter din konto, opsiges dit abonnement straks, og dine gemte søgninger og advarsler fjernes. Det kan ikke fortrydes.",
+      "delete": "Slet min konto",
+      "dialogTitle": "Slet din konto?",
+      "dialogHelp": "Dit abonnement opsiges nu, og din konto, dine gemte søgninger og advarsler slettes. Skriv DELETE for at bekræfte.",
+      "confirmLabel": "Skriv DELETE",
+      "confirm": "Slet min konto",
+      "cancel": "Annuller",
+      "deleted": "Din konto er slettet.",
+      "deleteFailed": "Din konto blev ikke slettet. Prøv igen senere.",
+      "home": "Gå til forsiden"
+    }
   }
 }

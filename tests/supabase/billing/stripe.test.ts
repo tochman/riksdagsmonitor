@@ -205,3 +205,26 @@ describe('parseSubscription', () => {
     expect(parseSubscription('sub_test_1', PRICES)).toBeNull();
   });
 });
+
+// Unit U8 (AC8.10.4): deleting an account cancels its subscription at once.
+describe('cancelSubscription', () => {
+  it('cancels the subscription at once with DELETE /v1/subscriptions/:id', async () => {
+    const fake = fakeFetch(200, stripeSubscription({ status: 'canceled' }));
+    const port = createStripeFetchPort({ secretKey: SECRET, prices: PRICES, fetchFn: fake.fetchFn });
+    expect(await port.cancelSubscription('sub_test_1')).toEqual({ ok: true, value: 'canceled' });
+    expect(fake.calls[0].method).toBe('DELETE');
+    expect(fake.calls[0].url).toBe('https://api.stripe.com/v1/subscriptions/sub_test_1');
+    expect(fake.calls[0].headers.Authorization).toBe(`Bearer ${SECRET}`);
+    expect(fake.calls[0].headers['Stripe-Version']).toBe(STRIPE_API_VERSION);
+  });
+
+  it('treats a subscription that is already cancelled or gone as cancelled, and an outage as unavailable', async () => {
+    const answer = async (status: number) => {
+      const fake = fakeFetch(status, { error: { type: 'invalid_request_error', code: 'resource_missing', message: 'No such subscription' } });
+      return createStripeFetchPort({ secretKey: SECRET, prices: PRICES, fetchFn: fake.fetchFn }).cancelSubscription('sub_test_1');
+    };
+    expect(await answer(404)).toEqual({ ok: true, value: 'canceled' });
+    expect(await answer(400)).toEqual({ ok: true, value: 'canceled' });
+    expect(await answer(503)).toMatchObject({ ok: false, reason: 'unavailable', status: 503 });
+  });
+});

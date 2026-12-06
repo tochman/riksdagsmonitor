@@ -133,6 +133,13 @@ describe('Sitemap Generation', () => {
       expect(xml).not.toContain('account/index.html');
     });
 
+    // U8: the members' area and the sign-in page are personal (noindex) and never listed.
+    it('should leave out the members\' area and the sign-in page', () => {
+      const xml = module.generateSitemap();
+      expect(xml).not.toContain('/members/');
+      expect(xml).not.toContain('sign-in/');
+    });
+
     it('should link each lesson to its other language', () => {
       const xml = module.generateSitemap();
       if (fs.existsSync('learn/1-who-the-349-members-are-en.html')) {

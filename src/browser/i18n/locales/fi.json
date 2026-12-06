@@ -1056,5 +1056,116 @@
       "savedSearches": "Tallennetut hakusi",
       "renew": "Uusi tilauksesi"
     }
+  },
+  "members": {
+    "gate": {
+      "checking": "Tarkistetaan tilaustasi…",
+      "signedOut": "Kirjaudu sisään avataksesi jäsenalueen.",
+      "sessionExpired": "Istuntosi on päättynyt. Kirjaudu uudelleen jatkaaksesi.",
+      "ended": "Tilauksesi on päättynyt. Uusi se avataksesi jäsenalueen uudelleen.",
+      "renew": "Uusi tilauksesi",
+      "unavailable": "Jäsenalue ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen."
+    },
+    "hub": {
+      "title": "Jäsenalue",
+      "lead": "Kaikki, mitä tilauksesi tuo, yhdessä paikassa.",
+      "newCount": "Uusia osumia viimeisimmissä hälytyksissäsi: {{count}}",
+      "links": {
+        "history": "Äänestyshistoriat",
+        "forecasts": "Valiokuntien ennusteet",
+        "briefings": "Viikkokatsaukset",
+        "searches": "Tallennetut haut"
+      }
+    },
+    "history": {
+      "title": "Äänestyshistoriat",
+      "lead": "Jokainen jäsenen tällä vaalikaudella antama ääni, uusin ensin.",
+      "searchLabel": "Etsi jäsen",
+      "searchHelp": "Kirjoita osa nimestä ja valitse sitten jäsen luettelosta.",
+      "matches": "Vastaavia jäseniä: {{count}}",
+      "loading": "Haetaan ääniä…",
+      "missing": "Tälle jäsenelle ei ole vielä äänestyshistoriaa. Se lisätään seuraavassa yöllisessä päivityksessä.",
+      "failed": "Ääniä ei voitu hakea. Yritä uudelleen.",
+      "noVotes": "Tämä jäsen ei ole vielä äänestänyt tällä vaalikaudella.",
+      "tookSeat": "Aloitti tehtävässä {{date}}.",
+      "caption": "Jäsenen {{name}} äänet tällä vaalikaudella: {{count}}",
+      "columns": {
+        "date": "Päivämäärä",
+        "matter": "Asia",
+        "subject": "Koskee",
+        "vote": "Ääni"
+      },
+      "votes": {
+        "yes": "Jaa",
+        "no": "Ei",
+        "abstain": "Tyhjää",
+        "absent": "Poissa"
+      }
+    },
+    "forecasts": {
+      "title": "Valiokuntien ennusteet",
+      "lead": "Milloin kunkin valiokunnan odotetaan antavan mietintönsä avoimista asioista, sen perusteella, kuinka kauan käsittely on tällä vaalikaudella kestänyt.",
+      "week": "viikko {{week}}, {{year}}",
+      "expected": "Odotetaan: {{week}}",
+      "basis": "Perustuu valiokunnan käsittelyajan mediaaniin tällä vaalikaudella ({{count}} asiaa)",
+      "tooLittleData": "Liian vähän tietoa arvioon",
+      "empty": "Millään valiokunnalla ei ole juuri nyt avoimia asioita."
+    },
+    "briefings": {
+      "title": "Viikkokatsaukset",
+      "lead": "Kaikki viikkokatsauksen numerot, uusin ensin.",
+      "empty": "Viikkokatsauksia ei ole vielä. Ensimmäinen tulee tällä viikolla.",
+      "read": "Lue",
+      "readLabel": "Lue {{title}}",
+      "loading": "Haetaan katsausta…",
+      "failed": "Katsausta ei voitu hakea. Yritä uudelleen."
+    },
+    "searches": {
+      "title": "Tallennetut haut",
+      "lead": "Lähetämme sinulle sähköpostia, kun jokin uusi vastaa tallennettua hakua.",
+      "listTitle": "Tallennetut hakusi",
+      "new": "Uusi",
+      "newCount": "Uusia osumia viimeisimmässä hälytyksessä: {{count}}",
+      "savedOn": "Tallennettu {{date}}",
+      "delete": "Poista",
+      "deleteLabel": "Poista tallennettu haku ”{{query}}”",
+      "deleted": "Tallennettu haku poistettiin.",
+      "deleteFailed": "Tallennettua hakua ei voitu poistaa. Yritä uudelleen.",
+      "empty": "Sinulla ei ole tallennettuja hakuja. Hae etusivulla ja valitse sitten haun tallentaminen.",
+      "failed": "Tallennettuja hakujasi ei voitu hakea. Yritä uudelleen."
+    }
+  },
+  "signIn": {
+    "title": "Kirjaudu sisään",
+    "lead": "Lähetämme sinulle linkin sähköpostiin. Avaa se tällä laitteella, niin olet kirjautunut; salasanaa ei ole.",
+    "email": "Sähköpostiosoite",
+    "submit": "Lähetä minulle kirjautumislinkki",
+    "noAccount": "Eikö sinulla ole vielä tilausta?",
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite, esimerkiksi nimi@example.org.",
+    "sent": "Tarkista sähköpostisi. Lähetimme sinulle kirjautumislinkin; avaa se tällä laitteella.",
+    "unavailable": "Kirjautuminen ei ole tilapäisesti käytettävissä. Yritä myöhemmin uudelleen.",
+    "errors": {
+      "linkExpired": "Kirjautumislinkki on vanhentunut tai jo käytetty. Anna sähköpostiosoitteesi saadaksesi uuden.",
+      "unavailable": "Kirjautuminen ei onnistunut juuri nyt. Yritä uudelleen."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Tietosi",
+      "downloadHelp": "Lataa kaikki sinusta tallentamamme tiedot yhtenä tiedostona.",
+      "download": "Lataa tietoni",
+      "downloaded": "Tietosi on ladattu.",
+      "downloadFailed": "Tietojasi ei voitu ladata. Yritä uudelleen.",
+      "deleteHelp": "Kun poistat tilisi, tilauksesi päättyy heti ja tallennetut hakusi ja hälytyksesi poistetaan. Tätä ei voi perua.",
+      "delete": "Poista tilini",
+      "dialogTitle": "Poistetaanko tilisi?",
+      "dialogHelp": "Tilauksesi päättyy nyt, ja tilisi, tallennetut hakusi ja hälytyksesi poistetaan. Vahvista kirjoittamalla DELETE.",
+      "confirmLabel": "Kirjoita DELETE",
+      "confirm": "Poista tilini",
+      "cancel": "Peruuta",
+      "deleted": "Tilisi on poistettu.",
+      "deleteFailed": "Tiliäsi ei poistettu. Yritä myöhemmin uudelleen.",
+      "home": "Siirry etusivulle"
+    }
   }
 }
