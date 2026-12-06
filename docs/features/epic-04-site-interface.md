@@ -4,7 +4,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 
 **Stories:** US-0401 to US-0405
 
-**Status (2026-12-05):** 🚧 In progress (2 of 5 stories done; redesign in progress)
+**Status (2026-12-06):** 🚧 In progress (3 of 5 stories done; the redesign is built, the design overhaul US-0405 is next)
 
 ---
 
@@ -35,7 +35,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Notes:** Accessibility is checked in Cypress (`accessibility.cy.js`) and Lighthouse CI.
 - **Dependencies:** None.
 
-**US-0403: Interface redesign** 🚧 In progress
+**US-0403: Interface redesign** ✅ Done
 
 - **As a** visitor
 - **in order to** understand parliament without wading through clutter
@@ -44,11 +44,11 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Priority:** High
 - **Complexity:** XL
 - **Acceptance Criteria:**
-  - [ ] Given two or three visual directions for the homepage, the news list and a dashboard, when the maintainer picks one, then that direction becomes the design for the whole site
+  - [x] Given two or three visual directions for the homepage, the news list and a dashboard, when the maintainer picks one, then that direction becomes the design for the whole site
   - [ ] Given the chosen direction, when it is built, then every page uses it and nothing of the old interface is kept for its own sake
-  - [ ] Given any redesigned page, when the accessibility tests run, then it still meets WCAG 2.1 AA
-  - [ ] Given any redesigned page, when I switch among the 14 interface languages, then labels are translated and Arabic and Hebrew read right to left
-- **Notes:** Built with Anthropic's frontend-design skill. Directions are shown as a private page first. Starts after the language clean-up pull request is merged.
+  - [x] Given any redesigned page, when the accessibility tests run, then it still meets WCAG 2.1 AA
+  - [x] Given any redesigned page, when I switch among the 14 interface languages, then labels are translated and Arabic and Hebrew read right to left
+- **Notes:** Built with Anthropic's frontend-design skill. Directions are shown as a private page first. Starts after the language clean-up pull request is merged. Built and approved on 2026-12-06 (AI-DLC intent `261204-persona-ui-redesign`): accounts, subscriptions, alerts, briefings and the members' area came with it. The second criterion is not met yet: page bodies still differ from the Direction A mockups, which US-0405 fixes. Twelve of the 14 interface languages are AI drafts awaiting native checks.
 - **Dependencies:** US-0503, US-0504.
 
 **US-0404: Neutral, explanatory tone for three audiences** 📋 Planned
