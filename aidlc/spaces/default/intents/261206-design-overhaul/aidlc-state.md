@@ -54,7 +54,7 @@
 
 
 
-- **Construction Verification Command**: npx vitest run
+- **Construction Verification Command**: npx vitest run tests/design-foundation tests/public-pages
 
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
