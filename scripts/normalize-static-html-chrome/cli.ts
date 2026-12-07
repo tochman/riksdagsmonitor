@@ -20,10 +20,8 @@ import { ensureStylesheet, normalizeApiLinks } from './chrome/stylesheet.js';
 import { replaceFooter } from './chrome/footer.js';
 import { ensureLanguageSwitcher } from './chrome/language-switcher.js';
 import { replaceHero } from './chrome/hero.js';
-import { langFromNewsFile } from './news/language-from-file.js';
 import { ensureLegacyArticleTypeClass } from './news/article-type.js';
-import { addNewsHeaderLinks, addNewsQuickLinks } from './news/quick-links.js';
-import { normalizeLegacyNewsChrome } from './news/legacy-header.js';
+import { hasFrame, normalizeOlderNewsPage } from './news/older-frame.js';
 import { hasModernChrome, migrateToModernChrome, refreshFrame } from './modern/migrate.js';
 
 interface PassResults {
@@ -75,20 +73,21 @@ function runLegacyChromePass(): number {
   return changed;
 }
 
-/** Pass 2 — legacy news chrome + article-type class normalization. */
+/**
+ * Pass 2 — older news pages get the Direction A frame (US-0405 U2, FR2.5,
+ * ADR-003). Pages built by render-lib already carry the frame and are left
+ * alone; the older ones keep their head and article body byte for byte.
+ */
 function runLegacyNewsPass(): number {
   let newsChanged = 0;
+  const exists = (rel: string): boolean => fs.existsSync(path.join(ROOT_DIR, rel));
   for (const absolute of walkHtmlFiles(path.join(ROOT_DIR, 'news'))) {
-    const rel = path.relative(ROOT_DIR, absolute);
-    const lang = langFromNewsFile(rel);
-    if (!lang) continue;
+    const rel = path.relative(ROOT_DIR, absolute).split(path.sep).join('/');
     const before = fs.readFileSync(absolute, 'utf8');
     let after = normalizeApiLinks(before);
-    // Pages built by render-lib carry the modern footer (old or Direction A
-    // frame) and are left alone; only legacy news pages are normalised.
-    if (!after.includes('class="rm-site-footer"') && !after.includes('data-rm-frame="footer"')) {
-      after = normalizeLegacyNewsChrome(addNewsHeaderLinks(addNewsQuickLinks(after, lang), lang), lang);
+    if (!hasFrame(after) && !after.includes('class="rm-site-footer"')) {
       after = ensureLegacyArticleTypeClass(after, rel);
+      after = normalizeOlderNewsPage(after, rel, exists);
     }
     if (after !== before) {
       fs.writeFileSync(absolute, after, 'utf8');
