@@ -115,6 +115,18 @@ html[data-theme="light"] {
   --rm-page-width: 1200px;
   --rm-measure: 68ch;
   --rm-stack-below: 600px;
+
+  /* Older names the dashboard scripts still read (D3 styles and
+     getComputedStyle in src/browser/dashboards). They are aliases of the
+     tokens above, so they follow the theme; the definitions they replace
+     went with the older rules (U1). Remove each once no script reads it. */
+  --text-color: var(--rm-color-ink);
+  --text-secondary: var(--rm-color-secondary);
+  --card-bg: var(--rm-color-ground);
+  --border-color: var(--rm-color-rule);
+  --accent-color: var(--rm-color-accent);
+  --primary-color: var(--rm-color-accent);
+  --card-shadow: transparent;
 }
 
 html[data-theme="dark"] {

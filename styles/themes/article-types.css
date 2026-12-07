@@ -6,18 +6,9 @@
  * civic blue, so every article type uses the `--rm-*` tokens. The type is
  * still named in the type badge text, which is what readers use.
  *
- * `--type-accent` stays defined because the article components read it;
- * it now always resolves to the accent token.
- *
  * @author Hack23 AB
  * @license Apache-2.0
  */
-
-.news-article {
-  --type-accent: var(--rm-color-accent);
-  --type-border: var(--rm-color-rule);
-  --type-label: var(--rm-color-label);
-}
 
 /* Article header: one fine ink rule above the meta line. */
 .news-article[class*="article-type-"] .article-meta {
