@@ -7832,3 +7832,312 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:faf056b20ea5db20a6247d0f83beb767bec03b5f6bfe75d8cd76d86b127fe56a","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}},{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:11d7f12aeb187252b9a46c298cd42577cf9afb3c7a5ae367aa9a11f307e011e7","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}},{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:88b946b86b8e97e2e04094afbc01d89186f05d8cf9083818bf3583be590a9fd3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}}]}
 
 ---
+
+## Construction Policy Set
+**Timestamp**: 2026-12-07T12:01:48Z
+**Event**: CONSTRUCTION_POLICY_SET
+**Field**: Construction Iteration
+**Value**: stage-major
+**Previous Value**: unit-major
+**Construction Iteration**: stage-major
+**Construction Checkpoints**: enabled
+**Person Reply**: okay, sounds good.
+**Message Id**: e78a2693
+
+---
+
+## Construction Policy Set
+**Timestamp**: 2026-12-07T12:01:49Z
+**Event**: CONSTRUCTION_POLICY_SET
+**Field**: Construction Execution
+**Value**: swarm
+**Previous Value**: serial
+**Construction Iteration**: stage-major
+**Construction Checkpoints**: enabled
+**Person Reply**: okay, sounds good.
+**Message Id**: e78a2693
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:02:16Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: cd /home/thomas/Projects/riksdagsmonitor; R=aidlc/spaces/default/intents/261206-design-overhaul; sed -n '/^## Summary/,/^## /p' $R/construction/u2-site-frame/co
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: u3-homepage, u4-news, u6-subscriber-gate, u7-member-pages, u8-static-pages
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:02:52Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:02:52Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Agent
+**Target**: aidlc-developer-agent
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:03:02Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:03:03Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Agent
+**Target**: aidlc-developer-agent
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:03:15Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:03:15Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Agent
+**Target**: aidlc-developer-agent
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:03:25Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:03:25Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Agent
+**Target**: aidlc-developer-agent
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:03:36Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:03:36Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Agent
+**Target**: aidlc-developer-agent
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:03:51Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:04:01Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:04:11Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:04:21Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:04:30Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-07T12:04:31Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-07T12:05:24Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a360069c7d8437e8b
+**Message**: <analysis>\nHere is the conversation since the last compaction, in order.\n\n**Recording the U2 plan approval and building U2**\n- I recorded the U2 plan approval and dispatched the developer agent with t
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:06:02Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:07:27Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:08:53Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-07T12:10:14Z
+**Event**: HUMAN_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: person
+**Source**: typed
+**Message Id**: fad5b403
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md","entries":{"Plan Approval":"b376910fb08daf79"}}
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:10:20Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T12:11:50Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architect-agent
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-07T12:12:05Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: grep -n "PART 1\|^## \|^### " .claude/aidlc-common/stages/construction/code-generation.md | head -50; R=aidlc/spaces/default/intents/261206-design-overhaul; ls 
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Stage**: code-generation
+**Unit**: u3-homepage, u4-news, u6-subscriber-gate, u7-member-pages, u8-static-pages
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T12:12:12Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T12:12:13Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T12:12:13Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T12:12:14Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T12:12:14Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Workflow Parked
+**Timestamp**: 2026-12-07T12:12:17Z
+**Event**: WORKFLOW_PARKED
+**Stage**: code-generation
+**Person Reply**: park this work. we will update Thadeus - the dev enviroment
+**Message Id**: fad5b403
+
+---
