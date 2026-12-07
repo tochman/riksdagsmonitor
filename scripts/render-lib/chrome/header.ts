@@ -25,7 +25,7 @@ import { LANGUAGE_META, escapeHtml } from '../../sitemap-html/index.js';
 import type { Language } from '../../types/language.js';
 import { FRAME_MENU, sectionForPath, type FrameSection } from '../../../src/browser/frame/current-section.js';
 import type { ChromeOptions } from './types.js';
-import { depth } from './helpers.js';
+import { depth, frameListLink } from './helpers.js';
 import { frameText } from './frame-text.js';
 
 const RESPONSIVE_BANNER_WIDTHS = [480, 768, 1024, 1536] as const;
@@ -84,7 +84,7 @@ export function buildFrameHeader(opts: FrameHeaderOptions): string {
   const menuItems = FRAME_MENU.map((item) => {
     const label = text.menu[item.section];
     const currentAttr = item.section === current ? ' aria-current="page"' : '';
-    return `            <li><a href="${prefix}${item.path}${query}" data-rm-frame-item="${item.section}"${currentAttr} data-i18n="${item.key}">${escapeHtml(label)}</a></li>`;
+    return frameListLink(`${prefix}${item.path}${query}`, label, ` data-rm-frame-item="${item.section}"${currentAttr}`, item.key);
   }).join('\n');
 
   return `    <a class="rm-skip-link" href="#${escapeHtml(mainId)}" data-rm-frame-item="skip" data-i18n="frame.skipLink">${escapeHtml(text.skipLink)}</a>

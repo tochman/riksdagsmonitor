@@ -13,7 +13,7 @@
  */
 
 import type { Language } from '../../types/language.js';
-import { LANGUAGE_META } from '../../sitemap-html/index.js';
+import { LANGUAGE_META, escapeHtml } from '../../sitemap-html/index.js';
 import { BASE_URL, LANGUAGES } from '../constants.js';
 
 /**
@@ -24,6 +24,17 @@ export function depth(canonicalPath: string): string {
   const clean = canonicalPath.replace(/^\/+/, '');
   const depthLevel = clean.split('/').length - 1;
   return depthLevel > 0 ? '../'.repeat(depthLevel) : '';
+}
+
+/**
+ * One `<li><a>` of a frame list (the header menu, the footer links, the
+ * footer language row): the href and label escaped, `attrs` as given
+ * (each with a leading space), then the `data-i18n` key when the label is
+ * a translated interface text.
+ */
+export function frameListLink(href: string, label: string, attrs = '', i18nKey?: string): string {
+  const i18n = i18nKey ? ` data-i18n="${i18nKey}"` : '';
+  return `            <li><a href="${escapeHtml(href)}"${attrs}${i18n}>${escapeHtml(label)}</a></li>`;
 }
 
 /**

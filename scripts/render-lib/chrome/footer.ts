@@ -24,7 +24,7 @@ import type { Language } from '../../types/language.js';
 import { LANGUAGE_INFO, SUPPORTED_LANGUAGES, type UiLanguage } from '../../../src/browser/i18n/languages.js';
 import { GITHUB_BLOB } from '../constants.js';
 import type { ChromeOptions } from './types.js';
-import { depth } from './helpers.js';
+import { depth, frameListLink } from './helpers.js';
 import { frameText } from './frame-text.js';
 
 /** The source repository. */
@@ -72,8 +72,8 @@ function languageRow(opts: FrameFooterOptions, label: string, prefix: string): s
     const info = LANGUAGE_INFO[code];
     const dir = info.dir === 'rtl' ? ' dir="rtl"' : '';
     const current = code === opts.lang ? ' aria-current="true"' : '';
-    const href = `${prefix}${languageHref(code, opts)}`;
-    return `            <li><a href="${escapeHtml(href)}" lang="${info.hreflang}" hreflang="${info.hreflang}"${dir}${current} data-rm-frame-language="${code}">${escapeHtml(info.nativeName)}</a></li>`;
+    const attrs = ` lang="${info.hreflang}" hreflang="${info.hreflang}"${dir}${current} data-rm-frame-language="${code}"`;
+    return frameListLink(`${prefix}${languageHref(code, opts)}`, info.nativeName, attrs);
   }).join('\n');
   return `        <nav class="rm-frame-languages" aria-label="${escapeHtml(label)}" data-i18n-attr="aria-label:frame.footer.languages">
           <ul class="rm-frame-languages-list" role="list">
@@ -98,8 +98,7 @@ export function buildFrameFooter(opts: FrameFooterOptions): string {
     [SOURCE_CODE_URL, 'sourceCode', text.sourceCode, true],
   ];
   const items = links
-    .map(([href, key, label, isExternal]) =>
-      `            <li><a href="${href}"${isExternal ? external : ''} data-i18n="frame.footer.${key}">${escapeHtml(label)}</a></li>`)
+    .map(([href, key, label, isExternal]) => frameListLink(href, label, isExternal ? external : '', `frame.footer.${key}`))
     .join('\n');
 
   return `    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
