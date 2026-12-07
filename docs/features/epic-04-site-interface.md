@@ -4,7 +4,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 
 **Stories:** US-0401 to US-0405
 
-**Status (2026-12-06):** 🚧 In progress (3 of 5 stories done; the redesign is built, the design overhaul US-0405 is next)
+**Status (2026-12-06):** 🚧 In progress (3 of 5 stories done; the design overhaul US-0405 is in progress)
 
 ---
 
@@ -65,7 +65,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Notes:** Described under "Where it is going" in `README.md`.
 - **Dependencies:** US-0403.
 
-**US-0405: Professional design overhaul matching Direction A** 📋 Planned
+**US-0405: Professional design overhaul matching Direction A** 🚧 In progress
 
 - **As a** visitor
 - **in order to** trust the site at first sight

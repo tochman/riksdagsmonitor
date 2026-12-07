@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Refined: Chamber open data</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1f45b5}a:hover{color:#15318a}
+a[href="#main"]:focus{top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f45b5;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff; font-size: 17px; line-height: 1.55">
+<a href="#main" style="position: absolute; left: 8px; top: -60px; background: #15191f; color: #fff; padding: 10px 16px; border-radius: 4px; z-index: 10">Skip to content</a>
+
+<header style="border-bottom: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<div style="display: grid; gap: 0">
+<a href="Main.dc.html" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #15191f; text-decoration: none; letter-spacing: -0.01em">Riksdagsmonitor</a>
+<span style="font-size: 14px; color: #4a5361">Sweden's parliament, explained. Open source.</span>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 360px">
+<a href="A-News.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">News</a>
+<a href="A-Dashboards-Hub.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">Dashboards</a>
+<a href="A-Learn.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">Learn</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">Language
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff; color: #15191f"><option>English</option><option>Svenska</option></select>
+</label>
+<button type="button" aria-pressed="false" aria-label="Dark theme" style="font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff; color: #15191f; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>Dark</button>
+<a href="A-Subscribe.dc.html" style="background: #1f45b5; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Subscribe</a>
+</div>
+</header>
+
+<main id="main" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 64px">
+<div style="max-width: 46rem">
+<h1 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 48px; line-height: 1.05; letter-spacing: -0.02em; margin: 0">Open data</h1>
+<p style="margin: 16px 0 0; font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; line-height: 1.45; color: #2a313c">Every table behind this site, as CSV files you can open in any spreadsheet program.</p>
+
+<nav aria-labelledby="toc-title" style="margin-top: 32px; border-top: 4px solid #15191f; padding-top: 14px">
+<h2 id="toc-title" style="font-size: 15px; font-weight: 600; margin: 0 0 8px">On this page</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 4px">
+<li><a href="#source">Where the data comes from</a></li>
+<li><a href="#files">The files</a></li>
+<li><a href="#use">Using the data</a></li>
+</ul>
+</nav>
+
+<div style="font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.65">
+<h2 id="source" style="font-size: 28px; font-weight: 600; line-height: 1.2; margin: 44px 0 12px; padding-top: 16px; border-top: 1px solid #d9dde3">Where the data comes from</h2>
+<p style="margin: 0">The data comes from the Riksdag's open data, collected into tables by the Citizen Intelligence Agency, an open source project. You can also go straight to <a href="#">the Riksdag's own open data</a>.</p>
+</div>
+</div>
+
+<section aria-labelledby="files" style="margin-top: 8px">
+<h2 id="files" style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; line-height: 1.2; margin: 36px 0 6px; padding-top: 16px; border-top: 1px solid #d9dde3; max-width: 46rem">The files</h2>
+<p style="margin: 0 0 16px; color: #3d4654">Updated every night. Showing 9 of the files, grouped by topic.</p>
+<div style="overflow-x: auto; border-top: 4px solid #15191f">
+<table style="width: 100%; border-collapse: collapse; min-width: 760px; font-size: 16px">
+<thead><tr>
+<th scope="col" style="text-align: left; font-weight: 600; font-size: 15px; padding: 10px 24px 10px 0; border-bottom: 1px solid #15191f">Dataset</th>
+<th scope="col" style="text-align: left; font-weight: 600; font-size: 15px; padding: 10px 24px 10px 0; border-bottom: 1px solid #15191f">Format</th>
+<th scope="col" style="text-align: right; font-weight: 600; font-size: 15px; padding: 10px 24px 10px 0; border-bottom: 1px solid #15191f">Size</th>
+<th scope="col" style="text-align: left; font-weight: 600; font-size: 15px; padding: 10px 24px 10px 0; border-bottom: 1px solid #15191f">Last updated</th>
+<th scope="col" style="text-align: left; font-weight: 600; font-size: 15px; padding: 10px 24px 10px 0; border-bottom: 1px solid #15191f">Licence</th>
+<th scope="col" style="text-align: left; font-weight: 600; font-size: 15px; padding: 10px 0; border-bottom: 1px solid #15191f"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Download</span></th>
+</tr></thead>
+<tbody>
+<sc-for list="{{files}}" as="f" hint-placeholder-count="9">
+<tr>
+<th scope="row" style="text-align: left; font-weight: 400; padding: 14px 24px 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top">
+<span style="display: block; font-weight: 600">{{f.name}}</span>
+<span style="display: block; font-size: 14px; color: #4a5361; overflow-wrap: anywhere">{{f.file}}</span>
+</th>
+<td style="padding: 14px 24px 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top">CSV</td>
+<td style="padding: 14px 24px 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums">{{f.size}}</td>
+<td style="padding: 14px 24px 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top; white-space: nowrap">6 Dec 2026</td>
+<td style="padding: 14px 24px 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top"><a href="https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/">Riksdag open data terms</a></td>
+<td style="padding: 14px 0; border-bottom: 1px solid #d9dde3; vertical-align: top"><a href="#">Download<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)"> {{f.name}}</span></a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div style="max-width: 46rem; font-family: 'Source Serif 4', Georgia, serif; font-size: 19px; line-height: 1.65">
+<h2 id="use" style="font-size: 28px; font-weight: 600; line-height: 1.2; margin: 44px 0 12px; padding-top: 16px; border-top: 1px solid #d9dde3">Using the data</h2>
+<p style="margin: 0">Each dashboard also has a Download CSV link for the exact table it shows. If you publish something built on these files, please name the Riksdag and the Citizen Intelligence Agency as the source.</p>
+</div>
+</main>
+
+<footer style="border-top: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 16px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: #4a5361">
+<span>Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</span>
+<a href="#">About</a><a href="A-OpenData.dc.html" aria-current="page">Open data</a><a href="A-Privacy.dc.html">Privacy</a><a href="#">Accessibility</a><a href="#">Source code</a>
+</div>
+<nav aria-label="Languages" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 40px">
+<ul style="list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #eef0f3; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="14">
+<li><a href="#" lang="{{l.code}}" style="color: #3d4654">{{l.name}}</a></li>
+</sc-for>
+</ul>
+</nav>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #4a5361">Design direction mock-up. File names and sizes are from today's page; the date is when each file was built, filled in at build time; the licence links to the Riksdag's open data terms. The topic grouping is a proposal.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1850}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      files: [
+        { name: 'Anomaly patterns by party', file: 'anomaly/distribution_anomaly_by_party.csv', size: '1.2 kB' },
+        { name: 'Election cycle anomaly patterns', file: 'anomaly/view_election_cycle_anomaly_pattern_sample.csv', size: '4.3 kB' },
+        { name: 'Seasonal activity anomalies', file: 'anomaly/view_riksdagen_seasonal_anomaly_detection_sample.csv', size: '9.6 kB' },
+        { name: 'Voting anomalies in detail', file: 'anomaly/view_riksdagen_voting_anomaly_detection_sample.csv', size: '122.8 kB' },
+        { name: 'Coalition collaboration patterns', file: 'coalition/distribution_coalition_alignment.csv', size: '1.6 kB' },
+        { name: 'Annual committee assignments', file: 'committee/distribution_annual_committee_assignments.csv', size: '8.7 kB' },
+        { name: 'Annual committee documents', file: 'committee/distribution_annual_committee_documents.csv', size: '13.4 kB' },
+        { name: 'Committee activity levels', file: 'committee/distribution_committee_activity.csv', size: '691 B' },
+        { name: 'Committee productivity', file: 'committee/distribution_committee_productivity_matrix.csv', size: '17 kB' }
+      ],
+      langs: [
+        { code: 'en', name: 'English' }, { code: 'sv', name: 'Svenska' }, { code: 'da', name: 'Dansk' },
+        { code: 'no', name: 'Norsk' }, { code: 'fi', name: 'Suomi' }, { code: 'de', name: 'Deutsch' },
+        { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' }, { code: 'nl', name: 'Nederlands' },
+        { code: 'ar', name: 'العربية' }, { code: 'he', name: 'עברית' }, { code: 'ja', name: '日本語' },
+        { code: 'ko', name: '한국어' }, { code: 'zh', name: '中文' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

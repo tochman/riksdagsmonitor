@@ -14,5 +14,13 @@
     "scope": "bugfix",
     "status": "complete",
     "request": "0195638c"
+  },
+  {
+    "uuid": "01a24bd4-28ff-72f3-a83c-2288fc3084ce",
+    "slug": "design-overhaul",
+    "dirName": "261206-design-overhaul",
+    "scope": "ui-redesign",
+    "status": "in-flight",
+    "request": "7c3e0db6"
   }
 ]

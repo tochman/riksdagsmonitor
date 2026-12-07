@@ -1,12 +1,12 @@
 # Architecture: riksdagsmonitor
 
-> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`.
+> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`. The Presentation Layer section and Transactions 4 and 5 come from the focused scan at commit `418d9609` (2026-12-06); the rest is from the full scan at `7013442c` and was not re-verified.
 
 ## Architecture Analysis
 
 ### System Overview
 
-Riksdagsmonitor is a **static-site system with a build-time content factory**. No application server or database exists. All dynamic behaviour happens in one of three places:
+Riksdagsmonitor is a **static-site system with a build-time content factory**. The public site has no application server of its own. Since the members' area (2026-12) an optional account and billing backend exists as Supabase edge functions behind `/api/*` (`supabase/functions/`, not analyzed; see `api-documentation.md` section 5). All other dynamic behaviour happens in one of three places:
 
 1. **GitHub Actions at build and schedule time**: agentic workflows and Node/TS CLI scripts fetch data, generate analysis artifacts, and render HTML.
 2. **The visitor's browser**: TypeScript dashboards fetch CSVs and render charts.
@@ -123,7 +123,9 @@ Text fallback:
 | Static site with no backend | `vite.config.js`, no server deps | Low attack surface and cost, high availability. But all freshness depends on CI runs and every content change is a git commit (27,591 tracked files). |
 | Git as the content and analysis store | `news/`, `analysis/daily/` committed; `.gitignore` lines for generated files commented out | Full auditability and provenance. But a very large repo, slow clones and builds (deploy timeout 90 min), and noisy history. The alternative, an object store or CMS, was rejected implicitly. |
 | AI agents as authors behind a deterministic gate | `scripts/agentic/`, `.github/prompts/05-analysis-gate.md` | Scales content output. Quality relies on gate rules and model behaviour; the doc claim is no human editor. |
-| Per-language full HTML copies | 14 copies each of `index_*`, `dashboards/*`, `dashboard/*`, `politician-dashboard_*` | Simple hosting and SEO. Every chrome change must be propagated by scripts (`normalize-static-html-chrome`, `backfill-translated-chrome`, `fix-hreflang`), which creates drift risk. |
+| One page per URL, interface translated in the browser (replaced the per-language copies on 2026-12-04, commit `4e39d8d`) | `index.html`, `dashboard/index.html`, `dashboards/*.html`, `news/index.html`, `learn/index.html`, `open-data/index.html` and the billing and members pages exist once; `src/browser/i18n/` loads the locale chunk; `scripts/i18n-static-pages.ts` writes `?lang=` alternates | One file to restyle per page and no copy drift. Non-English interface pages are hidden until translated (`.rm-i18n-pending`, 3 s cap), and search engines see English markup with `?lang=` alternates. Articles, lessons and privacy remain EN/SV content files. |
+| One frame builder for every page | `scripts/render-lib/chrome/header.ts` and `footer.ts`, used by every generator and by `normalize-static-html-chrome` for the hand-maintained pages | A header or footer change is one edit plus a prebuild. 560 older news pages were never migrated and keep their own header and footer. |
+| Direction A styles layered under the legacy sheet | `styles.css:7-23` imports `styles/foundation/*.css` before 14,262 legacy lines | Let U2 to U5 ship page by page without breaking the old pages, but the legacy rules win ties, so Direction A shows only where its selectors outrank them (see Presentation Layer). |
 | Static pages emitted outside Rollup | `scripts/vite-plugin-static-pages.js` header | Fixed OOM (PR #2117, doc claim) for about 3,500 pages. Custom plugin to maintain. |
 | No SRI on first-party assets | `vite.config.js` comment | Avoids broken caches after post-build rewrites. Integrity then rests on TLS, the S3 bucket policy, and WAF. The README still claims SRI. |
 | Local-first CSV with GitHub raw fallback | `src/browser/shared/data-loader.ts` `createDataSource` | Resilience. The browser may fetch third-party-hosted (GitHub) data at runtime; CSP must allow it. |
@@ -135,10 +137,65 @@ Text fallback:
 ### Improvement Opportunities
 
 - Move generated content (`news/`, `analysis/daily/`, `docs/api|coverage|test-results`, `political-intelligence*.html`, `sitemap.xml`) out of the source repo, or into a content branch or bucket. Option A: a separate content repo. Option B: artifact storage with build-time fetch.
-- Generate per-language pages from one template plus dictionaries instead of maintaining full HTML copies.
+- ~~Generate per-language pages from one template plus dictionaries instead of maintaining full HTML copies.~~ Done for interface pages on 2026-12-04 (i18next, one page per URL).
+- Finish the move to Direction A: make the foundation the last word in the cascade (or delete the legacy rules it replaces), style `body`, headings, lists and sections from tokens, and settle one content width and one card grid (details in Presentation Layer).
 - Add IaC (CDK or CloudFormation) for S3, CloudFront, WAF, and the OIDC role, so documented controls are versioned and verifiable.
 - Finish the `article-types.json` registry wiring. The registry's own description says the aggregator, renderer, index generator, and validator are "planned follow-up work".
 - Remove legacy and orphan scripts (see `component-inventory.md`, Legacy and Orphan Scripts).
+
+
+## Presentation Layer: Pages, Frame, Styles and Languages
+
+> From the focused scan at commit `418d9609` (2026-12-06). Covers what intent `design-overhaul` changes.
+
+### How a public page is produced
+
+| Page family | Files | Who writes the markup | Frame source | Script entry | Language model |
+|---|---|---|---|---|---|
+| Homepage | `index.html` | Hand-maintained `<head>`; `<main>` between `rm-home:start/end` markers by `scripts/generate-homepage/` | `normalize-static-html-chrome` (modern pass) | `src/browser/main.ts` | Interface page (head script, i18next) |
+| Dashboard hub and 13 dashboard pages | `dashboard/index.html`, `dashboards/*.html` | Hand-maintained | `normalize-static-html-chrome` | `cia-entry.ts` (hub), `main.ts` (pages) | Interface page |
+| Politician dashboard | `politician-dashboard.html` | Hand-maintained | `normalize-static-html-chrome` | `main.ts` | Interface page (outside the 2026-12-06 scan) |
+| News list | `news/index.html` | `scripts/generate-news-indexes/template/` via `buildChrome` | `render-lib/chrome` | `i18n-entry.ts` | Interface page |
+| Articles | `news/<date>-<slug>-{en,sv}.html` | `scripts/render-lib/article.ts` via `buildChrome` (487 files); 560 older files never re-rendered | `render-lib/chrome`, or none (legacy) | `i18n-entry.ts` | Content page, EN or SV |
+| Learn | `learn/index.html`, `learn/<n>-<slug>-{en,sv}.html` | `scripts/generate-learn/` via `renderChromedPage` | `render-lib/chrome` | `i18n-entry.ts` | Index: interface page; lessons: content pages |
+| Privacy, open data | `privacy.html`, `privacy_sv.html`, `open-data/index.html` | `scripts/generate-content-pages/` | `render-lib/chrome` | `i18n-entry.ts` | Privacy: content page EN/SV; open data: interface page |
+| Subscribe, account, sign-in, members (5) | `subscribe/`, `account/`, `sign-in/`, `members/**` | `scripts/generate-content-pages/` via `renderBillingPage` (frame, `main.ts` entry, head script, `noindex` for personal pages) | `render-lib/chrome` | `main.ts` (lazy module per container id) | Interface page |
+| Sitemap, political intelligence | `sitemap*.html`, `political-intelligence*.html` | `scripts/sitemap-html/`, `scripts/political-intelligence/` via `buildChrome` | `render-lib/chrome` | `i18n-entry.ts` | Content pages (outside the 2026-12-06 scan) |
+
+Every page links the single `styles.css` (the dashboard hub also links `dashboard/styles.css`), and every page body carries `class="rm-article-body"`, including the homepage and dashboards.
+
+### Stylesheet cascade
+
+```mermaid
+flowchart TD
+  SC["styles.css, the one sheet every page links"] --> IMP["@import block, lines 7-23"]
+  IMP --> F1["styles/foundation/tokens.css: --rm-* tokens, @font-face Source Serif 4 and Public Sans"]
+  IMP --> F2["base.css and layout.css: focus, .rm-page widths"]
+  IMP --> F3["frame.css: header and footer, selectors prefixed with :root"]
+  IMP --> F4["pages.css and dashboard.css: homepage, news list, Learn, billing, members, dashboard section"]
+  IMP --> C1["styles/components and styles/themes: article components on legacy tokens"]
+  SC --> LEG["Legacy rules, lines 25-14262: body, h1-h6, ul li, section, footer, .card, hero banner, prefers-color-scheme dark blocks, data-theme dark rules, article section counter, main widths"]
+  F4 -. "loses ties to" .-> LEG
+  F3 -- "outranks with :root prefix" --> LEG
+```
+
+Text fallback: `styles.css` first imports the Direction A foundation (tokens, base, layout, frame, pages, dashboard) and the article component sheets, then continues with about 14,200 lines of legacy rules. CSS imports come first in the cascade, so any legacy rule with the same specificity wins. The frame survives because its selectors start with `:root`; the page styles in `pages.css` do not, and nothing in the foundation styles `body`, `h1`-`h6`, `ul li`, `section` or the main element.
+
+Consequences seen on Direction A pages (evidence in `code-quality-assessment.md`, Presentation Layer Findings): system-ui body text on a `#f8f9fa` ground under a white header; "01", "02" counters before every `h2` (`.rm-article-body h2::before`); `▸` markers on content lists; rounded translucent `section` panels; under an OS-level dark preference, scan lines, a hex-pattern background and uppercase neon headings even in the light theme; main widths of 1,200, 1,500 and 1,720 px depending on the page.
+
+### Themes
+
+- Light is the default. An inline head script (shared from `js/theme-init.js` through `scripts/shared/theme-init.ts`) sets `html[data-theme]` from the saved choice, else `light`, before first paint.
+- The header switch (`src/browser/frame/theme-switch.ts`) toggles `data-theme` and saves it under `riksdagsmonitor-theme`.
+- Direction A dark colours are a token override under `html[data-theme="dark"]` (`tokens.css`). The legacy sheet keys its dark look on both `html[data-theme="dark"]` and `@media (prefers-color-scheme: dark)`; the second ignores the site's own switch.
+- Charts take colours from `src/browser/shared/theme.ts` (old green and neon palettes), not from the tokens.
+
+### Interface languages
+
+- The language head script (`src/browser/i18n/head-script.ts`, inlined by `scripts/i18n-static-pages.ts` and `renderBillingPage`) picks the language from `?lang=`, then `localStorage` `riksdagsmonitor-lang`, then the browser, and sets `lang`, `dir` (RTL for `ar`, `he`) and `data-rm-lang`.
+- `initI18n` loads `en` plus the active locale chunk and replaces the text of every `[data-i18n]`, `[data-i18n-attr]` and `[data-i18n-html]` element. Pages without `data-rm-lang` (articles, lessons, privacy, sitemap) keep their own language and only get the picker.
+- Frame labels have one source: the `frame` namespace in the locale files. The header and footer builders read it at build time (`scripts/render-lib/chrome/frame-text.ts`) and write the `data-i18n` keys; i18next replaces them in the browser.
+- New interface texts must pass `scripts/check-interface-text.ts` in `prebuild` (key parity across 14 locales, sentence case for `frame.*`, jargon list); the release mode also requires maintainer approval records in `i18n/copy-approvals.json` and native-speaker records in `i18n/native-checks.json`, which AI agents never write.
 
 ## Interaction Diagrams
 
@@ -184,6 +241,8 @@ sequenceDiagram
 Text fallback: the scheduler triggers the compiled workflow. A pre-warm action installs dependencies, wakes the MCP server, and checks IMF reachability. The Claude agent downloads documents through the MCP client, fetches economic context, and writes analysis artifacts in two passes. The analysis gate validates them; on failure the agent repairs and retries, and on success the aggregator writes `article.md` and the renderer produces sanitised HTML in 14 languages. The changes leave through a single safe-output PR.
 
 ### Transaction 2: Visitor opens the homepage and a dashboard loads
+
+> *(2026-12-06)* Since the redesign the homepage (`index.html`, one file, no `index_sv.html`) holds no dashboards; the same lazy flow below now runs on the `dashboards/*.html` pages and `politician-dashboard.html`, and the four framework views load Chart.js and PapaParse without D3. Transaction 4 shows the current page start-up with languages and the frame.
 
 ```mermaid
 sequenceDiagram
@@ -239,3 +298,62 @@ flowchart TD
 ```
 
 Text fallback: each night the CIA refresh workflow pins the upstream CIA commit, refreshes the CSVs and production stats, and opens a PR if anything changed. After a merge, a person manually dispatches the S3 deploy workflow. It rebuilds the full site (prebuild chain, Vite, minify) and syncs `dist/` to S3, where CloudFront serves it.
+
+### Transaction 4: Visitor opens an interface page in Arabic and switches the theme
+
+```mermaid
+sequenceDiagram
+  participant User as Visitor
+  participant CDN as CloudFront/S3
+  participant Head as Inline head scripts
+  participant CSS as styles.css
+  participant Entry as main.ts or i18n-entry.ts
+  participant Frame as src/browser/frame
+  participant I18n as src/browser/i18n
+  participant LS as localStorage
+
+  User->>CDN: GET /learn/index.html?lang=ar
+  CDN-->>User: English HTML with frame and data-i18n keys
+  User->>Head: run language script
+  Head->>LS: save riksdagsmonitor-lang = ar
+  Head-->>User: html lang=ar dir=rtl, body hidden up to 3 s
+  User->>Head: run theme script
+  Head->>LS: read riksdagsmonitor-theme, default light
+  User->>CSS: load foundation imports, then legacy rules
+  User->>Entry: run module
+  Entry->>Frame: initFrame (skip link, theme switch, GET /api/session)
+  Entry->>I18n: initI18n
+  I18n->>CDN: fetch en and ar locale chunks
+  I18n-->>User: replace data-i18n texts and show the page
+  User->>Frame: press Dark theme
+  Frame->>LS: save riksdagsmonitor-theme = dark
+  Frame-->>User: html data-theme=dark, aria-pressed=true
+```
+
+Text fallback: the server returns the one English file. Inline head scripts pick Arabic from the query, save it, set right-to-left and hide the body until texts arrive, and apply the saved or default light theme. The stylesheet loads. The page entry wires the frame (skip link, theme switch, a session check that may turn Subscribe into "Your account") and i18next, which loads the English and Arabic locale chunks, replaces every tagged text and shows the page. Pressing the theme switch sets `data-theme="dark"` and saves the choice.
+
+### Transaction 5: Prebuild writes the frame into every page
+
+```mermaid
+flowchart TD
+  LOC["src/browser/i18n/locales, frame namespace"] --> FT["render-lib/chrome/frame-text.ts"]
+  SEC["src/browser/frame/current-section.ts: menu and current section"] --> HB["render-lib/chrome/header.ts buildFrameHeader"]
+  FT --> HB
+  FT --> FB["render-lib/chrome/footer.ts buildFrameFooter"]
+  HB --> BC["render-lib/chrome.ts buildChrome and renderChromedPage"]
+  FB --> BC
+  BC --> ART["render-articles: news articles"]
+  BC --> NIX["generate-news-indexes: news/index.html"]
+  BC --> LRN["generate-learn: learn pages"]
+  BC --> CNT["generate-content-pages: privacy, open data, subscribe, account, sign-in, members"]
+  BC --> SMP["sitemap-html and political-intelligence"]
+  HB --> NRM["normalize-static-html-chrome refreshFrame"]
+  FB --> NRM
+  NRM --> HAND["index.html, dashboard/index.html, dashboards pages, politician-dashboard.html"]
+  HOME["generate-homepage: index.html main between markers"] --> HAND
+  ART --> I18P["i18n-static-pages: head script and lang alternates on interface pages"]
+  HAND --> I18P
+  I18P --> CHK["check-interface-text and fix-hreflang"]
+```
+
+Text fallback: the frame texts come from the `frame` locale namespace and the menu from `current-section.ts`. The header and footer builders are used by `buildChrome` for every generated page (articles, news list, Learn, content and billing pages, sitemap, political intelligence) and by the normaliser, which replaces the header and footer of the hand-maintained homepage and dashboard pages without touching their `<main>`. The homepage generator rewrites only the homepage `<main>`. Then `i18n-static-pages` adds the language head script and alternates to interface pages, and the interface-text and hreflang checks run. The 560 legacy news pages have no frame header for the normaliser to match and are left as they are.

@@ -1,6 +1,6 @@
 # Business Overview: riksdagsmonitor
 
-> Source: reverse-engineering scan of commit `7013442c` (2026-12-04). Claims come from code, config, and git history unless they are marked **(doc claim)**, meaning the repository's own documentation states them and the code was not verified, or **(hypothesis)**.
+> Source: full reverse-engineering scan of commit `7013442c` (2026-12-04), updated by a focused scan of the pages, styles, frame and interface languages at commit `418d9609` (2026-12-06, intent `design-overhaul`). Sections about the newsroom, data pipelines and governance come from the first scan and were not re-verified. Claims come from code, config, and git history unless they are marked **(doc claim)**, meaning the repository's own documentation states them and the code was not verified, or **(hypothesis)**.
 
 ## Purpose
 
@@ -11,27 +11,32 @@ Riksdagsmonitor is a public, non-commercial **Swedish political-intelligence web
 
 The project also publishes its reusable browser utilities as the npm package `riksdagsmonitor` (theme, chart factory, resilient data loader, CIA loaders, and dashboards).
 
+Since the persona-led redesign (US-0403, commits `c7347f3` to `418d960`, 2026-12-04 to 2026-12-06) the site also has a **Learn** section, an **open-data** page, a **privacy** page and a paid tier: **Subscribe**, **sign-in**, **account** and a **members' area** (weekly briefings, voting histories, committee forecasts, saved searches with email alerts). Article reading, dashboards, Learn and open data stay free (`subscribe/index.html` comparison table). The interface is in 14 languages; articles and lessons are in English and Swedish only.
+
 ## Stated Mission and Audience (doc claim)
 
 - Mission: "Strengthen Swedish democracy through systematic transparency" (`README.md`).
 - Audiences named in docs and JSDoc: citizens, journalists, researchers, NGOs/policymakers, and corporations (`src/browser/main.ts` `@marketing` tag).
-- Positioning: non-partisan with equal treatment of the 8 Riksdag parties, public data only, no user accounts, ads, or tracking.
-- **(hypothesis)** JSDoc `@business` tags mention "API subscribers" and a "freemium/enterprise subscription model". No code implements accounts, payments, or an API, so treat these as aspirations rather than scope.
+- Positioning: non-partisan with equal treatment of the 8 Riksdag parties, public data only, no ads or tracking. Accounts are optional: "You can read the whole site without an account" (`privacy.html`).
+- The freemium model that JSDoc `@business` tags described is now built: a subscription at €9 a month or €90 a year (`subscribe/index.html`, `index.html` subscription band) adds the members' features. Payments run on Stripe and accounts on Supabase (`privacy.html`; the `supabase/functions/` backend was not analyzed in this scan).
 
 ## Key Functionality (verified in code)
 
 | Capability | Where it lives | Notes |
 |---|---|---|
-| Homepage with 11 lazily loaded dashboards and hero stats | `index*.html`, `src/browser/main.ts`, `src/browser/dashboards/` | IntersectionObserver lazy loading; stats baked into HTML at deploy |
-| 9 standalone dashboard pages, each in 14 languages | `dashboards/*.html` | Generated from homepage sections by `scripts/build-dashboard-pages.py` |
-| CIA Intelligence Dashboard | `dashboard/index*.html`, `src/browser/cia-entry.ts`, `src/browser/cia/` | Overview, risk alerts, party performance, election predictions, top-10 MPs, voting heat map, committees, ministries, demographics, documents |
-| Politician dashboard | `politician-dashboard*.html` | 349 current MPs, risk profiles |
-| AI news articles in 14 languages | `news/*.html`, `scripts/render-lib/`, `.github/workflows/news-*.md` | 14 article types (propositions, motions, committee reports, interpellations, week/month/quarter/year ahead, weekly/monthly review, evening analysis, realtime monitor, election cycle, translate) |
+| Homepage ("What Sweden's parliament decided this week") | `index.html` (one file; `<main>` written by `scripts/generate-homepage/`), `src/browser/home/` | Hemicycle of the 349 seats, "This week in the chamber" (EN and SV lists), record search over `/data/search-index.json`, "How a bill becomes law" steps, subscription band. No dashboards on the homepage any more |
+| Dashboard hub | `dashboard/index.html`, `src/browser/cia-entry.ts`, `src/browser/cia/` | Framework section plus the older CIA charts (overview, risk alerts, party performance, election predictions, top-10 MPs, voting heat map, committees, ministries, demographics, documents) and tiles to the dashboard pages |
+| 13 dashboard pages, one file each | `dashboards/*.html` (hand-maintained), `src/browser/dashboard-framework/`, `src/browser/dashboard-views/`, `src/browser/dashboards/` | 9 older dashboards plus 4 framework views (votes with the government, closest votes, attendance, committee workload); interface translated in the browser |
+| Politician dashboard | `politician-dashboard.html` | 349 current MPs, risk profiles (outside the 2026-12-06 scan) |
+| AI news articles in English and Swedish | `news/*.html` (1,042 article files, 521 per language), `scripts/render-lib/`, `.github/workflows/news-*.md` | 14 article types (propositions, motions, committee reports, interpellations, week/month/quarter/year ahead, weekly/monthly review, evening analysis, realtime monitor, election cycle, translate). Other interface languages show a note that the article is in English or Swedish |
+| Learn | `learn/index.html`, `learn/<n>-<slug>-{en,sv}.html`, `scripts/generate-learn/` | Five short lessons on how the Riksdag works, each built around a real vote, with questions to discuss |
+| Open data and privacy | `open-data/index.html`, `privacy.html`, `privacy_sv.html`, `scripts/generate-content-pages/` | Every CSV with size and download link; what the site keeps about account holders |
+| Subscribe, sign-in, account, members' area | `subscribe/`, `sign-in/`, `account/`, `members/**` (generated by `scripts/generate-content-pages/`), `src/browser/billing/`, `src/browser/sign-in/`, `src/browser/members/` | Email-link sign-in (no password), Stripe checkout and portal, data export and account deletion, members' content shown only after an access check |
 | Political-intelligence index | `political-intelligence*.html`, `scripts/political-intelligence/` | Catalogue of methodologies and artifact families |
 | Machine-readable feeds | `rss*.xml`, `sitemap.xml`, `sitemap*.html`, JSON-LD | SEO with `hreflang` alternates |
 | Daily CIA data refresh | `.github/workflows/update-cia-csv-data.yml` | 03:30 UTC; opens a PR with refreshed CSVs |
 
-Supported languages (14): en, sv, da, no, fi, de, fr, es, nl, ar (RTL), he (RTL), ja, ko, zh.
+Supported interface languages (14): en, sv, da, no, fi, de, fr, es, nl, ar (RTL), he (RTL), ja, ko, zh. Since 2026-12-04 each interface page exists once, in English, and i18next translates it in the browser (`?lang=xx`, saved choice, then browser language; `src/browser/i18n/`). Articles, lessons and the privacy page are content pages in English and Swedish that keep their own language.
 
 ## Business Domain and Ubiquitous Language
 
@@ -81,6 +86,16 @@ Election focus: much of the content and two root documents (`SwedishElection2026
 
 ## Compliance and Security Context
 
-- Data processed is public. The doc claim is GDPR Art. 6(1)(e/f) and Art. 9(2)(e/g) for political opinions of public officials. No end-user PII is collected, which is consistent with the code: no forms, no auth, and only `localStorage` for caching and theme.
+- Data processed is mostly public. The doc claim is GDPR Art. 6(1)(e/f) and Art. 9(2)(e/g) for political opinions of public officials. Since the members' area (U6 to U8) the site stores end-user personal data for account holders: email address, plan, subscription status and saved searches (`privacy.html`, "What we keep"), with Supabase, Stripe and an email provider as processors. Readers without an account still give none; the browser keeps only the theme and language choice and data caches in `localStorage`.
 - The project is documented under the Hack23 ISMS (ISO 27001, NIST CSF 2.0, CIS v8.1, EU CRA self-assessment). Those are document-level claims; see `code-quality-assessment.md` for the documentation assessment.
 - AI-generated political content is a reputational and integrity risk area. The repo mitigates it in code through the analysis gate, sanitised rendering, and translation validation, but publishes with no human editor (doc claim: "zero human editors").
+
+## Current Initiative: Professional Design Overhaul (US-0405)
+
+Intent `design-overhaul` (2026-12-06) asks for every public page to match the chosen "Direction A" design: Source Serif 4 headings, Public Sans body text, a white ground, one card grid, one content width, a seamless background, the old `styles.css` rules removed, a tagline in the header, a row of the 14 languages in the footer, and a dark-mode colour for the Subscribe button, with behaviour unchanged and all 14 language variants kept.
+
+What the 2026-12-06 scan found (details in `architecture.md`, Presentation Layer, and `code-quality-assessment.md`, Presentation Layer Findings):
+
+- The Direction A tokens, fonts, frame and page styles exist (`styles/foundation/`) and the frame is on every generated and normalised page, but the legacy stylesheet loaded after them still sets the page body, headings, lists, sections and main width, so most of the page outside the header does not look like Direction A yet.
+- The header and footer come from one builder, so the tagline and the language row are one change each, carried to every page by the prebuild.
+- 560 older news articles (February to early April 2026) have the pre-Direction-A header and footer and depend entirely on the legacy stylesheet.

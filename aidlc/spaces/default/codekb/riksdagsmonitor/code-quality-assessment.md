@@ -1,6 +1,6 @@
 # Code Quality Assessment: riksdagsmonitor
 
-Evidence is from commit `7013442c` (2026-12-04). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
+Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
 
 ## Summary Scorecard
 
@@ -13,8 +13,9 @@ Evidence is from commit `7013442c` (2026-12-04). No tests or builds were run, so
 | CI/CD and supply chain | Good | Harden-runner everywhere, SHA-pinned actions, Dependabot, dependency review, SBOM and SLSA, OIDC deploy |
 | Error handling | Good (scripts), fair (browser) | Retry, backoff, retry queue, typed error envelopes. Some best-effort `catch {}` blocks (documented). Browser uses error boundaries and fallback UI. |
 | Naming clarity | Good | Descriptive module and file names; consistent `@module` headers |
-| Function and file size | Fair to poor | 5 browser dashboards over 1,000 lines; `styles.css` at 14,165 lines; several 500 to 900-line script modules |
-| Duplication | Poor | 14 full HTML copies per page family, duplicated `js/` and `public/js/`, legacy IIFE dashboards duplicating TS dashboards, two CIA data trees |
+| Function and file size | Fair to poor | 5 browser dashboards over 1,000 lines; `styles.css` at 14,262 lines; several 500 to 900-line script modules |
+| CSS architecture *(2026-12-06)* | Poor | Two design systems in one cascade; the newer one is imported first and loses ties (see Presentation Layer Findings) |
+| Duplication | Poor | Duplicated `js/` and `public/js/`, legacy IIFE dashboards duplicating TS dashboards, two CIA data trees, at least eight card systems. *(2026-12-06)* The 14 HTML copies per page family were removed on 2026-12-04 |
 | Dead code | Fair | Knip in CI, but at least 9 orphan or legacy scripts remain (see `component-inventory.md`, Legacy and Orphan Scripts) |
 | Repository hygiene | Poor | 27,591 tracked files, most generated; about 84 MB of `political-intelligence*.html`, a 13.5 MB `sitemap.xml`, committed coverage and TypeDoc output |
 | Documentation volume | Very high | 35 root Markdown files (about 44k lines) plus agents, skills, prompts, and methodologies |
@@ -60,10 +61,10 @@ Evidence is from commit `7013442c` (2026-12-04). No tests or builds were run, so
 | ID | Debt | Evidence | Suggested direction |
 |---|---|---|---|
 | TD-01 | Generated content committed to the source repo | `news/` (6,142), `analysis/daily/` (13,724), `docs/api|coverage|test-results` (about 5.5k), `political-intelligence*.html` (about 84 MB), `sitemap.xml` (13.5 MB); ignore lines commented out in `.gitignore` | Separate content storage, or build-time generation only |
-| TD-02 | Per-language full HTML copies | `index_*.html`, `dashboards/*_<lang>.html`, `dashboard/index_*.html`, `politician-dashboard_*.html`; chrome fix-up scripts in prebuild | Template plus dictionary generation |
+| TD-02 | Per-language full HTML copies | `index_*.html`, `dashboards/*_<lang>.html`, `dashboard/index_*.html`, `politician-dashboard_*.html`; chrome fix-up scripts in prebuild | **Resolved for interface pages on 2026-12-04** (one page per URL, i18next). Content pages stay EN/SV; the chrome fix-up scripts remain in prebuild for older HTML |
 | TD-03 | Legacy and orphan scripts | 2 IIFE dashboards in `scripts/`, `scripts/back-to-top.ts`, 3 orphan `.py`, `translate-propositions.cjs`, `add-language-switchers.sh`, `data/cia*`, `scripts/prompts/v2/` | Confirm with the owner and delete |
 | TD-04 | Vendored chart libraries lag npm | Vendored Chart.js 4.4.1 in `js/lib/` vs npm 4.6.1 | Copy from `node_modules` at build time, as is already done for Mermaid |
-| TD-05 | Monolithic files | `styles.css` 14,165 lines; dashboards over 1,000 lines | Split by component |
+| TD-05 | Monolithic files | `styles.css` 14,262 lines; dashboards over 1,000 lines | Split by component; for the stylesheet see TD-13 |
 | TD-06 | Registry not wired | `analysis/article-types.json` description: wiring into the aggregator, renderer, index generator, and validator is "planned follow-up work"; tables are "manually mirrored" | Complete the wiring |
 | TD-07 | Inconsistent generated folder names | `committeeReports/` and `committee-reports/` under `analysis/daily/` | Normalise in the downloader and aggregator |
 | TD-08 | Dual TypeScript toolchains | `typescript` (6.0.3 alias) and `typescript-7` | Finish the migration |
@@ -71,6 +72,40 @@ Evidence is from commit `7013442c` (2026-12-04). No tests or builds were run, so
 | TD-10 | npm script inconsistency | `generate-news-indexes` runs `node scripts/generate-news-indexes.ts`, while prebuild uses `tsx scripts/generate-news-indexes/index.ts` | Align |
 | TD-11 | Placeholder npm scripts | `docs:diagrams`, `test:e2ereportmerge`, `test:e2ereporthtmlall` only echo "placeholder" | Implement or remove |
 | TD-12 | No IaC | AWS resources referenced by name only | Add CDK or CloudFormation |
+| TD-13 *(2026-12-06)* | Direction A imported before the legacy sheet | `styles.css:7-23` imports `styles/foundation/` first; 14,262 legacy lines follow and win ties | Retire the replaced legacy rules, or load the foundation last (for example in a cascade layer order that puts it on top) |
+| TD-14 *(2026-12-06)* | `rm-article-body` on every page body | `scripts/render-lib/chrome/header.ts:122`, `index.html`, dashboard pages; article-only rules (`styles.css:11039-11080` section counter, accent colours) reach non-article pages | Give non-article pages their own body class, or scope article rules to `.news-article` |
+| TD-15 *(2026-12-06)* | OS dark preference styles the light theme | 44 `@media (prefers-color-scheme: dark)` blocks in `styles.css` | Key every dark rule on `html[data-theme="dark"]` only, or delete the legacy ones |
+| TD-16 *(2026-12-06)* | No single content width | 1,200 px (`--rm-page-width`), 1,500 px (`--rm-container-wide`), 1,720 px (news list), 68ch, 72ch, 92ch; `.rm-page` nested in `main.rm-article-main` | One width token and one reading measure |
+| TD-17 *(2026-12-06)* | No single card grid | `.card`/`.cards`, `.dashboard-tile`, `.metric-card`, `.chart-card`, `.article-card`, `.pi-card`, `.rm-reader-guide-card`, `.rm-source-card`, `.rm-dashboard-tiles`, `.rm-members-links`, `.rm-lesson-list` | One card component on tokens |
+| TD-18 *(2026-12-06)* | 560 news pages without the frame | Feb to early Apr 2026 articles with `<header role="banner">`, `language-switcher`, `site-footer`, no `data-rm-frame` | Re-render or migrate them before removing the legacy rules they use |
+| TD-19 *(2026-12-06)* | Chart colours outside the tokens | `src/browser/shared/theme.ts` green and neon palettes used by `dashboard-framework/chart.ts` | Read colours from the Direction A tokens |
+| TD-20 *(2026-12-06)* | Stale presentation metadata | `theme-color #0a0e27` (`render-lib/chrome/head.ts:223`, `index.html`); "system-ui only" comments in `styles.css` and `index.html`; no font preloads on the homepage and dashboard pages; `homepage.cy.js` test titled "should use system-ui font stack" | Update with the overhaul |
+
+## Presentation Layer Findings *(2026-12-06)*
+
+Scope: `styles.css`, `styles/foundation/`, the frame builders, the interface pages and the content and billing pages listed in `reverse-engineering-timestamp.md`. The findings explain why the pages do not yet match Direction A outside the header.
+
+| # | Finding | Evidence | Effect on Direction A pages |
+|---|---|---|---|
+| P1 | Cascade order | `styles.css:7-12` imports tokens, base, layout, frame, pages, dashboard; legacy rules follow from line 25 | Equal-specificity legacy rules win; `frame.css` alone outranks them with `:root` prefixes (its header says so) |
+| P2 | Body font and ground | `styles.css:405` `body { font-family: var(--font-main); background-color: var(--bg-color); line-height: 1.75; padding: var(--spacing-md) var(--page-gutter) }` with `--bg-color: #f8f9fa` (light) and `#001417` (dark, `:8157`); no foundation rule for `html`/`body` | Text outside the frame and `.rm-home` headings is system-ui, not Public Sans; the main area is grey or teal while the header is `#ffffff`/`#12161c` (not seamless) |
+| P3 | Headings | `styles.css:495-540` `h1`-`h6` use `--font-accent` (system-ui), `--header-color` (green), `max-width: 40ch`, `h2` bottom border; OS dark adds Orbitron, uppercase and neon shadow | Only headings inside `.rm-home`, `.rm-step`, the frame and the dashboard section get Source Serif 4 |
+| P4 | Section numbers | `styles.css:11039-11065`: `.rm-article-body { counter-reset }`, `.rm-article-body h2::before { content: counter(rm-article-section, decimal-leading-zero) }`; `--rm-article-accent` only defined on `.news-article` | "01", "02" pills before `h2`s on the homepage, Learn, privacy, billing, members and dashboard pages; `h2`/`h3` colour is an invalid `color-mix()` there |
+| P5 | List markers | `styles.css:1597-1631` `ul li` padding, `max-width: 70ch`, `::before "▸"` (`"▶"` under OS dark) | Markers on the homepage seat list and search links, privacy lists and contents, members links, dashboard tiles; only frame lists reset them (`frame.css:121`) |
+| P6 | Section panels | `styles.css:1633-1667` `section` padding, `rgba(255,255,255,.5)` background, radius, top border on non-first sections, hover background | Rounded panels and hover changes around homepage, dashboard, lesson and privacy sections |
+| P7 | Background images and effects | `styles.css:427-456` under OS dark: fixed scan lines (`body::after`) and hex-pattern SVG (`body::before`); `:8304` the same for `data-theme="dark"`; `:1974` `main` flicker animation; hero banner image under the header (`render-lib/chrome/header.ts`) on news, dashboards, sitemap, political intelligence | Patterned, not seamless, backgrounds; banner on some page types and not others |
+| P8 | Widths | `--rm-page-width: 1200px`; `body.rm-article-body .rm-article-main { max-width: var(--rm-container-wide) }` = `min(1500px, …)` (`:12273`); `.news-page .rm-article-main` `min(1720px, …)` (`:11876`); `--rm-container-reading` 92ch then 72ch | Different page widths per page type; double side padding where `.rm-page` sits in `main.rm-article-main` |
+| P9 | Cards | Eight or more card classes (TD-17); legacy `.card` has 414 CSS lines and is used by no scanned page | No shared card grid |
+| P10 | Frame content | `buildFrameHeader` has no tagline; `buildFrameFooter` has no language row; the `frame` namespace has 19 strings and no tagline key | Tagline and 14-language row need new frame markup and texts in 14 locales |
+| P11 | Dark Subscribe | `frame.css` `.rm-frame-account` uses `--rm-color-accent`/`--rm-color-on-accent` (dark `#8fb0ff` on `#12161c`, hover `#b5caff`) | The dark-mode colour the intent asks for is a token or frame rule change |
+| P12 | Fonts by script | `tokens.css` declares latin and latin-ext subsets only | Arabic, Hebrew and CJK pages render headings in Georgia/serif and text in system-ui |
+
+### Tests that guard the presentation layer
+
+- Unit (Vitest): `tests/design-foundation/` (`tokens`, `contrast`, `header`, `footer`, `frame-init`, `frame-locales`, `current-section`, `languages`, `theme-init`, `theme-switch`, `session-state`, `normalize-frame`, `interface-text-checks`, `interface-text-records`, `check-interface-text-cli`), `tests/public-pages/` (`homepage-render`, `home-search`, `learn-content`, `learn-render`, `open-data`, `privacy`, `article-language`), `tests/dashboard-framework/styles.test.ts`, `tests/billing/`, `tests/members/`, `tests/sign-in/sign-in.test.ts`, `tests/home/save-search.test.ts`, `tests/i18n-static-pages.test.ts`, `tests/browser-i18n.test.ts`, `tests/i18n-fallback-all-languages.test.ts`, `tests/no-external-cdn.test.ts`, `tests/theme-init-ssot.test.ts`, `tests/chrome-harmonisation.test.js`, `tests/chrome-decomposition.test.ts`, `tests/static-pages-seo.test.ts`, `tests/vite-config-page-sets.test.ts`, `tests/dashboard-pages.test.js`.
+- End to end (Cypress): `frame.cy.js` (frame items, skip link, 44 px targets at 360 px, axe in light and dark, Source Serif 4 and Public Sans in the frame only, theme persistence, Arabic RTL, label wrapping in each language), `homepage.cy.js`, `public-pages.cy.js`, `subscribe.cy.js`, `members.cy.js`, `save-search.cy.js`, `dashboard-page.cy.js`, `dashboard-framework.cy.js`, `dashboards-no-scroll.cy.js`, `accessibility.cy.js`, `multi-language-sanity.cy.js`, `news-page.cy.js`, `news-articles.cy.js`.
+- Tests that pin today's markup and will need deliberate updates for a tagline or language row: `header.test.ts` ("has, in order: skip link, name, News, Dashboards, Learn, language slot, theme switch, Subscribe"), `footer.test.ts` (same footer on five page types), `normalize-frame.test.ts`, `frame.cy.js`.
+- Not covered by any test found: computed body font, ground colour, list markers, section counters or page width outside the frame. No CSS linter or visual regression test exists.
 
 ## Documentation Quality
 

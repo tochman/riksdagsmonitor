@@ -1,6 +1,6 @@
 # Component Inventory: riksdagsmonitor
 
-Each H3 heading is a canonical component name. The scope block in `reverse-engineering-timestamp.md` uses the same names. Sizes are line counts at commit `7013442c`. External library versions are in `technology-stack.md`.
+Each H3 heading is a canonical component name. The scope block in `reverse-engineering-timestamp.md` uses the same names. Sizes are line counts at commit `7013442c`, except entries marked *(2026-12-06)*, which come from the focused scan at commit `418d9609` (intent `design-overhaul`). External library versions are in `technology-stack.md`.
 
 ## Browser (runtime in the visitor's browser)
 
@@ -18,6 +18,7 @@ Each H3 heading is a canonical component name. The scope block in `reverse-engin
 ### Homepage Dashboards
 - **Paths**: `src/browser/main.ts`, `src/browser/lazy-loader.ts`, `src/browser/dashboards/` (12 files, about 10.0k lines), `src/browser/ui/back-to-top.ts`
 - **Responsibility**: the entry point for `index*.html`, `dashboards/*.html`, and `politician-dashboard*.html`. Eager hero stats (`stats-loader.ts`) plus 11 lazily loaded dashboards: coalition status, election cycle, party, committees, coalition and voting, seasonal patterns, pre-election, anomaly detection, ministry, risk, politician.
+- **Update *(2026-12-06)***: the homepage no longer holds dashboards (see Direction A Homepage). `main.ts` is now the entry for `index.html`, the 13 `dashboards/*.html`, `politician-dashboard.html` and the billing, sign-in and members pages. It starts the frame, i18next and the homepage module, then lazily loads by container id: the 11 older dashboards (with Chart.js, D3 and PapaParse), the 4 framework views (Chart.js and PapaParse only, through `dashboard-framework/lazy-view.ts`), and the billing, sign-in and members modules (no chart libraries).
 - **Depends on**: Browser Shared Library, CIA Data Library (some loaders), `cia-data/`.
 - **Notes**: the largest files are `ministry-dashboard.ts` (1,292), `party-dashboard.ts` (1,212), `anomaly-detection.ts` (1,199), and `committees-dashboard.ts` (1,088).
 
@@ -32,9 +33,52 @@ Each H3 heading is a canonical component name. The scope block in `reverse-engin
 - **Depends on**: vendored libraries in `js/lib/`.
 
 ### Static Site Pages
-- **Paths**: `index*.html` (14), `politician-dashboard*.html` (14), `dashboards/*.html` (9 dashboards in 14 languages), `dashboard/index*.html` (14) with `dashboard/styles.css`, `styles.css` (14,165 lines), `styles/`, `images/`, `public/`, `manifest.json`
-- **Responsibility**: hand-maintained, per-language HTML shells and the cyberpunk theme CSS. `dashboards/*` is generated from `index*` by `scripts/build-dashboard-pages.py`. Hero stats are baked in at deploy (`scripts/bake-stats-html.ts`).
-- **Depends on**: Homepage Dashboards, CIA Intelligence Dashboard Entry, Classic Browser Scripts.
+- **Paths *(2026-12-06)***: `index.html`, `politician-dashboard.html`, `dashboard/index.html` with `dashboard/styles.css` (856 lines), `dashboards/*.html` (13: anomaly-detection, attendance, close-votes, coalitions, committee-workload, committees, election-cycle, government-alignment, ministers, parties, pre-election, risk, seasonal-patterns), `images/`, `public/`, `manifest.json`. The stylesheets are now their own components (Direction A Design Foundation, Legacy Site Stylesheet).
+- **Responsibility**: the hand-maintained page shells, one file per URL since 2026-12-04 (the 14 per-language copies and `scripts/build-dashboard-pages.py` output are gone). Each has the Direction A frame (rewritten by `normalize-static-html-chrome`), `<body class="rm-article-body …">`, the language head script and `?lang=` alternates. The dashboard pages use `<main class="rm-page rm-page--dashboard">`; the hub mixes the framework section with older classes (`section-heading`, `metric-card`, `chart-section`, `dashboard-tile`). Every page except the homepage has the `hero-banner` image under the header. `politician-dashboard.html` was outside the 2026-12-06 scan.
+- **Depends on**: Shared Page Frame, Interface Translation Layer, Homepage Dashboards, CIA Intelligence Dashboard Entry, Direction A Design Foundation, Legacy Site Stylesheet.
+
+### Direction A Design Foundation
+- **Paths *(2026-12-06)***: `styles/foundation/tokens.css` (131), `base.css` (46), `layout.css` (60), `frame.css` (311), `pages.css` (967), `dashboard.css` (350); `scripts/copy-vendor-fonts.ts`; `public/fonts/` (gitignored copies)
+- **Responsibility**: the "Direction A, The Chamber" design: `--rm-color-*` (white ground `#ffffff`, ink `#15191f`, civic blue `#1f45b5`; dark ground `#12161c`, accent `#8fb0ff`), `--rm-font-heading` (Source Serif 4) and `--rm-font-text` (Public Sans), type scale, spacing, square corners, 3 px focus, 44 px touch size, `--rm-page-width: 1200px`, `--rm-measure: 68ch`. Element defaults (focus, `.rm-ltr`, `.rm-visually-hidden`), page shells (`.rm-page`, `--article`, `--long-text`, `--dashboard`, `.rm-with-panel`, `.rm-table-scroll`), the frame styles, the homepage bands and hemicycle, news list layout, article votes, Learn, contents list, open data, billing and members pages, and the dashboard framework section. Logical properties throughout for right-to-left.
+- **Depends on**: the fonts copied from `@fontsource-variable/source-serif-4` and `@fontsource-variable/public-sans` (latin and latin-ext subsets only).
+- **Notes**: imported at the top of `styles.css`, so legacy rules after it win ties; only `frame.css` uses `:root`-prefixed selectors to outrank them. No rule styles `body`, `h1`-`h6`, `ul li` or `section`. Guarded by `tests/design-foundation/tokens.test.ts` and `contrast.test.ts`.
+
+### Legacy Site Stylesheet
+- **Paths *(2026-12-06)***: `styles.css` lines 25-14262 (the file is 14,262 lines), `styles/components/` (swot, dashboard, mindmap, article-scannability), `styles/themes/article-types.css`, `dashboard/styles.css`
+- **Responsibility**: the pre-Direction-A "professional cyberpunk" design: its own `:root` palette (`--primary-color: #006633`, `--bg-color: #f8f9fa`, system-ui `--font-main`), element rules for `body`, `h1`-`h6`, `ul li` (with `▸` markers), `section`, `footer`, `.card`/`.cards`, the hero banner, news, article and dashboard component styles, 44 `@media (prefers-color-scheme: dark)` blocks (scan lines, hex background, Orbitron headings, flicker) and 90 `html[data-theme="dark"]` rules, the `.rm-article-body` section counter, and the 1,500 px and 1,720 px main widths. It also defines legacy custom properties under the `--rm-` prefix (`--rm-container-wide`, `--rm-panel-bg-strong`, `--rm-article-accent`).
+- **Depends on**: nothing; still required by the 560 news articles that never received the frame and by the article components.
+- **Notes**: the source of the "old styles.css rules" the design overhaul removes. The legacy `.card` and `.rm-site-header`/`.rm-site-footer` rules match no page in the scanned set.
+
+### Shared Page Frame
+- **Paths *(2026-12-06)***: `scripts/render-lib/chrome/header.ts` (130), `footer.ts` (107), `frame-text.ts` (100), `head.ts`, `scripts/render-lib/chrome.ts`; `src/browser/frame/` (index, current-section, theme-switch, session-state); the normaliser pass `scripts/normalize-static-html-chrome/modern/migrate.ts` (`refreshFrame`)
+- **Responsibility**: the one header and footer on every page. Header, in order: skip link, the name "Riksdagsmonitor" (left to right), main menu News, Dashboards, Learn (plus "Members' area" when signed in), language picker slot, dark-theme switch, Subscribe (becomes "Your account" when signed in). Footer: About, Open data, Privacy, Accessibility, Site map, Source code, and a credit line. The `hero-banner` image follows the header unless a page passes `heroBanner: false`. Browser side: skip-link focus, the theme switch (`data-theme`, `riksdagsmonitor-theme`), and the `GET /api/session` check (3 s timeout, signed-out frame on any failure).
+- **Depends on**: Interface Translation Layer (`frame` namespace texts), `src/browser/frame/current-section.ts`.
+- **Notes**: there is no tagline and no language row today; both would be added here and in the `frame` locale namespace. Pinned by `tests/design-foundation/header.test.ts` (exact item order), `footer.test.ts`, `normalize-frame.test.ts`, `frame-init.test.ts`, `session-state.test.ts`, `theme-switch.test.ts`, and `cypress/e2e/frame.cy.js`.
+
+### Interface Translation Layer
+- **Paths *(2026-12-06)***: `src/browser/i18n/` (`index.ts`, `languages.ts`, `head-script.ts`, `switcher.ts`, `locales/*.json`: 14 files, 1,175 lines and 19 namespaces each), `src/browser/i18n-entry.ts`, `scripts/i18n-static-pages.ts`, `scripts/check-interface-text.ts` with `scripts/interface-text/`, `i18n/` (rule and record files)
+- **Responsibility**: the 14 interface languages. The head script chooses the language (query, saved choice, browser), sets `lang`, `dir` and `data-rm-lang`, and hides non-English pages until translated. i18next loads English plus the active locale chunk and fills `data-i18n`, `data-i18n-attr` and `data-i18n-html`. The picker reloads with `?lang=xx`, or on a content page goes to the same page in that language when it exists. `i18n-static-pages.ts` writes the head script and `?lang=` alternates into the 19 interface pages it lists. The interface-text checks enforce key parity, sentence case and banned jargon, and in release mode maintainer approvals and native-speaker checks.
+- **Depends on**: i18next.
+
+### Direction A Homepage
+- **Paths *(2026-12-06)***: `index.html` (862 lines), `scripts/generate-homepage/` with `scripts/generate-homepage.ts`, `src/browser/home/` (index, this-week, search, save-search)
+- **Responsibility**: "What Sweden's parliament decided this week": hero with lead text and an SVG hemicycle of the 349 seats with a seat list, a tinted band with "This week in the chamber" (EN and SV lists, one shown per interface language) and "Check the record" search, "How a bill becomes law" in four numbered steps linking to Learn, and a dark subscription band (€9 a month). The generator rebuilds the region between the `rm-home` markers from the CIA party summary CSV and the news articles on every prebuild. Search fetches `/data/search-index.json` on first focus; "Save this search" appears for active subscribers.
+- **Depends on**: Shared Page Frame, Interface Translation Layer, Direction A Design Foundation, `cia-data/` party summary, `news/`.
+
+### Public Content Pages
+- **Paths *(2026-12-06)***: `learn/index.html` and 10 lessons (`learn/<n>-<slug>-{en,sv}.html`), `scripts/generate-learn/`; `privacy.html`, `privacy_sv.html`, `open-data/index.html`, `scripts/generate-content-pages/privacy.ts` and `open-data.ts`
+- **Responsibility**: Learn (five lessons in English and Swedish, an empty state for the other 12 interface languages), the privacy page (contents list and sections, EN and SV content pages), and the open-data table of every CSV with size and download link. All are `renderChromedPage` output with `heroBanner: false`, a `.rm-page` body inside `main.rm-article-main`.
+- **Depends on**: Shared Page Frame, Interface Translation Layer, Direction A Design Foundation, `content/learn/{en,sv}.json` lessons, `cia-data/`.
+
+### Account and Members Pages
+- **Paths *(2026-12-06)***: `subscribe/index.html`, `account/index.html`, `sign-in/index.html`, `members/index.html` and four sub-pages (`voting-history`, `forecasts`, `briefings`, `saved-searches`), generated by `scripts/generate-content-pages/` (`subscribe.ts` `renderBillingPage`, `account.ts`, `sign-in.ts`, `members.ts`); browser modules `src/browser/billing/`, `src/browser/sign-in/`, `src/browser/members/` (headers skimmed)
+- **Responsibility**: the paid tier's pages. Subscribe: free versus subscriber comparison table, monthly or yearly plan, email-first sign-in before checkout. Account: plan and renewal, Stripe portal, download my data, delete my account in a `<dialog>`. Sign-in: email link, no password. Members: static shells whose content area stays `hidden` until `/api/*` confirms access. Styled by `.rm-billing-*` and `.rm-members-*` in `pages.css`; personal pages are `noindex`.
+- **Depends on**: Shared Page Frame, Interface Translation Layer, Direction A Design Foundation, the account API (`supabase/functions/`, not analyzed).
+
+### Dashboard Framework and Views
+- **Paths**: `src/browser/dashboard-framework/` (10 files), `src/browser/dashboard-views/` (23 files), `src/browser/shared/analytics/`, `styles/foundation/dashboard.css`
+- **Responsibility** *(headers skimmed 2026-12-06)*: the shared dashboard section in a fixed order (finding, period control, key figures, main chart with "What this shows", values table, CSV download) used by the 4 new views and the hub; summaries of the 14 MB ballot export are prebuilt into `cia-data/summaries/`. Chart colours come from `src/browser/shared/theme.ts`.
+- **Depends on**: Browser Shared Library, Chart.js, PapaParse.
 
 ## Build-time and CI scripts (Node 26 through `tsx`)
 
