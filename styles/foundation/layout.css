@@ -43,6 +43,27 @@
   }
 }
 
+/* The one card grid (US1.3, FR1.3). Every card group uses these columns
+   and this gap: as many 16rem columns as fit, one column on a phone. The
+   dashboard hub tiles and the homepage steps share it until their pages
+   carry the class. */
+.rm-card-grid,
+.rm-dashboard-tiles,
+.rm-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--rm-space-5);
+}
+
+/* Cards shrink with the column and wrap long words (German compounds)
+   instead of pushing the grid wider (AC1.3.2). */
+.rm-card-grid > *,
+.rm-dashboard-tiles > *,
+.rm-steps > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
 /* Wide tables scroll inside their own box, never the page. */
 .rm-table-scroll {
   max-inline-size: 100%;

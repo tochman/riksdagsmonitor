@@ -284,10 +284,8 @@
 
 /* ---------- Hub tiles for the new views ---------- */
 
+/* Columns and gap come from the card grid in layout.css (US1.3). */
 .rm-dashboard-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-  gap: var(--rm-space-4);
   margin: 0;
   padding: 0;
   list-style: none;

@@ -283,25 +283,11 @@
   padding-block: var(--rm-space-7);
 }
 
+/* Columns and gap come from the card grid in layout.css (US1.3). */
 .rm-steps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rm-space-5);
   margin: var(--rm-space-5) 0 0;
   padding: 0;
   list-style: none;
-}
-
-@media (min-width: 600px) {
-  .rm-steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 900px) {
-  .rm-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 
 .rm-step {
@@ -445,6 +431,78 @@
 .rm-table-wrap:focus-visible {
   outline: var(--rm-focus-width) solid var(--rm-color-focus);
   outline-offset: var(--rm-focus-offset);
+}
+
+/* ---------- Ruled tables (US1.3, design-system-mapping.md Layout) ----------
+   Square corners, a 4 px ink top rule, a 1 px ink rule under the header
+   and fine rules between rows. */
+
+.rm-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  border-block-start: 4px solid var(--rm-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-table caption {
+  padding-block: var(--rm-space-2);
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  text-align: start;
+  caption-side: top;
+}
+
+.rm-table th,
+.rm-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-table thead th {
+  border-block-end: 1px solid var(--rm-color-ink);
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+/* Below the phone breakpoint (--rm-stack-below, 600 px) each row becomes a
+   stack of label and value pairs. The header row stays in the page for
+   screen readers; each cell shows its header text from data-label. */
+@media (max-width: 599.98px) {
+  .rm-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rm-table tbody,
+  .rm-table tr {
+    display: block;
+  }
+
+  .rm-table tr {
+    padding-block: var(--rm-space-2);
+    border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  }
+
+  .rm-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--rm-space-3);
+    padding-inline: 0;
+    border-block-end: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rm-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--rm-color-label);
+    font-weight: 600;
+  }
 }
 
 /* ---------- Long-text pages: contents list ---------- */
