@@ -69,7 +69,8 @@ describe('older rules removed (US1.2, ADR-001)', () => {
 
   it('adds no hero gradient or banner image rules', () => {
     const hero = decls.filter(({ selector, decl }) => {
-      if (/hero-banner/.test(selector)) return true;
+      // The one allowed banner rule hides it (AC1.2.2: no banner image is shown).
+      if (/hero-banner/.test(selector)) return !(selector.trim() === '.hero-banner' && decl.prop === 'display' && decl.value === 'none');
       return /hero|banner/.test(selector) && /^background(-image)?$/.test(decl.prop) && /gradient\(|url\(/.test(decl.value);
     });
     expect([...new Set(hero.map(where))]).toEqual([]);

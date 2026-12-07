@@ -351,6 +351,24 @@
   list-style: none;
 }
 
+/* Placeholder cards show only while the list loads (aria-busy). */
+#articles-grid:not([aria-busy="true"]) .article-card-skeleton {
+  display: none;
+}
+
+#articles-grid > li + li {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+#articles-grid .article-card,
+#articles-grid .article-card-skeleton {
+  padding-block: var(--rm-space-4);
+}
+
+.article-tags:empty {
+  display: none;
+}
+
 #filter-kinds {
   margin: 0;
   padding: 0;
@@ -431,6 +449,82 @@
 .rm-table-wrap:focus-visible {
   outline: var(--rm-focus-width) solid var(--rm-color-focus);
   outline-offset: var(--rm-focus-offset);
+}
+
+/* ---------- Article body (kept from the older rules, on tokens) ---------- */
+
+/* Wide article tables scroll inside their own box, never the page. */
+.rm-article-body .rm-table-wrap,
+.rm-reader-guide .rm-table-wrap {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block: var(--rm-space-4);
+  overflow-x: auto;
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-article-body .rm-table-wrap > table {
+  margin: 0;
+}
+
+.rm-article-body table {
+  inline-size: 100%;
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-article-body th,
+.rm-article-body td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-article-body thead th {
+  border-block-end-color: var(--rm-color-ink);
+}
+
+/* The Reader Intelligence Guide table keeps a readable width and scrolls
+   in its box on phones. */
+.rm-reader-guide-table {
+  inline-size: 100%;
+  min-width: 42rem;
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-reader-guide-table th,
+.rm-reader-guide-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-reader-guide-table .rm-reader-guide-icon-col {
+  inline-size: 2.5rem;
+  text-align: center;
+}
+
+/* Heading anchors appear on hover or focus only. */
+.rm-article-body .anchor {
+  margin-inline-start: 0.35em;
+  color: var(--rm-color-label);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.rm-article-body :is(h1, h2, h3, h4, h5, h6):hover .anchor,
+.rm-article-body .anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Diagrams and figures never push the page wider. */
+.rm-article-body :is(.mermaid, figure, pre) {
+  max-inline-size: 100%;
+  overflow-x: auto;
 }
 
 /* ---------- Ruled tables (US1.3, design-system-mapping.md Layout) ----------

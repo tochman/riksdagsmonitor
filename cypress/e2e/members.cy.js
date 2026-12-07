@@ -98,6 +98,10 @@ describe('Account deletion (AC8.10.4)', () => {
     });
     cy.intercept('POST', '/api/account-delete', { statusCode: 200, body: { deleted: true } }).as('delete');
     visitClean('/account/index.html');
+    // Wait until the account script has run (it shows the plan), so the
+    // click is not lost to the lazy loader. Without the older stylesheet's
+    // background images the page loads sooner than the script (US-0405 U1).
+    cy.get('[data-rm-billing-plan-details]').should('be.visible');
     cy.get('[data-rm-privacy-delete]').click();
     cy.get('[data-rm-privacy-dialog]').should('be.visible');
     cy.get('[data-rm-privacy-confirm]').should('be.disabled');

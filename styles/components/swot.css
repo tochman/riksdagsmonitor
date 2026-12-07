@@ -3,354 +3,197 @@
  * Provides layout and visual styles for SWOT and Stakeholder SWOT sections
  * embedded in news articles.
  *
+ * Direction A (US-0405 U1): built from the `--rm-*` tokens only, in both
+ * themes, so no theme overrides are needed. Square corners, fine rules,
+ * no tinted quadrants, shadow or hover lift; each quadrant is named by its
+ * heading. Logical properties, so right-to-left articles mirror.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-/* SWOT Analysis Section */
-.news-article .swot-analysis {
-  background: var(--badge-bg, #f0f4f8);
-  border: 2px solid var(--primary-color, #006633);
-  border-radius: var(--border-radius-lg, 12px);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 2rem 0;
-  width: 100%;
+/* SWOT Analysis and Stakeholder SWOT sections */
+.news-article .swot-analysis,
+.news-article .stakeholder-swot-analysis {
   box-sizing: border-box;
+  inline-size: 100%;
+  margin-block: var(--rm-space-6);
+  padding: var(--rm-space-5);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-block-start: 4px solid var(--rm-color-ink);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
 }
 
-.news-article .swot-analysis h2 {
-  font-size: 1.5rem;
-  margin: 0 0 1rem 0;
-  color: var(--primary-color, #006633);
-  border-bottom: 2px solid var(--primary-color, #006633);
-  padding-bottom: 0.75rem;
+.news-article .swot-analysis h2,
+.news-article .stakeholder-swot-analysis h2 {
+  margin: 0 0 var(--rm-space-4);
+  font-size: var(--rm-font-size-xl);
+  color: var(--rm-color-ink);
 }
 
-/* Stand-alone SWOT grid (not inside stakeholder cards) */
+/* Stand-alone SWOT grid: two quadrants a row, one on phones. */
 .news-article .swot-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin: 1.5rem 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-4);
+  margin-block: var(--rm-space-5);
 }
 
-@media (max-width: 768px) {
+@media (min-width: 600px) {
   .news-article .swot-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .news-article .swot-quadrant {
-  padding: 1rem;
-  border-radius: var(--border-radius, 8px);
-  border: 2px solid var(--border-color, #ddd);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-  overflow: hidden;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
-  min-width: 0;
-}
-
-.news-article .swot-quadrant:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
+  min-inline-size: 0;
+  padding: var(--rm-space-4);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-block-start: var(--rm-current-width) solid var(--rm-color-accent);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  overflow-wrap: anywhere;
 }
 
 .news-article .swot-quadrant h3,
 .news-article .swot-quadrant h4 {
-  margin: 0 0 0.5rem 0;
-  font-size: 0.95rem;
+  margin: 0 0 var(--rm-space-2);
+  color: var(--rm-color-ink);
+  font-size: var(--rm-font-size-base);
   font-weight: 600;
 }
 
 .news-article .swot-quadrant ul {
   margin: 0;
-  padding-left: 1.1rem;
+  padding-inline-start: var(--rm-space-5);
   list-style: disc;
 }
 
 .news-article .swot-quadrant li {
-  margin-bottom: 0.35rem;
-  line-height: 1.5;
-  font-size: 0.9rem;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  margin-block-end: var(--rm-space-2);
+  font-size: var(--rm-font-size-sm);
+  line-height: var(--rm-line-height);
 }
-
-.news-article .swot-strengths {
-  background: rgba(39, 174, 96, 0.08);
-  border-color: #27ae60;
-}
-
-.news-article .swot-strengths h3,
-.news-article .swot-strengths h4 { color: #1e8449; }
-
-.news-article .swot-weaknesses {
-  background: rgba(231, 76, 60, 0.08);
-  border-color: #e74c3c;
-}
-
-.news-article .swot-weaknesses h3,
-.news-article .swot-weaknesses h4 { color: #c0392b; }
-
-.news-article .swot-opportunities {
-  background: rgba(52, 152, 219, 0.08);
-  border-color: #3498db;
-}
-
-.news-article .swot-opportunities h3,
-.news-article .swot-opportunities h4 { color: #2471a3; }
-
-.news-article .swot-threats {
-  background: rgba(243, 156, 18, 0.08);
-  border-color: #f39c12;
-}
-
-.news-article .swot-threats h3,
-.news-article .swot-threats h4 { color: #d68910; }
 
 .news-article .swot-subject {
-  font-size: 1.1rem;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-lg);
 }
 
 .news-article .swot-context {
-  margin-top: 1rem;
-  color: var(--text-secondary, #555);
+  margin-block-start: var(--rm-space-4);
+  color: var(--rm-color-secondary);
 }
 
 .news-article .swot-impact {
-  font-size: 0.75em;
-  text-transform: uppercase;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-xs);
   font-weight: 600;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.news-article .swot-impact--high { color: #e74c3c; }
-.news-article .swot-impact--medium { color: #f39c12; }
-.news-article .swot-impact--low { color: #27ae60; }
+.news-article .swot-impact--high {
+  color: var(--rm-color-error);
+}
 
-/* Trend direction indicators */
+/* Trend direction indicators: the arrow carries the meaning. */
 .news-article .swot-trend {
+  margin-inline-start: 0.25em;
+  color: var(--rm-color-label);
   font-weight: 700;
-  margin-left: 0.25em;
   white-space: nowrap;
 }
-.news-article .swot-trend--improving { color: #27ae60; }
-.news-article .swot-trend--stable { color: #7f8c8d; }
-.news-article .swot-trend--deteriorating { color: #e74c3c; }
+
+.news-article .swot-trend--deteriorating {
+  color: var(--rm-color-error);
+}
 
 /* Quantitative evidence */
 .news-article .swot-evidence {
-  font-size: 0.8em;
-  color: #6c757d;
-  font-style: italic;
-  margin-left: 0.25em;
   display: block;
-  margin-top: 0.2em;
+  margin-block-start: 0.2em;
+  margin-inline-start: 0.25em;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-xs);
+  font-style: italic;
 }
 
 /* Expandable justification */
 .news-article .swot-justification {
-  margin-top: 0.25rem;
-  font-size: 0.85em;
-  color: #555;
+  margin-block-start: var(--rm-space-1);
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
 }
+
 .news-article .swot-justification summary {
-  cursor: pointer;
+  color: var(--rm-color-link);
   font-weight: 600;
-  color: #2471a3;
+  cursor: pointer;
 }
+
 .news-article .swot-justification p {
-  margin: 0.25rem 0 0 0;
-  line-height: 1.4;
+  margin: var(--rm-space-1) 0 0;
 }
 
-[dir="rtl"] .news-article .swot-analysis {
-  direction: rtl;
-  text-align: right;
-}
-
-[dir="rtl"] .news-article .swot-quadrant ul {
-  padding-left: 0;
-  padding-right: 1.1rem;
-}
-
-[dir="rtl"] .news-article .swot-trend { margin-left: 0; margin-right: 0.25em; }
-[dir="rtl"] .news-article .swot-evidence { margin-left: 0; margin-right: 0.25em; }
-
-
-/* =========================================================================
-   Stakeholder SWOT Analysis Section
-   FIX: Use single-column layout for stakeholder cards so that the nested
-   2×2 swot-grid inside each card has enough room. The old
-   `repeat(auto-fit, minmax(300px,1fr))` crammed 6 cards side-by-side,
-   causing severe text overlap.
-   ========================================================================= */
-.news-article .stakeholder-swot-analysis {
-  background: var(--badge-bg, #f0f4f8);
-  border: 2px solid var(--primary-color, #006633);
-  border-radius: var(--border-radius-lg, 12px);
-  padding: clamp(1rem, 3vw, 2.5rem);
-  margin: 2rem 0;
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.news-article .stakeholder-swot-analysis h2 {
-  font-size: 1.5rem;
-  margin: 0 0 1rem 0;
-  color: var(--primary-color, #006633);
-  border-bottom: 2px solid var(--primary-color, #006633);
-  padding-bottom: 0.75rem;
-}
-
-/* Single column by default so each card gets full width for its nested grid */
+/* Stakeholder cards: one column, two from 1024 px, so each card has room
+   for its nested quadrants. */
 .news-article .stakeholder-swot-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-5);
+  margin-block-start: var(--rm-space-4);
 }
 
-/* Two columns on wide screens — each card still gets ~50% which is enough */
 @media (min-width: 1024px) {
   .news-article .stakeholder-swot-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 .news-article .stakeholder-swot-card {
-  border: 2px solid var(--border-color, #ddd);
-  border-radius: var(--border-radius-sm, 8px);
-  padding: 1.25rem;
-  background: var(--card-bg, #fff);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-  overflow: hidden;
-  min-width: 0;
-}
-
-.news-article .stakeholder-swot-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-  transform: translateY(-1px);
+  min-inline-size: 0;
+  padding: var(--rm-space-4);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
 }
 
 .news-article .stakeholder-swot-card h3 {
-  font-size: 1.1rem;
+  margin: 0 0 var(--rm-space-2);
+  color: var(--rm-color-ink);
+  font-size: var(--rm-font-size-lg);
   font-weight: 700;
-  margin: 0 0 0.5rem 0;
-  color: var(--primary-color, #006633);
 }
 
 .news-article .stakeholder-swot-card .stakeholder-role {
-  font-size: 0.85rem;
-  color: var(--text-secondary, #666);
-  margin: 0 0 0.75rem 0;
+  margin: 0 0 var(--rm-space-3);
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
 }
 
-/* Inside stakeholder cards the swot-grid should always be 2 columns, 
-   dropping to 1 on small mobile screens */
+/* Inside a stakeholder card the quadrants keep the same columns as the
+   stand-alone grid; only the spacing is tighter. */
 .news-article .stakeholder-swot-card .swot-grid {
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin: 0.75rem 0;
-}
-
-@media (max-width: 500px) {
-  .news-article .stakeholder-swot-card .swot-grid {
-    grid-template-columns: 1fr;
-  }
+  gap: var(--rm-space-3);
+  margin-block: var(--rm-space-3);
 }
 
 .news-article .strategic-context {
-  margin-top: 1rem;
-  padding: 0.75rem;
-  background: var(--primary-color, #006633);
-  border-radius: var(--border-radius-sm, 8px);
-  color: white;
+  margin-block-start: var(--rm-space-4);
+  padding: var(--rm-space-3);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
 }
 
 .news-article .strategic-context h3 {
-  font-size: 0.9rem;
+  margin: 0 0 var(--rm-space-1);
+  font-size: var(--rm-font-size-sm);
   font-weight: 700;
-  margin: 0 0 0.25rem 0;
 }
-
-[dir="rtl"] .news-article .stakeholder-swot-analysis {
-  direction: rtl;
-  text-align: right;
-}
-
-/* =========================================================================
-   Dark theme overrides for SWOT components
-   ========================================================================= */
-html[data-theme="dark"] .news-article .swot-analysis,
-html[data-theme="dark"] .news-article .stakeholder-swot-analysis {
-  background: rgba(0, 28, 37, 0.5);
-}
-
-html[data-theme="dark"] .news-article .stakeholder-swot-card {
-  background: rgba(10, 14, 39, 0.8);
-  border-color: rgba(0, 204, 102, 0.25);
-}
-
-html[data-theme="dark"] .news-article .swot-strengths {
-  background: rgba(39, 174, 96, 0.15);
-  border-color: #27ae60;
-}
-html[data-theme="dark"] .news-article .swot-strengths h3,
-html[data-theme="dark"] .news-article .swot-strengths h4 { color: #2ecc71; }
-
-html[data-theme="dark"] .news-article .swot-weaknesses {
-  background: rgba(231, 76, 60, 0.15);
-  border-color: #e74c3c;
-}
-html[data-theme="dark"] .news-article .swot-weaknesses h3,
-html[data-theme="dark"] .news-article .swot-weaknesses h4 { color: #ff6b6b; }
-
-html[data-theme="dark"] .news-article .swot-opportunities {
-  background: rgba(52, 152, 219, 0.15);
-  border-color: #3498db;
-}
-html[data-theme="dark"] .news-article .swot-opportunities h3,
-html[data-theme="dark"] .news-article .swot-opportunities h4 { color: #5dade2; }
-
-html[data-theme="dark"] .news-article .swot-threats {
-  background: rgba(243, 156, 18, 0.15);
-  border-color: #f39c12;
-}
-html[data-theme="dark"] .news-article .swot-threats h3,
-html[data-theme="dark"] .news-article .swot-threats h4 { color: #f5b041; }
-
-html[data-theme="dark"] .news-article .swot-justification {
-  color: #b0b0b0;
-}
-html[data-theme="dark"] .news-article .swot-justification summary {
-  color: #5dade2;
-}
-
-html[data-theme="dark"] .news-article .swot-evidence {
-  color: #999;
-}
-
-html[data-theme="dark"] .news-article .swot-context {
-  color: #b0b0b0;
-}
-
-/* Light theme overrides — ensure good contrast */
-html[data-theme="light"] .news-article .swot-analysis,
-html[data-theme="light"] .news-article .stakeholder-swot-analysis {
-  background: #f8faf9;
-}
-
-html[data-theme="light"] .news-article .stakeholder-swot-card {
-  background: #fff;
-  border-color: #ddd;
-}
-
 
 /* ==================================================
    SWOT Radar chart (Chart.js) — responsive + a11y fallback
@@ -360,81 +203,71 @@ html[data-theme="light"] .news-article .stakeholder-swot-card {
  * The SWOT radar is a Chart.js canvas (injected via data-chart-config).
  * On narrow viewports (<480px) the four quadrant labels overlap and the
  * chart becomes unreadable, so we hide the canvas and reveal the
- * server-rendered <table> below it.  The quadrant grid (2×2 → 1×4 on
- * narrow screens) continues to carry the qualitative information.
+ * server-rendered <table> below it.
  */
 .news-article .swot-radar-wrapper {
-  max-width: 520px;
-  margin: 1.5rem auto 0;
+  max-inline-size: 520px;
+  margin: var(--rm-space-5) auto 0;
 }
 
+/* Chart.js writes an inline size on the canvas; these must beat it. */
 .news-article .swot-radar {
   width: 100% !important;
   height: auto !important;
-  max-height: 420px;
-}
-
-/*
- * The fallback table is marked `.sr-only` by default so sighted users see
- * only the radar.  When the radar is hidden (narrow viewports, print,
- * or reduced-motion users whose browsers block the canvas paint), we
- * promote the table to a visible element so the data is never lost.
- */
-.news-article .swot-radar-fallback.sr-only {
-  /* sr-only is a shared utility in styles.css — nothing more needed here. */
+  max-block-size: 420px;
 }
 
 @media (max-width: 480px) {
   .news-article .swot-radar-wrapper {
     display: none;
   }
-  /* Promote the fallback table to visible on narrow screens. */
+
+  /* Promote the fallback table (sr-only by default) to visible. */
   .news-article .swot-radar-fallback.sr-only {
     position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
+    inline-size: auto;
+    block-size: auto;
     clip-path: none;
     overflow: visible;
-    margin: 1rem 0;
-    padding: 0.75rem;
-    border: 1px solid var(--border-color, #ddd);
-    border-radius: var(--border-radius-sm, 6px);
-    background: var(--badge-bg, #f0f4f8);
-    font-size: 0.9rem;
-    border-collapse: collapse;
+    margin: var(--rm-space-4) 0;
+    padding: var(--rm-space-3);
+    border: var(--rm-rule-width) solid var(--rm-color-rule);
+    background: var(--rm-color-band);
+    font-size: var(--rm-font-size-sm);
     white-space: normal;
   }
+
   .news-article .swot-radar-fallback.sr-only caption {
+    padding-block: var(--rm-space-1) var(--rm-space-2);
     font-weight: 600;
     text-align: start;
-    padding: 0.25rem 0 0.5rem;
   }
+
   .news-article .swot-radar-fallback.sr-only th,
   .news-article .swot-radar-fallback.sr-only td {
-    padding: 0.35rem 0.6rem;
+    padding: var(--rm-space-1) var(--rm-space-2);
+    border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
     text-align: start;
-    border-top: 1px solid var(--border-color, #e6e6e6);
   }
+
   .news-article .swot-radar-fallback.sr-only thead th {
-    border-top: 0;
+    border-block-start: 0;
     font-weight: 700;
   }
 }
 
-/*
- * Print stylesheet: the canvas won't paint (no JS), so always show the
- * fallback table instead.  Same rule set as narrow viewport.
- */
+/* Print: the canvas will not paint, so always show the fallback table. */
 @media print {
-  .news-article .swot-radar-wrapper { display: none; }
+  .news-article .swot-radar-wrapper {
+    display: none;
+  }
+
   .news-article .swot-radar-fallback.sr-only {
     position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
+    inline-size: auto;
+    block-size: auto;
     clip-path: none;
     overflow: visible;
-    margin: 1rem 0;
+    margin: var(--rm-space-4) 0;
   }
 }

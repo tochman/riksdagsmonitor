@@ -6,6 +6,127 @@
    pages mirrored without extra rules (AC1.5.1).
    ================================================== */
 
+/* ---------- Page and text defaults (US1.1) ----------
+   These replace the older element rules deleted from styles.css (U1). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-base);
+  line-height: var(--rm-line-height);
+  overflow-wrap: break-word;
+}
+
+/* Headings: the serif, never hyphenated (US1.1 AC1.1.2). */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-block: var(--rm-space-6) var(--rm-space-3);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  hyphens: none;
+  text-wrap: balance;
+}
+
+h1 {
+  margin-block-start: 0;
+  font-size: var(--rm-font-size-2xl);
+}
+
+h2 {
+  font-size: var(--rm-font-size-xl);
+}
+
+h3 {
+  font-size: var(--rm-font-size-lg);
+}
+
+h4,
+h5,
+h6 {
+  font-size: var(--rm-font-size-base);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+figure {
+  margin-block: 0 var(--rm-space-4);
+}
+
+ul,
+ol {
+  padding-inline-start: var(--rm-space-5);
+}
+
+a {
+  color: var(--rm-color-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+img,
+picture,
+svg,
+video,
+canvas {
+  max-inline-size: 100%;
+}
+
+img,
+video {
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+::placeholder {
+  color: var(--rm-color-label);
+  opacity: 1;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+hr {
+  border: 0;
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+  margin-block: var(--rm-space-6);
+}
+
 /* Visible focus on every link, button and field: 3 px outline, 2 px
    offset, at least 3:1 against the ground (AC1.2.2). */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
@@ -20,8 +141,10 @@
   unicode-bidi: isolate;
 }
 
-/* Text for screen readers only. */
-.rm-visually-hidden {
+/* Text for screen readers only. `.sr-only` is the older name the
+   dashboards and articles still use. */
+.rm-visually-hidden,
+.sr-only {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -43,4 +166,82 @@
 .rm-wrap {
   overflow-wrap: anywhere;
   hyphens: auto;
+}
+
+/* ---------- States the browser code switches (kept from the older rules) ---------- */
+
+/* Hidden by script; must beat any display a component sets. */
+.hidden {
+  display: none !important;
+}
+
+/* The interface texts load before the page shows (i18next), so the page
+   does not flash in the wrong language. */
+html.rm-i18n-pending body {
+  visibility: hidden;
+}
+
+/* The older skip link on pages the frame has not reached yet: off screen
+   until it has focus. */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--rm-space-2);
+  inset-block-start: -100px;
+  padding: var(--rm-space-2) var(--rm-space-3);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  inset-block-start: var(--rm-space-2);
+}
+
+/* Back to top: shown by src/browser/ui/back-to-top.ts once the reader
+   has scrolled. */
+.back-to-top {
+  position: fixed;
+  inset-block-end: var(--rm-space-5);
+  inset-inline-end: var(--rm-space-5);
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--rm-touch);
+  block-size: var(--rm-touch);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  cursor: pointer;
+}
+
+.back-to-top.visible {
+  display: flex;
+}
+
+/* Error text the dashboards fill in: hidden while empty. */
+.error-message {
+  display: none;
+  margin-block-start: var(--rm-space-2);
+  color: var(--rm-color-error);
+  font-weight: 600;
+}
+
+.error-message:not(:empty) {
+  display: block;
+}
+
+/* The older theme button on pages the frame has not reached yet: show
+   only the icon for the other theme. */
+html[data-theme="light"] .theme-toggle-btn .theme-icon-sun,
+html[data-theme="dark"] .theme-toggle-btn .theme-icon-moon {
+  display: none;
+}
+
+@media print {
+  .back-to-top,
+  .skip-link {
+    display: none;
+  }
 }

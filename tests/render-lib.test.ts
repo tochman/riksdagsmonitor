@@ -2252,7 +2252,8 @@ describe('render-lib — stripBodyDuplicateSections', () => {
   });
 
   it('styles Reader Intelligence Guide table outside the article body', () => {
-    const css = fs.readFileSync(path.join(process.cwd(), 'styles.css'), 'utf-8');
+    // US-0405 U1: the article rules moved from styles.css into the foundation.
+    const css = fs.readFileSync(path.join(process.cwd(), 'styles/foundation/pages.css'), 'utf-8');
     expect(css).toContain('.rm-reader-guide .rm-table-wrap');
     expect(css).toContain('.rm-reader-guide-table');
     expect(css).toMatch(/\.rm-reader-guide-table\s*\{[\s\S]*?min-width:\s*42rem/);
