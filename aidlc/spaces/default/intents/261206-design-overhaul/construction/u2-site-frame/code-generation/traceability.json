@@ -41,13 +41,13 @@
     },
     {
       "id": "AC1.7.1",
-      "status": "GAP",
-      "target": "Not in U2: the news list layout belongs to a later unit"
+      "status": "Deferred",
+      "target": "U4 u4-news (news list mockup)"
     },
     {
       "id": "AC1.7.2",
-      "status": "GAP",
-      "target": "Not in U2: the article reading column belongs to a later unit"
+      "status": "Deferred",
+      "target": "U4 u4-news (article reading column)"
     },
     {
       "id": "AC1.7.3",
@@ -61,8 +61,8 @@
     },
     {
       "id": "AC2.4.2",
-      "status": "GAP",
-      "target": "Not in U2: the approval and native-check records belong to a later unit"
+      "status": "Deferred",
+      "target": "maintainer adds approval records before release (US2.4 note)"
     }
   ]
 }

@@ -7145,3 +7145,690 @@
 **Source**: template
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-07T11:44:59Z
+**Event**: HUMAN_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: person
+**Source**: picker
+**Picked**: ["Widen the plan (Recommended)"]
+**Message Id**: 318449c9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md","entries":{"Plan Approval":"b376910fb08daf79"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-07T11:44:59Z
+**Event**: QUESTION_REPLIED
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Question**: U2 is built apart from one gap: on articles and static pages like privacy, the German tagline and Arabic right-to-left header don't appear with ?lang=de or ?lang=ar. The footer also keeps marking English as current after you switch to Svenska. The fix is in the browser's language code (src/browser/i18n), which the approved plan left out. How should U2 handle it?
+**Reply**: Widen the plan (Recommended)
+**Options**: ["Widen the plan (Recommended)","Accept the gap","Move it to a later unit"]
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-07T11:45:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a4ec9c8fea01f272f
+**Message**: carry on
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:46:07Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: sed -n 35,110p src/browser/i18n/switcher.ts; grep -n "initI18n\|describe(" tests/browser-i18n.test.ts | head -20
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:46:40Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Write
+**Details**: <project-dir>/tests/design-foundation/frame-runtime.test.ts
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:47:04Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/src/browser/i18n/index.ts
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:47:15Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/src/browser/i18n/index.ts
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:47:21Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/src/browser/i18n/index.ts
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:47:31Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: ls tsconfig*.json; for c in tsconfig*.json; do echo "== $c"; npx tsc --noEmit -p $c 2>&1 | head -5; done
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:48:23Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/src/browser/i18n/index.ts
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:48:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/cypress/e2e/frame.cy.js
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:48:54Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: for i in $(seq 1 30); do code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4173/index.html); [ "$code" = 200 ] && break; sleep 1; done; echo $code;
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:49:24Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:49:31Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: npx vitest run tests/design-foundation tests/chrome-harmonisation.test.js tests/render-lib.test.ts tests/chrome-decomposition.test.ts tests/browser-i18n.test.ts
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:27Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+**Context**: construction > u2-site-frame > code-generation > traceability.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:35Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+**Context**: construction > u2-site-frame > code-generation > traceability.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+**Context**: construction > u2-site-frame > code-generation > traceability.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/source-manifest.json
+**Context**: construction > u2-site-frame > code-generation > source-manifest.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/source-manifest.json
+**Context**: construction > u2-site-frame > code-generation > source-manifest.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:54Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:53:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:54:02Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:54:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-07T11:54:12Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-07T11:54:51Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a29bf29712e1a3c62
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T11:54:52Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-07T11:54:58Z
+**Event**: SENSOR_FIRED
+**Fire id**: 66413c73
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-07T11:54:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: 66413c73
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Duration ms**: 167
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-07T11:54:59Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4c5d4553
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-07T11:54:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4c5d4553
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/unit-test-instructions.md
+**Duration ms**: 208
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-07T11:54:59Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4135a8e5
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-07T11:54:59Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4135a8e5
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Duration ms**: 192
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-07T11:55:00Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7b806745
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-07T11:55:00Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7b806745
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+**Duration ms**: 170
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-07T11:55:00Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4e1e644b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+
+---
+
+## Sensor Failed
+**Timestamp**: 2026-12-07T11:55:00Z
+**Event**: SENSOR_FAILED
+**Fire id**: 4e1e644b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u2-site-frame
+**Output path**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/traceability.json
+**Detail path**: aidlc/spaces/default/intents/261206-design-overhaul/.aidlc-engine/sensors/code-generation/traceability-4e1e644b.md
+**Findings count**: 3
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:10Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd aidlc/spaces/default/intents/261206-design-overhaul/construction; python3 -c "\nimport json\nfor u in ['u1-foundation','u2-site-frame']:\n  d=json.load(open(u+'
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:15Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; sed -n 80,95p .claude/sensors/aidlc-traceability.md; python3 -c "\nimport json;d=json.load(open('aidlc/spaces/default/i
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:22Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; R=aidlc/spaces/default/intents/261206-design-overhaul/construction; python3 - <<'EOF'\nimport json\nR='aidlc/spaces/defa
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:29Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; I=aidlc/spaces/default/intents/261206-design-overhaul/inception; grep -n -B2 -A3 "AC1.7.1\|AC1.7.2\|AC2.4.2" $I/user-s
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:36Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; python3 - <<'EOF'\nimport json\np='aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-g
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-07T11:55:49Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-foundation
+**Checkpoint**: review-receipt
+**Changed**: dashboard/index.html, dashboards/anomaly-detection.html, dashboards/attendance.html, dashboards/close-votes.html, dashboards/coalitions.html, dashboards/committee-workload.html, dashboards/committees.html, dashboards/election-cycle.html, dashboards/government-alignment.html, dashboards/ministers.html (and 9 more)
+**Recorded**: sha256:2b336e78d1182cf16a2a6a973fcb760bf586ffa4f7f1383c0da2f8e0490d2496
+**Current**: sha256:7b825da4f25ab22bfcfff84b478c8939c802798ae9bbe60895fdcbb64f525e89
+**Details**: dashboard/index.html, dashboards/anomaly-detection.html, dashboards/attendance.html, dashboards/close-votes.html, dashboards/coalitions.html, dashboards/committee-workload.html, dashboards/committees.html, dashboards/election-cycle.html, dashboards/government-alignment.html, dashboards/ministers.html (and 9 more) changed after the foundation Unit was reviewed; carrying on.
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-07T11:55:51Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-log
+**Command**: aidlc-log engine log review --stage code-generation --reviewer aidlc-architecture-reviewer-agent --unit u2-site-frame --iteration 1 --project-dir <project-dir>
+**Error**: Cannot record REVIEW_REQUESTED for "code-generation": unit "u2-site-frame" has no valid source manifest at aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/source-manifest.json (source-manifest.json has unknown field(s): created, deleted, generated_pages, modified). Write the manifest listing every application-source path the reviewer will inspect, then dispatch the review.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:55:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; C=aidlc/spaces/default/intents/261206-design-overhaul/construction; cat $C/u1-foundation/code-generation/source-manife
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:56:04Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: cd /home/thomas/Projects/riksdagsmonitor; python3 - <<'EOF'\nimport json,os\np='aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/cod
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-07T11:56:14Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-site-frame
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:5d4c8d33a154784b43012250ceefb1c34c463b840c58b4f4e0f0a1f80354c10b
+**Request Id**: review:48113f72a367dbd1e8e6e12af799a0eb
+**Source Fingerprint**: f1e7139e5731ab4595331484c2ef74997b8980b6f27a6a21a92cebd626b230d3
+**Unit Source Fingerprint**: sha256:3a3bffe10d1b0e992aea378529a2e3438b6cd22f69e2dc30d6e19fbc07b7104f
+**Review File**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.48113f72a367dbd1e8e6e12af799a0eb.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T11:56:24Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-07T11:57:53Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:57:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: R=aidlc/spaces/default/intents/261206-design-overhaul && cat $R/construction/u2-site-frame/code-generation/source-manifest.json | head -80; git diff --stat 85e2
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:58:41Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: grep -n "baseline\|it(\|it.each" tests/design-foundation/normalize-older-news.test.ts | sed -n 1,30p; cat tests/design-foundation/older-news-body.ts | head -60;
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-07T11:59:03Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: npx tsc --noEmit -p tsconfig.browser.json 2>&1 | tail -3; echo tsc-done; npx eslint scripts/normalize-static-html-chrome scripts/render-lib src/browser/i18n 2>&
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-07T11:59:25Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/.aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.48113f72a367dbd1e8e6e12af799a0eb.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u2-site-frame > 33b95ec48b77ffcc > 1.48113f72a367dbd1e8e6e12af799a0eb.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-07T11:59:32Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a1533608fb9243e1a
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.48113f72a367dbd1e8e6e12af799a0eb.review.md=bf0684c033cefa00cd45611da9967b95a13f421d19077f4e458bf031f5fe4865
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-07T11:59:33Z
+**Event**: HOST_TURN
+**Session**: e6369bbe-5bd3-431d-ba25-819e68a4fc05
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-07T11:59:39Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-site-frame
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:5d4c8d33a154784b43012250ceefb1c34c463b840c58b4f4e0f0a1f80354c10b
+**Artifact Fingerprint**: sha256:5d4c8d33a154784b43012250ceefb1c34c463b840c58b4f4e0f0a1f80354c10b
+**Request Id**: review:48113f72a367dbd1e8e6e12af799a0eb
+**Request Source Fingerprint**: f1e7139e5731ab4595331484c2ef74997b8980b6f27a6a21a92cebd626b230d3
+**Source Fingerprint**: f1e7139e5731ab4595331484c2ef74997b8980b6f27a6a21a92cebd626b230d3
+**Unit Source Fingerprint**: sha256:3a3bffe10d1b0e992aea378529a2e3438b6cd22f69e2dc30d6e19fbc07b7104f
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json
+**Review Record Digest**: sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef
+**Testing Contract**: sha256:3b0594cd6fad421606d97048383c3514c1ee924cc2a09aed0c9f679da1259214
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-07T11:59:54Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Run floor**: WORKFLOW_STARTED:2026-12-06T14:48:47Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-07T11:59:58Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Run floor**: WORKFLOW_STARTED:2026-12-06T14:48:47Z#1
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-07T12:00:58Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u2-site-frame
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: c34e4501-072e-49d1-a583-78a73192b13d
+**Fingerprint**: sha256:c79b54f4b1e76fcdb6d54edbe09faf0a2fe94509a0f3f134639b6078403eb406
+**Command SHA-256**: 184b4a52a8fda86916b233a5900a89512813d331f9b9e649ed1fed1c629acfa0
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-06T14:48:47Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-07T12:01:10Z
+**Event**: GATE_APPROVED
+**Unit**: u2-site-frame
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:c79b54f4b1e76fcdb6d54edbe09faf0a2fe94509a0f3f134639b6078403eb406
+**Run floor**: WORKFLOW_STARTED:2026-12-06T14:48:47Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-06T14:48:47Z#1"}
+**Verification Command SHA-256**: 184b4a52a8fda86916b233a5900a89512813d331f9b9e649ed1fed1c629acfa0
+**Verification Id**: c34e4501-072e-49d1-a583-78a73192b13d
+**Approved Evidence**: {"code-generation":["sha256:5d4c8d33a154784b43012250ceefb1c34c463b840c58b4f4e0f0a1f80354c10b","sha256:3a3bffe10d1b0e992aea378529a2e3438b6cd22f69e2dc30d6e19fbc07b7104f",{"\u0000cypress/e2e/frame.cy.js":"100644 7cfab0159f1ff5292a4aa26a563f7ba93322874b1ad8385cd175370742a59c39","\u0000cypress/e2e/site-frame.cy.js":"100644 1790b1ca408093726c7b0d0ded40425caee562e11d11f925fc757c82ab4807f1","\u0000scripts/normalize-static-html-chrome/chrome/footer.ts":"100644 bb284c76f1bd9b4f3a69f88b50d187b0344ea8a0c47c89c0a11f27264011c639","\u0000scripts/normalize-static-html-chrome/cli.ts":"100644 1218d69075406ea20b4047d7fd703f8365a591ef53d685a1cd7f062ae84427f0","\u0000scripts/normalize-static-html-chrome/news/older-frame.ts":"100644 7a626754aeff85cb546013034f960d786ba4cc88db76adf10e5778db245cd86d","\u0000scripts/render-lib/chrome/footer.ts":"100644 8b71d2201be6dbeee379f6e13def15eeebeec3e89ab056ab3fbec6bf218e3cd6","\u0000scripts/render-lib/chrome/frame-text.ts":"100644 6df5eb2ccc762894a56977c2b51a699202a59779fa454bee0f79f94e9e9327c0","\u0000scripts/render-lib/chrome/header.ts":"100644 de6935600618960a736455a2daf01c4ab1aa9d4df2ca29069d44b11816afb1b7","\u0000scripts/render-lib/chrome/helpers.ts":"100644 d5977474c21734b4879d0dc1a15b0c9ec0625b84a9183c2170e9658f940b4788","\u0000src/browser/i18n/index.ts":"100644 b2d95e7b4fe73d78d5fede4110379bf95bedd2abacc5d17ca4b5762bf3fff256","\u0000src/browser/i18n/locales/ar.json":"100644 a61786e18f47fc04728a673f0b0243ed7d5ffc6f263f31a34154c38e76bfbdfd","\u0000src/browser/i18n/locales/da.json":"100644 94530ab62f2ae4c8e3eaf575377abefd1d59580b3210e1c3eb2dac487a13d6a1","\u0000src/browser/i18n/locales/de.json":"100644 679f3427ee3932696585eea33716c53dab6f65d2542f4f1350e2074cb5d4e8b7","\u0000src/browser/i18n/locales/en.json":"100644 3fb0202b97b7df19edb8b2a9badd1a37fe46c45752ef04431020e8d21f4503cc","\u0000src/browser/i18n/locales/es.json":"100644 a7424a3ec0379cbd1e9b61f0d9797369aba94b1fb9bd9fdcd199970ecb0e2b6f","\u0000src/browser/i18n/locales/fi.json":"100644 6e79e044c79c055e14915c3249a921ba76f6fb66a7286dddfe81595c58c9e5f1","\u0000src/browser/i18n/locales/fr.json":"100644 26ab3fecf3755c7215ecf7a4c3bafdeb23f102624408f2d567dff7405f8ae331","\u0000src/browser/i18n/locales/he.json":"100644 a8be9d97e681b53529557cc0075baf621a7cd0cd4abd5dbebcad39c8929e08ac","\u0000src/browser/i18n/locales/ja.json":"100644 53ccdfe7972679395a2517103751ce5d85519ce098c631992721168549327cd6","\u0000src/browser/i18n/locales/ko.json":"100644 7cd16ac2875ae76f76a10502e07e1fb27525b34a8ea9483a1d0321c1e003efe1","\u0000src/browser/i18n/locales/nl.json":"100644 8ae2eb12c0eef321fd819d0e8c4a69c30779dca11e7530b3eca8a6cd30301f06","\u0000src/browser/i18n/locales/no.json":"100644 e549667499d92df899c5404968b0fe2b4d53f71a3d826559291de37dedb65d78","\u0000src/browser/i18n/locales/sv.json":"100644 10b492d2cd5e74153b4f7b6472e37fededb778756461726d3bd608e64ae8dbb7","\u0000src/browser/i18n/locales/zh.json":"100644 fad7761036f31a72ca50b4604c7d3fbfbfb72dd04d247fa1229c61d5f9af5a06","\u0000styles/foundation/frame.css":"100644 711f0ce7b0afd07bf472b5d8c2c519e81f914f32f930ebb2cfee1c11ff414fc5","\u0000styles/foundation/tokens.css":"100644 f45755a93f1bc6e4f14b5789d142ba330795688f58ec0288e3e05f0ff3aa2e94","\u0000tests/chrome-decomposition.test.ts":"100644 40f0caeac9b5df37f7db16b9f1a36d8fc1d1e3ed6950bad463fc4ad18e9382f2","\u0000tests/design-foundation/contrast.test.ts":"100644 8f9d79b7d12db4e12c28339084be65b18b455fd4c175f0dbef7a5de5c24159ca","\u0000tests/design-foundation/footer.test.ts":"100644 2a15ba71f28d89e578e606b05a9942073b5deb96f72060d66ede6d60974912f3","\u0000tests/design-foundation/frame-locales.test.ts":"100644 b1c3181149469ed7f82df50d9211cd09904e0965937025bd44520920b7b0a802","\u0000tests/design-foundation/frame-page-set.test.ts":"100644 dee9ba897e685f638d758a5e8e00dd02eaf57ae920d5ab46f0735c6c0a07fb28","\u0000tests/design-foundation/frame-runtime.test.ts":"100644 3837d00066d23d3b294ccbc0296b19fbec91b0fe3b74b1650c3a04689c77b22a","\u0000tests/design-foundation/header.test.ts":"100644 33aaa5cad4bd32b82716b7e7aa97a0e4bebbe43ac4188f0630a9fe45148abfad","\u0000tests/design-foundation/interface-text-checks.test.ts":"100644 11f569797139c787250993851f718e711fb07b00a09822af176df9d49e74085b","\u0000tests/design-foundation/normalize-older-news.test.ts":"100644 81e7208ae66b487f377e0ae82bcdb7526c4fb10e2ac9f0ec5e95ea65b3c26426","\u0000tests/design-foundation/older-news-baseline.json":"100644 c730dc1522cb1faa535683e72f70de2c7cf706e3fbd1a57eae517f41e05aa116","\u0000tests/design-foundation/older-news-body.ts":"100644 c08a1b08c5a8ec44a84e6cac6002b15203adcdda7e7408c651d74370596d8ce9","\u0000tests/fixtures/older-news/2026-03-03-ai-facial-recognition-police-en.html":"100644 351aa807d018bf14e086fb546ab6b60378dee6d6d26ad1170ad8637dd66b5b92","\u0000tests/fixtures/older-news/2026-04-10-evening-analysis-sv.html":"100644 afc1a5bba88c6d851d098e08171ed8bfd92b48910da89c671895f326b94f977a","\u0000tests/fixtures/older-news/2026-05-04-realtime-pulse_sv-no-header.html":"100644 320701340fee4e29c550fafb275171a4d963b069f5ba36ed238eca267b7b7a76"}]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:faf056b20ea5db20a6247d0f83beb767bec03b5f6bfe75d8cd76d86b127fe56a","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}},{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:11d7f12aeb187252b9a46c298cd42577cf9afb3c7a5ae367aa9a11f307e011e7","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}},{"artifact":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:88b946b86b8e97e2e04094afbc01d89186f05d8cf9083818bf3583be590a9fd3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u2-site-frame/33b95ec48b77ffcc/1.json","digest":"sha256:ed8717bb7b52001f3a511de43bd660b1c629e7af4ebbaa766b4278a96d261eef"}}]}
+
+---
