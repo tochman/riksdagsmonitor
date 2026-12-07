@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "新闻",
-    "subtitle": "来自瑞典议会的最新新闻和分析。基于OSINT/INTOP数据的AI生成政治情报新闻。",
+    "subtitle": "来自瑞典议会的最新新闻和分析，由 AI 根据有关议会、政府和机构的公共记录撰写。",
     "breadcrumbs": {
       "home": "主页",
       "news": "新闻"
@@ -210,7 +210,7 @@
       "showing": "显示 {{shown}} / {{total}} 篇文章"
     },
     "aiNewsroomTitle": "AI 驱动的新闻情报生产",
-    "aiNewsroomText": "Riksdagsmonitor 的代理式新闻生成流水线，是全球首个专注议会监测的全自动 AI 政治情报新闻室。依托通过 GitHub Copilot Coding Agent 调用的 Claude Opus，我们的 10 条专业工作流（9 条定时任务 + 1 条按需触发）可以自主生成深度政治分析——不是浅层摘要，而是包含来源核查、多党派视角平衡，并遵循 GDPR 的 OSINT 方法论的结构化情报产品。",
+    "aiNewsroomText": "Riksdagsmonitor 的新闻由 AI 撰写。10 个自动化工作流程（9 个定时运行，1 个按需运行）通过 GitHub Copilot 编码代理使用 Claude Opus，将公共记录转化为对表决、议员和决定的分析，来源经过核实，涵盖所有政党，个人数据按照 GDPR 处理。",
     "disclaimer": "持续改进中——请",
     "disclaimerLink": "在 GitHub 上报告任何问题",
     "clearFilters": "清除筛选",

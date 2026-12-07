@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Nyheter",
-    "subtitle": "Siste nyheter og analyser fra Sveriges Riksdag. AI-generert politisk etterretningsjournalistikk basert på OSINT/INTOP-data.",
+    "subtitle": "Siste nyheter og analyser fra Sveriges Riksdag, skrevet med KI ut fra offentlige dokumenter om parlament, regjering og etater.",
     "breadcrumbs": {
       "home": "Hjem",
       "news": "Nyheter"
@@ -210,7 +210,7 @@
       "showing": "Viser {{shown}} av {{total}} artikler"
     },
     "aiNewsroomTitle": "AI-drevet nyhetsproduksjon",
-    "aiNewsroomText": "Riksdagsmonitors agentbaserte nyhetsproduksjonslinje er verdens første fullt AI-drevne politiske etterretningsredaksjon for parlamentarisk overvåking. Drevet av Claude Opus via GitHub Copilot Coding Agent produserer våre 10 spesialiserte arbeidsflyter (9 planlagte + 1 ved behov) autonomt dyptgående politiske analyser — ikke overfladiske sammendrag, men strukturerte etterretningsprodukter med kildeverifisering, flerpartisk balanse og GDPR-kompatibel OSINT-metodikk.",
+    "aiNewsroomText": "Riksdagsmonitors nyheter skrives av KI. Ti automatiske arbeidsflyter (ni planlagte, én ved behov) bruker Claude Opus via GitHub Copilot coding agent til å gjøre offentlige dokumenter om til analyser av voteringer, representanter og vedtak, med kontrollerte kilder, alle partier med og personopplysninger behandlet etter GDPR.",
     "disclaimer": "Pågående forbedringer — vennligst",
     "disclaimerLink": "rapporter eventuelle problemer på GitHub",
     "clearFilters": "Tøm filtre",

@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "News",
-    "subtitle": "Latest news and analysis from Sweden's Riksdag. AI-generated political intelligence based on OSINT/INTOP data covering parliament, government, and agencies.",
+    "subtitle": "Latest news and analysis from Sweden's Riksdag, written with AI from public records on parliament, government and agencies.",
     "breadcrumbs": {
       "home": "Home",
       "news": "News"
@@ -210,7 +210,7 @@
       "showing": "Showing {{shown}} of {{total}} articles"
     },
     "aiNewsroomTitle": "AI-Disrupted News Generation",
-    "aiNewsroomText": "Riksdagsmonitor's agentic news generation pipeline is the world's first fully AI-driven political intelligence newsroom for parliamentary monitoring. Powered by Claude Opus via GitHub Copilot Coding Agent, our 10 specialized workflows (9 scheduled + 1 on-demand) autonomously produce deep political analysis — not shallow summaries, but structured intelligence products with source verification, multi-party balance, and GDPR-compliant OSINT methodology.",
+    "aiNewsroomText": "Riksdagsmonitor's news is written by AI. Ten automated workflows (nine on a schedule, one on demand) use Claude Opus through the GitHub Copilot coding agent to turn public records into analysis of votes, members and decisions, with sources checked, all parties covered and personal data handled under GDPR.",
     "disclaimer": "Ongoing improvements — please",
     "disclaimerLink": "report any issues on GitHub",
     "clearFilters": "Clear filters",

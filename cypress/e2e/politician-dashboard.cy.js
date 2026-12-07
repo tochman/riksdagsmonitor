@@ -292,12 +292,21 @@ describe('Politician Dashboard', () => {
       cy.get('link[rel="stylesheet"]').should('exist');
     });
 
-    it('should have cyberpunk theme elements', () => {
-      cy.get('.chart-card').first().then(($card) => {
-        if ($card.length > 0) {
-          // Check for border styling (cyberpunk theme)
-          cy.wrap($card).should('have.css', 'border');
-        }
+    // US-0405 U9: the old "cyberpunk theme elements" check, updated on
+    // purpose to the Direction A ground, ink and square panel edges.
+    it('should have the Direction A ground, ink and square panel edges', () => {
+      cy.visit('/politician-dashboard.html', {
+        onBeforeLoad(win) {
+          win.localStorage.setItem('riksdagsmonitor-theme', 'light');
+        },
+      });
+      cy.get('body').should('have.css', 'background-color', 'rgb(255, 255, 255)');
+      cy.get('body').should('have.css', 'color', 'rgb(21, 25, 31)');
+      cy.get('.chart-card, .rm-gate, .rm-gate-notice').should('have.length.at.least', 1).each(($panel) => {
+        const cs = getComputedStyle($panel[0]);
+        expect(cs.borderRadius, `${$panel[0].className} corners`).to.equal('0px');
+        expect(cs.boxShadow, `${$panel[0].className} shadow`).to.equal('none');
+        expect(cs.backgroundImage, `${$panel[0].className} background`).to.equal('none');
       });
     });
   });

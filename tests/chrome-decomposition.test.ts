@@ -387,8 +387,16 @@ describe('chrome.ts façade — buildChrome', () => {
 // ---------------------------------------------------------------------------
 
 describe('chrome/header — hero banner', () => {
-  it('includes hero banner by default', () => {
+  // US-0405 U9: Direction A has no hero banner, so the header leaves it out
+  // unless a page asks for it with heroBanner: true (updated on purpose).
+  it('has no hero banner by default (Direction A)', () => {
     const header = buildHeaderHtml(minimalOpts());
+    expect(header).not.toContain('hero-banner');
+    expect(header).not.toContain('riksdagsmonitor-banner');
+  });
+
+  it('includes the hero banner only when heroBanner=true', () => {
+    const header = buildHeaderHtml({ ...minimalOpts(), heroBanner: true });
     expect(header).toContain('hero-banner');
     expect(header).toContain('hero-banner-picture');
     expect(header).toContain('riksdagsmonitor-banner-1536w.avif');
@@ -403,7 +411,7 @@ describe('chrome/header — hero banner', () => {
   });
 
   it('uses custom banner image when provided', () => {
-    const opts = { ...minimalOpts(), heroBannerImage: 'images/custom-banner.webp' };
+    const opts = { ...minimalOpts(), heroBanner: true, heroBannerImage: 'images/custom-banner.webp' };
     const header = buildHeaderHtml(opts);
     expect(header).toContain('images/custom-banner.webp');
   });

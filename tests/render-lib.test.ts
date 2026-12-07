@@ -1109,12 +1109,26 @@ describe('render-lib — buildChrome', () => {
     }
   });
 
-  it('renders the hero banner immediately after the site header by default', () => {
+  // US-0405 U9: Direction A has no hero banner; a page asks for it with
+  // heroBanner: true (updated on purpose).
+  it('renders no hero banner by default (Direction A)', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'T',
       description: 'd',
       canonicalPath: 'news/x-en.html',
+    });
+    expect(chrome.headerHtml).not.toContain('hero-banner');
+    expect(chrome.headerHtml).not.toContain('riksdagsmonitor-banner');
+  });
+
+  it('renders the hero banner immediately after the site header when heroBanner is true', () => {
+    const chrome = buildChrome({
+      lang: 'en',
+      title: 'T',
+      description: 'd',
+      canonicalPath: 'news/x-en.html',
+      heroBanner: true,
     });
     // Banner appears after </header> and before any <main>, with the
     // canonical decorative image and width/height attributes for CLS.
@@ -1135,6 +1149,7 @@ describe('render-lib — buildChrome', () => {
       title: 'T',
       description: 'd',
       canonicalPath: 'news/2026-04-29-realtime-pulse-en.html',
+      heroBanner: true,
     });
     // News articles live at /news/* → prefix is `../`.
     expect(nested.headerHtml).toMatch(/srcset="\.\.\/images\/riksdagsmonitor-banner-480w\.avif 480w/);

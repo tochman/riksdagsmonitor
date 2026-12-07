@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Actualités",
-    "subtitle": "Dernières nouvelles et analyses du Riksdag suédois. Journalisme de renseignement politique généré par IA basé sur des données OSINT/INTOP.",
+    "subtitle": "Dernières nouvelles et analyses du Riksdag suédois, rédigées par IA à partir de documents publics sur le parlement, le gouvernement et les agences.",
     "breadcrumbs": {
       "home": "Accueil",
       "news": "Actualités"
@@ -210,7 +210,7 @@
       "showing": "Affichage de {{shown}} sur {{total}} articles"
     },
     "aiNewsroomTitle": "Rédaction d'actualités pilotée par l'IA",
-    "aiNewsroomText": "Le pipeline de génération d'actualités agentique de Riksdagsmonitor est la première rédaction d'intelligence politique entièrement pilotée par l'IA dédiée au suivi parlementaire. Propulsés par Claude Opus via GitHub Copilot Coding Agent, nos 10 flux de travail spécialisés (9 planifiés + 1 à la demande) produisent de manière autonome des analyses politiques approfondies — non pas de simples résumés, mais de véritables produits d'intelligence structurés avec vérification des sources, équilibre multipartite et méthodologie OSINT conforme au RGPD.",
+    "aiNewsroomText": "Les actualités de Riksdagsmonitor sont rédigées par une IA. Dix workflows automatisés (neuf planifiés, un à la demande) utilisent Claude Opus via l'agent de codage GitHub Copilot pour transformer des documents publics en analyses des votes, des députés et des décisions, avec des sources vérifiées, tous les partis représentés et des données personnelles traitées conformément au RGPD.",
     "disclaimer": "Améliorations en cours — veuillez",
     "disclaimerLink": "signaler tout problème sur GitHub",
     "clearFilters": "Effacer les filtres",

@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Uutiset",
-    "subtitle": "Viimeisimmät uutiset ja analyysit Ruotsin valtiopäivistä. Tekoälyn tuottamaa poliittista tiedustelujournalismia OSINT/INTOP-dataan perustuen.",
+    "subtitle": "Uusimmat uutiset ja analyysit Ruotsin valtiopäiviltä. Tekoäly kirjoittaa ne julkisista asiakirjoista, jotka koskevat valtiopäiviä, hallitusta ja virastoja.",
     "breadcrumbs": {
       "home": "Etusivu",
       "news": "Uutiset"
@@ -210,7 +210,7 @@
       "showing": "Näytetään {{shown}} / {{total}} artikkelia"
     },
     "aiNewsroomTitle": "AI-ohjattu uutistuotanto",
-    "aiNewsroomText": "Riksdagsmonitorin agenttipohjainen uutistuotantoputki on maailman ensimmäinen täysin tekoälyllä toimiva poliittisen tiedustelun uutistoimitus parlamenttiseurantaa varten. Claude Opus -mallin ja GitHub Copilot Coding Agent -agentin voimin 10 erikoistunutta työnkulkua (9 ajastettua + 1 tarvittaessa käynnistettävä) tuottaa itsenäisesti syvällistä poliittista analyysiä — ei pinnallisia yhteenvetoja, vaan rakenteistettuja tiedustelutuotteita, joissa on lähteiden varmistus, monipuolueinen tasapaino ja GDPR-yhteensopiva OSINT-menetelmä.",
+    "aiNewsroomText": "Riksdagsmonitorin uutiset kirjoittaa tekoäly. Kymmenen automaattista työnkulkua (yhdeksän ajastettua, yksi tarvittaessa) käyttää Claude Opusta GitHub Copilot coding agentin kautta ja tekee julkisista asiakirjoista analyyseja äänestyksistä, kansanedustajista ja päätöksistä. Lähteet tarkistetaan, kaikki puolueet ovat mukana ja henkilötietoja käsitellään GDPR:n mukaisesti.",
     "disclaimer": "Jatkuvia parannuksia — ole hyvä ja",
     "disclaimerLink": "ilmoita mahdollisista ongelmista GitHubissa",
     "clearFilters": "Tyhjennä suodattimet",

@@ -95,9 +95,9 @@ export interface ChromeOptions {
    */
   readonly languageBar?: boolean;
   /**
-   * When `true` (default), emits the brand `.hero-banner` block immediately
-   * after `<header class="rm-site-header">`. Set `false` for chrome variants
-   * where a full-bleed banner conflicts with the page's own hero.
+   * When `true`, emits the brand `.hero-banner` block immediately after the
+   * frame header. Off by default since US-0405 U9: Direction A has no hero
+   * banner.
    */
   readonly heroBanner?: boolean;
   /**

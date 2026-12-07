@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Nieuws",
-    "subtitle": "Laatste nieuws en analyses uit het Zweedse Parlement. AI-gegenereerde politieke inlichtingenjournalistiek gebaseerd op OSINT/INTOP-data.",
+    "subtitle": "Laatste nieuws en analyses uit de Zweedse Riksdag, met AI geschreven op basis van openbare documenten over parlement, regering en overheidsdiensten.",
     "breadcrumbs": {
       "home": "Home",
       "news": "Nieuws"
@@ -210,7 +210,7 @@
       "showing": "Toon {{shown}} van {{total}} artikelen"
     },
     "aiNewsroomTitle": "AI-gestuurde nieuwsproductie",
-    "aiNewsroomText": "De agentische nieuwsproductiepijplijn van Riksdagsmonitor is 's werelds eerste volledig AI-gestuurde politieke-intelligentie-nieuwsredactie voor parlementaire monitoring. Aangedreven door Claude Opus via de GitHub Copilot Coding Agent produceren onze 10 gespecialiseerde workflows (9 gepland + 1 on-demand) autonoom diepgaande politieke analyses — geen oppervlakkige samenvattingen, maar gestructureerde inlichtingenproducten met bronverificatie, meerpartijenbalans en een AVG-conforme OSINT-methodologie.",
+    "aiNewsroomText": "Het nieuws van Riksdagsmonitor wordt door AI geschreven. Tien geautomatiseerde workflows (negen gepland, één op verzoek) gebruiken Claude Opus via de GitHub Copilot coding agent om openbare documenten om te zetten in analyses van stemmingen, Kamerleden en besluiten, met gecontroleerde bronnen, alle partijen erbij en persoonsgegevens verwerkt volgens de AVG.",
     "disclaimer": "Doorlopende verbeteringen — gelieve",
     "disclaimerLink": "eventuele problemen te melden op GitHub",
     "clearFilters": "Filters wissen",

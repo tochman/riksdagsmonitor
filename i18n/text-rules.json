@@ -87,7 +87,7 @@
     "privacy.account.cancel",
     "privacy.account.home"
   ],
-  "checkedKeys": ["frame.*", "dashboardFramework.*", "dashboardViews.*", "billing.*", "alerts.*", "members.*", "signIn.*", "privacy.*"],
+  "checkedKeys": ["frame.*", "dashboardFramework.*", "dashboardViews.*", "billing.*", "alerts.*", "members.*", "signIn.*", "privacy.*", "openData.*", "dashboardGate.*", "dashboardHub.*", "learn.*", "home.*", "news.*"],
   "allowedCapitalisedWords": [
     "Riksdag",
     "Riksdagen",

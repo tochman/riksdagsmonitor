@@ -148,8 +148,10 @@ describe('Direction A static pages (US-0405 U8)', () => {
         });
 
         it('still loads the politician dashboard and its charts (FR5.1)', () => {
+          // Since U5 the page is behind the subscriber gate, whose heading is the h1.
+          cy.stubSubscriber();
           visit(PAGES.politician, theme);
-          cy.get('[data-rm-dashboard="politician"] h1').should('be.visible');
+          cy.get('[data-rm-dashboard="politician"] [data-rm-part="heading"]').should('be.visible');
           cy.get('#politician-dashboard').scrollIntoView();
           cy.window().its('Chart').should('exist');
           cy.get('#career-trajectory-chart').should('exist');

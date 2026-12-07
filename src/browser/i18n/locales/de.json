@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Nachrichten",
-    "subtitle": "Neueste Nachrichten und Analysen aus dem schwedischen Reichstag. KI-generierter politischer Nachrichtendienst-Journalismus basierend auf OSINT/INTOP-Daten.",
+    "subtitle": "Neueste Nachrichten und Analysen aus dem schwedischen Reichstag, mit KI aus öffentlichen Dokumenten zu Parlament, Regierung und Behörden geschrieben.",
     "breadcrumbs": {
       "home": "Startseite",
       "news": "Nachrichten"
@@ -210,7 +210,7 @@
       "showing": "Zeige {{shown}} von {{total}} Artikeln"
     },
     "aiNewsroomTitle": "KI-gestützte Nachrichtenproduktion",
-    "aiNewsroomText": "Die agentenbasierte Nachrichtenpipeline von Riksdagsmonitor ist der weltweit erste vollständig KI-gesteuerte Newsroom für politische Intelligence im Parlamentsmonitoring. Angetrieben von Claude Opus über den GitHub Copilot Coding Agent erzeugen unsere 10 spezialisierten Workflows (9 geplante + 1 On-Demand) autonom tiefgehende politische Analysen — keine oberflächlichen Zusammenfassungen, sondern strukturierte Intelligence-Produkte mit Quellenprüfung, multiperspektivischer Parteibalance und DSGVO-konformer OSINT-Methodik.",
+    "aiNewsroomText": "Die Nachrichten von Riksdagsmonitor schreibt eine KI. Zehn automatische Workflows (neun geplant, einer bei Bedarf) nutzen Claude Opus über den GitHub Copilot Coding Agent und machen aus öffentlichen Dokumenten Analysen zu Abstimmungen, Abgeordneten und Beschlüssen – mit geprüften Quellen, allen Parteien und DSGVO-konformem Umgang mit personenbezogenen Daten.",
     "disclaimer": "Laufende Verbesserungen — bitte",
     "disclaimerLink": "melden Sie Probleme auf GitHub",
     "clearFilters": "Filter zurücksetzen",

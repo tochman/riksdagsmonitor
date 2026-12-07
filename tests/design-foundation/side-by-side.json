@@ -1,0 +1,151 @@
+{
+  "description": "US-0405 U9 (US2.2 AC2.2.1): each page kind of AC2.1.1 next to its Direction A boards, with a sample page and its remaining differences from the boards. Each difference names the unit that left it and the maintainer's decision: agree, reject or open. Seeded on 2026-12-07 from the earlier units' code summaries and reviews (each 'left out', 'not built' or 'board detail' item is one open difference) and from the U9 conformance run. Page kinds with no board (FR3.7) are judged by the FR1 checks and the maintainer's approval. `npm run side-by-side` renders this file to builds/side-by-side/index.html.",
+  "canvas": "aidlc/spaces/default/intents/261206-design-overhaul/inception/refined-mockups/canvas/canvas.json",
+  "boardFolders": [
+    "aidlc/spaces/default/intents/261206-design-overhaul/inception/refined-mockups/canvas",
+    "aidlc/spaces/default/intents/261206-design-overhaul/ideation/rough-mockups/canvas",
+    "aidlc/spaces/default/intents/261204-persona-ui-redesign/ideation/rough-mockups/canvas"
+  ],
+  "liveSite": "http://localhost:4173",
+  "pageKinds": [
+    {
+      "pageKind": "homepage",
+      "boards": ["Main.dc.html", "A-Home-Dark.dc.html", "A-Home-Arabic.dc.html"],
+      "samplePage": "/index.html",
+      "differences": [
+        { "id": "homepage-government-line", "text": "The line \"Government: M, KD and L, with SD support\" under the seat list is left out: it is a political claim with no data source in the generator.", "unit": "u3-homepage", "decision": "open" },
+        { "id": "homepage-h1-size", "text": "The h1 is 48 px, as the design-system mapping says, not the board's 52 px.", "unit": "u3-homepage", "decision": "open" },
+        { "id": "homepage-search-corners", "text": "The search field and button have square corners, not the board's 4 px corners, because every button shares --rm-radius: 0.", "unit": "u3-homepage", "decision": "open" },
+        { "id": "homepage-this-week-list", "text": "\"This week\" is a single ruled list, as on the board, not a card group on the card grid as the plan's test wording said.", "unit": "u3-homepage", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "news-list",
+      "boards": ["A-News.dc.html", "A-News-German.dc.html"],
+      "samplePage": "/news/index.html",
+      "differences": [
+        { "id": "news-list-subtitle-copy", "text": "The subtitle and the AI newsroom text were rewritten for the copy rules (no \"political intelligence\", no \"OSINT\"); the built page shows the new text after its next regeneration.", "unit": "u9-conformance", "decision": "open" },
+        { "id": "news-list-kept-sections-width", "text": "The AI newsroom section, the full article list and the questions section below the list keep their old .container boxes, which reach past the frame's edges at 360 and 1600 px instead of lining up with the header.", "unit": "u4-news", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "article",
+      "boards": ["A-Article.dc.html", "A-Article-Phone.dc.html", "A-Article-Dark.dc.html"],
+      "samplePage": "/news/2026-06-13-realtime-monitor-en.html",
+      "differences": [
+        { "id": "article-vote-table", "text": "The board's vote table shows on a live article only once an article names votes:; no article does today.", "unit": "u4-news", "decision": "open" },
+        { "id": "article-header-picker", "text": "On an article, the header language picker goes to the article's English or Swedish file, or to the news list for other languages; only the footer language row keeps the article.", "unit": "u2-site-frame", "decision": "open" },
+        { "id": "article-sources-grid", "text": "The source cards sit in .rm-article-sources-grid, which is not the one card grid (.rm-card-grid or a class that shares its rule).", "unit": "u4-news", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "older-article",
+      "boards": ["A-Article.dc.html"],
+      "samplePage": "/news/2026-02-10-biodiversity-citizenship-en.html",
+      "differences": [
+        { "id": "older-article-body-markup", "text": "The 560 older articles keep their own body markup: only the frame and the styles follow the article board, so their headings, tables and lists differ from it.", "unit": "u4-news", "decision": "open" },
+        { "id": "older-article-hidden-banner", "text": "Older pages still carry the hidden hero banner picture in their markup until they are regenerated.", "unit": "u1-foundation", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "dashboard-hub",
+      "boards": ["A-Dashboards-Hub.dc.html", "A-Tables-Phone.dc.html"],
+      "samplePage": "/dashboard/index.html",
+      "differences": [
+        { "id": "dashboard-hub-kept-sections", "text": "The framework section and \"More charts\" stay below the hub table, kept from the old hub.", "unit": "u5-dashboards", "decision": "open" },
+        { "id": "dashboard-hub-key-figures-grid", "text": "The key figures in the kept \"Overview metrics\" section use .metrics-cards with its own 12rem columns (dashboard/styles.css), not the one card grid.", "unit": "u5-dashboards", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "dashboard",
+      "boards": ["A-Dashboard.dc.html", "A-Dashboard-Gated.dc.html"],
+      "samplePage": "/dashboards/parties.html",
+      "differences": [
+        { "id": "dashboard-what-you-get", "text": "\"What you get\" on the gate reuses the hub's \"What it shows\" sentence for the dashboard, not a separate three-item list.", "unit": "u5-dashboards", "decision": "open" },
+        { "id": "dashboard-stale-cancellation", "text": "A cancellation made in another tab can show the dashboard for up to 5 minutes (the access cache), as ADR-002 accepts.", "unit": "u5-dashboards", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "politician-dashboard",
+      "boards": [],
+      "noBoard": "No board (FR3.7): judged by the FR1 checks and the maintainer's approval.",
+      "samplePage": "/politician-dashboard.html",
+      "differences": [
+        { "id": "politician-wip-banner", "text": "The work-in-progress banner stays first in <main>, before the back link and the gate.", "unit": "u5-dashboards", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "political-intelligence",
+      "boards": [],
+      "noBoard": "No board (FR3.7): judged by the FR1 checks and the maintainer's approval.",
+      "samplePage": "/political-intelligence.html",
+      "differences": [
+        { "id": "political-intelligence-icons", "text": "The decorative icons in the headings, the cards and the older-days summary, and the marker before each item, were removed.", "unit": "u8-static-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "sitemap",
+      "boards": [],
+      "noBoard": "No board (FR3.7): judged by the FR1 checks and the maintainer's approval.",
+      "samplePage": "/sitemap.html",
+      "differences": [
+        { "id": "sitemap-inline-styles", "text": "The sitemap's own inline stylesheet moved into the shared styles, and its language grid class was renamed; the page reads as a long-text page.", "unit": "u8-static-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "learn",
+      "boards": ["A-Learn.dc.html"],
+      "samplePage": "/learn/index.html",
+      "differences": [
+        { "id": "learn-lessons-stale", "text": "The lessons' committed HTML is out of step with the vote renderer until the next full build regenerates them.", "unit": "u4-news", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "subscribe",
+      "boards": ["A-Subscribe.dc.html"],
+      "samplePage": "/subscribe/index.html",
+      "differences": [
+        { "id": "subscribe-compare-scroll", "text": "The compare table has no sideways-scroll wrapper; its rows stack on phones instead.", "unit": "u7-member-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "sign-in",
+      "boards": ["A-SignIn.dc.html", "A-SignIn-Phone.dc.html"],
+      "samplePage": "/sign-in/index.html",
+      "differences": [
+        { "id": "sign-in-side-note", "text": "The board's side note \"What an account is for\" is not built: it needs new texts in 14 languages and no test asks for it.", "unit": "u7-member-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "account",
+      "boards": ["A-Account.dc.html", "A-Account-States.dc.html"],
+      "samplePage": "/account/index.html",
+      "differences": [
+        { "id": "account-notice-icons", "text": "The notice icons are drawn by CSS (a mask in the text colour), not as markup; the words carry the meaning.", "unit": "u7-member-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "members",
+      "boards": ["A-Members.dc.html", "A-Account-States.dc.html"],
+      "samplePage": "/members/index.html",
+      "differences": [
+        { "id": "members-translations", "text": "The members' area texts in the 13 languages other than English are AI-drafted and wait for review before release (US2.4).", "unit": "u7-member-pages", "decision": "open" }
+      ]
+    },
+    {
+      "pageKind": "privacy",
+      "boards": ["A-Privacy.dc.html"],
+      "samplePage": "/privacy.html",
+      "differences": []
+    },
+    {
+      "pageKind": "open-data",
+      "boards": ["A-OpenData.dc.html"],
+      "samplePage": "/open-data/index.html",
+      "differences": [
+        { "id": "open-data-licence-paragraphs", "text": "The licence and the source credit are paragraphs above the table, not a table column.", "unit": "u8-static-pages", "decision": "open" },
+        { "id": "open-data-licence-url", "text": "The licence link is taken from the board and still needs the maintainer's confirmation of the exact terms.", "unit": "u8-static-pages", "decision": "open" }
+      ]
+    }
+  ]
+}

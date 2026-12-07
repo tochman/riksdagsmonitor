@@ -122,7 +122,7 @@ export function buildHeaderHtml(opts: ChromeOptions): string {
   });
 
   return `<body class="rm-article-body${opts.bodyClass ? ' ' + escapeHtml(opts.bodyClass) : ''}">
-${frame}${(opts.heroBanner ?? true) ? `
+${frame}${(opts.heroBanner ?? false) ? `
     <div class="hero-banner" aria-hidden="true">
       ${renderHeroBanner(prefix, heroBannerImage)}
     </div>` : ''}

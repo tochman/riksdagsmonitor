@@ -1,0 +1,16 @@
+{
+  "lighthouseVersion": "13.7.0",
+  "requestedUrl": "http://localhost:4174/privacy.html",
+  "finalDisplayedUrl": "http://localhost:4174/privacy.html",
+  "fetchTime": "2026-12-07T21:40:26.261Z",
+  "runWarnings": [],
+  "configSettings": {
+    "formFactor": "mobile",
+    "onlyCategories": ["performance", "accessibility"],
+    "screenEmulation": { "mobile": true, "width": 412, "height": 823, "deviceScaleFactor": 1.75, "disabled": false }
+  },
+  "categories": {
+    "performance": { "id": "performance", "title": "Performance", "score": 0.87 },
+    "accessibility": { "id": "accessibility", "title": "Accessibility", "score": 1 }
+  }
+}

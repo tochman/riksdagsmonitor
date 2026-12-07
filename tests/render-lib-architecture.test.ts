@@ -379,13 +379,14 @@ describe('article.ts (orchestrator)', () => {
     expect(jsonLd.headline).toBe('Orchestrator Test');
   });
 
-  it('renderArticleHtml uses the dedicated News banner image and news-article body class', async () => {
+  // US-0405 U9: updated on purpose. Direction A has no hero banner, so an
+  // article renders no banner block and references no banner image.
+  it('renderArticleHtml renders no hero banner and keeps the news-article body class', async () => {
     const html = await renderArticleHtml(input);
-    expect(html).toContain('riksdagsmonitornews-banner.webp');
+    expect(html).not.toContain('class="hero-banner"');
+    expect(html).not.toMatch(/riksdagsmonitor(news)?-banner\.webp/);
     // body class added by chrome.header
     expect(html).toMatch(/<body class="rm-article-body[^"]*\bnews-article\b/);
-    // Default banner image must NOT be referenced for news articles
-    expect(html).not.toMatch(/riksdagsmonitor-banner\.webp/);
   });
 
   it('renderArticleHtml emits reader guide BETWEEN executive brief and the rest of the body', async () => {

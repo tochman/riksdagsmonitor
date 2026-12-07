@@ -185,7 +185,8 @@ describe('generateAllIndexes', () => {
     it('should include AI-Disrupted News Generation section', () => {
       expect(enContent).toContain('ai-newsroom-section');
       expect(enContent).toContain('AI-Disrupted News Generation');
-      expect(enContent).toContain('agentic news generation pipeline');
+      // US-0405 U9: the text was rewritten for the copy rules (no "political intelligence", no "OSINT").
+      expect(enContent).toContain('news is written by AI');
     });
 
     it('should tag the AI newsroom section for browser translation', () => {
