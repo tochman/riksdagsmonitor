@@ -66,7 +66,7 @@
   <link rel="stylesheet" href="../styles.css">
   
   <!-- Anti-flash: apply saved theme before first paint -->
-  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
   
   <!-- Schema.org NewsArticle structured data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Regeringens propositioner: Veckans prioriteringar","alternativeHeadline":"Regeringens propositioner: Veckans prioriteringar","description":"Analys av 20 propositioner som formar den lagstiftande agendan","datePublished":"2026-03-06T00:00:00.000Z","dateModified":"2026-03-06T00:00:00.000Z","author":{"@type":"Person","name":"James Pether Sörling","jobTitle":"Politisk underrättelseanalytiker","affiliation":{"@type":"Organization","name":"Hack23 AB"},"url":"https://riksdagsmonitor.com"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/android-chrome-512x512.png","width":512,"height":512}},"image":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/og-image-news.webp","width":512,"height":512},"articleSection":"Analys","articleBody":"&lt;h2&gt;Regeringens propositioner&lt;/h2&gt; &lt;p class=&quot;article-lede&quot;&gt;Regeringen har överlämnat 20 nya propositioner, som signalerar dess politiska prioriteringar och takten i den lagstiftande agendan.&lt;/p&gt; &lt;h2&gt;Lagstiftningsprocess&lt;/h2&gt; &lt;h3&gt;Socialdepartementet&lt;/h3&gt; &lt;div class=&quot;proposition-entry&quot;&gt; &lt;h4&gt;&lt;span data-translate=&quot;true&quot; lang=&quot;sv&quot;&gt;En lag om socialdataregister&lt;/span&gt;&lt;/...","wordCount":1250,"inLanguage":"sv","keywords":"regering, propositioner, riksdag, lagstiftning, Riksdagen, Riksdag, politik, Sverige","about":{"@type":"Thing","name":"Swedish Parliament","sameAs":"https://www.wikidata.org/wiki/Q1968818"},"isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-03-06-government-propositions-sv.html"},"mentions":[{"@type":"Thing","name":"Regeringens propositioner"}]}</script>
@@ -538,7 +538,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

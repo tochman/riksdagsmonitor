@@ -75,7 +75,7 @@
   <link rel="stylesheet" href="../styles.css">
   
   <!-- Anti-flash: apply saved theme before first paint -->
-  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
   
   <!-- Schema.org NewsArticle structured data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Säkerhetsförvaring och fängelsebyggen toppar riksdagens utskottsagenda","alternativeHeadline":"Säkerhetsförvaring och fängelsebyggen toppar riksdagens utskottsagenda","description":"Riksdagens utskottsmaskiner levererade 10 betänkanden denna vecka från sex olika utskott, med justitieutskottets banbrytande förslag om tidsobestämd säkerhetsförvaring för våldsamma…","datePublished":"2026-03-18T00:00:00.000Z","dateModified":"2026-03-18T00:00:00.000Z","author":{"@type":"Person","name":"James Pether Sörling","jobTitle":"Politisk underrättelseanalytiker","affiliation":{"@type":"Organization","name":"Hack23 AB"},"url":"https://riksdagsmonitor.com"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/android-chrome-512x512.png","width":512,"height":512}},"image":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/og-image-news.webp","width":1200,"height":630},"articleSection":"Analys","articleBody":"&lt;h2&gt;Senaste kommittérapporter&lt;/h2&gt; &lt;p class=&quot;article-lede&quot;&gt;Denna omgång med 10 utskottsbetänkanden omfattar 6 olika utskott, vilket speglar bredden i riksdagens lagstiftningsarbete under innevarande session.&lt;/p&gt; &lt;h2&gt;Tematisk analys&lt;/h2&gt; &lt;h3&gt;Utbildningsutskottet&lt;/h3&gt; &lt;div class=&quot;report-entry&quot;&gt; &lt;h4&gt;&lt;span data-translate=&quot;true&quot; lang=&quot;sv&quot;&gt;Högskolan&lt;/span&gt;&lt;/h4&gt;...","wordCount":3136,"inLanguage":"sv","keywords":"utskott, betänkanden, betänkanden, riksdag, utskott, betänkanden, Riksdagen, Riksdag, politik, Sverige","about":{"@type":"Thing","name":"Swedish Parliament","sameAs":"https://www.wikidata.org/wiki/Q1968818"},"isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-03-18-committee-reports-sv.html"},"mentions":[{"@type":"Thing","name":"Kommittérapporter"}]}</script>
@@ -510,7 +510,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

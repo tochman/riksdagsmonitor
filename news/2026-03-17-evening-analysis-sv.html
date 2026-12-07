@@ -55,7 +55,7 @@
   <link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/news/2026-03-17-evening-analysis-sv.html">
   <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/news/2026-03-17-evening-analysis-en.html">
   <link rel="stylesheet" href="../styles.css">
-  <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -315,7 +315,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

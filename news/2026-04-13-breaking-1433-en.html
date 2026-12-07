@@ -84,7 +84,7 @@
   <link rel="stylesheet" href="../styles.css">
 
   <!-- Anti-flash theme -->
-  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 
   <!-- Schema.org NewsArticle -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Sweden Unveils Spring Budget Package with Emergency Fuel Tax Cuts and SEK Billions in Pre-Election Spending","description":"Sweden's government has released its most significant fiscal policy package ahead of Election 2026: six coordinated propositions from Finansdepartementet including the Spring Fiscal Policy Bill…","datePublished":"2026-04-13T14:33:00.000Z","dateModified":"2026-04-13T14:33:00.000Z","author":{"@type":"Person","name":"James Pether Sörling","jobTitle":"Political Intelligence Analyst","affiliation":{"@type":"Organization","name":"Hack23 AB"}},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/android-chrome-512x512.png","width":512,"height":512}},"image":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/og-image-news.webp","width":1200,"height":630},"articleSection":"Breaking News","inLanguage":"en","keywords":"Spring Budget, Vårproposition, fuel tax, energy, Riksdag, Sweden, election 2026, Kristersson, Svantesson","isAccessibleForFree":true,"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-04-13-breaking-1433-en.html"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".article-header h1",".article-lede","h2"]},"additionalProperty":[{"@type":"PropertyValue","name":"politicalSignificance","value":95},{"@type":"PropertyValue","name":"editorialUrgency","value":"breaking"}]}</script>
@@ -403,7 +403,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

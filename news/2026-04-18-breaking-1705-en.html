@@ -89,7 +89,7 @@
  <link rel="stylesheet" href="../styles.css">
 
  <!-- Anti-flash: apply saved theme before first paint -->
- <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+ <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 
  <!-- Schema.org structured data -->
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Kristersson Deploys Spring Budget, Fuel Subsidies and Stricter Youth Crime Laws in Pre-Election Sprint","description":"Sweden's Tidö coalition has executed a coordinated pre-election policy sprint, submitting the 2026 Vårproposition (spring economic proposition, HD03100), an extraordinary supplementary budget cutting…","image":"https://riksdagsmonitor.com/images/og-image-news.webp","datePublished":"2026-04-18T17:05:00+00:00","dateModified":"2026-04-18T17:05:00+00:00","author":{"@type":"Person","name":"James Pether Sörling"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/riksdagsmonitor-logo.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-04-18-breaking-1705-en.html"},"inLanguage":"en","about":[{"@type":"Thing","name":"Swedish Spring Economic Proposition 2026"},{"@type":"Thing","name":"Supplementary Budget"},{"@type":"Thing","name":"Youth Crime Reform"},{"@type":"Thing","name":"Migration Policy"},{"@type":"Thing","name":"Swedish 2026 Election"}]}</script>
@@ -489,7 +489,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

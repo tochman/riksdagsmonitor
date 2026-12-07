@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="../styles.css">
   
   <!-- Anti-flash: apply saved theme before first paint -->
-  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
   
   <!-- Schema.org NewsArticle structured data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Interpellationsdebatter: Regeringen ställs till svars","alternativeHeadline":"Interpellationsdebatter: Regeringen ställs till svars","description":"Analys av 15 interpellationsdebatter som kräver ministersvar","datePublished":"2026-03-24T00:00:00.000Z","dateModified":"2026-03-24T00:00:00.000Z","author":{"@type":"Person","name":"James Pether Sörling","jobTitle":"Politisk underrättelseanalytiker","affiliation":{"@type":"Organization","name":"Hack23 AB"},"url":"https://riksdagsmonitor.com"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/android-chrome-512x512.png","width":512,"height":512}},"image":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/og-image-news.webp","width":1200,"height":630},"articleSection":"Analys","articleBody":"&lt;h2&gt;Interpellationsdebatter&lt;/h2&gt; &lt;p class=&quot;article-lede&quot;&gt;Oppositionsledamöter har lämnat in 15 interpellationer som kräver ministrarnas ansvarsutkrävande. Dessa formella parlamentsfrågor avslöjar oppositionens granskningsprioriteringar och det tryck som regeringsministrarna möter.&lt;/p&gt; &lt;h2&gt;Oppositionens strategi&lt;/h2&gt; &lt;p&gt;Interpellationer från 4 olika partier visar samordnad parlamentarisk granskning och krav på regeringsansvar.&lt;/p&gt;...","wordCount":4451,"inLanguage":"sv","keywords":"interpellations, parliamentary questions, riksdag, accountability, Riksdagen, Riksdag, politik, Sverige","about":{"@type":"Thing","name":"Swedish Parliament","sameAs":"https://www.wikidata.org/wiki/Q1968818"},"isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-03-24-interpellation-debates-sv.html"},"mentions":[{"@type":"Thing","name":"Interpellationsdebatter"}]}</script>
@@ -861,7 +861,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

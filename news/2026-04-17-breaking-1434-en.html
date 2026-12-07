@@ -90,7 +90,7 @@
  <link rel="stylesheet" href="../styles.css">
 
  <!-- Anti-flash: apply saved theme before first paint -->
- <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+ <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 
  <!-- Schema.org structured data -->
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Sweden's Riksdag Narrows 1766 Press-Freedom Law as Stenergard Joins Ukraine Aggression Tribunal","description":"In a single day that compressed two centuries of Swedish constitutional tradition into a live political choice, the Riksdag's Konstitutionsutskottet (KU) approved first readings of two grundlag…","image":"https://riksdagsmonitor.com/images/og-image-news.webp","datePublished":"2026-04-17T14:34:00+00:00","dateModified":"2026-04-18T07:20:00+00:00","author":{"@type":"Person","name":"James Pether Sörling"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/riksdagsmonitor-logo.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-04-17-breaking-1434-en.html"},"inLanguage":"en","about":[{"@type":"Thing","name":"Swedish Constitutional Law"},{"@type":"Thing","name":"Tryckfrihetsförordningen"},{"@type":"Thing","name":"Press Freedom"},{"@type":"Thing","name":"Ukraine Special Tribunal for the Crime of Aggression"},{"@type":"Thing","name":"International Compensation Commission for Ukraine"},{"@type":"Thing","name":"Housing Policy"}]}</script>
@@ -513,7 +513,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

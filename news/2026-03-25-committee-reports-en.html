@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="../styles.css">
   
   <!-- Anti-flash: apply saved theme before first paint -->
-  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+  <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
   
   <!-- Schema.org NewsArticle structured data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Committee Reports: Parliamentary Priorities This Week: Justitieutskottet in Focus","alternativeHeadline":"Committee Reports: Parliamentary Priorities This Week: Justitieutskottet in Focus","description":"Analysis of 10 documents covering Committee:, Published:","datePublished":"2026-03-25T00:00:00.000Z","dateModified":"2026-03-25T00:00:00.000Z","author":{"@type":"Person","name":"James Pether Sörling","jobTitle":"Political Intelligence Analyst","affiliation":{"@type":"Organization","name":"Hack23 AB"},"url":"https://riksdagsmonitor.com"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/android-chrome-512x512.png","width":512,"height":512}},"image":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/og-image-news.webp","width":1200,"height":630},"articleSection":"Analysis","articleBody":"&lt;h2&gt;Latest Committee Reports&lt;/h2&gt; &lt;p class=&quot;article-lede&quot;&gt;This batch of 10 committee reports spans 5 different committees, reflecting the breadth of legislative activity in the current parliamentary session. The thematic spread reveals the Riksdag&amp;#039;s multi-front policy engagement and the government&amp;#039;s legislative priorities.&lt;/p&gt; &lt;h2&gt;Thematic Analysis&lt;/h2&gt; &lt;h3&gt;Committee on Finance&lt;/h3&gt; &lt;div class=&quot;rep...","wordCount":3960,"inLanguage":"en","keywords":"committee, reports, betänkanden, parliament, committees, reports, Swedish Parliament, Riksdag, politics, Sweden","about":{"@type":"Thing","name":"Swedish Parliament","sameAs":"https://www.wikidata.org/wiki/Q1968818"},"isAccessibleForFree":true,"isPartOf":{"@type":"WebSite","name":"Riksdagsmonitor","url":"https://riksdagsmonitor.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-03-25-committee-reports-en.html"},"mentions":[{"@type":"Thing","name":"Committee Reports"}]}</script>
@@ -803,7 +803,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

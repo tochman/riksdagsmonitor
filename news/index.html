@@ -24,6 +24,8 @@
     <link rel="dns-prefetch" href="https://github.com">
     <link rel="preconnect" href="https://www.hack23.com" crossorigin>
 
+    <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" type="text/css" href="../styles.css">
 
     <link rel="canonical" href="https://riksdagsmonitor.com/news/index.html">
@@ -57,7 +59,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor News">
-    <meta property="og:updated_time" content="2026-12-04T10:48:12.083Z">
+    <meta property="og:updated_time" content="2026-12-06T13:12:41.628Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -80,80 +82,30 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are these articles generated?","acceptedAnswer":{"@type":"Answer","text":"Each article is produced by an agentic workflow that runs the AI-FIRST pipeline against analysis artifacts published under analysis/daily/YYYY-MM-DD/. The full prompt contract lives in .github/prompts/."}},{"@type":"Question","name":"How current are the articles?","acceptedAnswer":{"@type":"Answer","text":"Workflows publish on morning, midday, evening and weekly cadences. The freshest article is at the top of the list and the publication timestamp is shown next to every card."}},{"@type":"Question","name":"Why are some articles only available in English?","acceptedAnswer":{"@type":"Answer","text":"Analyses are authored in English first and translated by the news-translate workflow over the following hours. If a non-English version is missing, refresh tomorrow — translations follow within 24 hours."}},{"@type":"Question","name":"How do I subscribe to the feed?","acceptedAnswer":{"@type":"Answer","text":"Each language has its own RSS/Atom feed (for English: /rss.xml; for Swedish: /rss_sv.xml, etc.). Add the URL to any RSS reader to follow new articles automatically."}},{"@type":"Question","name":"Are the sources verifiable?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every article links to its underlying analysis artifacts on GitHub (analysis/daily/YYYY-MM-DD/stream/) and cites Riksdag/Regering/Myndigheter primary sources with stable IDs."}}]}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://riksdagsmonitor.com/news/index.html","inLanguage":"en","speakable":{"@type":"SpeakableSpecification","cssSelector":["header.news-page-heading h1","header.news-page-heading .news-page-subtitle"]},"isPartOf":{"@type":"WebSite","@id":"https://riksdagsmonitor.com/#website"}}</script>
 
-    <!-- Anti-flash theme bootstrap: applies the user's saved/preferred
-         theme to <html data-theme> before first paint. Same storage key
-         (`riksdagsmonitor-theme`) and resolution rules as the legacy
-         article pages so the toggle button stays in sync. -->
-    <script>(function(){var k='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(k);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(k);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+    <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
+         scripts/shared/theme-init.ts): saved choice, else light. -->
+    <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
     <!-- Translation layer + language picker (src/browser/i18n). -->
     <script type="module" src="/src/browser/i18n-entry.ts"></script>
 
 </head>
 <body class="rm-article-body news-page">
-    <a class="skip-link" href="#main">Skip to main content</a>
-    <header class="rm-site-header" role="banner">
-      <div class="rm-site-header-inner">
-        <a class="rm-logo" href="../index.html" aria-label="Riksdagsmonitor Home">
-          <img class="rm-logo-img" data-rm-logo-img="true" src="../images/riksdagsmonitor-logo.webp" srcset="../images/riksdagsmonitor-logo-48w.webp 48w, ../images/riksdagsmonitor-logo-96w.webp 96w, ../images/riksdagsmonitor-logo-180w.webp 180w" sizes="48px" alt="" width="48" height="48" loading="eager" decoding="async">
-          <span class="rm-logo-glyph" aria-hidden="true">🇸🇪</span>
-          <span class="rm-logo-text">
-            <span class="rm-logo-brand">Riksdagsmonitor</span>
-            <span class="rm-logo-tagline">Swedish parliamentary intelligence · Open-source · Apache-2.0</span>
-          </span>
-        </a>
-        <nav class="rm-site-nav" aria-label="Main platform">
-          <a href="../index.html">Home</a>
-          <a href="../news/index.html">News</a>
-          <a href="../dashboard/index.html">Dashboard</a>
-          <a href="../politician-dashboard.html">👤 Politicians</a>
-          <a href="../political-intelligence.html">🧠 Political Intelligence</a>
-          <a href="../sitemap.html">Sitemap</a>
-          <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
+    <a class="rm-skip-link" href="#main" data-rm-frame-item="skip" data-i18n="frame.skipLink">Skip to content</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="../index.html" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span></a>
+        <nav class="rm-frame-menu" aria-label="Main menu" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Members&#039; area">
+            <li><a href="../news/index.html" data-rm-frame-item="news" aria-current="page" data-i18n="frame.menu.news">News</a></li>
+            <li><a href="../dashboard/index.html" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Dashboards</a></li>
+            <li><a href="../learn/index.html" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Learn</a></li>
+          </ul>
         </nav>
-        <div class="rm-lang-picker" data-rm-language-slot>
-          <span class="rm-lang-picker-current" aria-hidden="true">🇬🇧 English</span>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">English</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Dark theme</button>
+          <a class="rm-frame-account" href="../subscribe/index.html" data-rm-account-link data-rm-account-label="Your account" data-rm-frame-item="account" data-i18n="frame.subscribe">Subscribe</a>
         </div>
-        <a class="rm-header-cta rm-header-cta-pi"
-           href="../political-intelligence.html"
-           title="Deep political analysis and intelligence reports"
-           aria-label="Deep political analysis and intelligence reports">
-          <span class="rm-header-cta-icon" aria-hidden="true">🧠</span>
-          <span class="rm-header-cta-label">Political Intelligence</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-transparency"
-           href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md"
-           target="_blank" rel="noopener noreferrer"
-           title="Hack23 commitment to transparency and security"
-           aria-label="Hack23 commitment to transparency and security">
-          <span class="rm-header-cta-icon" aria-hidden="true">🔐</span>
-          <span class="rm-header-cta-label">Transparency &amp; Security</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-sponsor"
-           href="https://github.com/sponsors/Hack23"
-           target="_blank" rel="noopener noreferrer"
-           title="Become a sponsor to Hack23 on GitHub"
-           aria-label="Become a sponsor to Hack23 on GitHub">
-          <span class="rm-header-cta-icon" aria-hidden="true">💖</span>
-          <span class="rm-header-cta-label">Sponsor Hack23</span>
-        </a>
-        <button id="theme-toggle" class="rm-theme-toggle" type="button"
-                aria-pressed="false"
-                aria-label="Switch theme"
-                title="Switch theme"
-                data-label-dark="Switch to light theme"
-                data-label-light="Switch to dark theme">
-          <span class="rm-theme-toggle-icon" aria-hidden="true">🌓</span>
-          <span class="rm-theme-toggle-label">Theme</span>
-        </button>
-      </div>
-      <div class="rm-site-subnav" aria-label="Page context">
-        <nav class="rm-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="../index.html">Home</a></li>
-            <li aria-current="page">News</li>
-          </ol>
-        </nav>
-        
       </div>
     </header>
     <div class="hero-banner" aria-hidden="true">
@@ -186,106 +138,123 @@
       </dl>
     </header>
 
-    <!-- Filter Bar (sticky on scroll, collapsible on mobile via <details>) -->
-    <details class="filter-bar-wrapper" open>
-      <summary class="filter-bar-toggle" aria-label="Type">
-        <span aria-hidden="true">⚙️</span>
-        <span class="filter-bar-toggle-label">Type / Topic</span>
-        <span class="filter-bar-active-count" id="filter-active-count" aria-live="polite"></span>
-      </summary>
-      <div class="filter-bar">
-      <div class="filter-group">
-        <label for="filter-type" data-i18n="news.filters.type">Type:</label>
-        <select id="filter-type">
-          <option value="all" data-i18n="news.filters.allTypes">All types</option>
-          <option value="prospective" data-i18n="news.filters.prospective">Prospective</option>
-          <option value="retrospective" data-i18n="news.filters.retrospective">Retrospective</option>
-          <option value="analysis" data-i18n="news.filters.analysis">Analysis</option>
-          <option value="breaking" data-i18n="news.filters.breaking">Breaking news</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-topic" data-i18n="news.filters.topic">Topic:</label>
-        <select id="filter-topic">
-          <option value="all" data-i18n="news.filters.allTopics">All Topics</option>
-          <option value="parliament" data-i18n="news.filters.parliament">Parliament</option>
-          <option value="government" data-i18n="news.filters.government">Government</option>
-          <option value="eu">EU</option>
-          <option value="defense" data-i18n="news.filters.defense">Defense</option>
-          <option value="environment" data-i18n="news.filters.environment">Environment</option>
-          <option value="committees" data-i18n="news.filters.committees">Committees</option>
-          <option value="legislation" data-i18n="news.filters.legislation">Legislation</option>
-        </select>
-      </div>
-
-      <div class="filter-group">
-        <label for="filter-sort" data-i18n="news.filters.sort">Sort:</label>
-        <select id="filter-sort">
-          <option value="date-desc" data-i18n="news.filters.newest">Newest First</option>
-          <option value="date-asc" data-i18n="news.filters.oldest">Oldest First</option>
-          <option value="title" data-i18n="news.filters.titleSort">Title</option>
-        </select>
-      </div>
-
-      <div class="filter-group search-group">
-        <label for="search-input" data-i18n="news.i18n.search">Search:</label>
-        <input type="search" id="search-input" data-i18n-attr="placeholder:news.i18n.searchPlaceholder;aria-label:news.i18n.search" placeholder="Search articles..." aria-label="Search:" autocomplete="off">
-      </div>
-
-      <div class="filter-group filter-actions-group">
-        <button type="button" id="clear-filters-btn" class="clear-filters-btn" hidden>
-          <span aria-hidden="true">✕</span>
-          <span class="clear-filters-label" data-i18n="news.clearFilters">Clear filters</span>
-        </button>
-      </div>
-    </div>
-    </details>
-
-    <!-- Articles Grid (skeleton state until client JS hydrates) -->
-    <div class="articles-grid" id="articles-grid" aria-busy="true">
-      <div class="article-card-skeleton" aria-hidden="true">
+    <!-- The list and its filter panel (U4, Direction A). The panel comes
+         after the list, so under 600 px it stacks below it (AC1.7.3). -->
+    <div class="rm-with-panel rm-news-layout">
+      <div class="rm-news-main">
+<!-- Articles Grid (skeleton state until client JS hydrates) -->
+    <ol class="articles-grid rm-news-list" id="articles-grid" aria-busy="true">
+      <li class="article-card-skeleton" aria-hidden="true">
         <div class="skeleton-line skeleton-meta"></div>
         <div class="skeleton-line skeleton-title"></div>
         <div class="skeleton-line skeleton-title-2"></div>
         <div class="skeleton-line skeleton-excerpt"></div>
         <div class="skeleton-line skeleton-excerpt-2"></div>
         <div class="skeleton-line skeleton-tags"></div>
-      </div>
-      <div class="article-card-skeleton" aria-hidden="true">
+      </li>
+      <li class="article-card-skeleton" aria-hidden="true">
         <div class="skeleton-line skeleton-meta"></div>
         <div class="skeleton-line skeleton-title"></div>
         <div class="skeleton-line skeleton-title-2"></div>
         <div class="skeleton-line skeleton-excerpt"></div>
         <div class="skeleton-line skeleton-excerpt-2"></div>
         <div class="skeleton-line skeleton-tags"></div>
-      </div>
-      <div class="article-card-skeleton" aria-hidden="true">
+      </li>
+      <li class="article-card-skeleton" aria-hidden="true">
         <div class="skeleton-line skeleton-meta"></div>
         <div class="skeleton-line skeleton-title"></div>
         <div class="skeleton-line skeleton-title-2"></div>
         <div class="skeleton-line skeleton-excerpt"></div>
         <div class="skeleton-line skeleton-excerpt-2"></div>
         <div class="skeleton-line skeleton-tags"></div>
-      </div>
-    </div>
+      </li>
+    </ol>
 
     <div id="no-articles" class="news-empty-state" role="status" hidden>
       <h2 class="news-empty-state-title" data-i18n="news.emptyLanguage.title">No articles in this language yet</h2>
       <p data-i18n="news.emptyLanguage.body">Articles are published in English and Swedish. Choose one of them to read the news.</p>
       <p class="news-empty-state-actions">
-        <a class="btn" href="?lang=en" data-i18n="news.emptyLanguage.showEnglish">Show English articles</a>
-        <a class="btn" href="?lang=sv" data-i18n="news.emptyLanguage.showSwedish">Show Swedish articles</a>
+        <a class="btn" href="?lang=en"><span data-i18n="news.emptyLanguage.showEnglish">Show English articles</span> <span class="rm-ltr" dir="ltr" data-rm-lang-count="en">(521)</span></a>
+        <a class="btn" href="?lang=sv"><span data-i18n="news.emptyLanguage.showSwedish">Show Swedish articles</span> <span class="rm-ltr" dir="ltr" data-rm-lang-count="sv">(521)</span></a>
       </p>
     </div>
 
-    <div id="no-results" style="text-align: center; padding: 3rem; color: #888;" data-i18n="news.noResults" hidden>
-      No articles matched the filters
+    <div id="no-results" class="news-empty-state" role="status" hidden>
+      <p data-i18n="news.noResults">No articles matched the filters</p>
+      <button type="button" id="clear-filters-btn" class="clear-filters-btn"><span class="clear-filters-label" data-i18n="news.clearSearch">Clear search</span></button>
     </div>
 
     <div class="pagination-controls" role="navigation" aria-label="Load more articles" data-i18n-attr="aria-label:news.i18n.loadMore">
       <p id="article-counter" class="article-counter" aria-live="polite" aria-atomic="true"></p>
-      <button id="load-more-btn" class="load-more-btn btn" hidden aria-label="Load more articles" data-i18n="news.i18n.loadMore" data-i18n-attr="aria-label:news.i18n.loadMore">Load more articles</button>
+      <button id="load-more-btn" class="load-more-btn btn" hidden data-i18n="news.i18n.loadMore">Load more articles</button>
+    </div>
+      </div>
+      <aside class="rm-news-filters" aria-label="Filters" data-i18n-attr="aria-label:news.filters.label">
+    <details class="filter-bar-wrapper" open>
+      <summary class="filter-bar-toggle">
+        <span class="filter-bar-toggle-label" data-i18n="news.filters.label">Filters</span>
+        <span class="filter-bar-active-count" id="filter-active-count" aria-live="polite"></span>
+      </summary>
+      <div class="filter-bar">
+      <div class="filter-group search-group">
+        <label for="search-input" data-i18n="news.i18n.search">Search:</label>
+        <input type="search" id="search-input" data-i18n-attr="placeholder:news.i18n.searchPlaceholder" placeholder="Search articles..." autocomplete="off">
+      </div>
+
+      <fieldset class="filter-group rm-kind-filter" id="filter-kinds">
+        <legend data-i18n="news.filters.kind">Kind</legend>
+        <ul class="rm-kind-options" role="list">
+          <li><label class="rm-kind-option">
+            <input type="checkbox" name="kind" value="retrospective">
+            <span data-i18n="news.filters.retrospective">Retrospective</span>
+            <span class="rm-kind-count" data-rm-kind-count="retrospective">(99)</span>
+          </label></li>
+          <li><label class="rm-kind-option">
+            <input type="checkbox" name="kind" value="analysis">
+            <span data-i18n="news.filters.analysis">Analysis</span>
+            <span class="rm-kind-count" data-rm-kind-count="analysis">(137)</span>
+          </label></li>
+          <li><label class="rm-kind-option">
+            <input type="checkbox" name="kind" value="prospective">
+            <span data-i18n="news.filters.prospective">Prospective</span>
+            <span class="rm-kind-count" data-rm-kind-count="prospective">(285)</span>
+          </label></li>
+          <li><label class="rm-kind-option">
+            <input type="checkbox" name="kind" value="breaking">
+            <span data-i18n="news.filters.breaking">Breaking news</span>
+            <span class="rm-kind-count" data-rm-kind-count="breaking">(0)</span>
+          </label></li>
+        </ul>
+      </fieldset>
+
+      <details class="rm-more-filters">
+        <summary data-i18n="news.filters.more">More filters</summary>
+        <div class="filter-group">
+          <label for="filter-topic" data-i18n="news.filters.topic">Topic</label>
+          <select id="filter-topic">
+            <option value="all" data-i18n="news.filters.allTopics">All Topics</option>
+            <option value="parliament" data-i18n="news.filters.parliament">Parliament</option>
+            <option value="government" data-i18n="news.filters.government">Government</option>
+            <option value="eu">EU</option>
+            <option value="defense" data-i18n="news.filters.defense">Defense</option>
+            <option value="environment" data-i18n="news.filters.environment">Environment</option>
+            <option value="committees" data-i18n="news.filters.committees">Committees</option>
+            <option value="legislation" data-i18n="news.filters.legislation">Legislation</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filter-sort" data-i18n="news.filters.sort">Sort</label>
+          <select id="filter-sort">
+            <option value="date-desc" data-i18n="news.filters.newest">Newest First</option>
+            <option value="date-asc" data-i18n="news.filters.oldest">Oldest First</option>
+            <option value="title" data-i18n="news.filters.titleSort">Title</option>
+          </select>
+        </div>
+      </details>
+    </div>
+    </details>
+      </aside>
     </div>
   </div>
 
@@ -22958,7 +22927,7 @@
       const recencyBadge = recency ? `<span class="recency-badge" data-recency="${recency}">${esc(localizeRecency(recency))}</span>` : '';
 
       return `
-      <article class="article-card" data-type="${esc(article.type)}" data-topic="${esc(primaryTopic)}"${recencyAttr}>
+      <li class="rm-news-item"><article class="article-card" data-type="${esc(article.type)}" data-topic="${esc(primaryTopic)}"${recencyAttr}>
         <div class="article-meta">
           <time class="article-date" datetime="${esc(article.date)}">${formatDate(article.date)}</time>
           <span class="article-type" data-type="${esc(article.type)}">${typeIcon(article.type)} ${localizeType(article.type)}</span>
@@ -22973,7 +22942,7 @@
         <div class="article-tags">
           ${article.tags.filter(Boolean).map(tag => `<span class="tag">${esc(tag)}</span>`).join('')}
         </div>
-      </article>
+      </article></li>
     `;
     }
 
@@ -23063,26 +23032,36 @@
       updateFilterChrome();
     }
 
-    // Show/hide the "Clear filters" button + active-count badge based on
-    // whether any filter is set away from its default. Keeps the filter
-    // bar honest: empty state shows zero affordances, active state shows
-    // exactly how many filters are biting.
+    // The kinds ticked in the kind filter (U4). None ticked means every kind.
+    function kindBoxes() {
+      return Array.from(document.querySelectorAll('input[name="kind"]'));
+    }
+
+    function selectedKinds() {
+      return kindBoxes().filter(function (box) { return box.checked; }).map(function (box) { return box.value; });
+    }
+
+    // Each kind's count, for the articles in the interface language.
+    function updateKindCounts() {
+      kindBoxes().forEach(function (box) {
+        var n = articles.filter(function (a) { return a.type === box.value; }).length;
+        var el = document.querySelector('[data-rm-kind-count="' + box.value + '"]');
+        if (el) el.textContent = '(' + n.toLocaleString(LOCALE_CODE) + ')';
+      });
+    }
+
+    // The active-count badge shows how many filters are set away from
+    // their defaults.
     function updateFilterChrome() {
-      const typeFilter = document.getElementById('filter-type').value;
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchInput = document.getElementById('search-input').value.trim();
 
-      let activeCount = 0;
-      if (typeFilter !== 'all') activeCount++;
+      let activeCount = selectedKinds().length;
       if (topicFilter !== 'all') activeCount++;
       if (sortFilter !== 'date-desc') activeCount++;
       if (searchInput) activeCount++;
 
-      const clearBtn = document.getElementById('clear-filters-btn');
-      if (clearBtn) {
-        clearBtn.hidden = activeCount === 0;
-      }
       const countBadge = document.getElementById('filter-active-count');
       if (countBadge) {
         countBadge.textContent = activeCount > 0 ? '(' + activeCount + ')' : '';
@@ -23090,12 +23069,12 @@
       }
     }
 
+    // "Clear search" in the no-match state resets every filter (AC3.1.3).
     function clearAllFilters() {
-      const typeEl = document.getElementById('filter-type');
       const topicEl = document.getElementById('filter-topic');
       const sortEl = document.getElementById('filter-sort');
       const searchEl = document.getElementById('search-input');
-      if (typeEl) typeEl.value = 'all';
+      kindBoxes().forEach(function (box) { box.checked = false; });
       if (topicEl) topicEl.value = 'all';
       if (sortEl) sortEl.value = 'date-desc';
       if (searchEl) searchEl.value = '';
@@ -23116,14 +23095,14 @@
     }
 
     function updateURL() {
-      const typeFilter = document.getElementById('filter-type').value;
+      const kinds = selectedKinds();
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchInput = document.getElementById('search-input').value.trim();
       const params = new URLSearchParams();
       const keepLang = new URLSearchParams(window.location.search).get('lang');
       if (keepLang) params.set('lang', keepLang);
-      if (typeFilter !== 'all') params.set('type', typeFilter);
+      if (kinds.length > 0) params.set('type', kinds.join(','));
       if (topicFilter !== 'all') params.set('topic', topicFilter);
       if (sortFilter !== 'date-desc') params.set('sort', sortFilter);
       if (searchInput) params.set('q', searchInput);
@@ -23148,15 +23127,15 @@
     }
 
     function filterArticles() {
-      const typeFilter = document.getElementById('filter-type').value;
+      const kinds = selectedKinds();
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
 
       let filtered = [...articles];
 
-      if (typeFilter !== 'all') {
-        filtered = filtered.filter(article => article.type === typeFilter);
+      if (kinds.length > 0) {
+        filtered = filtered.filter(article => kinds.indexOf(article.type) !== -1);
       }
 
       if (topicFilter !== 'all') {
@@ -23201,7 +23180,10 @@
         }
       }
 
-      if (params.has('type')) safeSetSelect('filter-type', params.get('type'));
+      if (params.has('type')) {
+        const wanted = String(params.get('type')).split(',');
+        kindBoxes().forEach(function (box) { box.checked = wanted.indexOf(box.value) !== -1; });
+      }
       if (params.has('topic')) safeSetSelect('filter-topic', params.get('topic'));
       if (params.has('sort')) safeSetSelect('filter-sort', params.get('sort'));
       const searchInput = document.getElementById('search-input');
@@ -23215,7 +23197,7 @@
       }
     }
 
-    document.getElementById('filter-type').addEventListener('change', filterArticles);
+    document.getElementById('filter-kinds').addEventListener('change', filterArticles);
     document.getElementById('filter-topic').addEventListener('change', filterArticles);
     document.getElementById('filter-sort').addEventListener('change', filterArticles);
     document.getElementById('load-more-btn').addEventListener('click', loadMore);
@@ -23229,6 +23211,7 @@
     });
 
     readURLParams();
+    updateKindCounts();
     filterArticles();
   </script>
 
@@ -23474,140 +23457,27 @@
   </section>
   <!-- app-version: v1.0.102 -->
     </main>
-    <footer class="rm-site-footer" role="contentinfo">
-      <div class="rm-site-footer-inner">
-        <section class="rm-footer-col rm-footer-brand" aria-labelledby="rm-ft-about">
-          <h2 id="rm-ft-about" class="rm-footer-heading">Riksdagsmonitor</h2>
-          <p>Swedish Election 2026 live intelligence platform: Real-time monitoring, coalition predictions, comprehensive parliamentary analysis.</p>
-          <p>Swedish cybersecurity consultancy specializing in political transparency and open-source intelligence.</p>
-          <p class="rm-footer-attribution">
-            Powered by
-            <a href="https://github.com/Hack23/cia" target="_blank" rel="noopener noreferrer">CIA Platform</a>
-            · Built by
-            <a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23 AB</a>
-          </p>
-          <p class="rm-footer-updated"><small>Last updated: <time datetime="2026-12-04T10:48:12.085Z">2026-12-04 10:48 UTC</time></small></p>
-        </section>
-        <section class="rm-footer-col rm-footer-navigate" aria-labelledby="rm-ft-nav">
-          <h2 id="rm-ft-nav" class="rm-footer-heading">Quick Links</h2>
-          <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../news/index.html">News</a></li>
-            <li><a href="../dashboard/index.html">Dashboard</a></li>
-            <li><a href="../politician-dashboard.html"><span aria-hidden="true">👤</span> Politicians</a></li>
-            <li><a href="../political-intelligence.html"><span aria-hidden="true">🧠</span> Political Intelligence</a></li>
-            <li><a href="../sitemap.html"><span aria-hidden="true">🗺️</span> Sitemap</a></li>
-            <li><a href="https://riksdagsmonitor.com/docs/api/index.html"><span aria-hidden="true">📚</span> API Documentation (TypeDoc)</a></li>
-            <li><a href="https://github.com/Hack23/cia" target="_blank" rel="noopener noreferrer">CIA Platform</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-            <li><a href="https://www.riksdagen.se" target="_blank" rel="noopener noreferrer">Sveriges Riksdag</a></li>
-            <li><a href="/rss.xml" type="application/rss+xml" rel="alternate"><span aria-hidden="true">📡</span> RSS feed</a></li>
+    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Site information" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">About</a></li>
+            <li><a href="../open-data/index.html" data-i18n="frame.footer.openData">Open data</a></li>
+            <li><a href="../privacy.html" data-i18n="frame.footer.privacy">Privacy</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Accessibility</a></li>
+            <li><a href="../sitemap.html" data-i18n="frame.footer.sitemap">Site map</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Source code</a></li>
           </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-trust" aria-labelledby="rm-ft-trust">
-          <h2 id="rm-ft-trust" class="rm-footer-heading">Built by Hack23 AB</h2>
-          <ul>
-            <li><a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23.com</a></li>
-            <li><a href="https://www.hack23.com/riksdagsmonitor.html" target="_blank" rel="noopener noreferrer">Hack23 · Riksdagsmonitor</a></li>
-            <li><a href="https://www.hack23.com/riksdagsmonitor-features.html" target="_blank" rel="noopener noreferrer">Hack23 · Features</a></li>
-            <li><a href="https://github.com/sponsors/Hack23" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span> Sponsor Hack23</a></li>
-            <li><a href="https://www.linkedin.com/company/hack23/" target="_blank" rel="noopener noreferrer">Company LinkedIn</a></li>
-            <li><a href="https://www.euparliamentmonitor.com" target="_blank" rel="noopener noreferrer">EU Parliament Monitor</a></li>
-            <li><a href="https://www.hack23.com/blog.html" target="_blank" rel="noopener noreferrer">Hack23 Blog</a></li>
-            <li><a href="https://github.com/Hack23" target="_blank" rel="noopener noreferrer">Hack23 GitHub Org</a></li>
-            <li><a href="mailto:info@hack23.com">Contact Us</a></li>
-          </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-isms" aria-labelledby="rm-ft-isms">
-          <h2 id="rm-ft-isms" class="rm-footer-heading"><span aria-hidden="true">🛡️</span> Hack23 ISMS</h2>
-          <p class="rm-footer-isms-tagline">Public ISMS aligned with ISO 27001:2022, NIST CSF 2.0, CIS Controls v8.1, EU CRA &amp; NIS2.</p>
-          <ul>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer">Public ISMS repository</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Information_Security_Policy.md" target="_blank" rel="noopener noreferrer">Information Security Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Privacy_Policy.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer">Secure Development Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/AI_Policy.md" target="_blank" rel="noopener noreferrer">AI Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Threat_Modeling.md" target="_blank" rel="noopener noreferrer">Threat Modeling</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Vulnerability_Management.md" target="_blank" rel="noopener noreferrer">Vulnerability Management</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Incident_Response_Plan.md" target="_blank" rel="noopener noreferrer">Incident Response Plan</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Access_Control_Policy.md" target="_blank" rel="noopener noreferrer">Access Control Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Cryptography_Policy.md" target="_blank" rel="noopener noreferrer">Cryptography Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Open_Source_Policy.md" target="_blank" rel="noopener noreferrer">Open Source Policy</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Change_Management.md" target="_blank" rel="noopener noreferrer">Change Management</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md" target="_blank" rel="noopener noreferrer">Classification</a></li>
-            <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Security_Metrics.md" target="_blank" rel="noopener noreferrer">Security Metrics</a></li>
-          </ul>
-        </section>
-        <section class="rm-footer-col rm-footer-trust" aria-labelledby="rm-ft-compliance">
-          <h2 id="rm-ft-compliance" class="rm-footer-heading"><span aria-hidden="true">🔐</span> Transparency &amp; compliance</h2>
-          <ul>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security Policy</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CRA-ASSESSMENT.md" target="_blank" rel="noopener noreferrer">EU CRA assessment</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">Threat model</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/TRANSLATION_GUIDE.md" target="_blank" rel="noopener noreferrer">Translation guide</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Code of Conduct</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Changelog</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License (Apache-2.0)</a></li>
-            <li><a href="https://github.com/Hack23/riksdagsmonitor/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a GitHub issue</a></li>
-          </ul>
-        </section>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</p>
       </div>
-      <nav class="rm-footer-trust-badges" aria-label="Open trust, quality and security badges">
-        <a href="https://www.npmjs.com/package/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor on npmjs">
-          <img src="https://img.shields.io/npm/v/riksdagsmonitor.svg?logo=npm&label=npm" alt="Riksdagsmonitor on npmjs" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://scorecard.dev/viewer/?uri=github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Scorecard">
-          <img src="https://api.securityscorecards.dev/projects/github.com/Hack23/riksdagsmonitor/badge" alt="OpenSSF Scorecard" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://www.bestpractices.dev/projects/12069" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Best Practices">
-          <img src="https://www.bestpractices.dev/projects/12069/badge" alt="OpenSSF Best Practices" width="124" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml" target="_blank" rel="noopener noreferrer" aria-label="CodeQL workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml/badge.svg" alt="CodeQL workflow status" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml" target="_blank" rel="noopener noreferrer" aria-label="Quality checks workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml/badge.svg" alt="Quality checks workflow status" width="160" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml" target="_blank" rel="noopener noreferrer" aria-label="Dependency review workflow status">
-          <img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml/badge.svg" alt="Dependency review workflow status" width="170" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/riksdagsmonitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-label="Apache-2.0 License">
-          <img src="https://img.shields.io/github/license/Hack23/riksdagsmonitor" alt="Apache-2.0 License" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer" aria-label="Hack23 ISMS-PUBLIC">
-          <img src="https://img.shields.io/badge/Hack23-ISMS-blue?logo=shield" alt="Hack23 ISMS-PUBLIC" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="ISO 27001:2022 alignment">
-          <img src="https://img.shields.io/badge/ISO-27001:2022-purple" alt="ISO 27001:2022 alignment" width="110" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 alignment">
-          <img src="https://img.shields.io/badge/NIST-CSF_2.0-orange" alt="NIST CSF 2.0 alignment" width="100" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="CIS Controls v8.1 alignment">
-          <img src="https://img.shields.io/badge/CIS-Controls_v8.1-red" alt="CIS Controls v8.1 alignment" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-        <a href="https://riksdagsmonitor.com" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor.com website status">
-          <img src="https://img.shields.io/website?url=https%3A%2F%2Friksdagsmonitor.com" alt="Riksdagsmonitor.com website status" width="120" height="20" loading="lazy" decoding="async">
-        </a>
-      </nav>
-      <nav class="rm-footer-langs" aria-label="Switch language">
-        <span class="rm-footer-langs-label" aria-hidden="true">🌐</span>
-          <a href="../index.html?lang=sv" lang="sv" title="Svenska"><span aria-hidden="true">🇸🇪</span> <span class="rm-lang-code">SV</span></a>
-      </nav>
-      <p class="rm-footer-legal">
-        © 2026 Hack23 AB · Apache-2.0 · Public political data only — GDPR Art. 9(2)(e,g). No cookies, no tracking, no advertising.
-      </p>
     </footer>
-    <!-- Mermaid + back-to-top + theme toggle bootstrap.
+    <!-- Mermaid + back-to-top bootstrap.
          The src strings below are imperatively assembled at runtime so that
          Vite's HTML/script-tag transformer does NOT try to bundle, hash and
-         re-emit the underlying modules under `/assets/…` (which previously
-         caused 404s like `/assets/mermaid.esm.min-XXXX.mjs` whenever the
-         pinned `mermaid` devDependency was upgraded between deploys).
-         The unhashed runtime files live under `/js/lib/` and `/js/` and are
-         deployed verbatim to S3 by the "Copy JS libraries to build output"
-         step in `.github/workflows/deploy-s3.yml`. -->
+         re-emit the underlying modules under `/assets/…`. The unhashed
+         runtime files live under `/js/lib/` and `/js/` and are deployed
+         verbatim to S3 by `.github/workflows/deploy-s3.yml`. -->
     <script>
       (function () {
         function inject(src, isModule) {
@@ -23619,7 +23489,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

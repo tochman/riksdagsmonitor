@@ -59,7 +59,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor Open data">
-    <meta property="og:updated_time" content="2026-12-05T19:45:18.252Z">
+    <meta property="og:updated_time" content="2026-12-07T08:58:18.873Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -78,8 +78,8 @@
 
 
     <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
-         scripts/shared/theme-init.ts): saved choice, else light. -->
-    <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t='light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+         scripts/shared/theme-init.ts): saved choice, else the computer's setting. -->
+    <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
     <!-- Translation layer + language picker (src/browser/i18n). -->
     <script type="module" src="/src/browser/i18n-entry.ts"></script>
 
@@ -714,6 +714,11 @@
             <td><a href="../cia-data/seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv" download data-i18n="openData.download">Download</a></td>
           </tr>
           <tr>
+            <th scope="row" lang="en">Attendance-members<br><code class="rm-ltr" dir="ltr">summaries/attendance-members.csv</code></th>
+            <td class="rm-ltr" dir="ltr">13.9 kB</td>
+            <td><a href="../cia-data/summaries/attendance-members.csv" download data-i18n="openData.download">Download</a></td>
+          </tr>
+          <tr>
             <th scope="row" lang="en">Attendance<br><code class="rm-ltr" dir="ltr">summaries/attendance.csv</code></th>
             <td class="rm-ltr" dir="ltr">5.3 kB</td>
             <td><a href="../cia-data/summaries/attendance.csv" download data-i18n="openData.download">Download</a></td>
@@ -722,6 +727,11 @@
             <th scope="row" lang="en">Close-votes<br><code class="rm-ltr" dir="ltr">summaries/close-votes.csv</code></th>
             <td class="rm-ltr" dir="ltr">37.2 kB</td>
             <td><a href="../cia-data/summaries/close-votes.csv" download data-i18n="openData.download">Download</a></td>
+          </tr>
+          <tr>
+            <th scope="row" lang="en">Committee-workload<br><code class="rm-ltr" dir="ltr">summaries/committee-workload.csv</code></th>
+            <td class="rm-ltr" dir="ltr">6.5 kB</td>
+            <td><a href="../cia-data/summaries/committee-workload.csv" download data-i18n="openData.download">Download</a></td>
           </tr>
           <tr>
             <th scope="row" lang="en">Government-alignment<br><code class="rm-ltr" dir="ltr">summaries/government-alignment.csv</code></th>

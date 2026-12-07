@@ -90,7 +90,7 @@
  <link rel="stylesheet" href="../styles.css">
 
  <!-- Anti-flash: apply saved theme before first paint -->
- <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+ <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 
  <!-- Schema.org structured data -->
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Riksdagen smalnar av 1766 års tryckfrihetsförordning samtidigt som Stenergard ansluter till Ukrainatribunalen","description":"På en och samma dag som komprimerar två århundraden av svensk grundlagstradition till ett levande politiskt vägval godkände riksdagens Konstitutionsutskott (KU) första behandling av två…","image":"https://riksdagsmonitor.com/images/og-image-news.webp","datePublished":"2026-04-17T14:34:00+00:00","dateModified":"2026-04-18T07:20:00+00:00","author":{"@type":"Person","name":"James Pether Sörling"},"publisher":{"@type":"Organization","name":"Riksdagsmonitor","logo":{"@type":"ImageObject","url":"https://riksdagsmonitor.com/images/riksdagsmonitor-logo.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://riksdagsmonitor.com/news/2026-04-17-breaking-1434-sv.html"},"inLanguage":"sv","about":[{"@type":"Thing","name":"Grundlag"},{"@type":"Thing","name":"Tryckfrihetsförordningen"},{"@type":"Thing","name":"Pressfrihet"},{"@type":"Thing","name":"Specialtribunal för aggressionsbrottet mot Ukraina"},{"@type":"Thing","name":"Internationell skadeståndskommission för Ukraina"},{"@type":"Thing","name":"Bostadspolitik"}]}</script>
@@ -503,7 +503,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>
