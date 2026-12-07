@@ -1174,5 +1174,23 @@
       "deleteFailed": "Your account was not deleted. Please try again later.",
       "home": "Go to the homepage"
     }
+  },
+  "dashboardGate": {
+    "checking": "Checking your subscription…",
+    "title": "For subscribers",
+    "sentence": "This dashboard is for subscribers. Sign in if you already subscribe, or see what a subscription includes.",
+    "subscribe": "Subscribe",
+    "signIn": "Sign in",
+    "whatYouGet": "What you get with this dashboard",
+    "freeLead": "Free dashboards stay open to everyone:",
+    "freeNames": {
+      "attendance": "Attendance",
+      "closeVotes": "Close votes",
+      "governmentAlignment": "Government alignment",
+      "committeeWorkload": "Committee workload"
+    },
+    "ended": "Your subscription has ended. Renew it to open this dashboard again.",
+    "renew": "Renew your subscription",
+    "unavailable": "We can't check your subscription right now, so this dashboard can't open. Please try again later."
   }
 }

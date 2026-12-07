@@ -104,17 +104,17 @@ Layers that do not apply to U6: data model and API (the server and `GET /api/sub
 
 ## Steps
 
-- [ ] **Step 1. Structure.** Create the three module files with their `@module` headers and exported types only: `DashboardTier`, `DashboardAccess` and `DASHBOARD_ACCESS` in `src/browser/dashboards/access-policy.ts`; `AccessResult` (`subscribed`, `no-subscription`, `ended`, `signed-out`, `unavailable`) in `src/browser/members/access.ts`; `GateState` in `src/browser/dashboards/gate.ts`. Find the existing sign-out handler and note it in `code-summary.md`. Add the fixture page `tests/fixtures/public-pages/gate/subscriber-dashboard.html` (name, summary, "what you get", a gate mount point and a dashboard container) and `free-dashboard.html`.
-- [ ] **Step 2. Runner.** Verify that `npx vitest run tests/members/gate.test.ts tests/cia-csv-contracts.test.ts tests/billing/account.test.ts` runs green today, and record the unit-scoped command in `unit-test-instructions.md`.
-- [ ] **Step 3. Business logic, Red: access list and parity (ADR-002).** New `tests/public-pages/dashboard-access-policy.test.ts`, 6 tests:
+- [x] **Step 1. Structure.** Create the three module files with their `@module` headers and exported types only: `DashboardTier`, `DashboardAccess` and `DASHBOARD_ACCESS` in `src/browser/dashboards/access-policy.ts`; `AccessResult` (`subscribed`, `no-subscription`, `ended`, `signed-out`, `unavailable`) in `src/browser/members/access.ts`; `GateState` in `src/browser/dashboards/gate.ts`. Find the existing sign-out handler and note it in `code-summary.md`. Add the fixture page `tests/fixtures/public-pages/gate/subscriber-dashboard.html` (name, summary, "what you get", a gate mount point and a dashboard container) and `free-dashboard.html`.
+- [x] **Step 2. Runner.** Verify that `npx vitest run tests/members/gate.test.ts tests/cia-csv-contracts.test.ts tests/billing/account.test.ts` runs green today, and record the unit-scoped command in `unit-test-instructions.md`.
+- [x] **Step 3. Business logic, Red: access list and parity (ADR-002).** New `tests/public-pages/dashboard-access-policy.test.ts`, 6 tests:
   - the list has exactly 14 dashboards: 4 free (attendance, close-votes, government-alignment, committee-workload) and 10 for subscribers (parties, coalitions, committees, ministers, politician, election-cycle, pre-election, seasonal-patterns, anomaly-detection, risk)
   - `tierOf(slug)` returns the tier, and throws naming the slug for an unknown one
   - parity: every dashboard slug in `csv-contracts.ts` exists in the list, except the slugs in the module's named `NON_DASHBOARD_CONTRACT_SLUGS` (`cia-hub`)
   - every slug in the list matches a `LAZY_DASHBOARDS` dashboard in `src/browser/main.ts`
   - the list names no data file and no CSV path
   - the list is frozen, so code cannot change a tier at runtime
-- [ ] **Step 4. Business logic, Green: access list.** Implement `src/browser/dashboards/access-policy.ts`.
-- [ ] **Step 5. Data access, Red: `accessFromStatus` and the cache (ADR-002).** New `tests/public-pages/members-access.test.ts`, 8 tests with a stubbed `BillingFetch` and fake timers:
+- [x] **Step 4. Business logic, Green: access list.** Implement `src/browser/dashboards/access-policy.ts`.
+- [x] **Step 5. Data access, Red: `accessFromStatus` and the cache (ADR-002).** New `tests/public-pages/members-access.test.ts`, 8 tests with a stubbed `BillingFetch` and fake timers:
   - `active` and `trialing` map to `subscribed`
   - signed in with status `null` maps to `no-subscription`
   - signed in with any other status (`past_due` after the period, `canceled`, `unpaid`) maps to `ended`
@@ -123,9 +123,9 @@ Layers that do not apply to U6: data model and API (the server and `GET /api/sub
   - after 5 minutes the cache is ignored and the status is fetched again
   - the cached value holds only the result and a timestamp, never a token or e-mail; a malformed cached value is discarded
   - `unavailable` is never cached, and signing out in this tab clears the key
-- [ ] **Step 6. Data access, Green: `accessFromStatus` and the cache.** Implement `src/browser/members/access.ts` on top of `fetchStatus`. Add the one-line cache clearing to the existing sign-out handler found in Step 1. Errors surface as `unavailable`, never silently as `signed-out`.
-- [ ] **Step 7. Data access, Refactor.** Re-run Steps 3–6 tests.
-- [ ] **Step 8. Business logic, Red: gate states and notices (US1.8, interaction spec).** New `tests/public-pages/dashboard-gate.test.ts`, 8 tests on the fixture pages with happy-dom and an injected access function:
+- [x] **Step 6. Data access, Green: `accessFromStatus` and the cache.** Implement `src/browser/members/access.ts` on top of `fetchStatus`. The browser has no sign-out handler (Step 1 found sign-out only on the server), so, as the person decided on 2026-12-07, call `clearAccessCache()` from the frame's session check (`initSessionState` in `src/browser/frame/session-state.ts`) whenever it finds the visitor signed out, with a test for it. Errors surface as `unavailable`, never silently as `signed-out`.
+- [x] **Step 7. Data access, Refactor.** Re-run Steps 3–6 tests.
+- [x] **Step 8. Business logic, Red: gate states and notices (US1.8, interaction spec).** New `tests/public-pages/dashboard-gate.test.ts`, 8 tests on the fixture pages with happy-dom and an injected access function:
   - while checking, a `role="status"` line says "Checking your subscription…" and the dashboard container stays empty and hidden
   - `subscribed` mounts the dashboard (the injected mount function is called once) and removes the notice
   - `signed-out` and `no-subscription` show the "For subscribers" info notice with Subscribe (primary) and Sign in, then the links to the 4 free dashboards; Sign in goes to `signInHref` with this dashboard as the return path
@@ -134,14 +134,14 @@ Layers that do not apply to U6: data model and API (the server and `GET /api/sub
   - on a free dashboard the gate does nothing and the access function is never called
   - the page's name, summary and "what you get" are in the HTML before the gate runs (ADR-006)
   - after returning from sign-in, focus moves to the dashboard heading once it mounts
-- [ ] **Step 9. Business logic, Red: gate texts (NFR3).** New `tests/public-pages/dashboard-gate-texts.test.ts`, 4 tests:
+- [x] **Step 9. Business logic, Red: gate texts (NFR3).** New `tests/public-pages/dashboard-gate-texts.test.ts`, 4 tests:
   - every `dashboardGate.*` key exists and is non-empty in all 14 locale files
   - the English texts match the board's wording
   - no gate text claims exclusive, private or subscriber-only data (ADR-002): a check for the words "exclusive", "private data" and "only subscribers can see the data" in English and Swedish
   - Arabic and Hebrew texts are present, and the notice sets `dir` from the interface language
-- [ ] **Step 10. Business logic, Green: gate and texts.** Implement `src/browser/dashboards/gate.ts` (`initDashboardGate(root, { access, mount })`), reusing `showNotice`/`hideNotice` and `signInHref`. Add the `dashboardGate.*` texts (checking, the "For subscribers" title and sentence, Subscribe, Sign in, what you get, free dashboards, ended, renew, unavailable) to the 14 locale files, AI-drafted. Add `data-testid` to the Subscribe, Sign in, Renew and free-dashboard links. Style the gate notice with the existing notice rules plus a small `.rm-gate*` block in `styles/foundation/pages.css`, tokens only.
-- [ ] **Step 11. Business logic, Refactor.** Remove duplication between the gate and the members' area notices only where it needs no change to `src/browser/members/gate.ts`. Re-run Steps 3–10 tests.
-- [ ] **Step 12. Frontend behaviour, Red then Green: fixture-page integration.** New `tests/public-pages/dashboard-gate-page.test.ts`, 5 tests, loading the fixture page into happy-dom with a stubbed `BillingFetch` (not an injected access function), so the whole path runs: `fetchStatus` → `accessFromStatus` → cache → gate:
+- [x] **Step 10. Business logic, Green: gate and texts.** Implement `src/browser/dashboards/gate.ts` (`initDashboardGate(root, { access, mount })`), reusing `showNotice`/`hideNotice` and `signInHref`. Add the `dashboardGate.*` texts (checking, the "For subscribers" title and sentence, Subscribe, Sign in, what you get, free dashboards, ended, renew, unavailable) to the 14 locale files, AI-drafted. Add `data-testid` to the Subscribe, Sign in, Renew and free-dashboard links. Style the gate notice with the existing notice rules plus a small `.rm-gate*` block in `styles/foundation/pages.css`, tokens only.
+- [x] **Step 11. Business logic, Refactor.** Remove duplication between the gate and the members' area notices only where it needs no change to `src/browser/members/gate.ts`. Re-run Steps 3–10 tests.
+- [x] **Step 12. Frontend behaviour, Red then Green: fixture-page integration.** New `tests/public-pages/dashboard-gate-page.test.ts`, 5 tests, loading the fixture page into happy-dom with a stubbed `BillingFetch` (not an injected access function), so the whole path runs: `fetchStatus` → `accessFromStatus` → cache → gate:
   - an active subscriber sees the mounted dashboard
   - a signed-out visitor sees the "For subscribers" notice
   - a second gated page within 5 minutes makes no second request
@@ -149,8 +149,8 @@ Layers that do not apply to U6: data model and API (the server and `GET /api/sub
   - a free fixture page makes no request at all
 
   Record the failing run, then fix only what it finds in U6's modules. The rendered checks at 360 and 1600 px in both themes come with U5, which puts the gate on the real pages, and with U9's conformance suite (gate states at 360 and 1600 px).
-- [ ] **Step 13. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the new texts, `npx tsc --noEmit -p tsconfig.browser.json` is clean, and `npx vite build` succeeds. The new modules are not yet imported by any page, so Knip may list them as unused until U5 wires them; record that in `code-summary.md`.
-- [ ] **Step 14. Documentation and traceability.** `@module` headers on the three new modules saying it is a product gate, not data protection. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 13. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the new texts, `npx tsc --noEmit -p tsconfig.browser.json` is clean, and `npx vite build` succeeds. The new modules are not yet imported by any page, so Knip may list them as unused until U5 wires them; record that in `code-summary.md`.
+- [x] **Step 14. Documentation and traceability.** `@module` headers on the three new modules saying it is a product gate, not data protection. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story to step map
 
@@ -165,7 +165,7 @@ Layers that do not apply to U6: data model and API (the server and `GET /api/sub
 ## Files this unit changes
 
 - **Changed:**
-  - the existing sign-out handler (one line to clear the access cache), found in Step 1
+  - `src/browser/frame/session-state.ts` (one call to clear the access cache when the session check finds the visitor signed out)
   - `src/browser/i18n/locales/*.json` (14 files, new `dashboardGate.*` keys only)
   - `styles/foundation/pages.css` (a new `.rm-gate*` block only)
 - **New:**

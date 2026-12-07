@@ -9,10 +9,12 @@ How to run U6's tests. Standard strategy: 5–8 tests per component, plus a fixt
 ## Unit-scoped command (run on every Red, Green and Refactor step)
 
 ```bash
-npx vitest run tests/public-pages/dashboard-access-policy.test.ts tests/public-pages/members-access.test.ts tests/public-pages/dashboard-gate.test.ts tests/public-pages/dashboard-gate-texts.test.ts tests/public-pages/dashboard-gate-page.test.ts tests/members/gate.test.ts tests/cia-csv-contracts.test.ts tests/billing/account.test.ts
+npx vitest run tests/public-pages/dashboard-access-policy.test.ts tests/public-pages/members-access.test.ts tests/public-pages/dashboard-gate.test.ts tests/public-pages/dashboard-gate-texts.test.ts tests/public-pages/dashboard-gate-page.test.ts tests/design-foundation/session-state.test.ts tests/members/gate.test.ts tests/cia-csv-contracts.test.ts tests/billing/account.test.ts
 ```
 
-Before a step creates its test file, run the same command without the files that do not exist yet. `tests/members/gate.test.ts`, `tests/cia-csv-contracts.test.ts` and `tests/billing/account.test.ts` are regression checks: U6 must not change their results.
+Before a step creates its test file, run the same command without the files that do not exist yet. `tests/members/gate.test.ts`, `tests/cia-csv-contracts.test.ts` and `tests/billing/account.test.ts` are regression checks: U6 must not change their results. `tests/design-foundation/session-state.test.ts` keeps its existing frame tests and gains 2 for clearing the access cache when the frame's session check finds the visitor signed out (Step 6, decided 2026-12-07).
+
+`tests/setup.ts` replaces `sessionStorage` with a no-op mock for every test, so the tests that need the cache put in an in-memory `Storage` with `vi.stubGlobal('sessionStorage', …)` and `vi.unstubAllGlobals()` after each test.
 
 ## Tests by component
 

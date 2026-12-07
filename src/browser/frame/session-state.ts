@@ -12,6 +12,11 @@
  * warning. The email in the reply is never read, written to the page or
  * stored.
  *
+ * A plain signed-out reply also clears the dashboard gate's cached access
+ * result (`clearAccessCache`, US-0405 U6, ADR-002): the browser has no
+ * sign-out handler of its own, so this is where a sign-out is first seen.
+ * A failed check keeps the cache.
+ *
  * Labels come from i18next when the page is translated in the browser, and
  * otherwise from the `data-rm-*-label` attributes the header builder writes
  * in the page's own language.
@@ -20,6 +25,7 @@
  * @license Apache-2.0
  */
 
+import { clearAccessCache } from '../members/access.js';
 import { MEMBERS_MENU_ITEM, sectionForPath } from './current-section.js';
 
 /** The session endpoint served by `supabase/functions/session`. */
@@ -132,6 +138,7 @@ export async function initSessionState(options: SessionOptions = {}): Promise<bo
   try {
     const signedIn = await fetchSignedIn(fetchFn, options.timeoutMs ?? SESSION_TIMEOUT_MS);
     if (signedIn) applySignedIn(doc, options.translate);
+    else clearAccessCache();
     return signedIn;
   } catch (err) {
     const reason = err instanceof Error ? err.message : String(err);

@@ -1174,5 +1174,23 @@
       "deleteFailed": "Ihr Konto wurde nicht gelöscht. Bitte versuchen Sie es später erneut.",
       "home": "Zur Startseite"
     }
+  },
+  "dashboardGate": {
+    "checking": "Ihr Abonnement wird geprüft…",
+    "title": "Für Abonnenten",
+    "sentence": "Diese Übersicht ist für Abonnenten. Melden Sie sich an, wenn Sie bereits abonniert haben, oder sehen Sie, was ein Abonnement umfasst.",
+    "subscribe": "Abonnieren",
+    "signIn": "Anmelden",
+    "whatYouGet": "Das bietet Ihnen diese Übersicht",
+    "freeLead": "Die kostenlosen Übersichten bleiben für alle offen:",
+    "freeNames": {
+      "attendance": "Anwesenheit",
+      "closeVotes": "Knappe Abstimmungen",
+      "governmentAlignment": "Stimmen mit der Regierung",
+      "committeeWorkload": "Arbeitslast der Ausschüsse"
+    },
+    "ended": "Ihr Abonnement ist beendet. Verlängern Sie es, um diese Übersicht wieder zu öffnen.",
+    "renew": "Abonnement verlängern",
+    "unavailable": "Wir können Ihr Abonnement gerade nicht prüfen, daher lässt sich diese Übersicht nicht öffnen. Bitte versuchen Sie es später erneut."
   }
 }

@@ -1174,5 +1174,23 @@
       "deleteFailed": "Din konto blev ikke slettet. Prøv igen senere.",
       "home": "Gå til forsiden"
     }
+  },
+  "dashboardGate": {
+    "checking": "Tjekker dit abonnement…",
+    "title": "For abonnenter",
+    "sentence": "Denne oversigt er for abonnenter. Log ind, hvis du allerede abonnerer, eller se, hvad et abonnement giver dig.",
+    "subscribe": "Abonnér",
+    "signIn": "Log ind",
+    "whatYouGet": "Det får du med denne oversigt",
+    "freeLead": "De gratis oversigter er åbne for alle:",
+    "freeNames": {
+      "attendance": "Fremmøde",
+      "closeVotes": "Tætte afstemninger",
+      "governmentAlignment": "Stemmer med regeringen",
+      "committeeWorkload": "Udvalgenes arbejdsbyrde"
+    },
+    "ended": "Dit abonnement er ophørt. Forny det for at åbne denne oversigt igen.",
+    "renew": "Forny dit abonnement",
+    "unavailable": "Vi kan ikke tjekke dit abonnement lige nu, så oversigten kan ikke åbnes. Prøv igen senere."
   }
 }

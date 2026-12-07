@@ -1416,3 +1416,79 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   outline: var(--rm-focus-width) solid var(--rm-color-focus);
   outline-offset: 2px;
 }
+
+/* ---------- Subscriber gate on a dashboard (US-0405 U6, A-Dashboard-Gated) ----------
+   The same notice as the members' area: accent rule on the band for info
+   (role="status"), error rule on the error ground for errors (role="alert").
+   Text stays --rm-color-ink in both, so it keeps the members' notice
+   contrast; the icon is decorative and the words carry the meaning. */
+
+/* `hidden` wins over the layout rules below. */
+.rm-gate [hidden] {
+  display: none;
+}
+
+.rm-gate-notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--rm-space-3);
+  max-inline-size: 40rem;
+  margin-block: var(--rm-space-5) 0;
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+.rm-gate-notice[data-rm-tone="error"] {
+  border-inline-start-color: var(--rm-color-error);
+  background: var(--rm-color-error-ground);
+}
+
+.rm-gate-notice > * {
+  grid-column: 2;
+}
+
+.rm-gate-notice > .rm-gate-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin-block-start: 0.2em;
+  color: var(--rm-color-accent);
+}
+
+.rm-gate-notice[data-rm-tone="error"] > .rm-gate-icon {
+  color: var(--rm-color-error);
+}
+
+.rm-gate-notice p {
+  margin: 0;
+}
+
+.rm-gate-notice p + p {
+  margin-block-start: var(--rm-space-2);
+}
+
+.rm-gate-notice-title {
+  font-weight: 600;
+}
+
+.rm-gate-notice .rm-button {
+  margin-block-start: var(--rm-space-2);
+}
+
+.rm-gate-status,
+.rm-gate-sign-in,
+.rm-gate-free {
+  max-inline-size: var(--rm-measure);
+  margin-block: var(--rm-space-4) 0;
+}
+
+.rm-gate-status,
+.rm-gate-free {
+  color: var(--rm-color-secondary);
+}
+
+.rm-gate [data-rm-gate-heading]:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: 2px;
+}

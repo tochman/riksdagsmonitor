@@ -132,3 +132,50 @@ describe('session state (AC8.3.2, AC8.9.2)', () => {
     expect(document.body.innerHTML).toBe('<main></main>');
   });
 });
+
+describe('session state clears the dashboard access cache (US-0405 U6, ADR-002)', () => {
+  const ACCESS_KEY = 'rm.access.v1';
+  const cached = JSON.stringify({ result: 'subscribed', at: Date.now() });
+  const quiet = { warn: () => undefined };
+
+  /** A real in-memory Storage; `tests/setup.ts` replaces `sessionStorage` with a no-op mock. */
+  function memoryStorage(): Storage {
+    const items = new Map<string, string>();
+    return {
+      get length() {
+        return items.size;
+      },
+      clear: () => items.clear(),
+      getItem: (key) => items.get(key) ?? null,
+      key: (index) => [...items.keys()][index] ?? null,
+      removeItem: (key) => {
+        items.delete(key);
+      },
+      setItem: (key, value) => {
+        items.set(key, String(value));
+      },
+    };
+  }
+
+  beforeEach(() => {
+    setup();
+    vi.stubGlobal('sessionStorage', memoryStorage());
+    sessionStorage.setItem(ACCESS_KEY, cached);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('signed out (signed out in this tab or elsewhere): removes the cached access result', async () => {
+    await initSessionState({ doc: document, fetchFn: async () => json({ signedIn: false }), logger: quiet });
+    expect(sessionStorage.getItem(ACCESS_KEY)).toBeNull();
+  });
+
+  it('signed in, or the check failed: keeps the cached access result', async () => {
+    await initSessionState({ doc: document, fetchFn: async () => json({ signedIn: true }), logger: quiet });
+    expect(sessionStorage.getItem(ACCESS_KEY)).toBe(cached);
+    await initSessionState({ doc: document, fetchFn: async () => { throw new TypeError('Failed to fetch'); }, logger: quiet });
+    expect(sessionStorage.getItem(ACCESS_KEY)).toBe(cached);
+  });
+});

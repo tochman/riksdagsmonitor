@@ -1174,5 +1174,23 @@
       "deleteFailed": "Tiliäsi ei poistettu. Yritä myöhemmin uudelleen.",
       "home": "Siirry etusivulle"
     }
+  },
+  "dashboardGate": {
+    "checking": "Tarkistetaan tilaustasi…",
+    "title": "Tilaajille",
+    "sentence": "Tämä näkymä on tilaajille. Kirjaudu sisään, jos olet jo tilaaja, tai katso, mitä tilaukseen kuuluu.",
+    "subscribe": "Tilaa",
+    "signIn": "Kirjaudu sisään",
+    "whatYouGet": "Mitä saat tästä näkymästä",
+    "freeLead": "Ilmaiset näkymät ovat kaikkien käytössä:",
+    "freeNames": {
+      "attendance": "Läsnäolo",
+      "closeVotes": "Tiukat äänestykset",
+      "governmentAlignment": "Äänet hallituksen kanssa",
+      "committeeWorkload": "Valiokuntien työmäärä"
+    },
+    "ended": "Tilauksesi on päättynyt. Uusi se avataksesi tämän näkymän uudelleen.",
+    "renew": "Uusi tilauksesi",
+    "unavailable": "Emme voi tarkistaa tilaustasi juuri nyt, joten näkymä ei aukea. Yritä myöhemmin uudelleen."
   }
 }

@@ -1174,5 +1174,23 @@
       "deleteFailed": "Kontoen din ble ikke slettet. Prøv igjen senere.",
       "home": "Gå til forsiden"
     }
+  },
+  "dashboardGate": {
+    "checking": "Sjekker abonnementet ditt…",
+    "title": "For abonnenter",
+    "sentence": "Denne oversikten er for abonnenter. Logg inn hvis du allerede abonnerer, eller se hva et abonnement gir deg.",
+    "subscribe": "Abonner",
+    "signIn": "Logg inn",
+    "whatYouGet": "Dette får du med oversikten",
+    "freeLead": "De gratis oversiktene er åpne for alle:",
+    "freeNames": {
+      "attendance": "Oppmøte",
+      "closeVotes": "Jevne voteringer",
+      "governmentAlignment": "Stemmer med regjeringen",
+      "committeeWorkload": "Komiteenes arbeidsmengde"
+    },
+    "ended": "Abonnementet ditt er avsluttet. Forny det for å åpne oversikten igjen.",
+    "renew": "Forny abonnementet",
+    "unavailable": "Vi kan ikke sjekke abonnementet ditt akkurat nå, så oversikten kan ikke åpnes. Prøv igjen senere."
   }
 }

@@ -1174,5 +1174,23 @@
       "deleteFailed": "你的账户未被删除。请稍后再试。",
       "home": "前往首页"
     }
+  },
+  "dashboardGate": {
+    "checking": "正在核实你的订阅…",
+    "title": "订阅者专享",
+    "sentence": "此仪表板面向订阅者。如果你已订阅，请登录；也可以看看订阅包含哪些内容。",
+    "subscribe": "订阅",
+    "signIn": "登录",
+    "whatYouGet": "此仪表板能为你提供什么",
+    "freeLead": "免费仪表板对所有人开放：",
+    "freeNames": {
+      "attendance": "出席",
+      "closeVotes": "接近的表决",
+      "governmentAlignment": "与政府一致的投票",
+      "committeeWorkload": "委员会工作量"
+    },
+    "ended": "你的订阅已结束。续订后即可再次打开此仪表板。",
+    "renew": "续订",
+    "unavailable": "目前无法核实你的订阅，因此无法打开此仪表板。请稍后再试。"
   }
 }

@@ -1174,5 +1174,23 @@
       "deleteFailed": "Je account is niet verwijderd. Probeer het later opnieuw.",
       "home": "Naar de startpagina"
     }
+  },
+  "dashboardGate": {
+    "checking": "Je abonnement wordt gecontroleerd…",
+    "title": "Voor abonnees",
+    "sentence": "Dit overzicht is voor abonnees. Meld je aan als je al een abonnement hebt, of bekijk wat een abonnement biedt.",
+    "subscribe": "Abonneren",
+    "signIn": "Aanmelden",
+    "whatYouGet": "Dit krijg je met dit overzicht",
+    "freeLead": "De gratis overzichten blijven voor iedereen open:",
+    "freeNames": {
+      "attendance": "Aanwezigheid",
+      "closeVotes": "Spannende stemmingen",
+      "governmentAlignment": "Stemmen met de regering",
+      "committeeWorkload": "Werklast van de commissies"
+    },
+    "ended": "Je abonnement is beëindigd. Verleng het om dit overzicht weer te openen.",
+    "renew": "Abonnement verlengen",
+    "unavailable": "We kunnen je abonnement nu niet controleren, dus dit overzicht kan niet openen. Probeer het later opnieuw."
   }
 }

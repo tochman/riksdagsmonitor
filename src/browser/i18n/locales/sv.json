@@ -1174,5 +1174,23 @@
       "deleteFailed": "Ditt konto togs inte bort. Försök igen senare.",
       "home": "Gå till startsidan"
     }
+  },
+  "dashboardGate": {
+    "checking": "Kontrollerar din prenumeration…",
+    "title": "För prenumeranter",
+    "sentence": "Den här översikten är för prenumeranter. Logga in om du redan prenumererar, eller se vad en prenumeration ger dig.",
+    "subscribe": "Prenumerera",
+    "signIn": "Logga in",
+    "whatYouGet": "Det här får du med översikten",
+    "freeLead": "De fria översikterna är öppna för alla:",
+    "freeNames": {
+      "attendance": "Närvaro",
+      "closeVotes": "Jämna omröstningar",
+      "governmentAlignment": "Röster med regeringen",
+      "committeeWorkload": "Utskottens arbetsbörda"
+    },
+    "ended": "Din prenumeration har upphört. Förnya den för att öppna översikten igen.",
+    "renew": "Förnya prenumerationen",
+    "unavailable": "Vi kan inte kontrollera din prenumeration just nu, så översikten går inte att öppna. Försök igen senare."
   }
 }

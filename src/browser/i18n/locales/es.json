@@ -1174,5 +1174,23 @@
       "deleteFailed": "Tu cuenta no se ha eliminado. Inténtalo de nuevo más tarde.",
       "home": "Ir a la página de inicio"
     }
+  },
+  "dashboardGate": {
+    "checking": "Comprobando tu suscripción…",
+    "title": "Para suscriptores",
+    "sentence": "Este panel es para suscriptores. Inicia sesión si ya estás suscrito o descubre qué incluye una suscripción.",
+    "subscribe": "Suscribirse",
+    "signIn": "Iniciar sesión",
+    "whatYouGet": "Lo que obtienes con este panel",
+    "freeLead": "Los paneles gratuitos siguen abiertos para todos:",
+    "freeNames": {
+      "attendance": "Asistencia",
+      "closeVotes": "Votaciones ajustadas",
+      "governmentAlignment": "Votos con el Gobierno",
+      "committeeWorkload": "Carga de trabajo de las comisiones"
+    },
+    "ended": "Tu suscripción ha terminado. Renuévala para volver a abrir este panel.",
+    "renew": "Renovar tu suscripción",
+    "unavailable": "No podemos comprobar tu suscripción ahora mismo, así que este panel no se puede abrir. Inténtalo de nuevo más tarde."
   }
 }

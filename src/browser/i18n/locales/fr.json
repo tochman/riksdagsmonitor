@@ -1174,5 +1174,23 @@
       "deleteFailed": "Votre compte n'a pas été supprimé. Veuillez réessayer plus tard.",
       "home": "Aller à la page d'accueil"
     }
+  },
+  "dashboardGate": {
+    "checking": "Vérification de votre abonnement…",
+    "title": "Pour les abonnés",
+    "sentence": "Ce tableau de bord est destiné aux abonnés. Connectez-vous si vous êtes déjà abonné, ou découvrez ce que comprend un abonnement.",
+    "subscribe": "S’abonner",
+    "signIn": "Se connecter",
+    "whatYouGet": "Ce que vous offre ce tableau de bord",
+    "freeLead": "Les tableaux de bord gratuits restent ouverts à tous :",
+    "freeNames": {
+      "attendance": "Présence",
+      "closeVotes": "Votes serrés",
+      "governmentAlignment": "Votes avec le gouvernement",
+      "committeeWorkload": "Charge de travail des commissions"
+    },
+    "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir ce tableau de bord.",
+    "renew": "Renouveler votre abonnement",
+    "unavailable": "Nous ne pouvons pas vérifier votre abonnement pour le moment, ce tableau de bord ne peut donc pas s'ouvrir. Veuillez réessayer plus tard."
   }
 }
