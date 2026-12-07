@@ -6,7 +6,8 @@
  * @description
  * Pure, stateless string builder for the `<body>…<header>…</header>` block
  * of the Direction A page frame (US1.1). In order: the skip link (the first
- * focusable element, to the page's main id), the name written left to right,
+ * focusable element, to the page's main id), the name written left to right
+ * with the tagline under it inside the same link (US-0405 U2, US1.4),
  * the main menu (News, Dashboards, Learn) with the current section marked
  * `aria-current="page"`, the language picker slot (filled by
  * `src/browser/i18n/switcher.ts`), the theme switch (wired by

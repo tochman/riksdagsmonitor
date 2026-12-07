@@ -1,0 +1,68 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-site-frame",
+  "upstream_ids": [
+    "AC1.4.1",
+    "AC1.4.2",
+    "AC1.4.3",
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.7.1",
+    "AC1.7.2",
+    "AC1.7.3",
+    "AC2.4.1",
+    "AC2.4.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.4.1",
+      "status": "GAP",
+      "target": "Partial: steps 3-6 (scripts/render-lib/chrome/header.ts, 14 locales) render the tagline in the page language and translate it on browser-translated pages; on articles and static pages ?lang= leaves it in English (cypress/e2e/site-frame.cy.js, step 13 blocked)"
+    },
+    {
+      "id": "AC1.4.2",
+      "status": "OK",
+      "target": "styles/foundation/tokens.css"
+    },
+    {
+      "id": "AC1.4.3",
+      "status": "GAP",
+      "target": "Partial: Arabic header is right to left on browser-translated pages (homepage); on articles and static pages ?lang=ar leaves the frame left to right (cypress/e2e/site-frame.cy.js, step 13 blocked)"
+    },
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "scripts/render-lib/chrome/footer.ts"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "GAP",
+      "target": "Partial: scripts/render-lib/chrome/footer.ts languageHref links each language to the page's own file or ?lang=; the page opens and works, but articles and static pages do not switch their interface and the row keeps English marked current (step 13 blocked)"
+    },
+    {
+      "id": "AC1.7.1",
+      "status": "GAP",
+      "target": "Not in U2: the news list layout belongs to a later unit"
+    },
+    {
+      "id": "AC1.7.2",
+      "status": "GAP",
+      "target": "Not in U2: the article reading column belongs to a later unit"
+    },
+    {
+      "id": "AC1.7.3",
+      "status": "OK",
+      "target": "scripts/normalize-static-html-chrome/news/older-frame.ts"
+    },
+    {
+      "id": "AC2.4.1",
+      "status": "OK",
+      "target": "scripts/render-lib/chrome/frame-text.ts"
+    },
+    {
+      "id": "AC2.4.2",
+      "status": "GAP",
+      "target": "Not in U2: the approval and native-check records belong to a later unit"
+    }
+  ]
+}

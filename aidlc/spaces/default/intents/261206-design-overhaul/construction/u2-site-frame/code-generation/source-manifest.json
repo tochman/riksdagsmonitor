@@ -1,0 +1,53 @@
+{
+  "unit": "u2-site-frame",
+  "stage": "code-generation",
+  "created": [
+    "scripts/normalize-static-html-chrome/news/older-frame.ts",
+    "tests/design-foundation/older-news-body.ts",
+    "tests/design-foundation/older-news-baseline.json",
+    "tests/design-foundation/normalize-older-news.test.ts",
+    "tests/design-foundation/frame-page-set.test.ts",
+    "tests/fixtures/older-news/2026-03-03-ai-facial-recognition-police-en.html",
+    "tests/fixtures/older-news/2026-04-10-evening-analysis-sv.html",
+    "tests/fixtures/older-news/2026-05-04-realtime-pulse_sv-no-header.html",
+    "cypress/e2e/site-frame.cy.js"
+  ],
+  "modified": [
+    "scripts/render-lib/chrome/header.ts",
+    "scripts/render-lib/chrome/footer.ts",
+    "scripts/render-lib/chrome/helpers.ts",
+    "scripts/render-lib/chrome/frame-text.ts",
+    "scripts/normalize-static-html-chrome/cli.ts",
+    "scripts/normalize-static-html-chrome/chrome/footer.ts",
+    "styles/foundation/frame.css",
+    "styles/foundation/tokens.css",
+    "src/browser/i18n/locales/ar.json",
+    "src/browser/i18n/locales/da.json",
+    "src/browser/i18n/locales/de.json",
+    "src/browser/i18n/locales/en.json",
+    "src/browser/i18n/locales/es.json",
+    "src/browser/i18n/locales/fi.json",
+    "src/browser/i18n/locales/fr.json",
+    "src/browser/i18n/locales/he.json",
+    "src/browser/i18n/locales/ja.json",
+    "src/browser/i18n/locales/ko.json",
+    "src/browser/i18n/locales/nl.json",
+    "src/browser/i18n/locales/no.json",
+    "src/browser/i18n/locales/sv.json",
+    "src/browser/i18n/locales/zh.json",
+    "tests/design-foundation/header.test.ts",
+    "tests/design-foundation/footer.test.ts",
+    "tests/design-foundation/contrast.test.ts",
+    "tests/design-foundation/frame-locales.test.ts",
+    "tests/design-foundation/interface-text-checks.test.ts",
+    "tests/chrome-decomposition.test.ts"
+  ],
+  "deleted": [
+    "scripts/normalize-static-html-chrome/news/legacy-header.ts",
+    "scripts/normalize-static-html-chrome/news/quick-links.ts"
+  ],
+  "generated_pages": {
+    "news/": "1047 pages: 560 older pages given the frame by the normaliser (step 9), 487 render-lib articles regenerated (step 11)",
+    "static pages": "index.html, politician-dashboard.html, political-intelligence.html, political-intelligence_sv.html, privacy.html, privacy_sv.html, sitemap.html, sitemap_sv.html, and the pages under account/, dashboard/, dashboards/, learn/, members/, open-data/, sign-in/, subscribe/ (steps 9 and 11)"
+  }
+}

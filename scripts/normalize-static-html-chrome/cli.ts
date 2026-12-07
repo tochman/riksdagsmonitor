@@ -2,7 +2,9 @@
  * @module normalize-static-html-chrome/cli
  * @description Top-level entry that performs the three normalization passes:
  *  1. Legacy chrome + SEO uplift for static landing pages.
- *  2. Legacy news chrome + article-type class normalization for `news/*.html`.
+ *  2. Older news pages under `news/` get the Direction A frame
+ *     (`news/older-frame.ts`, US-0405 U2), with their article body kept
+ *     byte for byte, plus the article-type class normalization.
  *  3. Modern `rm-site-header` migration for the static landing pages.
  *
  * @author Hack23 AB

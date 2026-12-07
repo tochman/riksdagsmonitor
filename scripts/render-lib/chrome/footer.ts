@@ -7,7 +7,10 @@
  * Pure, stateless string builder for the `</main>…<footer>…</footer>
  * </body></html>` block of the Direction A page frame. The footer is the
  * same on every page type (AC1.1.3): About, Open data, Privacy,
- * Accessibility, Site map and Source code, then one line of credit. Open
+ * Accessibility, Site map and Source code, then the language row (the 14
+ * interface languages by their own names, linking to this page's own
+ * English or Swedish file where it has one, else to the English page with
+ * `?lang=`; US-0405 U2, US1.5), then one line of credit. Open
  * data and Privacy are the site's own pages (U4, AC2.4.1, AC8.10.1). Labels come from the
  * `frame.footer` locale texts with their `data-i18n` keys.
  *
