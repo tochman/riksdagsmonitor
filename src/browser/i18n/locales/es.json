@@ -750,6 +750,7 @@
     },
     "subscribe": "Suscribirse",
     "account": "Tu cuenta",
+    "tagline": "El Parlamento sueco, explicado. Código abierto.",
     "footer": {
       "label": "Información del sitio",
       "about": "Acerca de",
@@ -758,6 +759,7 @@
       "accessibility": "Accesibilidad",
       "sitemap": "Mapa del sitio",
       "sourceCode": "Código fuente",
+      "languages": "Idiomas",
       "credit": "Riksdagsmonitor es de código abierto. Datos del Riksdag y de la Citizen Intelligence Agency."
     }
   },

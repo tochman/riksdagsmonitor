@@ -750,6 +750,7 @@
     },
     "subscribe": "Prenumerera",
     "account": "Ditt konto",
+    "tagline": "Sveriges riksdag, förklarad. Öppen källkod.",
     "footer": {
       "label": "Webbplatsinformation",
       "about": "Om oss",
@@ -758,6 +759,7 @@
       "accessibility": "Tillgänglighet",
       "sitemap": "Webbplatskarta",
       "sourceCode": "Källkod",
+      "languages": "Språk",
       "credit": "Riksdagsmonitor är öppen källkod. Data från Riksdagen och Citizen Intelligence Agency."
     }
   },

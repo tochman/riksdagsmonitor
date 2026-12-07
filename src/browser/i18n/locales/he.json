@@ -750,6 +750,7 @@
     },
     "subscribe": "הרשמה למינוי",
     "account": "החשבון שלך",
+    "tagline": "הפרלמנט השוודי, בהסבר פשוט. קוד פתוח.",
     "footer": {
       "label": "מידע על האתר",
       "about": "אודות",
@@ -758,6 +759,7 @@
       "accessibility": "נגישות",
       "sitemap": "מפת האתר",
       "sourceCode": "קוד מקור",
+      "languages": "שפות",
       "credit": "Riksdagsmonitor הוא קוד פתוח. הנתונים מהפרלמנט השוודי (Riksdag) ומ־Citizen Intelligence Agency."
     }
   },

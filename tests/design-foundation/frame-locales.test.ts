@@ -11,9 +11,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { SUPPORTED_LANGUAGES } from '../../src/browser/i18n/languages.js';
 import { checkJargon, checkSentenceCase, loadInterfaceTexts } from '../../scripts/interface-text/index.js';
+import { parseFrameText } from '../../scripts/render-lib/chrome/frame-text.js';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
 const texts = loadInterfaceTexts({
@@ -47,6 +49,40 @@ describe('frame interface texts', () => {
       expect(frameKeys(lang), lang).toEqual(english);
       for (const key of english) expect(texts.locales[lang].get(key)?.trim(), `${lang} ${key}`).toBeTruthy();
     }
+  });
+
+  it('has the tagline, non-empty, in all 14 languages (US1.4, FR2.2)', () => {
+    for (const lang of SUPPORTED_LANGUAGES) {
+      expect(texts.locales[lang].get('frame.tagline')?.trim(), lang).toBeTruthy();
+    }
+  });
+
+  it('uses the agreed English tagline', () => {
+    expect(texts.locales.en.get('frame.tagline')).toBe("Sweden's parliament, explained. Open source.");
+  });
+
+  it('has the footer language-row label in all 14 languages (US1.5)', () => {
+    for (const lang of SUPPORTED_LANGUAGES) {
+      expect(texts.locales[lang].get('frame.footer.languages')?.trim(), lang).toBeTruthy();
+    }
+  });
+
+  it('ends every tagline with a full stop and keeps HTML out of it', () => {
+    for (const lang of SUPPORTED_LANGUAGES) {
+      const tagline = texts.locales[lang].get('frame.tagline') ?? '';
+      // A full stop: "." or, in Chinese and Japanese, the ideographic "。".
+      expect(tagline, lang).toMatch(/[.。]$/u);
+      expect(tagline, lang).not.toMatch(/[<>]|&[a-z#0-9]+;/i);
+    }
+  });
+
+  it('fails the build naming the language when a locale lacks the tagline', () => {
+    const en = JSON.parse(readFileSync(resolve(REPO_ROOT, 'src', 'browser', 'i18n', 'locales', 'en.json'), 'utf8')) as {
+      frame: Record<string, unknown>;
+    };
+    expect(() => parseFrameText(en, 'en')).not.toThrow();
+    const { tagline: _dropped, ...frameWithoutTagline } = en.frame;
+    expect(() => parseFrameText({ ...en, frame: frameWithoutTagline }, 'de')).toThrow(/Locale "de".*frame\.tagline/);
   });
 
   it('English and Swedish frame texts pass the sentence-case and jargon checks', () => {

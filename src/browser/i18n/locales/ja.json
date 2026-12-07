@@ -750,6 +750,7 @@
     },
     "subscribe": "購読する",
     "account": "アカウント",
+    "tagline": "スウェーデン議会を、わかりやすく。オープンソース。",
     "footer": {
       "label": "サイト情報",
       "about": "このサイトについて",
@@ -758,6 +759,7 @@
       "accessibility": "アクセシビリティ",
       "sitemap": "サイトマップ",
       "sourceCode": "ソースコード",
+      "languages": "言語",
       "credit": "Riksdagsmonitor はオープンソースです。データはスウェーデン議会（Riksdag）と Citizen Intelligence Agency によるものです。"
     }
   },

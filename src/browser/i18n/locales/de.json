@@ -750,6 +750,7 @@
     },
     "subscribe": "Abonnieren",
     "account": "Ihr Konto",
+    "tagline": "Schwedens Parlament, verständlich erklärt. Open Source.",
     "footer": {
       "label": "Informationen zur Website",
       "about": "Über uns",
@@ -758,6 +759,7 @@
       "accessibility": "Barrierefreiheit",
       "sitemap": "Sitemap",
       "sourceCode": "Quellcode",
+      "languages": "Sprachen",
       "credit": "Riksdagsmonitor ist Open Source. Daten vom Riksdag und von der Citizen Intelligence Agency."
     }
   },

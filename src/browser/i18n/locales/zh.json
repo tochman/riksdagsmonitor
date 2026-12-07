@@ -750,6 +750,7 @@
     },
     "subscribe": "订阅",
     "account": "你的账户",
+    "tagline": "瑞典议会，一看就懂。开源。",
     "footer": {
       "label": "网站信息",
       "about": "关于",
@@ -758,6 +759,7 @@
       "accessibility": "无障碍",
       "sitemap": "网站地图",
       "sourceCode": "源代码",
+      "languages": "语言",
       "credit": "Riksdagsmonitor 是开源项目。数据来自瑞典议会（Riksdag）和 Citizen Intelligence Agency。"
     }
   },

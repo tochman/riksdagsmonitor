@@ -30,8 +30,12 @@ export interface FrameText {
   readonly theme: { readonly label: string; readonly on: string; readonly off: string };
   readonly subscribe: string;
   readonly account: string;
+  /** "Sweden's parliament, explained. Open source." under the site name (US1.4). */
+  readonly tagline: string;
   readonly footer: {
     readonly label: string;
+    /** Label of the footer language row (US1.5). */
+    readonly languages: string;
     readonly about: string;
     readonly openData: string;
     readonly privacy: string;
@@ -47,8 +51,8 @@ export const FRAME_TEXT_KEYS: readonly string[] = [
   'skipLink', 'menuLabel',
   'menu.news', 'menu.dashboards', 'menu.learn', 'menu.members',
   'theme.label', 'theme.on', 'theme.off',
-  'subscribe', 'account',
-  'footer.label', 'footer.about', 'footer.openData', 'footer.privacy', 'footer.accessibility',
+  'subscribe', 'account', 'tagline',
+  'footer.label', 'footer.languages', 'footer.about', 'footer.openData', 'footer.privacy', 'footer.accessibility',
   'footer.sitemap', 'footer.sourceCode', 'footer.credit',
 ];
 

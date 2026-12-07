@@ -750,6 +750,7 @@
     },
     "subscribe": "S’abonner",
     "account": "Votre compte",
+    "tagline": "Le Parlement suédois, expliqué. Logiciel libre.",
     "footer": {
       "label": "Informations sur le site",
       "about": "À propos",
@@ -758,6 +759,7 @@
       "accessibility": "Accessibilité",
       "sitemap": "Plan du site",
       "sourceCode": "Code source",
+      "languages": "Langues",
       "credit": "Riksdagsmonitor est un logiciel libre. Données du Riksdag et de la Citizen Intelligence Agency."
     }
   },

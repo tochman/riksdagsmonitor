@@ -750,6 +750,7 @@
     },
     "subscribe": "Abonneren",
     "account": "Je account",
+    "tagline": "Het Zweedse parlement, uitgelegd. Open source.",
     "footer": {
       "label": "Informatie over de site",
       "about": "Over ons",
@@ -758,6 +759,7 @@
       "accessibility": "Toegankelijkheid",
       "sitemap": "Sitemap",
       "sourceCode": "Broncode",
+      "languages": "Talen",
       "credit": "Riksdagsmonitor is open source. Gegevens van de Riksdag en de Citizen Intelligence Agency."
     }
   },

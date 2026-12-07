@@ -750,6 +750,7 @@
     },
     "subscribe": "Abonnér",
     "account": "Din konto",
+    "tagline": "Sveriges parlament, forklaret. Open source.",
     "footer": {
       "label": "Om webstedet",
       "about": "Om os",
@@ -758,6 +759,7 @@
       "accessibility": "Tilgængelighed",
       "sitemap": "Oversigt over webstedet",
       "sourceCode": "Kildekode",
+      "languages": "Sprog",
       "credit": "Riksdagsmonitor er open source. Data fra Riksdagen og Citizen Intelligence Agency."
     }
   },

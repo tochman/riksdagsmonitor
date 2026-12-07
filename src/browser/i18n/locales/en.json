@@ -750,6 +750,7 @@
     },
     "subscribe": "Subscribe",
     "account": "Your account",
+    "tagline": "Sweden's parliament, explained. Open source.",
     "footer": {
       "label": "Site information",
       "about": "About",
@@ -758,6 +759,7 @@
       "accessibility": "Accessibility",
       "sitemap": "Site map",
       "sourceCode": "Source code",
+      "languages": "Languages",
       "credit": "Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency."
     }
   },

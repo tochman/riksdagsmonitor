@@ -750,6 +750,7 @@
     },
     "subscribe": "Abonner",
     "account": "Din konto",
+    "tagline": "Sveriges nasjonalforsamling, forklart. Åpen kildekode.",
     "footer": {
       "label": "Om nettstedet",
       "about": "Om oss",
@@ -758,6 +759,7 @@
       "accessibility": "Tilgjengelighet",
       "sitemap": "Nettstedskart",
       "sourceCode": "Kildekode",
+      "languages": "Språk",
       "credit": "Riksdagsmonitor er åpen kildekode. Data fra Riksdagen og Citizen Intelligence Agency."
     }
   },

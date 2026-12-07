@@ -750,6 +750,7 @@
     },
     "subscribe": "اشترك",
     "account": "حسابك",
+    "tagline": "البرلمان السويدي بوضوح. مفتوح المصدر.",
     "footer": {
       "label": "معلومات الموقع",
       "about": "من نحن",
@@ -758,6 +759,7 @@
       "accessibility": "إمكانية الوصول",
       "sitemap": "خريطة الموقع",
       "sourceCode": "الشيفرة المصدرية",
+      "languages": "اللغات",
       "credit": "Riksdagsmonitor مفتوح المصدر. البيانات من البرلمان السويدي (Riksdag) ومن Citizen Intelligence Agency."
     }
   },

@@ -133,6 +133,19 @@ describe('native checks (AC7.2.2, AC7.2.3)', () => {
   });
 });
 
+describe('the tagline in the real locale files (US2.4, AC2.4.1)', () => {
+  it('build mode reports a tagline missing in one language as a failure, naming the key and language', () => {
+    const real = loadInterfaceTexts({
+      localesDir: resolve(__dirname, '..', '..', 'src', 'browser', 'i18n', 'locales'),
+      recordsDir: resolve(__dirname, '..', '..', 'i18n'),
+    });
+    const withoutGerman = new Map(real.locales.de);
+    withoutGerman.delete('frame.tagline');
+    const findings = runInterfaceTextChecks({ ...real, locales: { ...real.locales, de: withoutGerman } }, 'build');
+    expect(findings).toContainEqual(expect.objectContaining({ check: 'parity', key: 'frame.tagline', language: 'de' }));
+  });
+});
+
 describe('loading and running the checks', () => {
   it('loads the 14 locales and the four record files from a tree on disk', () => {
     const texts: InterfaceTexts = loadInterfaceTexts({ localesDir: resolve(FIXTURE, 'locales'), recordsDir: resolve(FIXTURE, 'i18n') });

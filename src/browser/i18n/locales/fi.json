@@ -750,6 +750,7 @@
     },
     "subscribe": "Tilaa",
     "account": "Oma tili",
+    "tagline": "Ruotsin valtiopäivät selitettynä. Avointa lähdekoodia.",
     "footer": {
       "label": "Tietoa sivustosta",
       "about": "Tietoa meistä",
@@ -758,6 +759,7 @@
       "accessibility": "Saavutettavuus",
       "sitemap": "Sivukartta",
       "sourceCode": "Lähdekoodi",
+      "languages": "Kielet",
       "credit": "Riksdagsmonitor on avointa lähdekoodia. Tiedot Ruotsin valtiopäiviltä (Riksdag) ja Citizen Intelligence Agencyltä."
     }
   },

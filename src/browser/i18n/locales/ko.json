@@ -750,6 +750,7 @@
     },
     "subscribe": "구독하기",
     "account": "내 계정",
+    "tagline": "스웨덴 의회를 쉽게 설명합니다. 오픈 소스.",
     "footer": {
       "label": "사이트 정보",
       "about": "소개",
@@ -758,6 +759,7 @@
       "accessibility": "접근성",
       "sitemap": "사이트맵",
       "sourceCode": "소스 코드",
+      "languages": "언어",
       "credit": "Riksdagsmonitor는 오픈 소스입니다. 데이터 출처: 스웨덴 의회(Riksdag)와 Citizen Intelligence Agency."
     }
   },
