@@ -71,10 +71,6 @@
 }
 
 @media (min-width: 1024px) {
-  .rm-article--with-toc {
-    max-inline-size: var(--rm-page-width);
-  }
-
   .rm-article--with-toc .rm-article-layout {
     grid-template-columns: minmax(13rem, 17rem) minmax(0, var(--rm-measure));
   }
