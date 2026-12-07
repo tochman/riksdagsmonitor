@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Abonnieren",
-      "lead": "Alles auf dieser Seite ist kostenlos lesbar. Ein Abonnement bietet zusätzlich ein wöchentliches Briefing, den vollständigen Abstimmungsverlauf jedes Abgeordneten und Prognosen für die Ausschüsse."
+      "lead": "Alles auf dieser Seite ist kostenlos lesbar. Ein Abonnement öffnet die interaktiven Übersichten für Abonnenten und bietet zusätzlich ein wöchentliches Briefing, den vollständigen Abstimmungsverlauf jedes Abgeordneten und Prognosen für die Ausschüsse."
     },
     "compare": {
       "title": "Kostenlos und für Abonnenten",
@@ -985,7 +985,8 @@
       "notIncluded": "Nicht enthalten",
       "rows": {
         "news": "Nachrichten und Analysen",
-        "dashboards": "Übersichten und Diagramme",
+        "dashboards": "Die kostenlosen Übersichten",
+        "subscriberDashboards": "Die interaktiven Übersichten für Abonnenten",
         "openData": "Offene Daten zum Herunterladen",
         "learn": "Lektionen unter Lernen",
         "briefing": "Wöchentliches Briefing per E-Mail",

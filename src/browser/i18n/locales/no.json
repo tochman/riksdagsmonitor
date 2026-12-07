@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Abonner",
-      "lead": "Alt på nettstedet er gratis å lese. Et abonnement gir deg i tillegg en ukentlig gjennomgang, hver representants fullstendige voteringshistorikk og prognoser for komiteene."
+      "lead": "Alt på nettstedet er gratis å lese. Et abonnement åpner de interaktive oversiktene for abonnenter og gir deg i tillegg en ukentlig gjennomgang, hver representants fullstendige voteringshistorikk og prognoser for komiteene."
     },
     "compare": {
       "title": "Gratis og for abonnenter",
@@ -985,7 +985,8 @@
       "notIncluded": "Ikke inkludert",
       "rows": {
         "news": "Nyheter og analyser",
-        "dashboards": "Oversikter og diagrammer",
+        "dashboards": "De gratis oversiktene",
+        "subscriberDashboards": "De interaktive oversiktene for abonnenter",
         "openData": "Åpne data til nedlasting",
         "learn": "Leksjonene i Lær",
         "briefing": "Ukentlig gjennomgang på e-post",

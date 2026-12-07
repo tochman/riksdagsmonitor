@@ -89,12 +89,19 @@ function voteRow(vote: Record<string, unknown>): HTMLTableRowElement {
   const row = document.createElement('tr');
   const choice = asText(vote.vote);
   const matter = [asText(vote.matter), asText(vote.point)].filter(Boolean).join(':');
-  row.append(
-    element('td', asText(vote.date)),
-    element('td', matter),
-    element('td', asText(vote.subject)),
-    element('td', VOTE_CHOICES.has(choice) ? t(`members.history.votes.${choice}`) : choice),
-  );
+  const cells: Array<readonly [string, string]> = [
+    ['date', asText(vote.date)],
+    ['matter', matter],
+    ['subject', asText(vote.subject)],
+    ['vote', VOTE_CHOICES.has(choice) ? t(`members.history.votes.${choice}`) : choice],
+  ];
+  // data-label repeats the column header, shown beside the value when the
+  // ruled .rm-table stacks its rows on phones.
+  row.append(...cells.map(([column, value]) => {
+    const cell = element('td', value);
+    cell.setAttribute('data-label', t(`members.history.columns.${column}`));
+    return cell;
+  }));
   return row;
 }
 

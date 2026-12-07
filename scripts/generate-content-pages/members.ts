@@ -12,6 +12,12 @@
  * are personal: `noindex` and out of the sitemap. Texts carry `members.*`
  * `data-i18n` keys in the 14 interface languages.
  *
+ * Direction A (US-0405 U7, AC1.9.3, `A-Account-States`): "Checking your
+ * subscription…" is a status line before the content; the notice box is
+ * the shared info notice (signed out, session ended, subscription ended,
+ * each with one action shown as a button) or error notice (unavailable,
+ * `role="alert"`); the voting table is a ruled `.rm-table`.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -19,7 +25,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { renderBillingPage } from './subscribe.js';
+import { noticeBox, renderBillingPage } from './subscribe.js';
 import { SIGN_IN_PAGE_PATH, renderSignInPage } from './sign-in.js';
 
 interface MembersPage {
@@ -45,7 +51,7 @@ const HUB_LINKS: ReadonlyArray<readonly [string, string, string]> = [
 
 const HUB_CONTENT = `        <p class="rm-members-help" data-rm-members-new-count role="status" hidden></p>
         <ul class="rm-members-links">
-${HUB_LINKS.map(([href, key, text]) => `          <li><a href="${href}" data-i18n="${key}">${text}</a></li>`).join('\n')}
+${HUB_LINKS.map(([href, key, text]) => `          <li><a href="${href}" data-testid="members-hub-link" data-i18n="${key}">${text}</a></li>`).join('\n')}
         </ul>`;
 
 const HISTORY_CONTENT = `        <div class="rm-members-field">
@@ -60,7 +66,7 @@ const HISTORY_CONTENT = `        <div class="rm-members-field">
         <p class="rm-members-help" role="status" aria-live="polite" data-rm-members-history-status></p>
         <p class="rm-members-seat" data-rm-members-seat hidden></p>
         <div class="rm-table-scroll">
-          <table class="rm-members-table" data-rm-members-votes hidden>
+          <table class="rm-table rm-members-table" data-rm-members-votes hidden>
             <caption></caption>
             <thead><tr><th scope="col" data-i18n="members.history.columns.date">Date</th><th scope="col" data-i18n="members.history.columns.matter">Matter</th><th scope="col" data-i18n="members.history.columns.subject">Subject</th><th scope="col" data-i18n="members.history.columns.vote">Vote</th></tr></thead>
             <tbody></tbody>
@@ -138,8 +144,8 @@ export function renderMembersBody(name: MembersPageName): string {
   return `    <div class="rm-page rm-members" id="${page.containerId}">
       <h1 data-i18n="${page.titleKey}">${page.title}</h1>
       <p class="rm-lead" data-i18n="${page.leadKey}">${page.lead}</p>
-      <p class="rm-members-help" data-rm-members-loading data-i18n="members.gate.checking">Checking your subscription…</p>
-      <div class="rm-members-notice" data-rm-members-notice role="status" aria-live="polite" hidden></div>
+      <p class="rm-members-checking" data-rm-members-loading role="status" data-i18n="members.gate.checking">Checking your subscription…</p>
+      ${noticeBox('data-rm-members-notice', { className: 'rm-members-notice' })}
       <div class="rm-members-content" data-rm-members-content hidden>
 ${page.content}
       </div>

@@ -188,6 +188,8 @@ export function showNotice(box: HTMLElement, tone: 'info' | 'error', text: strin
   }
   box.replaceChildren(...children);
   box.setAttribute('data-rm-tone', tone);
+  // An error is announced at once; anything else politely (as the dashboard gate does).
+  box.setAttribute('role', tone === 'error' ? 'alert' : 'status');
   box.hidden = false;
 }
 
@@ -195,6 +197,7 @@ export function showNotice(box: HTMLElement, tone: 'info' | 'error', text: strin
 export function hideNotice(box: HTMLElement): void {
   box.replaceChildren();
   box.removeAttribute('data-rm-tone');
+  box.setAttribute('role', 'status');
   box.hidden = true;
 }
 

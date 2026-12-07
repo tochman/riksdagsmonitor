@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "S'abonner",
-      "lead": "Tout le contenu du site est gratuit. Un abonnement ajoute un point hebdomadaire, l'historique complet des votes de chaque député et des prévisions pour les commissions."
+      "lead": "Tout le contenu du site est gratuit. Un abonnement ouvre les tableaux de bord interactifs pour les abonnés et ajoute un point hebdomadaire, l'historique complet des votes de chaque député et des prévisions pour les commissions."
     },
     "compare": {
       "title": "Gratuit et pour les abonnés",
@@ -985,7 +985,8 @@
       "notIncluded": "Non inclus",
       "rows": {
         "news": "Actualités et analyses",
-        "dashboards": "Tableaux de bord et graphiques",
+        "dashboards": "Les tableaux de bord gratuits",
+        "subscriberDashboards": "Les tableaux de bord interactifs pour les abonnés",
         "openData": "Téléchargement des données ouvertes",
         "learn": "Leçons de la rubrique Apprendre",
         "briefing": "Point hebdomadaire par e-mail",

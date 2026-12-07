@@ -59,7 +59,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor Subscribe">
-    <meta property="og:updated_time" content="2026-12-07T11:07:36.708Z">
+    <meta property="og:updated_time" content="2026-12-07T16:19:42.100Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -107,38 +107,20 @@
     <main id="main" class="rm-article-main" tabindex="-1">
     <div class="rm-page rm-billing" id="billing-subscribe">
       <h1 data-i18n="billing.subscribe.title">Subscribe</h1>
-      <p class="rm-lead" data-i18n="billing.subscribe.lead">Everything on this site is free to read. A subscription adds a weekly briefing, every member's full voting history and committee forecasts.</p>
+      <p class="rm-lead" data-i18n="billing.subscribe.lead">Everything on this site is free to read. A subscription opens the interactive subscriber dashboards and adds a weekly briefing, every member's full voting history and committee forecasts.</p>
       <div class="rm-billing-notice" data-rm-billing-notice role="status" aria-live="polite" hidden></div>
-      <section aria-labelledby="billing-compare-title">
-        <h2 id="billing-compare-title" data-i18n="billing.compare.title">Free and subscriber features</h2>
-        <div class="rm-table-scroll">
-          <table class="rm-billing-compare">
-            <thead><tr><th scope="col" data-i18n="billing.compare.feature">Feature</th><th scope="col" data-i18n="billing.compare.free">Free</th><th scope="col" data-i18n="billing.compare.subscriber">Subscriber</th></tr></thead>
-            <tbody>
-            <tr><th scope="row" data-i18n="billing.compare.rows.news">News and analysis</th><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.dashboards">Dashboards and charts</th><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.openData">Open data downloads</th><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.learn">Lessons in Learn</th><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.briefing">Weekly briefing by email</th><td><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.histories">Every member&#039;s full voting history</th><td><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.forecasts">Committee forecasts</th><td><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            <tr><th scope="row" data-i18n="billing.compare.rows.alerts">Saved searches with email alerts</th><td><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
       <form class="rm-billing-form" data-rm-billing-form novalidate>
         <fieldset class="rm-billing-plans">
           <legend data-i18n="billing.plans.legend">Choose a plan</legend>
           <label class="rm-billing-plan">
-            <input type="radio" name="plan" value="monthly" checked>
+            <input type="radio" name="plan" value="monthly" checked data-testid="subscribe-plan-monthly">
             <span class="rm-billing-plan-text">
               <span class="rm-billing-plan-name" data-i18n="billing.plans.monthly">Monthly</span>
               <span class="rm-billing-price" data-rm-billing-price="monthly" data-rm-price-eur="9" data-rm-price-key="billing.plans.perMonth">€9 a month</span>
             </span>
           </label>
           <label class="rm-billing-plan">
-            <input type="radio" name="plan" value="yearly">
+            <input type="radio" name="plan" value="yearly" data-testid="subscribe-plan-yearly">
             <span class="rm-billing-plan-text">
               <span class="rm-billing-plan-name" data-i18n="billing.plans.yearly">Yearly</span>
               <span class="rm-billing-price" data-rm-billing-price="yearly" data-rm-price-eur="90" data-rm-price-key="billing.plans.perYear">€90 a year</span>
@@ -149,12 +131,29 @@
         <div class="rm-billing-field" data-rm-billing-email-field>
           <label for="billing-email" data-i18n="billing.form.email">Email address</label>
           <p id="billing-email-help" class="rm-billing-help" data-i18n="billing.form.emailHelp">Sign in before you pay. We email you a link; open it and you come back here to pay for the plan you chose.</p>
-          <input id="billing-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="billing-email-help billing-email-error">
+          <input id="billing-email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="billing-email-help billing-email-error" data-testid="subscribe-email-input">
           <p id="billing-email-error" class="rm-billing-error" data-rm-billing-email-error hidden></p>
         </div>
-        <button type="submit" class="rm-button" data-rm-billing-continue data-i18n="billing.form.continue">Continue to payment</button>
+        <button type="submit" class="rm-button rm-button--subscribe" data-rm-billing-continue data-testid="subscribe-continue-button" data-i18n="billing.form.continue">Continue to payment</button>
         <p class="rm-billing-help" data-i18n="billing.form.secure">You pay on the payment provider's secure page, and your card details never reach this site. Tax is added where your country requires it. You can cancel at any time.</p>
       </form>
+      <section class="rm-billing-section" aria-labelledby="billing-compare-title">
+        <h2 id="billing-compare-title" data-i18n="billing.compare.title">Free and subscriber features</h2>
+        <table class="rm-table rm-billing-compare">
+          <thead><tr><th scope="col" data-i18n="billing.compare.feature">Feature</th><th scope="col" data-i18n="billing.compare.free">Free</th><th scope="col" data-i18n="billing.compare.subscriber">Subscriber</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="billing.compare.rows.news">News and analysis</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.dashboards">The free dashboards</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.subscriberDashboards">The interactive subscriber dashboards</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.openData">Open data downloads</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.learn">Lessons in Learn</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.briefing">Weekly briefing by email</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.histories">Every member&#039;s full voting history</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.forecasts">Committee forecasts</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+            <tr><th scope="row" data-i18n="billing.compare.rows.alerts">Saved searches with email alerts</th><td data-label="Free" data-i18n-attr="data-label:billing.compare.free"><span aria-hidden="true">–</span><span class="rm-visually-hidden" data-i18n="billing.compare.notIncluded">Not included</span></td><td data-label="Subscriber" data-i18n-attr="data-label:billing.compare.subscriber"><span aria-hidden="true">✓</span><span class="rm-visually-hidden" data-i18n="billing.compare.included">Included</span></td></tr>
+          </tbody>
+        </table>
+      </section>
     </div>
     </main>
     <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">

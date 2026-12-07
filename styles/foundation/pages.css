@@ -962,19 +962,43 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   display: block;
 }
 
+/* The index (U7, AC1.9.1): a plain list on the page width under the
+   4 px ink rule, one ruled row per lesson, its number in the heading face
+   beside the text. The <ol> carries the order for screen readers. */
 .rm-lesson-list {
   margin: var(--rm-space-5) 0 0;
-  padding-inline-start: var(--rm-space-5);
+  padding: 0;
+  list-style: none;
+  border-block-start: 4px solid var(--rm-color-ink);
 }
 
 .rm-lesson-item {
+  display: grid;
+  grid-template-columns: var(--rm-space-6) minmax(0, 1fr);
+  gap: var(--rm-space-3);
   padding-block: var(--rm-space-4);
   border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
+.rm-lesson-number {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-label);
+}
+
+.rm-lesson-text {
+  max-inline-size: var(--rm-measure);
+}
+
 .rm-lesson-title {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
   font-family: var(--rm-font-heading);
   font-size: var(--rm-font-size-lg);
+  font-weight: 600;
   color: var(--rm-color-link);
 }
 
@@ -990,9 +1014,33 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   color: var(--rm-color-label);
 }
 
+.rm-learn-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-3);
+}
+
+/* A lesson (U7, AC1.9.1): the long-text reading column. The article is
+   the page's child, so its own parts keep the reading measure. */
+.rm-lesson > *,
+.rm-lesson-body > * {
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-lesson h1,
+.rm-lesson h2 {
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+}
+
+.rm-lesson-body,
 .rm-lesson-links,
 .rm-lesson-questions {
   margin-block: var(--rm-space-6);
+}
+
+.rm-lesson h2[id] {
+  scroll-margin-block-start: var(--rm-space-5);
 }
 
 .rm-lesson-questions {
@@ -1037,41 +1085,126 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   display: none;
 }
 
-.rm-billing-notice {
+/* Notices (U7, interaction-spec "Notices", A-Account-States): info is the
+   accent rule on the info ground, error the error rule on the error
+   ground. The text stays --rm-color-ink in both; the icon is drawn in CSS
+   because the browser code writes only the words, and the words carry the
+   meaning (never colour alone). The members' area shares the same rules. */
+.rm-billing-notice,
+.rm-members-notice {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: var(--rm-space-3);
+  max-inline-size: 40rem;
   margin-block: var(--rm-space-4);
-  padding: var(--rm-space-3) var(--rm-space-4);
+  padding: var(--rm-space-4) var(--rm-space-5);
   border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
-  background: var(--rm-color-band);
+  background: var(--rm-color-info-ground);
   color: var(--rm-color-ink);
 }
 
-.rm-billing-notice[data-rm-tone="error"] {
-  border-inline-start-color: var(--rm-color-ink);
+.rm-billing-notice[data-rm-tone="error"],
+.rm-members-notice[data-rm-tone="error"] {
+  border-inline-start-color: var(--rm-color-error);
+  background: var(--rm-color-error-ground);
 }
 
-.rm-billing-notice p {
+.rm-billing-notice > *,
+.rm-members-notice > * {
+  grid-column: 2;
+}
+
+.rm-billing-notice::before,
+.rm-members-notice::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.15em;
+  background: var(--rm-color-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.rm-billing-notice[data-rm-tone="error"]::before,
+.rm-members-notice[data-rm-tone="error"]::before,
+.rm-billing-error::before {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v5M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.rm-billing-notice[data-rm-tone="error"]::before,
+.rm-members-notice[data-rm-tone="error"]::before {
+  color: var(--rm-color-error);
+}
+
+.rm-billing-notice p,
+.rm-members-notice p {
   margin: 0;
 }
 
-.rm-billing-notice p + p {
-  margin-block-start: var(--rm-space-2);
+.rm-billing-notice p + p,
+.rm-members-notice p + p {
+  margin-block-start: var(--rm-space-3);
 }
 
-.rm-billing-compare {
-  inline-size: 100%;
-  border-collapse: collapse;
+/* A notice has at most one action, shown as the primary button
+   (A-Account-States). */
+.rm-billing-notice a,
+.rm-members-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-4);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.rm-billing-compare th,
-.rm-billing-compare td {
-  padding: var(--rm-space-2) var(--rm-space-3);
-  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
-  text-align: start;
-  vertical-align: top;
+.rm-billing-notice a:hover,
+.rm-members-notice a:hover {
+  background: var(--rm-color-link-hover);
+  color: var(--rm-color-on-accent);
 }
 
-.rm-billing-compare td {
-  text-align: center;
+.rm-billing-notice:focus,
+.rm-members-notice:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: 2px;
+}
+
+/* Narrow form pages (sign-in, A-SignIn): the content keeps the board's
+   30rem form width from the page's inline start. */
+.rm-page--form {
+  --rm-form-width: 30rem;
+}
+
+.rm-page--form > * {
+  max-inline-size: var(--rm-form-width);
+}
+
+.rm-billing-form--ruled {
+  padding-block-start: var(--rm-space-5);
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+/* The compare table is a ruled .rm-table (U1); its rows stack on phones
+   with each cell's data-label. From the stack breakpoint the marks sit
+   centred under their column. */
+@media (min-width: 600px) {
+  .rm-billing-compare td {
+    text-align: center;
+  }
+}
+
+/* Continue to payment, like the frame's Subscribe link (FR2.4): the
+   Subscribe tokens give #1f45b5 / #ffffff light and #8fb0ff / #15191f
+   dark (8.1:1 and 8.2:1). */
+.rm-button.rm-button--subscribe {
+  background: var(--rm-color-subscribe);
+  color: var(--rm-color-on-subscribe);
 }
 
 .rm-billing-form {
@@ -1103,7 +1236,7 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   min-block-size: var(--rm-touch);
   padding: var(--rm-space-3) var(--rm-space-4);
   border: 2px solid var(--rm-color-input-border);
-  border-radius: var(--rm-radius);
+  border-radius: 0;
   cursor: pointer;
 }
 
@@ -1157,13 +1290,27 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
 }
 
 .rm-billing-field input[aria-invalid="true"] {
-  border-color: var(--rm-color-ink);
+  border-color: var(--rm-color-error);
 }
 
+/* The field error sits below the field: words in the error colour with an
+   icon before them (A-SignIn). #a4161a on white is 7.4:1, #ff8a8a on the
+   dark ground 8.4:1. */
 .rm-billing-error {
+  display: flex;
+  gap: var(--rm-space-2);
+  align-items: flex-start;
   margin: 0;
-  color: var(--rm-color-ink);
+  color: var(--rm-color-error);
   font-weight: 600;
+}
+
+.rm-billing-error::before {
+  content: "";
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: 0.2em;
 }
 
 .rm-billing-form .rm-button {
@@ -1190,6 +1337,36 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   margin-block-end: var(--rm-space-2);
 }
 
+/* Ruled sections (U7, A-Account): each section opens with a fine rule,
+   the first on the account page with the 4 px ink rule, and the sections
+   keep the board's 46rem column. */
+.rm-billing-section {
+  max-inline-size: 46rem;
+  margin-block-start: var(--rm-space-6);
+  padding-block: var(--rm-space-4) var(--rm-space-5);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-account > .rm-billing-section:first-of-type {
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-billing-section h2 {
+  margin-block: 0 var(--rm-space-3);
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+}
+
+.rm-billing-details div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--rm-space-3);
+}
+
+.rm-billing-details dt {
+  color: var(--rm-color-label);
+}
+
 /* ---------- Account: your data (U8) ---------- */
 
 /* An outlined button for the second action next to a filled one. */
@@ -1199,19 +1376,39 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   color: var(--rm-color-ink);
 }
 
+/* Delete: outlined in the error colour on the page, filled in the error
+   colour in the confirmation (A-Account). #a4161a with white is 7.4:1;
+   #ff8a8a with the dark ground 8.4:1. */
+.rm-button.rm-button--danger-outline {
+  border-color: var(--rm-color-error);
+  color: var(--rm-color-error);
+}
+
+.rm-button.rm-button--danger {
+  background: var(--rm-color-error);
+  color: var(--rm-color-ground);
+}
+
 .rm-billing-privacy {
   display: grid;
   gap: var(--rm-space-2);
   justify-items: start;
 }
 
+/* The confirmation is a square panel under the error rule. */
 .rm-billing-dialog {
-  max-inline-size: min(32rem, calc(100vw - 2 * var(--rm-space-4)));
+  max-inline-size: min(34rem, calc(100vw - 2 * var(--rm-space-4)));
   padding: var(--rm-space-5);
-  border: var(--rm-rule-width) solid var(--rm-color-rule);
-  border-radius: var(--rm-radius);
+  border: var(--rm-rule-width) solid var(--rm-color-ink);
+  border-block-start: 4px solid var(--rm-color-error);
+  border-radius: 0;
   background: var(--rm-color-ground);
   color: var(--rm-color-ink);
+}
+
+.rm-billing-dialog h2 {
+  margin-block-start: 0;
+  font-family: var(--rm-font-heading);
 }
 
 .rm-billing-dialog::backdrop {
@@ -1228,36 +1425,18 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   gap: var(--rm-space-3);
 }
 
-.rm-billing-notice:focus {
-  outline: var(--rm-focus-width) solid var(--rm-color-focus);
-  outline-offset: 2px;
-}
+/* ---------- Members' area (U8; Direction A U7) ---------- */
 
-/* ---------- Members' area (U8) ---------- */
-
-/* `hidden` wins over the layout rules below. */
+/* `hidden` wins over the layout rules below. The notices share the
+   billing notice rules above. */
 .rm-members [hidden] {
   display: none;
 }
 
-.rm-members-notice {
-  margin-block: var(--rm-space-4);
-  padding: var(--rm-space-3) var(--rm-space-4);
-  border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
-  background: var(--rm-color-band);
-  color: var(--rm-color-ink);
-}
-
-.rm-members-notice[data-rm-tone="error"] {
-  border-inline-start-color: var(--rm-color-ink);
-}
-
-.rm-members-notice p {
-  margin: 0;
-}
-
-.rm-members-notice p + p {
-  margin-block-start: var(--rm-space-2);
+/* "Checking your subscription…", a status line before the content. */
+.rm-members-checking {
+  margin-block: var(--rm-space-4) 0;
+  color: var(--rm-color-secondary);
 }
 
 .rm-members-help {
@@ -1287,7 +1466,7 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   min-block-size: var(--rm-touch);
   padding: var(--rm-space-3) var(--rm-space-4);
   border: var(--rm-rule-width) solid var(--rm-color-rule);
-  border-radius: var(--rm-radius);
+  border-radius: 0;
   font-weight: 600;
 }
 
@@ -1385,23 +1564,11 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   font-weight: 600;
 }
 
-.rm-members-table {
-  inline-size: 100%;
-  border-collapse: collapse;
-}
-
+/* The voting table is a ruled .rm-table (U1); its caption names the
+   member, so it keeps the heading weight. */
 .rm-members-table caption {
-  margin-block-end: var(--rm-space-2);
+  color: var(--rm-color-ink);
   font-weight: 600;
-  text-align: start;
-}
-
-.rm-members-table th,
-.rm-members-table td {
-  padding: var(--rm-space-2) var(--rm-space-3);
-  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
-  text-align: start;
-  vertical-align: top;
 }
 
 .rm-members-committee h2 {

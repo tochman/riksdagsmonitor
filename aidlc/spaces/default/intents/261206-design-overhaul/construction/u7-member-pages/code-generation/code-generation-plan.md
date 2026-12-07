@@ -104,33 +104,33 @@ Layers that do not apply to U7: data model, repository and API (billing, sign-in
 
 ## Steps
 
-- [ ] **Step 1. Structure and baseline.** Record in `tests/public-pages/member-pages-hooks.json` every script hook listed under Sources, per page, read from the current generated pages. No product code changes.
-- [ ] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/learn-content.test.ts tests/public-pages/learn-render.test.ts tests/billing tests/sign-in tests/members` runs green today, and record the command in `unit-test-instructions.md`.
-- [ ] **Step 3. Business logic, Red: Learn (AC1.9.1).** New `tests/public-pages/learn-direction-a.test.ts`, 6 tests:
+- [x] **Step 1. Structure and baseline.** Record in `tests/public-pages/member-pages-hooks.json` every script hook listed under Sources, per page, read from the current generated pages. No product code changes.
+- [x] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/learn-content.test.ts tests/public-pages/learn-render.test.ts tests/billing tests/sign-in tests/members` runs green today, and record the command in `unit-test-instructions.md`.
+- [x] **Step 3. Business logic, Red: Learn (AC1.9.1).** New `tests/public-pages/learn-direction-a.test.ts`, 6 tests:
   - the index lists the lessons as a plain list on the page width, with number, title, summary and reading time
   - the lesson page uses the long-text reading column with a contents list
   - English and Swedish lists keep their `data-rm-learn-list` hooks and the empty state its hook
   - lesson vote tables keep their caption and row headers
   - no inline `style` attribute and no `<style>` element
   - lesson links and the next/previous links carry `data-testid`
-- [ ] **Step 4. Business logic, Green: Learn.** Change `render-index.ts`, `render-lesson.ts` and the `.rm-lesson-*` / Learn block of `pages.css`.
-- [ ] **Step 5. Business logic, Red: Subscribe (AC1.9.1, FR2.4).** New `tests/public-pages/subscribe-direction-a.test.ts`, 6 tests:
+- [x] **Step 4. Business logic, Green: Learn.** Change `render-index.ts`, `render-lesson.ts` and the `.rm-lesson-*` / Learn block of `pages.css`.
+- [x] **Step 5. Business logic, Red: Subscribe (AC1.9.1, FR2.4).** New `tests/public-pages/subscribe-direction-a.test.ts`, 6 tests:
   - the two plans show as a choice with price and period, then the compare table as a ruled `.rm-table` with `data-label` on each cell
   - every Subscribe hook in `member-pages-hooks.json` is present exactly once
   - the Continue button uses `--rm-color-subscribe` and `--rm-color-on-subscribe`, so dark mode gives `#8fb0ff` on `#15191f`
   - the copy describes the interactive dashboards and never claims exclusive or private data (ADR-002)
   - the e-mail field has a visible label, help text tied with `aria-describedby`, and a 3:1 control border
   - Continue and the plan choices carry `data-testid`
-- [ ] **Step 6. Business logic, Green: Subscribe.** Change `subscribe.ts` (`renderSubscribeBody`) and the `.rm-billing*` rules. Change the visible labels that the board changes in all 14 locale files, AI-drafted.
-- [ ] **Step 7. Business logic, Red: sign-in (AC1.9.2).** New `tests/public-pages/sign-in-direction-a.test.ts`, 6 tests:
+- [x] **Step 6. Business logic, Green: Subscribe.** Change `subscribe.ts` (`renderSubscribeBody`) and the `.rm-billing*` rules. Change the visible labels that the board changes in all 14 locale files, AI-drafted.
+- [x] **Step 7. Business logic, Red: sign-in (AC1.9.2).** New `tests/public-pages/sign-in-direction-a.test.ts`, 6 tests:
   - the form has one labelled e-mail field and one submit button, on the narrow form width
   - the field error shows below the field in the error colours, tied to the field with `aria-describedby`, with words and an icon, never colour alone
   - "check your email" is an info notice with `role="status"`
   - the link-expired and unavailable errors are error notices with `role="alert"`
   - every sign-in hook is present exactly once
   - the form still submits through `src/browser/sign-in/sign-in.ts`: an address without "@" shows the error, as `tests/sign-in/sign-in.test.ts` checks today
-- [ ] **Step 8. Business logic, Green: sign-in.** Change `sign-in.ts` (`renderSignInBody`) and the related rules.
-- [ ] **Step 9. Business logic, Red: account and members' area (AC1.9.3, `A-Account-States`).** New `tests/public-pages/account-members-direction-a.test.ts`, 8 tests:
+- [x] **Step 8. Business logic, Green: sign-in.** Change `sign-in.ts` (`renderSignInBody`) and the related rules. As the person decided on 2026-12-07, also change `showNotice` and `hideNotice` in `src/browser/billing/api.ts` so an error notice gets `role="alert"` and every other notice `role="status"` (as `src/browser/dashboards/gate.ts` does), with a failing test in `tests/billing` first. This one change covers the sign-in, Subscribe, account and members' area notices.
+- [x] **Step 9. Business logic, Red: account and members' area (AC1.9.3, `A-Account-States`).** New `tests/public-pages/account-members-direction-a.test.ts`, 8 tests:
   - the account page shows the plan section and the privacy section as ruled sections, with square panels
   - the delete dialog keeps its title, help text, the typed DELETE confirmation and the disabled Delete button until it matches
   - download and delete keep every `[data-rm-privacy-*]` hook
@@ -139,10 +139,10 @@ Layers that do not apply to U7: data model, repository and API (billing, sign-in
   - service unavailable shows as an error notice with `role="alert"`
   - every members' hook is present exactly once on each of the 5 pages
   - the members' tables use `.rm-table` with `data-label`
-- [ ] **Step 10. Business logic, Green: account and members' area.** Change `account.ts`, `members.ts` and the `.rm-members*` and account rules in `pages.css`. Do not change `src/browser/members/gate.ts` or `src/browser/billing/*`: the notices are styled through their existing elements.
-- [ ] **Step 11. Business logic, Refactor.** Remove duplication between the page bodies and styles, then re-run Steps 3–10 tests.
-- [ ] **Step 12. Regenerate the member pages.** Run `npx tsx scripts/generate-learn.ts` and `npx tsx scripts/generate-content-pages.ts`, then `npx tsx scripts/normalize-static-html-chrome.ts` and `npx tsx scripts/i18n-static-pages.ts`. Keep only the changes to `learn/`, `subscribe/`, `sign-in/`, `account/` and `members/`. Discard any change the shared steps make to privacy, open data or any other page, which other units own.
-- [ ] **Step 13. Frontend behaviour, Red: rendered pages (AC1.9.1–AC1.9.3, NFR2).** New `cypress/e2e/member-pages-direction-a.cy.js` over Learn, a lesson, Subscribe, sign-in, account and a members' page, at 360 and 1600 px, in light and dark, with `/api/session` and `/api/subscription-status` stubbed as in `members.cy.js`:
+- [x] **Step 10. Business logic, Green: account and members' area.** Change `account.ts`, `members.ts` and the `.rm-members*` and account rules in `pages.css`. Do not change `src/browser/members/gate.ts` or `src/browser/billing/*` beyond the Step 8 `showNotice`/`hideNotice` role change: the notices are styled through their existing elements. As the person decided on 2026-12-07, also give each of the four cells built by `voteRow()` in `src/browser/members/voting-history.ts` a translated `data-label` (`members.history.columns.*`), with a failing test in `tests/members/voting-history.test.ts` first; no other change to that file.
+- [x] **Step 11. Business logic, Refactor.** Remove duplication between the page bodies and styles, then re-run Steps 3–10 tests.
+- [x] **Step 12. Regenerate the member pages.** Run `npx tsx scripts/generate-learn.ts` and `npx tsx scripts/generate-content-pages.ts`, then `npx tsx scripts/normalize-static-html-chrome.ts` and `npx tsx scripts/i18n-static-pages.ts`. Keep only the changes to `learn/`, `subscribe/`, `sign-in/`, `account/` and `members/`. Discard any change the shared steps make to privacy, open data or any other page, which other units own.
+- [x] **Step 13. Frontend behaviour, Red: rendered pages (AC1.9.1–AC1.9.3, NFR2).** New `cypress/e2e/member-pages-direction-a.cy.js` over Learn, a lesson, Subscribe, sign-in, account and a members' page, at 360 and 1600 px, in light and dark, with `/api/session` and `/api/subscription-status` stubbed as in `members.cy.js`:
   - headings compute to Source Serif 4 and body text to Public Sans, and every section shares the page edges
   - in dark mode the Subscribe and Continue buttons compute to `#8fb0ff` fill and `#15191f` text
   - an address without "@" shows the sign-in error as drawn, and a valid address still shows "check your email"
@@ -152,10 +152,10 @@ Layers that do not apply to U7: data model, repository and API (billing, sign-in
   - axe reports no contrast, form or landmark issue in either theme
 
   Run it against `vite preview` and record the failure.
-- [ ] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the generator files and style blocks of Steps 4–10 only. Regenerate as in Step 12.
-- [ ] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `members.cy.js`, `subscribe.cy.js` and `public-pages.cy.js`.
-- [ ] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes and `npx vite build` succeeds.
-- [ ] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the generator files and style blocks of Steps 4–10 only. Regenerate as in Step 12.
+- [x] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `members.cy.js`, `subscribe.cy.js` and `public-pages.cy.js`.
+- [x] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes and `npx vite build` succeeds.
+- [x] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story to step map
 
@@ -179,7 +179,7 @@ Layers that do not apply to U7: data model, repository and API (billing, sign-in
 - **New:**
   - `tests/public-pages/member-pages-hooks.json`, `learn-direction-a.test.ts`, `subscribe-direction-a.test.ts`, `sign-in-direction-a.test.ts`, `account-members-direction-a.test.ts`
   - `cypress/e2e/member-pages-direction-a.cy.js`
-- **No new Markdown files.** No change to `src/browser/billing/*`, `src/browser/sign-in/*`, `src/browser/members/*` or the server.
+- **No new Markdown files.** No change to `src/browser/billing/*` (except the Step 8 notice role in `api.ts`), `src/browser/sign-in/*`, `src/browser/members/*` (except the Step 10 `data-label` cells in `voting-history.ts`) or the server.
 
 ## Risks
 

@@ -133,6 +133,17 @@ describe('voting history page', () => {
     expect(document.querySelector('[data-rm-members-seat]')?.textContent).toBe('Took their seat on January 15, 2027.');
   });
 
+  it('labels each vote cell with its column header, for the stacked phone rows (U7)', async () => {
+    await initVotingHistory({ fetchFn: stubFetch(REPLIES), language: 'en' });
+    type('mitt');
+    options()[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    await vi.waitFor(() => expect(document.querySelectorAll('[data-rm-members-votes] tbody tr')).toHaveLength(3));
+    const columns = en.members.history.columns;
+    for (const row of document.querySelectorAll('[data-rm-members-votes] tbody tr')) {
+      expect([...row.querySelectorAll('td')].map((td) => td.getAttribute('data-label'))).toEqual([columns.date, columns.matter, columns.subject, columns.vote]);
+    }
+  });
+
   it('says so when a member\'s history is missing', async () => {
     await initVotingHistory({
       fetchFn: stubFetch({ ...REPLIES, '/api/members-file?path=voting-history%2F0999000000002.json': { status: 404, body: { error: 'not_found' } } }),

@@ -15,6 +15,14 @@ npx vitest run tests/public-pages/learn-direction-a.test.ts tests/public-pages/s
 
 Before a step creates its test file, run the same command without the files that do not exist yet.
 
+Baseline (plan Step 2, 2026-12-07), before any U7 change:
+
+```bash
+npx vitest run tests/public-pages/learn-content.test.ts tests/public-pages/learn-render.test.ts tests/billing tests/sign-in tests/members
+```
+
+Result: 10 files, 84 tests, all passed.
+
 ## Rendered check (Steps 13–15)
 
 ```bash

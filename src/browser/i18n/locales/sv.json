@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Prenumerera",
-      "lead": "Allt på sajten är gratis att läsa. Med en prenumeration får du dessutom en veckogenomgång, varje ledamots fullständiga röstningshistorik och prognoser för utskotten."
+      "lead": "Allt på sajten är gratis att läsa. En prenumeration öppnar de interaktiva översikterna för prenumeranter, och du får dessutom en veckogenomgång, varje ledamots fullständiga röstningshistorik och prognoser för utskotten."
     },
     "compare": {
       "title": "Gratis och för prenumeranter",
@@ -985,7 +985,8 @@
       "notIncluded": "Ingår inte",
       "rows": {
         "news": "Nyheter och analyser",
-        "dashboards": "Översikter och diagram",
+        "dashboards": "De kostnadsfria översikterna",
+        "subscriberDashboards": "De interaktiva översikterna för prenumeranter",
         "openData": "Öppna data att ladda ner",
         "learn": "Lektionerna i Lär dig",
         "briefing": "Veckogenomgång via e-post",

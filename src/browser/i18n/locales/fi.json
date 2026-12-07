@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Tilaa",
-      "lead": "Kaikki sivuston sisältö on ilmaista luettavaa. Tilaus tuo lisäksi viikoittaisen katsauksen, jokaisen kansanedustajan koko äänestyshistorian ja valiokuntien ennusteet."
+      "lead": "Kaikki sivuston sisältö on ilmaista luettavaa. Tilaus avaa tilaajien interaktiiviset koosteet ja tuo lisäksi viikoittaisen katsauksen, jokaisen kansanedustajan koko äänestyshistorian ja valiokuntien ennusteet."
     },
     "compare": {
       "title": "Ilmaiset ja tilaajien ominaisuudet",
@@ -985,7 +985,8 @@
       "notIncluded": "Ei sisälly",
       "rows": {
         "news": "Uutiset ja analyysit",
-        "dashboards": "Koosteet ja kaaviot",
+        "dashboards": "Ilmaiset koosteet",
+        "subscriberDashboards": "Tilaajien interaktiiviset koosteet",
         "openData": "Avoimen datan lataukset",
         "learn": "Opi-osion oppitunnit",
         "briefing": "Viikkokatsaus sähköpostiin",

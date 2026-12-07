@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Abonneren",
-      "lead": "Alles op deze site is gratis te lezen. Een abonnement geeft je daarnaast een wekelijks overzicht, de volledige stemgeschiedenis van elk Kamerlid en prognoses voor de commissies."
+      "lead": "Alles op deze site is gratis te lezen. Een abonnement opent de interactieve overzichten voor abonnees en geeft je daarnaast een wekelijks overzicht, de volledige stemgeschiedenis van elk Kamerlid en prognoses voor de commissies."
     },
     "compare": {
       "title": "Gratis en voor abonnees",
@@ -985,7 +985,8 @@
       "notIncluded": "Niet inbegrepen",
       "rows": {
         "news": "Nieuws en analyses",
-        "dashboards": "Overzichten en grafieken",
+        "dashboards": "De gratis overzichten",
+        "subscriberDashboards": "De interactieve overzichten voor abonnees",
         "openData": "Open data om te downloaden",
         "learn": "Lessen in Leren",
         "briefing": "Wekelijks overzicht per e-mail",

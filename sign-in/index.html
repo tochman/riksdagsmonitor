@@ -59,7 +59,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor Sign in">
-    <meta property="og:updated_time" content="2026-12-07T11:07:36.713Z">
+    <meta property="og:updated_time" content="2026-12-07T16:19:42.106Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -105,18 +105,18 @@
     </header>
 
     <main id="main" class="rm-article-main" tabindex="-1">
-    <div class="rm-page rm-billing" id="sign-in">
+    <div class="rm-page rm-page--form rm-billing" id="sign-in">
       <h1 data-i18n="signIn.title">Sign in</h1>
       <p class="rm-lead" data-i18n="signIn.lead">We email you a link. Open it on this device and you are signed in; there is no password.</p>
       <div class="rm-billing-notice" data-rm-signin-notice role="status" aria-live="polite" hidden></div>
-      <form class="rm-billing-form" data-rm-signin-form novalidate>
+      <form class="rm-billing-form rm-billing-form--ruled" data-rm-signin-form novalidate>
         <div class="rm-billing-field">
           <label for="signin-email" data-i18n="signIn.email">Email address</label>
-          <input id="signin-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="signin-email-error">
+          <input id="signin-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="signin-email-error" data-testid="sign-in-email-input">
           <p id="signin-email-error" class="rm-billing-error" data-rm-signin-error hidden></p>
         </div>
-        <button type="submit" class="rm-button" data-rm-signin-submit data-i18n="signIn.submit">Email me a sign-in link</button>
-        <p class="rm-billing-help"><span data-i18n="signIn.noAccount">No subscription yet?</span> <a href="/subscribe/" data-i18n="billing.links.plans">See the plans</a></p>
+        <button type="submit" class="rm-button" data-rm-signin-submit data-testid="sign-in-submit-button" data-i18n="signIn.submit">Email me a sign-in link</button>
+        <p class="rm-billing-help"><span data-i18n="signIn.noAccount">No subscription yet?</span> <a href="/subscribe/" data-testid="sign-in-plans-link" data-i18n="billing.links.plans">See the plans</a></p>
       </form>
     </div>
     </main>

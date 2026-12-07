@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Suscribirse",
-      "lead": "Todo el contenido del sitio es gratuito. Una suscripción añade un informe semanal, el historial completo de votaciones de cada diputado y previsiones para las comisiones."
+      "lead": "Todo el contenido del sitio es gratuito. Una suscripción abre los paneles interactivos para suscriptores y añade un informe semanal, el historial completo de votaciones de cada diputado y previsiones para las comisiones."
     },
     "compare": {
       "title": "Gratis y para suscriptores",
@@ -985,7 +985,8 @@
       "notIncluded": "No incluido",
       "rows": {
         "news": "Noticias y análisis",
-        "dashboards": "Paneles y gráficos",
+        "dashboards": "Los paneles gratuitos",
+        "subscriberDashboards": "Los paneles interactivos para suscriptores",
         "openData": "Descarga de datos abiertos",
         "learn": "Lecciones de Aprender",
         "briefing": "Informe semanal por correo electrónico",

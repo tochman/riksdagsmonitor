@@ -974,7 +974,7 @@
   "billing": {
     "subscribe": {
       "title": "Subscribe",
-      "lead": "Everything on this site is free to read. A subscription adds a weekly briefing, every member's full voting history and committee forecasts."
+      "lead": "Everything on this site is free to read. A subscription opens the interactive subscriber dashboards and adds a weekly briefing, every member's full voting history and committee forecasts."
     },
     "compare": {
       "title": "Free and subscriber features",
@@ -985,7 +985,8 @@
       "notIncluded": "Not included",
       "rows": {
         "news": "News and analysis",
-        "dashboards": "Dashboards and charts",
+        "dashboards": "The free dashboards",
+        "subscriberDashboards": "The interactive subscriber dashboards",
         "openData": "Open data downloads",
         "learn": "Lessons in Learn",
         "briefing": "Weekly briefing by email",

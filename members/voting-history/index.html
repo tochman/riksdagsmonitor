@@ -26,7 +26,7 @@
 
     <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" type="text/css" href="../../styles.css">
+    <link rel="stylesheet" type="text/css" href="/styles.css">
 
     <link rel="canonical" href="https://riksdagsmonitor.com/members/voting-history/index.html">
 <link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/members/voting-history/index.html">
@@ -59,7 +59,7 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Riksdagsmonitor Voting histories">
-    <meta property="og:updated_time" content="2026-12-07T11:07:36.711Z">
+    <meta property="og:updated_time" content="2026-12-07T16:19:42.103Z">
 
 
     <meta name="twitter:card" content="summary_large_image">
@@ -108,7 +108,7 @@
     <div class="rm-page rm-members" id="members-voting-history">
       <h1 data-i18n="members.history.title">Voting histories</h1>
       <p class="rm-lead" data-i18n="members.history.lead">Every vote a member has cast this term, newest first.</p>
-      <p class="rm-members-help" data-rm-members-loading data-i18n="members.gate.checking">Checking your subscription…</p>
+      <p class="rm-members-checking" data-rm-members-loading role="status" data-i18n="members.gate.checking">Checking your subscription…</p>
       <div class="rm-members-notice" data-rm-members-notice role="status" aria-live="polite" hidden></div>
       <div class="rm-members-content" data-rm-members-content hidden>
         <div class="rm-members-field">
@@ -123,7 +123,7 @@
         <p class="rm-members-help" role="status" aria-live="polite" data-rm-members-history-status></p>
         <p class="rm-members-seat" data-rm-members-seat hidden></p>
         <div class="rm-table-scroll">
-          <table class="rm-members-table" data-rm-members-votes hidden>
+          <table class="rm-table rm-members-table" data-rm-members-votes hidden>
             <caption></caption>
             <thead><tr><th scope="col" data-i18n="members.history.columns.date">Date</th><th scope="col" data-i18n="members.history.columns.matter">Matter</th><th scope="col" data-i18n="members.history.columns.subject">Subject</th><th scope="col" data-i18n="members.history.columns.vote">Vote</th></tr></thead>
             <tbody></tbody>

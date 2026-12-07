@@ -13,6 +13,11 @@
  * dialog (AC8.10.4), filled in by `initAccountPrivacy`. The generator
  * writes the members' area and the sign-in page too ({@link generateBillingPages}).
  *
+ * Direction A (US-0405 U7, AC1.9.3, `A-Account`, `A-Account-States`):
+ * ruled sections (`.rm-account`, a 4 px ink rule over the first), square
+ * panels, the shared info and error notices, and the delete confirmation
+ * under an error rule with the Delete button in the error colours.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -20,34 +25,34 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { SUBSCRIBE_PAGE_PATH, renderBillingPage, renderSubscribePage } from './subscribe.js';
+import { SUBSCRIBE_PAGE_PATH, noticeBox, renderBillingPage, renderSubscribePage } from './subscribe.js';
 
 /** Where the account page is written, relative to the site root. */
 export const ACCOUNT_PAGE_PATH = 'account/index.html';
 
 /** The page content between the frame's header and footer. */
 export function renderAccountBody(): string {
-  return `    <div class="rm-page rm-billing" id="billing-account">
+  return `    <div class="rm-page rm-billing rm-account" id="billing-account">
       <h1 data-i18n="billing.account.title">Your account</h1>
       <section class="rm-billing-section" aria-labelledby="billing-plan-title" data-rm-billing-plan-section>
         <h2 id="billing-plan-title" data-i18n="billing.account.planTitle">Your plan</h2>
         <p class="rm-billing-help" data-rm-billing-loading data-i18n="billing.account.loading">Loading your plan…</p>
-        <div class="rm-billing-notice" data-rm-billing-notice role="status" aria-live="polite" hidden></div>
+        ${noticeBox('data-rm-billing-notice')}
         <dl class="rm-billing-details" data-rm-billing-plan-details hidden>
           <div><dt data-i18n="billing.account.plan">Plan</dt><dd data-rm-billing-plan-name></dd></div>
           <div><dt data-rm-billing-date-label></dt><dd data-rm-billing-date></dd></div>
         </dl>
-        <button type="button" class="rm-button" data-rm-billing-portal hidden data-i18n="billing.account.manage">Change or cancel plan</button>
+        <button type="button" class="rm-button" data-rm-billing-portal hidden data-testid="account-portal-button" data-i18n="billing.account.manage">Change or cancel plan</button>
         <p class="rm-billing-help" data-rm-billing-portal-help hidden data-i18n="billing.account.manageHelp">You change or cancel your plan on the payment provider's page, then come back here.</p>
       </section>
       <section class="rm-billing-section" aria-labelledby="privacy-account-title">
         <h2 id="privacy-account-title" data-i18n="privacy.account.title">Your data</h2>
-        <div class="rm-billing-notice" data-rm-privacy-notice role="status" aria-live="polite" tabindex="-1" hidden></div>
+        ${noticeBox('data-rm-privacy-notice', { focusable: true })}
         <div class="rm-billing-privacy" data-rm-privacy-controls>
           <p class="rm-billing-help" data-i18n="privacy.account.downloadHelp">Download everything we store about you as one file.</p>
-          <button type="button" class="rm-button" data-rm-privacy-download data-i18n="privacy.account.download">Download my data</button>
+          <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-download data-testid="account-download-button" data-i18n="privacy.account.download">Download my data</button>
           <p class="rm-billing-help" data-i18n="privacy.account.deleteHelp">Deleting your account cancels your subscription at once and removes your saved searches and alerts. It cannot be undone.</p>
-          <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-delete data-i18n="privacy.account.delete">Delete my account</button>
+          <button type="button" class="rm-button rm-button--secondary rm-button--danger-outline" data-rm-privacy-delete data-testid="account-delete-button" data-i18n="privacy.account.delete">Delete my account</button>
         </div>
         <dialog class="rm-billing-dialog" data-rm-privacy-dialog aria-labelledby="privacy-dialog-title" aria-describedby="privacy-dialog-help">
           <form method="dialog" class="rm-billing-form">
@@ -58,8 +63,8 @@ export function renderAccountBody(): string {
               <input id="privacy-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" data-rm-privacy-confirm-input>
             </div>
             <div class="rm-billing-actions">
-              <button type="button" class="rm-button" data-rm-privacy-confirm disabled data-i18n="privacy.account.confirm">Delete my account</button>
-              <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-cancel data-i18n="privacy.account.cancel">Cancel</button>
+              <button type="button" class="rm-button rm-button--danger" data-rm-privacy-confirm disabled data-testid="account-confirm-button" data-i18n="privacy.account.confirm">Delete my account</button>
+              <button type="button" class="rm-button rm-button--secondary" data-rm-privacy-cancel data-testid="account-cancel-button" data-i18n="privacy.account.cancel">Cancel</button>
             </div>
           </form>
         </dialog>
