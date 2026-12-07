@@ -8,9 +8,9 @@
  *
  * Since U2 (Direction A frame) it also removes the `inject('/js/theme-toggle.js')`
  * line from existing inject blocks (the script is deleted; the theme switch
- * is bundled in `src/browser/frame/`) and replaces older inline anti-flash
- * copies that followed `prefers-color-scheme` with the shared tag from
- * `scripts/shared/theme-init.ts` (light by default, AC1.6.1).
+ * is bundled in `src/browser/frame/`) and replaces every older inline
+ * anti-flash copy with the shared tag from `scripts/shared/theme-init.ts`
+ * (saved choice, else the computer's setting: US1.11, FR4.1).
  *
  * ## Why
  *
@@ -100,18 +100,20 @@ const INJECT_BLOCK = `    <!-- Mermaid + back-to-top bootstrap.
 /**
  * Inline anti-flash theme bootstrap: the single shared tag from
  * `scripts/shared/theme-init.ts`, byte-identical to the one
- * `renderChromeHead` emits (saved choice, else light). Replaces the legacy
- * external `<script src="…js/theme-init.js"></script>` tag and the older
- * inline copies that followed `prefers-color-scheme`.
+ * `renderChromeHead` emits (saved choice, else the computer's setting).
+ * Replaces the legacy external `<script src="…js/theme-init.js"></script>`
+ * tag and every older inline copy.
  */
 const INLINE_THEME_INIT = THEME_INIT_SCRIPT_TAG;
 
 /**
- * The older inline anti-flash copies (`var k=` or `var key=`) that followed
- * the system colour scheme. Replaced by {@link INLINE_THEME_INIT} (AC1.6.1).
+ * Any inline anti-flash copy (`var k=` or `var key=`): the older ones that
+ * followed the system colour scheme, and the light-by-default ones (old
+ * AC1.6.1). Replaced by {@link INLINE_THEME_INIT}; a page that already
+ * carries the current tag is left unchanged (US1.11).
  */
 const OLD_INLINE_THEME_INIT_RE =
-  /<script>\(function\(\)\{var (?:k|key)='riksdagsmonitor-theme';[^<]*?prefers-color-scheme[^<]*?\}\(\)\);<\/script>/g;
+  /<script>\(function\(\)\{var (?:k|key)='riksdagsmonitor-theme';[^<]*?\}(?:\(\)\)|\)\(\));<\/script>/g;
 
 /**
  * The old theme toggle line inside an existing inject block. The script it

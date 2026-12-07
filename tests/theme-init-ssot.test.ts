@@ -4,19 +4,44 @@
  * every page template is derived from the single canonical source file
  * `js/theme-init.js` (via `scripts/shared/theme-init.ts`). This prevents
  * the bootstrap from drifting across templates and guarantees the minifier
- * produced a working IIFE.
+ * produced a working IIFE. Every generated page carries exactly those
+ * bytes (US1.11): the normaliser re-inlines them into the static pages.
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'fs';
-import { resolve } from 'path';
+import { readdirSync, readFileSync } from 'fs';
+import { join, relative, resolve } from 'path';
 import { THEME_INIT_INLINE, THEME_INIT_SCRIPT_TAG } from '../scripts/shared/theme-init.js';
 
 const REPO_ROOT = resolve(__dirname, '..');
 const CANONICAL = readFileSync(resolve(REPO_ROOT, 'js', 'theme-init.js'), 'utf-8');
+
+/** Folders that hold build output, fixtures or records rather than site pages. */
+const NOT_PAGES = new Set(['node_modules', 'dist', 'coverage', 'builds', 'aidlc', '.cache', '.git', '.vitest', 'cypress', 'tests', 'scripts', 'docs', 'public']);
+
+/** Inline anti-flash bootstraps: any `<script>` that sets data-theme from the stored key. */
+const INLINE_BOOTSTRAP_RE = /<script>\(function\(\)\{var (?:k|key)='riksdagsmonitor-theme';[\s\S]*?<\/script>/g;
+
+function walkHtml(dir: string, out: string[] = []): string[] {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      if (!NOT_PAGES.has(entry.name)) walkHtml(join(dir, entry.name), out);
+    } else if (entry.name.endsWith('.html')) {
+      out.push(join(dir, entry.name));
+    }
+  }
+  return out;
+}
+
+/** Every site page in the repository that carries an inline theme bootstrap. */
+function generatedPagesWithBootstrap(): { path: string; scripts: string[] }[] {
+  return walkHtml(REPO_ROOT)
+    .map((file) => ({ path: relative(REPO_ROOT, file), scripts: readFileSync(file, 'utf-8').match(INLINE_BOOTSTRAP_RE) ?? [] }))
+    .filter(({ scripts }) => scripts.length > 0);
+}
 
 describe('shared/theme-init (single source of truth)', () => {
   it('exports a non-empty inline string', () => {
@@ -46,9 +71,26 @@ describe('shared/theme-init (single source of truth)', () => {
     for (const token of must) {
       expect(THEME_INIT_INLINE).toContain(token);
     }
-    // Light is the default (AC1.6.1): the system preference is not read.
-    expect(THEME_INIT_INLINE).not.toContain('prefers-color-scheme');
-    expect(CANONICAL).not.toContain('prefers-color-scheme');
+    // With nothing stored, the computer's setting picks the theme (US1.11,
+    // FR4.1). This replaces the earlier light-by-default rule (old AC1.6.1).
+    expect(THEME_INIT_INLINE).toContain("matchMedia('(prefers-color-scheme: dark)')");
+    expect(CANONICAL).toContain("matchMedia('(prefers-color-scheme: dark)')");
+  });
+
+  it('the fallback copy in scripts/shared/theme-init.ts follows the computer setting too', () => {
+    const helper = readFileSync(resolve(REPO_ROOT, 'scripts', 'shared', 'theme-init.ts'), 'utf-8');
+    const fallback = /return "(\(function\(\)\{[^"]+)";/.exec(helper)?.[1];
+    expect(fallback).toBeDefined();
+    expect(fallback).toContain("matchMedia('(prefers-color-scheme: dark)')");
+    expect(fallback).not.toMatch(/t='light';\}/);
+  });
+
+  it('the inlined bytes are identical on every generated page', () => {
+    const pages = generatedPagesWithBootstrap();
+    expect(pages.length).toBeGreaterThan(100);
+    const different = pages.filter(({ scripts }) => scripts.length !== 1 || scripts[0] !== THEME_INIT_SCRIPT_TAG).map(({ path }) => path);
+    expect(different.slice(0, 10)).toEqual([]);
+    expect(different).toHaveLength(0);
   });
 
   it('minified output is syntactically valid JavaScript (IIFE executes)', () => {

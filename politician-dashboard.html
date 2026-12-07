@@ -196,7 +196,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 
 <!-- Anti-flash: apply saved theme before first paint -->
-<script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t='light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+<script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Politician Career &amp; Productivity Analytics | Riksdagsmonitor">
 <meta name="twitter:description" content="Comprehensive politician career and productivity dashboard: Top 10 rankings, career trajectories, productivity metrics, and experience analysis for Sweden">

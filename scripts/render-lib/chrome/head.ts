@@ -269,7 +269,7 @@ ${articleMetaBlock}
 ${jsonLdBlocks}
 ${opts.extraHead ?? ''}
     <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
-         scripts/shared/theme-init.ts): saved choice, else light. -->
+         scripts/shared/theme-init.ts): saved choice, else the computer's setting. -->
     ${THEME_INIT_SCRIPT_TAG}
     <!-- Translation layer + language picker (src/browser/i18n). -->
     <script type="module" src="/src/browser/i18n-entry.ts"></script>
