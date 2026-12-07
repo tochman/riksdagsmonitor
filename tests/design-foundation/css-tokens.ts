@@ -18,6 +18,21 @@ export function readFoundationCss(file: string): string {
   return readFileSync(resolve(FOUNDATION_DIR, file), 'utf-8');
 }
 
+/** Read any CSS file by its path from the repository root. */
+export function readRepoCss(path: string): string {
+  return readFileSync(resolve(REPO_ROOT, path), 'utf-8');
+}
+
+/**
+ * Every stylesheet the site ships through `styles.css`: the entry file and
+ * each file it imports, as repository paths.
+ */
+export function shippedCssFiles(): string[] {
+  const entry = 'styles.css';
+  const imports = [...readRepoCss(entry).matchAll(/@import\s+(?:url\()?['"]\.\/([^'"]+)['"]/g)].map((m) => m[1]!);
+  return [entry, ...imports];
+}
+
 /** Strip `/* … *\/` comments so selectors and values parse cleanly. */
 export function stripCssComments(css: string): string {
   return css.replace(/\/\*[\s\S]*?\*\//g, '');

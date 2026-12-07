@@ -1,26 +1,28 @@
 /* ==================================================
-   Direction A foundation (U2) — tokens, element defaults, page shells
-   and the shared page frame. Imported first; the frame uses only the
-   --rm-* tokens. The older token blocks below stay until U4 and U5 move
-   each page onto Direction A.
+   Cascade layers (ADR-001). The order is fixed here, so a later layer
+   always wins over an earlier one, whatever the import position:
+   legacy < foundation < components < pages.
    ================================================== */
-@import './styles/foundation/tokens.css';
-@import './styles/foundation/base.css';
-@import './styles/foundation/layout.css';
-@import './styles/foundation/frame.css';
-@import './styles/foundation/pages.css';
-@import './styles/foundation/dashboard.css';
+@layer legacy, foundation, components, pages;
 
-/* ==================================================
-   Component and theme imports — loaded before all rules so that
-   per-type custom-property overrides in article-types.css take effect
-   at rule level, not via !important.
-   ================================================== */
-@import './styles/components/swot.css';
-@import './styles/components/dashboard.css';
-@import './styles/components/mindmap.css';
-@import './styles/components/article-scannability.css';
-@import './styles/themes/article-types.css';
+/* Direction A foundation: tokens, element defaults, page shells and the
+   shared page frame. */
+@import './styles/foundation/tokens.css' layer(foundation);
+@import './styles/foundation/base.css' layer(foundation);
+@import './styles/foundation/layout.css' layer(foundation);
+@import './styles/foundation/frame.css' layer(foundation);
+@import './styles/foundation/pages.css' layer(foundation);
+@import './styles/foundation/dashboard.css' layer(foundation);
+
+/* Components and article themes. */
+@import './styles/components/swot.css' layer(components);
+@import './styles/components/dashboard.css' layer(components);
+@import './styles/components/mindmap.css' layer(components);
+@import './styles/components/article-scannability.css' layer(components);
+@import './styles/themes/article-types.css' layer(components);
+
+/* The older rules, in the lowest layer until U1 deletes them. */
+@layer legacy {
 
 /* ==================================================
    FONTS — system-ui stack only
@@ -14260,3 +14262,5 @@ html[data-theme="dark"] .card {
   font-size: 0.92rem;
   margin-top: 0.15rem;
 }
+
+} /* end @layer legacy */
