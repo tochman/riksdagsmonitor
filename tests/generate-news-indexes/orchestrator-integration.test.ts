@@ -177,7 +177,9 @@ describe('generateAllIndexes', () => {
       // article fields must be escaped when interpolated
       expect(enContent).toContain('esc(article.title)');
       expect(enContent).toContain('esc(article.excerpt)');
-      expect(enContent).toContain('esc(tag)');
+      // Since US-0405 U4 the list items show no tags (the news board has
+      // none), so the only other interpolated field is the language code.
+      expect(enContent).toContain('esc(article.lang.toUpperCase())');
     });
 
     it('should include AI-Disrupted News Generation section', () => {

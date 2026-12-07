@@ -1,6 +1,7 @@
 /**
  * @module generate-news-indexes/template/filters
- * @description Filter bar at the top of the news list (U4, AC3.1.2): a
+ * @description Filter panel of the news list (U4, AC3.1.2; Direction A
+ * news board, US-0405 U4 AC1.7.1, with a `data-testid` on every control): a
  * search box, one checkbox per kind of article with its count, and topic
  * and sort under "More filters". The counts written here are for English;
  * the inline script updates them for the interface language.
@@ -27,7 +28,7 @@ export function countKinds(articles: ReadonlyArray<{ readonly type: ArticleTypeV
 
 function kindCheckbox(kind: ArticleTypeValue, label: string, count: number): string {
   return `          <li><label class="rm-kind-option">
-            <input type="checkbox" name="kind" value="${kind}">
+            <input type="checkbox" name="kind" value="${kind}" data-testid="news-kind-${kind}">
             <span data-i18n="news.filters.${kind}">${escapeHtml(label)}</span>
             <span class="rm-kind-count" data-rm-kind-count="${kind}">(${count})</span>
           </label></li>`;
@@ -45,7 +46,7 @@ export function renderFilterBar(lang: LanguageConfig, counts: KindCounts): strin
       <div class="filter-bar">
       <div class="filter-group search-group">
         <label for="search-input" data-i18n="news.i18n.search">${escapeHtml(lang.i18n.search)}</label>
-        <input type="search" id="search-input" data-i18n-attr="placeholder:news.i18n.searchPlaceholder" placeholder="${escapeHtml(lang.i18n.searchPlaceholder)}" autocomplete="off">
+        <input type="search" id="search-input" data-testid="news-search-input" data-i18n-attr="placeholder:news.i18n.searchPlaceholder" placeholder="${escapeHtml(lang.i18n.searchPlaceholder)}" autocomplete="off">
       </div>
 
       <fieldset class="filter-group rm-kind-filter" id="filter-kinds">
@@ -59,7 +60,7 @@ ${ARTICLE_KINDS.map((kind) => kindCheckbox(kind, f[kind], counts[kind])).join('\
         <summary data-i18n="news.filters.more">More filters</summary>
         <div class="filter-group">
           <label for="filter-topic" data-i18n="news.filters.topic">${strip(f.topic)}</label>
-          <select id="filter-topic">
+          <select id="filter-topic" data-testid="news-topic-select">
             <option value="all" data-i18n="news.filters.allTopics">${escapeHtml(f.allTopics)}</option>
             <option value="parliament" data-i18n="news.filters.parliament">${escapeHtml(f.parliament)}</option>
             <option value="government" data-i18n="news.filters.government">${escapeHtml(f.government)}</option>
@@ -73,7 +74,7 @@ ${ARTICLE_KINDS.map((kind) => kindCheckbox(kind, f[kind], counts[kind])).join('\
 
         <div class="filter-group">
           <label for="filter-sort" data-i18n="news.filters.sort">${strip(f.sort)}</label>
-          <select id="filter-sort">
+          <select id="filter-sort" data-testid="news-sort-select">
             <option value="date-desc" data-i18n="news.filters.newest">${escapeHtml(f.newest)}</option>
             <option value="date-asc" data-i18n="news.filters.oldest">${escapeHtml(f.oldest)}</option>
             <option value="title" data-i18n="news.filters.titleSort">${escapeHtml(f.titleSort)}</option>

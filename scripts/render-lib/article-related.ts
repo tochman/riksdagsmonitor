@@ -5,7 +5,8 @@
  * committee reports link the committee dashboard, the aggregated reports
  * (realtime monitor, evening analysis, weekly and monthly review) link the
  * party dashboard, and everything else links the dashboard hub. A
- * `dashboard: <slug>` front-matter key overrides the default.
+ * `dashboard: <slug>` front-matter key overrides the default. The link
+ * carries `data-testid="article-related-dashboard-link"` (US-0405 U4).
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -83,6 +84,6 @@ export function renderRelatedDashboard(related: RelatedDashboard, lang: string, 
   const text = lang === 'sv' ? RELATED_TEXT.sv : RELATED_TEXT.en;
   return `    <section class="rm-article-related" aria-labelledby="rm-article-related-title">
       <h2 id="rm-article-related-title">${escapeHtml(text.heading)}</h2>
-      <p><a href="${depth(canonicalPath)}${related.path}" data-rm-dashboard-slug="${related.slug}">${escapeHtml(text.names[related.slug])}</a></p>
+      <p><a href="${depth(canonicalPath)}${related.path}" data-rm-dashboard-slug="${related.slug}" data-testid="article-related-dashboard-link">${escapeHtml(text.names[related.slug])}</a></p>
     </section>`;
 }

@@ -59,42 +59,11 @@
   text-underline-offset: 2px;
 }
 
-/* ─── Article Layout: Sidebar TOC + Content ────────────────────────── */
-/* On wide viewports the article becomes a two-column grid: a sticky
-   inline-start table of contents and the main prose column. On narrow
-   viewports it collapses to a single column with a collapsible TOC. */
-.rm-article-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rm-space-6);
-  align-items: start;
-}
-
-@media (min-width: 1024px) {
-  .rm-article--with-toc .rm-article-layout {
-    grid-template-columns: minmax(13rem, 17rem) minmax(0, var(--rm-measure));
-  }
-}
-
-.rm-article-content {
-  min-inline-size: 0; /* allow grid children (tables, pre) to shrink */
-}
-
-/* ─── Sidebar Table of Contents ────────────────────────────────────── */
+/* ─── Table of Contents ────────────────────────────────────────────── */
+/* One reading column (US-0405 U4, A-Article-Dark): the contents sit above
+   the body on every width, never in a sticky sidebar. */
 .rm-article-toc-container {
   margin: 0 0 var(--rm-space-5);
-}
-
-@media (min-width: 1024px) {
-  .rm-article--with-toc .rm-article-toc-container {
-    position: sticky;
-    inset-block-start: var(--rm-space-4);
-    align-self: start;
-    max-block-size: calc(100vh - 2rem);
-    margin-block-end: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
 }
 
 .rm-article-toc-details {
@@ -140,8 +109,11 @@
   transform: rotate(45deg);
 }
 
-.rm-toc-summary-icon {
-  line-height: 1;
+/* Decorative emoji icons (aria-hidden) are not shown: Direction A uses
+   words, not glyph markers (FR1.5). */
+.rm-toc-summary-icon,
+.rm-toc-icon {
+  display: none;
 }
 
 .rm-article-toc {
@@ -166,7 +138,7 @@
   padding: var(--rm-space-1) var(--rm-space-2);
   border-inline-start: var(--rm-current-width) solid transparent;
   color: var(--rm-color-link);
-  line-height: 1.35;
+  line-height: var(--rm-line-height-heading);
   text-decoration: none;
 }
 
@@ -179,11 +151,6 @@
   border-inline-start-color: var(--rm-color-accent);
   color: var(--rm-color-ink);
   font-weight: 600;
-}
-
-.rm-toc-icon {
-  flex: 0 0 auto;
-  line-height: 1;
 }
 
 .rm-toc-text {

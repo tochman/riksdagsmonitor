@@ -1335,17 +1335,13 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
       artifactsUsed: ['executive-brief.md', 'risk-assessment.md'],
     });
     expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
-    // The wrapper always carries `rm-article` + the `rm-article-type-<id>`
-    // class. A two-section article (Executive Brief + Risk Assessment)
-    // clears the ≥2-heading TOC threshold (see article-scannability.test.ts),
-    // so the wrapper also gains the `rm-article--with-toc` modifier. Match
-    // the type class while tolerating that optional, intended modifier
-    // instead of pinning the closing quote directly after the type slug.
-    expect(html).toMatch(
-      /<article class="rm-article rm-article-type-propositions( rm-article--with-toc)?"/,
-    );
+    // The wrapper carries `rm-article` + the `rm-article-type-<id>` class.
+    // Since US-0405 U4 the article is one reading column, so there is no
+    // `rm-article--with-toc` modifier, and the kind sits on the metadata
+    // line without an icon.
+    expect(html).toMatch(/<article class="rm-article rm-article-type-propositions"/);
     expect(html).toContain('data-article-type="propositions"');
-    expect(html).toContain('<p class="rm-article-eyebrow"><span class="rm-icon" aria-hidden="true">📜</span> Propositions</p>');
+    expect(html).toContain('<span class="rm-article-kind">Propositions</span>');
     expect(html).toContain('<h1>Propositions 2099-01-01</h1>');
     expect(html).toContain('<p class="rm-article-dek">Real BLUF for propositions.</p>');
     // Keywords meta follows the `buildArticleKeywords` ordering contract:

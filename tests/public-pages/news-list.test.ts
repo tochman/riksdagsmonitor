@@ -8,6 +8,7 @@ import { beforeEach, describe, it, expect } from 'vitest';
 
 import { generateIndexHTML } from '../../scripts/generate-news-indexes/template.js';
 import type { ArticleTypeValue, NewsArticleMetadata } from '../../scripts/generate-news-indexes/types.js';
+import baseline from './news-baseline.json' with { type: 'json' };
 
 function article(lang: 'en' | 'sv', slug: string, date: string, type: ArticleTypeValue): NewsArticleMetadata {
   return {
@@ -121,5 +122,70 @@ describe('news list', () => {
     expect(second?.matches('aside.rm-news-filters')).toBe(true);
     expect(second?.getAttribute('aria-label')).toBe('Filters');
     expect(second?.querySelector('#filter-kinds')).not.toBeNull();
+  });
+});
+
+const EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}/u;
+
+describe('news list board (US-0405 U4, AC1.7.1, FR5.1)', () => {
+  it('has a page heading with the kicker, h1, subtitle and article count, and no hero panel', () => {
+    load('en');
+    const heading = document.querySelector('header.news-page-heading')!;
+    expect(heading.querySelector('.news-kicker')).not.toBeNull();
+    expect(heading.querySelector('h1')?.getAttribute('data-i18n')).toBe('news.title');
+    expect(heading.querySelector('.news-page-subtitle')).not.toBeNull();
+    expect(text(heading.querySelector('#news-metric-articles'))).toBe('3');
+    expect(document.querySelector('.news-hero-metrics, .hero, .news-hero')).toBeNull();
+  });
+
+  it('lists the articles as a plain ordered list on the page width, with the filter panel after it in the source', () => {
+    load('en');
+    const grid = document.getElementById('articles-grid')!;
+    expect(grid.tagName).toBe('OL');
+    expect(grid.classList.contains('articles-grid')).toBe(false);
+    expect(grid.closest('main.rm-article-main > .container > .rm-news-layout')).not.toBeNull();
+    const all = [...document.querySelectorAll('*')];
+    expect(all.indexOf(grid)).toBeLessThan(all.indexOf(document.querySelector('aside.rm-news-filters')!));
+    expect([...grid.children].every((li) => li.matches('li.rm-news-item'))).toBe(true);
+  });
+
+  it('keeps every hook id exactly once, and the kind inputs, kind counts and article cards', () => {
+    load('en');
+    for (const id of baseline.hooks.newsListIds) {
+      expect(document.querySelectorAll(`#${id}`), id).toHaveLength(1);
+    }
+    for (const sel of baseline.hooks.newsListSelectors) {
+      expect(document.querySelectorAll(sel).length, sel).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives each item its date, kind, title link, summary and language as text, with no emoji or colour-only badge', () => {
+    load('en');
+    const item = cards()[0]!;
+    expect(item.querySelector('time.article-date')?.getAttribute('datetime')).toBe('2026-06-12');
+    expect(text(item.querySelector('.article-type'))).toBe('Retrospective');
+    expect(item.querySelector('h2.article-title a')?.getAttribute('href')).toBe('b-en.html');
+    expect(text(item.querySelector('.article-excerpt'))).toBe('en summary b');
+    expect(text(item.querySelector('.language-badge'))).toBe('EN');
+    expect(item.textContent).not.toMatch(EMOJI);
+    const empty = [...item.querySelectorAll('span, p')].filter((el) => el.children.length === 0 && text(el) === '');
+    expect(empty.map((el) => el.outerHTML)).toEqual([]);
+  });
+
+  it('gives the filter controls and "Load more" a data-testid', () => {
+    load('en');
+    const ids = (sel: string): (string | null)[] => [...document.querySelectorAll(sel)].map((el) => el.getAttribute('data-testid'));
+    expect(ids('#search-input')).toEqual(['news-search-input']);
+    expect(ids('input[name="kind"]')).toEqual(['news-kind-retrospective', 'news-kind-analysis', 'news-kind-prospective', 'news-kind-breaking']);
+    expect(ids('#filter-topic')).toEqual(['news-topic-select']);
+    expect(ids('#filter-sort')).toEqual(['news-sort-select']);
+    expect(ids('#load-more-btn')).toEqual(['news-load-more-button']);
+    expect(ids('#clear-filters-btn')).toEqual(['news-clear-search-button']);
+  });
+
+  it('uses no inline style attribute, in the page or in the rendered items', () => {
+    load('en');
+    expect(document.body.querySelectorAll('[style]')).toHaveLength(0);
+    expect(BODY).not.toMatch(/\sstyle="/);
   });
 });

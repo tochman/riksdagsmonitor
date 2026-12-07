@@ -103,9 +103,9 @@ Layers that do not apply to U4: data model, repository and API. U4's testable la
 
 ## Steps
 
-- [ ] **Step 1. Structure and baseline.** Record in `tests/public-pages/news-baseline.json`: the hooks listed under Sources, and for each of the 486 generated articles the SHA-256 of its visible text (the text content of `article.rm-article`, whitespace collapsed). The older pages already have their body hashes in `tests/design-foundation/older-news-baseline.json` from U2. No product code changes.
-- [ ] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/article-layout.test.ts tests/public-pages/article-votes.test.ts tests/public-pages/article-language.test.ts tests/public-pages/news-list.test.ts tests/article-pipeline.test.ts tests/generate-news-indexes tests/design-foundation/normalize-older-news.test.ts` runs green today, and record the command in `unit-test-instructions.md`.
-- [ ] **Step 3. Business logic, Red: article reading column (AC1.7.2).** Extend `tests/public-pages/article-layout.test.ts`, 7 tests on `renderArticleHtml` with the existing fixtures:
+- [x] **Step 1. Structure and baseline.** Record in `tests/public-pages/news-baseline.json`: the hooks listed under Sources, and for each of the 486 generated articles the SHA-256 of its visible text (the text content of `article.rm-article`, whitespace collapsed). The older pages already have their body hashes in `tests/design-foundation/older-news-baseline.json` from U2. No product code changes.
+- [x] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/article-layout.test.ts tests/public-pages/article-votes.test.ts tests/public-pages/article-language.test.ts tests/public-pages/news-list.test.ts tests/article-pipeline.test.ts tests/generate-news-indexes tests/design-foundation/normalize-older-news.test.ts` runs green today, and record the command in `unit-test-instructions.md`.
+- [x] **Step 3. Business logic, Red: article reading column (AC1.7.2).** Extend `tests/public-pages/article-layout.test.ts`, 7 tests on `renderArticleHtml` with the existing fixtures:
   - the article has one reading column: no sidebar column, and the table of contents sits above the body on every width
   - the order stays headline, date and kind, summary, body, votes, related
   - the metadata line holds a `<time>` and the kind, with no emoji
@@ -113,8 +113,8 @@ Layers that do not apply to U4: data model, repository and API. U4's testable la
   - headings go h1, then h2, with no skipped level
   - the visible text is unchanged against a fixture's recorded text hash
   - the related-dashboard and source links carry `data-testid`
-- [ ] **Step 4. Business logic, Green: article reading column.** Change `scripts/render-lib/article.ts`, `article-scannability.ts` (the table-of-contents placement) and `article-aside.ts` to the board's single column. Keep every hook.
-- [ ] **Step 5. Business logic, Red: vote table (AC1.7.2, `A-Tables-Phone`).** Extend `tests/public-pages/article-votes.test.ts`, 7 tests:
+- [x] **Step 4. Business logic, Green: article reading column.** Change `scripts/render-lib/article.ts`, `article-scannability.ts` (the table-of-contents placement) and `article-aside.ts` to the board's single column. Keep every hook.
+- [x] **Step 5. Business logic, Red: vote table (AC1.7.2, `A-Tables-Phone`).** Extend `tests/public-pages/article-votes.test.ts`, 7 tests:
   - the vote table uses `.rm-table` with a `<caption>`, `th scope="col"` and `th scope="row"` per party
   - every count cell has a `data-label` equal to its column header, in the article's language
   - the party bar is a decorative SVG (`aria-hidden`), and the numbers carry the meaning
@@ -122,26 +122,26 @@ Layers that do not apply to U4: data model, repository and API. U4's testable la
   - Swedish articles get Swedish column labels
   - an article without `votes:` has no vote section
   - an unknown vote id still throws, as today
-- [ ] **Step 6. Business logic, Green: vote table.** Change `renderVoteSection` in `scripts/render-lib/article-votes.ts`: add `.rm-table` and `data-label`, keep `.rm-vote-table` for existing selectors. The labels come from the existing `VOTE_TEXT`. The Learn lessons also call `renderVoteSection` (`scripts/generate-learn/render-lesson.ts`), so their vote tables get the same ruled table and stacked rows; the homepage only uses `CHAMBER_ORDER` and `loadBallotVotes`, which do not change. Run `tests/public-pages/learn-render.test.ts` and `homepage-render.test.ts` to confirm both still pass. U4 does not regenerate the lesson pages, which U7 owns; the prebuild regenerates them on the next build.
-- [ ] **Step 7. Business logic, Red: news list (AC1.7.1).** Extend `tests/public-pages/news-list.test.ts`, 6 tests on `generateIndexHTML`:
+- [x] **Step 6. Business logic, Green: vote table.** Change `renderVoteSection` in `scripts/render-lib/article-votes.ts`: add `.rm-table` and `data-label`, keep `.rm-vote-table` for existing selectors. The labels come from the existing `VOTE_TEXT`. The Learn lessons also call `renderVoteSection` (`scripts/generate-learn/render-lesson.ts`), so their vote tables get the same ruled table and stacked rows; the homepage only uses `CHAMBER_ORDER` and `loadBallotVotes`, which do not change. Run `tests/public-pages/learn-render.test.ts` and `homepage-render.test.ts` to confirm both still pass. U4 does not regenerate the lesson pages, which U7 owns; the prebuild regenerates them on the next build.
+- [x] **Step 7. Business logic, Red: news list (AC1.7.1).** Extend `tests/public-pages/news-list.test.ts`, 6 tests on `generateIndexHTML`:
   - the page heading holds the kicker, h1 and subtitle, and the article count, with no hero panel
   - the list is an `ol` of plain items on the page width, with the filter panel after it in the source order
   - every hook id under Sources is still present exactly once
   - each item template (from `client-script-runtime/rendering.ts`) gives date, kind, title link, summary and languages, with no badge colours as the only signal
   - the filter controls and "Load more" carry `data-testid`
   - no inline `style` attribute
-- [ ] **Step 8. Business logic, Green: news list.** Change `template/hero.ts`, `article-grid.ts`, `filters.ts` and `client-script-runtime/rendering.ts` to the board.
-- [ ] **Step 9. Business logic, Red: foundation styles for news pages (AC1.7.2, AC1.7.3 look, FR1.2–FR1.5, NFR6).** New `tests/public-pages/news-styles.test.ts`, 6 tests on the stylesheets:
+- [x] **Step 8. Business logic, Green: news list.** Change `template/hero.ts`, `article-grid.ts`, `filters.ts` and `client-script-runtime/rendering.ts` to the board.
+- [x] **Step 9. Business logic, Red: foundation styles for news pages (AC1.7.2, AC1.7.3 look, FR1.2–FR1.5, NFR6).** New `tests/public-pages/news-styles.test.ts`, 6 tests on the stylesheets:
   - the reading column (`--rm-measure`) applies inside `.rm-article-body` and the older `.article-content`, not only to direct children
   - older tables (`table.dashboard-table`, `.data-table`, `.comparison-table`, bare tables in `.news-article`) get the ruled table look
   - news and article rules use only `--rm-*` tokens
   - no gradient, `url(` or radius above 4 px on panels in news or article rules
   - the vote table's stacked rows apply below `--rm-stack-below`
   - CSS bytes for the news list and article stay at or below `tests/design-foundation/css-baseline.json`
-- [ ] **Step 10. Business logic, Green: foundation styles.** Change the news-list, vote and article-body blocks of `styles/foundation/pages.css`, the reading-column rule in `layout.css`, and `styles/components/article-scannability.css`. Delete the rules that are no longer used. No change to the HTML of the older pages.
-- [ ] **Step 11. Business logic, Refactor.** Remove duplication between the article and news-list renderers, then re-run Steps 3–10 tests.
-- [ ] **Step 12. Regenerate the news pages.** Run `npx tsx scripts/render-articles.ts --all --lang all --quiet`, then `npx tsx scripts/generate-news-indexes/index.ts`, then the normaliser and `fix-hreflang --write`, which only touch the news pages here. Then check against the Step 1 baseline: every generated article's visible-text hash is unchanged, and every older page's body hash is unchanged. The only other differences allowed are the markup this plan changes and the modified-time stamps, which every regeneration rewrites (as in U2).
-- [ ] **Step 13. Frontend behaviour, Red: rendered news pages (AC1.7.1–AC1.7.3, NFR2).** New `cypress/e2e/news-direction-a.cy.js` on the news list, a newer article with votes, and an older article, at 360 and 1600 px, in light and dark:
+- [x] **Step 10. Business logic, Green: foundation styles.** Change the news-list, vote and article-body blocks of `styles/foundation/pages.css`, the reading-column rule in `layout.css`, and `styles/components/article-scannability.css`. Delete the rules that are no longer used. No change to the HTML of the older pages.
+- [x] **Step 11. Business logic, Refactor.** Remove duplication between the article and news-list renderers, then re-run Steps 3–10 tests.
+- [x] **Step 12. Regenerate the news pages.** Run `npx tsx scripts/render-articles.ts --all --lang all --quiet`, then `npx tsx scripts/generate-news-indexes/index.ts`, then the normaliser and `fix-hreflang --write`, which only touch the news pages here. Then check against the Step 1 baseline: every generated article's visible-text hash is unchanged, and every older page's body hash is unchanged. The only other differences allowed are the markup this plan changes and the modified-time stamps, which every regeneration rewrites (as in U2).
+- [x] **Step 13. Frontend behaviour, Red: rendered news pages (AC1.7.1–AC1.7.3, NFR2).** New `cypress/e2e/news-direction-a.cy.js` on the news list, a newer article with votes, and an older article, at 360 and 1600 px, in light and dark:
   - headings compute to Source Serif 4 and body text to Public Sans
   - the article body's line length stays within the reading measure
   - the vote table shows as a ruled table at 1600 px and as stacked rows with labels at 360 px
@@ -151,10 +151,10 @@ Layers that do not apply to U4: data model, repository and API. U4's testable la
   - axe reports no contrast, table or landmark issue in either theme
 
   Run it against `vite preview` and record the failure.
-- [ ] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the files of Steps 4, 6, 8 and 10 only. Regenerate as in Step 12.
-- [ ] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `news-page.cy.js` and `news-articles.cy.js`.
-- [ ] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes and `npx vite build` succeeds.
-- [ ] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the files of Steps 4, 6, 8 and 10 only. Regenerate as in Step 12.
+- [x] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `news-page.cy.js` and `news-articles.cy.js`.
+- [x] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes and `npx vite build` succeeds.
+- [x] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story to step map
 

@@ -1,6 +1,7 @@
 /**
  * @module generate-news-indexes/template/article-grid
- * @description The news list (an ordered list, skeleton items until the
+ * @description The news list as on the Direction A news board (US-0405 U4,
+ * AC1.7.1): a plain ruled ordered list, not a card grid (skeleton items until the
  * inline script fills it), the empty state for interface languages without
  * articles (AC3.2.1, AC3.2.2: links to the English and Swedish lists with
  * their counts) and the no-match state with "Clear search" (AC3.1.3).
@@ -36,7 +37,7 @@ function languageLink(lang: keyof LanguageCounts, key: string, label: string, co
 
 /** Render the article list (3 skeleton placeholders) and the empty and no-match states. */
 export function renderArticleGrid(lang: LanguageConfig, counts: LanguageCounts): string {
-  return `    <ol class="articles-grid rm-news-list" id="articles-grid" aria-busy="true">
+  return `    <ol class="rm-news-list" id="articles-grid" aria-busy="true" data-testid="news-list">
 ${skeletonCard()}
 ${skeletonCard()}
 ${skeletonCard()}
@@ -53,11 +54,11 @@ ${skeletonCard()}
 
     <div id="no-results" class="news-empty-state" role="status" hidden>
       <p data-i18n="news.noResults">${escapeHtml(lang.noResults)}</p>
-      <button type="button" id="clear-filters-btn" class="clear-filters-btn"><span class="clear-filters-label" data-i18n="news.clearSearch">Clear search</span></button>
+      <button type="button" id="clear-filters-btn" class="clear-filters-btn" data-testid="news-clear-search-button"><span class="clear-filters-label" data-i18n="news.clearSearch">Clear search</span></button>
     </div>
 
     <div class="pagination-controls" role="navigation" aria-label="${escapeHtml(lang.i18n.loadMore)}" data-i18n-attr="aria-label:news.i18n.loadMore">
       <p id="article-counter" class="article-counter" aria-live="polite" aria-atomic="true"></p>
-      <button id="load-more-btn" class="load-more-btn btn" hidden data-i18n="news.i18n.loadMore">${escapeHtml(lang.i18n.loadMore)}</button>
+      <button type="button" id="load-more-btn" class="load-more-btn btn" hidden data-testid="news-load-more-button" data-i18n="news.i18n.loadMore">${escapeHtml(lang.i18n.loadMore)}</button>
     </div>`;
 }

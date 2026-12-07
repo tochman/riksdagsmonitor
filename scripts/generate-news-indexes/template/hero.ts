@@ -1,7 +1,11 @@
 /**
  * @module generate-news-indexes/template/hero
- * @description Page heading (`<header class="news-page-heading">`) with the
- * H1, kicker, subtitle, and a `<dl>` of hero metrics.
+ * @description Page heading (`<header class="news-page-heading">`) of the
+ * news list, as on the Direction A news board (US-0405 U4, AC1.7.1): the
+ * kicker, the H1 and the subtitle on the page ground, then one plain line
+ * of facts (article count, content languages, latest date). There is no
+ * hero panel, banner or metric cards. The ids and `data-i18n` keys the
+ * browser code and translations use are kept (FR5.1).
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -24,7 +28,7 @@ export function renderHero(
       <p class="news-kicker" data-i18n="news.heroMetrics.pipeline">${escapeHtml(metricLabels.pipeline)}</p>
       <h1 data-i18n="news.title">${escapeHtml(lang.title)}</h1>
       <p class="news-page-subtitle" data-i18n="news.subtitle">${escapeHtml(lang.subtitle)}</p>
-      <dl class="news-hero-metrics" aria-label="${escapeHtml(lang.title)} statistics">
+      <dl class="news-page-facts" aria-label="${escapeHtml(lang.title)} statistics">
         <div>
           <dt data-i18n="news.heroMetrics.articles">${escapeHtml(metricLabels.articles)}</dt>
           <dd id="news-metric-articles">${articleCount.toLocaleString(lang.code)}</dd>

@@ -19,15 +19,31 @@
 
 /* Article and long-text pages: the box keeps the page edges (AC1.1.2);
    the text in it keeps a readable line length, from the inline start. */
-:where(.rm-page--article, .rm-page--long-text, .rm-article, .news-article)
+:where(.rm-page--article, .rm-page--long-text, .rm-article, article.news-article)
   > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, .rm-lead) {
+  max-inline-size: var(--rm-measure);
+}
+
+/* Generated articles are one reading column (U4, A-Article-Dark): the
+   header, contents, body, votes and related links all keep the reading
+   width. Inside the generated and the older article bodies the text keeps
+   it at any depth, not only as a direct child (US1.7 AC1.7.2, AC1.7.3). */
+.rm-article > * {
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-article .rm-article-body :where(h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote),
+.article-content :where(h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote) {
   max-inline-size: var(--rm-measure);
 }
 
 /* Pages whose content does not carry .rm-page yet (the news list's
    containers, generated and older articles) get the same edges, so the
-   main sections line up with the frame (US1.1 AC1.1.3). */
-:where(.rm-article-main > .container, .rm-article, .news-article) {
+   main sections line up with the frame (US1.1 AC1.1.3). Only the older
+   pages' <article class="news-article">: generated articles carry
+   news-article (and rm-article-body) on <body>, which must stay full
+   width so the article centres like the frame (U4). */
+:where(.rm-article-main > .container, .rm-article, article.news-article) {
   box-sizing: border-box;
   inline-size: 100%;
   max-inline-size: var(--rm-page-width);
@@ -35,7 +51,7 @@
   padding-inline: var(--rm-space-5);
 }
 
-:where(.rm-article, .news-article) {
+:where(.rm-article, article.news-article) {
   padding-block: var(--rm-space-7) var(--rm-space-8);
 }
 

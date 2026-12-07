@@ -10,6 +10,12 @@
  * and renders "How each party voted": a table with every count as text,
  * plus bars that are decoration only (`aria-hidden`).
  *
+ * Direction A (US-0405 U4, AC1.7.2, A-Tables-Phone): the table is a ruled
+ * `.rm-table` (it keeps `.rm-vote-table` for existing selectors), and every
+ * count cell carries `data-label` with its column header in the page's
+ * language, so below the stack breakpoint each party reads as a block of
+ * label and value pairs. Learn lessons use the same renderer.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -210,17 +216,20 @@ function voteBar(p: PartyVote): string {
 
 function renderVote(vote: ArticleVote, text: VoteText): string {
   const ballotId = vote.voteId.split(':')[0] ?? vote.voteId;
+  // data-label repeats the column header on each count cell, so below the
+  // stack breakpoint every row reads as label and value pairs (A-Tables-Phone).
+  const cell = (label: string, count: number): string => `<td data-label="${escapeHtml(label)}">${count}</td>`;
   const rows = vote.parties.map((p) => `            <tr>
               <th scope="row">${partyLabel(p.party, text)}${voteBar(p)}</th>
-              <td>${p.yes}</td>
-              <td>${p.no}</td>
-              <td>${p.abstain}</td>
-              <td>${p.absent}</td>
+              ${cell(text.yes, p.yes)}
+              ${cell(text.no, p.no)}
+              ${cell(text.abstain, p.abstain)}
+              ${cell(text.absent, p.absent)}
             </tr>`).join('\n');
   return `      <div class="rm-vote" data-vote-id="${escapeHtml(vote.voteId)}">
         <p class="rm-vote-result"><strong>${escapeHtml(vote.result === 'passed' ? text.passed : text.rejected)}</strong>: ${vote.yes} ${escapeHtml(text.yes.toLowerCase())}, ${vote.no} ${escapeHtml(text.no.toLowerCase())}, ${vote.abstain} ${escapeHtml(text.abstain.toLowerCase())}, ${vote.absent} ${escapeHtml(text.absent.toLowerCase())}. <a href="${escapeHtml(RIKSDAGEN_URLS.vote(ballotId))}" rel="noopener noreferrer">${escapeHtml(text.record)}</a></p>
         <div class="rm-table-scroll">
-          <table class="rm-vote-table">
+          <table class="rm-table rm-vote-table">
             <caption><span class="rm-ltr" dir="ltr">${escapeHtml(vote.committeeReport)}</span> ${escapeHtml(vote.title)}, <time datetime="${escapeHtml(vote.date)}">${escapeHtml(vote.date)}</time></caption>
             <thead><tr><th scope="col">${escapeHtml(text.party)}</th><th scope="col">${escapeHtml(text.yes)}</th><th scope="col">${escapeHtml(text.no)}</th><th scope="col">${escapeHtml(text.abstain)}</th><th scope="col">${escapeHtml(text.absent)}</th></tr></thead>
             <tbody>
