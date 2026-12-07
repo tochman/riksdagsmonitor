@@ -1,0 +1,77 @@
+{
+  "description": "U8 (US-0405) Step 1 baseline, recorded on 2026-12-07 before any U8 product change. politicianDashboard: the hooks the browser code reads on politician-dashboard.html (FR5.1), the sha256 of its <main> innerHTML (the dashboard and everything U5 owns, which U8 must not touch) and its scripts in page order (src, or sha256 of an inline body). textHashes: sha256 of the visible text inside <main> of the generated pages, with elements marked aria-hidden=\"true\", <script>, <style>, table <caption> and <thead> removed and whitespace collapsed to single spaces. Only the labels the board adds (table captions and column headers) and decorative aria-hidden marks may change.",
+  "measuredOn": "2026-12-07",
+  "politicianDashboard": {
+    "file": "politician-dashboard.html",
+    "dashboardSelector": "#politician-framework[data-rm-dashboard=\"politician\"]",
+    "ids": [
+      "politician-framework",
+      "politician-title",
+      "politician-dashboard",
+      "politician-more-charts",
+      "top10-productive-container",
+      "top10-influential-container",
+      "top10-rising-stars-container",
+      "top10-controversial-container",
+      "career-trajectory-chart",
+      "productivity-influence-chart",
+      "experience-distribution-chart"
+    ],
+    "i18nKeys": [
+      "politicians.page_title",
+      "politicians.work_in_progress_demo_data",
+      "politicians.real_cia_csv_data_integration",
+      "dashboardViews.politician.title",
+      "dashboardFramework.loading",
+      "dashboardFramework.moreCharts",
+      "politicians.comprehensive_analysis_of_sweden_s",
+      "politicians.top_10_most_productive",
+      "politicians.loading_data",
+      "politicians.top_10_most_influential",
+      "politicians.top_10_rising_stars",
+      "politicians.top_10_most_controversial",
+      "politicians.career_trajectory_analysis",
+      "politicians.productivity_vs_influence",
+      "politicians.experience_distribution",
+      "frame.skipLink",
+      "frame.tagline",
+      "frame.menu.news",
+      "frame.menu.dashboards",
+      "frame.menu.learn",
+      "frame.theme.label",
+      "frame.subscribe",
+      "frame.footer.about",
+      "frame.footer.openData",
+      "frame.footer.privacy",
+      "frame.footer.accessibility",
+      "frame.footer.sitemap",
+      "frame.footer.sourceCode",
+      "frame.footer.credit"
+    ],
+    "mainInnerHtmlSha256": "eed58ebd0e3eccdae8e24fa60244f53e1753323ff47f62a0375c7b1461e84a70",
+    "scripts": [
+      "inline:d7490753f2ebca3e038b44d203a14dfd3945fdc94e4c5c4fea3c217b752ce535",
+      "inline:a620785a4f5f7b411263b12725be3b0cb82b81a5249920345c5ed26e4f0d5400",
+      "inline:51e1404bb5cdb62c25c0bf7bf437cfe6af3d5c388e9420c060cafc3aeed30736",
+      "/src/browser/main.ts",
+      "inline:858a2b919662cec6071e39e29e23344c0d761917f835f6780b278f7bc48bbf99"
+    ]
+  },
+  "openDataI18nKeys": [
+    "openData.title",
+    "openData.lead",
+    "openData.source",
+    "openData.riksdagen",
+    "openData.file",
+    "openData.size",
+    "openData.download"
+  ],
+  "textHashes": {
+    "privacy.html": "a6c6a48f574b999ceb62fb4bf56f48ba8b7cfbe016861938082dea65be20ab9d",
+    "privacy_sv.html": "9f678668a0795393984a4a7cd021d895d87918f03ef3ee5fdb1d1dd4298014fa",
+    "political-intelligence.html": "ce39c404ed496141db985470a178f25b41ef0ab42f56a3854a0a7391daeaa7b6",
+    "political-intelligence_sv.html": "508f069d7f5616e557c476b4253a633364baaba46e348c3b71f7ca7aa3d75ba4",
+    "sitemap.html": "43a4678cd62cd2174b8da05d83bc76f51b81a491ceaeeecd052370c673bc1ce4",
+    "sitemap_sv.html": "0cc324832b32cf4cd6343e3cf6d78220d64b7d0ef5ebc15ceb3165dd2490898f"
+  }
+}

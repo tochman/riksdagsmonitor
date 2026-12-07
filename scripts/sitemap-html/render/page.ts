@@ -12,6 +12,11 @@
  *
  * Round-6 split: extracted from `scripts/generate-sitemap-html.ts`.
  *
+ * Since US-0405 U8 (AC1.10.2, FR3.7) the page has no board: the frame
+ * without the banner picture, the long-text column with `.rm-lead` and the
+ * contents list, and ruled link lists; its `.sitemap-*` rules live in
+ * `styles/foundation/pages.css`, on tokens only, with no inline style.
+ *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
  */
@@ -241,108 +246,6 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
     });
   }
 
-  const extraStyle = `
-        .sitemap-container { padding-block: 2rem; }
-        .sitemap-description--spaced { margin-block-end: 1.5rem; }
-
-        .sitemap-page-hero {
-            text-align: center;
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 2px solid var(--primary-cyan);
-        }
-
-        .sitemap-page-hero h1 {
-            font-family: var(--font-heading);
-            color: var(--primary-cyan);
-            font-size: clamp(2rem, 4vw, 3rem);
-            margin-bottom: 1rem;
-        }
-
-        .sitemap-page-hero p {
-            color: var(--light-text);
-            font-size: 1.125rem;
-        }
-
-        .sitemap-section { margin-bottom: 3rem; }
-
-        .sitemap-section h2 {
-            font-family: var(--font-heading);
-            color: var(--primary-magenta);
-            font-size: clamp(1.5rem, 3vw, 2rem);
-            margin-bottom: 1.5rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--primary-magenta);
-        }
-
-        .sitemap-section h3 {
-            font-family: var(--font-heading);
-            color: var(--primary-yellow);
-            font-size: 1.25rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .sitemap-list { list-style: none; padding: 0; }
-
-        .sitemap-list li {
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background: var(--card-bg);
-            border-radius: 8px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .sitemap-list li:hover {
-            transform: translateX(5px);
-            box-shadow: 0 4px 12px rgba(0, 217, 255, 0.2);
-        }
-
-        .sitemap-list a {
-            color: var(--primary-cyan);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.125rem;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .sitemap-list a:hover { text-decoration: underline; }
-        .sitemap-list a:focus { outline: 2px solid var(--primary-cyan); outline-offset: 2px; }
-
-        .sitemap-description {
-            color: var(--muted-text);
-            font-size: 0.9375rem;
-            line-height: 1.6;
-        }
-
-        .sitemap-article-date {
-            display: inline-block;
-            font-family: var(--font-mono, 'Courier New', monospace);
-            font-size: 0.8125rem;
-            color: var(--primary-yellow);
-            background: rgba(255, 190, 11, 0.08);
-            border: 1px solid rgba(255, 190, 11, 0.25);
-            border-radius: 4px;
-            padding: 0.125rem 0.5rem;
-            margin-bottom: 0.5rem;
-            letter-spacing: 0.02em;
-        }
-
-        .language-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-        }
-
-        .language-grid li { margin-bottom: 0; }
-
-        @media (max-width: 768px) {
-            .sitemap-container { padding-block: 1rem; }
-            .language-grid { grid-template-columns: 1fr; }
-        }
-`;
-
   const chrome = buildChrome({
     lang,
     title: seoTitle,
@@ -358,7 +261,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
       { label: t.siteMap },
     ],
     jsonLd,
-    extraStyle,
+    heroBanner: false,
     faqItems,
     speakableSelectors: ['.sitemap-page-hero h1', '.sitemap-page-hero p'],
     modifiedIso: buildIso,
@@ -367,7 +270,7 @@ export function generateSitemapHtml(lang: Language, articlesByLang: Map<Language
   const body = `    <div class="rm-page rm-page--long-text sitemap-container">
         <header class="sitemap-page-hero">
             <h1>${escapeHtml(t.siteMap)}</h1>
-            <p>${escapeHtml(t.completeNavigation)}</p>
+            <p class="rm-lead">${escapeHtml(t.completeNavigation)}</p>
         </header>
 
         <!-- Quick Navigation -->
@@ -433,7 +336,7 @@ ${articleListHtml}
         <section class="sitemap-section" id="languages">
             <h2>${escapeHtml(t.multiLanguage)}</h2>
             <p class="sitemap-description sitemap-description--spaced">${escapeHtml(t.accessPlatform)}</p>
-            <ul class="sitemap-list language-grid">
+            <ul class="sitemap-list sitemap-language-list">
 ${multiLangLinks}
             </ul>
         </section>
@@ -456,7 +359,7 @@ ${multiLangLinks}
         <!-- Other Sitemap Languages -->
         <section class="sitemap-section" id="sitemap-languages">
             <h2>${escapeHtml(t.sitemapInOtherLanguages)}</h2>
-            <ul class="sitemap-list language-grid">
+            <ul class="sitemap-list sitemap-language-list">
 ${otherLanguageLinks}
             </ul>
         </section>

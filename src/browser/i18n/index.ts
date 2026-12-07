@@ -281,7 +281,8 @@ export function translateSharedChrome(root: ParentNode): void {
   });
 }
 
-const ALLOWED_TRANSLATED_ATTRS = new Set(['aria-label', 'title', 'placeholder', 'alt', 'content']);
+/** `data-label` is the column header a ruled-table cell shows in stacked phone rows (US-0405 U8). */
+const ALLOWED_TRANSLATED_ATTRS = new Set(['aria-label', 'title', 'placeholder', 'alt', 'content', 'data-label']);
 
 const INLINE_TAGS = new Set(['A', 'STRONG', 'EM', 'B', 'I', 'SPAN', 'CODE', 'ABBR', 'SMALL', 'TIME', 'BR', 'SUP', 'SUB', 'MARK', 'KBD', 'BDI']);
 const INLINE_ATTRS = new Set(['class', 'href', 'title', 'aria-hidden', 'aria-label', 'lang', 'dir', 'datetime', 'target', 'rel', 'hreflang']);

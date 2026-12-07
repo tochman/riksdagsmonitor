@@ -78,8 +78,8 @@
 /* The one card grid (US1.3, FR1.3). Every card group uses these columns
    and this gap: as many 16rem columns as fit, one column on a phone. The
    hub tiles, the homepage steps and the older card groups on dashboards,
-   articles and the political-intelligence page share it until their
-   pages carry the class (U3, U4, U5, U8). */
+   articles share it until their pages carry the class (U3, U4, U5). The
+   political-intelligence cards carry .rm-card-grid itself (U8). */
 .rm-card-grid,
 .rm-dashboard-tiles,
 .rm-steps,
@@ -91,7 +91,6 @@
 .predictions-grid,
 .cards,
 .policy-grid,
-.pi-grid,
 .rm-reader-guide-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -111,7 +110,6 @@
 .predictions-grid > *,
 .cards > *,
 .policy-grid > *,
-.pi-grid > *,
 .rm-reader-guide-grid > * {
   min-inline-size: 0;
   overflow-wrap: anywhere;

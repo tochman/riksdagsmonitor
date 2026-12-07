@@ -104,9 +104,9 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
 
 ## Steps
 
-- [ ] **Step 1. Structure and baseline.** Record in `tests/public-pages/static-pages-hooks.json` the hooks the browser code needs on these pages (the `data-i18n` keys, `#politician-dashboard`, `data-rm-dashboard="politician"` and the dashboard's container ids). Record the visible text hash of privacy, political intelligence and sitemap, which must not change apart from labels the board changes. No product code changes.
-- [ ] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/privacy.test.ts tests/public-pages/open-data.test.ts tests/public-pages/long-text-pages.test.ts tests/generate-political-intelligence.test.ts tests/political-intelligence-leaf-modules.test.ts tests/generate-sitemap-html.test.ts tests/sitemap-html-leaf-modules.test.ts tests/dashboard-pages.test.js` runs green today, and record the command in `unit-test-instructions.md`.
-- [ ] **Step 3. Data model, Red: open data entries (ADR-005, `A-OpenData`).** Extend `tests/public-pages/open-data.test.ts`, 6 tests on `listOpenDataFiles` with a fixture `cia-data/` folder:
+- [x] **Step 1. Structure and baseline.** Record in `tests/public-pages/static-pages-hooks.json` the hooks the browser code needs on these pages (the `data-i18n` keys, `#politician-dashboard`, `data-rm-dashboard="politician"` and the dashboard's container ids). Record the visible text hash of privacy, political intelligence and sitemap, which must not change apart from labels the board changes. No product code changes.
+- [x] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/privacy.test.ts tests/public-pages/open-data.test.ts tests/public-pages/long-text-pages.test.ts tests/generate-political-intelligence.test.ts tests/political-intelligence-leaf-modules.test.ts tests/generate-sitemap-html.test.ts tests/sitemap-html-leaf-modules.test.ts tests/dashboard-pages.test.js` runs green today, and record the command in `unit-test-instructions.md`.
+- [x] **Step 3. Data model, Red: open data entries (ADR-005, `A-OpenData`).** Extend `tests/public-pages/open-data.test.ts`, 6 tests on `listOpenDataFiles` with a fixture `cia-data/` folder:
   - each entry has path, title, format, size and `builtAt`
   - `builtAt` is the build date passed to the generator, so the same input gives the same page
   - every CSV in the folder is listed, the subscriber dashboards' files included (ADR-005)
@@ -114,7 +114,7 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
   - a file missing from the manifest gets a title from its file name, as today
   - an empty folder throws instead of writing an empty table
 - [ ] **Step 4. Data model, Green: open data entries.** Extend `OpenDataEntry` in `open-data.ts` with `builtAt`, `licenceUrl` and `sourceCredit`. The build date comes from an injected `buildDate` option, which the CLI fills with the build's date. Size stays as today.
-- [ ] **Step 5. Business logic, Red: privacy and open data pages (AC1.10.1).** New `tests/public-pages/long-text-direction-a.test.ts`, 8 tests:
+- [x] **Step 5. Business logic, Red: privacy and open data pages (AC1.10.1).** New `tests/public-pages/long-text-direction-a.test.ts`, 8 tests:
   - privacy keeps the lead, the contents list and its sections, with the companies table as `.rm-table` with a caption, row headers and `data-label` on each cell
   - the privacy text is unchanged against the Step 1 hash
   - open data shows the lead, the licence paragraph with its link, and the CIA credit with a link
@@ -123,8 +123,8 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
   - "Last updated" is a `<time datetime>` with the build date
   - download links name the file in their accessible name and carry `data-testid`
   - no inline `style` attribute and no `<style>` element on either page
-- [ ] **Step 6. Business logic, Green: privacy and open data.** Change `privacy.ts` and `open-data.ts` (`renderOpenDataPage`). Add the new `openData.*` texts (licence sentence and link, source credit, "Last updated", column labels) to the 14 locale files, AI-drafted. Privacy's text stays in `PRIVACY_TEXT` in English and Swedish. Move `.rm-open-data-table` rules onto `.rm-table` and delete what is no longer used.
-- [ ] **Step 7. Business logic, Red: pages with no board (AC1.10.2, FR3.7).** New `tests/public-pages/no-board-pages.test.ts`, 7 tests on the political-intelligence generator, the sitemap generator and `politician-dashboard.html`:
+- [x] **Step 6. Business logic, Green: privacy and open data.** Change `privacy.ts` and `open-data.ts` (`renderOpenDataPage`). Add the new `openData.*` texts (licence sentence and link, source credit, "Last updated", column labels) to the 14 locale files, AI-drafted. Privacy's text stays in `PRIVACY_TEXT` in English and Swedish. Move `.rm-open-data-table` rules onto `.rm-table` and delete what is no longer used.
+- [x] **Step 7. Business logic, Red: pages with no board (AC1.10.2, FR3.7).** New `tests/public-pages/no-board-pages.test.ts`, 7 tests on the political-intelligence generator, the sitemap generator and `politician-dashboard.html`:
   - none has a `hero-banner` picture or image
   - each has exactly one frame header, one frame footer and one `main`
   - political intelligence has no inline `<style>`: `PI_EXTRA_STYLE` is gone and its rules live in `pages.css` with tokens only
@@ -132,18 +132,18 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
   - card groups on political intelligence use `.rm-card-grid` only
   - the politician dashboard keeps every hook in `static-pages-hooks.json` and its scripts unchanged
   - English and Swedish versions exist for political intelligence and sitemap, with matching structure
-- [ ] **Step 8. Business logic, Green: pages with no board.** Pass `heroBanner: false` from the political-intelligence and sitemap generators. Move `PI_EXTRA_STYLE` into a `.pi-*` block in `styles/foundation/pages.css` using tokens, and delete `render/style.ts` if nothing else uses it. Remove the banner picture from `politician-dashboard.html`, touching nothing inside the dashboard section. Do not change the shared `heroBanner` default in `scripts/render-lib/chrome`, which other generators still read.
-- [ ] **Step 9. Business logic, Red: styles (FR1.2–FR1.5, NFR6).** New `tests/public-pages/static-pages-styles.test.ts`, 6 tests on the stylesheets:
+- [x] **Step 8. Business logic, Green: pages with no board.** Pass `heroBanner: false` from the political-intelligence and sitemap generators. Move `PI_EXTRA_STYLE` into a `.pi-*` block in `styles/foundation/pages.css` using tokens, and delete `render/style.ts` if nothing else uses it. Remove the banner picture from `politician-dashboard.html`, touching nothing inside the dashboard section. Do not change the shared `heroBanner` default in `scripts/render-lib/chrome`, which other generators still read.
+- [x] **Step 9. Business logic, Red: styles (FR1.2–FR1.5, NFR6).** New `tests/public-pages/static-pages-styles.test.ts`, 6 tests on the stylesheets:
   - the long-text, open data and `.pi-*` rules use only `--rm-*` tokens
   - no gradient, `url(`, scan-line or hex pattern in those rules
   - no radius above 4 px on panels or tables
   - the open data and privacy tables stack below `--rm-stack-below`
   - right to left, the stacked label and value swap sides
   - CSS bytes for political intelligence, sitemap and the politician page stay at or below `tests/design-foundation/css-baseline.json`
-- [ ] **Step 10. Business logic, Green: styles.** Change the long-text, open data and political-intelligence blocks of `pages.css` only.
-- [ ] **Step 11. Business logic, Refactor.** Remove duplication between the page generators, then re-run Steps 3–10 tests.
-- [ ] **Step 12. Regenerate U8's pages.** Run `npx tsx scripts/generate-content-pages.ts`, `npx tsx scripts/generate-political-intelligence.ts` and `npx tsx scripts/generate-sitemap-html.ts`, then `npx tsx scripts/normalize-static-html-chrome.ts`, `npx tsx scripts/i18n-static-pages.ts` and `npx tsx scripts/fix-hreflang.ts --write`. Keep only the changes to `privacy.html`, `privacy_sv.html`, `open-data/index.html`, `political-intelligence.html`, `political-intelligence_sv.html`, `sitemap.html`, `sitemap_sv.html` and `politician-dashboard.html`. Discard any change to the Subscribe, sign-in, account, members' or other pages, which other units own. The sitemap lists pages that exist in this copy of the project; its links do not depend on other units' new files.
-- [ ] **Step 13. Frontend behaviour, Red: rendered pages (AC1.10.1, AC1.10.2, NFR2).** New `cypress/e2e/static-pages-direction-a.cy.js` over privacy, open data, the politician dashboard, political intelligence and the sitemap, at 360 and 1600 px, in light and dark:
+- [x] **Step 10. Business logic, Green: styles.** Change the long-text, open data and political-intelligence blocks of `pages.css` only.
+- [x] **Step 11. Business logic, Refactor.** Remove duplication between the page generators, then re-run Steps 3–10 tests.
+- [x] **Step 12. Regenerate U8's pages.** Run `npx tsx scripts/generate-content-pages.ts`, `npx tsx scripts/generate-political-intelligence.ts` and `npx tsx scripts/generate-sitemap-html.ts`, then `npx tsx scripts/normalize-static-html-chrome.ts`, `npx tsx scripts/i18n-static-pages.ts` and `npx tsx scripts/fix-hreflang.ts --write`. Keep only the changes to `privacy.html`, `privacy_sv.html`, `open-data/index.html`, `political-intelligence.html`, `political-intelligence_sv.html`, `sitemap.html`, `sitemap_sv.html` and `politician-dashboard.html`. Discard any change to the Subscribe, sign-in, account, members' or other pages, which other units own. The sitemap lists pages that exist in this copy of the project; its links do not depend on other units' new files.
+- [x] **Step 13. Frontend behaviour, Red: rendered pages (AC1.10.1, AC1.10.2, NFR2).** New `cypress/e2e/static-pages-direction-a.cy.js` over privacy, open data, the politician dashboard, political intelligence and the sitemap, at 360 and 1600 px, in light and dark:
   - headings compute to Source Serif 4 and body text to Public Sans
   - every section shares the page edges, and no banner image is computed
   - the open data and privacy tables are ruled at 1600 px and stacked rows with labels at 360 px, with no sideways scrolling
@@ -152,10 +152,10 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
   - axe reports no contrast, table or landmark issue in either theme, including Arabic with `?lang=ar` on open data
 
   Run it against `vite preview` and record the failure.
-- [ ] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the files of Steps 4–10 only. Regenerate as in Step 12.
-- [ ] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `public-pages.cy.js`, `sitemap.cy.js` and `politician-dashboard.cy.js`.
-- [ ] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the new `openData.*` texts, the prebuild passes the build date to the open data generator, and `npx vite build` succeeds.
-- [ ] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 14. Frontend behaviour, Green.** Fix what the spec finds, in the files of Steps 4–10 only. Regenerate as in Step 12. As the person decided on 2026-12-07, two more changes are allowed: (1) delete the old `.error-message`, `.chart-card` and `.chart-card::before` rules (and other legacy rules there that override the foundation, such as `.loading-spinner` and `.top10-list`) from the inline `<style>` in the `<head>` of `politician-dashboard.html`, leaving `<main>`, the dashboard section and its scripts unchanged; (2) add `data-label` to `ALLOWED_TRANSLATED_ATTRS` in `src/browser/i18n/index.ts`, with a failing test first, so stacked-row labels follow the interface language.
+- [x] **Step 15. Frontend behaviour, Refactor.** Re-run the Steps 3–14 tests, plus the existing `public-pages.cy.js`, `sitemap.cy.js` and `politician-dashboard.cy.js`.
+- [x] **Step 16. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the new `openData.*` texts, the prebuild passes the build date to the open data generator, and `npx vite build` succeeds.
+- [x] **Step 17. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story to step map
 
@@ -172,7 +172,8 @@ Layers that do not apply to U8: repository and API. U8's testable layers are dat
   - `scripts/generate-content-pages/privacy.ts`, `open-data.ts`, `cli.ts` (the build date option)
   - `scripts/political-intelligence/render/page.ts`, `grid.ts`, `daily-day.ts`; `scripts/political-intelligence/render/style.ts` deleted if unused
   - `scripts/sitemap-html/render/page.ts`
-  - `politician-dashboard.html` (the banner picture only)
+  - `politician-dashboard.html` (the banner picture, and the legacy rules in its head `<style>` per Step 14)
+  - `src/browser/i18n/index.ts` (`data-label` allowed as a translated attribute, Step 14)
   - `styles/foundation/pages.css` (the long-text, open data and political-intelligence blocks only)
   - `privacy.html`, `privacy_sv.html`, `open-data/index.html`, `political-intelligence.html`, `political-intelligence_sv.html`, `sitemap.html`, `sitemap_sv.html`, regenerated
   - `src/browser/i18n/locales/*.json` (14 files, `openData.*` keys only)

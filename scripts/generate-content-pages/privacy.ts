@@ -11,7 +11,13 @@
  * (see TRANSLATION_GUIDE.md). Like the political-intelligence and sitemap
  * pages it is a content page in English and Swedish, so its text lives
  * here rather than in the interface locales. It also writes the open-data
- * page; {@link generateContentPages} writes all three.
+ * page; {@link generateContentPages} writes all three, dating the open
+ * data files with the build date it is given.
+ *
+ * Since US-0405 U8 (AC1.10.1) the companies that handle the data are a
+ * ruled `.rm-table` with a caption, row headers and `data-label` cells,
+ * which stacks on a phone; read row by row it says the same sentences as
+ * the list it replaces.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -27,11 +33,25 @@ import { listOpenDataFiles, renderOpenDataPage } from './open-data.js';
 /** The languages the privacy page is written in. */
 export type PrivacyLanguage = 'en' | 'sv';
 
+/**
+ * A ruled table (`.rm-table`, US1.3). Each row is a row header and one
+ * value; read together they make the sentence the page said before as a
+ * list item ("Supabase" + "stores your account…"), so the text is unchanged.
+ */
+interface TableBlock {
+  readonly caption: string;
+  /** The row-header column and the value column. */
+  readonly columns: readonly [string, string];
+  readonly rows: ReadonlyArray<readonly [string, string]>;
+}
+
+type Block = string | readonly string[] | TableBlock;
+
 interface Section {
   readonly id: string;
   readonly heading: string;
-  /** Paragraphs or lists; `{{account}}` becomes the link to the account page. */
-  readonly blocks: ReadonlyArray<string | readonly string[]>;
+  /** Paragraphs, lists or a table; `{{account}}` becomes the link to the account page. */
+  readonly blocks: readonly Block[];
 }
 
 interface PrivacyText {
@@ -84,7 +104,15 @@ export const PRIVACY_TEXT: Readonly<Record<PrivacyLanguage, PrivacyText>> = {
         heading: 'Who handles it for us',
         blocks: [
           'Three companies handle this data for us, and only for the jobs below:',
-          ['Supabase stores your account and your saved searches.', 'Stripe takes your payments and holds your card details.', 'Resend sends our emails to you.'],
+          {
+            caption: 'Companies that handle your data',
+            columns: ['Company', 'What it does'],
+            rows: [
+              ['Supabase', 'stores your account and your saved searches.'],
+              ['Stripe', 'takes your payments and holds your card details.'],
+              ['Resend', 'sends our emails to you.'],
+            ],
+          },
         ],
       },
       {
@@ -135,7 +163,15 @@ export const PRIVACY_TEXT: Readonly<Record<PrivacyLanguage, PrivacyText>> = {
         heading: 'Vilka som hanterar det åt oss',
         blocks: [
           'Tre företag hanterar uppgifterna åt oss, och bara för det som står här:',
-          ['Supabase sparar ditt konto och dina sparade sökningar.', 'Stripe tar emot dina betalningar och har dina kortuppgifter.', 'Resend skickar våra mejl till dig.'],
+          {
+            caption: 'Företag som hanterar dina uppgifter',
+            columns: ['Företag', 'Vad det gör'],
+            rows: [
+              ['Supabase', 'sparar ditt konto och dina sparade sökningar.'],
+              ['Stripe', 'tar emot dina betalningar och har dina kortuppgifter.'],
+              ['Resend', 'skickar våra mejl till dig.'],
+            ],
+          },
         ],
       },
       {
@@ -156,9 +192,29 @@ function fileFor(lang: PrivacyLanguage): string {
   return lang === 'sv' ? 'privacy_sv.html' : 'privacy.html';
 }
 
-function renderBlock(block: string | readonly string[], accountLink: string): string {
+function isTable(block: Block): block is TableBlock {
+  return typeof block === 'object' && 'rows' in block;
+}
+
+function renderTable(table: TableBlock): string {
+  const [rowHeader, valueHeader] = table.columns.map(escapeHtml);
+  const rows = table.rows.map(([name, value]) => `            <tr>
+              <th scope="row">${escapeHtml(name)}</th>
+              <td data-label="${valueHeader}">${escapeHtml(value)}</td>
+            </tr>`).join('\n');
+  return `        <table class="rm-table">
+          <caption>${escapeHtml(table.caption)}</caption>
+          <thead><tr><th scope="col">${rowHeader}</th><th scope="col">${valueHeader}</th></tr></thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table>`;
+}
+
+function renderBlock(block: Block, accountLink: string): string {
   const fill = (s: string): string => escapeHtml(s).replace('{{account}}', accountLink);
   if (typeof block === 'string') return `        <p>${fill(block)}</p>`;
+  if (isTable(block)) return renderTable(block);
   return `        <ul>\n${block.map((item) => `          <li>${fill(item)}</li>`).join('\n')}\n        </ul>`;
 }
 
@@ -201,6 +257,8 @@ export interface GenerateContentPagesOptions {
   readonly outDir: string;
   /** The CIA data folder listed on the open-data page. */
   readonly dataDir: string;
+  /** The build date, `YYYY-MM-DD`, shown as each file's "Last updated". */
+  readonly buildDate: string;
 }
 
 /** Write `privacy.html`, `privacy_sv.html` and `open-data/index.html`; returns the paths written. */
@@ -214,7 +272,7 @@ export function generateContentPages(opts: GenerateContentPagesOptions): string[
   const openDataDir = join(opts.outDir, 'open-data');
   mkdirSync(openDataDir, { recursive: true });
   const openDataFile = join(openDataDir, 'index.html');
-  writeFileSync(openDataFile, renderOpenDataPage(listOpenDataFiles(opts.dataDir, { hrefBase: '../cia-data/' })));
+  writeFileSync(openDataFile, renderOpenDataPage(listOpenDataFiles(opts.dataDir, { hrefBase: '../cia-data/', buildDate: opts.buildDate })));
   written.push(openDataFile);
   return written;
 }

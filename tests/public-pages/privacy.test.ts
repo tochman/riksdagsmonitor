@@ -56,7 +56,7 @@ describe('privacy link', () => {
     expect(footer.querySelector('a[data-i18n="frame.footer.openData"]')?.getAttribute('href')).toBe('../open-data/index.html');
 
     const out = tempDir('content');
-    generateContentPages({ outDir: out, dataDir: fixturePath('cia-data') });
+    generateContentPages({ outDir: out, dataDir: fixturePath('cia-data'), buildDate: '2026-12-06' });
     expect(readFileSync(join(out, 'privacy.html'), 'utf8')).toContain('id="how-long"');
     expect(readFileSync(join(out, 'privacy_sv.html'), 'utf8')).toContain('lang="sv"');
     const openData = parse(readFileSync(join(out, 'open-data', 'index.html'), 'utf8'));

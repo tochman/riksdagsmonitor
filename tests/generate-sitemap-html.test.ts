@@ -177,9 +177,13 @@ describe('Sitemap HTML Generation', () => {
       expect(html).toContain('hreflang="sv"');
       expect(html).toContain('hreflang="x-default"');
       // Only the EN + SV static copies exist, so only they are alternates.
+      // The frame footer's language row (U2) links every interface language
+      // with its own hreflang, so look only at the <link rel="alternate"> tags.
       expect(html).toContain('hreflang="sv" href="https://riksdagsmonitor.com/sitemap_sv.html"');
-      expect(html).not.toContain('hreflang="nb"');
-      expect(html).not.toContain('hreflang="de"');
+      const alternates = (html.match(/<link rel="alternate"[^>]*>/g) ?? []).join('\n');
+      expect(alternates).toContain('hreflang="sv"');
+      expect(alternates).not.toContain('hreflang="nb"');
+      expect(alternates).not.toContain('hreflang="de"');
     });
 
     it('should include article links for the target language', () => {

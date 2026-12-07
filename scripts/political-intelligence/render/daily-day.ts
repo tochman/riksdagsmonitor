@@ -9,6 +9,8 @@
  * string builder.
  *
  * Round-6 split: extracted from `scripts/generate-political-intelligence.ts`.
+ * Since US-0405 U8 the artifact disclosure has no ▸ marker: the summary is
+ * its label and count, under a fine rule (`styles/foundation/pages.css`).
  *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
@@ -65,7 +67,6 @@ export function renderDailyDay(day: DailyDay, t: PiTranslations, lang: Language)
       ? `
               <details class="pi-stream-artifacts">
                 <summary class="pi-stream-artifacts-summary">
-                  <span class="pi-stream-artifacts-toggle" aria-hidden="true">▸</span>
                   <span class="pi-stream-artifacts-label">${escapeHtml(t.expandArtifacts)}</span>
                   <span class="pi-stream-artifacts-count">(${s.artifacts.length})</span>
                 </summary>

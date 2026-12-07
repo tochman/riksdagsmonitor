@@ -1,7 +1,7 @@
 /* ==================================================
    Direction A public pages (U4): the homepage bands and hemicycle, the
-   news list layout, article votes, Learn, the contents list and the
-   open-data table.
+   news list layout, article votes, Learn, the contents list, the
+   open-data page, and the political-intelligence and site map pages (U8).
 
    Built only from the --rm-* tokens. Logical properties throughout, so
    right-to-left pages mirror (AC1.5.1). Mobile first: side panels stack
@@ -936,6 +936,245 @@ article.news-article table thead th {
   max-inline-size: var(--rm-measure);
 }
 
+/* ---------- Political intelligence (U8, AC1.10.2, FR3.7) ----------
+   No board: the long-text column, a fine rule above each section and each
+   day, the cards from the one card grid (layout.css), and plain ruled
+   lists. Tokens only; links and summaries keep the 44 px touch size. */
+
+.pi-page-hero {
+  margin-block-end: var(--rm-space-5);
+}
+
+.pi-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2) var(--rm-space-5);
+  margin-block-start: var(--rm-space-4);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-stat {
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.pi-stat strong {
+  margin-inline-end: var(--rm-space-1);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-section {
+  margin-block-end: var(--rm-space-7);
+}
+
+.pi-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--rm-space-2) var(--rm-space-4);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-section-header h2 {
+  margin: 0;
+}
+
+.pi-section-link a,
+.pi-card-link a,
+.pi-day-github {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+}
+
+.pi-section-desc,
+.pi-stream-desc {
+  color: var(--rm-color-secondary);
+}
+
+.pi-card-title {
+  margin: 0 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+}
+
+.pi-card-desc,
+.pi-card-meta,
+.pi-card-link {
+  margin: 0 0 var(--rm-space-2);
+}
+
+.pi-card-file,
+.pi-artifact-file {
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+  overflow-wrap: anywhere;
+}
+
+.pi-day {
+  padding-block: var(--rm-space-4);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rm-space-2) var(--rm-space-4);
+}
+
+.pi-day-header h3 {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-day-total,
+.pi-stream-count,
+.pi-stream-artifacts-count {
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-day-github {
+  margin-inline-start: auto;
+}
+
+.pi-streams {
+  margin: var(--rm-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pi-stream {
+  padding-block: var(--rm-space-2);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-stream-link {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+}
+
+.pi-stream-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.pi-stream-desc {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+}
+
+.pi-stream-artifacts-summary,
+.pi-older-toggle,
+.pi-faq-item summary,
+.sitemap-faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  cursor: pointer;
+}
+
+.pi-artifact-list {
+  margin: var(--rm-space-2) 0 0;
+  padding-inline-start: var(--rm-space-5);
+}
+
+.pi-artifact {
+  margin-block: var(--rm-space-1);
+}
+
+.pi-artifact a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rm-space-2);
+}
+
+.pi-older-details,
+.pi-faq-item,
+.sitemap-faq-item {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-older-details {
+  margin-block-start: var(--rm-space-4);
+}
+
+.pi-faq-item summary,
+.sitemap-faq-item summary {
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+/* ---------- Site map (U8, AC1.10.2, FR3.7) ----------
+   No board: the long-text column and ruled link lists; the language lists
+   take the card grid's columns. The FAQ shares the rules above. */
+
+.sitemap-page-hero {
+  margin-block-end: var(--rm-space-5);
+}
+
+.sitemap-section {
+  margin-block-end: var(--rm-space-7);
+}
+
+.sitemap-section h2 {
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.sitemap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sitemap-list li {
+  padding-block: var(--rm-space-2);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.sitemap-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  font-weight: 600;
+}
+
+.sitemap-description {
+  margin: 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.sitemap-description--spaced {
+  margin-block-end: var(--rm-space-4);
+}
+
+.sitemap-article-date {
+  display: block;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.sitemap-language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  column-gap: var(--rm-space-5);
+}
+
 /* ---------- Learn ---------- */
 
 /* The index carries both lesson lists and the empty state; the interface
@@ -1063,19 +1302,21 @@ html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-
   min-block-size: var(--rm-touch);
 }
 
-/* ---------- Open data ---------- */
+/* ---------- Open data (U8, A-OpenData) ----------
+   The downloads table is a ruled .rm-table (U1): its rules, header and
+   stacked phone rows come from there. Here only the row header: the
+   dataset's name, with its file path under it. */
 
-.rm-open-data-table th,
-.rm-open-data-table td {
-  padding: var(--rm-space-2) var(--rm-space-3);
-  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
-  text-align: start;
-  vertical-align: top;
+.rm-open-data .rm-open-data-name {
+  display: block;
+  font-weight: 600;
 }
 
-.rm-open-data-table code {
+.rm-open-data .rm-table code {
+  display: block;
   font-size: var(--rm-font-size-xs);
   color: var(--rm-color-label);
+  overflow-wrap: anywhere;
 }
 
 /* ---------- Billing: Subscribe and account (U6) ---------- */

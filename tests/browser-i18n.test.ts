@@ -117,6 +117,14 @@ describe('applyTranslations', () => {
     expect(a.getAttribute('title')).toBe('Zurück');
   });
 
+  it('translates the data-label of a ruled-table cell, so stacked phone rows read in the language (US-0405 U8)', () => {
+    document.body.innerHTML = '<table><tr><td data-label="Back" data-i18n-attr="data-label:a.label">1</td><td data-label="x" data-i18n-attr="data-foo:a.label">2</td></tr></table>';
+    applyTranslations(document);
+    const [cell, other] = [...document.querySelectorAll('td')];
+    expect(cell!.getAttribute('data-label')).toBe('Zurück');
+    expect(other!.hasAttribute('data-foo')).toBe(false);
+  });
+
   it('leaves the English source text when a key is missing', () => {
     document.body.innerHTML = '<h2 data-i18n="a.nope">Original</h2>';
     applyTranslations(document);

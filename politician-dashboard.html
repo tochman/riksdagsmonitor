@@ -39,57 +39,6 @@
 
 <!-- Fonts -->
 <style>
-.dashboard-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-.dashboard-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
-
-.dashboard-header h1 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  color: var(--primary-cyan, #00d9ff);
-  margin-bottom: 1rem;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-.chart-card {
-  background: var(--mid-bg, #1a1e3d);
-  border: 1px solid var(--primary-cyan, #00d9ff);
-  border-radius: 8px;
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.chart-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--primary-cyan, #00d9ff), var(--primary-magenta, #ff006e));
-}
-
-.chart-card h2 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.25rem;
-  color: var(--light-text, #e0e0e0);
-  margin-bottom: 1rem;
-}
-
 .chart-card-spacing {
   margin-top: 2rem;
 }
@@ -98,21 +47,6 @@
   position: relative;
   height: 400px;
   margin-top: 1rem;
-}
-
-.loading-spinner {
-  text-align: center;
-  padding: 2rem;
-  color: var(--primary-cyan, #00d9ff);
-}
-
-.error-message {
-  background: rgba(255, 0, 110, 0.1);
-  border: 1px solid var(--primary-magenta, #ff006e);
-  border-radius: 4px;
-  padding: 1rem;
-  color: var(--primary-magenta, #ff006e);
-  margin: 1rem 0;
 }
 
 .wip-banner {
@@ -140,49 +74,9 @@
   margin: 1rem 0;
 }
 
-.top10-list li {
-  display: flex;
-  align-items: center;
-  padding: 0.75rem;
-  margin-bottom: 0.5rem;
-  background: rgba(0, 217, 255, 0.05);
-  border-left: 3px solid var(--primary-cyan, #00d9ff);
-  border-radius: 4px;
-}
-
-.top10-list .rank {
-  font-family: 'Orbitron', sans-serif;
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--primary-cyan, #00d9ff);
-  min-width: 3rem;
-  text-align: center;
-}
-
-.top10-list .name {
-  flex: 1;
-  color: var(--light-text, #e0e0e0);
-}
-
-.top10-list .party {
-  font-size: 0.875rem;
-  color: var(--primary-yellow, #ffbe0b);
-  margin-left: 1rem;
-}
-
-.top10-list .score {
-  font-family: 'Share Tech Mono', monospace;
-  color: var(--primary-magenta, #ff006e);
-  margin-left: 1rem;
-}
-
 @media (max-width: 768px) {
   .chart-wrapper {
     height: 300px;
-  }
-  
-  .dashboard-grid {
-    grid-template-columns: 1fr;
   }
 }
 </style>
@@ -289,13 +183,6 @@
         </div>
       </div>
     </header>
-    <div class="hero-banner" aria-hidden="true">
-      <picture class="hero-banner-picture">
-        <source type="image/avif" srcset="images/riksdagsmonitor-banner-480w.avif 480w, images/riksdagsmonitor-banner-768w.avif 768w, images/riksdagsmonitor-banner-1024w.avif 1024w, images/riksdagsmonitor-banner-1536w.avif 1536w" sizes="100vw">
-        <source type="image/webp" srcset="images/riksdagsmonitor-banner-480w.webp 480w, images/riksdagsmonitor-banner-768w.webp 768w, images/riksdagsmonitor-banner-1024w.webp 1024w, images/riksdagsmonitor-banner-1536w.webp 1536w" sizes="100vw">
-        <img src="images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
-      </picture>
-    </div>
 
 <main id="main-content" class="rm-page rm-page--dashboard">
 <!-- WIP Banner: the page shows demo data; it stays above everything else (U5). -->
