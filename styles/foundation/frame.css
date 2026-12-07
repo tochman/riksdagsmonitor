@@ -71,7 +71,9 @@
   max-inline-size: var(--rm-page-width);
   margin-inline: auto;
   padding-block: var(--rm-space-2);
-  padding-inline: var(--rm-space-4);
+  /* The same gutter as the page shells, so the frame and the content
+     share their edges at every width (US1.1 AC1.1.2). */
+  padding-inline: var(--rm-space-5);
 }
 
 /* The name: plain serif text, read left to right inside RTL pages. */
@@ -255,7 +257,7 @@
   max-inline-size: var(--rm-page-width);
   margin-inline: auto;
   padding-block: var(--rm-space-5);
-  padding-inline: var(--rm-space-4);
+  padding-inline: var(--rm-space-5);
 }
 
 :root .rm-frame-footer .rm-frame-footer-list {
@@ -296,11 +298,6 @@
 @media (min-width: 900px) {
   :root .rm-frame-header-inner {
     flex-wrap: nowrap;
-    padding-inline: var(--rm-space-5);
-  }
-
-  :root .rm-frame-footer-inner {
-    padding-inline: var(--rm-space-5);
   }
 }
 

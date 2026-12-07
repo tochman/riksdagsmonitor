@@ -17,10 +17,11 @@
   padding-block: var(--rm-space-7) var(--rm-space-8);
 }
 
-/* Article and long-text pages: one readable column. */
-.rm-page--article,
-.rm-page--long-text {
-  max-inline-size: calc(var(--rm-measure) + 2 * var(--rm-space-5));
+/* Article and long-text pages: the box keeps the page edges (AC1.1.2);
+   the text in it keeps a readable line length, from the inline start. */
+:where(.rm-page--article, .rm-page--long-text, .rm-article, .news-article)
+  > :where(h1, h2, h3, h4, h5, h6, p, ul, ol, dl, blockquote, .rm-lead) {
+  max-inline-size: var(--rm-measure);
 }
 
 /* Pages whose content does not carry .rm-page yet (the news list's
@@ -35,7 +36,6 @@
 }
 
 :where(.rm-article, .news-article) {
-  max-inline-size: calc(var(--rm-measure) + 2 * var(--rm-space-5));
   padding-block: var(--rm-space-7) var(--rm-space-8);
 }
 
