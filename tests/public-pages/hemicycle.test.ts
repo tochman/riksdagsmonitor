@@ -5,8 +5,9 @@
  */
 import { describe, it, expect } from 'vitest';
 
-import { renderHemicycle, renderSeatSummary, seatPositions } from '../../scripts/generate-homepage/hemicycle.js';
-import { seatSplit } from '../../scripts/generate-homepage/seats.js';
+import { renderHemicycle, renderSeatKey, renderSeatList, renderSeatSummary, seatPositions } from '../../scripts/generate-homepage/hemicycle.js';
+import { PARTY_ORDER, SeatDataError, seatSplit } from '../../scripts/generate-homepage/seats.js';
+import { LIGHT_THEME_COLORS } from '../../src/browser/shared/theme.js';
 
 const FULL = seatSplit(new Map([
   ['V', 21], ['S', 106], ['MP', 18], ['C', 24], ['L', 16], ['KD', 19], ['M', 66], ['SD', 70], ['-', 9],
@@ -91,5 +92,80 @@ describe('renderSeatSummary', () => {
     expect(html).toContain('data-i18n="home.seats.vacant"');
     expect(html).toContain('data-i18n="home.parties.S"');
     expect(html).toMatch(/<p id="x"/);
+  });
+});
+
+/* U3 (US1.6 AC1.6.2): the hemicycle beside the seat list, as on the board A-Home-Dark. */
+
+function parse(html: string): Document {
+  return new DOMParser().parseFromString(`<!DOCTYPE html><html><body>${html}</body></html>`, 'text/html');
+}
+
+const SUMMARY_ID = 'rm-home-seats-summary';
+const chamber = parse(`${renderHemicycle(FULL, { summaryId: SUMMARY_ID })}${renderSeatKey(FULL, { term: '2022–2026', headingId: 'rm-home-seats-title' })}${renderSeatSummary(FULL, { id: SUMMARY_ID })}`);
+const items = [...chamber.querySelectorAll('ul.rm-seat-list > li')];
+
+describe('hemicycle and seat list (U3, AC1.6.2)', () => {
+  it('is an image whose accessible name gives the seat count', () => {
+    const svg = chamber.querySelector('svg.rm-hemicycle')!;
+    expect(svg.getAttribute('role')).toBe('img');
+    const nameIds = (svg.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean);
+    expect(nameIds.length).toBeGreaterThan(0);
+    const name = nameIds.map((id) => textOf(chamber.getElementById(id)?.innerHTML ?? '')).join(' ');
+    expect(name).toMatch(/\b349\b/);
+    expect(name).toContain('Social Democrats (S) 106');
+  });
+
+  it('draws 349 seats in each party\'s colour, with the total and its label in the middle', () => {
+    const circles = [...chamber.querySelectorAll('svg.rm-hemicycle circle')];
+    expect(circles).toHaveLength(349);
+    const fillOf = (code: string): Set<string | null> => new Set(circles.filter((c) => c.getAttribute('data-seat') === code).map((c) => c.getAttribute('fill')));
+    for (const code of ['V', 'S', 'MP', 'C', 'L', 'KD', 'M', 'SD']) {
+      expect(fillOf(code), code).toEqual(new Set([LIGHT_THEME_COLORS.parties[code]]));
+    }
+    expect(textOf(chamber.querySelector('.rm-hemicycle-total')?.outerHTML ?? '')).toBe('349');
+    const unit = chamber.querySelector('.rm-hemicycle-unit');
+    expect(unit?.getAttribute('data-i18n')).toBe('home.seats.unit');
+    expect(textOf(unit?.outerHTML ?? '')).toBe('seats');
+  });
+
+  it('lists every party with its name, seats and share of the chamber, in seating order', () => {
+    const list = chamber.querySelector('ul.rm-seat-list')!;
+    expect(list.previousElementSibling?.tagName).toBe('H2');
+    const parties = items.map((li) => li.getAttribute('data-seat-party')).filter((code) => PARTY_ORDER.includes(code!));
+    expect(parties).toEqual(PARTY_ORDER.filter((code) => FULL.shares.some((s) => s.code === code)));
+    const social = items.find((li) => li.getAttribute('data-seat-party') === 'S')!;
+    expect(textOf(social.querySelector('.rm-seat-name')!.innerHTML)).toBe('Social Democrats (S)');
+    expect(textOf(social.querySelector('.rm-seat-share')!.innerHTML)).toBe('30.4%');
+    expect(textOf(social.querySelector('.rm-seat-count')!.innerHTML)).toBe('106');
+    expect(textOf(social.innerHTML)).toMatch(/106$/);
+  });
+
+  it('pairs each colour with the party\'s name and number, never colour alone', () => {
+    for (const li of items) {
+      const code = li.getAttribute('data-seat-party')!;
+      const swatch = li.querySelector('svg.rm-seat-swatch');
+      expect(swatch?.getAttribute('aria-hidden'), code).toBe('true');
+      if (PARTY_ORDER.includes(code)) {
+        expect(swatch?.querySelector('circle')?.getAttribute('fill'), code).toBe(LIGHT_THEME_COLORS.parties[code]);
+      }
+      expect(textOf(li.querySelector('.rm-seat-name')?.innerHTML ?? ''), code).not.toBe('');
+      expect(textOf(li.querySelector('.rm-seat-count')?.innerHTML ?? ''), code).toMatch(/^\d+$/);
+    }
+  });
+
+  it('names the term in the seat list heading', () => {
+    const heading = chamber.getElementById('rm-home-seats-title')!;
+    expect(heading.tagName).toBe('H2');
+    expect(heading.querySelector('[data-i18n="home.seats.caption"]')).not.toBeNull();
+    expect(textOf(heading.innerHTML)).toBe('Seats by party 2022–2026');
+    expect(heading.querySelector('[dir="ltr"]')?.textContent).toBe('2022–2026');
+  });
+
+  it('refuses a party it has no name or colour for, instead of drawing a wrong chamber', () => {
+    const unknown = seatSplit(new Map([['S', 300], ['NYD', 49]]));
+    expect(() => renderHemicycle(unknown, { summaryId: 's' })).toThrow(SeatDataError);
+    expect(() => renderSeatList(unknown)).toThrow(/NYD/);
+    expect(() => renderSeatList(WITH_VACANCIES)).not.toThrow();
   });
 });

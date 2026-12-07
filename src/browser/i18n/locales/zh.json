@@ -258,7 +258,8 @@
       "summary": "瑞典议会的349个席位（按政党）：",
       "caption": "各党席位",
       "vacant": "空缺",
-      "independent": "无党派"
+      "independent": "无党派",
+      "unit": "个议席"
     },
     "thisWeek": {
       "title": "本周议会全体会议",

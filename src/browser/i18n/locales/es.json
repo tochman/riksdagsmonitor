@@ -258,7 +258,8 @@
       "summary": "Los 349 escaños del Riksdag, por partido:",
       "caption": "Escaños por partido",
       "vacant": "Vacante",
-      "independent": "Independiente"
+      "independent": "Independiente",
+      "unit": "escaños"
     },
     "thisWeek": {
       "title": "Esta semana en el pleno",

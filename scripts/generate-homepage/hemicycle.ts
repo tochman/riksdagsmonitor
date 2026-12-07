@@ -15,13 +15,21 @@
  * `data-i18n` keys so the browser reads it in the interface language
  * (AC2.2.2). Colours are presentation attributes, not inline styles.
  *
+ * U3 of the US-0405 design overhaul (US1.6 AC1.6.2, board `A-Home-Dark`)
+ * adds the total with the word "seats" under the arc, and the seat list
+ * beside the drawing (`renderSeatKey`): a heading that names the term, then
+ * every share in seating order with a decorative colour dot, its name, its
+ * share of the chamber and its seats, so a colour is never the only clue.
+ * A party with seats but no name or colour fails with `SeatDataError`
+ * rather than being drawn as an independent.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
 import { escapeHtml } from '../html-utils.js';
 import { LIGHT_THEME_COLORS } from '../../src/browser/shared/theme.js';
-import { PARTY_NAMES, type SeatShare, type SeatSplit } from './seats.js';
+import { PARTY_NAMES, SeatDataError, type SeatShare, type SeatSplit } from './seats.js';
 
 /** One seat's place on the drawing. */
 export interface SeatPoint {
@@ -39,7 +47,10 @@ const ROW_GAP = 26;
 const CENTRE_X = 410;
 const CENTRE_Y = 360;
 const SEAT_RADIUS = 7.2;
-const VIEW_BOX = '0 0 820 380';
+/** Room under the arc for the total and its label, as on the board. */
+const VIEW_BOX = '0 0 820 430';
+const TOTAL_Y = 400;
+const UNIT_Y = 424;
 
 /** Seat colour for members without a party (dark grey, distinct from the vacant outline). */
 const INDEPENDENT_COLOUR = '#5b6472';
@@ -76,18 +87,37 @@ export function seatPositions(total: number, rows: number = ROWS): SeatPoint[] {
   return points.sort((p, q) => q.angle - p.angle);
 }
 
+/**
+ * Fail when a party in the split has no name or colour: it would be drawn
+ * in the independents' grey under its bare code, a wrong chamber. A new
+ * party needs its colour in `src/browser/shared/theme.ts`, its name in
+ * `PARTY_NAMES` and its `home.parties.<code>` text before it is drawn.
+ */
+function assertKnownParties(split: SeatSplit): void {
+  const unknown = split.shares
+    .filter((share) => share.kind === 'party' && (!PARTY_NAMES[share.code] || !LIGHT_THEME_COLORS.parties[share.code]))
+    .map((share) => `${share.code} (${share.seats} seats)`);
+  if (unknown.length > 0) {
+    throw new SeatDataError(`The seat data has parties without a name or colour: ${unknown.join(', ')}. Add them before drawing the chamber.`);
+  }
+}
+
 function seatFill(share: SeatShare): string {
   if (share.kind === 'vacant') return 'none';
   if (share.kind === 'independent') return INDEPENDENT_COLOUR;
-  return LIGHT_THEME_COLORS.parties[share.code] ?? INDEPENDENT_COLOUR;
+  return LIGHT_THEME_COLORS.parties[share.code]!;
 }
 
 function seatClass(share: SeatShare): string {
   return share.kind === 'vacant' ? 'rm-seat rm-seat--vacant' : `rm-seat rm-seat--${share.kind}`;
 }
 
-/** The hemicycle as an inline SVG image named by the seat summary with id `summaryId`. */
+/**
+ * The hemicycle as an inline SVG image named by the seat summary with id
+ * `summaryId`, with the total and the word "seats" under the arc.
+ */
 export function renderHemicycle(split: SeatSplit, opts: { readonly summaryId: string }): string {
+  assertKnownParties(split);
   const points = seatPositions(split.total);
   const circles: string[] = [];
   let next = 0;
@@ -101,7 +131,8 @@ export function renderHemicycle(split: SeatSplit, opts: { readonly summaryId: st
   }
   return `<svg class="rm-hemicycle" viewBox="${VIEW_BOX}" role="img" aria-labelledby="${escapeHtml(opts.summaryId)}" focusable="false">
 ${circles.join('\n')}
-<text class="rm-hemicycle-total" x="${CENTRE_X}" y="${CENTRE_Y - 6}" text-anchor="middle">${split.total}</text>
+<text class="rm-hemicycle-total" x="${CENTRE_X}" y="${TOTAL_Y}" text-anchor="middle">${split.total}</text>
+<text class="rm-hemicycle-unit" x="${CENTRE_X}" y="${UNIT_Y}" text-anchor="middle" data-i18n="home.seats.unit">seats</text>
 </svg>`;
 }
 
@@ -117,6 +148,37 @@ export function shareNameHtml(share: SeatShare): string {
   const label = shareLabel(share);
   const name = `<span data-i18n="${escapeHtml(label.key)}">${escapeHtml(label.text)}</span>`;
   return label.code ? `${name} <span class="rm-ltr" dir="ltr">(${escapeHtml(label.code)})</span>` : name;
+}
+
+/** A share of the chamber as a percentage with one decimal, e.g. `30.4%`. */
+export function seatSharePercent(seats: number, total: number): string {
+  return `${((seats / total) * 100).toFixed(1)}%`;
+}
+
+/** The colour dot before a name in the seat list; decorative, the name and number carry the meaning. */
+function seatSwatch(share: SeatShare): string {
+  const fill = seatFill(share);
+  const vacant = share.kind === 'vacant' ? ' class="rm-seat--vacant"' : '';
+  return `<svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="${fill}"${vacant}></circle></svg>`;
+}
+
+/**
+ * The seat list beside the hemicycle (AC1.6.2): every share in seating
+ * order with its colour, name, share of the chamber and seats. The seats
+ * come last, so the list reads as name, then number.
+ */
+export function renderSeatList(split: SeatSplit): string {
+  assertKnownParties(split);
+  const items = split.shares
+    .map((share) => `          <li class="rm-seat-item rm-seat-item--${share.kind}" data-seat-party="${escapeHtml(share.code)}">${seatSwatch(share)} <span class="rm-seat-name">${shareNameHtml(share)}</span> <span class="rm-seat-share">${seatSharePercent(share.seats, split.total)}</span> <span class="rm-seat-count">${share.seats}</span></li>`)
+    .join('\n');
+  return `        <ul class="rm-seat-list" role="list">\n${items}\n        </ul>`;
+}
+
+/** The seat list with its heading, which names the term (`2022–2026`). */
+export function renderSeatKey(split: SeatSplit, opts: { readonly term: string; readonly headingId: string }): string {
+  return `        <h2 id="${escapeHtml(opts.headingId)}"><span data-i18n="home.seats.caption">Seats by party</span> <span class="rm-ltr" dir="ltr">${escapeHtml(opts.term)}</span></h2>
+${renderSeatList(split)}`;
 }
 
 /**

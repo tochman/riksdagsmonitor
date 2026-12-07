@@ -258,7 +258,8 @@
       "summary": "Riksdagens 349 platser, per parti:",
       "caption": "Platser per parti",
       "vacant": "Vakant",
-      "independent": "Politisk vilde"
+      "independent": "Politisk vilde",
+      "unit": "platser"
     },
     "thisWeek": {
       "title": "Den här veckan i kammaren",

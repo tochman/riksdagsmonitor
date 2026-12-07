@@ -8,16 +8,23 @@
    below the content under 600 px (AC1.7.3), and nothing is wider than
    the screen (AC1.7.2).
 
-   Contrast (WCAG 2.1 AA): text on the tinted and dark bands is at least
-   4.5:1, and field borders and the focus ring on them at least 3:1. The
-   tinted band uses --rm-color-label for field borders (7.6:1 on
-   --rm-color-band in the light theme) instead of --rm-color-input-border
-   (2.7:1 there), and the dark band uses --rm-color-dark-band-text for the
-   focus ring (12:1) instead of --rm-color-focus (2.2:1 there). These are
-   the two U2 gaps this unit must not repeat.
+   Contrast (WCAG 2.1 AA): text on the tinted band and the homepage
+   subscription band is at least 4.5:1, and field borders and the focus
+   ring on them at least 3:1. The tinted band uses --rm-color-label for
+   field borders (7.6:1 on --rm-color-band in the light theme) instead of
+   --rm-color-input-border (2.7:1 there). The subscription band is
+   --rm-color-ink with --rm-color-ground text and focus ring (17.6:1 light,
+   15.4:1 dark), so it never takes --rm-color-focus, which fails on it.
    ================================================== */
 
-/* ---------- Homepage ---------- */
+/* ---------- Homepage (U3: the board A-Home-Dark, light and dark) ----------
+   In order: the plain top section, the hemicycle beside the seat list,
+   the tinted band with "This week" and the search, the steps on the card
+   grid, and the subscription band. Every section sits on .rm-wrap, so
+   all share the page edges (FR1.2). Both themes come from the tokens
+   alone: the subscription band is the ink colour with ground-coloured
+   text, which is dark in the light theme and light in the dark theme,
+   as on the boards. */
 
 .rm-home .rm-wrap {
   box-sizing: border-box;
@@ -35,37 +42,51 @@
   color: var(--rm-color-ink);
 }
 
+/* Top section: the headline and one sentence on the page ground, with no
+   banner image and no gradient (AC1.6.1). */
 .rm-home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--rm-space-6);
-  padding-block: var(--rm-space-7);
+  padding-block: var(--rm-space-7) var(--rm-space-5);
 }
 
+/* 34 px on phone and 48 px from the stack breakpoint (design-system-mapping). */
 .rm-home-hero h1 {
-  margin: 0 0 var(--rm-space-4);
-  font-size: var(--rm-font-size-2xl);
+  max-inline-size: 16ch;
+  margin: 0;
+  font-size: calc(var(--rm-font-size-2xl) - 0.125rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .rm-home-lead {
   max-inline-size: var(--rm-measure);
-  margin: 0;
+  margin: var(--rm-space-5) 0 0;
   font-size: var(--rm-font-size-lg);
   color: var(--rm-color-secondary);
 }
 
-.rm-home-chamber {
-  margin: 0;
+/* The hemicycle beside the seat list; stacked on phone (AC1.6.2). */
+.rm-home-seats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-6);
+  align-items: end;
+  padding-block: var(--rm-space-2) var(--rm-space-7);
+}
+
+.rm-home-chamber,
+.rm-home-seat-key {
+  min-inline-size: 0;
 }
 
 .rm-hemicycle {
   display: block;
   inline-size: 100%;
-  max-inline-size: 36rem;
   block-size: auto;
 }
 
-.rm-hemicycle .rm-seat--vacant {
+.rm-hemicycle .rm-seat--vacant,
+.rm-seat-swatch .rm-seat--vacant {
   stroke: var(--rm-color-label);
   stroke-width: 1;
 }
@@ -73,50 +94,67 @@
 .rm-hemicycle-total {
   fill: var(--rm-color-ink);
   font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-3xl);
+  font-weight: 600;
 }
 
-.rm-seat-list-caption {
-  margin-block: var(--rm-space-4) var(--rm-space-2);
+.rm-hemicycle-unit {
+  fill: var(--rm-color-secondary);
   font-size: var(--rm-font-size-sm);
-  color: var(--rm-color-label);
+}
+
+.rm-home-seat-key h2 {
+  margin: 0 0 var(--rm-space-3);
+  font-size: var(--rm-font-size-lg);
 }
 
 .rm-seat-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-  gap: var(--rm-space-1) var(--rm-space-4);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: var(--rm-font-size-sm);
 }
 
 .rm-seat-item {
   display: flex;
-  justify-content: space-between;
-  gap: var(--rm-space-2);
-  padding-block: var(--rm-space-1);
+  align-items: center;
+  gap: var(--rm-space-3);
+  padding-block: var(--rm-space-2);
   border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
+.rm-seat-swatch {
+  flex: none;
+}
+
+.rm-seat-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.rm-seat-share {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+  font-variant-numeric: tabular-nums;
+}
+
 .rm-seat-count {
+  min-inline-size: 3ch;
+  text-align: end;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
-@media (min-width: 900px) {
-  .rm-home-hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-  }
-
+@media (min-width: 600px) {
   .rm-home-hero h1 {
     font-size: var(--rm-font-size-3xl);
   }
+
+  .rm-home-seats {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
 }
 
-/* Bands: the tinted band holds "This week" and the search; the dark band
-   the subscription. */
+/* The tinted band: "This week" and the search side by side on desktop. */
 .rm-band {
   padding-block: var(--rm-space-7);
 }
@@ -131,23 +169,6 @@
   border-color: var(--rm-color-label);
 }
 
-.rm-band--dark {
-  background: var(--rm-color-dark-band);
-  color: var(--rm-color-dark-band-text);
-}
-
-.rm-band--dark h2 {
-  color: var(--rm-color-dark-band-text);
-}
-
-.rm-band--dark a {
-  color: var(--rm-color-dark-band-text);
-}
-
-.rm-band--dark :where(a, button, input):focus-visible {
-  outline-color: var(--rm-color-dark-band-text);
-}
-
 .rm-home-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -156,7 +177,7 @@
 
 @media (min-width: 900px) {
   .rm-home-band {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -173,45 +194,55 @@
   color: var(--rm-color-secondary);
 }
 
+/* A ruled list, as on the board: a rule above every item and below the last. */
 .rm-week-list {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
 .rm-week-item {
   display: grid;
   gap: var(--rm-space-1);
   padding-block: var(--rm-space-4);
-  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
 .rm-week-item time {
-  font-size: var(--rm-font-size-xs);
+  font-size: var(--rm-font-size-sm);
   color: var(--rm-color-label);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .rm-week-title {
   font-family: var(--rm-font-heading);
   font-size: var(--rm-font-size-lg);
-  color: var(--rm-color-link);
+  font-weight: 600;
+  color: var(--rm-color-ink);
+  text-decoration: none;
+}
+
+.rm-week-title:hover,
+.rm-week-title:focus-visible {
+  color: var(--rm-color-link-hover);
+  text-decoration: underline;
 }
 
 .rm-week-summary {
   margin: 0;
+  font-size: var(--rm-font-size-sm);
   color: var(--rm-color-secondary);
 }
 
 .rm-home-more {
   margin-block: var(--rm-space-4) 0;
+  font-weight: 600;
 }
 
 .rm-home-search-form label {
   display: block;
   margin-block-end: var(--rm-space-2);
-  font-weight: 600;
+  font-size: var(--rm-font-size-sm);
 }
 
 .rm-home-search-row {
@@ -221,11 +252,11 @@
 }
 
 .rm-home-search-row input {
-  flex: 1 1 12rem;
+  flex: 1 1 15rem;
   min-inline-size: 0;
   min-block-size: var(--rm-touch);
   padding-inline: var(--rm-space-3);
-  border: 2px solid var(--rm-color-label);
+  border: var(--rm-rule-width) solid var(--rm-color-label);
   border-radius: var(--rm-radius);
   background: var(--rm-color-ground);
   color: var(--rm-color-ink);
@@ -248,12 +279,6 @@
   cursor: pointer;
 }
 
-.rm-button--on-dark,
-.rm-band--dark .rm-button--on-dark {
-  background: var(--rm-color-dark-band-text);
-  color: var(--rm-color-dark-band);
-}
-
 .rm-home-search-results:not(:empty) {
   margin-block-start: var(--rm-space-4);
 }
@@ -263,29 +288,66 @@
   font-size: var(--rm-font-size-base);
 }
 
-.rm-home-search-results ul,
-.rm-home-search-links {
+.rm-home-search-results ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rm-home-search-results li,
-.rm-home-search-links li {
+.rm-home-search-results li {
   padding-block: var(--rm-space-1);
 }
 
+/* Ruled rows under the search: what the link leads to, then the place. */
 .rm-home-search-links {
-  margin-block-start: var(--rm-space-5);
+  margin: var(--rm-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-home-search-links li {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-home-search-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rm-space-1) var(--rm-space-4);
+  min-block-size: var(--rm-touch);
+  padding-block: var(--rm-space-2);
+  color: var(--rm-color-ink);
+  text-decoration: none;
+}
+
+.rm-home-search-links a:hover,
+.rm-home-search-links a:focus-visible {
+  color: var(--rm-color-link-hover);
+  text-decoration: underline;
+}
+
+.rm-home-search-place {
+  color: var(--rm-color-label);
 }
 
 .rm-home-steps {
   padding-block: var(--rm-space-7);
 }
 
-/* Columns and gap come from the card grid in layout.css (US1.3). */
-.rm-steps {
-  margin: var(--rm-space-5) 0 0;
+.rm-home-steps h2 {
+  margin-block-end: var(--rm-space-2);
+}
+
+.rm-home-steps .rm-home-lead {
+  margin: 0 0 var(--rm-space-6);
+  font-size: var(--rm-font-size-base);
+}
+
+/* Columns and gap come from the one card grid in layout.css (US1.3). */
+.rm-home-step-list {
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -297,23 +359,67 @@
 
 .rm-step-number {
   font-family: var(--rm-font-heading);
-  font-size: var(--rm-font-size-xl);
-  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-2xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-accent);
 }
 
 .rm-step h3 {
-  margin: var(--rm-space-2) 0;
+  margin: var(--rm-space-1) 0 var(--rm-space-2);
   font-size: var(--rm-font-size-lg);
 }
 
 .rm-step p {
   margin: 0;
+  font-size: var(--rm-font-size-sm);
   color: var(--rm-color-secondary);
 }
 
-.rm-home-price {
+/* The subscription band: ink ground with ground-coloured text, so it is
+   dark in the light theme and light in the dark theme (both 17.6:1 or
+   better), with the button in the reverse pair. */
+.rm-home-subscribe {
+  padding-block: var(--rm-space-7);
+  background: var(--rm-color-ink);
+  color: var(--rm-color-ground);
+}
+
+.rm-home-subscribe-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-5) var(--rm-space-7);
+}
+
+.rm-home-subscribe-text {
+  flex: 999 1 30rem;
+  min-inline-size: 0;
+}
+
+.rm-home-subscribe h2 {
+  margin-block-end: var(--rm-space-3);
+  color: var(--rm-color-ground);
+}
+
+.rm-home-subscribe p {
+  max-inline-size: var(--rm-measure);
+  margin: 0;
+}
+
+.rm-home-subscribe .rm-home-price {
+  margin-block-start: var(--rm-space-2);
   font-size: var(--rm-font-size-lg);
   font-weight: 600;
+}
+
+.rm-home-subscribe .rm-button {
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+}
+
+.rm-home-subscribe :where(a, button):focus-visible {
+  outline-color: var(--rm-color-ground);
 }
 
 /* ---------- News list ---------- */

@@ -258,7 +258,8 @@
       "summary": "Les 349 sièges du Riksdag, par parti :",
       "caption": "Sièges par parti",
       "vacant": "Vacant",
-      "independent": "Non inscrit"
+      "independent": "Non inscrit",
+      "unit": "sièges"
     },
     "thisWeek": {
       "title": "Cette semaine dans l’hémicycle",

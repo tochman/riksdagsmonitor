@@ -258,7 +258,8 @@
       "summary": "스웨덴 의회 349석, 정당별:",
       "caption": "정당별 의석",
       "vacant": "공석",
-      "independent": "무소속"
+      "independent": "무소속",
+      "unit": "석"
     },
     "thisWeek": {
       "title": "이번 주 본회의",

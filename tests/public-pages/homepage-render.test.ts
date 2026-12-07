@@ -40,6 +40,7 @@ describe('renderHomeMain', () => {
     expect(doc.querySelectorAll('h1')).toHaveLength(1);
     expect(headings).toEqual([
       'H1 What Sweden\'s parliament decided this week',
+      'H2 Seats by party 2022–2026',
       'H2 This week in the chamber',
       'H2 Check the record',
       'H2 How a bill becomes law',
@@ -53,9 +54,10 @@ describe('renderHomeMain', () => {
     expect(svg?.getAttribute('aria-labelledby')).toBe('rm-home-seats-summary');
     expect(doc.getElementById('rm-home-seats-summary')).not.toBeNull();
     const list = [...doc.querySelectorAll('.rm-seat-list li')].map(text);
-    expect(list).toContain('Social Democrats (S) 106');
-    expect(list).toContain('Vacant 98');
-    expect(text(doc.querySelector('.rm-seat-list-caption'))).toContain('2022–2026');
+    // U3: each row also gives the party's share of the chamber before its seats.
+    expect(list).toContain('Social Democrats (S) 30.4% 106');
+    expect(list).toContain('Vacant 28.1% 98');
+    expect(text(doc.querySelector('.rm-home-seats h2'))).toContain('2022–2026');
   });
 
   it('gives each of the four steps an h3 that links to a lesson', () => {

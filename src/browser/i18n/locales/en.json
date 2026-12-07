@@ -258,7 +258,8 @@
       "summary": "The 349 seats of the Riksdag, by party:",
       "caption": "Seats by party",
       "vacant": "Vacant",
-      "independent": "Independent"
+      "independent": "Independent",
+      "unit": "seats"
     },
     "thisWeek": {
       "title": "This week in the chamber",

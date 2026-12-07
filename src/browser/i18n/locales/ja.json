@@ -258,7 +258,8 @@
       "summary": "スウェーデン議会の349議席（政党別）：",
       "caption": "政党別の議席",
       "vacant": "空席",
-      "independent": "無所属"
+      "independent": "無所属",
+      "unit": "議席"
     },
     "thisWeek": {
       "title": "今週の本会議",

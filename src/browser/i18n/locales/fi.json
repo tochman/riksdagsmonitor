@@ -258,7 +258,8 @@
       "summary": "Valtiopäivien 349 paikkaa puolueittain:",
       "caption": "Paikat puolueittain",
       "vacant": "Vapaa",
-      "independent": "Sitoutumaton"
+      "independent": "Sitoutumaton",
+      "unit": "paikkaa"
     },
     "thisWeek": {
       "title": "Tällä viikolla täysistunnossa",

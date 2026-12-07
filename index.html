@@ -337,12 +337,12 @@
 <!-- rm-home:start (written by scripts/generate-homepage.ts; edits here are overwritten) -->
 <main id="main-content" class="rm-home" data-rm-home>
     <section class="rm-home-hero rm-wrap" aria-labelledby="rm-home-title">
-      <div class="rm-home-hero-text">
-        <h1 id="rm-home-title" data-i18n="home.hero.title">What Sweden's parliament decided this week</h1>
-        <p class="rm-home-lead" data-i18n="home.hero.lead">Plain explanations of the votes, debates and decisions in the Riksdag, with the data behind them.</p>
-      </div>
-      <figure class="rm-home-chamber">
-        <svg class="rm-hemicycle" viewBox="0 0 820 380" role="img" aria-labelledby="rm-home-seats-summary" focusable="false">
+      <h1 id="rm-home-title" data-i18n="home.hero.title">What Sweden's parliament decided this week</h1>
+      <p class="rm-home-lead" data-i18n="home.hero.lead">Plain explanations of the votes, debates and decisions in the Riksdag, with the data behind them.</p>
+    </section>
+    <section class="rm-home-seats rm-wrap" aria-labelledby="rm-home-seats-title">
+      <div class="rm-home-chamber">
+        <svg class="rm-hemicycle" viewBox="0 0 820 430" role="img" aria-labelledby="rm-home-seats-summary" focusable="false">
 <circle cx="260" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
 <circle cx="234" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
 <circle cx="208" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
@@ -692,76 +692,79 @@
 <circle cx="716" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
 <circle cx="742" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
 <circle cx="768" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
-<text class="rm-hemicycle-total" x="410" y="354" text-anchor="middle">349</text>
+<text class="rm-hemicycle-total" x="410" y="400" text-anchor="middle">349</text>
+<text class="rm-hemicycle-unit" x="410" y="424" text-anchor="middle" data-i18n="home.seats.unit">seats</text>
 </svg>
         <p id="rm-home-seats-summary" class="rm-visually-hidden"><span data-i18n="home.seats.summary">The 349 seats of the Riksdag, by party:</span> <span data-i18n="home.parties.V">Left Party</span> <span class="rm-ltr" dir="ltr">(V)</span> 21, <span data-i18n="home.parties.S">Social Democrats</span> <span class="rm-ltr" dir="ltr">(S)</span> 106, <span data-i18n="home.parties.MP">Green Party</span> <span class="rm-ltr" dir="ltr">(MP)</span> 18, <span data-i18n="home.parties.C">Centre Party</span> <span class="rm-ltr" dir="ltr">(C)</span> 24, <span data-i18n="home.parties.L">Liberals</span> <span class="rm-ltr" dir="ltr">(L)</span> 16, <span data-i18n="home.parties.KD">Christian Democrats</span> <span class="rm-ltr" dir="ltr">(KD)</span> 19, <span data-i18n="home.parties.M">Moderates</span> <span class="rm-ltr" dir="ltr">(M)</span> 66, <span data-i18n="home.parties.SD">Sweden Democrats</span> <span class="rm-ltr" dir="ltr">(SD)</span> 70, <span data-i18n="home.seats.independent">Independent</span> 9.</p>
-        <figcaption class="rm-seat-list-caption"><span data-i18n="home.seats.caption">Seats by party</span> <span class="rm-ltr" dir="ltr">2022–2026</span></figcaption>
+      </div>
+      <div class="rm-home-seat-key">
+        <h2 id="rm-home-seats-title"><span data-i18n="home.seats.caption">Seats by party</span> <span class="rm-ltr" dir="ltr">2022–2026</span></h2>
         <ul class="rm-seat-list" role="list">
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="V"><span data-i18n="home.parties.V">Left Party</span> <span class="rm-ltr" dir="ltr">(V)</span> <span class="rm-seat-count">21</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="S"><span data-i18n="home.parties.S">Social Democrats</span> <span class="rm-ltr" dir="ltr">(S)</span> <span class="rm-seat-count">106</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="MP"><span data-i18n="home.parties.MP">Green Party</span> <span class="rm-ltr" dir="ltr">(MP)</span> <span class="rm-seat-count">18</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="C"><span data-i18n="home.parties.C">Centre Party</span> <span class="rm-ltr" dir="ltr">(C)</span> <span class="rm-seat-count">24</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="L"><span data-i18n="home.parties.L">Liberals</span> <span class="rm-ltr" dir="ltr">(L)</span> <span class="rm-seat-count">16</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="KD"><span data-i18n="home.parties.KD">Christian Democrats</span> <span class="rm-ltr" dir="ltr">(KD)</span> <span class="rm-seat-count">19</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="M"><span data-i18n="home.parties.M">Moderates</span> <span class="rm-ltr" dir="ltr">(M)</span> <span class="rm-seat-count">66</span></li>
-          <li class="rm-seat-item rm-seat-item--party" data-seat-party="SD"><span data-i18n="home.parties.SD">Sweden Democrats</span> <span class="rm-ltr" dir="ltr">(SD)</span> <span class="rm-seat-count">70</span></li>
-          <li class="rm-seat-item rm-seat-item--independent" data-seat-party="-"><span data-i18n="home.seats.independent">Independent</span> <span class="rm-seat-count">9</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="V"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#DA291C"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.V">Left Party</span> <span class="rm-ltr" dir="ltr">(V)</span></span> <span class="rm-seat-share">6.0%</span> <span class="rm-seat-count">21</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="S"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#E8112d"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.S">Social Democrats</span> <span class="rm-ltr" dir="ltr">(S)</span></span> <span class="rm-seat-share">30.4%</span> <span class="rm-seat-count">106</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="MP"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#83CF39"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.MP">Green Party</span> <span class="rm-ltr" dir="ltr">(MP)</span></span> <span class="rm-seat-share">5.2%</span> <span class="rm-seat-count">18</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="C"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#009933"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.C">Centre Party</span> <span class="rm-ltr" dir="ltr">(C)</span></span> <span class="rm-seat-share">6.9%</span> <span class="rm-seat-count">24</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="L"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#006AB3"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.L">Liberals</span> <span class="rm-ltr" dir="ltr">(L)</span></span> <span class="rm-seat-share">4.6%</span> <span class="rm-seat-count">16</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="KD"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#000077"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.KD">Christian Democrats</span> <span class="rm-ltr" dir="ltr">(KD)</span></span> <span class="rm-seat-share">5.4%</span> <span class="rm-seat-count">19</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="M"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#52BDEC"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.M">Moderates</span> <span class="rm-ltr" dir="ltr">(M)</span></span> <span class="rm-seat-share">18.9%</span> <span class="rm-seat-count">66</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="SD"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#DDDD00"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.SD">Sweden Democrats</span> <span class="rm-ltr" dir="ltr">(SD)</span></span> <span class="rm-seat-share">20.1%</span> <span class="rm-seat-count">70</span></li>
+          <li class="rm-seat-item rm-seat-item--independent" data-seat-party="-"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#5b6472"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.seats.independent">Independent</span></span> <span class="rm-seat-share">2.6%</span> <span class="rm-seat-count">9</span></li>
         </ul>
-      </figure>
+      </div>
     </section>
     <div class="rm-band rm-band--tinted">
       <div class="rm-home-band rm-wrap">
       <section class="rm-home-week" aria-labelledby="rm-home-week-title">
         <h2 id="rm-home-week-title" data-i18n="home.thisWeek.title">This week in the chamber</h2>
-      <div class="rm-week" data-rm-this-week="en" lang="en">
-        <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
-        <ol class="rm-week-list" role="list">
-          <li class="rm-week-item">
-            <time datetime="2026-06-13">Saturday 13 June</time>
-            <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-en.html">Special Saturday Session Hardens State Capacity: Gang…</a>
-            <p class="rm-week-summary">The extraordinary Saturday, June 13, 2026 plenary session represents a watershed moment in Swedish administrative and penal history, demonstrating an unprecedented centralization and hardening of…</p>
-          </li>
-          <li class="rm-week-item">
-            <time datetime="2026-05-28">Thursday 28 May</time>
-            <a class="rm-week-title" href="news/2026-05-28-evening-analysis-en.html">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
-            <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
-          </li>
-          <li class="rm-week-item">
-            <time datetime="2026-05-28">Thursday 28 May</time>
-            <a class="rm-week-title" href="news/2026-05-28-monthly-review-en.html">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
-            <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
-          </li>
-        </ol>
-      </div>
-      <div class="rm-week" data-rm-this-week="sv" lang="sv" hidden>
-        <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
-        <ol class="rm-week-list" role="list">
-          <li class="rm-week-item">
-            <time datetime="2026-06-13">lördag 13 juni</time>
-            <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-sv.html">Extra lördagssammanträde stärker statsförmågan: Gängstraff…</a>
-            <p class="rm-week-summary">Det extraordinära lördagssammanträdet den 13 juni 2026 utgör en vattendelare i svensk förvaltnings- och straffrättslig historia och visar på en oöverträffad centralisering och skärpning av statens…</p>
-          </li>
-          <li class="rm-week-item">
-            <time datetime="2026-05-28">torsdag 28 maj</time>
-            <a class="rm-week-title" href="news/2026-05-28-evening-analysis-sv.html">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
-            <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
-          </li>
-          <li class="rm-week-item">
-            <time datetime="2026-05-28">torsdag 28 maj</time>
-            <a class="rm-week-title" href="news/2026-05-28-monthly-review-sv.html">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
-            <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
-          </li>
-        </ol>
-      </div>
-        <p class="rm-home-more"><a href="news/index.html" data-i18n="home.thisWeek.allNews">All news</a></p>
+        <div class="rm-week" data-rm-this-week="en" lang="en" data-testid="home-week-list-en">
+          <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
+          <ol class="rm-week-list" role="list">
+            <li class="rm-week-item">
+              <time datetime="2026-06-13">Saturday 13 June</time>
+              <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-en.html" data-testid="home-week-item-link">Special Saturday Session Hardens State Capacity: Gang…</a>
+              <p class="rm-week-summary">The extraordinary Saturday, June 13, 2026 plenary session represents a watershed moment in Swedish administrative and penal history, demonstrating an unprecedented centralization and hardening of…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">Thursday 28 May</time>
+              <a class="rm-week-title" href="news/2026-05-28-evening-analysis-en.html" data-testid="home-week-item-link">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
+              <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">Thursday 28 May</time>
+              <a class="rm-week-title" href="news/2026-05-28-monthly-review-en.html" data-testid="home-week-item-link">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
+              <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
+            </li>
+          </ol>
+        </div>
+        <div class="rm-week" data-rm-this-week="sv" lang="sv" data-testid="home-week-list-sv" hidden>
+          <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
+          <ol class="rm-week-list" role="list">
+            <li class="rm-week-item">
+              <time datetime="2026-06-13">lördag 13 juni</time>
+              <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-sv.html" data-testid="home-week-item-link">Extra lördagssammanträde stärker statsförmågan: Gängstraff…</a>
+              <p class="rm-week-summary">Det extraordinära lördagssammanträdet den 13 juni 2026 utgör en vattendelare i svensk förvaltnings- och straffrättslig historia och visar på en oöverträffad centralisering och skärpning av statens…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">torsdag 28 maj</time>
+              <a class="rm-week-title" href="news/2026-05-28-evening-analysis-sv.html" data-testid="home-week-item-link">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
+              <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">torsdag 28 maj</time>
+              <a class="rm-week-title" href="news/2026-05-28-monthly-review-sv.html" data-testid="home-week-item-link">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
+              <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
+            </li>
+          </ol>
+        </div>
+        <p class="rm-home-more"><a href="news/index.html" data-i18n="home.thisWeek.allNews" data-testid="home-week-all-news-link">All news</a></p>
       </section>
       <section class="rm-home-search" aria-labelledby="rm-home-search-title">
         <h2 id="rm-home-search-title" data-i18n="home.search.title">Check the record</h2>
         <form class="rm-home-search-form" role="search" action="dashboard/index.html" data-rm-home-search>
           <label for="rm-home-search-input" data-i18n="home.search.label">Search votes, members and documents</label>
           <div class="rm-home-search-row">
-            <input type="search" id="rm-home-search-input" name="q" autocomplete="off" required>
-            <button type="submit" class="rm-button" data-i18n="home.search.button">Search</button>
+            <input type="search" id="rm-home-search-input" name="q" autocomplete="off" required data-testid="home-search-input">
+            <button type="submit" class="rm-button" data-i18n="home.search.button" data-testid="home-search-submit-button">Search</button>
           </div>
         </form>
         <div class="rm-home-search-results" data-rm-home-search-results aria-live="polite"></div>
@@ -775,45 +778,47 @@
           <span data-rm-search-text="open-data" data-i18n="home.search.downloadLink">Open data</span>
         </div>
         <ul class="rm-home-search-links" role="list">
-          <li><span data-i18n="home.search.votes">Every vote, by party and member</span> <a href="dashboards/parties.html" data-i18n="home.search.votesLink">Votes</a></li>
-          <li><span data-i18n="home.search.dashboards">Party and committee dashboards</span> <a href="dashboard/index.html" data-i18n="home.search.dashboardsLink">Dashboards</a></li>
-          <li><span data-i18n="home.search.download">Download the data as CSV</span> <a href="open-data/index.html" data-i18n="home.search.downloadLink">Open data</a></li>
+          <li><a href="dashboards/parties.html" data-testid="home-search-link-votes"><span data-i18n="home.search.votes">Every vote, by party and member</span> <span class="rm-home-search-place" data-i18n="home.search.votesLink">Votes</span></a></li>
+          <li><a href="dashboard/index.html" data-testid="home-search-link-dashboards"><span data-i18n="home.search.dashboards">Party and committee dashboards</span> <span class="rm-home-search-place" data-i18n="home.search.dashboardsLink">Dashboards</span></a></li>
+          <li><a href="open-data/index.html" data-testid="home-search-link-open-data"><span data-i18n="home.search.download">Download the data as CSV</span> <span class="rm-home-search-place" data-i18n="home.search.downloadLink">Open data</span></a></li>
         </ul>
       </section>
       </div>
     </div>
     <section class="rm-home-steps rm-wrap" aria-labelledby="rm-home-steps-title">
-      <h2 id="rm-home-steps-title"><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.title">How a bill becomes law</a></h2>
+      <h2 id="rm-home-steps-title"><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.title" data-testid="home-steps-title-link">How a bill becomes law</a></h2>
       <p class="rm-home-lead" data-i18n="home.steps.lead">Four steps every decision passes through. Each links to a short lesson with questions to discuss.</p>
-      <ol class="rm-steps" role="list">
+      <ol class="rm-home-step-list rm-card-grid" role="list">
         <li class="rm-step">
           <span class="rm-step-number" aria-hidden="true">1</span>
-          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.bill.title">A bill or motion</a></h3>
+          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.bill.title" data-testid="home-step-bill-link">A bill or motion</a></h3>
           <p data-i18n="home.steps.bill.text">The government proposes a bill, and members answer with motions.</p>
         </li>
         <li class="rm-step">
           <span class="rm-step-number" aria-hidden="true">2</span>
-          <h3><a href="learn/3-what-a-committee-does-en.html" data-rm-lesson-sv="learn/3-what-a-committee-does-sv.html" data-i18n="home.steps.committee.title">Committee</a></h3>
+          <h3><a href="learn/3-what-a-committee-does-en.html" data-rm-lesson-sv="learn/3-what-a-committee-does-sv.html" data-i18n="home.steps.committee.title" data-testid="home-step-committee-link">Committee</a></h3>
           <p data-i18n="home.steps.committee.text">One of 15 committees studies it and writes a report.</p>
         </li>
         <li class="rm-step">
           <span class="rm-step-number" aria-hidden="true">3</span>
-          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.debate.title">Debate</a></h3>
+          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.debate.title" data-testid="home-step-debate-link">Debate</a></h3>
           <p data-i18n="home.steps.debate.text">Members debate the report in the chamber.</p>
         </li>
         <li class="rm-step">
           <span class="rm-step-number" aria-hidden="true">4</span>
-          <h3><a href="learn/1-who-the-349-members-are-en.html" data-rm-lesson-sv="learn/1-who-the-349-members-are-sv.html" data-i18n="home.steps.vote.title">Vote</a></h3>
+          <h3><a href="learn/1-who-the-349-members-are-en.html" data-rm-lesson-sv="learn/1-who-the-349-members-are-sv.html" data-i18n="home.steps.vote.title" data-testid="home-step-vote-link">Vote</a></h3>
           <p data-i18n="home.steps.vote.text">All 349 members can vote, and the majority decides.</p>
         </li>
       </ol>
     </section>
-    <section class="rm-home-subscribe rm-band rm-band--dark" aria-labelledby="rm-home-subscribe-title">
-      <div class="rm-wrap">
-        <h2 id="rm-home-subscribe-title" data-i18n="home.subscribe.title">Deeper analysis, every week</h2>
-        <p data-i18n="home.subscribe.text">Subscribers get a weekly briefing, member voting histories and committee forecasts. Cancel any time.</p>
-        <p class="rm-home-price" data-i18n="home.subscribe.price">€9 a month</p>
-        <a class="rm-button rm-button--on-dark" href="subscribe/index.html" data-i18n="home.subscribe.button">Start a subscription</a>
+    <section class="rm-home-subscribe" aria-labelledby="rm-home-subscribe-title">
+      <div class="rm-home-subscribe-inner rm-wrap">
+        <div class="rm-home-subscribe-text">
+          <h2 id="rm-home-subscribe-title" data-i18n="home.subscribe.title">Deeper analysis, every week</h2>
+          <p data-i18n="home.subscribe.text">Subscribers get a weekly briefing, member voting histories and committee forecasts. Cancel any time.</p>
+          <p class="rm-home-price" data-i18n="home.subscribe.price">€9 a month</p>
+        </div>
+        <a class="rm-button" href="subscribe/index.html" data-i18n="home.subscribe.button" data-testid="home-subscribe-button">Start a subscription</a>
       </div>
     </section>
 </main>

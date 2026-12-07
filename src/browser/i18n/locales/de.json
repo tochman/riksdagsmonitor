@@ -258,7 +258,8 @@
       "summary": "Die 349 Sitze des Reichstags nach Partei:",
       "caption": "Sitze nach Partei",
       "vacant": "Unbesetzt",
-      "independent": "Fraktionslos"
+      "independent": "Fraktionslos",
+      "unit": "Sitze"
     },
     "thisWeek": {
       "title": "Diese Woche im Plenum",

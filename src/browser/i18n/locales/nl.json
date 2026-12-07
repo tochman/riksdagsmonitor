@@ -258,7 +258,8 @@
       "summary": "De 349 zetels van de Riksdag, per partij:",
       "caption": "Zetels per partij",
       "vacant": "Vacant",
-      "independent": "Onafhankelijk"
+      "independent": "Onafhankelijk",
+      "unit": "zetels"
     },
     "thisWeek": {
       "title": "Deze week in de zaal",

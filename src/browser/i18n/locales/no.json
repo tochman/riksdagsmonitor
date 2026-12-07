@@ -258,7 +258,8 @@
       "summary": "Riksdagens 349 plasser, fordelt på partier:",
       "caption": "Plasser per parti",
       "vacant": "Ledig",
-      "independent": "Uavhengig"
+      "independent": "Uavhengig",
+      "unit": "plasser"
     },
     "thisWeek": {
       "title": "Denne uken i salen",

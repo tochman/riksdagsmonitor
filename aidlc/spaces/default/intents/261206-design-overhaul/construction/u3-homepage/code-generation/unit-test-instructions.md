@@ -15,6 +15,8 @@ npx vitest run tests/public-pages/homepage-layout.test.ts tests/public-pages/hom
 
 Before Steps 3 and 7 create their files, run the same command without the two new files.
 
+Baseline (Step 2, 2026-12-07, before any U3 change): `npx vitest run tests/public-pages/homepage-render.test.ts tests/public-pages/hemicycle.test.ts tests/public-pages/seats.test.ts tests/public-pages/this-week.test.ts tests/public-pages/home-search.test.ts tests/home/save-search.test.ts` gave 6 files, 50 tests, all passing.
+
 ## Rendered check (Steps 11–13)
 
 ```bash

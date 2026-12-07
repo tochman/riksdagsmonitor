@@ -102,9 +102,9 @@ Layers that do not apply to U3: data model, repository and API. U3's testable la
 
 ## Steps
 
-- [ ] **Step 1. Structure and baseline.** Record in `tests/public-pages/homepage-hooks.json` every hook the browser code needs on the homepage (the `data-rm-*` attributes, ids and `data-i18n` keys listed under Sources), read from the current `index.html`. No product code changes.
-- [ ] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/homepage-render.test.ts tests/public-pages/hemicycle.test.ts tests/public-pages/seats.test.ts tests/public-pages/this-week.test.ts tests/public-pages/home-search.test.ts tests/home/save-search.test.ts` runs green today, and record the command in `unit-test-instructions.md`.
-- [ ] **Step 3. Business logic, Red: top section and hooks (US1.6 AC1.6.1, FR3.1, FR5.1).** New `tests/public-pages/homepage-layout.test.ts`, 7 tests on `renderHomeMain` with the existing fixtures:
+- [x] **Step 1. Structure and baseline.** Record in `tests/public-pages/homepage-hooks.json` every hook the browser code needs on the homepage (the `data-rm-*` attributes, ids and `data-i18n` keys listed under Sources), read from the current `index.html`. No product code changes.
+- [x] **Step 2. Runner.** Verify that `npx vitest run tests/public-pages/homepage-render.test.ts tests/public-pages/hemicycle.test.ts tests/public-pages/seats.test.ts tests/public-pages/this-week.test.ts tests/public-pages/home-search.test.ts tests/home/save-search.test.ts` runs green today, and record the command in `unit-test-instructions.md`.
+- [x] **Step 3. Business logic, Red: top section and hooks (US1.6 AC1.6.1, FR3.1, FR5.1).** New `tests/public-pages/homepage-layout.test.ts`, 7 tests on `renderHomeMain` with the existing fixtures:
   - the first section holds one `h1#rm-home-title` and one lead sentence, and nothing else before the seats
   - no `picture`, `img`, `hero-banner`, gradient class or `style` attribute in the top section
   - every hook in `homepage-hooks.json` is still present, each exactly once
@@ -112,26 +112,26 @@ Layers that do not apply to U3: data model, repository and API. U3's testable la
   - card groups (steps, This week items) use `.rm-card-grid` and no other grid class
   - headings go h1, then h2 per section, with no skipped level
   - interactive elements (search field and button, step links, Subscribe and Sign-in links, This week links) carry `data-testid`
-- [ ] **Step 4. Business logic, Green: top section and hooks.** Rework `renderHero`, `renderThisWeek`, `renderSteps` and `renderSubscribe` in `scripts/generate-homepage/sections.ts` to the board's order and classes. Add `data-testid` attributes. Keep every hook and id. Where a visible label changes, change its `home.*` text in all 14 locale files in `src/browser/i18n/locales/` (AI-drafted translations).
-- [ ] **Step 5. Business logic, Red: hemicycle and seat list (AC1.6.2).** Extend `tests/public-pages/hemicycle.test.ts`, 6 tests:
+- [x] **Step 4. Business logic, Green: top section and hooks.** Rework `renderHero`, `renderThisWeek`, `renderSteps` and `renderSubscribe` in `scripts/generate-homepage/sections.ts` to the board's order and classes. Add `data-testid` attributes. Keep every hook and id. Where a visible label changes, change its `home.*` text in all 14 locale files in `src/browser/i18n/locales/` (AI-drafted translations).
+- [x] **Step 5. Business logic, Red: hemicycle and seat list (AC1.6.2).** Extend `tests/public-pages/hemicycle.test.ts`, 6 tests:
   - the hemicycle SVG has `role="img"` and an accessible name with the seat count
   - it draws 349 seats, coloured by party, with the total in the middle
   - the seat list is a `ul` next to the SVG, with each party's name, seats and share, in `PARTY_ORDER`
   - each party's colour is paired with its name and number, never colour alone
   - the seat list heading names the term
   - with a party missing from the data, the generator throws `SeatDataError` instead of drawing a wrong chamber
-- [ ] **Step 6. Business logic, Green: hemicycle and seat list.** Change `hemicycle.ts` (`renderHemicycle`, `renderSeatSummary`) and the seats section in `sections.ts`. Party colours stay as they are.
-- [ ] **Step 7. Business logic, Red: homepage styles (FR1.2–FR1.5, NFR6).** New `tests/public-pages/homepage-styles.test.ts`, 6 tests on `styles/foundation/pages.css`:
+- [x] **Step 6. Business logic, Green: hemicycle and seat list.** Change `hemicycle.ts` (`renderHemicycle`, `renderSeatSummary`) and the seats section in `sections.ts`. Party colours stay as they are.
+- [x] **Step 7. Business logic, Red: homepage styles (FR1.2–FR1.5, NFR6).** New `tests/public-pages/homepage-styles.test.ts`, 6 tests on `styles/foundation/pages.css`:
   - `.rm-home*` rules use only `--rm-*` custom properties for colour, space and type
   - no `linear-gradient`, `radial-gradient` or `url(` in any `.rm-home*` rule
   - no `border-radius` above 4 px on panels (buttons and fields keep 4 px)
   - the seats section switches from two columns to one below `--rm-stack-below`
   - the h1 size is 48 px on desktop and 34 px on phone, from the type tokens
   - the CSS bytes for the homepage stay at or below `tests/design-foundation/css-baseline.json`
-- [ ] **Step 8. Business logic, Green: homepage styles.** Rewrite the `.rm-home*` block in `styles/foundation/pages.css` to match the board, deleting the rules that are no longer used. No change to other pages' rules.
-- [ ] **Step 9. Business logic, Refactor.** Remove duplication between the section renderers, then re-run Steps 3–8 tests.
-- [ ] **Step 10. Regenerate the homepage.** Run `npx tsx scripts/generate-homepage.ts` only, which rewrites `index.html` between the `rm-home` markers. Check that the frame and head of `index.html` are unchanged by comparing them before and after. No other generator runs in this unit.
-- [ ] **Step 11. Frontend behaviour, Red: rendered homepage (AC1.6.1, AC1.6.2, NFR2).** New `cypress/e2e/homepage-direction-a.cy.js`, at 360 and 1600 px, in light and dark:
+- [x] **Step 8. Business logic, Green: homepage styles.** Rewrite the `.rm-home*` block in `styles/foundation/pages.css` to match the board, deleting the rules that are no longer used. No change to other pages' rules.
+- [x] **Step 9. Business logic, Refactor.** Remove duplication between the section renderers, then re-run Steps 3–8 tests.
+- [x] **Step 10. Regenerate the homepage.** Run `npx tsx scripts/generate-homepage.ts` only, which rewrites `index.html` between the `rm-home` markers. Check that the frame and head of `index.html` are unchanged by comparing them before and after. No other generator runs in this unit.
+- [x] **Step 11. Frontend behaviour, Red: rendered homepage (AC1.6.1, AC1.6.2, NFR2).** New `cypress/e2e/homepage-direction-a.cy.js`, at 360 and 1600 px, in light and dark:
   - no banner image or gradient is computed in the top section
   - the h1 computes to Source Serif 4 and body text to Public Sans
   - every section shares the same left and right edges
@@ -140,10 +140,10 @@ Layers that do not apply to U3: data model, repository and API. U3's testable la
   - axe reports no contrast or landmark issue in either theme
 
   Run it against `vite preview` and record the failure.
-- [ ] **Step 12. Frontend behaviour, Green.** Fix what the spec finds, in `sections.ts`, `hemicycle.ts` and the `.rm-home*` rules only. Regenerate the homepage as in Step 10.
-- [ ] **Step 13. Frontend behaviour, Refactor.** Re-run the Steps 3–12 tests, plus the existing `homepage.cy.js`, `save-search.cy.js`, `public-pages.cy.js` and `accessibility.cy.js`.
-- [ ] **Step 14. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the changed `home.*` texts, and `npx vite build` succeeds.
-- [ ] **Step 15. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
+- [x] **Step 12. Frontend behaviour, Green.** Fix what the spec finds, in `sections.ts`, `hemicycle.ts` and the `.rm-home*` rules only. Regenerate the homepage as in Step 10.
+- [x] **Step 13. Frontend behaviour, Refactor.** Re-run the Steps 3–12 tests, plus the existing `homepage.cy.js`, `save-search.cy.js`, `public-pages.cy.js` and `accessibility.cy.js`.
+- [x] **Step 14. Build configuration.** Confirm `npx tsx scripts/check-interface-text.ts` passes with the changed `home.*` texts, and `npx vite build` succeeds.
+- [x] **Step 15. Documentation and traceability.** Update the `@module` headers of the changed generator files. Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
 ## Story to step map
 
