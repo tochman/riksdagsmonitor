@@ -19,7 +19,13 @@
 describe('All Dashboards - Comprehensive Coverage', () => {
   // Note: PR #2349 split each dashboard onto a dedicated /dashboards/<slug>.html
   // page. Each dashboard's beforeEach below visits the matching page.
-  
+
+  // The 9 dashboards here are for subscribers (U5, ADR-002): the visitor is
+  // an active subscriber so the gate hands their charts to the loader.
+  beforeEach(() => {
+    cy.stubSubscriber();
+  });
+
   /**
    * Dashboard configuration for systematic testing
    */
@@ -116,9 +122,11 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       });
       
       it('should have dashboard heading', () => {
-        // The page's h1 is the framework finding (U5, AC4.1.1); the old
-        // dashboard heading is now "More charts" above the other charts.
-        cy.get(`main [data-rm-dashboard="${dashboard.slug}"] h1`).should('be.visible');
+        // The page's h1 is the dashboard's name (Direction A, U5); the
+        // framework finding is the h2 that opens its section, and the old
+        // dashboard heading is "More charts" above the other charts.
+        cy.get('main h1.rm-dashboard-name').should('be.visible');
+        cy.get(`main [data-rm-dashboard="${dashboard.slug}"] h2[data-rm-part="heading"]`).should('be.visible');
         cy.get(`#${dashboard.id} h2, #${dashboard.id} h3`).first().should('be.visible');
       });
       

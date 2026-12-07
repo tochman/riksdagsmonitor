@@ -192,8 +192,19 @@
 <p data-i18n="politicians.real_cia_csv_data_integration">Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.</p>
 </div>
 
+<nav class="dashboard-page-back" aria-label="Dashboards" data-i18n-attr="aria-label:dashboardHub.title">
+<a href="dashboard/index.html" class="back-link" data-testid="dashboard-back-link"><span aria-hidden="true">←</span> <span data-i18n="dashboardViews.allDashboards">All dashboards</span></a>
+</nav>
+
+<section class="rm-gate" data-rm-gate="politician" aria-labelledby="politician-name">
+<h1 id="politician-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.politician">Members</h1>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.politician">One member at a time: their committees, votes and proposals.</p>
+<p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
+<div class="rm-gate-notice" data-rm-gate-notice hidden></div>
+<p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
+<div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="politician-framework" class="rm-dashboard" data-rm-dashboard="politician" aria-labelledby="politician-title" aria-busy="true">
-<h1 id="politician-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.politician.title">Members per risk level</h1>
+<h2 id="politician-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.politician.title">Members per risk level</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
@@ -261,6 +272,24 @@
 </div>
 </div>
 </div>
+</div>
+<div class="rm-gate-offer" data-rm-gate-offer>
+<h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
+<p data-i18n="dashboardHub.shows.politician">One member at a time: their committees, votes and proposals.</p>
+</div>
+<p class="rm-gate-free" data-rm-gate-free hidden></p>
+</section>
+
+<aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
+<h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
+<ul class="rm-card-grid rm-dashboard-related-list" role="list">
+<li><a href="dashboards/attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
+<li><a href="dashboards/parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
+<li><a href="dashboards/committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
+<li><a href="dashboards/ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
+<li><a href="dashboards/risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+</ul>
+</aside>
 </main>
 
 <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">

@@ -50,6 +50,9 @@ describe('Dedicated dashboard pages — no-scroll lazy-load regression', () => {
         // Fresh viewport, NO scrollIntoView, NO programmatic scroll. We
         // want to assert what a user actually sees on first paint.
         cy.viewport(1280, 720);
+        // Subscriber dashboards (U5, ADR-002): an active subscriber, so the
+        // gate hands the charts to the lazy loader.
+        cy.stubSubscriber();
         cy.visit(path);
       });
 

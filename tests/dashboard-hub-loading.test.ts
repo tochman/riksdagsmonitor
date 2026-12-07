@@ -29,12 +29,13 @@ function staticImports(source: string): string[] {
 describe('the hub page', () => {
   const html = read('dashboard/index.html');
 
-  it('loads its banner, the largest image of the first view, eagerly and with high priority', () => {
-    const banner = html.match(/<img\b[^>]*class="hero-banner-bg"[^>]*>/)?.[0] ?? '';
-    expect(banner).not.toBe('');
-    expect(banner).toContain('loading="eager"');
-    expect(banner).toContain('fetchpriority="high"');
-    expect(banner).not.toContain('loading="lazy"');
+  // U5 (US-0405, Direction A) removed the hub banner: the first view is
+  // the page name and the dashboards table, so no image competes with the
+  // stylesheet before the first paint.
+  it('has no banner image in its first view', () => {
+    expect(html).not.toMatch(/class="hero-banner/);
+    expect(html).not.toMatch(/riksdagsmonitor-banner/);
+    expect(html).not.toMatch(/fetchpriority="high"/);
   });
 
   it('holds the legacy charts in the section the loader watches', () => {

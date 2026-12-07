@@ -97,7 +97,7 @@ describe('Dashboard framework — the four new views', () => {
         cy.visit(path);
         waitForDashboard();
         expectOrder();
-        cy.get('[data-rm-dashboard] h1').invoke('text').should('not.be.empty');
+        cy.get('[data-rm-dashboard] [data-rm-part="heading"]').invoke('text').should('not.be.empty');
         cy.get('[data-rm-part="figures"] .rm-dashboard-figure').should('have.length.at.least', 1);
         cy.get('[data-rm-part="table"] tbody tr').should('have.length.at.least', 1);
         cy.get('[data-rm-part="chart"] canvas[role="img"]').should('have.attr', 'aria-label');
@@ -125,7 +125,7 @@ describe('Dashboard framework — the four new views', () => {
           const other = values.find((v) => v !== select[0].value);
           cy.get('select[data-testid="dashboard-period-select"]').select(other);
           cy.location('search').should('contain', `period=${encodeURIComponent(other)}`);
-          cy.get('[data-rm-dashboard] h1').invoke('text').should('not.be.empty');
+          cy.get('[data-rm-dashboard] [data-rm-part="heading"]').invoke('text').should('not.be.empty');
         });
       });
 
@@ -202,6 +202,12 @@ describe('Dashboard hub — loading order', () => {
 });
 
 describe('Dashboard framework — every dashboard page', () => {
+  // Most of these are subscriber dashboards (U5, ADR-002): an active
+  // subscriber, so the gate hands the framework section to the loader.
+  beforeEach(() => {
+    cy.stubSubscriber();
+  });
+
   ALL_PAGES.forEach((path) => {
     it(`${path}: framework section in order, CSV link, a values table for every chart, and axe`, () => {
       cy.visit(path);

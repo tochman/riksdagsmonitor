@@ -1204,5 +1204,49 @@
     "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir ce tableau de bord.",
     "renew": "Renouveler votre abonnement",
     "unavailable": "Nous ne pouvons pas vérifier votre abonnement pour le moment, ce tableau de bord ne peut donc pas s'ouvrir. Veuillez réessayer plus tard."
+  },
+  "dashboardHub": {
+    "title": "Tableaux de bord",
+    "intro": "Des graphiques et des tableaux tirés des archives du Riksdag. Chacun explique ce qu'il montre et permet de télécharger les données en CSV.",
+    "caption": "14 tableaux de bord. Les tableaux gratuits ne demandent aucun compte ; les 10 marqués Abonnés demandent un abonnement.",
+    "columns": {
+      "dashboard": "Tableau de bord",
+      "shows": "Ce qu'il montre",
+      "access": "Accès"
+    },
+    "free": "Gratuit",
+    "subscribers": "Abonnés",
+    "names": {
+      "attendance": "Présence",
+      "closeVotes": "Votes serrés",
+      "governmentAlignment": "Votes avec le gouvernement",
+      "committeeWorkload": "Charge de travail des commissions",
+      "parties": "Partis",
+      "coalitions": "Coalitions",
+      "committees": "Commissions",
+      "ministers": "Ministres",
+      "politician": "Députés",
+      "electionCycle": "Cycle électoral",
+      "preElection": "Avant l'élection",
+      "seasonalPatterns": "Rythmes saisonniers",
+      "anomalyDetection": "Activité inhabituelle",
+      "risk": "Indicateurs de risque"
+    },
+    "shows": {
+      "attendance": "La fréquence à laquelle les députés de chaque parti étaient présents aux votes, avec une recherche par député.",
+      "closeVotes": "Les votes de cette session avec le plus petit écart entre oui et non.",
+      "governmentAlignment": "La fréquence à laquelle chaque parti vote comme le gouvernement, sur cette session et cette législature.",
+      "committeeWorkload": "Les affaires reçues par chaque commission et les rapports qu'elle a rendus, année par année.",
+      "parties": "Comment chaque parti a voté, proposé et remporté des votes au fil du temps.",
+      "coalitions": "Quels partis votent ensemble, et comment cela a évolué.",
+      "committees": "Qui siège dans chaque commission et comment les commissions travaillent ensemble.",
+      "ministers": "Chaque ministre, son ministère et les dossiers dont il répond.",
+      "politician": "Un député à la fois : ses commissions, ses votes et ses propositions.",
+      "electionCycle": "Comment l'activité du Riksdag monte et descend au fil de chaque législature de quatre ans.",
+      "preElection": "L'activité des mois précédant l'élection de septembre 2026, comparée aux législatures précédentes.",
+      "seasonalPatterns": "À quel moment de l'année le Riksdag vote, débat et décide le plus.",
+      "anomalyDetection": "Les votes et les tendances très éloignés de l'habitude, et pourquoi ils se distinguent.",
+      "risk": "Des signes comme de longues absences ou des votes dissidents fréquents, expliqués un par un."
+    }
   }
 }

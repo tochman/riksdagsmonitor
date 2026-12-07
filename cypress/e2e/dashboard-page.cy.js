@@ -25,10 +25,12 @@ describe('Dashboard Page - Main English Version', () => {
   });
   
   it('should display page heading', () => {
-    // The framework's finding is the page heading (U5, AC4.1.1): it names
-    // the party with the most seats, or falls back to the view title
-    // ("Seats in the Riksdag") when the stubbed data has no seat column.
-    cy.get('[data-rm-dashboard="hub"] h1', { timeout: 20000 }).should('be.visible')
+    // The page heading is "Dashboards" (Direction A, U5); the framework's
+    // finding opens its section as an h2: it names the party with the most
+    // seats, or falls back to the view title ("Seats in the Riksdag") when
+    // the stubbed data has no seat column.
+    cy.get('main h1').should('be.visible').invoke('text').should('match', /dashboards/i);
+    cy.get('[data-rm-dashboard="hub"] h2[data-rm-part="heading"]', { timeout: 20000 }).should('be.visible')
       .invoke('text').should('match', /seats/i);
   });
   

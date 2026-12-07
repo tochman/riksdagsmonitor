@@ -1204,5 +1204,49 @@
     "ended": "Din prenumeration har upphört. Förnya den för att öppna översikten igen.",
     "renew": "Förnya prenumerationen",
     "unavailable": "Vi kan inte kontrollera din prenumeration just nu, så översikten går inte att öppna. Försök igen senare."
+  },
+  "dashboardHub": {
+    "title": "Översikter",
+    "intro": "Diagram och tabeller byggda på riksdagens egna uppgifter. Varje översikt förklarar vad den visar och låter dig ladda ner data som CSV.",
+    "caption": "14 översikter. Gratisöversikterna kräver inget konto; de 10 som är märkta Prenumeranter kräver en prenumeration.",
+    "columns": {
+      "dashboard": "Översikt",
+      "shows": "Vad den visar",
+      "access": "Åtkomst"
+    },
+    "free": "Gratis",
+    "subscribers": "Prenumeranter",
+    "names": {
+      "attendance": "Närvaro",
+      "closeVotes": "Jämna omröstningar",
+      "governmentAlignment": "Röster med regeringen",
+      "committeeWorkload": "Utskottens arbetsbörda",
+      "parties": "Partier",
+      "coalitions": "Koalitioner",
+      "committees": "Utskott",
+      "ministers": "Statsråd",
+      "politician": "Ledamöter",
+      "electionCycle": "Valcykeln",
+      "preElection": "Inför valet",
+      "seasonalPatterns": "Säsongsmönster",
+      "anomalyDetection": "Ovanlig aktivitet",
+      "risk": "Riskindikatorer"
+    },
+    "shows": {
+      "attendance": "Hur ofta varje partis ledamöter var närvarande vid omröstningar, med sökning på enskilda ledamöter.",
+      "closeVotes": "Riksmötets omröstningar med minst skillnad mellan ja och nej.",
+      "governmentAlignment": "Hur ofta varje parti röstar som regeringen, under riksmötet och under mandatperioden.",
+      "committeeWorkload": "De ärenden varje utskott fick och de betänkanden det lämnade, år för år.",
+      "parties": "Hur varje parti har röstat, lagt förslag och vunnit omröstningar över tid.",
+      "coalitions": "Vilka partier som röstar tillsammans, och hur det har förändrats.",
+      "committees": "Vilka som sitter i varje utskott och hur utskotten arbetar tillsammans.",
+      "ministers": "Varje statsråd, departementet och de frågor statsrådet ansvarar för.",
+      "politician": "En ledamot i taget: utskott, röster och förslag.",
+      "electionCycle": "Hur aktiviteten i riksdagen stiger och sjunker under varje fyraårig mandatperiod.",
+      "preElection": "Aktiviteten månaderna före valet i september 2026, jämfört med tidigare mandatperioder.",
+      "seasonalPatterns": "När på året riksdagen röstar, debatterar och beslutar mest.",
+      "anomalyDetection": "Omröstningar och mönster som avviker mycket från det vanliga, och varför de sticker ut.",
+      "risk": "Tecken som lång frånvaro eller ofta avvikande röster, förklarade ett i taget."
+    }
   }
 }

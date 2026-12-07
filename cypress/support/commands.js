@@ -196,6 +196,20 @@ Cypress.Commands.add('waitForGlobals', (opts = {}) => {
 });
 
 /**
+ * Answer the account calls as an active subscriber (US-0405 U5, ADR-002).
+ * The 10 subscriber dashboards hand their charts to the lazy loader only
+ * after the subscriber gate says "subscribed", so chart specs stub this
+ * before they visit one. Free dashboards and the hub never ask.
+ */
+Cypress.Commands.add('stubSubscriber', () => {
+  cy.intercept('GET', '/api/session', { statusCode: 200, body: { signedIn: true } });
+  cy.intercept('GET', '/api/subscription-status', {
+    statusCode: 200,
+    body: { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2099-01-01T00:00:00.000Z', cancelAtPeriodEnd: false, message: null },
+  });
+});
+
+/**
  * Visit a dashboard page (`/dashboards/<slug>.html` or
  * `/dashboard/index.html` for the CIA hub) AND scroll the dashboard
  * container into view so the IntersectionObserver-based lazy loader
@@ -203,10 +217,14 @@ Cypress.Commands.add('waitForGlobals', (opts = {}) => {
  * any /dashboards/* spec page because charts are below the fold in
  * headless 1280×720.
  *
+ * The visitor is an active subscriber ({@link stubSubscriber}), so the
+ * subscriber dashboards show their charts (U5).
+ *
  * @param {string} path  full URL path (e.g. `/dashboards/parties.html`)
  * @param {string} containerId dashboard root container to scroll into view
  */
 Cypress.Commands.add('visitDashboard', (path, containerId) => {
+  cy.stubSubscriber();
   cy.visit(path, {
     onBeforeLoad(win) {
       let pendingRequests = 0;

@@ -1204,5 +1204,49 @@
     "ended": "購読が終了しました。このダッシュボードを再び開くには購読を更新してください。",
     "renew": "購読を更新",
     "unavailable": "現在、購読を確認できないため、このダッシュボードを開けません。後でもう一度お試しください。"
+  },
+  "dashboardHub": {
+    "title": "ダッシュボード",
+    "intro": "スウェーデン国会（リクスダーグ）自身の記録から作ったグラフと表です。それぞれが何を示すかを説明し、データをCSVでダウンロードできます。",
+    "caption": "ダッシュボードは14件。無料のダッシュボードはアカウント不要です。「購読者」と表示された10件は購読が必要です。",
+    "columns": {
+      "dashboard": "ダッシュボード",
+      "shows": "内容",
+      "access": "利用"
+    },
+    "free": "無料",
+    "subscribers": "購読者",
+    "names": {
+      "attendance": "出席",
+      "closeVotes": "接戦の採決",
+      "governmentAlignment": "政府と同じ投票",
+      "committeeWorkload": "委員会の作業量",
+      "parties": "政党",
+      "coalitions": "連立",
+      "committees": "委員会",
+      "ministers": "大臣",
+      "politician": "議員",
+      "electionCycle": "選挙サイクル",
+      "preElection": "選挙前",
+      "seasonalPatterns": "季節のパターン",
+      "anomalyDetection": "通常と異なる動き",
+      "risk": "リスクの兆候"
+    },
+    "shows": {
+      "attendance": "各政党の議員が採決に出席した頻度。議員ごとに調べることもできます。",
+      "closeVotes": "今会期の採決のうち、賛成と反対の差が最も小さかったもの。",
+      "governmentAlignment": "各政党が政府と同じ投票をする頻度を、今会期と今任期で示します。",
+      "committeeWorkload": "各委員会が受け付けた案件と提出した報告書を年ごとに示します。",
+      "parties": "各政党がこれまでにどう投票し、提案し、採決で勝ってきたか。",
+      "coalitions": "どの政党が一緒に投票しているか、そしてそれがどう変わってきたか。",
+      "committees": "各委員会の委員と、委員会同士の協力のしかた。",
+      "ministers": "各大臣と、その省庁、担当する案件。",
+      "politician": "議員を一人ずつ：所属委員会、投票、提案。",
+      "electionCycle": "4年の任期ごとに国会の活動がどう増減するか。",
+      "preElection": "2026年9月の選挙前の数か月間の活動を、過去の任期と比べて示します。",
+      "seasonalPatterns": "国会が1年のうちいつ最も多く投票し、討論し、決定するか。",
+      "anomalyDetection": "通常から大きく外れた採決やパターンと、それが目立つ理由。",
+      "risk": "長期の欠席や頻繁な造反投票などの兆候を、一つずつ説明します。"
+    }
   }
 }

@@ -37,10 +37,9 @@ const BROWSER_ONLY_HREFLANG_CODES = new Set([
   'da', 'nb', 'fi', 'de', 'fr', 'es', 'nl', 'ar', 'he', 'ja', 'ko', 'zh',
 ]);
 
-/** Directories to skip (docs, node_modules, coverage reports, snapshots). */
+/** Directories to skip (docs, node_modules, build output, coverage reports). */
 const SKIP_DIRS = new Set([
   'node_modules', 'docs', 'dist', '.git', 'builds', 'coverage',
-  'build-dashboard-pages.snapshot',
 ]);
 
 /**

@@ -1204,5 +1204,49 @@
     "ended": "Je abonnement is beëindigd. Verleng het om dit overzicht weer te openen.",
     "renew": "Abonnement verlengen",
     "unavailable": "We kunnen je abonnement nu niet controleren, dus dit overzicht kan niet openen. Probeer het later opnieuw."
+  },
+  "dashboardHub": {
+    "title": "Overzichten",
+    "intro": "Grafieken en tabellen op basis van de eigen gegevens van de Riksdag. Elk overzicht legt uit wat het laat zien en laat je de gegevens downloaden als CSV.",
+    "caption": "14 overzichten. Voor de gratis overzichten heb je geen account nodig; voor de 10 gemarkeerd met Abonnees is een abonnement nodig.",
+    "columns": {
+      "dashboard": "Overzicht",
+      "shows": "Wat het laat zien",
+      "access": "Toegang"
+    },
+    "free": "Gratis",
+    "subscribers": "Abonnees",
+    "names": {
+      "attendance": "Aanwezigheid",
+      "closeVotes": "Spannende stemmingen",
+      "governmentAlignment": "Stemmen met de regering",
+      "committeeWorkload": "Werklast van de commissies",
+      "parties": "Partijen",
+      "coalitions": "Coalities",
+      "committees": "Commissies",
+      "ministers": "Ministers",
+      "politician": "Leden",
+      "electionCycle": "Verkiezingscyclus",
+      "preElection": "Voor de verkiezingen",
+      "seasonalPatterns": "Seizoenspatronen",
+      "anomalyDetection": "Ongewone activiteit",
+      "risk": "Risicosignalen"
+    },
+    "shows": {
+      "attendance": "Hoe vaak de leden van elke partij aanwezig waren bij stemmingen, met een zoekfunctie voor elk lid.",
+      "closeVotes": "De stemmingen van dit zittingsjaar met het kleinste verschil tussen voor en tegen.",
+      "governmentAlignment": "Hoe vaak elke partij hetzelfde stemt als de regering, dit zittingsjaar en deze zittingsperiode.",
+      "committeeWorkload": "De zaken die elke commissie kreeg en de verslagen die ze uitbracht, jaar na jaar.",
+      "parties": "Hoe elke partij in de loop van de tijd heeft gestemd, voorstellen heeft gedaan en stemmingen heeft gewonnen.",
+      "coalitions": "Welke partijen samen stemmen, en hoe dat is veranderd.",
+      "committees": "Wie in welke commissie zit en hoe de commissies samenwerken.",
+      "ministers": "Elke minister, het ministerie en de zaken waarvoor de minister verantwoordelijk is.",
+      "politician": "Eén lid tegelijk: commissies, stemmen en voorstellen.",
+      "electionCycle": "Hoe de activiteit in de Riksdag stijgt en daalt in elke zittingsperiode van vier jaar.",
+      "preElection": "De activiteit in de maanden voor de verkiezingen van september 2026, vergeleken met eerdere zittingsperiodes.",
+      "seasonalPatterns": "Wanneer in het jaar de Riksdag het meest stemt, debatteert en beslist.",
+      "anomalyDetection": "Stemmingen en patronen die ver van het gewone afwijken, en waarom ze opvallen.",
+      "risk": "Signalen zoals lange afwezigheid of vaak afwijkend stemmen, één voor één uitgelegd."
+    }
   }
 }

@@ -10,6 +10,12 @@
  */
 
 describe('Dashboard Functionality', () => {
+  // These dashboards are for subscribers (U5, ADR-002): the visitor is an
+  // active subscriber so the gate hands their charts to the loader.
+  beforeEach(() => {
+    cy.stubSubscriber();
+  });
+
   const partyChartSelectors = '#partyEffectivenessChart, #partyComparisonChart, #partyMomentumChart';
 
   describe('Party Dashboard', () => {

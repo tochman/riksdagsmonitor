@@ -324,13 +324,15 @@ describe('Dashboard-CSV Data Integrity', () => {
       });
     });
 
-    it('should hide decorative dashboard tile icons on dashboard/index.html', () => {
+    // U5: the hub is a table; its only decorative icons are the lock marks
+    // on the 10 subscriber rows, beside the "Subscribers" word.
+    it('should hide decorative dashboard icons on dashboard/index.html', () => {
       const content = readFileSync(resolve(process.cwd(), 'dashboard/index.html'), 'utf-8');
       const hub = content.match(/<section id="rm-specialised-dashboards"[\s\S]*?<\/section>/);
       expect(hub, 'Missing specialised dashboards on dashboard/index.html').not.toBeNull();
       if (hub === null) return;
-      const icons = hub[0].match(/<span class="dashboard-tile-icon"[^>]*>/g) ?? [];
-      expect(icons.length).toBeGreaterThanOrEqual(9);
+      const icons = hub[0].match(/<svg\b[^>]*>/g) ?? [];
+      expect(icons.length).toBeGreaterThanOrEqual(10);
       icons.forEach(icon => expect(icon).toContain('aria-hidden="true"'));
     });
   });

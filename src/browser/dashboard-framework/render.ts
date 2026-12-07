@@ -2,7 +2,9 @@
  * @module DashboardFramework/Render
  * @description The dashboard section (DashboardFramework, U5). It fills a
  * `<section class="rm-dashboard">` in a fixed order (AC4.1.1): the finding as
- * the `h1`, the period control, the key figures with their change, the main
+ * the `h1`, or as the section's static `h2[data-rm-part="heading"]` when the
+ * page names the dashboard in its own `h1` (Direction A, US-0405 U5), the
+ * period control, the key figures with their change, the main
  * chart with "What this shows" beside it, a table of every value (AC4.2.1)
  * and the free CSV download (AC4.3.1). Changing the period redraws the
  * heading, figures, chart and table together and writes `?period=` (AC4.1.2).
@@ -131,15 +133,16 @@ function renderFigures(figures: readonly ResolvedFigure[], context: ViewContext)
 }
 
 /**
- * The section's heading: the page's own static `h1` when it has one (Step 17b),
- * otherwise a new one. The static heading paints with the page, before any
+ * The section's heading: the page's own static `h1` or `h2` when it has one
+ * (Step 17b; an `h2` under the page's name on Direction A pages, US-0405 U5),
+ * otherwise a new `h1`. The static heading paints with the page, before any
  * data, and the finding is later written into that same element, so the
  * browser never sees a second, later heading as the largest paint (NFR2).
  * Its `data-i18n` key is dropped, so the page translator cannot write the
  * title back over the finding; the framework translates its texts itself.
  */
 function adoptHeading(container: HTMLElement, fallbackId: string, title: string): HTMLElement {
-  const existing = container.querySelector<HTMLElement>(':scope > h1');
+  const existing = container.querySelector<HTMLElement>(':scope > h1, :scope > h2[data-rm-part="heading"]');
   const heading = existing ?? el('h1', { id: fallbackId }, title);
   if (!heading.id) heading.id = fallbackId;
   heading.setAttribute('data-rm-part', 'heading');

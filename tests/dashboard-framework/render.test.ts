@@ -309,6 +309,48 @@ describe('renderDashboard', () => {
     });
   });
 
+  // US-0405 U5 (AC1.8.2): on a Direction A page the dashboard's name is the
+  // page's h1, so the static finding heading in the section is an h2. The
+  // framework writes the finding into that same h2 and adds no h1.
+  describe('with a static h2 finding heading under the page name', () => {
+    let staticHeading: HTMLHeadingElement;
+
+    beforeEach(() => {
+      container.setAttribute('aria-labelledby', 'test-view-title');
+      container.innerHTML = '\n<h2 id="test-view-title" data-rm-part="heading" data-testid="dashboard-finding" '
+        + 'data-i18n="dashboardViews.testView.title">Votes per party</h2>\n<p class="rm-dashboard-status">Loading</p>\n';
+      staticHeading = container.querySelector('h2')!;
+    });
+
+    it('writes the finding into the static h2, first in the section, and adds no h1', async () => {
+      await renderDashboard(view, container, options());
+      expect(container.querySelectorAll('h1')).toHaveLength(0);
+      expect(container.firstElementChild).toBe(staticHeading);
+      expect(staticHeading.textContent).toBe('S cast the most votes in 2024');
+      expect(staticHeading.hasAttribute('data-i18n')).toBe(false);
+      expect(container.getAttribute('aria-labelledby')).toBe('test-view-title');
+    });
+
+    it('keeps the h2 through a period change and a failure', async () => {
+      const load = vi.fn<() => Promise<LoadResult>>()
+        .mockResolvedValueOnce({ ok: true, tables: TABLES })
+        .mockResolvedValueOnce({ ok: false, reason: 'gone', file: '/cia-data/voting/votes.csv' });
+      const handle = await renderDashboard(view, container, options({ load }));
+      handle.setPeriod('2023');
+      expect(staticHeading.textContent).toBe('S cast the most votes in 2023');
+      await renderDashboard(view, container, options({ load }));
+      expect(staticHeading.isConnected).toBe(true);
+      expect(container.querySelectorAll('h1')).toHaveLength(0);
+    });
+
+    it('still creates an h1 when the section has no static heading at all', async () => {
+      container.innerHTML = '<p class="rm-dashboard-status">Loading</p>';
+      await renderDashboard(view, container, options());
+      expect(container.querySelectorAll('h1')).toHaveLength(1);
+      expect(container.querySelectorAll('h2[data-rm-part="heading"]')).toHaveLength(0);
+    });
+  });
+
   // Step 17b, round 2 (NFR2, AC1.7.1): the figures and table do not wait for
   // Chart.js (70 KB); the chart is drawn when it has arrived.
   describe('while Chart.js is still loading', () => {

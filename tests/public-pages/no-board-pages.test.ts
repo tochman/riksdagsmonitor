@@ -104,7 +104,10 @@ describe('pages with no board (AC1.10.2, FR3.7)', () => {
     for (const id of recorded.ids) expect(POLITICIAN.getElementById(id), id).not.toBeNull();
     const keys = new Set([...POLITICIAN.querySelectorAll('[data-i18n]')].map((el) => el.getAttribute('data-i18n')));
     expect(recorded.i18nKeys.filter((key) => !keys.has(key))).toEqual([]);
-    expect(sha(POLITICIAN.querySelector('main')!.innerHTML)).toBe(recorded.mainInnerHtmlSha256);
+    // `recorded.mainInnerHtmlSha256` froze <main> as U5's area while U8 ran.
+    // U5 has since laid out that area on purpose (back link, name, gate,
+    // related dashboards); its chart markup is guarded by the container hash
+    // in `dashboard-pages-direction-a.test.ts` (dashboard-pages-hooks.json).
     const scripts = [...POLITICIAN.querySelectorAll('script')].map((s) => s.getAttribute('src') ?? `inline:${sha(s.textContent ?? '')}`);
     expect(scripts).toEqual(recorded.scripts);
   });

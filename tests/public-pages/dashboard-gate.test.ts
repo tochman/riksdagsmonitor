@@ -13,14 +13,14 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { signInHref } from '../../src/browser/billing/api.js';
+import { signInHref, type BillingFetch } from '../../src/browser/billing/api.js';
 import { GATE_RETURN_QUERY, initDashboardGate } from '../../src/browser/dashboards/gate.js';
 import { initI18n } from '../../src/browser/i18n/index.js';
 import en from '../../src/browser/i18n/locales/en.json';
-import type { AccessResult } from '../../src/browser/members/access.js';
-import { fixturePath } from './fixtures.js';
+import { ACCESS_CACHE_KEY, type AccessResult } from '../../src/browser/members/access.js';
+import { fixturePath, memoryStorage } from './fixtures.js';
 
 const PAGE_PATH = '/dashboards/parties.html';
 
@@ -179,5 +179,47 @@ describe('dashboard gate states (US1.8, ADR-002)', () => {
     const plain = run('subscribed');
     await plain.done;
     expect(document.activeElement).not.toBe(el('[data-rm-gate-heading]'));
+  });
+});
+
+describe('a fresh check after sign-in (U5, U6 review finding)', () => {
+  const SUBSCRIBED_BODY = { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2027-01-07T10:00:00.000Z', cancelAtPeriodEnd: false, message: null };
+
+  /** The visitor was signed out a minute ago, and the cache still says so. */
+  function cachedSignedOut(): void {
+    vi.stubGlobal('sessionStorage', memoryStorage());
+    sessionStorage.setItem(ACCESS_CACHE_KEY, JSON.stringify({ result: 'signed-out', at: Date.now() - 60_000 }));
+  }
+
+  const subscribedFetch = () => vi.fn<BillingFetch>(async () => new Response(JSON.stringify(SUBSCRIBED_BODY), { status: 200 }));
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    window.history.replaceState(null, '', '/');
+  });
+
+  it('coming back from sign-in, asks the server afresh, so a visitor with a cached signed-out sees the dashboard', async () => {
+    cachedSignedOut();
+    window.history.replaceState(null, '', `${PAGE_PATH}?${GATE_RETURN_QUERY}`);
+    const fetchFn = subscribedFetch();
+    const mount = vi.fn();
+    await expect(initDashboardGate(document, { fetchFn, mount, language: 'en' })).resolves.toBe('subscribed');
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+    expect(mount).toHaveBeenCalledTimes(1);
+    expect(dashboard().hidden).toBe(false);
+  });
+
+  it('removes rm-gate=signed-in from the address bar after reading it, so a reload uses the cache again', async () => {
+    cachedSignedOut();
+    window.history.replaceState(null, '', `${PAGE_PATH}?lang=sv&${GATE_RETURN_QUERY}#charts`);
+    await initDashboardGate(document, { fetchFn: subscribedFetch(), mount: vi.fn(), language: 'en' });
+    expect(window.location.pathname).toBe(PAGE_PATH);
+    expect(window.location.search).toBe('?lang=sv');
+    expect(window.location.hash).toBe('#charts');
+
+    load('subscriber-dashboard.html');
+    const reload = subscribedFetch();
+    await initDashboardGate(document, { fetchFn: reload, mount: vi.fn(), language: 'en' });
+    expect(reload).not.toHaveBeenCalled();
   });
 });

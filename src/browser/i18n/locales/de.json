@@ -1204,5 +1204,49 @@
     "ended": "Ihr Abonnement ist beendet. Verlängern Sie es, um diese Übersicht wieder zu öffnen.",
     "renew": "Abonnement verlängern",
     "unavailable": "Wir können Ihr Abonnement gerade nicht prüfen, daher lässt sich diese Übersicht nicht öffnen. Bitte versuchen Sie es später erneut."
+  },
+  "dashboardHub": {
+    "title": "Datenübersichten",
+    "intro": "Diagramme und Tabellen aus den eigenen Daten des Riksdag. Jede Übersicht erklärt, was sie zeigt, und bietet die Daten als CSV zum Herunterladen.",
+    "caption": "14 Übersichten. Die kostenlosen Übersichten brauchen kein Konto; die 10 mit Abonnenten gekennzeichneten brauchen ein Abonnement.",
+    "columns": {
+      "dashboard": "Übersicht",
+      "shows": "Was sie zeigt",
+      "access": "Zugang"
+    },
+    "free": "Kostenlos",
+    "subscribers": "Abonnenten",
+    "names": {
+      "attendance": "Anwesenheit",
+      "closeVotes": "Knappe Abstimmungen",
+      "governmentAlignment": "Stimmen mit der Regierung",
+      "committeeWorkload": "Arbeitslast der Ausschüsse",
+      "parties": "Parteien",
+      "coalitions": "Koalitionen",
+      "committees": "Ausschüsse",
+      "ministers": "Minister",
+      "politician": "Abgeordnete",
+      "electionCycle": "Wahlperiode",
+      "preElection": "Vor der Wahl",
+      "seasonalPatterns": "Jahreszeitliche Muster",
+      "anomalyDetection": "Ungewöhnliche Aktivität",
+      "risk": "Risikoanzeichen"
+    },
+    "shows": {
+      "attendance": "Wie oft die Abgeordneten jeder Partei bei Abstimmungen anwesend waren, mit einer Suche nach einzelnen Abgeordneten.",
+      "closeVotes": "Die Abstimmungen dieser Sitzungsperiode mit dem knappsten Abstand zwischen Ja und Nein.",
+      "governmentAlignment": "Wie oft jede Partei wie die Regierung abstimmt, in dieser Sitzungsperiode und dieser Wahlperiode.",
+      "committeeWorkload": "Die Vorlagen, die jeder Ausschuss erhalten, und die Berichte, die er vorgelegt hat, Jahr für Jahr.",
+      "parties": "Wie jede Partei im Lauf der Zeit abgestimmt, Anträge gestellt und Abstimmungen gewonnen hat.",
+      "coalitions": "Welche Parteien zusammen abstimmen und wie sich das verändert hat.",
+      "committees": "Wer in welchem Ausschuss sitzt und wie die Ausschüsse zusammenarbeiten.",
+      "ministers": "Jedes Regierungsmitglied, sein Ministerium und die Themen, für die es zuständig ist.",
+      "politician": "Ein Abgeordneter nach dem anderen: Ausschüsse, Stimmen und Anträge.",
+      "electionCycle": "Wie die Aktivität im Riksdag in jeder vierjährigen Wahlperiode steigt und fällt.",
+      "preElection": "Die Aktivität in den Monaten vor der Wahl im September 2026 im Vergleich zu früheren Wahlperioden.",
+      "seasonalPatterns": "Wann im Jahr der Riksdag am meisten abstimmt, debattiert und entscheidet.",
+      "anomalyDetection": "Abstimmungen und Muster, die weit vom Üblichen abweichen, und warum sie auffallen.",
+      "risk": "Anzeichen wie lange Abwesenheit oder häufige abweichende Stimmen, einzeln erklärt."
+    }
   }
 }

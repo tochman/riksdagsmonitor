@@ -1204,5 +1204,49 @@
     "ended": "Your subscription has ended. Renew it to open this dashboard again.",
     "renew": "Renew your subscription",
     "unavailable": "We can't check your subscription right now, so this dashboard can't open. Please try again later."
+  },
+  "dashboardHub": {
+    "title": "Dashboards",
+    "intro": "Charts and tables built from the Riksdag's own records. Each one explains what it shows and lets you download the data as CSV.",
+    "caption": "14 dashboards. Free dashboards need no account; the 10 marked Subscribers need a subscription.",
+    "columns": {
+      "dashboard": "Dashboard",
+      "shows": "What it shows",
+      "access": "Access"
+    },
+    "free": "Free",
+    "subscribers": "Subscribers",
+    "names": {
+      "attendance": "Attendance",
+      "closeVotes": "Close votes",
+      "governmentAlignment": "Government alignment",
+      "committeeWorkload": "Committee workload",
+      "parties": "Parties",
+      "coalitions": "Coalitions",
+      "committees": "Committees",
+      "ministers": "Ministers",
+      "politician": "Members",
+      "electionCycle": "Election cycle",
+      "preElection": "Before the election",
+      "seasonalPatterns": "Seasonal patterns",
+      "anomalyDetection": "Unusual activity",
+      "risk": "Risk indicators"
+    },
+    "shows": {
+      "attendance": "How often each party's members were present for votes, with a lookup for any member.",
+      "closeVotes": "The votes this session with the smallest gap between yes and no.",
+      "governmentAlignment": "How often each party votes the same way as the government, this session and this term.",
+      "committeeWorkload": "The matters each committee received and the reports it delivered, year by year.",
+      "parties": "How each party has voted, proposed and won votes over time.",
+      "coalitions": "Which parties vote together, and how that has changed.",
+      "committees": "Who sits on each committee and how the committees work together.",
+      "ministers": "Each minister, their ministry and the matters they answer for.",
+      "politician": "One member at a time: their committees, votes and proposals.",
+      "electionCycle": "How activity in the Riksdag rises and falls across each four-year term.",
+      "preElection": "Activity in the months before the September 2026 election, compared with earlier terms.",
+      "seasonalPatterns": "When in the year the Riksdag votes, debates and decides most.",
+      "anomalyDetection": "Votes and patterns that stand far from the usual, and why they stand out.",
+      "risk": "Signs such as long absences or frequent rebel votes, explained one by one."
+    }
   }
 }

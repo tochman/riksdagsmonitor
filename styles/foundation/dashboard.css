@@ -7,6 +7,12 @@
    mirror (AC1.5.1). Mobile first: "What this shows" stacks below the
    chart under 600 px (AC1.7.3), figures wrap, and tables scroll in their
    own box, never the page (AC1.7.2).
+
+   Direction A pages (US-0405 U5, US1.8): the back link, the dashboard's
+   name as the page h1 and its summary, the subscriber gate section with
+   "What you get" (hidden once subscribed), the "More dashboards" list on
+   the card grid, and the hub's ruled table with its access column and
+   lock. No tiles, no banner, no gradient, shadow or rounded corner.
    ================================================== */
 
 .rm-dashboard {
@@ -282,23 +288,37 @@
   color: var(--rm-color-link-hover);
 }
 
-/* ---------- Hub tiles for the new views ---------- */
+/* ---------- Related dashboards ---------- */
 
 /* Columns and gap come from the card grid in layout.css (US1.3). */
-.rm-dashboard-tiles {
+.rm-dashboard-related-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rm-dashboard-tiles a {
-  display: block;
+.rm-dashboard-related-list a {
+  display: flex;
+  align-items: center;
   block-size: 100%;
+  min-block-size: var(--rm-touch);
   box-sizing: border-box;
-  padding: var(--rm-space-4);
+  padding: var(--rm-space-3) var(--rm-space-4);
   border: var(--rm-rule-width) solid var(--rm-color-rule);
   color: var(--rm-color-link);
   font-weight: 600;
+}
+
+.rm-dashboard-related-list a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+.dashboard-related > h2,
+.rm-dashboard-related > h2 {
+  margin: 0 0 var(--rm-space-3);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
 }
 
 .rm-dashboard-more {
@@ -424,17 +444,119 @@
   display: none;
 }
 
-/* ---------- Existing dashboards on the framework ---------- */
+/* ---------- Dashboard pages (U5): back link, name, summary ---------- */
 
-/* The hero line above an existing dashboard is no longer its h1: the
-   framework's finding is (AC4.1.1). It keeps the size of a heading. */
-.hero-header-text .hero-title {
+/* The page name is the one h1; the framework's finding under it is an h2
+   (AC1.8.2). Both share the page edges with every other section. */
+.dashboard-page-back .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rm-space-1);
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+.rm-dashboard-name,
+.rm-hub-title {
   margin: 0;
+  max-inline-size: var(--rm-measure);
   font-family: var(--rm-font-heading);
-  font-size: var(--rm-font-size-xl);
-  font-weight: 700;
+  font-size: var(--rm-font-size-2xl);
   line-height: var(--rm-line-height-heading);
   color: var(--rm-color-ink);
+}
+
+.rm-dashboard-name:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+.rm-dashboard-summary,
+.rm-hub-intro {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+/* The gate section stacks its parts with the page's rhythm. */
+.rm-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-4);
+  min-inline-size: 0;
+}
+
+/* "What you get" is for visitors deciding to subscribe: once the
+   dashboard is shown it steps aside (ADR-006 keeps it in the HTML). */
+.rm-gate-offer {
+  padding-block-start: var(--rm-space-4);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-gate-offer h2 {
+  margin: 0 0 var(--rm-space-2);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
+}
+
+.rm-gate-offer p {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-gate[data-rm-gate-state="subscribed"] .rm-gate-offer {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .rm-dashboard-name,
+  .rm-hub-title {
+    font-size: var(--rm-font-size-3xl);
+  }
+}
+
+/* ---------- The hub (U5): one ruled table of the 14 dashboards ---------- */
+
+/* Rules, caption and the stacked rows below 600 px come from .rm-table
+   (pages.css); the scroll box from layout.css. */
+.rm-hub-list {
+  min-inline-size: 0;
+}
+
+.rm-hub-table th[scope="row"] a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+.rm-hub-table th[scope="row"] a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+/* The access cell: the lock mark beside "Subscribers", both at the inline
+   start, so right to left mirrors them. */
+.rm-hub-table [data-rm-access] {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  white-space: nowrap;
+}
+
+.rm-hub-lock {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--rm-color-label);
+}
+
+/* The hub table keeps its rules without the scroll box's own frame. */
+.rm-hub-list .rm-table-scroll {
+  border: 0;
 }
 
 /* "More charts": the dashboard's secondary charts below the framework. */

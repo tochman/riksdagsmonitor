@@ -166,7 +166,8 @@ describe('Specialised dashboard pages — structural contract', () => {
 
       it('no double-escaped HTML entities (&amp;amp; / &amp;lt; …)', () => {
         html ||= readPage(filename);
-        // Regression guard for build-dashboard-pages.py first_h2_text/_html_safe bug
+        // Regression guard for the retired page generator's double-escape bug;
+        // the pages are hand-kept now (U5), and the guard stays for hand edits.
         expect(html, `double-escape detected in ${filename}`).not.toMatch(/&amp;(amp|lt|gt|quot|apos|#\d+);/);
       });
 
@@ -390,16 +391,21 @@ describe('U5 existing dashboards on the framework', () => {
       const main = html.slice(html.search(/<main\b/), html.indexOf('</main>'));
       const section = main.search(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"`));
       expect(section, `framework section for ${view}`).toBeGreaterThan(-1);
-      const firstChart = main.search(/<canvas\b|class="chart-card"|<svg\b/);
+      // Decorative icons (aria-hidden, such as the hub's lock) are not charts.
+      const firstChart = main.search(/<canvas\b|class="chart-card"|<svg\b(?![^>]*aria-hidden="true")/);
       if (firstChart > -1) expect(section).toBeLessThan(firstChart);
     });
 
-    it('has the page\'s finding as its only h1', () => {
+    // US-0405 U5 (AC1.8.1, AC1.8.2): the page's name is its only h1, before
+    // the framework section; the finding is the section's h2.
+    it('has the page\'s name as its only h1, before the framework section', () => {
       const html = readPage(file);
       const h1s = html.match(/<h1\b/g) ?? [];
       expect(h1s).toHaveLength(1);
       const main = html.slice(html.search(/<main\b/), html.indexOf('</main>'));
-      expect(main).toMatch(/<h1\b/);
+      const h1 = main.search(/<h1\b/);
+      expect(h1).toBeGreaterThan(-1);
+      expect(h1).toBeLessThan(main.search(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"`)));
     });
   });
 });
@@ -449,8 +455,9 @@ describe('U5 static finding headings (Step 17b)', () => {
 
   it.each(pages)('$file opens its framework section with the static finding heading', ({ file, view }) => {
     const html = readPage(file);
-    const section = html.match(new RegExp(`<section\\b([^>]*data-rm-dashboard="${view}"[^>]*)>\\s*(<h1\\b([^>]*)>([^<]*)</h1>)`));
-    expect(section, `${file}: the section's first element is its h1`).not.toBeNull();
+    // Since US-0405 U5 the finding heading is an h2 under the page's name.
+    const section = html.match(new RegExp(`<section\\b([^>]*data-rm-dashboard="${view}"[^>]*)>\\s*(<h2\\b([^>]*)>([^<]*)</h2>)`));
+    expect(section, `${file}: the section's first element is its h2 finding heading`).not.toBeNull();
     const [, sectionAttrs, , h1Attrs, text] = section;
     const key = `dashboardViews.${camel(view)}.title`;
     expect(h1Attrs).toContain('data-testid="dashboard-finding"');
@@ -471,8 +478,8 @@ describe('U5 static finding headings (Step 17b)', () => {
   it.each(NEW_VIEWS)('the $slug page has the static lead under its heading', ({ slug }) => {
     const html = readPage(`dashboards/${slug}.html`);
     const key = `dashboardViews.${camel(slug)}.lead`;
-    const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h1\\b[^>]*>[^<]*</h1>\\s*<p\\b([^>]*)>([^<]*)</p>`));
-    expect(match, `${slug}: a <p> follows the h1`).not.toBeNull();
+    const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h2\\b[^>]*>[^<]*</h2>\\s*<p\\b([^>]*)>([^<]*)</p>`));
+    expect(match, `${slug}: a <p> follows the h2 finding heading`).not.toBeNull();
     const [, attrs, text] = match;
     expect(attrs).toContain('class="rm-dashboard-lead"');
     expect(attrs).toContain('data-rm-part="lead"');

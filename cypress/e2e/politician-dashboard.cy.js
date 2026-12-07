@@ -14,6 +14,9 @@
 
 describe('Politician Dashboard', () => {
   beforeEach(() => {
+    // A subscriber dashboard (U5, ADR-002): an active subscriber, so the
+    // gate shows the charts.
+    cy.stubSubscriber();
     cy.visit('/politician-dashboard.html');
   });
 
@@ -30,9 +33,11 @@ describe('Politician Dashboard', () => {
     });
 
     it('should have dashboard header', () => {
-      // The framework's finding is the page heading (U5, AC4.1.1); the old
-      // header now opens "More charts", below the demo-data notice.
-      cy.get('[data-rm-dashboard="politician"] h1').should('be.visible');
+      // The page heading is the dashboard's name (Direction A, U5); the
+      // framework's finding opens its section as an h2, and the old header
+      // opens "More charts", below the demo-data notice.
+      cy.get('main h1.rm-dashboard-name').should('be.visible');
+      cy.get('[data-rm-dashboard="politician"] h2[data-rm-part="heading"]').should('be.visible');
       cy.get('.dashboard-header').should('be.visible');
       cy.get('.dashboard-header h2.rm-more-charts').should('be.visible');
       cy.get('.wip-banner').should('be.visible');
@@ -209,7 +214,7 @@ describe('Politician Dashboard', () => {
 
     it('should have sufficient color contrast', () => {
       // Visual check - ensure text is visible
-      cy.get('[data-rm-dashboard="politician"] h1').should('be.visible');
+      cy.get('[data-rm-dashboard="politician"] h2[data-rm-part="heading"]').should('be.visible');
       cy.get('.chart-card').first().then(($card) => {
         if ($card.length > 0) {
           cy.wrap($card).should('be.visible');

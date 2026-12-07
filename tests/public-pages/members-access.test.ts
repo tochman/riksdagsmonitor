@@ -19,6 +19,7 @@ import {
   clearAccessCache,
   readAccess,
 } from '../../src/browser/members/access.js';
+import { memoryStorage } from './fixtures.js';
 
 interface Reply {
   status: number;
@@ -53,25 +54,6 @@ function stubFetch(reply: Reply) {
     if (url !== STATUS_URL) throw new TypeError(`no stub for ${url}`);
     return new Response(reply.body === undefined ? null : JSON.stringify(reply.body), { status: reply.status });
   });
-}
-
-/** A real in-memory Storage; `tests/setup.ts` replaces `sessionStorage` with a no-op mock. */
-function memoryStorage(): Storage {
-  const items = new Map<string, string>();
-  return {
-    get length() {
-      return items.size;
-    },
-    clear: () => items.clear(),
-    getItem: (key) => items.get(key) ?? null,
-    key: (index) => [...items.keys()][index] ?? null,
-    removeItem: (key) => {
-      items.delete(key);
-    },
-    setItem: (key, value) => {
-      items.set(key, String(value));
-    },
-  };
 }
 
 beforeEach(() => {
@@ -164,5 +146,26 @@ describe('the 5-minute access cache', () => {
     const afterSignOut = stubFetch(SIGNED_OUT);
     expect(await readAccess(afterSignOut)).toBe('signed-out');
     expect(afterSignOut).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a fresh check after sign-in (U5, U6 review finding)', () => {
+  it('with fresh: true, ignores a cached answer, asks the server and stores the new answer', async () => {
+    await readAccess(stubFetch(SIGNED_OUT));
+    expect(JSON.parse(sessionStorage.getItem(ACCESS_CACHE_KEY) ?? 'null')).toEqual({ result: 'signed-out', at: NOW.getTime() });
+    vi.setSystemTime(NOW.getTime() + 30_000);
+    const fresh = stubFetch(signedIn('active', true));
+    expect(await readAccess(fresh, { fresh: true })).toBe('subscribed');
+    expect(fresh).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(sessionStorage.getItem(ACCESS_CACHE_KEY) ?? 'null')).toEqual({ result: 'subscribed', at: NOW.getTime() + 30_000 });
+  });
+
+  it('without fresh, a cached answer within 5 minutes is still used', async () => {
+    await readAccess(stubFetch(SIGNED_OUT));
+    vi.setSystemTime(NOW.getTime() + 30_000);
+    const later = stubFetch(signedIn('active', true));
+    expect(await readAccess(later, {})).toBe('signed-out');
+    expect(await readAccess(later, { fresh: false })).toBe('signed-out');
+    expect(later).not.toHaveBeenCalled();
   });
 });

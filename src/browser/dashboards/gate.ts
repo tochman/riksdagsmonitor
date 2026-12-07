@@ -9,7 +9,9 @@
  * 1. `checking`: "Checking your subscription…" in a `role="status"` line;
  *    the dashboard container stays empty and hidden.
  * 2. `subscribed`: the dashboard container is shown and the dashboard is
- *    mounted once. Coming back from sign-in, focus moves to the heading.
+ *    mounted once. Coming back from sign-in (`?rm-gate=signed-in`), the
+ *    gate skips the cached answer and asks the server afresh, takes the
+ *    parameter out of the address bar, and moves focus to the heading (U5).
  * 3. `for-subscribers` (signed out, or never subscribed): the "For
  *    subscribers" notice with Subscribe, then Sign in (coming back to this
  *    dashboard), then links to the free dashboards.
@@ -53,6 +55,22 @@ export const GATE_RETURN_QUERY = `${GATE_RETURN_PARAM}=${GATE_RETURN_VALUE}`;
 
 function isReturnFromSignIn(search: string): boolean {
   return new URLSearchParams(search).get(GATE_RETURN_PARAM) === GATE_RETURN_VALUE;
+}
+
+/**
+ * Take `rm-gate=signed-in` out of the address bar once it has been read,
+ * keeping the rest of the address, so a reload uses the cached answer again.
+ */
+function forgetReturnFromSignIn(): void {
+  if (typeof window === 'undefined' || typeof window.history?.replaceState !== 'function') return;
+  const url = new URL(window.location.href);
+  if (url.searchParams.get(GATE_RETURN_PARAM) !== GATE_RETURN_VALUE) return;
+  url.searchParams.delete(GATE_RETURN_PARAM);
+  try {
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+  } catch {
+    // The address bar cannot be changed (sandboxed frame): a reload asks the server again, which is still correct.
+  }
 }
 
 export interface GateOptions {
@@ -199,12 +217,12 @@ async function showSubscribed(els: GateElements, mount: GateOptions['mount'], re
 }
 
 /** Show the result's state; resolves with the outcome. */
-async function showResult(els: GateElements, result: AccessResult, options: GateOptions, language: UiLanguage): Promise<GateOutcome> {
+async function showResult(els: GateElements, result: AccessResult, options: GateOptions, language: UiLanguage, returningFromSignIn: boolean): Promise<GateOutcome> {
   const location = options.location ?? window.location;
   switch (result) {
     case 'subscribed':
       setState(els, 'subscribed');
-      await showSubscribed(els, options.mount, isReturnFromSignIn(location.search));
+      await showSubscribed(els, options.mount, returningFromSignIn);
       return 'subscribed';
     case 'signed-out':
     case 'no-subscription':
@@ -236,8 +254,11 @@ export async function initDashboardGate(root: ParentNode, options: GateOptions):
   const language = options.language ?? currentLanguage();
   applyDirection(els, language);
   showChecking(els);
-  const result = await (options.access ?? (() => readAccess(options.fetchFn ?? defaultFetch)))();
+  // Just back from sign-in, a cached "signed out" is stale: ask afresh.
+  const returningFromSignIn = isReturnFromSignIn((options.location ?? window.location).search);
+  if (returningFromSignIn) forgetReturnFromSignIn();
+  const result = await (options.access ?? (() => readAccess(options.fetchFn ?? defaultFetch, { fresh: returningFromSignIn })))();
   els.status.hidden = true;
   els.status.textContent = '';
-  return showResult(els, result, options, language);
+  return showResult(els, result, options, language, returningFromSignIn);
 }

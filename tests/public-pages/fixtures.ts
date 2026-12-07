@@ -24,6 +24,25 @@ export function loadCsvFixture(name: string): CSVRow[] {
   return parseCSV(readFileSync(fixturePath(name), 'utf8'));
 }
 
+/** A real in-memory Storage; `tests/setup.ts` replaces `sessionStorage` with a no-op mock. */
+export function memoryStorage(): Storage {
+  const items = new Map<string, string>();
+  return {
+    get length() {
+      return items.size;
+    },
+    clear: () => items.clear(),
+    getItem: (key) => items.get(key) ?? null,
+    key: (index) => [...items.keys()][index] ?? null,
+    removeItem: (key) => {
+      items.delete(key);
+    },
+    setItem: (key, value) => {
+      items.set(key, String(value));
+    },
+  };
+}
+
 /**
  * A fresh temporary directory for a generator to write into, under the
  * git-ignored `builds/tmp/` so test output stays inside the project.

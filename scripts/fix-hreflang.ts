@@ -14,7 +14,7 @@
  *
  * Scans: root `*.html`, `news/`, `dashboard/`, `dashboards/` and any
  * subdirectories. Skips: `node_modules`, `dist`, `docs`, `builds`,
- * `coverage`, `.git`, `scripts/build-dashboard-pages.snapshot`.
+ * `coverage`, `.git`.
  *
  * Safe to run repeatedly — already-correct files are left untouched.
  *
@@ -36,7 +36,6 @@ const WRITE = process.argv.includes('--write');
 /** Directories to skip when scanning for HTML files. */
 const SKIP_DIRS = new Set([
   'node_modules', 'dist', 'docs', 'builds', 'coverage', '.git',
-  'build-dashboard-pages.snapshot',
 ]);
 
 /** Recursively collect all `.html` files under `dir`, skipping excluded dirs. */

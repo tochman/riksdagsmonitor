@@ -1204,5 +1204,49 @@
     "ended": "你的订阅已结束。续订后即可再次打开此仪表板。",
     "renew": "续订",
     "unavailable": "目前无法核实你的订阅，因此无法打开此仪表板。请稍后再试。"
+  },
+  "dashboardHub": {
+    "title": "数据看板",
+    "intro": "根据瑞典议会自身记录制作的图表和表格。每个看板都会说明它展示的内容，并可将数据下载为 CSV。",
+    "caption": "共 14 个看板。免费看板无需账户；标有“订阅者”的 10 个看板需要订阅。",
+    "columns": {
+      "dashboard": "看板",
+      "shows": "展示内容",
+      "access": "访问"
+    },
+    "free": "免费",
+    "subscribers": "订阅者",
+    "names": {
+      "attendance": "出席",
+      "closeVotes": "接近的表决",
+      "governmentAlignment": "与政府一致的投票",
+      "committeeWorkload": "委员会工作量",
+      "parties": "政党",
+      "coalitions": "联盟",
+      "committees": "委员会",
+      "ministers": "大臣",
+      "politician": "议员",
+      "electionCycle": "选举周期",
+      "preElection": "选举之前",
+      "seasonalPatterns": "季节性规律",
+      "anomalyDetection": "异常活动",
+      "risk": "风险指标"
+    },
+    "shows": {
+      "attendance": "各党议员出席表决的频率，并可查询任一议员。",
+      "closeVotes": "本届会期中赞成与反对票数差距最小的表决。",
+      "governmentAlignment": "各党与政府投票一致的频率，按本届会期和本届任期统计。",
+      "committeeWorkload": "各委员会每年收到的事项和提交的报告。",
+      "parties": "各党随时间推移的投票、提案和表决胜出情况。",
+      "coalitions": "哪些政党一起投票，以及这种情况如何变化。",
+      "committees": "各委员会成员以及委员会之间如何协作。",
+      "ministers": "每位大臣、其所在部门及其负责的事项。",
+      "politician": "一次一位议员：所在委员会、投票和提案。",
+      "electionCycle": "议会活动在每个四年任期内如何起伏。",
+      "preElection": "2026 年 9 月选举前几个月的活动，与以往任期相比。",
+      "seasonalPatterns": "议会一年中何时投票、辩论和决策最多。",
+      "anomalyDetection": "明显偏离常态的表决和模式，以及它们为何突出。",
+      "risk": "长期缺席或频繁投反对票等迹象，逐一解释。"
+    }
   }
 }

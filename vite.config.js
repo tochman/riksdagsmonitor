@@ -269,8 +269,8 @@ export default defineConfig({
           // The 9 specialised political-intelligence dashboard pages
           // (anomaly-detection, coalitions, committees, election-cycle,
           // ministers, parties, pre-election, risk, seasonal-patterns)
-          // × 14 languages = 126 files, emitted by
-          // scripts/build-dashboard-pages.py.
+          // with the 4 free views, kept by hand since US-0405 U5 retired
+          // the generator that once sliced them out of index.html.
           //
           // They inherit `<script type="module" src="/src/browser/main.ts">`
           // from index.html, so staticPagesPlugin rewrites that tag to the

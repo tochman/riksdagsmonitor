@@ -77,11 +77,11 @@
 
 /* The one card grid (US1.3, FR1.3). Every card group uses these columns
    and this gap: as many 16rem columns as fit, one column on a phone. The
-   hub tiles, the homepage steps and the older card groups on dashboards,
-   articles share it until their pages carry the class (U3, U4, U5). The
-   political-intelligence cards carry .rm-card-grid itself (U8). */
+   homepage steps and the older card groups on dashboards and articles
+   share it until their pages carry the class (U3, U4). The
+   political-intelligence cards (U8) and the related-dashboard lists (U5)
+   carry .rm-card-grid itself. */
 .rm-card-grid,
-.rm-dashboard-tiles,
 .rm-steps,
 .dashboard-tile-grid,
 .dashboard-grid,
@@ -100,7 +100,6 @@
 /* Cards shrink with the column and wrap long words (German compounds)
    instead of pushing the grid wider (AC1.3.2). */
 .rm-card-grid > *,
-.rm-dashboard-tiles > *,
 .rm-steps > *,
 .dashboard-tile-grid > *,
 .dashboard-grid > *,

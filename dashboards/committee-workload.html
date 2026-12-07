@@ -109,19 +109,26 @@
     </header>
 
 <main id="main-content" class="rm-page rm-page--dashboard" role="main">
+<nav class="dashboard-page-back" aria-label="Dashboards" data-i18n-attr="aria-label:dashboardHub.title">
+<a href="../dashboard/index.html" class="back-link" data-testid="dashboard-back-link"><span aria-hidden="true">←</span> <span data-i18n="dashboardViews.allDashboards">All dashboards</span></a>
+</nav>
+
+<h1 id="committee-workload-name" class="rm-dashboard-name" data-i18n="dashboardHub.names.committeeWorkload">Committee workload</h1>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.committeeWorkload">The matters each committee received and the reports it delivered, year by year.</p>
+
 <section id="committee-workload-dashboard" class="rm-dashboard" data-rm-dashboard="committee-workload" aria-labelledby="committee-workload-title" aria-busy="true">
-<h1 id="committee-workload-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.committeeWorkload.title">Committee workload</h1>
+<h2 id="committee-workload-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.committeeWorkload.title">Committee workload</h2>
 <p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.committeeWorkload.lead">The matters each Riksdag committee received and the reports it delivered.</p>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
 <nav class="rm-dashboard-related" aria-labelledby="committee-workload-related">
 <h2 id="committee-workload-related" data-i18n="dashboardViews.related">More dashboards</h2>
-<ul class="rm-dashboard-tiles" role="list">
-<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-i18n="dashboardViews.governmentAlignment.title">Votes with the government</a></li>
-<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-i18n="dashboardViews.closeVotes.title">Closest votes</a></li>
-<li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-i18n="dashboardViews.attendance.title">Attendance</a></li>
-<li><a href="../dashboard/index.html" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
+<ul class="rm-card-grid rm-dashboard-related-list" role="list">
+<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
+<li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
+<li><a href="../dashboard/index.html" data-testid="dashboard-related-link-all" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
 </ul>
 </nav>
 </main>

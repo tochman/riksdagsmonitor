@@ -1204,5 +1204,49 @@
     "ended": "Dit abonnement er ophørt. Forny det for at åbne denne oversigt igen.",
     "renew": "Forny dit abonnement",
     "unavailable": "Vi kan ikke tjekke dit abonnement lige nu, så oversigten kan ikke åbnes. Prøv igen senere."
+  },
+  "dashboardHub": {
+    "title": "Oversigter",
+    "intro": "Diagrammer og tabeller bygget på Riksdagens egne optegnelser. Hver oversigt forklarer, hvad den viser, og lader dig hente data som CSV.",
+    "caption": "14 oversigter. Gratisoversigterne kræver ingen konto; de 10, der er mærket Abonnenter, kræver et abonnement.",
+    "columns": {
+      "dashboard": "Oversigt",
+      "shows": "Hvad den viser",
+      "access": "Adgang"
+    },
+    "free": "Gratis",
+    "subscribers": "Abonnenter",
+    "names": {
+      "attendance": "Fremmøde",
+      "closeVotes": "Tætte afstemninger",
+      "governmentAlignment": "Stemmer med regeringen",
+      "committeeWorkload": "Udvalgenes arbejdsbyrde",
+      "parties": "Partier",
+      "coalitions": "Koalitioner",
+      "committees": "Udvalg",
+      "ministers": "Ministre",
+      "politician": "Medlemmer",
+      "electionCycle": "Valgcyklus",
+      "preElection": "Før valget",
+      "seasonalPatterns": "Sæsonmønstre",
+      "anomalyDetection": "Usædvanlig aktivitet",
+      "risk": "Risikoindikatorer"
+    },
+    "shows": {
+      "attendance": "Hvor ofte hvert partis medlemmer var til stede ved afstemninger, med opslag på det enkelte medlem.",
+      "closeVotes": "Samlingens afstemninger med den mindste forskel mellem ja og nej.",
+      "governmentAlignment": "Hvor ofte hvert parti stemmer som regeringen, i denne samling og denne valgperiode.",
+      "committeeWorkload": "De sager hvert udvalg modtog, og de betænkninger det afgav, år for år.",
+      "parties": "Hvordan hvert parti har stemt, stillet forslag og vundet afstemninger over tid.",
+      "coalitions": "Hvilke partier der stemmer sammen, og hvordan det har ændret sig.",
+      "committees": "Hvem der sidder i hvert udvalg, og hvordan udvalgene arbejder sammen.",
+      "ministers": "Hver minister, ministeriet og de sager, ministeren svarer for.",
+      "politician": "Ét medlem ad gangen: udvalg, stemmer og forslag.",
+      "electionCycle": "Hvordan aktiviteten i Riksdagen stiger og falder gennem hver fireårige valgperiode.",
+      "preElection": "Aktiviteten i månederne før valget i september 2026 sammenlignet med tidligere valgperioder.",
+      "seasonalPatterns": "Hvornår på året Riksdagen stemmer, debatterer og beslutter mest.",
+      "anomalyDetection": "Afstemninger og mønstre, der ligger langt fra det sædvanlige, og hvorfor de skiller sig ud.",
+      "risk": "Tegn som langt fravær eller hyppige afvigende stemmer, forklaret ét ad gangen."
+    }
   }
 }

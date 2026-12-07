@@ -19,7 +19,11 @@
  * dashboards makes no extra request. The cached value holds only the result
  * and a timestamp, never a token or an email; `unavailable` is never cached;
  * {@link clearAccessCache} removes it on sign-out in this tab. Up to 5
- * minutes of staleness after a change in another tab is accepted.
+ * minutes of staleness after a change in another tab is accepted. With
+ * `fresh: true` the cache is not read and the server is asked again (the
+ * result is still cached): the gate does this on the return from sign-in,
+ * so a cached `signed-out` never hides a new subscriber's dashboard
+ * (US-0405 U5).
  *
  * This is a product gate on the interactive dashboards, not data
  * protection: the data stays public open data, and the server decides the
@@ -59,6 +63,8 @@ export interface AccessOptions {
   readonly storage?: Storage | null;
   /** The current time in milliseconds; `Date.now` by default. */
   readonly now?: () => number;
+  /** Ignore a cached answer and ask the server (just after sign-in); the new answer is cached. */
+  readonly fresh?: boolean;
 }
 
 function defaultStorage(): Storage | null {
@@ -99,13 +105,14 @@ function writeCache(storage: Storage, result: AccessResult, now: number): void {
 
 /**
  * The visitor's access result: from the cache when it is fresh, otherwise
- * from `GET /api/subscription-status`. Never throws.
+ * from `GET /api/subscription-status`. With `fresh: true` the cache is
+ * skipped and replaced. Never throws.
  */
 export async function readAccess(fetchFn: BillingFetch = defaultFetch, options: AccessOptions = {}): Promise<AccessResult> {
   const storage = options.storage === undefined ? defaultStorage() : options.storage;
   const now = options.now ?? Date.now;
   if (storage) {
-    const cached = readCache(storage, now());
+    const cached = options.fresh ? null : readCache(storage, now());
     if (cached) return cached;
     clearAccessCache(storage);
   }

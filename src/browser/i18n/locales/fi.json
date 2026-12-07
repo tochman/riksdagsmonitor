@@ -1204,5 +1204,49 @@
     "ended": "Tilauksesi on päättynyt. Uusi se avataksesi tämän näkymän uudelleen.",
     "renew": "Uusi tilauksesi",
     "unavailable": "Emme voi tarkistaa tilaustasi juuri nyt, joten näkymä ei aukea. Yritä myöhemmin uudelleen."
+  },
+  "dashboardHub": {
+    "title": "Koontinäkymät",
+    "intro": "Kaavioita ja taulukoita Ruotsin valtiopäivien omista tiedoista. Jokainen näkymä kertoo, mitä se näyttää, ja tiedot voi ladata CSV-tiedostona.",
+    "caption": "14 näkymää. Ilmaisiin näkymiin ei tarvita tiliä; 10 näkymää, joissa on merkintä Tilaajat, vaatii tilauksen.",
+    "columns": {
+      "dashboard": "Näkymä",
+      "shows": "Mitä se näyttää",
+      "access": "Käyttö"
+    },
+    "free": "Ilmainen",
+    "subscribers": "Tilaajat",
+    "names": {
+      "attendance": "Läsnäolo",
+      "closeVotes": "Tiukat äänestykset",
+      "governmentAlignment": "Äänet hallituksen kanssa",
+      "committeeWorkload": "Valiokuntien työmäärä",
+      "parties": "Puolueet",
+      "coalitions": "Koalitiot",
+      "committees": "Valiokunnat",
+      "ministers": "Ministerit",
+      "politician": "Jäsenet",
+      "electionCycle": "Vaalikausi",
+      "preElection": "Ennen vaaleja",
+      "seasonalPatterns": "Kausivaihtelu",
+      "anomalyDetection": "Poikkeava toiminta",
+      "risk": "Riskimerkit"
+    },
+    "shows": {
+      "attendance": "Kuinka usein kunkin puolueen jäsenet olivat paikalla äänestyksissä, ja haku yksittäiselle jäsenelle.",
+      "closeVotes": "Istuntokauden äänestykset, joissa jaa- ja ei-äänten ero oli pienin.",
+      "governmentAlignment": "Kuinka usein kukin puolue äänestää samoin kuin hallitus, tällä istuntokaudella ja vaalikaudella.",
+      "committeeWorkload": "Kunkin valiokunnan saamat asiat ja sen antamat mietinnöt vuosittain.",
+      "parties": "Miten kukin puolue on äänestänyt, tehnyt aloitteita ja voittanut äänestyksiä ajan myötä.",
+      "coalitions": "Mitkä puolueet äänestävät yhdessä ja miten se on muuttunut.",
+      "committees": "Ketkä istuvat kussakin valiokunnassa ja miten valiokunnat toimivat yhdessä.",
+      "ministers": "Jokainen ministeri, ministeriö ja asiat, joista ministeri vastaa.",
+      "politician": "Yksi jäsen kerrallaan: valiokunnat, äänet ja aloitteet.",
+      "electionCycle": "Miten valtiopäivien toiminta nousee ja laskee kunkin nelivuotisen vaalikauden aikana.",
+      "preElection": "Toiminta syyskuun 2026 vaaleja edeltävinä kuukausina verrattuna aiempiin vaalikausiin.",
+      "seasonalPatterns": "Milloin vuodesta valtiopäivät äänestävät, keskustelevat ja päättävät eniten.",
+      "anomalyDetection": "Äänestykset ja mallit, jotka poikkeavat selvästi tavallisesta, ja miksi ne erottuvat.",
+      "risk": "Merkit kuten pitkät poissaolot tai toistuvat poikkeavat äänet, selitettynä yksi kerrallaan."
+    }
   }
 }

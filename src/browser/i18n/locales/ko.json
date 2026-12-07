@@ -1204,5 +1204,49 @@
     "ended": "구독이 종료되었습니다. 이 대시보드를 다시 열려면 구독을 갱신하세요.",
     "renew": "구독 갱신",
     "unavailable": "지금은 구독을 확인할 수 없어 이 대시보드를 열 수 없습니다. 나중에 다시 시도하세요."
+  },
+  "dashboardHub": {
+    "title": "대시보드",
+    "intro": "스웨덴 의회(릭스다그)의 자체 기록으로 만든 차트와 표입니다. 각 대시보드는 무엇을 보여 주는지 설명하고 데이터를 CSV로 내려받을 수 있게 합니다.",
+    "caption": "대시보드 14개. 무료 대시보드는 계정이 필요 없으며, 구독자로 표시된 10개는 구독이 필요합니다.",
+    "columns": {
+      "dashboard": "대시보드",
+      "shows": "보여 주는 내용",
+      "access": "이용"
+    },
+    "free": "무료",
+    "subscribers": "구독자",
+    "names": {
+      "attendance": "출석",
+      "closeVotes": "접전 표결",
+      "governmentAlignment": "정부와 같은 표",
+      "committeeWorkload": "위원회 업무량",
+      "parties": "정당",
+      "coalitions": "연합",
+      "committees": "위원회",
+      "ministers": "장관",
+      "politician": "의원",
+      "electionCycle": "선거 주기",
+      "preElection": "선거 전",
+      "seasonalPatterns": "계절별 패턴",
+      "anomalyDetection": "이례적 활동",
+      "risk": "위험 지표"
+    },
+    "shows": {
+      "attendance": "각 정당 의원들이 표결에 출석한 빈도와 의원별 조회.",
+      "closeVotes": "이번 회기 표결 중 찬성과 반대의 차이가 가장 작았던 표결.",
+      "governmentAlignment": "각 정당이 정부와 같은 쪽에 투표하는 빈도, 이번 회기와 이번 임기 기준.",
+      "committeeWorkload": "각 위원회가 받은 안건과 제출한 보고서, 연도별.",
+      "parties": "각 정당이 시간에 따라 어떻게 투표하고 발의하고 표결에서 이겼는지.",
+      "coalitions": "어떤 정당들이 함께 투표하는지, 그리고 그것이 어떻게 바뀌었는지.",
+      "committees": "각 위원회의 위원과 위원회들이 함께 일하는 방식.",
+      "ministers": "각 장관과 소속 부처, 책임지는 사안.",
+      "politician": "한 번에 의원 한 명: 소속 위원회, 투표, 발의.",
+      "electionCycle": "4년 임기마다 의회 활동이 어떻게 오르내리는지.",
+      "preElection": "2026년 9월 선거 전 몇 달간의 활동을 이전 임기와 비교.",
+      "seasonalPatterns": "의회가 1년 중 언제 가장 많이 투표하고 토론하고 결정하는지.",
+      "anomalyDetection": "평소와 크게 다른 표결과 패턴, 그리고 눈에 띄는 이유.",
+      "risk": "장기 결석이나 잦은 이탈 투표 같은 신호를 하나씩 설명."
+    }
   }
 }

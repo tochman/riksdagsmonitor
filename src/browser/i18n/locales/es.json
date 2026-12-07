@@ -1204,5 +1204,49 @@
     "ended": "Tu suscripción ha terminado. Renuévala para volver a abrir este panel.",
     "renew": "Renovar tu suscripción",
     "unavailable": "No podemos comprobar tu suscripción ahora mismo, así que este panel no se puede abrir. Inténtalo de nuevo más tarde."
+  },
+  "dashboardHub": {
+    "title": "Paneles",
+    "intro": "Gráficos y tablas creados a partir de los propios registros del Riksdag. Cada uno explica lo que muestra y permite descargar los datos en CSV.",
+    "caption": "14 paneles. Los paneles gratuitos no necesitan cuenta; los 10 marcados como Suscriptores necesitan una suscripción.",
+    "columns": {
+      "dashboard": "Panel",
+      "shows": "Qué muestra",
+      "access": "Acceso"
+    },
+    "free": "Gratis",
+    "subscribers": "Suscriptores",
+    "names": {
+      "attendance": "Asistencia",
+      "closeVotes": "Votaciones ajustadas",
+      "governmentAlignment": "Votos con el Gobierno",
+      "committeeWorkload": "Carga de trabajo de las comisiones",
+      "parties": "Partidos",
+      "coalitions": "Coaliciones",
+      "committees": "Comisiones",
+      "ministers": "Ministros",
+      "politician": "Diputados",
+      "electionCycle": "Ciclo electoral",
+      "preElection": "Antes de las elecciones",
+      "seasonalPatterns": "Patrones estacionales",
+      "anomalyDetection": "Actividad inusual",
+      "risk": "Indicadores de riesgo"
+    },
+    "shows": {
+      "attendance": "Con qué frecuencia los diputados de cada partido estuvieron presentes en las votaciones, con una búsqueda por diputado.",
+      "closeVotes": "Las votaciones de este periodo de sesiones con la menor diferencia entre sí y no.",
+      "governmentAlignment": "Con qué frecuencia cada partido vota igual que el Gobierno, en este periodo de sesiones y en esta legislatura.",
+      "committeeWorkload": "Los asuntos que recibió cada comisión y los informes que entregó, año por año.",
+      "parties": "Cómo ha votado cada partido, qué ha propuesto y qué votaciones ha ganado a lo largo del tiempo.",
+      "coalitions": "Qué partidos votan juntos y cómo ha cambiado eso.",
+      "committees": "Quién forma parte de cada comisión y cómo trabajan juntas las comisiones.",
+      "ministers": "Cada ministro, su ministerio y los asuntos de los que responde.",
+      "politician": "Un diputado cada vez: sus comisiones, votos y propuestas.",
+      "electionCycle": "Cómo sube y baja la actividad del Riksdag a lo largo de cada legislatura de cuatro años.",
+      "preElection": "La actividad en los meses previos a las elecciones de septiembre de 2026, comparada con legislaturas anteriores.",
+      "seasonalPatterns": "En qué momento del año el Riksdag vota, debate y decide más.",
+      "anomalyDetection": "Votaciones y patrones muy alejados de lo habitual, y por qué destacan.",
+      "risk": "Señales como ausencias largas o votos disidentes frecuentes, explicadas una a una."
+    }
   }
 }
