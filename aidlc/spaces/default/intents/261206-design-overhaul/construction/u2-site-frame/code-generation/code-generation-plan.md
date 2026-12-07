@@ -141,8 +141,10 @@ Layers that do not apply to U2: data model, repository and API. U2 has no databa
   - in dark mode, the Subscribe button's computed colours are `#8fb0ff` and `#15191f`, and axe reports no contrast issue
 
   Run it against `vite preview` and record the failure.
-- [ ] **Step 13. Frontend behaviour, Green.** Fix what the spec finds, in the frame builders and `frame.css` only.
-- [ ] **Step 14. Frontend behaviour, Refactor.** Re-run the Steps 3–13 tests, plus the existing homepage, news, frame, public-pages and accessibility Cypress specs.
+- [x] **Step 13. Frontend behaviour, Red then Green (widened 2026-12-07 at the person's request).** Fix what the spec finds, in the frame builders, `frame.css` and the frame-only part of `src/browser/i18n/` (no other browser code):
+  - Red first: add Vitest tests (happy-dom) in `tests/design-foundation/frame-runtime.test.ts`, 6 tests: on a content page (no `data-rm-lang`), `?lang=de` translates every `[data-i18n^="frame."]` element in the header and footer; `?lang=ar` and `?lang=he` set `dir="rtl"` and `lang` on the header and footer only; `<html lang>` and the article text stay in the content language; the footer row moves `aria-current="true"` to the active language on every page kind; an unknown `?lang=` value falls back to English; switching back to English restores the frame.
+  - Green: make `src/browser/i18n/index.ts` apply the interface language to the frame (`[data-rm-frame]`) on content pages, set the frame's `lang`/`dir`, and update `aria-current` in the footer language row at runtime.
+- [x] **Step 14. Frontend behaviour, Refactor.** Re-run the Steps 3–13 tests, plus the existing homepage, news, frame, public-pages and accessibility Cypress specs.
 - [x] **Step 15. Build configuration.** Confirm `check-interface-text` in the prebuild fails on a missing tagline translation, by running it once with a key removed from a temporary copy that is not committed. Confirm `npm run build` succeeds.
 - [x] **Step 16. Documentation and traceability.**
   - Update the `@module` headers of the changed builders and normaliser files.
@@ -162,6 +164,8 @@ Layers that do not apply to U2: data model, repository and API. U2 has no databa
 - **Changed:**
   - `scripts/render-lib/chrome/header.ts`, `footer.ts`, `frame-text.ts`
   - `src/browser/i18n/locales/*.json` (14 files)
+  - `src/browser/i18n/index.ts` (frame-only runtime translation, direction and current-language marker; Step 13)
+  - new test `tests/design-foundation/frame-runtime.test.ts`
   - `styles/foundation/frame.css`, `styles/foundation/tokens.css`
   - `scripts/normalize-static-html-chrome/cli.ts` and `news/*`
   - the regenerated HTML pages under `news/` and the static pages
@@ -177,4 +181,4 @@ Layers that do not apply to U2: data model, repository and API. U2 has no databa
 
 - **Older news pages' layout varies.** The three fixtures cover the known shapes. Step 9 fails loudly on any page whose header or footer it cannot find, instead of skipping it.
 - **The body could change by accident.** The hash check in Steps 1 and 9 proves it doesn't.
-- **Language links can't always reach a page in that language.** For pages that exist only in English and Swedish, the other languages use `?lang=`, which i18next already handles.
+- **Language links can't always reach a page in that language.** For pages that exist only in English and Swedish, the other languages use `?lang=`, which the frame-only runtime change in Step 13 makes work on content pages too.

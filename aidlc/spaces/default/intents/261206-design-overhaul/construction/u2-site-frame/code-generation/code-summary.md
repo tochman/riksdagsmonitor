@@ -2,7 +2,7 @@
 
 Unit: `u2-site-frame` (US-0405 design overhaul). Method: TDD, as set out in the plan's Testing Contract. Branch `wip/persona-ui-redesign`. Nothing was pushed.
 
-**Status: 14 of 16 plan steps done. Step 13 is blocked and Step 14 is left open** (see "Open items").
+**Status: all 16 plan steps done.** Step 13 was widened on 2026-12-07 at the person's request, to allow a frame-only change in `src/browser/i18n/index.ts`.
 
 ## What was built
 
@@ -18,6 +18,11 @@ Unit: `u2-site-frame` (US-0405 design overhaul). Method: TDD, as set out in the 
   - Head, body tag, article body and closing scripts are byte-identical.
   - A page that already has the frame comes back unchanged, so a second run changes nothing.
   - It stops with an error if a page has no `<body>`, has no body content, or has a file name that names no language.
+- **Frame in the interface language on content pages (Step 13; AC1.4.1, AC1.4.3, AC1.5.2).** Articles and static pages are content pages and keep their own language.
+  - `src/browser/i18n/index.ts` now picks the interface language from `?lang=` (saving it), else the saved choice, else the page language. An unknown value is ignored.
+  - It translates only the frame (`[data-rm-frame]` and the skip link) and sets the frame's `lang` and `dir`. `<html lang>` and the article stay in the content language.
+  - Switching back to the page language restores the frame. Nothing extra loads when the frame is already in the page language.
+  - On every page kind, the footer language row moves `aria-current="true"` to the active language at runtime.
 - **Refactor.** One `frameListLink` helper builds the header menu, the footer links and the language row.
   - Deleted `legacyNewsHeader` (`news/legacy-header.ts`) and `news/quick-links.ts`. Knip reported both as unused.
   - The normaliser's old `footer()` is still used by pass 1, so it stays, but it is no longer exported.
@@ -43,14 +48,15 @@ Unit: `u2-site-frame` (US-0405 design overhaul). Method: TDD, as set out in the 
 - **Steps 5–6:** Red 6 failed of 20, then 2 contrast failures for the new tokens, then Green. Updated `header.test.ts` (+2), `footer.test.ts` (+5) and `contrast.test.ts` (Subscribe pair).
 - **Steps 8–9:** Red because the module was missing, then Green. New `normalize-older-news.test.ts`: 22 tests over 3 fixtures (English, Swedish, no header), the real-page baseline check and two error cases.
 - **Step 11:** new `frame-page-set.test.ts`. It failed on 487 render-lib articles and the static pages, then passed after regeneration.
-- **Final unit-scoped run:** 24 files, 371 tests, all passing. Command: `npx vitest run tests/design-foundation tests/chrome-harmonisation.test.js tests/render-lib.test.ts tests/chrome-decomposition.test.ts`.
+- **Step 13:** new `frame-runtime.test.ts` with 6 tests. Red: 4 failed (the two that passed are guards for `<html lang>` and the unknown value). Green: 6 pass.
+- **Final unit-scoped run (Step 14):** 25 files, 377 tests, all passing; with `tests/browser-i18n.test.ts` added, 26 files and 397 tests. Command: `npx vitest run tests/design-foundation tests/chrome-harmonisation.test.js tests/render-lib.test.ts tests/chrome-decomposition.test.ts`.
 - **Other targeted runs:** hreflang, public-pages, dashboard pages, i18n-static-pages, vite-plugin-static-pages, no-external-cdn, structured data and backfill. All pass.
 - **Existing tests updated on purpose:**
   - `footer.test.ts` "is the same on the homepage, news list, an article, a dashboard and the sitemap": it now compares only the footer-nav links, because the language row differs from page to page. It also checks that each page has 14 language links.
   - `chrome-decomposition.test.ts` "keeps explicit hreflangAlternates in the head only (no footer language row)" was renamed. It now expects the footer language row to link the Swedish file.
   - The Step 10 removals needed no test changes: no test imported the deleted modules.
-- **Cypress, new `site-frame.cy.js`:** 23 pass and 8 fail. This is the Step 12 Red, still open (see below).
-- **Cypress regression, specs run one at a time:** homepage 13, news-page 54, news-articles 42, frame 24, public-pages 32, accessibility 28, design-foundation 40. All pass.
+- **Cypress, new `site-frame.cy.js`:** Step 12 Red was 23 pass and 8 fail. After Step 13, 31 of 31 pass.
+- **Cypress regression after Step 13, specs run one at a time:** homepage 13, news-page 54, news-articles 42, frame 24, public-pages 32, accessibility 28, design-foundation 40, and multi-language-sanity 22 (added because the i18n runtime changed). All pass.
   - Run together, Cypress itself crashed in news-page ("* is not a valid URL"). That is a runner error, not a failing test.
 - **Step 15:**
   - With `frame.tagline` removed from a temporary copy of `de.json` (ignored under `builds/`, deleted afterwards), `check-interface-text --locales <copy>` exited 1 with "[parity] frame.tagline is missing in de". The real locales pass.
@@ -67,15 +73,9 @@ Unit: `u2-site-frame` (US-0405 design overhaul). Method: TDD, as set out in the 
 
 ## Open items
 
-1. **Step 13 is blocked.** These are the 8 Cypress failures:
-   - On articles and static pages, `?lang=de` and `?lang=ar` leave the frame in English and left to right.
-   - After following Svenska from an English-only page, the footer row still marks English as current.
-   - Cause: `src/browser/i18n/index.ts` treats pages without `data-rm-lang` (articles, privacy) as content pages. On those pages it ignores `?lang=` and only adds the picker. The current-language marker is also only ever set at build time.
-   - The fix needs browser code: translate and set direction on the frame only on content pages, and move `aria-current` at runtime. Step 13 restricts fixes to "the frame builders and `frame.css` only", and the plan's file list has no `src/browser` file. The plan also assumed that "`?lang=` … i18next already handles", which is not true for content pages.
-   - This needs a decision on the plan before it can go green. AC1.4.1, AC1.4.3 and AC1.5.2 stay GAP in `traceability.json` until then.
-2. **Step 14 is left open, because it re-runs the Step 13 tests.** Its regression specs were run and pass, as listed above.
-3. **`npm run build` changed 761 generated files and they are not committed.**
-   - What changed: build timestamps in pages, `analysis/**/article.md`, `data/news-articles.json`, `rss*.xml`, `sitemap.xml` and `cypress/fixtures/csv-contracts.json`.
-   - Why they are not committed: the tree may not be restored by this agent, so the person can choose to commit or discard them.
-4. **The Step 11 regeneration also changed timestamps.** It updated `og:updated_time` and `article:modified_time`, and the U1 theme-init comment, in the 487 articles. Those changes were committed with Step 11.
-5. **A stale comment in `cypress/e2e/frame.cy.js`** says the 558 older articles do not have the frame yet. That is no longer true.
+1. **Step 13 was blocked at first.** The fix needed browser code that the original plan did not allow. The person widened the step, and it is now done (see above).
+2. **`npm run build` timestamps.** The Step 15 `npm run build` rewrote build timestamps in 761 generated files. The coordinator discarded them; they were never committed.
+3. **The Step 11 regeneration also changed timestamps.** It updated `og:updated_time` and `article:modified_time`, and the U1 theme-init comment, in the 487 articles. Those changes were committed with Step 11.
+4. **The stale comment in `cypress/e2e/frame.cy.js`** about older articles without the frame has been fixed.
+5. **Content-page picker.** On an article, picking a language from the header picker still goes to the article's own English or Swedish file, or to the news list with `?lang=` for other languages. This is the switcher's existing behaviour, which U2 did not change. The footer language row is the path that keeps the article.
+6. **Traceability gaps left for later units:** AC1.7.1, AC1.7.2 and AC2.4.2.
