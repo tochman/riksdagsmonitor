@@ -11,9 +11,11 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import postcss, { type AtRule, type ChildNode } from 'postcss';
 import baseline from './css-baseline.json' with { type: 'json' };
-import { readRepoCss, shippedCssFiles } from './css-tokens.js';
+import { REPO_ROOT, readRepoCss, shippedCssFiles } from './css-tokens.js';
 
 const LAYER_ORDER = 'legacy, foundation, components, pages';
 
@@ -71,5 +73,39 @@ describe('styles.css cascade layers (ADR-001)', () => {
     expect(importLayer(tokens!)).toBe('foundation');
     const firstFoundation = imports.find((rule) => importTarget(rule).startsWith('styles/foundation/'));
     expect(firstFoundation).toBe(tokens);
+  });
+});
+
+// The build must not reorder or flatten the layers (Step 17). Vite inlines
+// the imports and Lightning CSS minifies; the order a browser uses is the
+// order in which each layer name first appears. Runs after `vite build`.
+const BUILT_CSS = resolve(REPO_ROOT, 'dist', 'assets', 'styles.css');
+
+describe.skipIf(!existsSync(BUILT_CSS))('built styles.css keeps the cascade layers (Step 17)', () => {
+  const built = postcss.parse(readFileSync(BUILT_CSS, 'utf-8'));
+
+  it('names the layers first in the fixed order', () => {
+    const seen: string[] = [];
+    built.walkAtRules('layer', (rule) => {
+      for (const name of rule.params.split(',').map((n) => n.trim()).filter(Boolean)) {
+        if (!seen.includes(name)) seen.push(name);
+      }
+    });
+    expect(seen).toEqual(LAYER_ORDER.split(', '));
+  });
+
+  it('puts every top-level rule inside a layer', () => {
+    const unlayered = built.nodes
+      .filter((node) => node.type !== 'comment')
+      .filter((node) => !(node.type === 'atrule' && node.name === 'layer'))
+      .map((node) => (node.type === 'rule' ? node.selector : node.type === 'atrule' ? `@${node.name} ${node.params}` : node.type));
+    expect(unlayered).toEqual([]);
+  });
+
+  it('carries the foundation tokens and the dark theme into the build', () => {
+    const css = built.toString();
+    expect(css).toMatch(/--rm-color-ground:\s*#fff(fff)?\b/);
+    expect(css).toMatch(/html\[data-theme=["']?dark["']?\]/);
+    expect(css).not.toMatch(/prefers-color-scheme/);
   });
 });
