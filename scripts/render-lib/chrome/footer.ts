@@ -21,6 +21,7 @@
 
 import { escapeHtml } from '../../sitemap-html/index.js';
 import type { Language } from '../../types/language.js';
+import { LANGUAGE_INFO, SUPPORTED_LANGUAGES, type UiLanguage } from '../../../src/browser/i18n/languages.js';
 import { GITHUB_BLOB } from '../constants.js';
 import type { ChromeOptions } from './types.js';
 import { depth } from './helpers.js';
@@ -42,6 +43,43 @@ export const ACCESSIBILITY_URL = `${GITHUB_BLOB}/CONTRIBUTING.md`;
 export interface FrameFooterOptions {
   readonly lang: Language;
   readonly canonicalPath: string;
+  /**
+   * Site-root-relative paths of this page in the content languages, when the
+   * generator knows them (an article's `-en`/`-sv` files, `privacy_sv.html`).
+   * Without them every other language is a `?lang=` link to this page.
+   */
+  readonly alternates?: Partial<Record<Language, string>>;
+}
+
+/**
+ * Where the footer link for `code` goes, site-root relative (AC1.5.2):
+ * English to the English page with no query, Swedish to the page's own
+ * Swedish file where one exists, and every other language to the English
+ * page with `?lang=<code>`, which the browser i18n layer translates.
+ */
+export function languageHref(code: UiLanguage, opts: FrameFooterOptions): string {
+  if (code === opts.lang) return opts.canonicalPath;
+  const own = (opts.alternates as Partial<Record<string, string>> | undefined)?.[code];
+  if (own) return own;
+  const english = opts.alternates?.en;
+  if (code === 'en') return english ?? `${opts.canonicalPath}?lang=en`;
+  return `${english ?? opts.canonicalPath}?lang=${code}`;
+}
+
+/** The footer language row: the 14 languages by their own names (US1.5, FR2.3). */
+function languageRow(opts: FrameFooterOptions, label: string, prefix: string): string {
+  const items = SUPPORTED_LANGUAGES.map((code) => {
+    const info = LANGUAGE_INFO[code];
+    const dir = info.dir === 'rtl' ? ' dir="rtl"' : '';
+    const current = code === opts.lang ? ' aria-current="true"' : '';
+    const href = `${prefix}${languageHref(code, opts)}`;
+    return `            <li><a href="${escapeHtml(href)}" lang="${info.hreflang}" hreflang="${info.hreflang}"${dir}${current} data-rm-frame-language="${code}">${escapeHtml(info.nativeName)}</a></li>`;
+  }).join('\n');
+  return `        <nav class="rm-frame-languages" aria-label="${escapeHtml(label)}" data-i18n-attr="aria-label:frame.footer.languages">
+          <ul class="rm-frame-languages-list" role="list">
+${items}
+          </ul>
+        </nav>`;
 }
 
 /** Build the frame `<footer>` element on its own. */
@@ -71,6 +109,7 @@ export function buildFrameFooter(opts: FrameFooterOptions): string {
 ${items}
           </ul>
         </nav>
+${languageRow(opts, text.languages, prefix)}
         <p class="rm-frame-credit" data-i18n="frame.footer.credit">${escapeHtml(text.credit)}</p>
       </div>
     </footer>`;
@@ -81,7 +120,11 @@ ${items}
  */
 export function buildFooterHtml(opts: ChromeOptions): string {
   return `    </main>
-${buildFrameFooter({ lang: opts.lang, canonicalPath: opts.canonicalPath })}
+${buildFrameFooter({
+    lang: opts.lang,
+    canonicalPath: opts.canonicalPath,
+    ...(opts.hreflangAlternates ? { alternates: opts.hreflangAlternates } : {}),
+  })}
     <!-- Mermaid + back-to-top bootstrap.
          The src strings below are imperatively assembled at runtime so that
          Vite's HTML/script-tag transformer does NOT try to bundle, hash and

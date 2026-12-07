@@ -93,6 +93,20 @@ describe('frame header', () => {
     expect(() => parseFrameText(null, 'yy')).toThrow(/frame\.skipLink/);
   });
 
+  it('shows the tagline right under the site name, inside the name link, with its data-i18n key (US1.4)', () => {
+    const doc = parse(buildHeaderHtml(opts()));
+    const name = doc.querySelector('a[data-rm-frame-item="name"]')!;
+    const tagline = name.querySelector('[data-i18n="frame.tagline"]');
+    expect(tagline?.textContent).toBe("Sweden's parliament, explained. Open source.");
+    expect(name.querySelector('.rm-ltr')?.nextElementSibling).toBe(tagline);
+    expect(doc.querySelectorAll('[data-i18n="frame.tagline"]')).toHaveLength(1);
+  });
+
+  it('writes the tagline in the page language, Swedish on a Swedish page (AC1.4.1)', () => {
+    const doc = parse(buildFrameHeader({ lang: 'sv', canonicalPath: 'news/x-sv.html' }));
+    expect(doc.querySelector('[data-i18n="frame.tagline"]')?.textContent).toBe('Sveriges riksdag, förklarad. Öppen källkod.');
+  });
+
   it('drops the old header items and the breadcrumb row', () => {
     const html = buildFrameHeader({ lang: 'en', canonicalPath: 'news/x-en.html' });
     for (const gone of ['rm-header-cta', 'politician-dashboard.html', 'political-intelligence', 'sitemap', 'docs/api', 'rm-breadcrumb', 'rm-site-subnav', '🧠']) {

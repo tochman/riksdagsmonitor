@@ -70,6 +70,9 @@ html[data-theme="light"] {
   --rm-color-input-border: #858e9b;
   --rm-color-accent: #1f45b5;
   --rm-color-on-accent: #ffffff;
+  /* Subscribe button fill and text (design-system-mapping: primary button). */
+  --rm-color-subscribe: #1f45b5;
+  --rm-color-on-subscribe: #ffffff;
   --rm-color-focus: #1f45b5;
   --rm-color-dark-band: #15191f;
   --rm-color-dark-band-text: #d4d9e1;
@@ -144,6 +147,9 @@ html[data-theme="dark"] {
   --rm-color-input-border: #6b7482;
   --rm-color-accent: #8fb0ff;
   --rm-color-on-accent: #15191f;
+  /* Dark Subscribe: #8fb0ff fill, #15191f text, 8.2:1 (U2, AC1.4.2). */
+  --rm-color-subscribe: #8fb0ff;
+  --rm-color-on-subscribe: #15191f;
   --rm-color-focus: #8fb0ff;
   --rm-color-dark-band: #0b0e12;
   --rm-color-dark-band-text: #d4d9e1;

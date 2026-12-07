@@ -90,7 +90,7 @@ export function buildFrameHeader(opts: FrameHeaderOptions): string {
   return `    <a class="rm-skip-link" href="#${escapeHtml(mainId)}" data-rm-frame-item="skip" data-i18n="frame.skipLink">${escapeHtml(text.skipLink)}</a>
     <header class="rm-frame-header" data-rm-frame="header" role="banner">
       <div class="rm-frame-header-inner rm-wrap">
-        <a class="rm-frame-name" href="${prefix}index.html${query}" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span></a>
+        <a class="rm-frame-name" href="${prefix}index.html${query}" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span><span class="rm-frame-tagline" data-i18n="frame.tagline">${escapeHtml(text.tagline)}</span></a>
         <nav class="rm-frame-menu" aria-label="${escapeHtml(text.menuLabel)}" data-i18n-attr="aria-label:frame.menuLabel">
           <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="${escapeHtml(text.menu.members)}">
 ${menuItems}

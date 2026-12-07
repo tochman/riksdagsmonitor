@@ -27,6 +27,8 @@ const TEXT_PAIRS: readonly Pair[] = [
   ['--rm-color-link', '--rm-color-band'],
   ['--rm-color-link-hover', '--rm-color-ground'],
   ['--rm-color-on-accent', '--rm-color-accent'],
+  // The Subscribe button (U2, AC1.4.2).
+  ['--rm-color-on-subscribe', '--rm-color-subscribe'],
   ['--rm-color-dark-band-text', '--rm-color-dark-band'],
 ];
 

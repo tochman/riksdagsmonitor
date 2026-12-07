@@ -306,7 +306,7 @@ describe('chrome/header — language picker', () => {
     expect(buildHeaderHtml(minimalOpts('sv'))).toMatch(/rm-lang-picker-current[^>]*>[^<]*Svenska</);
   });
 
-  it('keeps explicit hreflangAlternates in the head only (no footer language row)', () => {
+  it('keeps explicit hreflangAlternates out of the header; the footer language row links the Swedish file (US-0405 U2, US1.5)', () => {
     const opts: ChromeOptions = {
       ...minimalOpts('en'),
       hreflangAlternates: {
@@ -315,7 +315,7 @@ describe('chrome/header — language picker', () => {
       },
     };
     expect(buildHeaderHtml(opts)).not.toContain('news/test-sv.html');
-    expect(buildFooterHtml(opts)).not.toContain('news/test-sv.html');
+    expect(buildFooterHtml(opts)).toMatch(/<a href="[^"]*news\/test-sv\.html" lang="sv" hreflang="sv"[^>]*>Svenska<\/a>/);
     expect(renderChromeHead(opts)).toContain('news/test-sv.html');
   });
 });
