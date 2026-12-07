@@ -225,49 +225,6 @@
   --skeleton-shine:   rgba(0, 102, 51, 0.13);
 }
 
-/* Dark Mode - Ingress Inspired Theme */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary-color: #00cc66;
-    --primary-light: #00ff88;
-    --primary-dark: #00bb77;
-    --accent-color: #33eeff;
-    --bg-color: #001a1a;
-    --card-bg: #001c25;
-    --text-color: #f0f0f0;
-    --text-secondary: #aaaaaa;
-    --header-color: #58a6ff;
-    --border-color: rgba(0, 204, 102, 0.3);
-    --card-border: rgba(0, 204, 102, 0.3);
-    --card-shadow: rgba(0, 204, 102, 0.2);
-    --link-color: #58a6ff;
-    --link-hover: #79b8ff;
-    --button-bg: #1a6fd9; /* WCAG 2.1 AA: Darkened for better contrast with white text (4.86:1) */
-    --button-text: #ffffff; /* WCAG 2.1 AA: Changed from #e0e0e0 for better contrast (4.86:1 on #1a6fd9) */
-    --section-border: #444;
-    --badge-bg: #333;
-    --confidentiality-color: #bd93f9;
-    --integrity-color: #50fa7b;
-    --availability-color: #8be9fd;
-    --font-accent: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      Roboto, "Helvetica Neue", Arial, sans-serif;
-
-    /* Dark-mode focus token (high contrast on dark backgrounds) */
-    --focus-color: #00d9ff;  /* primary-cyan – 7.8:1 on #001a1a  */
-    --focus-ring: 3px solid var(--focus-color);
-    --focus-bg:   rgba(0, 217, 255, 0.08);
-    --focus-glow: rgba(0, 217, 255, 0.18);
-
-    /* Dark-mode card elevation */
-    --card-shadow-resting: 0 1px 4px rgba(0,0,0,0.5), 0 1px 3px rgba(0,0,0,0.4);
-    --card-shadow-hover:   0 6px 18px rgba(0,0,0,0.6), 0 3px 8px rgba(0,0,0,0.4);
-    --card-shadow-focus:   0 0 0 3px var(--focus-color);
-
-    /* Dark-mode skeleton */
-    --skeleton-base:  rgba(0, 204, 102, 0.06);
-    --skeleton-shine: rgba(0, 204, 102, 0.14);
-  }
-}
 
 /* Responsive Typography (scale down on mobile) */
 @media (max-width: 767px) {
@@ -312,42 +269,6 @@
    BLACK TRIGRAM THEME (Martial Arts Red)
    ================================================== */
 
-@media (prefers-color-scheme: dark) {
-  
-  /* Black Trigram scan line effect override */
-
-  /* Black Trigram pattern - circular instead of hex */
-  
-  /* Override buttons for Black Trigram */
-  
-  .theme-black-trigram .btn {
-    background: rgba(255, 107, 107, 0.2);
-    border: 1px solid rgba(255, 107, 107, 0.3);
-  }
-  
-  .theme-black-trigram .btn:hover {
-    background: rgba(255, 107, 107, 0.3);
-  }
-  
-  /* Scanner effect for Black Trigram */
-  .theme-black-trigram .scanner-effect {
-    background: linear-gradient(
-      45deg,
-      rgba(255, 107, 107, 0) 85%,
-      rgba(255, 107, 107, 0.2) 90%,
-      rgba(255, 107, 107, 0) 95%
-    );
-  }
-  
-  /* Card borders for Black Trigram */
-  .theme-black-trigram .card {
-    background: linear-gradient(
-      135deg,
-      rgba(42, 42, 42, 0.95) 0%,
-      rgba(26, 26, 26, 0.98) 100%
-    );
-  }
-}
 
 /* Korean font support */
 
@@ -424,38 +345,6 @@ body.rm-article-body {
   padding: 0;
 }
 
-/* Scan line effect for dark mode */
-@media (prefers-color-scheme: dark) {
-  body::after {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: repeating-linear-gradient(
-      transparent 0px,
-      rgba(0, 0, 0, 0.05) 1px,
-      transparent 2px
-    );
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.3;
-  }
-
-  body::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='https://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill='%2300cc66' fill-opacity='0.03'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/g%3E%3C/svg%3E");
-    opacity: 0.2;
-    z-index: -1;
-    pointer-events: none;
-  }
-}
 
 /* ==================================================
    IMAGE OPTIMIZATION & LAZY LOADING
@@ -491,16 +380,6 @@ h6 {
   line-height: var(--line-height-tight);
 }
 
-@media (prefers-color-scheme: dark) {
-  h1,
-  h2,
-  h3 {
-    font-family: "Orbitron", "Orbitron Fallback", sans-serif;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    text-shadow: 0 0 5px rgba(0, 204, 102, 0.5);
-  }
-}
 
 h1 {
   font-size: var(--h1-size);
@@ -578,11 +457,6 @@ a:hover {
   text-decoration: underline;
 }
 
-@media (prefers-color-scheme: dark) {
-  a:hover {
-    text-shadow: 0 0 8px rgba(0, 204, 102, 0.5);
-  }
-}
 
 /* ==================================================
    KEYBOARD NAVIGATION & FOCUS INDICATORS (WCAG 2.1 AA)
@@ -710,42 +584,6 @@ a:hover {
   }
 }
 
-/* Dark mode focus indicators */
-@media (prefers-color-scheme: dark) {
-  .skip-link,
-  .skip-to-content {
-    color: var(--bg-color);
-  }
-  
-  .skip-link:focus-visible,
-  .skip-to-content:focus-visible {
-    outline-color: var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 204, 102, 0.5);
-  }
-  
-  *:focus-visible {
-    outline-color: var(--primary-color);
-  }
-  
-  a:focus-visible {
-    background-color: rgba(0, 204, 102, 0.15);
-    outline-color: var(--primary-color);
-  }
-  
-  button:focus-visible,
-  .btn:focus-visible {
-    outline-color: var(--primary-light);
-    box-shadow: 0 0 0 4px rgba(0, 204, 102, 0.3);
-  }
-  
-  input:focus-visible,
-  textarea:focus-visible,
-  select:focus-visible {
-    outline-color: var(--primary-color);
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(0, 204, 102, 0.2);
-  }
-}
 
 /* ==================================================
    STICKY NAVIGATION
@@ -896,17 +734,6 @@ a:hover {
   box-shadow: 0 0 0 4px rgba(0, 119, 68, 0.3);
 }
 
-@media (prefers-color-scheme: dark) {
-  .back-to-top {
-    background: var(--primary-color);
-    box-shadow: 0 4px 12px rgba(0, 204, 102, 0.3);
-  }
-  
-  .back-to-top:hover {
-    background: var(--primary-light);
-    box-shadow: 0 6px 16px rgba(0, 204, 102, 0.4);
-  }
-}
 
 /* Mobile Responsive Styles */
 @media (max-width: 768px) {
@@ -1011,13 +838,6 @@ a:hover {
   }
 }
 
-/* Dark mode styles for mobile menu */
-@media (max-width: 768px) and (prefers-color-scheme: dark) {
-  .nav-menu {
-    background: rgba(0, 26, 26, 0.98);
-    box-shadow: -2px 0 12px rgba(0, 204, 102, 0.2);
-  }
-}
 
 @media (max-width: 480px) {
   .nav-container {
@@ -1133,11 +953,6 @@ header {
   margin-bottom: var(--spacing-md);
 }
 
-@media (prefers-color-scheme: dark) {
-  header {
-    border-bottom: 1px solid rgba(0, 204, 102, 0.3);
-  }
-}
 
 .logo {
   width: 56px;
@@ -1153,16 +968,6 @@ header {
   box-shadow: 0 6px 16px rgba(0, 71, 171, 0.25);
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    box-shadow: 0 0 20px rgba(0, 204, 102, 0.5);
-  }
-
-  .logo:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 30px rgba(0, 204, 102, 0.7);
-  }
-}
 
 /* Site Logo in Header */
 .site-logo {
@@ -1192,14 +997,6 @@ html[data-theme="dark"] .site-logo:hover {
   filter: drop-shadow(0 0 30px rgba(0, 204, 102, 0.6));
 }
 
-@media (prefers-color-scheme: dark) {
-  .site-logo {
-    filter: drop-shadow(0 0 20px rgba(0, 204, 102, 0.4));
-  }
-  .site-logo:hover {
-    filter: drop-shadow(0 0 30px rgba(0, 204, 102, 0.6));
-  }
-}
 
 /* Responsive site logo sizing */
 @media (max-width: 768px) {
@@ -1293,11 +1090,6 @@ html[data-theme="dark"] .article-site-logo {
   filter: drop-shadow(0 0 12px rgba(0, 204, 102, 0.3));
 }
 
-@media (prefers-color-scheme: dark) {
-  .article-site-logo {
-    filter: drop-shadow(0 0 12px rgba(0, 204, 102, 0.3));
-  }
-}
 
 .badges {
   display: -webkit-box; /* Old Safari */
@@ -1485,107 +1277,6 @@ html[data-theme="dark"] .article-site-logo {
   box-shadow: 0 4px 12px rgba(0, 71, 171, 0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  .card {
-    background: linear-gradient(
-      135deg,
-      rgba(0, 26, 37, 0.95) 0%,
-      rgba(0, 20, 26, 0.98) 100%
-    );
-    border: 1px solid var(--border-color);
-    box-shadow: 0 0 10px rgba(0, 204, 102, 0.2);
-  }
-
-  .card:hover {
-    box-shadow: 0 0 20px rgba(0, 204, 102, 0.4);
-  }
-
-  /* Cyberpunk corner elements on cards */
-  .card::before,
-  .card::after {
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 2px solid var(--primary-color);
-    opacity: 0.6;
-    z-index: 1;
-    transition: all 0.3s ease;
-  }
-
-  .card::before {
-    top: -2px;
-    left: -2px;
-    border-right: none;
-    border-bottom: none;
-  }
-
-  .card::after {
-    bottom: -2px;
-    right: -2px;
-    border-left: none;
-    border-top: none;
-  }
-
-  .card:hover::before,
-  .card:hover::after {
-    width: 30px;
-    height: 30px;
-    opacity: 0.8;
-  }
-
-  /* Scanner animation effect for active cards */
-  /* Scanner animation with vendor prefix for Safari */
-  @-webkit-keyframes scanner {
-    0%,
-    100% {
-      background-position: 0% 0%;
-    }
-    50% {
-      background-position: 100% 100%;
-    }
-  }
-  
-  @keyframes scanner {
-    0%,
-    100% {
-      background-position: 0% 0%;
-    }
-    50% {
-      background-position: 100% 100%;
-    }
-  }
-
-  .card:hover .scanner-effect {
-    opacity: 1;
-  }
-
-  .scanner-effect {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(
-      45deg,
-      rgba(0, 204, 102, 0) 85%,
-      rgba(0, 204, 102, 0.2) 90%,
-      rgba(0, 204, 102, 0) 95%
-    );
-    pointer-events: none;
-    background-size: 300% 300%;
-    -webkit-animation: scanner 3s ease infinite;
-    animation: scanner 3s ease infinite;
-    z-index: 1;
-    border-radius: inherit;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-  }
-
-  .card h3 {
-    text-shadow: 0 0 6px rgba(0, 204, 102, 0.5);
-  }
-}
 
 /* CIA Themed Cards */
 
@@ -1613,15 +1304,6 @@ ul li::before {
   font-size: 1.1rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  ul li::before {
-    content: "▶";
-    font-size: 0.7rem;
-    left: 0;
-    top: 0.3rem;
-    color: var(--primary-color);
-  }
-}
 
 ul li a {
   display: inline-block;
@@ -1652,20 +1334,6 @@ section:hover {
   border-color: rgba(0, 71, 171, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  section {
-    background: rgba(0, 28, 37, 0.3);
-  }
-  
-  section:hover {
-    background: rgba(0, 28, 37, 0.5);
-    border-color: rgba(0, 204, 102, 0.2);
-  }
-  
-  section:not(:first-of-type) {
-    border-top-color: rgba(0, 204, 102, 0.2);
-  }
-}
 
 /* Presentation Tables */
 table[role="presentation"] {
@@ -1730,21 +1398,6 @@ table[role="presentation"] p {
   outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .btn {
-    background: rgba(0, 204, 102, 0.2);
-    color: var(--primary-light);
-    border: 1px solid rgba(0, 204, 102, 0.3);
-    text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.5px;
-  }
-
-  .btn:hover {
-    background: rgba(0, 204, 102, 0.3);
-    box-shadow: 0 0 12px rgba(0, 204, 102, 0.4);
-  }
-}
 
 /* Footer - Enhanced Structure with Navigation */
 footer {
@@ -1788,13 +1441,6 @@ footer {
   border-radius: var(--border-radius-sm);
 }
 
-/* Dark mode footer adjustments */
-@media (prefers-color-scheme: dark) {
-  
-  .footer-bottom {
-    border-top: 1px solid rgba(0, 204, 102, 0.3);
-  }
-}
 
 /* Responsive footer adjustments */
 @media (max-width: 767px) {
@@ -1967,17 +1613,6 @@ footer {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    -webkit-animation: pulse 4s infinite;
-    animation: pulse 4s infinite;
-  }
-
-  main {
-    -webkit-animation: flicker 10s infinite;
-    animation: flicker 10s infinite;
-  }
-}
 
 /* Additional compatibility with existing pages */
 .header {
@@ -2052,28 +1687,6 @@ footer {
   background: var(--bg-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  .documentation-map,
-  .data-sources-table,
-  .runtime-table {
-    border: 1px solid var(--border-color);
-    box-shadow: 0 0 10px rgba(0, 204, 102, 0.1);
-  }
-  
-  .documentation-map th,
-  .data-sources-table th,
-  .runtime-table th {
-    background: rgba(0, 204, 102, 0.2);
-    color: var(--primary-light);
-    text-shadow: 0 0 5px rgba(0, 204, 102, 0.5);
-  }
-  
-  .documentation-map tbody tr:hover,
-  .data-sources-table tbody tr:hover,
-  .runtime-table tbody tr:hover {
-    background: rgba(0, 204, 102, 0.05);
-  }
-}
 
 @media (max-width: 768px) {
   .documentation-map,
@@ -2170,26 +1783,6 @@ footer {
   color: var(--primary-color);
 }
 
-@media (prefers-color-scheme: dark) {
-  .data-table thead {
-    background: linear-gradient(135deg, rgba(0, 204, 102, 0.3), rgba(0, 255, 136, 0.2));
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--primary-color);
-  }
-  
-  .data-table tbody tr:hover {
-    background: rgba(0, 204, 102, 0.1);
-  }
-  
-  .data-table .total-row {
-    background: rgba(0, 204, 102, 0.2);
-    border-top: 2px solid var(--primary-color);
-  }
-  
-  .data-table strong {
-    color: var(--primary-light);
-  }
-}
 
 /* ROI Table Row Styling */
 
@@ -2240,12 +1833,6 @@ footer {
   list-style: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .breadcrumb {
-    background: rgba(0, 204, 102, 0.08);
-    border-color: rgba(0, 204, 102, 0.2);
-  }
-}
 
 /* Black Trigram theme override */
 .theme-black-trigram .breadcrumb {
@@ -2253,12 +1840,6 @@ footer {
   border-color: rgba(192, 57, 43, 0.2);
 }
 
-@media (prefers-color-scheme: dark) {
-  .theme-black-trigram .breadcrumb {
-    background: rgba(255, 107, 107, 0.08);
-    border-color: rgba(255, 107, 107, 0.2);
-  }
-}
 
 /* Breadcrumb list items */
 .breadcrumb-item {
@@ -2282,24 +1863,12 @@ footer {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .breadcrumb-item a:hover {
-    background-color: rgba(0, 204, 102, 0.15);
-    box-shadow: 0 0 8px rgba(0, 204, 102, 0.3);
-  }
-}
 
 /* Black Trigram theme link hover */
 .theme-black-trigram .breadcrumb-item a:hover {
   background-color: rgba(192, 57, 43, 0.1);
 }
 
-@media (prefers-color-scheme: dark) {
-  .theme-black-trigram .breadcrumb-item a:hover {
-    background-color: rgba(255, 107, 107, 0.15);
-    box-shadow: 0 0 8px rgba(255, 107, 107, 0.3);
-  }
-}
 
 /* Focus state for keyboard navigation (WCAG 2.1 AA) */
 .breadcrumb-item a:focus-visible {
@@ -2309,12 +1878,6 @@ footer {
   border-radius: var(--border-radius-sm);
 }
 
-@media (prefers-color-scheme: dark) {
-  .breadcrumb-item a:focus-visible {
-    outline-color: var(--primary-light);
-    box-shadow: 0 0 0 3px rgba(0, 204, 102, 0.2);
-  }
-}
 
 .theme-black-trigram .breadcrumb-item a:focus-visible {
   outline-color: var(--primary-color);
@@ -2338,12 +1901,6 @@ footer {
   user-select: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .breadcrumb-item + .breadcrumb-item::before {
-    opacity: 0.5;
-    text-shadow: 0 0 4px rgba(0, 204, 102, 0.3);
-  }
-}
 
 
 /* ==================================================
@@ -2640,12 +2197,6 @@ footer {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .dashboard-cta {
-    background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(255, 0, 110, 0.1) 100%);
-    border-color: rgba(0, 217, 255, 0.5);
-  }
-}
 
 /* ==================================================
    NEWS NAVIGATION
@@ -2783,12 +2334,6 @@ footer {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .news-navigation {
-    background: linear-gradient(135deg, rgba(255, 0, 110, 0.12) 0%, rgba(255, 190, 11, 0.08) 100%);
-    border-color: rgba(255, 0, 110, 0.45);
-  }
-}
 /* Mobile responsive adjustments */
 @media (max-width: 768px) {
   .breadcrumb {
@@ -3378,17 +2923,6 @@ footer {
 
 /* Responsive adjustments for lead magnet */
 
-/* Dark mode adjustments for lead magnet */
-@media (prefers-color-scheme: dark) {
-  
-  .form-group input[type="email"],
-  .form-group input[type="text"],
-  .form-group select {
-    background: var(--card-bg);
-    color: var(--text-color);
-    border-color: var(--border-color);
-  }
-}
 
 /* ==================================================
    HERO SECTION OPTIMIZATIONS
@@ -4545,38 +4079,6 @@ html[lang="zh"] {
   /* No dimming: the alert colour on its tint is already near 4.5:1 (U5). */
 }
 
-/* OS-level dark preference only applies when no explicit theme is set */
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .alert-banner.critical {
-    background: rgba(198, 40, 40, 0.2);
-    color: #ef5350;
-    border-color: #ef5350;
-  }
-
-  html:not([data-theme]) .alert-banner.high {
-    background: rgba(230, 81, 0, 0.2);
-    color: #ff9800;
-    border-color: #ff9800;
-  }
-
-  html:not([data-theme]) .alert-banner.normal {
-    background: rgba(46, 125, 50, 0.2);
-    color: #66bb6a;
-    border-color: #66bb6a;
-  }
-
-  html:not([data-theme]) .alert-banner.moderate {
-    background: rgba(251, 192, 45, 0.2);
-    color: #fbc02d;
-    border-color: #fbc02d;
-  }
-
-  html:not([data-theme]) .alert-banner.low {
-    background: rgba(56, 142, 60, 0.2);
-    color: #66bb6a;
-    border-color: #388e3c;
-  }
-}
 
 /* Explicit dark theme overrides for alert banners */
 html[data-theme="dark"] .alert-banner.critical {
@@ -4949,41 +4451,6 @@ html[data-theme="dark"] .alert-banner.low {
   }
 }
 
-/* Dark Mode Specific Styles */
-@media (prefers-color-scheme: dark) {
-  .dashboard-container {
-    background: var(--card-bg);
-    border-color: var(--card-border);
-    box-shadow: 0 4px 6px rgba(0, 204, 102, 0.1);
-  }
-  
-  .chart-card {
-    background: rgba(0, 28, 37, 0.8);
-    border-color: rgba(0, 204, 102, 0.3);
-  }
-  
-  .chart-card:hover {
-    box-shadow: 0 4px 8px rgba(0, 204, 102, 0.2);
-  }
-  
-  #riskHeatMap {
-    background: rgba(0, 0, 0, 0.3);
-    border-color: var(--card-border);
-  }
-  
-  .controls {
-    background: rgba(0, 26, 26, 0.5);
-  }
-  
-  .data-attribution {
-    background: rgba(0, 26, 26, 0.5);
-    border-left-color: var(--primary-color);
-  }
-  
-  .legend {
-    background: rgba(0, 26, 26, 0.5);
-  }
-}
 
 /* Accessibility: High Contrast Mode Support */
 @media (prefers-contrast: high) {
@@ -5382,13 +4849,6 @@ footer {
   }
 }
 
-/* Dark Mode Support (Future Enhancement) */
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Dark mode variables remain the same as light mode for now */
-    /* The cyberpunk green theme works well in both modes */
-  }
-}
 
 /* Print Styles for Footer */
 @media print {
@@ -5701,20 +5161,6 @@ button,
   font-size: 0.875rem;
 }
 
-/* Seasonal Dark Mode */
-@media (prefers-color-scheme: dark) {
-  #seasonal-patterns-dashboard {
-    background: rgba(26, 26, 26, 0.95);
-  }
-  
-  #seasonal-patterns-dashboard.loading::after {
-    background: rgba(26, 26, 26, 0.9);
-  }
-  
-  #seasonal-heatmap .axis text {
-    fill: var(--light-text, #e0e0e0);
-  }
-}
 
 /* Seasonal Responsive */
 @media (max-width: 768px) {
@@ -5932,13 +5378,6 @@ html[data-theme="dark"] .dismiss-alert:hover {
   }
 }
 
-/* Anomaly Dark Mode */
-@media (prefers-color-scheme: dark) {
-  #anomaly-detection-dashboard {
-    background: var(--card-bg, #1a1e3d);
-    color: var(--text-color, #e0e0e0);
-  }
-}
 
 html[data-theme="dark"] #anomaly-detection-dashboard {
   background: var(--card-bg, #1a1e3d);
@@ -6037,14 +5476,6 @@ html[data-theme="light"] #anomaly-detection-dashboard {
   }
 }
 
-/* Coalition Dark Mode */
-@media (prefers-color-scheme: dark) {
-  #coalitionNetwork svg,
-  #alignmentHeatMap svg {
-    background: rgba(0, 26, 26, 0.5);
-    border-color: rgba(0, 204, 102, 0.3);
-  }
-}
 
 /* ==================================================
    NEWS PAGE STYLES
@@ -8099,37 +7530,6 @@ body.news-article {
   gap: var(--space-5);
 }
 
-/* ── 12. Dark-Mode WCAG AA Contrast Fixes ─────────────────────────────────── */
-/* Ensure --text-secondary and muted text meet 4.5:1 on dark backgrounds */
-@media (prefers-color-scheme: dark) {
-  /* #aaaaaa on #001a1a = 8.2:1 – already fine, but ensure secondary text is legible */
-  .text-secondary,
-  .data-attribution,
-  .article-tagline,
-  .ranking-party,
-  .ranking-role,
-  .score-label,
-  .seats-label,
-  .confidence-interval,
-  .scenario-risk-level {
-    color: #b8b8b8; /* 9.0:1 on #001a1a ✓ */
-  }
-
-  /* Muted placeholder / helper text */
-  ::placeholder {
-    color: #909090; /* 5.3:1 on #001c25 ✓ */
-    opacity: 1;
-  }
-
-  /* Improve link colours in dark mode for AA compliance */
-  a {
-    color: var(--link-color, #58a6ff); /* 5.5:1 on #001a1a ✓ */
-  }
-
-  a:hover {
-    color: var(--link-hover, #79b8ff);
-  }
-}
 
 /* ═══════════════════════════════════════════════════════════════════════════
    THEME TOGGLE SYSTEM
@@ -8298,26 +7698,6 @@ html[data-theme="dark"] .news-navigation {
 html[data-theme="dark"] footer {
   background: rgba(0, 26, 26, 0.95);
   border-top: 2px solid var(--primary-color);
-}
-
-/* Scan-line effect for dark theme.
-   Note: base scan-line styles are also defined under @media (prefers-color-scheme: dark).
-   The [data-theme] selector takes higher specificity and overrides the media-query rule. */
-html[data-theme="dark"] body::after {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: repeating-linear-gradient(
-    transparent 0px,
-    rgba(0, 0, 0, 0.05) 1px,
-    transparent 2px
-  );
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.3;
 }
 
 html[data-theme="dark"] .breadcrumb {
@@ -9024,13 +8404,6 @@ html[data-theme="light"] .news-article .event-calendar {
   }
 }
 
-/* Dark-mode adjustments */
-@media (prefers-color-scheme: dark) {
-  .fallback-error-card {
-    border-color: #ef5350;
-    background: rgba(239, 83, 80, 0.1);
-  }
-}
 
 /* AI-Disrupted News Generation Section */
 .ai-newsroom-section {
@@ -9077,12 +8450,6 @@ html[data-theme="light"] .news-article .event-calendar {
   color: var(--link-hover);
 }
 
-/* Dark mode footer disclaimer link contrast */
-@media (prefers-color-scheme: dark) {
-  .footer-disclaimer a {
-    color: var(--link-color, #58a6ff);
-  }
-}
 
 html[data-theme="dark"] .footer-disclaimer a {
   color: var(--link-color, #58a6ff);
@@ -10450,34 +9817,6 @@ html[data-theme="light"] .rm-article-body pre.mermaid > svg {
   font-weight: 700;
 }
 
-/* ── Dark-mode language links — both header and footer ── */
-@media (prefers-color-scheme: dark) {
-  .site-language-switcher a {
-    color: #f0f0f0; /* Light text on dark card-bg — 14.1:1 contrast */
-  }
-
-  .site-language-switcher a:hover,
-  .site-language-switcher a:focus-visible {
-    background: var(--primary-color, #00cc66);
-    color: #001a1a;
-    border-color: var(--primary-color, #00cc66);
-  }
-
-  .site-footer .language-grid a {
-    color: #f0f0f0;
-  }
-
-  .site-footer .language-grid a:hover {
-    background: var(--primary-color, #00cc66);
-    color: #001a1a;
-    border-color: var(--primary-color, #00cc66);
-  }
-
-  .site-footer .language-grid a.active,
-  .site-language-switcher a.active {
-    color: #0a0e27;
-  }
-}
 
 html[data-theme="dark"] .site-language-switcher a {
   color: #f0f0f0;
@@ -10651,159 +9990,6 @@ html[data-theme="light"] .rm-site-footer {
   color: var(--text-secondary, #4a4a4a);
 }
 
-@media (prefers-color-scheme: light) {
-  html:not([data-theme]) body.rm-article-body {
-    color: var(--text-color, #1a1a1a);
-    background: var(--bg-color, #f8f9fa);
-  }
-
-  html:not([data-theme]) .rm-article .rm-article-body {
-    color: inherit;
-    background: transparent;
-  }
-
-  html:not([data-theme]) .rm-article {
-    background: var(--card-bg, #ffffff);
-    border-color: var(--card-border, #dee2e6);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
-  }
-
-  html:not([data-theme]) .rm-article-body p,
-  html:not([data-theme]) .rm-article-body li,
-  html:not([data-theme]) .rm-article-dek {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-article-body strong { color: #000000; }
-  html:not([data-theme]) .rm-article-body a { color: var(--link-color, #007744); }
-  html:not([data-theme]) .rm-article-body a:hover { color: var(--primary-color, #006633); }
-
-  html:not([data-theme]) .rm-site-header,
-  html:not([data-theme]) .rm-site-footer {
-    background: #ffffff;
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-site-header {
-    border-bottom-color: var(--card-border, #dee2e6);
-  }
-
-  html:not([data-theme]) .rm-logo,
-  html:not([data-theme]) .rm-site-nav a,
-  html:not([data-theme]) .rm-lang-switcher > summary,
-  html:not([data-theme]) .rm-breadcrumb li[aria-current="page"] {
-    color: var(--text-color, #1a1a1a);
-    text-shadow: none;
-  }
-
-  html:not([data-theme]) .rm-lang-switcher-dropdown,
-  html:not([data-theme]) .rm-article-sources,
-  html:not([data-theme]) .rm-methods-reference {
-    background: var(--card-bg, #ffffff);
-    border-color: var(--card-border, #dee2e6);
-  }
-
-  html:not([data-theme]) .rm-article-trust-badges li,
-  html:not([data-theme]) .rm-footer-langs a {
-    color: var(--text-color, #1a1a1a);
-    background: rgba(0, 102, 51, 0.06);
-  }
-
-  html:not([data-theme]) .rm-article-methodology summary {
-    color: var(--link-color, #007744);
-  }
-
-  html:not([data-theme]) .rm-article-eyebrow {
-    color: var(--text-color, #1a1a1a);
-    background: rgba(0, 102, 51, 0.06);
-    border-color: var(--card-border, #dee2e6);
-  }
-
-  html:not([data-theme]) .rm-article-sources-list a {
-    color: var(--link-color, #007744);
-  }
-
-  html:not([data-theme]) .rm-article-sources-list code {
-    background: rgba(0, 102, 51, 0.06);
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-source-card {
-    border-color: var(--card-border, #dee2e6);
-    background: rgba(0, 102, 51, 0.03);
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-source-card:hover,
-  html:not([data-theme]) .rm-source-card:focus-visible {
-    border-color: rgba(0, 102, 51, 0.4);
-    background: rgba(0, 102, 51, 0.06);
-  }
-
-  html:not([data-theme]) .rm-source-card-title {
-    color: var(--link-color, #007744);
-  }
-
-  html:not([data-theme]) .rm-source-card-file {
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-source-card-arrow {
-    color: color-mix(in srgb, var(--link-color, #007744) 50%, transparent);
-  }
-
-  html:not([data-theme]) .rm-source-count {
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-article-dek {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-article-meta {
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide {
-    background: var(--card-bg, #ffffff);
-    border-color: var(--card-border, #dee2e6);
-  }
-
-  html:not([data-theme]) .rm-methods-reference h2 {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-methods-reference-desc {
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide h2 {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide-desc {
-    color: var(--text-secondary, #4a4a4a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide-card {
-    border-color: var(--card-border, #dee2e6);
-    background: rgba(0, 102, 51, 0.03);
-  }
-
-  html:not([data-theme]) .rm-reader-guide-card h3 {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide-card p {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme]) .rm-reader-guide-cta a {
-    border-color: var(--card-border, #dee2e6);
-    background: rgba(0, 102, 51, 0.06);
-    color: var(--link-color, #007744);
-  }
-}
 
 /* ──────────────────────────────────────────────────────────────────────────
    Article-chrome theme toggle (`.rm-theme-toggle`)

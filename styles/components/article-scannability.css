@@ -265,18 +265,6 @@ html[data-theme="light"] .rm-article-toc a.rm-toc-active {
   color: var(--primary-color, #006633);
 }
 
-@media (prefers-color-scheme: light) {
-  html:not([data-theme="dark"]) .rm-article-toc a {
-    color: var(--text-color, #1a1a1a);
-  }
-
-  html:not([data-theme="dark"]) .rm-article-toc a:hover,
-  html:not([data-theme="dark"]) .rm-article-toc a:focus-visible,
-  html:not([data-theme="dark"]) .rm-article-toc a.rm-toc-active {
-    color: var(--primary-color, #006633);
-  }
-}
-
 /* ─── Progressive Disclosure ───────────────────────────────────────── */
 .rm-article-body details.rm-disclosure {
   margin-block: var(--spacing-md, 1rem);
@@ -333,65 +321,62 @@ html[data-theme="light"] .rm-article-toc a.rm-toc-active {
   margin: 0;
 }
 
-/* ─── Dark Mode ────────────────────────────────────────────────────── */
-/* Scoped to html:not([data-theme="light"]) so a forced light theme always
-   cancels these OS-dark overrides, matching the theme-toggle behaviour used
-   elsewhere in the stylesheet. */
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .rm-confidence--high {
-    background-color: rgba(30, 126, 52, 0.2);
-    color: #6fcf97;
-    border-color: rgba(111, 207, 151, 0.4);
-  }
+/* ─── Dark theme ───────────────────────────────────────────────────── */
+/* Keyed on the site's theme choice only (ADR-004): the computer's
+   colour-scheme setting never styles anything directly. */
+html[data-theme="dark"] .rm-confidence--high {
+  background-color: rgba(30, 126, 52, 0.2);
+  color: #6fcf97;
+  border-color: rgba(111, 207, 151, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-confidence--medium {
-    background-color: rgba(179, 90, 0, 0.2);
-    color: #ffb74d;
-    border-color: rgba(255, 183, 77, 0.4);
-  }
+html[data-theme="dark"] .rm-confidence--medium {
+  background-color: rgba(179, 90, 0, 0.2);
+  color: #ffb74d;
+  border-color: rgba(255, 183, 77, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-confidence--low {
-    background-color: rgba(198, 40, 40, 0.2);
-    color: #ef5350;
-    border-color: rgba(239, 83, 80, 0.4);
-  }
+html[data-theme="dark"] .rm-confidence--low {
+  background-color: rgba(198, 40, 40, 0.2);
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-admiralty {
-    background-color: var(--badge-bg, #333);
-    color: var(--text-color, #f0f0f0);
-    border-color: var(--border-color, rgba(0, 204, 102, 0.3));
-  }
+html[data-theme="dark"] .rm-admiralty {
+  background-color: var(--badge-bg, #333);
+  color: var(--text-color, #f0f0f0);
+  border-color: var(--border-color, rgba(0, 204, 102, 0.3));
+}
 
-  html:not([data-theme="light"]) .rm-timeline--urgent {
-    background-color: rgba(198, 40, 40, 0.2);
-    color: #ef5350;
-    border-color: rgba(239, 83, 80, 0.4);
-  }
+html[data-theme="dark"] .rm-timeline--urgent {
+  background-color: rgba(198, 40, 40, 0.2);
+  color: #ef5350;
+  border-color: rgba(239, 83, 80, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-timeline--near {
-    background-color: rgba(179, 90, 0, 0.2);
-    color: #ffb74d;
-    border-color: rgba(255, 183, 77, 0.4);
-  }
+html[data-theme="dark"] .rm-timeline--near {
+  background-color: rgba(179, 90, 0, 0.2);
+  color: #ffb74d;
+  border-color: rgba(255, 183, 77, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-timeline--horizon {
-    background-color: rgba(21, 101, 192, 0.2);
-    color: #64b5f6;
-    border-color: rgba(100, 181, 246, 0.4);
-  }
+html[data-theme="dark"] .rm-timeline--horizon {
+  background-color: rgba(21, 101, 192, 0.2);
+  color: #64b5f6;
+  border-color: rgba(100, 181, 246, 0.4);
+}
 
-  html:not([data-theme="light"]) .rm-article-body details.rm-disclosure > summary {
-    background: var(--badge-bg, #333);
-  }
+html[data-theme="dark"] .rm-article-body details.rm-disclosure > summary {
+  background: var(--badge-bg, #333);
+}
 
-  html:not([data-theme="light"]) .rm-article-body details.rm-disclosure > summary:hover {
-    background: var(--section-border, #444);
-  }
+html[data-theme="dark"] .rm-article-body details.rm-disclosure > summary:hover {
+  background: var(--section-border, #444);
+}
 
-  html:not([data-theme="light"]) .rm-methodology-footer {
-    background: var(--badge-bg, #333);
-    border-color: var(--card-border, rgba(0, 204, 102, 0.3));
-  }
+html[data-theme="dark"] .rm-methodology-footer {
+  background: var(--badge-bg, #333);
+  border-color: var(--card-border, rgba(0, 204, 102, 0.3));
 }
 
 /* ─── RTL Support ──────────────────────────────────────────────────── */

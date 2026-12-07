@@ -27,6 +27,10 @@ const COLOUR_TOKENS = [
   '--rm-color-focus',
   '--rm-color-dark-band',
   '--rm-color-dark-band-text',
+  '--rm-color-info-rule',
+  '--rm-color-info-ground',
+  '--rm-color-error',
+  '--rm-color-error-ground',
 ] as const;
 
 const SHARED_TOKENS = [
@@ -77,20 +81,27 @@ describe('Direction A tokens', () => {
       '--rm-color-link-hover': '#15318a',
       '--rm-color-band': '#eef1f6',
       '--rm-color-rule': '#d9dde3',
-      '--rm-color-input-border': '#8a94a3',
+      // #858e9b replaces #8a94a3: design-system-mapping.md (U1, US-0405).
+      '--rm-color-input-border': '#858e9b',
       '--rm-color-accent': '#1f45b5',
       '--rm-color-on-accent': '#ffffff',
       '--rm-color-focus': '#1f45b5',
       '--rm-color-dark-band': '#15191f',
       '--rm-color-dark-band-text': '#d4d9e1',
+      '--rm-color-info-rule': '#1f45b5',
+      '--rm-color-info-ground': '#eef2fb',
+      '--rm-color-error': '#a4161a',
+      '--rm-color-error-ground': '#fbeeee',
     });
   });
 
   it('uses the Direction A dark palette for ground, text, links and band', () => {
+    // design-system-mapping.md (U1, US-0405) replaces the earlier #12161c
+    // ground, #e8ebf0 ink and #b7bfcb secondary text.
     const dark = darkTokens(tokensCss);
-    expect(dark.get('--rm-color-ground')?.toLowerCase()).toBe('#12161c');
-    expect(dark.get('--rm-color-ink')?.toLowerCase()).toBe('#e8ebf0');
-    expect(dark.get('--rm-color-secondary')?.toLowerCase()).toBe('#b7bfcb');
+    expect(dark.get('--rm-color-ground')?.toLowerCase()).toBe('#15191f');
+    expect(dark.get('--rm-color-ink')?.toLowerCase()).toBe('#eef0f3');
+    expect(dark.get('--rm-color-secondary')?.toLowerCase()).toBe('#c3cad4');
     expect(dark.get('--rm-color-link')?.toLowerCase()).toBe('#8fb0ff');
     expect(dark.get('--rm-color-band')?.toLowerCase()).toBe('#1c222b');
   });

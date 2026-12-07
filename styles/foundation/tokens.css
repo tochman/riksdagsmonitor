@@ -5,11 +5,14 @@
    touch size the redesigned pages use. Pages and components read these
    custom properties; they never set colours of their own (AC1.3.2).
 
-   Light is the default theme (AC1.6.1). The dark theme overrides only
-   the colours. Contrast is checked from these values by
-   tests/design-foundation/contrast.test.ts: text at least 4.5:1,
-   input borders, focus and dark rules at least 3:1 (AC1.3.3, AC1.6.3).
-   The light rule colour is decorative (Direction A contrast table).
+   Only `data-theme` on the root picks the theme (US1.11, ADR-004): the
+   head script sets it from the stored choice, else the computer's
+   setting. No rule here or anywhere reads prefers-color-scheme. The dark
+   theme overrides only the colours, with the values in
+   design-system-mapping.md. Contrast is checked from these values by
+   tests/design-foundation/contrast.test.ts and theme-rule.test.ts: text
+   at least 4.5:1, input borders and focus at least 3:1. The fine rule is
+   decorative in both themes.
 
    Fonts are self-hosted (scripts/copy-vendor-fonts.ts copies them from
    the pinned Fontsource packages into public/fonts/); never a font CDN.
@@ -64,12 +67,16 @@ html[data-theme="light"] {
   --rm-color-link-hover: #15318a;
   --rm-color-band: #eef1f6;
   --rm-color-rule: #d9dde3;
-  --rm-color-input-border: #8a94a3;
+  --rm-color-input-border: #858e9b;
   --rm-color-accent: #1f45b5;
   --rm-color-on-accent: #ffffff;
   --rm-color-focus: #1f45b5;
   --rm-color-dark-band: #15191f;
   --rm-color-dark-band-text: #d4d9e1;
+  --rm-color-info-rule: #1f45b5;
+  --rm-color-info-ground: #eef2fb;
+  --rm-color-error: #a4161a;
+  --rm-color-error-ground: #fbeeee;
 
   /* Type: Source Serif 4 headings, Public Sans text. */
   --rm-font-heading: 'Source Serif 4', Georgia, serif;
@@ -113,19 +120,23 @@ html[data-theme="light"] {
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  /* The same idea at night (wireframes.md, Theme switch). */
-  --rm-color-ground: #12161c;
-  --rm-color-ink: #e8ebf0;
-  --rm-color-secondary: #b7bfcb;
-  --rm-color-label: #a8b1bf;
+  /* The same idea at night (design-system-mapping.md, Dark column). */
+  --rm-color-ground: #15191f;
+  --rm-color-ink: #eef0f3;
+  --rm-color-secondary: #c3cad4;
+  --rm-color-label: #aab3bf;
   --rm-color-link: #8fb0ff;
   --rm-color-link-hover: #b5caff;
   --rm-color-band: #1c222b;
-  --rm-color-rule: #636e7f;
-  --rm-color-input-border: #7d8899;
+  --rm-color-rule: #353c47;
+  --rm-color-input-border: #6b7482;
   --rm-color-accent: #8fb0ff;
-  --rm-color-on-accent: #12161c;
+  --rm-color-on-accent: #15191f;
   --rm-color-focus: #8fb0ff;
   --rm-color-dark-band: #0b0e12;
   --rm-color-dark-band-text: #d4d9e1;
+  --rm-color-info-rule: #8fb0ff;
+  --rm-color-info-ground: #1b2333;
+  --rm-color-error: #ff8a8a;
+  --rm-color-error-ground: #2e1a1c;
 }

@@ -64,10 +64,17 @@ describe('Direction A contrast', () => {
     expect(failures(dark, TEXT_PAIRS, 4.5)).toEqual([]);
   });
 
-  it('dark theme: input borders, rules and focus are at least 3:1', () => {
+  it('dark theme: input borders and focus are at least 3:1', () => {
+    // The fine rule is decorative in both themes (design-system-mapping.md,
+    // U1): #353c47 replaces the earlier 3:1 dark rule, so it is not checked.
     const dark = new Map([...lightTokens(tokensCss), ...darkTokens(tokensCss)]);
-    const pairs: readonly Pair[] = [...BORDER_PAIRS, ['--rm-color-rule', '--rm-color-ground'], ['--rm-color-rule', '--rm-color-band']];
-    expect(failures(dark, pairs, 3)).toEqual([]);
+    expect(failures(dark, BORDER_PAIRS, 3)).toEqual([]);
+  });
+
+  it('notices and errors: text on their grounds is at least 4.5:1 in both themes', () => {
+    const pairs: readonly Pair[] = [['--rm-color-ink', '--rm-color-info-ground'], ['--rm-color-error', '--rm-color-error-ground']];
+    const dark = new Map([...lightTokens(tokensCss), ...darkTokens(tokensCss)]);
+    expect([...failures(lightTokens(tokensCss), pairs, 4.5), ...failures(dark, pairs, 4.5)]).toEqual([]);
   });
 
   it('matches the ratios in the Direction A contrast table', () => {
@@ -77,7 +84,7 @@ describe('Direction A contrast', () => {
       Math.abs(contrastRatio(hex(light, fg), hex(light, bg)) - table);
     expect(offTable('--rm-color-ink', '--rm-color-ground', 17.6)).toBeLessThanOrEqual(0.1);
     expect(offTable('--rm-color-link', '--rm-color-ground', 8.1)).toBeLessThanOrEqual(0.1);
-    expect(offTable('--rm-color-input-border', '--rm-color-ground', 3.1)).toBeLessThanOrEqual(0.1);
+    expect(offTable('--rm-color-input-border', '--rm-color-ground', 3.3)).toBeLessThanOrEqual(0.1);
   });
 
   it('rejects a colour that is not #rrggbb rather than guessing', () => {
