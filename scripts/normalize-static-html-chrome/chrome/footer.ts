@@ -13,7 +13,7 @@ import { API_DOCS_URL, ISSUE_URL, type PageFamily } from '../constants.js';
 import { languageGrid } from './language-bar.js';
 
 /** Render the canonical legacy site-footer for static landing pages. */
-export function footer(prefix: string, family: PageFamily, current: Language): string {
+function footer(prefix: string, family: PageFamily, current: Language): string {
   const cs = chromeStrings(current);
   const t = LANGUAGE_META[current].translations;
   const indexFile = current === 'en' ? 'index.html' : `index_${current}.html`;

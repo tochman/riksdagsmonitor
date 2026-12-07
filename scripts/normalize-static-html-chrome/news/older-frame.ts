@@ -34,7 +34,7 @@ import { buildFrameHeader, DEFAULT_MAIN_ID } from '../../render-lib/chrome/heade
 import { langFromNewsFile } from './language-from-file.js';
 
 /** The script that runs the frame and the interface texts in the browser. */
-export const I18N_ENTRY_SCRIPT = '    <script type="module" src="/src/browser/i18n-entry.ts"></script>';
+const I18N_ENTRY_SCRIPT = '    <script type="module" src="/src/browser/i18n-entry.ts"></script>';
 
 /** One piece of old top chrome at the current position; the first is the banner header. */
 const TOP_CHROME: readonly RegExp[] = [
@@ -57,7 +57,7 @@ export function hasFrame(html: string): boolean {
  * `_sv.html` for Swedish, else English for a name with no language suffix.
  * Throws for a suffix that names another language.
  */
-export function olderNewsLang(rel: string): Language {
+function olderNewsLang(rel: string): Language {
   const fromSuffix = langFromNewsFile(rel);
   if (fromSuffix) return fromSuffix;
   if (/_sv\.html$/.test(rel)) return 'sv';
@@ -68,7 +68,7 @@ export function olderNewsLang(rel: string): Language {
 }
 
 /** The page's English and Swedish files that exist, site-root relative. */
-export function olderNewsAlternates(rel: string, exists: (rel: string) => boolean): Partial<Record<Language, string>> {
+function olderNewsAlternates(rel: string, exists: (rel: string) => boolean): Partial<Record<Language, string>> {
   let en: string;
   let sv: string;
   if (/-(?:en|sv)\.html$/.test(rel)) {
