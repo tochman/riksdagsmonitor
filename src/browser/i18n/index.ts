@@ -66,33 +66,23 @@ export async function initI18n(options: InitOptions = {}): Promise<UiLanguage> {
   // Pages translated in the browser carry `data-rm-lang` from the head
   // script. Articles and other static pages don't: they keep their own
   // language and only get the picker.
+  // The frame (header, footer, skip link) still follows the interface
+  // language there (US-0405 U2): see {@link applyFrameLanguage}.
   const contentPage = !document.documentElement.hasAttribute('data-rm-lang') && !options.language;
   if (contentPage && (options.applyToDocument ?? true)) {
-    const lang = normalizeLanguage(document.documentElement.lang) ?? 'en';
-    initLanguageSwitcher(document, lang, true);
-    return lang;
+    const contentLang = normalizeLanguage(document.documentElement.lang) ?? 'en';
+    const uiLang = contentPageInterfaceLanguage(contentLang);
+    initLanguageSwitcher(document, uiLang, true);
+    await applyFrameLanguage(document, uiLang, contentLang, options.resources);
+    markCurrentLanguage(document, uiLang);
+    return contentLang;
   }
   const lang = options.language ?? currentLanguage();
-  const resources: Resource = {};
-  if (options.resources) {
-    for (const [code, translation] of Object.entries(options.resources)) resources[code] = { translation };
-  } else {
-    const [en, active] = await Promise.all([loadLocale('en'), lang === 'en' ? Promise.resolve(null) : loadLocale(lang)]);
-    resources.en = { translation: en };
-    if (active) resources[lang] = { translation: active };
-  }
-
-  await i18next.init({
-    lng: lang,
-    fallbackLng: 'en',
-    resources,
-    interpolation: { escapeValue: false },
-    returnNull: false,
-    initAsync: false,
-  });
+  await initI18next(lang, options.resources);
 
   if (options.applyToDocument ?? true) {
     setDocumentLanguage(lang);
+    markCurrentLanguage(document, lang);
     initLanguageSwitcher(document, lang, false);
     if (lang !== 'en') {
       applyTranslations(document);
@@ -101,6 +91,93 @@ export async function initI18n(options: InitOptions = {}): Promise<UiLanguage> {
     document.documentElement.classList.remove('rm-i18n-pending');
   }
   return lang;
+}
+
+/** Load English and `lang` (or use the inline `resources`) and start i18next in `lang`. */
+async function initI18next(lang: UiLanguage, inline?: InitOptions['resources']): Promise<void> {
+  const resources: Resource = {};
+  if (inline) {
+    for (const [code, translation] of Object.entries(inline)) resources[code] = { translation };
+  } else {
+    const [en, active] = await Promise.all([loadLocale('en'), lang === 'en' ? Promise.resolve(null) : loadLocale(lang)]);
+    resources.en = { translation: en };
+    if (active) resources[lang] = { translation: active };
+  }
+  await i18next.init({
+    lng: lang,
+    fallbackLng: 'en',
+    resources,
+    interpolation: { escapeValue: false },
+    returnNull: false,
+    initAsync: false,
+  });
+}
+
+/**
+ * The interface language on a content page: `?lang=` (saved, as the head
+ * script does on translated pages), else the saved choice, else the page's
+ * own language. An unknown `?lang=` value is ignored.
+ */
+function contentPageInterfaceLanguage(contentLang: UiLanguage): UiLanguage {
+  const fromQuery = normalizeLanguage(new URLSearchParams(window.location.search).get('lang'));
+  if (fromQuery) {
+    try { localStorage.setItem(LANGUAGE_STORAGE_KEY, fromQuery); } catch { /* storage unavailable */ }
+    return fromQuery;
+  }
+  let stored: string | null = null;
+  try { stored = localStorage.getItem(LANGUAGE_STORAGE_KEY); } catch { /* storage unavailable */ }
+  return normalizeLanguage(stored) ?? contentLang;
+}
+
+/** The frame's own regions: the header, the footer and the skip link before them. */
+function frameRegions(doc: Document): HTMLElement[] {
+  return Array.from(doc.querySelectorAll<HTMLElement>('[data-rm-frame], [data-rm-frame-item="skip"]'));
+}
+
+/** Marks a frame region the browser put in a language other than the page's. */
+const FRAME_LANG_MARK = 'data-rm-frame-lang';
+
+/**
+ * Show the frame of a content page in `uiLang` (AC1.4.1, AC1.4.3): its
+ * texts translated, and `lang`/`dir` on the header, footer and skip link,
+ * while `<html>` and the article keep the content language. Nothing loads
+ * when the frame is already in the page's language.
+ */
+async function applyFrameLanguage(
+  doc: Document,
+  uiLang: UiLanguage,
+  contentLang: UiLanguage,
+  inline?: InitOptions['resources'],
+): Promise<void> {
+  const regions = frameRegions(doc);
+  if (regions.length === 0) return;
+  const translated = regions.some((el) => el.hasAttribute(FRAME_LANG_MARK));
+  if (uiLang === contentLang && !translated) return;
+  await initI18next(uiLang, inline);
+  const info = LANGUAGE_INFO[uiLang];
+  for (const region of regions) {
+    // The skip link carries its own key; applyTranslations covers descendants.
+    const ownKey = region.getAttribute('data-i18n');
+    if (ownKey && i18next.exists(ownKey)) region.textContent = t(ownKey);
+    applyTranslations(region);
+    if (uiLang === contentLang) {
+      region.removeAttribute('lang');
+      region.removeAttribute('dir');
+      region.removeAttribute(FRAME_LANG_MARK);
+    } else {
+      region.setAttribute('lang', info.hreflang);
+      region.setAttribute('dir', info.dir);
+      region.setAttribute(FRAME_LANG_MARK, uiLang);
+    }
+  }
+}
+
+/** Mark `lang` as the current language in the footer language row (AC1.5.2). */
+function markCurrentLanguage(doc: Document, lang: UiLanguage): void {
+  doc.querySelectorAll<HTMLElement>('nav.rm-frame-languages a[data-rm-frame-language]').forEach((a) => {
+    if (a.getAttribute('data-rm-frame-language') === lang) a.setAttribute('aria-current', 'true');
+    else a.removeAttribute('aria-current');
+  });
 }
 
 /** Translate a key in the active language (English fallback). */

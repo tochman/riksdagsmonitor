@@ -18,8 +18,8 @@ const PAGES = [
   ['homepage', '/index.html'],
   ['news list', '/news/index.html'],
   ['dashboard', '/dashboards/risk.html'],
-  // An article rendered by render-lib. The 558 older articles with legacy
-  // hand-written chrome (Feb–Apr 2026) do not carry the frame yet.
+  // An article rendered by render-lib. The 560 older articles (Feb–early May
+  // 2026) carry the same frame since U2; site-frame.cy.js checks one of them.
   ['article', '/news/2026-04-19-deep-inspection-en.html'],
 ];
 
