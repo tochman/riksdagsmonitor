@@ -46,14 +46,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       hasD3: true,
       d3Container: 'decision-heatmap'
     },
-    {
-      id: 'committee-dashboard',
-      slug: 'committees',
-      name: 'Committee Dashboard',
-      charts: ['committeeComparisonChart', 'decisionEffectivenessChart', 'seasonalPatternsChart'],
-      hasD3: true,
-      d3Container: 'committeeNetwork'
-    },
+    // Committees (US-0106 U10) is on the framework now; its spec is
+    // dashboards-per-chart/committees.cy.js.
     {
       id: 'coalition-dashboard',
       slug: 'coalitions',

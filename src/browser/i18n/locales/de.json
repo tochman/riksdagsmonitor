@@ -964,8 +964,8 @@
         "noFall": "Kein Ausschuss behandelte weniger Dokumente als vier Jahre zuvor.",
         "noCompare": "Die Daten enthalten keine Dokumente für vier Jahre zuvor."
       },
-      "explainer": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}. Die {{shown}} größten von {{total}} Ausschüssen.",
-      "explainerAll": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}.",
+      "explainer": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}. Die {{shown}} größten von {{total}} Ausschüssen. Gemeinsame Ausschüsse sind nicht enthalten.",
+      "explainerAll": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}. Gemeinsame Ausschüsse sind nicht enthalten.",
       "table": {
         "caption": "Dokumente, die jeder Ausschuss {{year}} und {{compareYear}} behandelte"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Wie viel liefert jeder Ausschuss, Jahr für Jahr?",
-      "lead": "Berichte pro Ausschuss seit 2002.",
+      "lead": "Dokumente pro Ausschuss seit 2002.",
       "explainer": "Dokumente, die jeder Ausschuss pro Jahr behandelte, {{first}} bis {{last}}."
     },
     "committeesQuarters": {

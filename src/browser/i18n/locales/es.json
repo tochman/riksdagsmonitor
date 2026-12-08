@@ -964,8 +964,8 @@
         "noFall": "Ninguna comisión tramitó menos documentos que cuatro años antes.",
         "noCompare": "Los datos no tienen documentos de cuatro años antes."
       },
-      "explainer": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}. Las {{shown}} primeras de {{total}} comisiones.",
-      "explainerAll": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}.",
+      "explainer": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}. Las {{shown}} primeras de {{total}} comisiones. No se incluyen las comisiones conjuntas.",
+      "explainerAll": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}. No se incluyen las comisiones conjuntas.",
       "table": {
         "caption": "Documentos que tramitó cada comisión en {{year}} y {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "¿Cuánto produce cada comisión, año tras año?",
-      "lead": "Informes por comisión desde 2002.",
+      "lead": "Documentos por comisión desde 2002.",
       "explainer": "Documentos que tramitó cada comisión por año, de {{first}} a {{last}}."
     },
     "committeesQuarters": {

@@ -964,8 +964,8 @@
         "noFall": "Aucune commission n’a traité moins de documents qu’il y a quatre ans.",
         "noCompare": "Les données ne contiennent aucun document pour quatre ans plus tôt."
       },
-      "explainer": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}. Les {{shown}} premières sur {{total}} commissions.",
-      "explainerAll": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}.",
+      "explainer": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}. Les {{shown}} premières sur {{total}} commissions. Les commissions conjointes ne sont pas incluses.",
+      "explainerAll": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}. Les commissions conjointes ne sont pas incluses.",
       "table": {
         "caption": "Documents traités par chaque commission en {{year}} et {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Combien chaque commission produit-elle, année après année ?",
-      "lead": "Rapports par commission depuis 2002.",
+      "lead": "Documents par commission depuis 2002.",
       "explainer": "Documents traités par chaque commission par an, de {{first}} à {{last}}."
     },
     "committeesQuarters": {

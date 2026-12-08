@@ -964,8 +964,8 @@
         "noFall": "Mikään valiokunta ei käsitellyt vähemmän asiakirjoja kuin neljä vuotta aiemmin.",
         "noCompare": "Tiedoissa ei ole asiakirjoja neljän vuoden takaa."
       },
-      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. {{shown}} suurinta {{total}} valiokunnasta.",
-      "explainerAll": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}.",
+      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. {{shown}} suurinta {{total}} valiokunnasta. Yhteisiä valiokuntia ei ole mukana.",
+      "explainerAll": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. Yhteisiä valiokuntia ei ole mukana.",
       "table": {
         "caption": "Kunkin valiokunnan käsittelemät asiakirjat vuosina {{year}} ja {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Kuinka paljon kukin valiokunta tuottaa vuosittain?",
-      "lead": "Mietinnöt valiokunnittain vuodesta 2002.",
+      "lead": "Asiakirjat valiokunnittain vuodesta 2002.",
       "explainer": "Kunkin valiokunnan käsittelemät asiakirjat vuosittain, {{first}}–{{last}}."
     },
     "committeesQuarters": {

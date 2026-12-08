@@ -70,6 +70,21 @@ export function committeeLabel(code: string, text: Translate): string {
   return text(key('committeeLabel'), { name: committeeName(code, text), code });
 }
 
+/** The sum of `value` per committee, in first-seen order. */
+export function totalPerCommittee<T extends { readonly committee: string }>(
+  rows: readonly T[],
+  value: (row: T) => number,
+): Map<string, number> {
+  const totals = new Map<string, number>();
+  for (const row of rows) totals.set(row.committee, (totals.get(row.committee) ?? 0) + value(row));
+  return totals;
+}
+
+/** The lookup key of one committee's cell in a series: `SoU|2025`. */
+export function cellOf(committee: string, column: number): string {
+  return `${committee}|${column}`;
+}
+
 /** Years newest first; the framework shows the first. */
 export function newestFirst(years: Iterable<number>): PeriodOption[] {
   return [...new Set(years)].sort((a, b) => b - a).map((year) => ({ id: String(year), label: String(year) }));
@@ -104,8 +119,8 @@ function trend(rows: readonly CommitteeYear[]): { compared: number; fell: number
   const compared = rows.filter((r) => r.earlier !== null);
   return {
     compared: compared.length,
-    fell: compared.filter((r) => r.documents < r.earlier!).length,
-    risers: compared.filter((r) => r.documents > r.earlier!),
+    fell: compared.filter((r) => r.documents < (r.earlier ?? 0)).length,
+    risers: compared.filter((r) => r.documents > (r.earlier ?? 0)),
   };
 }
 

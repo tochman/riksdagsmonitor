@@ -13,7 +13,7 @@
 import type { DashboardView, EmptyResult, LoadedTables, ViewContext, ViewResult } from '../../dashboard-framework/types.js';
 import { rankDescending, show, viewKey } from '../shared.js';
 import { COMMITTEES_SOURCES, parseQuartersSummary, type CommitteeQuarter } from '../summaries/committees.js';
-import { committeeLabel, newestFirst } from './committees.js';
+import { cellOf, committeeLabel, newestFirst, totalPerCommittee } from './committees.js';
 
 const ID = 'committees-quarters';
 const QUARTERS = [1, 2, 3, 4] as const;
@@ -28,11 +28,10 @@ function build(data: QuartersData, periodId: string, context: ViewContext): View
   const rows = data.quarters.filter((q) => q.year === year);
   if (rows.length === 0) return { empty: true };
   const { text } = context;
-  const counts = new Map(rows.map((q) => [`${q.committee}|${q.quarter}`, q.reports]));
-  const totals = new Map<string, number>();
-  for (const q of rows) totals.set(q.committee, (totals.get(q.committee) ?? 0) + q.reports);
-  const committees = rankDescending([...totals], ([, total]) => total, ([code]) => code).map(([code]) => code);
-  const total = rows.reduce((sum, q) => sum + q.reports, 0);
+  const counts = new Map(rows.map((q) => [cellOf(q.committee, q.quarter), q.reports]));
+  const totals = totalPerCommittee(rows, (q) => q.reports);
+  const committees = rankDescending([...totals], ([, sum]) => sum, ([code]) => code).map(([code]) => code);
+  const total = [...totals.values()].reduce((sum, n) => sum + n, 0);
   return {
     finding: text(viewKey(ID, 'title')),
     figures: [],
@@ -42,7 +41,7 @@ function build(data: QuartersData, periodId: string, context: ViewContext): View
       labels: committees.map((code) => committeeLabel(code, text)),
       series: QUARTERS.map((quarter) => ({
         label: text('dashboardFramework.labels.quarter', { quarter }),
-        data: committees.map((code) => counts.get(`${code}|${quarter}`) ?? 0),
+        data: committees.map((code) => counts.get(cellOf(code, quarter)) ?? 0),
       })),
       unit: 'count',
       labelHeading: text('dashboardFramework.labels.committee'),

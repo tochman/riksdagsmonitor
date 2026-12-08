@@ -6,7 +6,8 @@
  *
  *   1. /dashboard/index.html          (CIA intelligence hub)
  *   2. /dashboards/parties.html
- *   3. /dashboards/committees.html
+ *   3. /dashboards/committees.html (on the framework since US-0106 U10;
+ *      `committees.cy.js` tests it directly, not through this inventory)
  *   4. /dashboards/coalitions.html
  *   5. /dashboards/election-cycle.html
  *   6. /dashboards/seasonal-patterns.html
@@ -80,20 +81,6 @@ export const DASHBOARDS = Object.freeze([
     d3Containers: [],
     populatedRegions: [
       { id: 'coalitionAlignmentChart', minTextLength: 1 },
-    ],
-  },
-  {
-    name: 'Committee Dashboard',
-    slug: 'committees',
-    path: '/dashboards/committees.html',
-    containerId: 'committee-dashboard',
-    charts: [
-      { id: 'committeeComparisonChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionEffectivenessChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'seasonalPatternsChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'committeeNetwork', minChildren: 1 },
     ],
   },
   {

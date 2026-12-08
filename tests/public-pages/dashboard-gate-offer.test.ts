@@ -53,7 +53,9 @@ describe('the locked view lists what a subscriber gets', () => {
     expect(items.map((li) => li.getAttribute('data-rm-gate-part'))).toEqual([...PARTS]);
     items.forEach((li, i) => {
       expect(li.querySelector('strong')?.getAttribute('data-i18n')).toBe(`dashboardGate.youGet.${PARTS[i]}.title`);
-      expect(li.querySelector('span')?.getAttribute('data-i18n')).toBe(`dashboardGate.youGet.${PARTS[i]}.text`);
+      // The shared text, or the page's own wording once it is rebuilt on its board (Committees, US-0106 U10).
+      expect(li.querySelector('span')?.getAttribute('data-i18n'))
+        .toMatch(new RegExp(`^(dashboardGate\\.youGet\\.${PARTS[i]}\\.text|dashboardViews\\.[A-Za-z]+\\.youGet\\.${PARTS[i]})$`));
       expect(li.textContent?.trim()).not.toBe('');
     });
   });
@@ -62,7 +64,7 @@ describe('the locked view lists what a subscriber gets', () => {
     const offer = page(path).querySelector('[data-rm-gate-offer]')!;
     const lead = offer.querySelector('p[data-i18n="dashboardGate.youGet.lead"]');
     expect(lead, path).not.toBeNull();
-    expect(lead!.previousElementSibling?.getAttribute('data-i18n')).toMatch(/^dashboardHub\.shows\./);
+    expect(lead!.previousElementSibling?.getAttribute('data-i18n')).toMatch(/^(dashboardHub\.shows\.|dashboardViews\.[A-Za-z]+\.lede$)/);
     expect(lead!.nextElementSibling?.matches('ul[data-rm-gate-parts]')).toBe(true);
   });
 

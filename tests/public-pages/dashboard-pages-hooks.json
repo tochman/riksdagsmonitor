@@ -105,26 +105,20 @@
       "slug": "committees",
       "frameworkId": "committees-framework",
       "containerId": "committee-dashboard",
-      "canvasIds": ["committeeComparisonChart", "decisionEffectivenessChart", "seasonalPatternsChart"],
+      "note": "Re-recorded 2026-12-08 for US-0106 U10 (US9.1, AC9.1.3): the page was rebuilt on its refined board. The 5 dropped charts and the old module's attribution line are gone, and the container now holds the 2 kept \"More charts\" as framework views.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.committees.title",
-        "dashboards.committees.committee_comparison",
-        "dashboards.committees.committee_network_diagram",
-        "dashboards.committees.compare_productivity_scores_across_all",
-        "dashboards.committees.data_powered_by_cia_platform",
-        "dashboards.committees.decision_effectiveness",
-        "dashboards.committees.heat_map_showing_committee_productivity",
-        "dashboards.committees.interactive_visualization_of_committee_relationships",
-        "dashboards.committees.productivity_matrix_2020_2026",
-        "dashboards.committees.quarterly_activity_trends_showing_how",
-        "dashboards.committees.seasonal_activity_patterns",
-        "dashboards.committees.track_decision_outcomes_approved_rejected"
+        "dashboardViews.committeesQuarters.lead",
+        "dashboardViews.committeesQuarters.title",
+        "dashboardViews.committeesYearly.lead",
+        "dashboardViews.committeesYearly.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "e5473ca7d3feb527367a65a64bfd68ae2d1a4ab39748423d5fd947a7e45d4a88"
+      "containerHash": "7511ae172dac044bdf319ce94714b9710a860506fc88e32e8f8d97c9874d5c13"
     },
     {
       "file": "dashboards/ministers.html",

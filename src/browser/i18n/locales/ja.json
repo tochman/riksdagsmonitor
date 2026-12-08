@@ -964,8 +964,8 @@
         "noFall": "4年前より文書が減った委員会はありません。",
         "noCompare": "4年前の文書はデータにありません。"
       },
-      "explainer": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。{{total}}委員会のうち上位{{shown}}。",
-      "explainerAll": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。",
+      "explainer": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。{{total}}委員会のうち上位{{shown}}。合同委員会は含まれていません。",
+      "explainerAll": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。合同委員会は含まれていません。",
       "table": {
         "caption": "各委員会が{{year}}年と{{compareYear}}年に扱った文書"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "各委員会は年ごとにどれだけ成果を出しているか？",
-      "lead": "2002年以降の委員会別の報告書。",
+      "lead": "2002年以降の委員会別の文書。",
       "explainer": "各委員会が年ごとに扱った文書、{{first}}年から{{last}}年。"
     },
     "committeesQuarters": {

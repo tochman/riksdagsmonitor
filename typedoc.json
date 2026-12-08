@@ -53,9 +53,7 @@
     "**/*.spec.*",
     "**/*.d.ts",
     "**/coalition-dashboard.ts",
-    "**/coalition-dashboard/**",
-    "**/committees-dashboard.ts",
-    "**/committees-dashboard/**"
+    "**/coalition-dashboard/**"
   ],
   "blockTags": [
     "@author",

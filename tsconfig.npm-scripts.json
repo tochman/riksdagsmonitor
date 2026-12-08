@@ -43,8 +43,6 @@
     "scripts/i18n-static-pages.ts",
     "scripts/coalition-dashboard.ts",
     "scripts/coalition-dashboard",
-    "scripts/committees-dashboard.ts",
-    "scripts/committees-dashboard",
     "scripts/back-to-top.ts",
     "scripts/validate-articles-playwright.ts",
     "scripts/**/*.js"

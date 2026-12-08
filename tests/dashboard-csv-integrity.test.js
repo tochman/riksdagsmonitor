@@ -63,17 +63,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'committees-dashboard': {
-    module: 'src/browser/dashboards/committees-dashboard.ts',
-    csvFiles: [
-      'distribution_committee_productivity_matrix.csv',
-      'view_riksdagen_committee_decisions.csv',
-      'distribution_annual_committee_documents.csv',
-      'view_riksdagen_committee_ballot_decision_party_summary.csv',
-      'percentile_seasonal_activity_patterns.csv'
-    ]
-  },
-
   'coalition-dashboard': {
     module: 'src/browser/dashboards/coalition-dashboard.ts',
     csvFiles: [
@@ -353,9 +342,6 @@ describe('Dashboard-CSV Data Integrity', () => {
       'election-cycle': {
         columns: ['election_cycle_id', 'party', 'cycle_year', 'overall_performance_score', 'avg_approval_rate',
           'forecast_confidence', 'semester', 'total_ballots', 'is_pre_election_semester'],
-      },
-      'committees-dashboard': {
-        columns: ['year', 'committee', 'committee_code', 'productivity_level', 'quarter'],
       },
       'coalition-dashboard': {
         columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',

@@ -964,8 +964,8 @@
         "noFall": "No committee handled fewer documents than four years earlier.",
         "noCompare": "The data has no documents for four years earlier."
       },
-      "explainer": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Top {{shown}} of {{total}} committees.",
-      "explainerAll": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}.",
+      "explainer": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Top {{shown}} of {{total}} committees. Joint committees are not included.",
+      "explainerAll": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Joint committees are not included.",
       "table": {
         "caption": "Documents each committee handled in {{year}} and {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "How much does each committee deliver, year by year?",
-      "lead": "Reports per committee since 2002.",
+      "lead": "Documents per committee since 2002.",
       "explainer": "Documents each committee handled per year, {{first}} to {{last}}."
     },
     "committeesQuarters": {

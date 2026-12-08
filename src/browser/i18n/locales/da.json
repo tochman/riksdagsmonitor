@@ -964,8 +964,8 @@
         "noFall": "Intet udvalg behandlede færre dokumenter end fire år tidligere.",
         "noCompare": "Dataene har ingen dokumenter for fire år tidligere."
       },
-      "explainer": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. De {{shown}} største af {{total}} udvalg.",
-      "explainerAll": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}.",
+      "explainer": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. De {{shown}} største af {{total}} udvalg. Fælles udvalg er ikke medtaget.",
+      "explainerAll": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. Fælles udvalg er ikke medtaget.",
       "table": {
         "caption": "Dokumenter, hvert udvalg behandlede i {{year}} og {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Hvor meget leverer hvert udvalg, år for år?",
-      "lead": "Betænkninger pr. udvalg siden 2002.",
+      "lead": "Dokumenter pr. udvalg siden 2002.",
       "explainer": "Dokumenter, hvert udvalg behandlede pr. år, {{first}} til {{last}}."
     },
     "committeesQuarters": {

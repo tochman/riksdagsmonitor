@@ -964,8 +964,8 @@
         "noFall": "Geen commissie behandelde minder documenten dan vier jaar eerder.",
         "noCompare": "De gegevens bevatten geen documenten van vier jaar eerder."
       },
-      "explainer": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. De grootste {{shown}} van {{total}} commissies.",
-      "explainerAll": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}.",
+      "explainer": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. De grootste {{shown}} van {{total}} commissies. Gezamenlijke commissies zijn niet meegenomen.",
+      "explainerAll": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. Gezamenlijke commissies zijn niet meegenomen.",
       "table": {
         "caption": "Documenten die elke commissie in {{year}} en {{compareYear}} behandelde"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Hoeveel levert elke commissie, jaar na jaar?",
-      "lead": "Verslagen per commissie sinds 2002.",
+      "lead": "Documenten per commissie sinds 2002.",
       "explainer": "Documenten die elke commissie per jaar behandelde, {{first}} tot {{last}}."
     },
     "committeesQuarters": {

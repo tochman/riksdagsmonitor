@@ -691,8 +691,12 @@
   margin-block-start: var(--rm-space-2);
 }
 
+/* The citation ends with the page address, one long word: let it break
+   rather than push the page sideways at 360 px (US-0106 U10). */
 .rm-dashboard-citation-text {
   flex: 1 1 32rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .rm-copy-status {

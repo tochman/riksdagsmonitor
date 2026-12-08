@@ -159,76 +159,39 @@
 
 <section class="rm-gate" data-rm-gate="committees" aria-labelledby="committees-name">
 <h1 id="committees-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.committees">Committees</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.committees">Who sits on each committee and how the committees work together.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.committees.lede">What each committee handles, and how the chamber decides on its reports.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="committees-framework" class="rm-dashboard" data-rm-dashboard="committees" aria-labelledby="committees-title" aria-busy="true">
-<h2 id="committees-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.committees.title">Documents per committee</h2>
+<h2 id="committees-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.committees.title">Committees</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="committee-dashboard" class="dashboard-container" aria-labelledby="committee-more-charts">
+<section id="committee-dashboard" aria-labelledby="committee-more-charts">
 <h2 id="committee-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-
-<div class="dashboard-grid">
-<!-- Network Diagram (Full Width) -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.committees.committee_network_diagram">Committee Network Diagram</h3>
-<p data-i18n="dashboards.committees.interactive_visualization_of_committee_relationships">Interactive visualization of committee relationships and productivity. Drag nodes to explore connections.</p>
-<div id="committeeNetwork" role="group" aria-label="Committee network connections diagram showing relationships between 15 Swedish Riksdag committees" data-i18n-attr="aria-label:dashboards.committees.attr.aria_label_committee_network_connections"></div>
-<table class="sr-only" id="committeeNetworkTable" aria-label="Committee network connections data table" data-i18n-attr="aria-label:dashboards.committees.attr.aria_label_committee_network_connections_2">
-<!-- Accessible fallback table populated by JavaScript -->
-</table>
-</div>
-
-<!-- Productivity Heat Map (Full Width) -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.committees.productivity_matrix_2020_2026">Productivity Matrix (2020-2026)</h3>
-<p data-i18n="dashboards.committees.heat_map_showing_committee_productivity">Heat map showing committee productivity scores over time. Hover over cells for detailed information.</p>
-<div id="productivityMatrix" role="group" aria-label="Committee productivity matrix showing performance over time from 2020 to 2026" data-i18n-attr="aria-label:dashboards.committees.attr.aria_label_committee_productivity_matrix"></div>
-<table class="sr-only" id="productivityMatrixTable" aria-label="Committee productivity matrix data table" data-i18n-attr="aria-label:dashboards.committees.attr.aria_label_committee_productivity_matrix_2">
-<!-- Accessible fallback table populated by JavaScript -->
-</table>
-</div>
-
-<!-- Committee Comparison -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.committees.committee_comparison">Committee Comparison</h3>
-<p data-i18n="dashboards.committees.compare_productivity_scores_across_all">Compare productivity scores across all 15 committees.</p>
-<canvas id="committeeComparisonChart" role="img" aria-label="Bar chart comparing productivity scores across committees"></canvas>
-</div>
-
-<!-- Decision Effectiveness -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.committees.decision_effectiveness">Decision Effectiveness</h3>
-<p data-i18n="dashboards.committees.track_decision_outcomes_approved_rejected">Track decision outcomes (approved, rejected, pending) over time.</p>
-<canvas id="decisionEffectivenessChart" role="img" aria-label="Stacked bar chart showing decision effectiveness over years"></canvas>
-</div>
-
-<!-- Seasonal Patterns (Full Width) -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.committees.seasonal_activity_patterns">Seasonal Activity Patterns</h3>
-<p data-i18n="dashboards.committees.quarterly_activity_trends_showing_how">Quarterly activity trends showing how committee work varies across the year.</p>
-<canvas id="seasonalPatternsChart" role="img" aria-label="Line chart displaying seasonal activity patterns by quarter"></canvas>
-</div>
-</div>
-
-<div class="dashboard-attribution">
-<p data-i18n-html="dashboards.committees.data_powered_by_cia_platform"><small>📊 Data powered by <a href="https://www.hack23.com/cia" target="_blank" rel="noopener noreferrer">CIA Platform</a> | Updated: <span id="committeeLastUpdated">Loading...</span></small></p>
-</div>
+<section id="committees-yearly" class="rm-dashboard" data-rm-dashboard-view="committees-yearly" aria-labelledby="committees-yearly-title" aria-busy="true">
+<h2 id="committees-yearly-title" data-rm-part="heading" data-i18n="dashboardViews.committeesYearly.title">How much does each committee deliver, year by year?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.committeesYearly.lead">Documents per committee since 2002.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="committees-quarters" class="rm-dashboard" data-rm-dashboard-view="committees-quarters" aria-labelledby="committees-quarters-title" aria-busy="true">
+<h2 id="committees-quarters-title" data-rm-part="heading" data-i18n="dashboardViews.committeesQuarters.title">When are committees busiest?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.committeesQuarters.lead">Reports per committee by quarter.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.committees">Who sits on each committee and how the committees work together.</p>
+<p data-i18n="dashboardViews.committees.lede">What each committee handles, and how the chamber decides on its reports.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.committees.youGet.summary">Which committee was busiest, and how the chamber decided on the reports.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.committees.youGet.figures">Documents, reports decided and the share settled by a vote, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.committees.youGet.comparison">The busiest committees, against four years earlier.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.committees.youGet.drill">The newest reports behind a committee, and how they were decided.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -237,14 +200,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
-<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
-<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
-<li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
+<li><a href="committee-workload.html" data-rm-dashboard-slug="committee-workload" data-testid="dashboard-related-link-committee-workload" data-i18n="dashboardHub.names.committeeWorkload">Committee workload</a></li>
 <li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
 </ul>
 </aside>
 </main>

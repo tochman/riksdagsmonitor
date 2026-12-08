@@ -964,8 +964,8 @@
         "noFall": "没有委员会处理的文件比四年前少。",
         "noCompare": "数据中没有四年前的文件。"
       },
-      "explainer": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。{{total}}个委员会中的前{{shown}}个。",
-      "explainerAll": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。",
+      "explainer": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。{{total}}个委员会中的前{{shown}}个。不包括联合委员会。",
+      "explainerAll": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。不包括联合委员会。",
       "table": {
         "caption": "每个委员会在{{year}}年和{{compareYear}}年处理的文件"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "每个委员会每年产出多少？",
-      "lead": "自2002年以来各委员会的报告。",
+      "lead": "自2002年以来各委员会的文件。",
       "explainer": "每个委员会每年处理的文件，{{first}}年至{{last}}年。"
     },
     "committeesQuarters": {

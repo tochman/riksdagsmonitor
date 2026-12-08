@@ -44,6 +44,11 @@ const DASHBOARDS = [
   { slug: 'risk',               id: 'risk-dashboard' },
 ];
 
+/** Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees). */
+const RELATED_ON_BOARD = {
+  committees: ['committee-workload', 'ministers', 'close-votes'],
+};
+
 // Each dashboard exists once, in English; the browser translates it into
 // 14 languages (src/browser/i18n). Language variants are `?lang=` URLs.
 const LANGUAGES = [
@@ -150,6 +155,15 @@ describe('Specialised dashboard pages — structural contract', () => {
         const aside = html.match(/<aside class="dashboard-related"[\s\S]*?<\/aside>/);
         expect(aside, 'related-dashboards <aside> missing').toBeTruthy();
         const asideHtml = aside[0];
+
+        // A page rebuilt on its refined board (US-0106) lists the board's own related dashboards.
+        const fromBoard = RELATED_ON_BOARD[slug];
+        if (fromBoard) {
+          const linked = [...asideHtml.matchAll(/data-rm-dashboard-slug="([^"]+)"/g)].map((m) => m[1]);
+          expect(linked).toEqual(fromBoard);
+          for (const other of fromBoard) expect(asideHtml).toContain(`href="${other}${suffix}.html"`);
+          return;
+        }
 
         for (const other of DASHBOARDS) {
           if (other.slug === slug) {
@@ -416,8 +430,6 @@ describe('U5 existing dashboards on the framework', () => {
 describe('U5 interactive D3 containers are groups', () => {
   const containers = [
     ['dashboards/coalitions.html', 'coalitionNetwork'],
-    ['dashboards/committees.html', 'committeeNetwork'],
-    ['dashboards/committees.html', 'productivityMatrix'],
     ['dashboards/ministers.html', 'ministryRiskHeatMap'],
     ['dashboards/risk.html', 'riskHeatMap'],
   ];

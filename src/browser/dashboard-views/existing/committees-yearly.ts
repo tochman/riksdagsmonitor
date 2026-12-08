@@ -13,7 +13,7 @@
 import type { DashboardView, EmptyResult, LoadedTables, ViewContext, ViewResult } from '../../dashboard-framework/types.js';
 import { viewKey } from '../shared.js';
 import { COMMITTEES_SOURCES, parseDocumentsSummary, type CommitteeDocumentCount } from '../summaries/committees.js';
-import { committeeLabel } from './committees.js';
+import { cellOf, committeeLabel } from './committees.js';
 import { singlePeriod } from './common.js';
 
 const ID = 'committees-yearly';
@@ -33,17 +33,15 @@ function build(data: YearlyData, _periodId: string, context: ViewContext): ViewR
   const first = years[0]!;
   const last = years.at(-1)!;
   const labels = Array.from({ length: last - first + 1 }, (_v, i) => first + i);
-  const totals = new Map<string, number>();
-  for (const d of data.documents) totals.set(d.committee, (totals.get(d.committee) ?? 0) + d.documents);
-  const codes = [...totals.keys()].sort((a, b) => a.localeCompare(b, 'sv'));
-  const counts = new Map(data.documents.map((d) => [`${d.committee}|${d.year}`, d.documents]));
+  const codes = [...new Set(data.documents.map((d) => d.committee))].sort((a, b) => a.localeCompare(b, 'sv'));
+  const counts = new Map(data.documents.map((d) => [cellOf(d.committee, d.year), d.documents]));
   return {
     finding: text(viewKey(ID, 'title')),
     figures: [],
     chart: {
       type: 'line',
       labels: labels.map(String),
-      series: codes.map((code) => ({ label: committeeLabel(code, text), data: labels.map((year) => counts.get(`${code}|${year}`) ?? null) })),
+      series: codes.map((code) => ({ label: committeeLabel(code, text), data: labels.map((year) => counts.get(cellOf(code, year)) ?? null) })),
       unit: 'count',
       labelHeading: text('dashboardFramework.labels.year'),
     },

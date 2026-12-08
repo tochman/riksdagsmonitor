@@ -964,8 +964,8 @@
         "noFall": "Inget utskott behandlade färre dokument än fyra år tidigare.",
         "noCompare": "Uppgifterna har inga dokument för fyra år tidigare."
       },
-      "explainer": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}. De {{shown}} största av {{total}} utskott.",
-      "explainerAll": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}.",
+      "explainer": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}. De {{shown}} största av {{total}} utskott. Sammansatta utskott ingår inte.",
+      "explainerAll": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}. Sammansatta utskott ingår inte.",
       "table": {
         "caption": "Dokument som varje utskott behandlade {{year}} och {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Hur mycket levererar varje utskott, år för år?",
-      "lead": "Betänkanden per utskott sedan 2002.",
+      "lead": "Dokument per utskott sedan 2002.",
       "explainer": "Dokument som varje utskott behandlade per år, {{first}} till {{last}}."
     },
     "committeesQuarters": {

@@ -136,7 +136,7 @@ describe('committeesView — the Committees dashboard', () => {
     expect(result.table?.rows).toHaveLength(16);
     expect(result.table?.columns).toEqual(['Committee', '2025', '2021']);
     expect(result.table?.rows.at(-1)).toEqual(['Foreign Affairs and Defence (UFöU)', 3, 'n/a']);
-    expect(result.explainer).toBe('Documents each committee handled. Thick bar 2025, thin bar 2021. Top 10 of 16 committees.');
+    expect(result.explainer).toBe('Documents each committee handled. Thick bar 2025, thin bar 2021. Top 10 of 16 committees. Joint committees are not included.');
   });
 
   it('opens a committee\'s newest decided reports from the latest file, linking a report only when it has a link', async () => {

@@ -964,8 +964,8 @@
         "noFall": "Ingen komité behandlet færre dokumenter enn fire år tidligere.",
         "noCompare": "Dataene har ingen dokumenter for fire år tidligere."
       },
-      "explainer": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}. De {{shown}} største av {{total}} komiteer.",
-      "explainerAll": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}.",
+      "explainer": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}. De {{shown}} største av {{total}} komiteer. Felles komiteer er ikke tatt med.",
+      "explainerAll": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}. Felles komiteer er ikke tatt med.",
       "table": {
         "caption": "Dokumenter hver komité behandlet i {{year}} og {{compareYear}}"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "Hvor mye leverer hver komité, år for år?",
-      "lead": "Innstillinger per komité siden 2002.",
+      "lead": "Dokumenter per komité siden 2002.",
       "explainer": "Dokumenter hver komité behandlet per år, {{first}} til {{last}}."
     },
     "committeesQuarters": {

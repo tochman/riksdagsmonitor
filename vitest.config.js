@@ -119,10 +119,8 @@ export default defineConfig({
         'src/browser/shared/dom-utils.ts',
         // Browser-only TS scripts loaded via `<script>` in HTML.
         'scripts/coalition-dashboard.ts',
-        'scripts/committees-dashboard.ts',
         'scripts/back-to-top.ts',
         'scripts/coalition-dashboard/**',
-        'scripts/committees-dashboard/**',
         // CLI-only scripts not importable in test environment
         // (process.argv parsing, top-level await, file I/O on import).
         'scripts/sync-cia-schemas.ts',

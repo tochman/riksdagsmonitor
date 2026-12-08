@@ -201,11 +201,11 @@ There is no server or endpoint layer.
 
   Story: US9.1 (AC9.1.3).
 - [x] **Step 7: Green.** Extend `src/browser/dashboard-views/existing/committees.ts` into the main view, and add `committees-yearly.ts` and `committees-quarters.ts` beside it. Add every new text key under `dashboardViews.committees.*` in all 14 locale files. Story: US9.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US9.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US9.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Extend `tests/public-pages/dashboard-pages-direction-a.test.ts` (or a new `tests/public-pages/committees-page.test.ts`, 6 tests) and record the failing output. The tests check:
+- [x] **Step 9: Red.** Extend `tests/public-pages/dashboard-pages-direction-a.test.ts` (or a new `tests/public-pages/committees-page.test.ts`, 6 tests) and record the failing output. The tests check:
   - The page has the board's description.
   - It has the framework section and 2 "More charts" sections with question titles.
   - None of the 5 dropped charts' elements remain.
@@ -216,26 +216,26 @@ There is no server or endpoint layer.
   The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason.
 
   Story: US9.1 (AC9.1.1–AC9.1.3).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/committees.cy.js` for the new page:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/committees.cy.js` for the new page:
   - The main chart and table, and the comparison bar with "was N".
   - Opening and closing a committee's drill-down by keyboard, with the newest reports listed.
   - Both "More charts" views.
   - Axe in light and dark, and 360 px.
 
   It runs against the preview after a build, so its red run is recorded at Step 14. Story: US9.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/committees.html` to the board: the description, the framework section, the 2 view sections, the related list and the locked-view list.
   - Point `src/browser/main.ts`'s Committees entry at the framework views.
   - Delete `src/browser/dashboards/committees-dashboard.ts`, `scripts/committees-dashboard.ts` and `scripts/committees-dashboard/`, after checking nothing else imports them.
   - Update the tests that named them (`tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-views/existing.test.ts`, `scripts/strip-in-method-comments.ts`) only where they referenced the deleted files.
   - Remove locale keys only the deleted charts used, from all 14 files, when `npm run check:interface-text` reports them as unused.
   - Story: US9.1 (AC9.1.3).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/committees.html` and `npm run check:interface-text`, then tidy. Story: US9.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/committees.html` and `npm run check:interface-text`, then tidy. Story: US9.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US9.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/committees.cy.js` against the preview. Record the red run (if it was not already red before Step 11) and the green run. Story: US9.1.
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US9.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/committees.cy.js` against the preview. Record the red run (if it was not already red before Step 11) and the green run. Story: US9.1.
 - [ ] **Step 15: Maintainer review (FR4.3, AC9.1.4).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US9.1.
 - [ ] **Step 16: Story records.**
   - Mark Committees approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved (AC1.6.2).

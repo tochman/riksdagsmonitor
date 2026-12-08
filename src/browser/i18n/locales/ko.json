@@ -964,8 +964,8 @@
         "noFall": "4년 전보다 문서가 줄어든 위원회가 없습니다.",
         "noCompare": "4년 전의 문서가 데이터에 없습니다."
       },
-      "explainer": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년. {{total}}개 위원회 중 상위 {{shown}}개.",
-      "explainerAll": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년.",
+      "explainer": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년. {{total}}개 위원회 중 상위 {{shown}}개. 합동 위원회는 포함되지 않습니다.",
+      "explainerAll": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년. 합동 위원회는 포함되지 않습니다.",
       "table": {
         "caption": "각 위원회가 {{year}}년과 {{compareYear}}년에 다룬 문서"
       },
@@ -1011,7 +1011,7 @@
     },
     "committeesYearly": {
       "title": "각 위원회는 해마다 얼마나 성과를 내는가?",
-      "lead": "2002년 이후 위원회별 보고서.",
+      "lead": "2002년 이후 위원회별 문서.",
       "explainer": "각 위원회가 해마다 다룬 문서, {{first}}년부터 {{last}}년까지."
     },
     "committeesQuarters": {
