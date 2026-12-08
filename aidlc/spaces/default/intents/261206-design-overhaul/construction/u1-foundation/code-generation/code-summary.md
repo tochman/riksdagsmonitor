@@ -1,6 +1,6 @@
 # U1 · u1-foundation: code summary
 
-Unit U1 of the US-0405 design overhaul. I followed the approved 18-step plan with TDD: a failing test, then the change, then a refactor. All 18 steps are ticked in `code-generation-plan.md`. Steps 1 to 10 were done in an earlier session; this summary covers the whole unit.
+Unit U1 of the US-0405 design overhaul. I followed the approved plan with TDD: a failing test, then the change, then a refactor. Steps 1 to 18 were built and committed in earlier attempts. Steps 19 to 21 repair Build and Test loop-back 2 (fonts moving the article when they load); see "Loop-back 2 repair" below. All 21 steps are ticked in `code-generation-plan.md`.
 
 ## What was built
 
@@ -110,6 +110,100 @@ Step 17 is a build check rather than a Red step: it passed on its first run, whi
 | Members | `members/index.html` | 307,148 | 60,096 |
 | Static | `political-intelligence.html` | 317,342 | 70,290 |
 | Static | `sitemap.html` | 310,192 | 63,140 |
+
+## Loop-back 2 repair: fonts swap in without moving the page (Steps 19–21)
+
+Build and Test run 2 measured `/news/2026-02-10-biodiversity-citizenship-en.html` at 87 on mobile Lighthouse performance, with CLS 0.255 on `div.article-content`. The web fonts use `font-display: swap`; Source Serif 4 is wider than the fallback the browser drew first, so the long `h1` went from 6 to 7 lines when the font arrived and pushed the article down by one line (39.6 px).
+
+### What changed
+
+Only `styles/foundation/tokens.css` in product code:
+
+- Three local-only fallback faces, each scaled with `size-adjust` and given the web font's vertical metrics with `ascent-override`, `descent-override` and `line-gap-override`:
+  - `'Source Serif 4 Fallback'`: `local('Georgia')`, overrides for Georgia.
+  - `'Source Serif 4 Fallback Times'`: `local('Times New Roman')`, `local('TimesNewRomanPSMT')`, `local('Liberation Serif')`, `local('Tinos')`, overrides for Times New Roman. The last two fonts are metric-compatible with Times New Roman.
+  - `'Public Sans Fallback'`: `local('Arial')`, `local('ArialMT')`, `local('Helvetica')`, `local('Liberation Sans')`, `local('Arimo')`, overrides for Arial. Liberation Sans and Arimo are metric-compatible with Arial, and Helvetica has the same widths.
+- The stacks:
+  - `--rm-font-heading: 'Source Serif 4', 'Source Serif 4 Fallback', 'Source Serif 4 Fallback Times', Georgia, serif;`
+  - `--rm-font-text: 'Public Sans', 'Public Sans Fallback', system-ui, sans-serif;`
+- Nothing else changed: no new download, `font-display` is still `swap`, and the four web-font faces are untouched.
+
+**Deviation from the plan: three faces instead of two.** One face cannot carry correct overrides for both Georgia and Times New Roman, because Times is about 9 % narrower. If a face's local fonts are all missing, the browser skips that face and moves to the next family in the stack. So Georgia is used where it exists (iOS, macOS, Windows), and a Times clone with its own numbers is used elsewhere (Linux, ChromeOS, and this test machine). The Georgia-first order from the plan is kept.
+
+### How the numbers were worked out
+
+Formulas (the method Capsize and Next.js use):
+- `size-adjust = (webAvg / webUPM) / (localAvg / localUPM)`
+- `ascent-override = webAscent / webUPM / size-adjust`
+- The descent and line-gap overrides are worked out the same way from the web font's descender and line gap.
+
+"Avg" is the average width of a letter, weighted by English letter frequency over a to z and the space (Capsize's `xWidthAvg`). Vertical metrics are the hhea values. Both web fonts set `USE_TYPO_METRICS`, and their typo values equal their hhea values.
+
+| Font | unitsPerEm | ascent | descent | line gap | xWidthAvg | Source |
+|---|---|---|---|---|---|---|
+| Source Serif 4 | 1000 | 1036 | −335 | 0 | 476 | Read from `public/fonts/source-serif-4-latin-wght-normal.woff2` (head, hhea, OS/2, cmap, hmtx), default instance (wght 400) |
+| Public Sans | 2000 | 1900 | −450 | 0 | 908 | Read from `public/fonts/public-sans-latin-wght-normal.woff2`, default instance |
+| Georgia | 2048 | 1878 | −449 | 0 | 904 | Published constants as given in the repair brief (Capsize metrics). Not checked here: Georgia is not installed on this machine |
+| Times New Roman | 2048 | 1825 | −443 | 87 | 819 | Read from `/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf`, which is metric-compatible with Times New Roman |
+| Arial | 2048 | 1854 | −434 | 67 | 904 | Published constants from the brief. Confirmed by reading `LiberationSans-Regular.ttf` (Arial-compatible), which gave the same values, xWidthAvg 904 included |
+
+The fonts were read with a scratch WOFF2/TTF table reader I wrote under the gitignored `builds/font-metrics/`, which uses Node's built-in Brotli. No font-metric package is installed, and none was added.
+
+| Fallback face | size-adjust | ascent-override | descent-override | line-gap-override |
+|---|---|---|---|---|
+| Source Serif 4 Fallback (Georgia) | 107.84 % | 96.07 % | 31.07 % | 0 % |
+| Source Serif 4 Fallback Times | 119.03 % | 87.04 % | 28.14 % | 0 % |
+| Public Sans Fallback (Arial) | 102.85 % | 92.36 % | 21.88 % | 0 % |
+
+`tests/design-foundation/font-fallback.test.ts` works these numbers out again from the metric table and fails if `tokens.css` drifts from them by more than 0.05 percentage points.
+
+### Which local font the measurements used, and how representative they are
+
+- **On this test machine (Linux),** the only candidates installed are Liberation Serif and Liberation Sans. Georgia, Times New Roman, Arial, Helvetica, Tinos and Arimo are all missing (`fc-list`). So the Cypress check and the Lighthouse runs drew headings in `'Source Serif 4 Fallback Times'` (Liberation Serif) and text in `'Public Sans Fallback'` (Liberation Sans). The measured `h1` font was `600 36px "Source Serif 4", "Source Serif 4 Fallback", …`.
+- **iOS, macOS and Windows** have Georgia and Arial (Helvetica on Apple), so they use the Georgia and Arial faces. Their numbers rest on the same formulas. They were not measured here, because those fonts are not on this machine. The Georgia constants come from the brief and are not checked here.
+- **Android** has none of these fonts or their clones. It falls through to its own serif and sans (Noto Serif and Roboto) without overrides. Android visitors therefore still see some shift when the fonts swap in, smaller than before only where the fonts happen to be close. A Noto Serif or Roboto face would need its own metrics; that is left open.
+- **The overrides are computed for weight 400.** Headings are weight 600, and the fallback draws them with synthetic bold. At 412 px the measured heading shift was still 0 px on both articles, so no faces per weight were added.
+- **Text further down the page.** The document height still changes a little after the swap (older article 8,490 → 8,595 px; newer article 107,686 → 108,842 px), because body text far below the fold rewraps slightly. That content is outside the first screen, so it does not count towards CLS while it is off screen.
+
+### Tests: red, then green
+
+| Test | Red (before the CSS change) | Green |
+|---|---|---|
+| `tests/design-foundation/font-fallback.test.ts` (new, 4 tests) | 4 of 4 failed: no `Source Serif 4 Fallback` or `Public Sans Fallback` face; the stack was `'Source Serif 4', Georgia, serif`; no fallback faces | 4 of 4 pass |
+| `cypress/e2e/design-foundation.cy.js`, new block "Web fonts swap in without moving the article", 2 tests at 412 px | Both failed. Older article: `h1` 237.6 → 277.2 px, body top 580.1 → 619.7 px. Newer article (`2026-06-13-realtime-monitor-en`): `h1` 118.8 → 158.4 px, body top 1,545.6 → 1,585.2 px. Fonts blocked → fonts loaded in each case | Both pass. Height and body top are the same with fonts blocked and loaded: older article 277.16 px and 619.73 px, newer article 158.38 px and 1,585.16 px (0 px difference) |
+| Unit-scoped command `npx vitest run tests/design-foundation tests/theme-init-ssot.test.ts` | — | 25 files, 205 tests pass |
+| Full `cypress/e2e/design-foundation.cy.js` | — | 213 of 213 pass (6 min 11 s) |
+
+The Red runs and the iterations on the new Cypress check used a gitignored copy of the new block (`builds/font-metrics/font-swap-scratch.cy.js`). The repo has no Cypress grep plugin, and the full spec covers 16 pages at 2 widths. After the fix, the full spec ran once.
+
+Existing test updated on purpose: in `cypress/e2e/design-foundation.cy.js`, `ALLOWED_FONTS` now also lists the three fallback families. The U9 check "only the two font families" reads `document.fonts`, which now holds the local fallback faces. They download nothing: `font-fallback.test.ts` checks that every fallback `src` is `local()` only.
+
+### Lighthouse after the repair (Step 21)
+
+Build: `npx vite build`, then `npm run postbuild`. Then `npm run lighthouse:batch -- --sample --port 4176` (mobile, Lighthouse 13.7.0, commit `8f20674981`-dirty):
+
+| Page | Performance | Accessibility |
+|---|---|---|
+| `/index.html` | 100 | 100 |
+| `/news/index.html` | 99 | 100 |
+| `/news/2026-06-13-realtime-monitor-en.html` | 100 | 100 |
+| `/news/2026-02-10-biodiversity-citizenship-en.html` | **100** (was 87) | 99 |
+| `/dashboard/index.html` | 100 | 100 |
+| `/dashboards/parties.html` | 98 | 100 |
+| `/politician-dashboard.html` | 100 | 100 |
+| `/political-intelligence.html` | 87 (baseline 80; accepted as an existing problem in the Run 2 decision) | 100 |
+| `/sitemap.html` | 99 | 100 |
+| `/learn/index.html` | 100 | 100 |
+| `/subscribe/index.html` | 97 | 100 |
+| `/sign-in/index.html` | 97 | 100 |
+| `/account/index.html` | 93 | 100 |
+| `/members/index.html` | 98 | 100 |
+| `/privacy.html` | 100 | 100 |
+| `/open-data/index.html` | 100 | 100 |
+
+The batch reported 16 pages measured, none failed, and none dropped from the baseline. The one page below 90 is `/political-intelligence.html`.
+
+Biodiversity article, single run (`npx lighthouse … --form-factor=mobile`, against `npx vite preview --port 4177`; report in `builds/lighthouse/biodiversity-loopback2.json`): performance 100, **CLS 0.0005** (was 0.255), LCP 1.3 s, TBT 0 ms.
 
 ## Left open
 

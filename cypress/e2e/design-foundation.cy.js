@@ -41,7 +41,8 @@ const THEME_KEY = 'riksdagsmonitor-theme';
 const WIDTHS = [360, 1600];
 const SERIF = /^["']?Source Serif 4/;
 const SANS = /^["']?Public Sans/;
-const ALLOWED_FONTS = ['Source Serif 4', 'Public Sans'];
+/** The two web fonts, and their local-only, metric-matched fallback faces (no download). */
+const ALLOWED_FONTS = ['Source Serif 4', 'Public Sans', 'Source Serif 4 Fallback', 'Source Serif 4 Fallback Times', 'Public Sans Fallback'];
 
 /** The 16 sample pages, one per page kind, in the order of AC2.1.1. */
 const PAGES = sideBySide.pageKinds.map((entry) => ({ kind: entry.pageKind, path: entry.samplePage }));
@@ -392,6 +393,63 @@ describe('Direction A on every page kind (US-0405 U9, AC2.1.1)', () => {
             cy.get('[data-rm-gate-notice]').should('not.be.visible');
           });
         }
+      });
+    });
+  });
+});
+
+/**
+ * The web fonts swap in without moving the page (NFR1, AC2.3.2; Build and
+ * Test loop-back 2). `font-display: swap` first draws the text in the
+ * local fallback face; the metric-matched fallback faces in `tokens.css`
+ * make that text take the same room as Source Serif 4 and Public Sans, so
+ * the article heading keeps its height and the article body its place when
+ * the fonts arrive. Measured at 412 px (the Lighthouse mobile width) with
+ * every `.woff2` request failed, then with the fonts loaded.
+ */
+describe('Web fonts swap in without moving the article (NFR1, AC2.3.2)', () => {
+  const FONT_SHIFT_TOLERANCE = 4;
+  const ARTICLES = [
+    { name: 'older article', path: '/news/2026-02-10-biodiversity-citizenship-en.html', heading: '.article-header h1', body: '.article-content' },
+    { name: 'newer article', path: '/news/2026-06-13-realtime-monitor-en.html', heading: 'article.rm-article h1', body: 'article.rm-article .rm-article-body' },
+  ];
+
+  /** Document-relative height of the heading and top of the body, once every font load has settled. */
+  function measure(article) {
+    return cy.document().then((doc) => cy.wrap(doc.fonts.ready, { log: false }).then(() => {
+      const scrollY = doc.defaultView.scrollY;
+      const heading = doc.querySelector(article.heading).getBoundingClientRect();
+      const body = doc.querySelector(article.body).getBoundingClientRect();
+      const serifLoaded = doc.fonts.check('600 16px "Source Serif 4"');
+      return { headingHeight: heading.height, bodyTop: body.top + scrollY, serifLoaded };
+    }));
+  }
+
+  function clearHttpCache() {
+    return cy.wrap(Cypress.automation('remote:debugger:protocol', { command: 'Network.clearBrowserCache' }), { log: false });
+  }
+
+  ARTICLES.forEach((article) => {
+    it(`keeps the ${article.name}'s heading height and body top within ${FONT_SHIFT_TOLERANCE} px at 412 px`, () => {
+      cy.viewport(412, 900);
+      clearHttpCache();
+      cy.intercept({ url: /\.woff2(\?.*)?$/ }, { statusCode: 404, body: '' }).as('blockedFont');
+      visitIn(article.path, 'light');
+      cy.get(article.heading).should('be.visible');
+      measure(article).then((fallback) => {
+        expect(fallback.serifLoaded, 'web font blocked in the first run').to.equal(false);
+        // A later intercept for the same URL takes precedence: let the fonts through.
+        cy.intercept({ url: /\.woff2(\?.*)?$/ }, (req) => req.continue()).as('font');
+        clearHttpCache();
+        visitIn(article.path, 'light');
+        cy.get(article.heading).should('be.visible');
+        cy.document().then((doc) => cy.wrap(doc.fonts.load('600 16px "Source Serif 4"'), { log: false }));
+        measure(article).then((loaded) => {
+          cy.log(`fallback ${JSON.stringify(fallback)} / loaded ${JSON.stringify(loaded)}`);
+          expect(loaded.serifLoaded, 'web font loaded in the second run').to.equal(true);
+          expect(Math.abs(loaded.headingHeight - fallback.headingHeight), `heading height ${fallback.headingHeight} -> ${loaded.headingHeight}`).to.be.at.most(FONT_SHIFT_TOLERANCE);
+          expect(Math.abs(loaded.bodyTop - fallback.bodyTop), `body top ${fallback.bodyTop} -> ${loaded.bodyTop}`).to.be.at.most(FONT_SHIFT_TOLERANCE);
+        });
       });
     });
   });

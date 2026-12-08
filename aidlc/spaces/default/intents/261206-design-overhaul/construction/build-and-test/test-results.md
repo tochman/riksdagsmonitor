@@ -164,3 +164,11 @@ Two sampled pages are still below 90. Candidate fixes, with estimated impact:
 3. **Accept the two pages for this work.** Record NFR1 as met on 14 of 16 sampled pages, with the two exceptions as known issues (the political intelligence page as an existing problem for its own story). No effort now.
 
 These can be combined (for example 1 now, 2 as a separate story).
+
+### Loop-back 2 — 2026-12-08T08:40:00Z
+
+- **Diagnosis:** NFR1 / AC2.3.2 Not Met on run 2. `/news/2026-02-10-biodiversity-citizenship-en.html` scores 87 (CLS 0.255 on `div.article-content`; 100 with web fonts blocked): the serif web font is wider than its fallback, so the long `h1` rewraps when the font arrives.
+- **Root-cause stage:** Code Generation, unit `u1-foundation` (`styles/foundation/base.css`, font loading).
+- **Planned fix:** fallback `@font-face` rules with `size-adjust` and ascent/descent/line-gap overrides matched to Source Serif 4 and Public Sans, used as the next family in the `--rm-font-*` stacks, so the fallback occupies the same space. Test first (Vitest on the CSS; a Cypress check that the article `h1` height does not change between fonts blocked and loaded at 412 px). Then re-run the 16-page Lighthouse sample.
+- **Estimated impact:** about 1–2 hours, no cost, low risk (styles only). Expected biodiversity article 95–100 and less font shift on all older news pages.
+- **Decided by the person** (Run 2 decision, option 1). `/political-intelligence.html` (82; 80 on `main`) is accepted as an existing problem for its own story: its 6 MB page needs splitting, outside the design overhaul.

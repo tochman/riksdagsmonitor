@@ -166,6 +166,22 @@ Layers that do not apply to U1: data model, repository and API. U1 has no databa
   - Set US-0405 to 🚧 In progress in its epic file, its **Status** line and `docs/FEATURES.md`.
   - Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
+### Repair for Build and Test loop-back 2 (2026-12-08)
+
+Build and Test run 2 found `/news/2026-02-10-biodiversity-citizenship-en.html` at 87 on mobile Lighthouse performance (NFR1, AC2.3.2), with CLS 0.255 on `div.article-content`. With the web fonts blocked it scores 100 and CLS is 0. The self-hosted fonts in `styles/foundation/tokens.css` use `font-display: swap`, and Source Serif 4 is wider than its fallback (Georgia, then the system serif), so the long article `h1` rewraps when the font arrives and pushes the article down. Diagnosis: `construction/build-and-test/test-results.md`, Run 2 and Loop-back 2. Only these steps run in this attempt; Steps 1–18 stay done.
+
+- [x] **Step 19. Frontend behaviour, Red: fonts swap without moving the page.** Write the failing tests first:
+  - `tests/design-foundation/font-fallback.test.ts` (new), 4 tests on `styles/foundation/tokens.css`:
+    - an `@font-face` named `Source Serif 4 Fallback` uses `src: local(...)` for Georgia (with a Times New Roman / serif-family local fallback) and sets `size-adjust`, `ascent-override`, `descent-override` and `line-gap-override`
+    - a `Public Sans Fallback` face does the same over Arial / Helvetica
+    - `--rm-font-heading` and `--rm-font-text` list the fallback family straight after the web font and before the generic stack
+    - no fallback rule loads a remote URL (local faces only, NFR6)
+  - `cypress/e2e/design-foundation.cy.js` or a new check in `news-direction-a.cy.js`, at 412 px on `/news/2026-02-10-biodiversity-citizenship-en.html` and one new-style article: the article `h1` height and the top of the article body are the same within 4 px with `*.woff2` blocked by `cy.intercept` and with the fonts loaded (after `document.fonts.ready`).
+
+  Record the failing output.
+- [x] **Step 20. Frontend behaviour, Green.** Add the two fallback `@font-face` rules to `styles/foundation/tokens.css` with metric overrides computed from the font files' own metrics (unitsPerEm, ascender, descender, lineGap and average character width of Source Serif 4 against Georgia, Public Sans against Arial; record the numbers and how they were worked out in `code-summary.md`), and put the fallback families into `--rm-font-heading` and `--rm-font-text`. No other file, no new font download, no change to `font-display`. Re-run the Step 19 tests, the unit-scoped command and `design-foundation.cy.js`.
+- [x] **Step 21. Verify the score.** Rebuild (`npx vite build` then `npm run postbuild`), then `npm run lighthouse:batch -- --sample`. Record the biodiversity article's CLS and every page's performance score in `code-summary.md`. If the article is still below 90, record what remains rather than widening the change. Update `code-summary.md`, `source-manifest.json` and `traceability.json`.
+
 ## Story to step map
 
 | Story | Steps |

@@ -70,5 +70,12 @@
       "status": "OK",
       "target": "styles/foundation/tokens.css"
     }
+  ],
+  "reverse": [
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "Build and Test loop-back 2 repair (Steps 19-21): metric-matched local fallback @font-face rules in styles/foundation/tokens.css, checked by tests/design-foundation/font-fallback.test.ts and cypress/e2e/design-foundation.cy.js; AC2.3.2 itself is traced by U9"
+    }
   ]
 }

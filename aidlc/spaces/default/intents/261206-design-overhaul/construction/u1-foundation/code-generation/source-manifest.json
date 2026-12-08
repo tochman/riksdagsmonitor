@@ -44,6 +44,7 @@
     { "path": "tests/design-foundation/contrast.test.ts" },
     { "path": "tests/design-foundation/grid-tables.test.ts" },
     { "path": "tests/design-foundation/legacy-removed.test.ts" },
+    { "path": "tests/design-foundation/font-fallback.test.ts" },
     { "path": "tests/theme-init-ssot.test.ts" },
     { "path": "tests/chrome-harmonisation.test.js" },
     { "path": "tests/render-lib.test.ts" },

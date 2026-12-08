@@ -54,6 +54,40 @@
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
+/* Metric-matched local fallbacks (NFR1): while a web font loads, `swap`
+   draws the text in one of these, scaled to the web font's average letter
+   width and given its ascent and descent, so nothing rewraps or moves when
+   the web font arrives. Local fonts only, nothing is downloaded. Numbers
+   from the fonts' own metrics; tests/design-foundation/font-fallback.test.ts
+   recomputes them. A face whose local fonts are all missing is skipped and
+   the stack moves on: Georgia first, then a Times New Roman metric clone. */
+@font-face {
+  font-family: 'Source Serif 4 Fallback';
+  src: local('Georgia');
+  size-adjust: 107.84%;
+  ascent-override: 96.07%;
+  descent-override: 31.07%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Source Serif 4 Fallback Times';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 119.03%;
+  ascent-override: 87.04%;
+  descent-override: 28.14%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Helvetica'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 102.85%;
+  ascent-override: 92.36%;
+  descent-override: 21.88%;
+  line-gap-override: 0%;
+}
+
 :root,
 html[data-theme="light"] {
   color-scheme: light;
@@ -82,8 +116,8 @@ html[data-theme="light"] {
   --rm-color-error-ground: #fbeeee;
 
   /* Type: Source Serif 4 headings, Public Sans text. */
-  --rm-font-heading: 'Source Serif 4', Georgia, serif;
-  --rm-font-text: 'Public Sans', system-ui, sans-serif;
+  --rm-font-heading: 'Source Serif 4', 'Source Serif 4 Fallback', 'Source Serif 4 Fallback Times', Georgia, serif;
+  --rm-font-text: 'Public Sans', 'Public Sans Fallback', system-ui, sans-serif;
   --rm-font-size-xs: 0.8125rem;
   --rm-font-size-sm: 0.9375rem;
   --rm-font-size-base: 1.0625rem;
