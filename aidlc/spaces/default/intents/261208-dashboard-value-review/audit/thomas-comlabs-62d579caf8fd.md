@@ -8830,3 +8830,68 @@
 **Agent ID**: a6fad24a41873698b
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-12-08T16:07:24Z
+**Event**: WORKFLOW_PARKED
+**Stage**: code-generation
+**Person Reply**: park when it is possible
+**Message Id**: 80c480c2
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:07:41Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a3a807d66fd6a2cc0
+**Message**: /aidlc --resume
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:10:46Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a4318736046c382e7
+**Message**: We're reviewing all 14 dashboards to give subscribers more value, and Committees is half built and paused. Next, you answer the five open questions on its figures and wording, then I finish the page f
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T16:50:29Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: typed
+**Message Id**: c63dec00
+**Open Questions**: fc04d30e, f3557e60
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-questions.md","entries":{"Plan Approval":"ab6278f464a4393b"}}
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T16:50:49Z
+**Event**: QUESTION_ANSWERED
+**Stage**: code-generation
+**Details**: Delegated to Claude. 1: decided = recorded acclamation or vote only (225, 28.4%). 2: keep the framework as built (comparison label "2021: 617", one data date, one all-reports link); no shared framework change. 3: yearly view says documents, not reports. 4: joint committees stay out, noted in the chart note. 5: the locked view uses the page own description; adjust the two page tests.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T16:50:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/memory.md
+**Context**: construction > u10-committees > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T16:51:04Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/memory.md
+**Context**: construction > u10-committees > code-generation > memory.md
+
+---
