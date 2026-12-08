@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Risk dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const m = (n, p, signals) => ({ name: 'Member ' + n + ' (' + p + ')', detail: signals });
+    return { d: {
+      name: 'Risk', slug: 'risk', access: 'Subscribers', free: false,
+      lede: 'Signs such as long absences or frequent votes against the party, scored by the CIA project’s 45 rules.',
+      summary: 'A risk score is a prompt to look closer, not a judgement: it counts signs like long absences, votes against the party and late filings. Scores are low for most members and parties. Two parties have risen since last term, mostly from absences. Pick a party to see which signs drive its score.',
+      figures: [
+        { value: '1.8', label: 'Average risk score across all 349 members, on a 0 to 10 scale' },
+        { value: '12', label: 'Members with a high score, 6 or above' },
+        { value: '+0.9', label: 'Largest rise in a party’s average since last term' },
+        { value: '45', label: 'Rules behind the score, each explained' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Scores are low overall; absences drove the two parties that rose',
+      chartNote: 'Average risk score per party, 0 to 10. Thick bar this term, thin bar last term. Sample figures.',
+      kind: 'bars',
+      series: { a: 'This term', b: 'Last term' },
+      drill: true, drillWhat: 'the signs', drillTitle: 'members with the highest scores, and why', drillLink: 'Read how each of the 45 rules works', openIndex: 2,
+      rows: [
+        { label: 'Social Democrats (S)', value: 1.6, display: '1.6', cmp: 1.5, cmpDisplay: 'was 1.5', more: '2 members score 6 or above.', items: [m(1, 'S', 'Absent from 31 % of votes')] },
+        { label: 'Moderates (M)', value: 1.4, display: '1.4', cmp: 1.6, cmpDisplay: 'was 1.6', more: '1 member scores 6 or above.', items: [m(2, 'M', 'Late financial interest filing')] },
+        { label: 'Sweden Democrats (SD)', value: 2.7, display: '2.7', cmp: 1.8, cmpDisplay: 'was 1.8', more: '4 members score 6 or above; absences explain most of the rise.', items: [m(3, 'SD', 'Absent from 44 % of votes; 2 late filings'), m(4, 'SD', 'Absent from 38 % of votes'), m(5, 'SD', 'Left party group, now independent'), m(6, 'SD', 'Absent from 29 % of votes')] },
+        { label: 'Centre Party (C)', value: 1.9, display: '1.9', cmp: 1.7, cmpDisplay: 'was 1.7', more: '1 member scores 6 or above.', items: [m(7, 'C', '12 votes against the party')] },
+        { label: 'Left Party (V)', value: 1.5, display: '1.5', cmp: 1.4, cmpDisplay: 'was 1.4', more: 'No member scores 6 or above.', items: [m(8, 'V', 'Highest in party: 3.9, absences')] },
+        { label: 'Christian Democrats (KD)', value: 2.2, display: '2.2', cmp: 1.4, cmpDisplay: 'was 1.4', more: '2 members score 6 or above.', items: [m(9, 'KD', 'Absent from 35 % of votes')] },
+        { label: 'Liberals (L)', value: 2.0, display: '2.0', cmp: 1.9, cmpDisplay: 'was 1.9', more: '1 member scores 6 or above.', items: [m(10, 'L', '9 votes against the party')] },
+        { label: 'Green Party (MP)', value: 1.3, display: '1.3', cmp: 1.2, cmpDisplay: 'was 1.2', more: '1 member scores 6 or above.', items: [m(11, 'MP', 'Absent from 27 % of votes')] }
+      ],
+      moreCharts: [
+        { title: 'Every member against every rule', shows: 'A grid of 349 members and 45 rules, marked where a rule fires.' },
+        { title: 'How are scores spread?', shows: 'How many members fall in each score band.' },
+        { title: 'Which scores stand far out?', shows: 'Members in the top tenth and top hundredth of scores.' },
+        { title: 'How have scores moved since 2020?', shows: 'Average score per party, year by year.' }
+      ],
+      related: ['Politician', 'Attendance', 'Anomaly detection']
+    } };
+  }
+}
+</script>
+</body>
+</html>

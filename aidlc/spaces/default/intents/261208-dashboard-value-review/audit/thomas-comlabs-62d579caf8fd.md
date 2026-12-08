@@ -1174,3 +1174,1368 @@
 **Stage**: scope-definition
 
 ---
+
+## Workflow Parked
+**Timestamp**: 2026-12-08T11:14:49Z
+**Event**: WORKFLOW_PARKED
+**Stage**: rough-mockups
+**Person Reply**: THADEUS: the person asked for a fresh session. At your next safe point, run `aidlc engine orchestrate park --person-asked` and end your turn.
+**Message Id**: e9353755
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T11:14:56Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a167d0b5bf5024fc7
+**Message**: /aidlc --resume
+
+---
+
+## Session End
+**Timestamp**: 2026-12-08T11:15:11Z
+**Event**: SESSION_ENDED
+**Reason**: clear
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+
+---
+
+## Session Start
+**Timestamp**: 2026-12-08T11:15:11Z
+**Event**: SESSION_STARTED
+**Source**: clear
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:15:25Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: typed
+**Reply**: command
+**Message Id**: d86dbae8
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/scope-definition/scope-definition-questions.md","entries":{"Q1":"701b3f793b25aae1","Q2":"87323b205cb0872c","Q3":"f148e5807ff2efda","Q4":"eea371de0220add9","Q5":"cc5c9c25ea2b7790"}}
+
+---
+
+## Workflow Unparked
+**Timestamp**: 2026-12-08T11:15:32Z
+**Event**: WORKFLOW_UNPARKED
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:17:15Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T11:17:18Z
+**Event**: DECISION_RECORDED
+**Stage**: rough-mockups
+**Decision**: Q1, Q2, Q3, Q4
+**Options**: Q1: A,B,C,D; Q2: A,B,C,D; Q3: A,B,C,D; Q4: A,B,C,D
+**Question Id**: 041eadde
+**Question Type**: stage-question
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:3d4489328d2f8de59092ebd71ab8fbb13bdfe741b771e2846cc16a91489e4ffc
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:17:57Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["All 14 dashboards now","New canvas","Decide per dashboard","Panel under the chart"]
+**Message Id**: 288e9fed
+**Open Questions**: 041eadde
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:17:57Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Design] What should the mockups in this stage cover? Each dashboard is reviewed one at a time later, so these mockups set the shared look the reviews start from.
+**Reply**: All 14 dashboards now
+**Options**: ["Pattern on Parties + Attendance","All 14 dashboards now","Generic pattern only","Attendance only"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:17:57Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Design] Where should the mockups go?
+**Reply**: New canvas
+**Options**: ["New row on Direction A canvas","New canvas","Replace old A-Dashboard","No preference"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:17:57Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Design] How should trends over time and comparisons be shown? The checklist asks for trends (this term vs last) or comparisons (party vs party).
+**Reply**: Decide per dashboard
+**Options**: ["Controls on main chart","Separate 'Over time' section","Small multiples","Decide per dashboard"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:17:57Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Design] What happens when a subscriber picks a bar or point in a chart (drill-down)?
+**Reply**: Panel under the chart
+**Options**: ["Panel under the chart","Go to another page","Data table under each chart","No preference"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T11:18:01Z
+**Event**: QUESTION_ANSWERED
+**Stage**: rough-mockups
+**Details**: Q1: All 14 dashboards now; Q2: New canvas; Q3: Decide per dashboard; Q4: Panel under the chart
+**Person Reply**: All 14 dashboards now\nNew canvas\nDecide per dashboard\nPanel under the chart
+**Message Id**: 288e9fed
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:07Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:08Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:11Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T11:18:16Z
+**Event**: DECISION_RECORDED
+**Stage**: rough-mockups
+**Decision**: Q5, Q6, Q7
+**Options**: Q5: A,B,C,D; Q6: A,B,C,D; Q7: A,B,C,D
+**Question Id**: 27b673b9
+**Question Type**: stage-question
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:85477aae66c31bec622e3596ac695a74f8781ce9b817448ed0cf9070fe2dbd49
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:18:36Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["Desktop + one phone + states","No preference","No preference"]
+**Message Id**: 61ecac0a
+**Open Questions**: 041eadde, 27b673b9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:18:37Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Design] Which screen sizes and states should be drawn for the 14 dashboards?
+**Reply**: Desktop + one phone + states
+**Options**: ["Desktop + one phone + states","Desktop only","Desktop and phone, all states","As first, plus locked state"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:18:37Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Product] How should the plain-language summary at the top of a subscriber dashboard look?
+**Reply**: No preference
+**Options**: ["Ruled box under the name","Headline + bullets","Side panel","No preference"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:18:37Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Product] How should the key figures a journalist can quote be shown?
+**Reply**: No preference
+**Options**: ["Figure row + data date","Sentences + copy button","Figure row + how to cite","No preference"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T11:18:43Z
+**Event**: QUESTION_ANSWERED
+**Stage**: rough-mockups
+**Details**: Q5: Desktop + one phone + states; Q6: No preference; Q7: No preference
+**Person Reply**: Desktop + one phone + states\nNo preference\nNo preference
+**Message Id**: 61ecac0a
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:50Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:51Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:18:53Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Context**: ideation > rough-mockups > rough-mockups-questions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:20:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:21:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Main.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Main.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:22:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Dashboard.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Dashboard.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:22:39Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Attendance.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Attendance.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:22:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/CloseVotes.dc.html
+**Context**: ideation > rough-mockups > canvas > project > CloseVotes.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:23:12Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/GovernmentAlignment.dc.html
+**Context**: ideation > rough-mockups > canvas > project > GovernmentAlignment.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:23:28Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/CommitteeWorkload.dc.html
+**Context**: ideation > rough-mockups > canvas > project > CommitteeWorkload.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:23:54Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Parties.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Parties.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:24:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Coalitions.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Coalitions.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:24:42Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Committees.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Committees.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:25:05Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Ministers.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Ministers.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:25:29Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Politician.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Politician.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:25:50Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/ElectionCycle.dc.html
+**Context**: ideation > rough-mockups > canvas > project > ElectionCycle.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:26:13Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/PreElection.dc.html
+**Context**: ideation > rough-mockups > canvas > project > PreElection.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:26:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/SeasonalPatterns.dc.html
+**Context**: ideation > rough-mockups > canvas > project > SeasonalPatterns.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:26:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/AnomalyDetection.dc.html
+**Context**: ideation > rough-mockups > canvas > project > AnomalyDetection.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:27:27Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Risk.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Risk.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:27:44Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/PartiesPhone.dc.html
+**Context**: ideation > rough-mockups > canvas > project > PartiesPhone.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:28:15Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/ChartStates.dc.html
+**Context**: ideation > rough-mockups > canvas > project > ChartStates.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:28:48Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:29:43Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:30:04Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Context**: ideation > rough-mockups > user-flow.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:30:16Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/memory.md
+**Context**: ideation > rough-mockups > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:30:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/memory.md
+**Context**: ideation > rough-mockups > memory.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:30:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: bc59119b
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:30:24Z
+**Event**: SENSOR_PASSED
+**Fire id**: bc59119b
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Duration ms**: 198
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:30:24Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0e4bcf4c
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0e4bcf4c
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Duration ms**: 201
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: d761f827
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: d761f827
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Duration ms**: 223
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: SENSOR_FIRED
+**Fire id**: 41a9bbf4
+**Sensor ID**: upstream-coverage
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: SENSOR_PASSED
+**Fire id**: 41a9bbf4
+**Sensor ID**: upstream-coverage
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Duration ms**: 201
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-08T11:30:25Z
+**Event**: REVIEW_REQUESTED
+**Stage**: rough-mockups
+**Reviewer**: aidlc-product-lead-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:54bbf6b87e066e67bde63624618661f8d890351c1241aed5cd51a7b392d0df56
+**Request Id**: review:c14edbe895d7c33869bc8998e9343490
+**Review File**: .aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.c14edbe895d7c33869bc8998e9343490.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-08T11:30:41Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-product-lead-agent
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:30:54Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: typed
+**Message Id**: 76bcf438
+**Open Questions**: 041eadde, 27b673b9
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T11:31:00Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad42a30c91cdba07a
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:31:10Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.c14edbe895d7c33869bc8998e9343490.review.md
+**Context**: .aidlc-engine > reviews > rough-mockups > stage > 3f20a10d49d121e6 > 1.c14edbe895d7c33869bc8998e9343490.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T11:31:16Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-product-lead-agent
+**Agent ID**: a51a5b4557d51095d
+**Review File Digest**: .aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.c14edbe895d7c33869bc8998e9343490.review.md=d308927828c3c5736db0a0042bbb69e00b74ea7690a4be0ae921dc5467450939
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-08T11:31:18Z
+**Event**: HOST_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-08T11:31:19Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: rough-mockups
+**State Validity**: valid
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-08T11:31:25Z
+**Event**: REVIEW_COMPLETED
+**Stage**: rough-mockups
+**Reviewer**: aidlc-product-lead-agent
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:54bbf6b87e066e67bde63624618661f8d890351c1241aed5cd51a7b392d0df56
+**Artifact Fingerprint**: sha256:54bbf6b87e066e67bde63624618661f8d890351c1241aed5cd51a7b392d0df56
+**Request Id**: review:c14edbe895d7c33869bc8998e9343490
+**Review Record**: .aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json
+**Review Record Digest**: sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T11:31:53Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ac96bb3124313c652
+**Message**: <analysis>\nThe session resumed the AI-DLC workflow for intent 261208-dashboard-value-review (scope ui-redesign, US-0106). It started parked: I unparked it, loaded the rules, and received the run-stage
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:32:16Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:32:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:32:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:32:34Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:32:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MemberProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MemberProfile.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:33:22Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MinisterProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MinisterProfile.dc.html
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:33:35Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:33:36Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:33:47Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:33:48Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:33:49Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:33:49Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:33:51Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:33:51Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:33:57Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:33:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Context**: ideation > rough-mockups > user-flow.md
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T11:34:09Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: rough-mockups
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md, aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Recorded**: sha256:54bbf6b87e066e67bde63624618661f8d890351c1241aed5cd51a7b392d0df56
+**Current**: sha256:78dc967afa6744e966edbdad47b2764af97c99b57cff9584bced979fa175a424
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md, aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md changed after the Rough Mockups review; carrying on.
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:34:09Z
+**Event**: SENSOR_FIRED
+**Fire id**: 260df08e
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:34:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 260df08e
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Duration ms**: 190
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:34:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6811c221
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:34:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6811c221
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Duration ms**: 197
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:34:10Z
+**Event**: SENSOR_FIRED
+**Fire id**: 6d982474
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:34:10Z
+**Event**: SENSOR_PASSED
+**Fire id**: 6d982474
+**Sensor ID**: required-sections
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md
+**Duration ms**: 190
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:34:11Z
+**Event**: SENSOR_FIRED
+**Fire id**: ef9561f3
+**Sensor ID**: upstream-coverage
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:34:11Z
+**Event**: SENSOR_PASSED
+**Fire id**: ef9561f3
+**Sensor ID**: upstream-coverage
+**Stage slug**: rough-mockups
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Duration ms**: 212
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-08T11:34:11Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: rough-mockups
+**Next Stage**: approval-handoff
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md=passed; upstream-coverage@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md=passed
+**Open Decisions**: 0
+**Question Id**: 3d48e8be
+**Question Type**: gate
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:733e0d475187ed13d403b79972738323a2af3e74590d61e57cb8247eebefcab6
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:35:56Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["one idea is to make some of the dashboards partially free. like minister and member profiles. we can give non paying members basic data about them, but all stats and voting records are behind the paywall."]
+**Message Id**: f10bd260
+**Open Questions**: 041eadde, 27b673b9, 3d48e8be
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:35:57Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: Rough Mockups complete: all 14 dashboards plus the MP and minister profiles are on the canvas. How would you like to proceed?
+**Reply**: one idea is to make some of the dashboards partially free. like minister and member profiles. we can give non paying members basic data about them, but all stats and voting records are behind the paywall.
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T11:36:05Z
+**Event**: DECISION_RECORDED
+**Stage**: rough-mockups
+**Decision**: Partly free profiles: draw a free basic view of the MP and minister profiles now (stats and voting records behind the paywall), or keep it as an idea for later?
+**Options**: Draw it now,Keep as an idea for later
+**Question Id**: 3842dc89
+**Question Type**: stage-question
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:a4647ebc0c0a08d1cbab97a9f4d934403a877db53a30d62c74a02174160430d5
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:36:14Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["Draw it now"]
+**Message Id**: 81e90515
+**Open Questions**: 041eadde, 27b673b9, 3d48e8be, 3842dc89
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:36:14Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: Partly free MP and minister profiles: free visitors see the basics (name, party, constituency or ministry, role, committees, time in office) and the stats and voting records are behind the paywall. This widens the scope, which left 'what is free' out of this round. What should I do?
+**Reply**: Draw it now
+**Options**: ["Draw it now","Keep as an idea for later"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T11:36:18Z
+**Event**: QUESTION_ANSWERED
+**Stage**: rough-mockups
+**Details**: Draw it now
+**Person Reply**: I want to add minister and member of parlament profiles as well.\none idea is to make some of the dashboards partially free. like minister and member profiles. we can give non paying members basic data about them, but all stats and voting records are behind the paywall.\nDraw it now
+**Message Id**: 81e90515
+**Message Ids**: 76bcf438,f10bd260,81e90515
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:35Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:41Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:47Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:49Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:51Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:36:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/Profile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > Profile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MemberProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MemberProfile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MemberProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MemberProfile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:04Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MemberProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MemberProfile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:06Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MinisterProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MinisterProfile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MinisterProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MinisterProfile.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:10Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MinisterProfile.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MinisterProfile.dc.html
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:37:19Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MemberProfileFree.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MemberProfileFree.dc.html
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:27Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/canvas.json
+**Context**: ideation > rough-mockups > canvas > project > canvas.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:37:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/canvas/project/MinisterProfileFree.dc.html
+**Context**: ideation > rough-mockups > canvas > project > MinisterProfileFree.dc.html
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:37:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: none
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:37:56Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:38:03Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: none
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:38:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:38:06Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: none
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:38:07Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md
+**Context**: ideation > rough-mockups > wireframes.md
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T11:38:09Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: none
+**Grant**: none
+**Actor**: main
+**Stage**: rough-mockups
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:38:10Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Context**: ideation > rough-mockups > user-flow.md
+
+---
+
+## Change Request: partly free member and minister profiles
+**Timestamp**: 2026-12-08T11:38:16Z
+**User request**: "one idea is to make some of the dashboards partially free. like minister and member profiles. we can give non paying members basic data about them, but all stats and voting records are behind the paywall." then chose "Draw it now"
+**Current state**: Rough Mockups gate open; scope document left which dashboards are free out of this round
+**Impact assessment**: widens scope for the new member and minister profiles only; the 14 dashboards keep their free or subscriber status
+**User confirmation**: Draw it now
+**Action taken**: free-view boards added to the design canvas; wireframes.md and user-flow.md updated
+**Artifacts affected**: wireframes.md, user-flow.md, canvas Profile, MemberProfile, MinisterProfile, MemberProfileFree, MinisterProfileFree
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:38:41Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 38acdd04
+**Open Questions**: 041eadde, 27b673b9, 3d48e8be, 3842dc89
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:38:41Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: Rough Mockups: all 14 dashboards, plus the MP and minister profiles in subscriber and free views. How would you like to proceed?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T11:38:46Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: rough-mockups
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md, aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md
+**Recorded**: sha256:54bbf6b87e066e67bde63624618661f8d890351c1241aed5cd51a7b392d0df56
+**Current**: sha256:43d087079c5d94d6153e03b86e32160df9a5aa229824f91e5fc53d2284e42e3f
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md, aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/user-flow.md changed after the Rough Mockups review; carrying on.
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-08T11:38:46Z
+**Event**: GATE_APPROVED
+**Stage**: rough-mockups
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 38acdd04
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-01","fingerprint":"sha256:96f511105fbc156a1ddc4ed10e312a3320f7e9002f246427e53d86491e11d2cc","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-02","fingerprint":"sha256:a26cab244d596764563a06a00174ba6005bce936b689babb3eac282f54f71500","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-03","fingerprint":"sha256:f6f239646b91a3b4f8838c7295b53d2b4dc5b4565f93664dc02758dcb9659821","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-04","fingerprint":"sha256:30a965c6f64f7053b5d4444365ed37ff492a9d99b7b3f30e3a75d6f7943760a1","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-05","fingerprint":"sha256:2368db68af7a5bdb4a65c2d896ee333e8968064ce5ea3a9327b309a8267b9570","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/wireframes.md","id":"R-06","fingerprint":"sha256:43e8d455d8410a7526d6804a6dfa785fc42261802cd222ff74cb330d48ed07ce","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/rough-mockups/stage/3f20a10d49d121e6/1.json","digest":"sha256:4f5def709241bb9dc1165f6066bcde229c679c1db0c3284dde029d5509cf4c28"}}]}
+**Brief Digest**: sha256:5c94c659b016f83679ed709192c9f10f03b04a10188fff74aa76633007ecd65f
+**Git Name**: github-actions[bot]
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-08T11:38:46Z
+**Event**: STAGE_COMPLETED
+**Stage**: rough-mockups
+**Validation Basis**: {"graphContract":"sha256:5fba28f1cd240c14897220333a49791025975ed0959b36140f54f85ea567bf03","inputs":[{"artifact":"intent-backlog","contentHash":"sha256:d606ef6dad56395dbe5fd1fad0faef5243c62a7dfbc2302ca5f4d16ca80bea9e","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:a5c4e227d2a80f67cd34d3882f5bd91cdc465e05ca76be0959aea007037fb7b8"},{"artifact":"intent-statement","contentHash":"sha256:405e5a22f87c6c84b717155d4a772648b664b0eace5f91e7bd05ceffd4aad4bd","instanceCount":1,"presentCount":1,"producer":"intent-capture","required":true,"structureHash":"sha256:af47403c1afe84c49485ac7ac90c0586388be318d470b68cfff0036ed79c058b"},{"artifact":"scope-document","contentHash":"sha256:255faf54b0c152c50b90980a725502ea52fe393ad07108bb18f2ead30617fe29","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:6f31111edbb29f902ee7dbbb65ae8137dbee33c451e88bd8046b49dfd2f94542"}],"outputs":[{"artifact":"rough-mockups-questions","contentHash":"sha256:6e410279d0b65f97c3cd6dc014a30c83e4fa6306d3e034bf3a53b02f93856824","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":true,"structureHash":"sha256:c24581123e8eeded59976964342e8d0eb489a0bae9b75d6e70e30586b0ca6ea8"},{"artifact":"user-flow","contentHash":"sha256:b00a5eed4c33a98cf3cda92d1ce292028fdd1f26bb0ae76b6ff2a66882fc4b33","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":true,"structureHash":"sha256:036f326a38815c05a5d105d3e2179e6a976c0b09e6fd4a23488f8c4b62e2efa8"},{"artifact":"wireframes","contentHash":"sha256:2b0fa73a618ff2b2ed7945c7b037073411f268458090284be418d78cdec038b6","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":true,"structureHash":"sha256:076a7b68a13e26802554ffd2f18eb69c5d5d93637572a875fc2c4cdff393879d"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Rough Mockups approved by gate
+**Tokens In**: 248
+**Tokens Out**: 113716
+**Cache Read**: 31231404
+**Cache Write**: 420720
+**Cost USD**: 11.40
+**By Model**: opus-5-5=11.15; sonnet-5-5=0.25
+**By Agent**: main=11.15; aidlc-product-lead-agent=0.25
+**Tokens By Model**: opus-5-5=240/109.8k/31M/343.6k; sonnet-5-5=8/3.9k/204.2k/77.1k
+**Tokens By Agent**: main=240/109.8k/31M/343.6k; aidlc-product-lead-agent=8/3.9k/204.2k/77.1k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-08T11:38:46Z
+**Event**: STAGE_STARTED
+**Stage**: approval-handoff
+**Agent**: aidlc-delivery-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---

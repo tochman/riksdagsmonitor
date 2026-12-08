@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Minister profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Profile" p="{{p}}" locked="{{locked}}" hint-size="100%,2100px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locked":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { p: {
+      name: 'Minister 3', initials: 'M3', parent: 'Ministers', path: 'ministers/minister-3', role: 'Minister for Justice, Ministry of Justice',
+      facts: [{ k: 'Party', v: 'Moderates (M)' }, { k: 'Minister since', v: 'October 2022' }, { k: 'Member of the Riksdag', v: '2010 to 2022' }],
+      summary: 'Leads the ministry that has sent more bills than any other this term, most of them on crime and sentencing. Answers most written questions on time, and has faced more interpellations from the opposition than any other minister.',
+      figures: [
+        { value: '74', label: 'Bills sent to the Riksdag from this ministry this term' },
+        { value: '91 %', label: 'Written questions answered within the deadline' },
+        { value: '63', label: 'Interpellations answered, the most of any minister' },
+        { value: '97 %', label: 'Bills the Riksdag passed as proposed' }
+      ],
+      asOf: '7 December 2026',
+      barsTitle: 'Most bills this term were on crime and sentencing',
+      barsNote: 'Bills sent to the Riksdag this term from the Ministry of Justice, by subject. Sample figures.',
+      bars: [
+        { label: 'Crime and sentencing', value: 31, display: '31' },
+        { label: 'Police', value: 14, display: '14' },
+        { label: 'Courts', value: 11, display: '11' },
+        { label: 'Prisons', value: 8, display: '8' },
+        { label: 'Surveillance', value: 6, display: '6' },
+        { label: 'Other', value: 4, display: '4' }
+      ],
+      rolesTitle: 'Offices held',
+      roles: [
+        { what: 'Minister for Justice', when: 'Since October 2022' },
+        { what: 'Committee on Justice, chair', when: '2019 to 2022, as a member of the Riksdag' },
+        { what: 'Committee on Justice, member', when: '2014 to 2019' },
+        { what: 'Member of the Riksdag', when: '2010 to 2022' }
+      ],
+      tabs: [
+        { label: 'Bills', items: [
+          { title: 'Bill 2026/27:41: tougher gun laws', meta: '3 December 2026, with the Committee on Justice' },
+          { title: 'Bill 2026/27:38: youth prisons', meta: '26 November 2026, passed as proposed' },
+          { title: 'Bill 2026/27:33: data retention', meta: '19 November 2026, passed with changes' },
+          { title: 'Bill 2026/27:29: police at borders', meta: '12 November 2026, passed as proposed' }
+        ] },
+        { label: 'Answers to questions', items: [
+          { title: 'Answer to question 2026/27:131 on victim support', meta: '2 December 2026, on time' },
+          { title: 'Answer to question 2026/27:102 on court waiting times', meta: '25 November 2026, 3 days late' }
+        ] },
+        { label: 'Interpellations', items: [
+          { title: 'Interpellation 2026/27:58 on gang violence in Malmö', meta: 'Debated 1 December 2026' },
+          { title: 'Interpellation 2026/27:44 on prison overcrowding', meta: 'Debated 17 November 2026' }
+        ] }
+      ],
+      related: ['Ministers', 'Committees', 'Government alignment'],
+      lockedList: ['Key figures for this term: bills, questions answered on time, interpellations and bills passed', 'Bills from the ministry, subject by subject', 'Latest bills, answers to questions and interpellations, with outcomes', 'Voting record from their years as a member of the Riksdag'],
+      locked: false
+    }, locked: !!(this.props.locked ?? false) };
+  }
+}
+</script>
+</body>
+</html>

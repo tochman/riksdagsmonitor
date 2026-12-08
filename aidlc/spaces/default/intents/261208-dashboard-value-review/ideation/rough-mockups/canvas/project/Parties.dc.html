@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parties dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const m = (n, p, detail) => ({ name: 'Member ' + n + ' (' + p + ')', detail });
+    return { d: {
+      name: 'Parties', slug: 'parties', access: 'Subscribers', free: false,
+      lede: 'How each party has voted, proposed and won votes, this term and the last.',
+      summary: 'The four government-side parties won almost every vote this term, as they did not last term. The Centre Party has moved furthest: it now sides with the government more often than with the opposition. Pick a party to see which of its members broke ranks.',
+      figures: [
+        { value: '96 %', label: 'Votes this term won by the government side' },
+        { value: '3,412', label: 'Votes recorded this term so far' },
+        { value: '+11 pts', label: 'Centre Party’s rise in votes with the government, since last term' },
+        { value: '27', label: 'Members who voted against their own party at least once' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'The government side wins nearly every vote; the Centre Party has moved towards it',
+      chartNote: 'Share of votes each party was on the winning side. Thick bar this term, thin bar last term. Sample figures.',
+      kind: 'bars',
+      trend: { label: 'Period', options: ['This term', 'Last term', 'Since 2010'], picked: 0 },
+      series: { a: 'This term (2022–2026)', b: 'Last term (2018–2022)' },
+      drill: true, drillWhat: 'the members', drillTitle: 'members who voted against the party line', drillLink: 'Open these members in the politician dashboard', openIndex: 3,
+      rows: [
+        { label: 'Moderates (M)', value: 97, display: '97 %', cmp: 41, cmpDisplay: 'was 41 %', more: '2 members, 3 votes this term.', items: [m(1, 'M', '2 votes against the party, both on housing'), m(2, 'M', '1 vote against the party, on defence')] },
+        { label: 'Christian Democrats (KD)', value: 96, display: '96 %', cmp: 40, cmpDisplay: 'was 40 %', more: '1 member, 1 vote this term.', items: [m(3, 'KD', '1 vote against the party, on schools')] },
+        { label: 'Liberals (L)', value: 95, display: '95 %', cmp: 62, cmpDisplay: 'was 62 %', more: '4 members, 9 votes this term.', items: [m(4, 'L', '4 votes against the party, on migration'), m(5, 'L', '3 votes against the party, on migration'), m(6, 'L', '1 vote against the party, on energy'), m(7, 'L', '1 vote against the party, on justice')] },
+        { label: 'Centre Party (C)', value: 63, display: '63 %', cmp: 52, cmpDisplay: 'was 52 %', more: '5 members, 12 votes this term.', items: [m(8, 'C', '5 votes against the party, on the budget'), m(9, 'C', '3 votes against the party, on farming'), m(10, 'C', '2 votes against the party, on energy'), m(11, 'C', '1 vote against the party, on transport'), m(12, 'C', '1 vote against the party, on justice')] },
+        { label: 'Sweden Democrats (SD)', value: 88, display: '88 %', cmp: 38, cmpDisplay: 'was 38 %', more: '3 members, 4 votes this term.', items: [m(13, 'SD', '2 votes against the party, on EU matters'), m(14, 'SD', '1 vote against the party, on culture'), m(15, 'SD', '1 vote against the party, on aid')] },
+        { label: 'Social Democrats (S)', value: 44, display: '44 %', cmp: 93, cmpDisplay: 'was 93 %', more: '6 members, 8 votes this term.', items: [m(16, 'S', '2 votes against the party, on defence'), m(17, 'S', '2 votes against the party, on justice')] },
+        { label: 'Green Party (MP)', value: 30, display: '30 %', cmp: 88, cmpDisplay: 'was 88 %', more: '2 members, 2 votes this term.', items: [m(18, 'MP', '1 vote against the party, on energy')] },
+        { label: 'Left Party (V)', value: 22, display: '22 %', cmp: 47, cmpDisplay: 'was 47 %', more: '4 members, 5 votes this term.', items: [m(19, 'V', '2 votes against the party, on the budget')] }
+      ],
+      moreCharts: [
+        { title: 'How has each party done since 1990?', shows: 'Winning-side share per party, one line per party, term by term.' },
+        { title: 'Which parties vote alike?', shows: 'How often each pair of parties voted the same way this term.' },
+        { title: 'Who is gaining ground?', shows: 'Change in each party’s winning-side share over the last four sessions.' }
+      ],
+      related: ['Coalitions', 'Government alignment', 'Politician']
+    } };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seasonal patterns dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const w = (label, n) => ({ name: label, detail: n + ' votes' });
+    return { d: {
+      name: 'Seasonal patterns', slug: 'seasonal-patterns', access: 'Subscribers', free: false,
+      lede: 'When in the year the Riksdag votes, debates and decides most.',
+      summary: 'The Riksdag does most of its voting in two bursts: June, before the summer break, and December, around the budget. July and August are almost silent. This year followed the usual pattern, with a busier June than most. Pick a quarter to see its busiest weeks.',
+      figures: [
+        { value: '38 %', label: 'Share of a year’s votes cast in April to June' },
+        { value: '3 weeks', label: 'Mid-June stretch with a fifth of the year’s votes' },
+        { value: '+14 %', label: 'Votes in April to June 2026 above the usual level' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Votes cluster in June and December; summer is almost silent',
+      chartNote: 'Average votes per quarter, 2002 to 2025 (wide bar), and 2026 so far (narrow bar). Sample figures.',
+      kind: 'columns',
+      series: { a: 'Average, 2002–2025', b: '2026' },
+      drill: true, drillWhat: 'the weeks', drillTitle: 'busiest weeks', drillLink: 'Open every vote from this quarter', openIndex: 1,
+      rows: [
+        { label: 'Jan–Mar', value: 210, display: '210', cmp: 198, cmpDisplay: '198 in 2026', more: 'The busiest weeks, 2026.', items: [w('Week 12', 41)] },
+        { label: 'Apr–Jun', value: 352, display: '352', cmp: 401, cmpDisplay: '401 in 2026', more: 'The busiest weeks of April to June 2026.', items: [w('Week 24 (8–12 June)', 96), w('Week 25 (15–19 June)', 88), w('Week 23 (1–5 June)', 61), w('Week 17 (20–24 April)', 30)] },
+        { label: 'Jul–Sep', value: 61, display: '61', cmp: 55, cmpDisplay: '55 in 2026', more: 'The busiest weeks, 2026.', items: [w('Week 39', 22)] },
+        { label: 'Oct–Dec', value: 302, display: '302', cmp: 288, cmpDisplay: '288 in 2026 so far', more: 'The busiest weeks, 2026.', items: [w('Week 47', 71)] }
+      ],
+      moreCharts: [
+        { title: 'Every quarter since 2002', shows: 'A grid of years and quarters, darker where votes ran higher.' },
+        { title: 'Which quarters broke the pattern?', shows: 'Quarters far above or below their usual level.' },
+        { title: 'How does each quarter change from the last?', shows: 'The rise or fall between quarters, year by year.' }
+      ],
+      related: ['Election cycle', 'Anomaly detection', 'Committee workload']
+    } };
+  }
+}
+</script>
+</body>
+</html>

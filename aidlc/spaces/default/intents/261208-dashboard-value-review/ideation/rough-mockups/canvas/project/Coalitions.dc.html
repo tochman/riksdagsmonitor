@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coalitions dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = (n, topic, date, split) => ({ name: 'Vote ' + n + ': ' + topic, detail: date + ', ' + split });
+    return { d: {
+      name: 'Coalitions', slug: 'coalitions', access: 'Subscribers', free: false,
+      lede: 'Which parties vote together, and how that has changed since the last term.',
+      summary: 'The government parties and the Sweden Democrats vote together on almost everything. The Social Democrats and the Centre Party agree more often than last term, which matters for who could govern after September 2026. Pick a pair to see the votes where they split.',
+      figures: [
+        { value: '94 %', label: 'Votes where M and SD voted the same way this term' },
+        { value: '61 %', label: 'Votes where S and C voted the same way, up from 48 %' },
+        { value: '2', label: 'Stable voting blocs this term' },
+        { value: '18', label: 'Votes where a government party split from the others' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'The government side holds together; S and C have moved closer',
+      chartNote: 'Share of votes where both parties voted the same way. Thick bar this term, thin bar last term. Sample figures.',
+      kind: 'bars',
+      series: { a: 'This term', b: 'Last term' },
+      drill: true, drillWhat: 'the votes', drillTitle: 'votes where they split', drillLink: 'Open all split votes for this pair', openIndex: 2,
+      rows: [
+        { label: 'M and KD', value: 99, display: '99 %', cmp: 97, cmpDisplay: 'was 97 %', more: '4 split votes this term.', items: [v(1, 'housing', '12 March 2025', 'M yes, KD no')] },
+        { label: 'M and SD', value: 94, display: '94 %', cmp: 81, cmpDisplay: 'was 81 %', more: '21 split votes this term.', items: [v(2, 'EU budget', '3 June 2025', 'M yes, SD no')] },
+        { label: 'S and C', value: 61, display: '61 %', cmp: 48, cmpDisplay: 'was 48 %', more: '14 of 36 split votes shown; most were on taxes.', items: [v(3, 'income tax', '20 November 2025', 'S no, C yes'), v(4, 'farming support', '9 October 2025', 'S no, C yes'), v(5, 'energy', '17 September 2025', 'S yes, C no'), v(6, 'rents', '28 May 2025', 'S no, C yes')] },
+        { label: 'S and V', value: 78, display: '78 %', cmp: 74, cmpDisplay: 'was 74 %', more: '29 split votes this term.', items: [v(7, 'defence', '2 April 2025', 'S yes, V no')] },
+        { label: 'S and MP', value: 83, display: '83 %', cmp: 90, cmpDisplay: 'was 90 %', more: '19 split votes this term.', items: [v(8, 'mining', '14 May 2025', 'S yes, MP no')] },
+        { label: 'C and L', value: 70, display: '70 %', cmp: 79, cmpDisplay: 'was 79 %', more: '33 split votes this term.', items: [v(9, 'migration', '6 February 2025', 'C no, L yes')] },
+        { label: 'L and SD', value: 89, display: '89 %', cmp: 52, cmpDisplay: 'was 52 %', more: '22 split votes this term.', items: [v(10, 'culture', '11 December 2024', 'L yes, SD no')] }
+      ],
+      moreCharts: [
+        { title: 'How do all parties line up?', shows: 'Every pair of parties in one grid, darker where they agree more.' },
+        { title: 'When did blocs break?', shows: 'The votes since 2020 where a bloc split, with what they were about.' },
+        { title: 'How have blocs shifted since 1990?', shows: 'Agreement between the main blocs, term by term.' }
+      ],
+      related: ['Parties', 'Government alignment', 'Pre-election']
+    } };
+  }
+}
+</script>
+</body>
+</html>

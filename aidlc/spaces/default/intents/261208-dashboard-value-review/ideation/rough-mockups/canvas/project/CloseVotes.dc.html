@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close votes dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { d: {
+      name: 'Close votes', slug: 'close-votes', access: 'Free', free: true,
+      lede: 'The votes this session that were decided by the smallest margins between yes and no.',
+      asOf: '7 December 2026',
+      finding: 'Eight votes this session were decided by five votes or fewer',
+      chartNote: 'Gap between yes and no votes, smallest first. Each bar is one vote; sample figures.',
+      kind: 'bars',
+      rows: [
+        { label: 'Vote 1 (Finance)', value: 1, display: '1 vote' },
+        { label: 'Vote 2 (Justice)', value: 2, display: '2 votes' },
+        { label: 'Vote 3 (Environment)', value: 2, display: '2 votes' },
+        { label: 'Vote 4 (Social insurance)', value: 3, display: '3 votes' },
+        { label: 'Vote 5 (Defence)', value: 4, display: '4 votes' },
+        { label: 'Vote 6 (Education)', value: 4, display: '4 votes' },
+        { label: 'Vote 7 (Transport)', value: 5, display: '5 votes' },
+        { label: 'Vote 8 (Housing)', value: 5, display: '5 votes' }
+      ],
+      moreCharts: [
+        { title: 'What was each close vote about?', shows: 'The title of each vote in plain words, with the date and a link to the Riksdag’s record.' }
+      ],
+      related: ['Attendance', 'Government alignment', 'Coalitions']
+    } };
+  }
+}
+</script>
+</body>
+</html>

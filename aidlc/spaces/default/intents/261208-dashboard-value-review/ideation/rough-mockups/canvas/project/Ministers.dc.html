@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ministers dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = (id, title, date) => ({ name: 'Bill ' + id + ': ' + title, detail: 'Sent to the Riksdag ' + date });
+    return { d: {
+      name: 'Ministers', slug: 'ministers', access: 'Subscribers', free: false,
+      lede: 'What each ministry has sent to the Riksdag, and the questions its ministers have answered.',
+      summary: 'The Ministry of Justice has sent more bills than any other ministry this term, ahead of Finance. Ministers answered nine in ten written questions on time. Pick a ministry to see its latest bills.',
+      figures: [
+        { value: '412', label: 'Government bills sent to the Riksdag this term' },
+        { value: '74', label: 'Bills from the Ministry of Justice, the most of any ministry' },
+        { value: '89 %', label: 'Written questions answered within the deadline' },
+        { value: '24', label: 'Ministers in the government' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Justice sends the most bills; Finance sends the largest ones',
+      chartNote: 'Government bills sent to the Riksdag this term, per ministry. Thick bar this term, thin bar last term. Sample figures.',
+      kind: 'bars',
+      series: { a: 'This term', b: 'Last term' },
+      drill: true, drillWhat: 'the bills', drillTitle: 'latest bills', drillLink: 'Open every bill from this ministry', openIndex: 0,
+      rows: [
+        { label: 'Justice', value: 74, display: '74', cmp: 52, cmpDisplay: 'was 52', more: 'Showing the 3 most recent of 74 bills.', items: [p('2026/27:41', 'tougher gun laws', '3 December 2026'), p('2026/27:38', 'youth prisons', '26 November 2026'), p('2026/27:33', 'data retention', '19 November 2026')] },
+        { label: 'Finance', value: 61, display: '61', cmp: 58, cmpDisplay: 'was 58', more: 'Showing 1 of 61 bills.', items: [p('2026/27:1', 'budget bill', '22 September 2026')] },
+        { label: 'Health and Social Affairs', value: 48, display: '48', cmp: 51, cmpDisplay: 'was 51', more: 'Showing 1 of 48 bills.', items: [p('2026/27:30', 'sick leave rules', '12 November 2026')] },
+        { label: 'Climate and Enterprise', value: 39, display: '39', cmp: 44, cmpDisplay: 'was 44', more: 'Showing 1 of 39 bills.', items: [p('2026/27:27', 'nuclear power financing', '5 November 2026')] },
+        { label: 'Education and Research', value: 34, display: '34', cmp: 30, cmpDisplay: 'was 30', more: 'Showing 1 of 34 bills.', items: [p('2026/27:24', 'school choice', '29 October 2026')] },
+        { label: 'Infrastructure and Housing', value: 29, display: '29', cmp: 33, cmpDisplay: 'was 33', more: 'Showing 1 of 29 bills.', items: [p('2026/27:21', 'building permits', '22 October 2026')] },
+        { label: 'Defence', value: 22, display: '22', cmp: 14, cmpDisplay: 'was 14', more: 'Showing 1 of 22 bills.', items: [p('2026/27:18', 'total defence', '15 October 2026')] }
+      ],
+      moreCharts: [
+        { title: 'Which ministries face the most criticism?', shows: 'Each ministry’s share of motions against its bills, as a grid.' },
+        { title: 'Which ministers answer the most questions?', shows: 'The ten ministers with the most answered questions and interpellations.' },
+        { title: 'How productive is each ministry?', shows: 'Bills and answers per ministry, by year.' }
+      ],
+      related: ['Committees', 'Government alignment', 'Politician']
+    } };
+  }
+}
+</script>
+</body>
+</html>
