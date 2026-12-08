@@ -1,0 +1,27 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-accounts",
+  "version": 1,
+  "writes": [
+    { "path": "supabase/config.toml" },
+    { "path": "supabase/functions/deno.json" },
+    { "path": "supabase/migrations/20261204000001_accounts_signals.sql" },
+    { "path": "supabase/functions/_shared/http.ts" },
+    { "path": "supabase/functions/_shared/accounts/ports.ts" },
+    { "path": "supabase/functions/_shared/accounts/session-cookies.ts" },
+    { "path": "supabase/functions/_shared/accounts/handlers.ts" },
+    { "path": "supabase/functions/_shared/ops/signals.ts" },
+    { "path": "supabase/functions/auth-sign-in/index.ts" },
+    { "path": "supabase/functions/auth-callback/index.ts" },
+    { "path": "supabase/functions/auth-sign-out/index.ts" },
+    { "path": "supabase/functions/session/index.ts" },
+    { "path": "supabase/functions/ops-health/index.ts" },
+    { "path": "tests/supabase/migrations/accounts-signals.test.ts" },
+    { "path": "tests/supabase/shared/http.test.ts" },
+    { "path": "tests/supabase/accounts/session-cookies.test.ts" },
+    { "path": "tests/supabase/accounts/handlers.test.ts" },
+    { "path": "tests/supabase/ops/signals.test.ts" },
+    { "path": "vitest.config.js" },
+    { "path": "tsconfig.scripts.json" }
+  ]
+}

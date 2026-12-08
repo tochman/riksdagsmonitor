@@ -29,6 +29,10 @@ import {
 } from '../shared/index.js';
 
 import type { CSVRow, ChartTooltipContext, ChartLike } from '../shared/index.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { seasonalPatternsView } from '../dashboard-views/existing/seasonal-patterns.js';
+import { d3ValuesTable } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 // d3 and Chart.js are loaded as <script> globals (not bundled). d3's surface
 // is too broad to retype structurally without forcing @types/d3 into the
@@ -389,6 +393,18 @@ class SeasonalPatternsCharts {
     const width = Math.min(container.clientWidth, 1200) - margin.left - margin.right;
     const height = 600 - margin.top - margin.bottom;
 
+    // Every cell of the heat map as a "Show the values" table (U5, AC4.2.1).
+    d3ValuesTable(container, {
+      caption: this.translations.charts.heatmap.title,
+      columns: [
+        uiText('dashboardFramework.labels.year'),
+        uiText('dashboardFramework.labels.quarterHeading'),
+        uiText('dashboardFramework.labels.votesHeld'),
+      ],
+      rows: data.map((d: CSVRow) => [String(d['year'] ?? ''), String(d['quarter'] ?? ''), Number(d['total_ballots']) || 0]),
+      unit: 'count',
+    });
+
     const svg = d3.select(container).append('svg').attr('width', width + margin.left + margin.right).attr('height', height + margin.top + margin.bottom).attr('role', 'img').attr('aria-label', this.translations.charts.heatmap.title).append('g').attr('transform', `translate(${margin.left},${margin.top})`);
     const years = Array.from(new Set(data.map((d: CSVRow) => d['year']))).sort();
     const quarters = [1, 2, 3, 4];
@@ -600,10 +616,11 @@ class SeasonalPatternsDashboard {
 // EXPORTED INIT
 // ============================================================================
 
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
-  const dashboardContainer = document.getElementById('seasonal-patterns-dashboard');
-  if (dashboardContainer) {
-    const dashboard = new SeasonalPatternsDashboard();
-    await dashboard.initialize();
-  }
+  await mountWithCharts(seasonalPatternsView, async () => {
+    if (document.getElementById('seasonal-patterns-dashboard')) {
+      await new SeasonalPatternsDashboard().initialize();
+    }
+  });
 }

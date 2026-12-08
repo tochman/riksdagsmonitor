@@ -3,7 +3,7 @@ date: 2026-05-07
 subfolder: year-ahead
 slug: 2026-05-07-year-ahead
 source_folder: analysis/daily/2026-05-07/year-ahead
-generated_at: 2026-10-25T15:04:01.874Z
+generated_at: 2026-12-08T09:16:20.504Z
 language: en
 layout: article
 ---

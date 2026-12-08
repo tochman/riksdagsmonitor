@@ -49,6 +49,8 @@ function loadBootstrap(): string {
     const raw = readFileSync(path, 'utf-8');
     return minifyBootstrap(raw);
   } catch {
+    // Same behaviour as js/theme-init.js: saved choice, else the computer's
+    // colour-scheme setting (US1.11, FR4.1).
     return "(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());";
   }
 }

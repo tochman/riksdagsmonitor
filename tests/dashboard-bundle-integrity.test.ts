@@ -130,10 +130,30 @@ describe.skipIf(!hasDist)('Dashboard bundle integrity (post-build)', () => {
    * in `cia-entry.ts` was eliminated because the bootstrap file was not
    * listed in `package.json#sideEffects`. The fix adds the bootstrap to
    * the sideEffects list; this test guards the resulting bundle.
+   *
+   * U5 Step 17b (NFR2, AC1.7.1): the hub no longer loads Chart.js and D3
+   * before its first view. `cia-entry` imports neither; the legacy CIA charts
+   * live in the `hub-charts` chunk, loaded with `import()` when their section
+   * nears the viewport, and that chunk carries the bootstrap import and call
+   * the 2026-05-13 regression needed.
    */
   describe('CIA dashboard hub bundle (dashboard/index.html)', () => {
     const DIST_CIA_HUB = join(DIST, 'dashboard', 'index.html');
     const DIST_ASSETS_JS = join(DIST, 'assets', 'js');
+
+    /** The single `<prefix>-<hash>.js` chunk, read. */
+    function chunk(prefix: string): string {
+      const files = readdirSync(DIST_ASSETS_JS).filter((f) => new RegExp(`^${prefix}-[A-Za-z0-9_-]+\\.js$`).test(f));
+      expect(files, `exactly one ${prefix} bundle`).toHaveLength(1);
+      return readFileSync(join(DIST_ASSETS_JS, files[0]!), 'utf8');
+    }
+
+    /** The `hub-charts` chunk that `cia-entry` loads with `import()`. */
+    function hubChartsChunk(ciaEntry: string): string {
+      const lazy = ciaEntry.match(/import\(\s*["']\.\/(hub-charts-[A-Za-z0-9_-]+\.js)["']\s*\)/);
+      expect(lazy, 'cia-entry must load hub-charts-*.js with import()').not.toBeNull();
+      return readFileSync(join(DIST_ASSETS_JS, lazy![1]!), 'utf8');
+    }
 
     it('dashboard/index.html exists and ships a hashed cia-entry bundle', () => {
       if (!existsSync(DIST_CIA_HUB)) return;
@@ -141,24 +161,34 @@ describe.skipIf(!hasDist)('Dashboard bundle integrity (post-build)', () => {
       expect(html).toMatch(CIA_ENTRY_SCRIPT_RE);
     });
 
-    it('cia-entry-*.js statically bundles Chart.js (registerables + auto)', () => {
+    it('dashboard/index.html preloads neither Chart.js nor D3 before the first view (Step 17b)', () => {
+      if (!existsSync(DIST_CIA_HUB)) return;
+      const html = readFileSync(DIST_CIA_HUB, 'utf8');
+      expect(html).not.toMatch(/<link\b[^>]*modulepreload[^>]*\/(chart|d3|register-globals)-[A-Za-z0-9_-]+\.js/);
+    });
+
+    it('cia-entry-*.js imports neither Chart.js nor D3 statically (Step 17b)', () => {
       if (!existsSync(DIST_ASSETS_JS)) return;
-      const ciaEntryFiles = readdirSync(DIST_ASSETS_JS).filter((f) =>
-        /^cia-entry-[A-Za-z0-9_-]+\.js$/.test(f),
-      );
-      expect(ciaEntryFiles, 'exactly one cia-entry bundle').toHaveLength(1);
+      const ciaEntry = chunk('cia-entry');
+      expect(ciaEntry).not.toMatch(/from\s*["']\.\/(chart|d3|register-globals)-[A-Za-z0-9_-]+\.js["']/);
+      expect(ciaEntry).not.toMatch(/import\s*["']\.\/(chart|d3|register-globals)-[A-Za-z0-9_-]+\.js["']/);
+    });
 
-      const ciaEntry = readFileSync(join(DIST_ASSETS_JS, ciaEntryFiles[0]!), 'utf8');
+    it('the lazily loaded hub-charts chunk bundles Chart.js (registerables + auto)', () => {
+      if (!existsSync(DIST_ASSETS_JS)) return;
+      const hubCharts = hubChartsChunk(chunk('cia-entry'));
 
-      // cia-entry must import the register-globals chunk *and* invoke it
+      // hub-charts must import the register-globals chunk *and* invoke it
       // (vite splits register-globals into its own chunk under
-      // `manualChunks`). Pattern: `import{t as B}from"./register-globals-…js";B();`.
-      const registerImportMatch = ciaEntry.match(
-        /import\s*\{[^}]*\bas\s+(\w+)\s*\}\s*from\s*["']\.\/(register-globals-[A-Za-z0-9_-]+\.js)["']\s*;\s*\1\s*\(\s*\)\s*;/,
+      // `manualChunks`). Pattern: `import{t as B}from"./register-globals-…js";B();`,
+      // where other static imports may sit between the import and the call
+      // (e.g. `import{t as T}from"./register-globals-…js";import{t as U}from"./i18n-…js";T();`).
+      const registerImportMatch = hubCharts.match(
+        /import\s*\{[^}]*\bas\s+(\w+)\s*\}\s*from\s*["']\.\/(register-globals-[A-Za-z0-9_-]+\.js)["']\s*;(?:\s*import\s*\{[^}]*\}\s*from\s*["'][^"']+["']\s*;)*\s*\1\s*\(\s*\)\s*;/,
       );
       expect(
         registerImportMatch,
-        'cia-entry must import register-globals-*.js AND call the exported register fn at module init',
+        'hub-charts must import register-globals-*.js AND call the exported register fn at module init',
       ).not.toBeNull();
 
       // The register-globals chunk must (a) import the chart chunk, (b)
@@ -191,15 +221,11 @@ describe.skipIf(!hasDist)('Dashboard bundle integrity (post-build)', () => {
       ).toBe(true);
     });
 
-    it('cia-entry-*.js bundle graph statically references the d3 chunk', () => {
+    it('the hub-charts chunk graph statically references the d3 chunk', () => {
       if (!existsSync(DIST_ASSETS_JS)) return;
-      const ciaEntryFiles = readdirSync(DIST_ASSETS_JS).filter((f) =>
-        /^cia-entry-[A-Za-z0-9_-]+\.js$/.test(f),
-      );
-      if (ciaEntryFiles.length === 0) return;
-      const ciaEntry = readFileSync(join(DIST_ASSETS_JS, ciaEntryFiles[0]!), 'utf8');
+      const hubCharts = hubChartsChunk(chunk('cia-entry'));
 
-      const registerImportMatch = ciaEntry.match(
+      const registerImportMatch = hubCharts.match(
         /from\s*["']\.\/(register-globals-[A-Za-z0-9_-]+\.js)["']/,
       );
       expect(registerImportMatch).not.toBeNull();

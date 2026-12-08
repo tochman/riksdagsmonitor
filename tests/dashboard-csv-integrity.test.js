@@ -247,11 +247,13 @@ describe('Dashboard-CSV Data Integrity', () => {
       });
     });
 
-    it('index.html should expose a hub linking to every specialised dashboard', () => {
-      const indexHtml = readFileSync(resolve(process.cwd(), 'index.html'), 'utf-8');
-      expect(indexHtml).toContain('id="political-intelligence-dashboards"');
+    // U4: the homepage no longer carries the dashboard list; the dashboard
+    // hub (dashboard/index.html) is where every specialised dashboard is linked.
+    it('dashboard/index.html should expose a hub linking to every specialised dashboard', () => {
+      const hubHtml = readFileSync(resolve(process.cwd(), 'dashboard/index.html'), 'utf-8');
+      expect(hubHtml).toContain('id="rm-specialised-dashboards"');
       DASHBOARD_CONTAINERS.forEach(({ page }) => {
-        expect(indexHtml).toContain(`href="${page}"`);
+        expect(hubHtml).toContain(`href="../${page}"`);
       });
     });
   });
@@ -309,31 +311,29 @@ describe('Dashboard-CSV Data Integrity', () => {
       });
     });
 
-    LOCALIZED_FILE_SUFFIXES.forEach(suffix => {
-      const homepage = suffix === '' ? 'index.html' : `index${suffix}.html`;
+    // U4: the homepage's Political Intelligence call-to-action is gone. The
+    // pages stay reachable from the site map (linked from every footer) and
+    // the dashboard hub keeps its decorative icons hidden from assistive tech.
+    CONTENT_FILE_SUFFIXES.forEach(suffix => {
+      const sitemap = suffix === '' ? 'sitemap.html' : `sitemap${suffix}.html`;
       const piPage = suffix === '' ? 'political-intelligence.html' : `political-intelligence${suffix}.html`;
 
-      it(`should promote Political Intelligence on ${homepage}`, () => {
-        const content = readFileSync(resolve(process.cwd(), homepage), 'utf-8');
-        expect(content).toContain('<section class="political-intelligence-cta"');
+      it(`should link Political Intelligence from ${sitemap}`, () => {
+        const content = readFileSync(resolve(process.cwd(), sitemap), 'utf-8');
         expect(content).toContain(`href="${piPage}"`);
-        expect(content).not.toContain('<nav class="political-intelligence-cta"');
       });
+    });
 
-      it(`should hide decorative Political Intelligence CTA feature emojis on ${homepage}`, () => {
-        const content = readFileSync(resolve(process.cwd(), homepage), 'utf-8');
-        const match = content.match(/<ul class="political-intelligence-cta-features"[\s\S]*?<\/ul>/);
-        expect(match, `Missing Political Intelligence CTA features in ${homepage}`).not.toBeNull();
-        if (match === null) return;
-        const features = match[0];
-        expect(features).toContain('<span aria-hidden="true">🧭</span>');
-        expect(features).toContain('<span aria-hidden="true">📚</span>');
-        expect(features).toContain('<span aria-hidden="true">⚠️</span>');
-        expect(features).toContain('<span aria-hidden="true">🔎</span>');
-        ['<li>🧭', '<li>📚', '<li>⚠️', '<li>🔎'].forEach(rawEmojiListItem => {
-          expect(features).not.toContain(rawEmojiListItem);
-        });
-      });
+    // U5: the hub is a table; its only decorative icons are the lock marks
+    // on the 10 subscriber rows, beside the "Subscribers" word.
+    it('should hide decorative dashboard icons on dashboard/index.html', () => {
+      const content = readFileSync(resolve(process.cwd(), 'dashboard/index.html'), 'utf-8');
+      const hub = content.match(/<section id="rm-specialised-dashboards"[\s\S]*?<\/section>/);
+      expect(hub, 'Missing specialised dashboards on dashboard/index.html').not.toBeNull();
+      if (hub === null) return;
+      const icons = hub[0].match(/<svg\b[^>]*>/g) ?? [];
+      expect(icons.length).toBeGreaterThanOrEqual(10);
+      icons.forEach(icon => expect(icon).toContain('aria-hidden="true"'));
     });
   });
 

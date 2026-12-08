@@ -1,0 +1,20 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-dashboards",
+  "upstream_ids": [
+    "AC1.8.1",
+    "AC1.8.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.8.1",
+      "status": "OK",
+      "target": "tests/public-pages/dashboard-hub-direction-a.test.ts"
+    },
+    {
+      "id": "AC1.8.2",
+      "status": "OK",
+      "target": "tests/public-pages/dashboard-pages-direction-a.test.ts"
+    }
+  ]
+}

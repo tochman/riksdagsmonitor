@@ -46,6 +46,7 @@ import {
   DAILY_DIR,
   mergeLocalizedWithEnglish,
 } from './render-lib/index.js';
+import { loadBallotVotes, type VoteLookup } from './render-lib/article-votes.js';
 // Registry is consumed inside render-lib/article.ts (called by renderArticleHtml)
 // — no direct usage needed here but the import documents the dependency chain.
 
@@ -96,6 +97,20 @@ function parseArgs(argv: readonly string[]): CliOptions {
 
 function ensureDir(dir: string): void {
   fs.mkdirSync(dir, { recursive: true });
+}
+
+/** The CIA ballot export that article `votes:` ids resolve against (U4, AC2.3.2). */
+const BALLOT_CSV = path.join(ROOT_DIR, 'cia-data', 'view_riksdagen_committee_ballot_decision_party_summary.csv');
+let ballotVotesCache: VoteLookup | undefined;
+
+/**
+ * The ballot votes, read once per run and only when an article names
+ * votes, so articles without `votes:` never need the export.
+ */
+function ballotVotesFor(markdown: string): VoteLookup | undefined {
+  if (!/^votes:/m.test(markdown)) return undefined;
+  ballotVotesCache ??= loadBallotVotes(BALLOT_CSV);
+  return ballotVotesCache;
 }
 
 interface RenderCase {
@@ -210,6 +225,7 @@ async function renderOne(
       englishBriefMarkdown,
       localizedBriefMarkdown,
       subfolderSlug: rc.subfolder,
+      ballotVotes: ballotVotesFor(mdForLang),
     });
     const outPath = path.join(ROOT_DIR, canonicalPath);
     ensureDir(path.dirname(outPath));

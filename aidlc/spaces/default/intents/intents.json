@@ -6,5 +6,21 @@
     "scope": "express",
     "status": "complete",
     "request": "45b3db58"
+  },
+  {
+    "uuid": "01a24110-3d0c-7df5-a714-1bb95e1ec87c",
+    "slug": "persona-ui-redesign",
+    "dirName": "261204-persona-ui-redesign",
+    "scope": "bugfix",
+    "status": "complete",
+    "request": "0195638c"
+  },
+  {
+    "uuid": "01a24bd4-28ff-72f3-a83c-2288fc3084ce",
+    "slug": "design-overhaul",
+    "dirName": "261206-design-overhaul",
+    "scope": "ui-redesign",
+    "status": "complete",
+    "request": "7c3e0db6"
   }
 ]

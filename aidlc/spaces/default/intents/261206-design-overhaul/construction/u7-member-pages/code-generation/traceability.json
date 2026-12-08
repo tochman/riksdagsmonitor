@@ -1,0 +1,26 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-member-pages",
+  "upstream_ids": [
+    "AC1.9.1",
+    "AC1.9.2",
+    "AC1.9.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.9.1",
+      "status": "OK",
+      "target": "cypress/e2e/member-pages-direction-a.cy.js"
+    },
+    {
+      "id": "AC1.9.2",
+      "status": "OK",
+      "target": "tests/public-pages/sign-in-direction-a.test.ts"
+    },
+    {
+      "id": "AC1.9.3",
+      "status": "OK",
+      "target": "tests/public-pages/account-members-direction-a.test.ts"
+    }
+  ]
+}

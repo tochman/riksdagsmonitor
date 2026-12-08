@@ -22,9 +22,9 @@ Background
 The 9 dashboard pages (× 14 languages = 126 files) historically only
 carried the first one. The dark/light-mode toggle button rendered but
 had no click handler, and back-to-top was inert. This regression was
-introduced by a too-narrow regex in
-``scripts/build-dashboard-pages.py`` (`TAIL_SCRIPTS_RE`) which has now
-been widened to catch both blocks; this script back-fills the same
+introduced by a too-narrow regex in the old page generator (since
+retired: the dashboard pages are hand-kept from US-0405 U5); this
+script back-fills the same
 bootstrap into the existing committed dashboard files without re-running
 the slim-index regeneration that would otherwise touch ``index*.html``.
 

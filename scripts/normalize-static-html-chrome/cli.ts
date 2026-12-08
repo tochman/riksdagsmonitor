@@ -2,7 +2,9 @@
  * @module normalize-static-html-chrome/cli
  * @description Top-level entry that performs the three normalization passes:
  *  1. Legacy chrome + SEO uplift for static landing pages.
- *  2. Legacy news chrome + article-type class normalization for `news/*.html`.
+ *  2. Older news pages under `news/` get the Direction A frame
+ *     (`news/older-frame.ts`, US-0405 U2), with their article body kept
+ *     byte for byte, plus the article-type class normalization.
  *  3. Modern `rm-site-header` migration for the static landing pages.
  *
  * @author Hack23 AB
@@ -20,11 +22,9 @@ import { ensureStylesheet, normalizeApiLinks } from './chrome/stylesheet.js';
 import { replaceFooter } from './chrome/footer.js';
 import { ensureLanguageSwitcher } from './chrome/language-switcher.js';
 import { replaceHero } from './chrome/hero.js';
-import { langFromNewsFile } from './news/language-from-file.js';
 import { ensureLegacyArticleTypeClass } from './news/article-type.js';
-import { addNewsHeaderLinks, addNewsQuickLinks } from './news/quick-links.js';
-import { normalizeLegacyNewsChrome } from './news/legacy-header.js';
-import { migrateToModernChrome } from './modern/migrate.js';
+import { hasFrame, normalizeOlderNewsPage } from './news/older-frame.js';
+import { hasModernChrome, migrateToModernChrome, refreshFrame } from './modern/migrate.js';
 
 interface PassResults {
   readonly changed: number;
@@ -59,7 +59,7 @@ function runLegacyChromePass(): number {
     // migrated to the modern `rm-site-header` shape — otherwise the legacy
     // pass re-injects `site-header-nav` / `site-language-switcher` on every
     // re-run of the prebuild chain.
-    if (/class="rm-site-header"/.test(seoEnhanced)) continue;
+    if (hasModernChrome(seoEnhanced)) continue;
     let after = ensureStylesheet(seoEnhanced, prefix);
     after = normalizeApiLinks(after);
     after = replaceFooter(after, prefix, target.family, target.lang);
@@ -75,18 +75,21 @@ function runLegacyChromePass(): number {
   return changed;
 }
 
-/** Pass 2 — legacy news chrome + article-type class normalization. */
+/**
+ * Pass 2 — older news pages get the Direction A frame (US-0405 U2, FR2.5,
+ * ADR-003). Pages built by render-lib already carry the frame and are left
+ * alone; the older ones keep their head and article body byte for byte.
+ */
 function runLegacyNewsPass(): number {
   let newsChanged = 0;
+  const exists = (rel: string): boolean => fs.existsSync(path.join(ROOT_DIR, rel));
   for (const absolute of walkHtmlFiles(path.join(ROOT_DIR, 'news'))) {
-    const rel = path.relative(ROOT_DIR, absolute);
-    const lang = langFromNewsFile(rel);
-    if (!lang) continue;
+    const rel = path.relative(ROOT_DIR, absolute).split(path.sep).join('/');
     const before = fs.readFileSync(absolute, 'utf8');
     let after = normalizeApiLinks(before);
-    if (!after.includes('class="rm-site-footer"')) {
-      after = normalizeLegacyNewsChrome(addNewsHeaderLinks(addNewsQuickLinks(after, lang), lang), lang);
+    if (!hasFrame(after) && !after.includes('class="rm-site-footer"')) {
       after = ensureLegacyArticleTypeClass(after, rel);
+      after = normalizeOlderNewsPage(after, rel, exists);
     }
     if (after !== before) {
       fs.writeFileSync(absolute, after, 'utf8');
@@ -108,8 +111,11 @@ function runLegacyNewsPass(): number {
  * pages in-place so the two surfaces stay visually and structurally
  * identical.
  *
- * The migration is strictly idempotent: pages that already contain
- * `class="rm-site-header"` are skipped, so re-running the prebuild step
+ * Pages with modern chrome then get the Direction A frame (`refreshFrame`):
+ * the skip link to the page's main id (adding `id="main"` where missing),
+ * the frame header and the frame footer, replacing what was there.
+ *
+ * Both steps are strictly idempotent, so re-running the prebuild step
  * after a successful run is a no-op.
  */
 function runModernChromePass(): number {
@@ -122,10 +128,11 @@ function runModernChromePass(): number {
     // Defensive: downstream prebuild steps (backfill-translated-chrome,
     // ensureLanguageSwitcher legacy pass) may re-inject the legacy navs
     // into a page that already has modern chrome. Strip them whenever a
-    // page already carries `rm-site-header`.
-    if (/class="rm-site-header"/.test(after)) {
+    // page already carries modern chrome.
+    if (hasModernChrome(after)) {
       after = after.replace(/<nav\s+class="site-header-nav"[\s\S]*?<\/nav>/gi, '');
       after = after.replace(/<nav\s+class="language-switcher site-language-switcher"[\s\S]*?<\/nav>/gi, '');
+      after = refreshFrame(after, target);
     }
     if (after !== before) {
       fs.writeFileSync(absolute, after, 'utf8');

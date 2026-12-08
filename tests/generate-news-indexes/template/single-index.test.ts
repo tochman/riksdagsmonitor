@@ -46,13 +46,13 @@ describe('single news list page', () => {
     expect(html).toContain('id="no-articles"');
     expect(html).toContain('data-i18n="news.emptyLanguage.title"');
     expect(html).toContain('data-i18n="news.emptyLanguage.body"');
-    expect(html).toContain('href="?lang=en" data-i18n="news.emptyLanguage.showEnglish"');
-    expect(html).toContain('href="?lang=sv" data-i18n="news.emptyLanguage.showSwedish"');
+    expect(html).toMatch(/href="\?lang=en"><span data-i18n="news\.emptyLanguage\.showEnglish">[^<]+<\/span> <span[^>]*data-rm-lang-count="en">\(2\)<\/span>/);
+    expect(html).toMatch(/href="\?lang=sv"><span data-i18n="news\.emptyLanguage\.showSwedish">[^<]+<\/span> <span[^>]*data-rm-lang-count="sv">\(1\)<\/span>/);
   });
 
   it('tags static labels for translation and loads the i18n entry', () => {
     expect(html).toMatch(/<h1 data-i18n="news\.title">/);
-    expect(html).toContain('data-i18n="news.filters.allTypes"');
+    expect(html).toContain('data-i18n="news.filters.kind"');
     expect(html).toContain('/src/browser/i18n-entry.ts');
   });
 

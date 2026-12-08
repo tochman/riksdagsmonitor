@@ -13,7 +13,8 @@
  *      reader knows where each value lens lives in the article.
  *   2. **Analysis-artifacts reference** — the card grid at the very end
  *      that links every consumed analysis artifact back to its
- *      auditable GitHub blob.
+ *      auditable GitHub blob. Each link carries
+ *      `data-testid="article-source-link"` (US-0405 U4).
  *   3. **Methods reference** — the four methodology cards (OSINT /
  *      AI-FIRST / SWOT / Traceable) plus a CTA back to the
  *      `political-intelligence` catalogue. Rendered immediately after
@@ -127,7 +128,7 @@ export function renderReaderNavigation(input: ReaderNavigationInput): string {
       <section class="rm-reader-guide" aria-labelledby="rm-reader-guide-heading">
         <h2 id="rm-reader-guide-heading"><span class="rm-icon" aria-hidden="true">🧭</span> ${escapeHtml(guideChrome.heading)}</h2>
         <p class="rm-reader-guide-desc">${escapeHtml(guideChrome.preamble)}</p>
-        <div class="rm-table-wrap">
+        <div class="rm-table-wrap" tabindex="0">
           <table class="rm-reader-guide-table">
             <thead>
               <tr>
@@ -188,7 +189,7 @@ export function renderAnalysisArtifactsReference(
         ?? readerValueFor(a, input.lang)
         ?? curatedEntry?.readerValue
         ?? (isPerDocAnalysis ? guideI18n.chrome.perDocValue : guideI18n.chrome.defaultReaderValue);
-      return `          <a class="rm-source-card" href="${href}" target="_blank" rel="noopener noreferrer">
+      return `          <a class="rm-source-card" href="${href}" target="_blank" rel="noopener noreferrer" data-testid="article-source-link">
             <span class="rm-source-card-icon" aria-hidden="true">${icon}</span>
             <span class="rm-source-card-info">
               <span class="rm-source-card-title">${escapeHtml(title)}</span>

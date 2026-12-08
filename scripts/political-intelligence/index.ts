@@ -22,7 +22,6 @@ export type { DailyArtifact, DailyDay, DailyStream } from './daily-streams.js';
 export { generatePoliticalIntelligenceHtml } from './render/page.js';
 export { renderCatalogGrid } from './render/grid.js';
 export { renderDailyDay, artifactBaseName, artifactIcon } from './render/daily-day.js';
-export { PI_EXTRA_STYLE } from './render/style.js';
 export { METHODOLOGY_META, METHODOLOGY_DESC_I18N } from './i18n/methodology-i18n.js';
 export {
   TEMPLATE_META,

@@ -1,0 +1,81 @@
+/**
+ * @file tests/dashboard-framework/helpers.ts
+ * @description Shared helpers for the dashboard framework and view tests (U5):
+ * a translator that echoes the key and its values, so tests check the numbers
+ * a view puts into a text without depending on its wording; an English
+ * translator over `en.json` for the tests that check real sentences; and CSV
+ * fixture readers that parse through the same `parseCSV` the loader uses.
+ *
+ * @author Hack23 AB
+ * @license Apache-2.0
+ */
+
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import Papa from 'papaparse';
+
+import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
+import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
+import {
+  parseBallotPartyRows,
+  parseGovernmentRoles,
+  type BallotPartyRecord,
+  type GovernmentRole,
+} from '../../src/browser/shared/analytics/records.js';
+import { parseCSV } from '../../src/browser/shared/data-loader.js';
+import type { CSVRow } from '../../src/browser/shared/types.js';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..', '..');
+
+/** `key` alone, or `key a=1 b=2` with the values in the order given. */
+export const echoText: Translate = (key, values) => {
+  const pairs = Object.entries(values ?? {});
+  return pairs.length === 0 ? key : `${key} ${pairs.map(([name, value]) => `${name}=${value}`).join(' ')}`;
+};
+
+/** A translator over the English locale file, with `{{name}}` interpolation. */
+export function englishText(): Translate {
+  const locale = JSON.parse(readFileSync(join(ROOT, 'src/browser/i18n/locales/en.json'), 'utf8')) as Record<string, unknown>;
+  return (key, values) => {
+    const found = key.split('.').reduce<unknown>(
+      (node, part) => (node && typeof node === 'object' ? (node as Record<string, unknown>)[part] : undefined),
+      locale,
+    );
+    if (typeof found !== 'string') return key;
+    return found.replace(/\{\{\s*(\w+)\s*\}\}/g, (_m, name: string) => String(values?.[name] ?? `{{${name}}}`));
+  };
+}
+
+/** Rows of a fixture CSV, parsed like the browser loader parses a fetched file. */
+export function fixtureRows(folder: 'analytics' | 'dashboard-views', name: string): CSVRow[] {
+  return parseCSV(readFileSync(join(ROOT, 'tests', 'fixtures', folder, name), 'utf8'));
+}
+
+/** Loaded tables built from fixture files, keyed like a view's sources. */
+export function fixtureTables(files: Readonly<Record<string, readonly ['analytics' | 'dashboard-views', string]>>): LoadedTables {
+  return Object.fromEntries(Object.entries(files).map(([key, [folder, name]]) => [key, fixtureRows(folder, name)]));
+}
+
+/**
+ * A summary table (Step 17a) written as its CSV and read back the way the
+ * browser loader reads it: Papa Parse with a header row and no typing.
+ */
+export function summaryRows(table: SummaryTable): CSVRow[] {
+  return Papa.parse<CSVRow>(summaryCsv(table), { header: true, skipEmptyLines: true }).data;
+}
+
+/** U3's ballot fixture as records, with the government roles, for building summaries. */
+export function ballotFixture(): { rows: BallotPartyRecord[]; roles: GovernmentRole[] } {
+  return {
+    rows: parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records,
+    roles: parseGovernmentRoles(fixtureRows('analytics', 'government-roles.csv')).records,
+  };
+}
+
+/** The same tables with every row removed (header-only files). */
+export function emptyTables(keys: readonly string[]): LoadedTables {
+  return Object.fromEntries(keys.map((key) => [key, []]));
+}

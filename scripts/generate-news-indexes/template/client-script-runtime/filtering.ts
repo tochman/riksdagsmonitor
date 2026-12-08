@@ -8,28 +8,38 @@
  * @license Apache-2.0
  */
 
-/** Filter chrome (button visibility + active-count badge) and reset. */
+/** Kind checkboxes, filter chrome (active-count badge), counts and reset. */
 export const FILTERING = `
-    // Show/hide the "Clear filters" button + active-count badge based on
-    // whether any filter is set away from its default. Keeps the filter
-    // bar honest: empty state shows zero affordances, active state shows
-    // exactly how many filters are biting.
+    // The kinds ticked in the kind filter (U4). None ticked means every kind.
+    function kindBoxes() {
+      return Array.from(document.querySelectorAll('input[name="kind"]'));
+    }
+
+    function selectedKinds() {
+      return kindBoxes().filter(function (box) { return box.checked; }).map(function (box) { return box.value; });
+    }
+
+    // Each kind's count, for the articles in the interface language.
+    function updateKindCounts() {
+      kindBoxes().forEach(function (box) {
+        var n = articles.filter(function (a) { return a.type === box.value; }).length;
+        var el = document.querySelector('[data-rm-kind-count="' + box.value + '"]');
+        if (el) el.textContent = '(' + n.toLocaleString(LOCALE_CODE) + ')';
+      });
+    }
+
+    // The active-count badge shows how many filters are set away from
+    // their defaults.
     function updateFilterChrome() {
-      const typeFilter = document.getElementById('filter-type').value;
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchInput = document.getElementById('search-input').value.trim();
 
-      let activeCount = 0;
-      if (typeFilter !== 'all') activeCount++;
+      let activeCount = selectedKinds().length;
       if (topicFilter !== 'all') activeCount++;
       if (sortFilter !== 'date-desc') activeCount++;
       if (searchInput) activeCount++;
 
-      const clearBtn = document.getElementById('clear-filters-btn');
-      if (clearBtn) {
-        clearBtn.hidden = activeCount === 0;
-      }
       const countBadge = document.getElementById('filter-active-count');
       if (countBadge) {
         countBadge.textContent = activeCount > 0 ? '(' + activeCount + ')' : '';
@@ -37,12 +47,12 @@ export const FILTERING = `
       }
     }
 
+    // "Clear search" in the no-match state resets every filter (AC3.1.3).
     function clearAllFilters() {
-      const typeEl = document.getElementById('filter-type');
       const topicEl = document.getElementById('filter-topic');
       const sortEl = document.getElementById('filter-sort');
       const searchEl = document.getElementById('search-input');
-      if (typeEl) typeEl.value = 'all';
+      kindBoxes().forEach(function (box) { box.checked = false; });
       if (topicEl) topicEl.value = 'all';
       if (sortEl) sortEl.value = 'date-desc';
       if (searchEl) searchEl.value = '';

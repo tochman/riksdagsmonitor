@@ -1,0 +1,103 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "US1.1",
+    "US1.2",
+    "US1.3",
+    "US1.4",
+    "US1.5",
+    "US1.6",
+    "US1.7",
+    "US1.8",
+    "US1.9",
+    "US1.10",
+    "US1.11",
+    "US1.12",
+    "US2.1",
+    "US2.2",
+    "US2.3",
+    "US2.4"
+  ],
+  "coverage": [
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "DesignFoundation"
+    },
+    {
+      "id": "US1.2",
+      "status": "OK",
+      "target": "DesignFoundation"
+    },
+    {
+      "id": "US1.3",
+      "status": "OK",
+      "target": "DesignFoundation"
+    },
+    {
+      "id": "US1.4",
+      "status": "OK",
+      "target": "SiteFrame, InterfaceTexts"
+    },
+    {
+      "id": "US1.5",
+      "status": "OK",
+      "target": "SiteFrame, LanguageLink"
+    },
+    {
+      "id": "US1.6",
+      "status": "OK",
+      "target": "PageRenderers"
+    },
+    {
+      "id": "US1.7",
+      "status": "OK",
+      "target": "PageRenderers, FrameNormaliser"
+    },
+    {
+      "id": "US1.8",
+      "status": "OK",
+      "target": "PageRenderers, DashboardAccessPolicy, DashboardGate, MembersAccess"
+    },
+    {
+      "id": "US1.9",
+      "status": "OK",
+      "target": "PageRenderers"
+    },
+    {
+      "id": "US1.10",
+      "status": "OK",
+      "target": "PageRenderers, FrameNormaliser, OpenDataEntry"
+    },
+    {
+      "id": "US1.11",
+      "status": "OK",
+      "target": "ThemeController, DesignFoundation"
+    },
+    {
+      "id": "US1.12",
+      "status": "OK",
+      "target": "PageRenderers, MembersAccess"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "DesignConformanceSuite"
+    },
+    {
+      "id": "US2.2",
+      "status": "OK",
+      "target": "PageRenderers"
+    },
+    {
+      "id": "US2.3",
+      "status": "OK",
+      "target": "DesignConformanceSuite, LighthouseResult"
+    },
+    {
+      "id": "US2.4",
+      "status": "OK",
+      "target": "InterfaceTexts"
+    }
+  ]
+}

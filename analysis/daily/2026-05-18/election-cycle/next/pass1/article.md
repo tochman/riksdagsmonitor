@@ -3,7 +3,7 @@ date: 2026-05-18
 subfolder: election-cycle/next/pass1
 slug: 2026-05-18-election-cycle/next/pass1
 source_folder: analysis/daily/2026-05-18/election-cycle/next/pass1
-generated_at: 2026-10-25T15:04:03.072Z
+generated_at: 2026-12-08T09:16:21.573Z
 language: en
 layout: article
 ---

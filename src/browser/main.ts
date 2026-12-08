@@ -3,10 +3,13 @@
  * @description Single entry point for main Riksdagsmonitor pages (index*.html).
  * Replaces 18 individual script tags with one module import.
  *
- * Above-the-fold dashboards (stats) are initialised eagerly.
  * All chart-heavy dashboards are lazy-loaded via IntersectionObserver so that
  * Chart.js (~200 KB), D3 (~250 KB), and PapaParse (~50 KB) are only downloaded
- * when the user scrolls their containing section into view.
+ * when the user scrolls their containing section into view. On the 10
+ * subscriber dashboards the container is handed to the lazy loader only
+ * after the subscriber gate says "subscribed" ({@link startDashboards},
+ * US-0405 U5, ADR-002). The hero stat strip and its eager stats request are
+ * gone with the dashboard banners (U5).
  *
  * @intelligence Central intelligence platform orchestrator — coordinates 12 analytical dashboards covering OSINT data acquisition, political risk assessment, coalition dynamics, electoral forecasting, and behavioral anomaly detection across 349 Swedish MPs and 8 parties.
  *
@@ -18,15 +21,20 @@
 // ─── UI Components ───────────────────────────────────────────────────────────
 import { initBackToTop } from './ui/back-to-top.js';
 import { initI18n } from './i18n/index.js';
-
-// ─── Eager Dashboard: stats-loader (above-the-fold hero stats, no chart libs) ──
-import { init as initStats } from './dashboards/stats-loader.js';
+import { initFrame } from './frame/index.js';
+import { initHome } from './home/index.js';
 
 // ─── Lazy Loading ─────────────────────────────────────────────────────────────
 import { initLazyDashboards, DEFAULT_ROOT_MARGIN, DEFAULT_THRESHOLD, HOMEPAGE_ROOT_MARGIN } from './lazy-loader.js';
 import type { LazyDashboard } from './lazy-loader.js';
 
+// ─── Subscriber gate (U6) ─────────────────────────────────────────────────────
+import type { BillingFetch } from './billing/api.js';
+import { initDashboardGate, type GateOutcome } from './dashboards/gate.js';
+import type { UiLanguage } from './i18n/languages.js';
+
 import { logger } from './shared/logger.js';
+import { loadFrameworkView as startFrameworkView, type FrameworkViewModule } from './dashboard-framework/lazy-view.js';
 
 // ─── Lazy Dashboard Helper ────────────────────────────────────────────────────
 // Loads register-globals (Chart.js, D3, PapaParse — cached after first call)
@@ -38,6 +46,19 @@ async function loadDashboard(
   registerBrowserGlobals();
   const { init } = await moduleLoader();
   await init();
+}
+
+// The views on the shared dashboard framework (U5) draw only with Chart.js,
+// so they register Chart.js and PapaParse without D3 (Step 17a). The view
+// starts once its module and PapaParse are there; Chart.js loads alongside
+// and the view draws its chart when it arrives (Step 17b).
+function loadFrameworkView(moduleLoader: () => Promise<FrameworkViewModule>): Promise<void> {
+  return startFrameworkView({
+    loadModule: moduleLoader,
+    loadCsvParser: () => import('./shared/register-papa-global.js').then(({ registerPapaGlobal }) => registerPapaGlobal()),
+    loadChartLibrary: () =>
+      import('./shared/register-chart-globals.js').then(({ registerChartGlobals }) => registerChartGlobals()),
+  });
 }
 
 // ─── Lazy Dashboard Registry ─────────────────────────────────────────────────
@@ -87,21 +108,136 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     containerId: 'politician-dashboard',
     loader: () => loadDashboard(() => import('./dashboards/politician-dashboard.js')),
   },
+  // The four views built on the shared dashboard framework (U5).
+  {
+    containerId: 'government-alignment-dashboard',
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/government-alignment.js')),
+  },
+  {
+    containerId: 'close-votes-dashboard',
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/close-votes.js')),
+  },
+  {
+    containerId: 'attendance-dashboard',
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/attendance.js')),
+  },
+  {
+    containerId: 'committee-workload-dashboard',
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/committee-workload.js')),
+  },
+  // The billing pages (U6): no chart libraries, only their own module.
+  {
+    containerId: 'billing-subscribe',
+    loader: () => import('./billing/subscribe.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'billing-account',
+    loader: () => import('./billing/account.js').then(({ init }) => init()),
+  },
+  // The members' area and the sign-in page (U8): their own modules only.
+  {
+    containerId: 'members-hub',
+    loader: () => import('./members/hub.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-voting-history',
+    loader: () => import('./members/voting-history.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-forecasts',
+    loader: () => import('./members/forecasts.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-briefings',
+    loader: () => import('./members/briefings.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'members-saved-searches',
+    loader: () => import('./members/saved-searches.js').then(({ init }) => init()),
+  },
+  {
+    containerId: 'sign-in',
+    loader: () => import('./sign-in/sign-in.js').then(({ init }) => init()),
+  },
 ];
 
-// ─── Initialization ─────────────────────────────────────────────────────────
+// ─── Dashboard start-up behind the gate (U5, ADR-002) ───────────────────────
 
-// Module-level reference prevents the IntersectionObserver from being
-// garbage-collected after initAll() returns.
-let _lazyObserver: IntersectionObserver | undefined;
+// Module-level references prevent the IntersectionObservers from being
+// garbage-collected after start-up returns.
+const lazyObservers: IntersectionObserver[] = [];
+
+function keepObserver(observer: IntersectionObserver | undefined): void {
+  if (observer) lazyObservers.push(observer);
+}
+
+/** What {@link startDashboards} needs; every field has a production default. */
+export interface DashboardStartOptions {
+  /** Where to look for the gate and the containers; `document` by default. */
+  readonly root?: ParentNode;
+  /** The lazy dashboards; the page registry by default. */
+  readonly dashboards?: readonly LazyDashboard[];
+  /** The lazy loader; {@link initLazyDashboards} by default. */
+  readonly lazyLoad?: (dashboards: LazyDashboard[], options: IntersectionObserverInit) => IntersectionObserver | undefined;
+  /** The lazy loader's observer options. */
+  readonly lazyOptions?: IntersectionObserverInit;
+  /** The `fetch` the gate's status request uses; the browser's own by default. */
+  readonly fetchFn?: BillingFetch;
+  /** The interface language; the page's by default. */
+  readonly language?: UiLanguage;
+  /** The page address; `window.location` by default. */
+  readonly location?: { readonly pathname: string; readonly search: string };
+}
+
+/**
+ * Hand the page's dashboards to the lazy loader. On a page with a
+ * `[data-rm-gate]` section (the 10 subscriber dashboards), the containers
+ * inside its `[data-rm-gate-dashboard]` area are handed over only when U6's
+ * gate says "subscribed", so no chart code or chart data loads before then;
+ * every other container is handed over at once, as before. Pages with no
+ * gate (free dashboards, the hub, the homepage) make no status request.
+ * Resolves with the gate's outcome, `'none'` when the page has no gate.
+ */
+export async function startDashboards(options: DashboardStartOptions = {}): Promise<GateOutcome> {
+  const root = options.root ?? document;
+  const dashboards = [...(options.dashboards ?? LAZY_DASHBOARDS)];
+  const lazyLoad = options.lazyLoad ?? initLazyDashboards;
+  const lazyOptions = options.lazyOptions ?? { rootMargin: DEFAULT_ROOT_MARGIN, threshold: DEFAULT_THRESHOLD };
+
+  const handOver = (entries: LazyDashboard[]): void => {
+    if (entries.length > 0) keepObserver(lazyLoad(entries, lazyOptions));
+  };
+
+  const area = root.querySelector('[data-rm-gate]')?.querySelector('[data-rm-gate-dashboard]') ?? null;
+  if (!area) {
+    handOver(dashboards);
+    return 'none';
+  }
+
+  const gated = dashboards.filter(({ containerId }) => area.querySelector(`[id="${containerId}"]`) !== null);
+  handOver(dashboards.filter((entry) => !gated.includes(entry)));
+  return initDashboardGate(root, {
+    fetchFn: options.fetchFn,
+    language: options.language,
+    location: options.location,
+    mount: () => handOver(gated),
+  });
+}
+
+// ─── Initialization ─────────────────────────────────────────────────────────
 
 async function initAll(): Promise<void> {
   logger.info('Riksdagsmonitor initializing...');
   const start = performance.now();
 
   initBackToTop();
+  // The frame's theme switch and signed-in state (does not wait for i18n).
+  void initFrame();
   // Translate the page before dashboards render (they read the language once).
   await initI18n().catch((error: unknown) => logger.error('i18n failed to load', error));
+  // The Direction A homepage (U4): "This week" for the interface language
+  // and the search box. Does nothing on other pages.
+  initHome();
 
   // Pages dedicated to a single dashboard (`/dashboards/<slug>.html`,
   // `/politician-dashboard*.html`) need the generous 2000 px pre-fetch
@@ -120,32 +256,11 @@ async function initAll(): Promise<void> {
     ? DEFAULT_ROOT_MARGIN
     : HOMEPAGE_ROOT_MARGIN;
 
-  _lazyObserver = initLazyDashboards(LAZY_DASHBOARDS, {
-    rootMargin,
-    threshold: DEFAULT_THRESHOLD,
-  });
-  void _lazyObserver;
-
-  // Start pages (`/`, `/index.html`, `/index_<lang>.html`) have their
-  // `data-stat-id="…"` placeholders baked at deploy time by
-  // `scripts/bake-stats-html.ts`, so the runtime CSV fetch is pure
-  // wasted work there — it would re-fetch ≈ 15 KiB, re-parse, and
-  // overwrite DOM nodes with the identical value. Skip it on those
-  // pages to cut TBT/LCP on the homepage. Every other page (notably
-  // `/dashboards/*.html`, which also embed `data-stat-id` markers but
-  // are NOT in the bake scope) still runs the original runtime path.
-  const isBakedStartPage = /^\/(index(_[a-z]{2,3})?\.html)?$/i.test(pathname);
-
-  if (!isBakedStartPage) {
-    try {
-      await initStats();
-      logger.debug('✓ stats initialized');
-    } catch (error) {
-      logger.error('✗ stats failed:', error);
-    }
-  } else {
-    logger.debug('✓ stats baked at deploy time — runtime fetch skipped');
-  }
+  // Subscriber dashboards wait on the gate; the rest load as before. The
+  // gate's status request does not hold up the rest of start-up.
+  startDashboards({ lazyOptions: { rootMargin, threshold: DEFAULT_THRESHOLD } }).catch((error: unknown) =>
+    logger.error('Dashboard gate failed', error),
+  );
 
   const elapsed = (performance.now() - start).toFixed(0);
   logger.info(`Core initialized in ${elapsed}ms — ${LAZY_DASHBOARDS.length} dashboards pending lazy load`);

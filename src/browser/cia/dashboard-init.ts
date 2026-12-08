@@ -38,19 +38,11 @@ import type { RendererData } from './visualizations.js';
 async function initDashboard(): Promise<void> {
   const loader = new CIADataLoader();
 
-  const loadingText = document.querySelector('#loading-state p') as HTMLElement | null;
-  if (loadingText) {
-    loadingText.textContent = t('loadingData');
-  }
-
+  // Loading and errors for the hub are shown by its framework section (U5);
+  // the charts below it fill in when their data arrives.
   try {
     const data: CIADataPayload = await loader.loadAll();
     const { overview, election, partyPerf, top10, committees, votingPatterns, ministry, demographics, documentActivity, riskEvolution } = data;
-
-    const loadingState = document.getElementById('loading-state');
-    if (loadingState) loadingState.classList.add('hidden');
-    const dashboardContent = document.getElementById('dashboard-content');
-    if (dashboardContent) dashboardContent.classList.remove('hidden');
 
     const rendererData: RendererData = {
       overview,
@@ -81,24 +73,9 @@ async function initDashboard(): Promise<void> {
     electionRenderer.renderCoalitionScenarios();
     electionRenderer.renderKeyFactors();
   } catch (error: unknown) {
-    console.error('Dashboard initialization error:', error);
-
-    const loadingState = document.getElementById('loading-state');
-    if (loadingState) loadingState.classList.add('hidden');
-    const errorState = document.getElementById('error-state');
-    if (errorState) errorState.classList.remove('hidden');
-
-    const errorMessage = t('errorLoadingData');
-    const errorMessageEl = document.getElementById('error-message');
-    if (errorMessageEl) errorMessageEl.textContent = errorMessage;
-
-    const retryButton = document.getElementById('retry-button') as HTMLButtonElement | null;
-    if (retryButton) {
-      retryButton.textContent = t('retryButton');
-      retryButton.addEventListener('click', () => {
-        location.reload();
-      });
-    }
+    // The charts stay empty; the reason goes to the console, and the
+    // framework section above keeps its own error and retry (U5).
+    console.error(`Dashboard initialization error (${t('errorLoadingData')}):`, error);
   }
 }
 

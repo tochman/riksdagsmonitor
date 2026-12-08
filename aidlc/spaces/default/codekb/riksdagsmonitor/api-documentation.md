@@ -1,7 +1,7 @@
 # API Documentation: riksdagsmonitor
 
-The system **exposes no server-side API**. It is a static site. Its API surfaces are:
-(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, and (4) internal CLI contracts between pipeline steps.
+The public site **exposes no server-side API of its own**; it is a static site. Its API surfaces are:
+(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call and (6) the page markup contracts the browser modules rely on. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06); sections 1 to 4 from the full scan at `7013442c`.
 
 ## 1. Consumed (outbound) APIs
 
@@ -96,3 +96,40 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 | Analysis gate | `scripts/agentic/index.ts` (`validateAnalysisGate(dir)`) | analysis folder to `GateValidationResult` (pass/fail with failures) |
 
 The article-type registry (`analysis/article-types.json`, schema `schemas/article-types.schema.json`) is the declared single source of truth for article types. Per its own description, only `horizon-context.ts` and `render-lib/aggregator/order.ts` consume it so far.
+
+## 5. Account and billing API consumed by the pages *(2026-12-06)*
+
+Served same-origin under `/api/*` by Supabase edge functions (`supabase/functions/`, one folder per function; **not analyzed** in this scan). The list below is what the browser modules call; request and response shapes come from the module headers only.
+
+| Path | Caller | Purpose (from the caller's header) |
+|---|---|---|
+| `GET /api/session` | `src/browser/frame/session-state.ts` | `{ signedIn }`; 3 s timeout; any failure leaves the signed-out frame; the email in the reply is never read |
+| `GET /api/subscription-status` | `src/browser/billing/`, `src/browser/home/save-search.ts` | Plan and status for the account page and the "Save this search" button |
+| `POST /api/billing-checkout` | `src/browser/billing/subscribe.ts` | Start a Stripe Checkout session for the chosen plan |
+| `POST /api/billing-portal` | `src/browser/billing/account.ts` | Open the Stripe Customer Portal |
+| `POST /api/auth-sign-in` | `src/browser/sign-in/sign-in.ts`, `src/browser/billing/` | Email a sign-in link with a checked `returnTo` path |
+| `GET/POST /api/saved-searches` | `src/browser/home/save-search.ts`, `src/browser/members/` | Save a search (limit 25), list saved searches and new-match counts |
+| `GET /api/members-briefings` | `src/browser/members/` | Weekly briefings; also the members' access check |
+| `GET /api/members-file` | `src/browser/members/` | Members-only data files (voting histories, forecasts) |
+| `GET /api/account-export` | `src/browser/billing/account.ts` | Download everything stored about the account |
+| `POST /api/account-delete` | `src/browser/billing/account.ts` | Cancel and delete the account after typed confirmation |
+
+Every call sends cookies (`credentials: 'include'`). Functions not called from these modules: `auth-callback`, `auth-sign-out`, `billing-return`, `stripe-webhook`, `ops-health`. The homepage search reads the static `/data/search-index.json` (built by `scripts/build-search-index.ts`, copied to `dist/data/` in `postbuild`).
+
+## 6. Page markup contracts *(2026-12-06)*
+
+Browser modules find their elements by these attributes and ids. A restyle that keeps them keeps behaviour unchanged.
+
+| Contract | Written by | Read by |
+|---|---|---|
+| `data-rm-frame="header"` / `"footer"`, `data-rm-frame-item="skip|name|news|dashboards|learn|language|theme|account"` | `scripts/render-lib/chrome/header.ts`, `footer.ts` | `src/browser/frame/`, `normalize-static-html-chrome` (matches `data-rm-frame="header"` to replace it), tests |
+| `button[data-rm-theme-switch]` with `aria-pressed`, `id="theme-toggle"` | header builder | `src/browser/frame/theme-switch.ts` |
+| `a[data-rm-account-link]` with `data-rm-account-label`; `ul[data-rm-frame-menu]` with `data-rm-members-label` | header builder | `src/browser/frame/session-state.ts` |
+| `[data-rm-language-slot]` | header builder | `src/browser/i18n/switcher.ts` |
+| `data-i18n`, `data-i18n-attr` (`attr:key;attr:key`), `data-i18n-html` | every page and builder | `src/browser/i18n/index.ts` `applyTranslations` |
+| `<script data-rm-i18n-head>` and `html[data-rm-lang]` | `scripts/i18n-static-pages.ts`, `renderBillingPage` | i18n runtime (distinguishes interface pages from content pages), CSS (`html[data-rm-lang="sv"] [data-rm-learn-list]`) |
+| `<!-- rm-home:start … -->` and `<!-- rm-home:end -->` | `index.html` (hand-kept) | `scripts/generate-homepage/render.ts` (throws when missing) |
+| `[data-rm-home]`, `[data-rm-this-week="en|sv"]`, `form[data-rm-home-search]`, `[data-rm-home-search-results]`, `[data-rm-search-text]`, `a[data-rm-lesson-sv]` | `scripts/generate-homepage/` | `src/browser/home/` |
+| Container ids `billing-subscribe`, `billing-account`, `members-hub`, `members-voting-history`, `members-forecasts`, …, and the dashboard container ids | content-page generators, dashboard pages | `src/browser/main.ts` lazy registry |
+| `[data-rm-article-language-note]` | article renderer | `src/browser/news/article-language.ts` |
+| `html[data-theme="light|dark"]`, `localStorage` `riksdagsmonitor-theme`; `riksdagsmonitor-lang` | inline head scripts | `theme-switch.ts`, i18n runtime, CSS token overrides |

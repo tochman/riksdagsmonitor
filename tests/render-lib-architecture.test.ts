@@ -308,14 +308,12 @@ describe('chrome.ts (leaf, pure builder)', () => {
     expect(a.footerHtml).toBe(b.footerHtml);
   });
 
-  it('buildChrome links every other build language in the footer row (LANGUAGES minus current)', () => {
+  it('buildChrome offers languages only through the header picker slot (no footer language row)', () => {
     const chrome = buildChrome(baseOpts);
-    // The header only carries the browser-filled picker slot; the footer
-    // row links the other static build languages.
-    expect(chrome.headerHtml).toContain('data-rm-language-slot');
-    const footerLangs = (chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '')
-      .match(/lang="[a-z-]+"/g) ?? [];
-    expect(footerLangs).toHaveLength(LANGUAGES.length - 1);
+    expect(chrome.headerHtml.match(/data-rm-language-slot/g)).toHaveLength(1);
+    expect(chrome.footerHtml).not.toContain('rm-footer-langs');
+    // Every build language is still known to the chrome.
+    expect(LANGUAGES.length).toBeGreaterThan(1);
   });
 });
 
@@ -348,7 +346,7 @@ describe('article.ts (orchestrator)', () => {
     // Head
     expect(html).toMatch(/^<!DOCTYPE html>/);
     // Header
-    expect(html).toContain('class="rm-site-header"');
+    expect(html).toContain('data-rm-frame="header"');
     // Body
     expect(html).toContain('class="rm-article-body"');
     expect(html).toContain('class="rm-article-dek"');
@@ -359,7 +357,7 @@ describe('article.ts (orchestrator)', () => {
     expect(html).toContain('executive-brief.md');
     expect(html).toContain('synthesis-summary.md');
     // Footer
-    expect(html).toContain('class="rm-site-footer"');
+    expect(html).toContain('data-rm-frame="footer"');
     expect(html).toMatch(/<\/html>\s*$/);
   });
 
@@ -381,13 +379,14 @@ describe('article.ts (orchestrator)', () => {
     expect(jsonLd.headline).toBe('Orchestrator Test');
   });
 
-  it('renderArticleHtml uses the dedicated News banner image and news-article body class', async () => {
+  // US-0405 U9: updated on purpose. Direction A has no hero banner, so an
+  // article renders no banner block and references no banner image.
+  it('renderArticleHtml renders no hero banner and keeps the news-article body class', async () => {
     const html = await renderArticleHtml(input);
-    expect(html).toContain('riksdagsmonitornews-banner.webp');
+    expect(html).not.toContain('class="hero-banner"');
+    expect(html).not.toMatch(/riksdagsmonitor(news)?-banner\.webp/);
     // body class added by chrome.header
     expect(html).toMatch(/<body class="rm-article-body[^"]*\bnews-article\b/);
-    // Default banner image must NOT be referenced for news articles
-    expect(html).not.toMatch(/riksdagsmonitor-banner\.webp/);
   });
 
   it('renderArticleHtml emits reader guide BETWEEN executive brief and the rest of the body', async () => {

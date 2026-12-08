@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study circle homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Atkinson+Hyperlegible+Next:wght@800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1f56c4}a:hover{color:#163f91}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1d2340;outline-offset:3px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', system-ui, sans-serif; color: #1d2340; background: #ffffff; font-size: 18px; line-height: 1.6">
+
+<header style="background: #ffd84d">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="#" style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 26px; color: #1d2340; text-decoration: none">Riksdagsmonitor</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 22px; flex: 1 1 420px">
+<a href="B-News.dc.html" style="color: #1d2340; text-decoration: none; padding: 10px 0; font-weight: 700">News</a>
+<a href="B-Dashboard.dc.html" style="color: #1d2340; text-decoration: none; padding: 10px 0; font-weight: 700">Explore the data</a>
+<a href="#" style="color: #1d2340; text-decoration: none; padding: 10px 0; font-weight: 700">Learn</a>
+<a href="#" style="color: #1d2340; text-decoration: none; padding: 10px 0; font-weight: 700">Your MPs</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 16px">Language
+<select style="font: inherit; font-size: 16px; padding: 8px 12px; border: 2px solid #1d2340; border-radius: 999px; background: #fff; color: #1d2340"><option>English</option><option>Svenska</option><option>Suomi</option><option>עברית</option></select>
+</label>
+<a href="#" style="background: #1d2340; color: #fff; text-decoration: none; padding: 11px 20px; border-radius: 999px; font-weight: 700">Subscribe</a>
+</div>
+</header>
+
+<main>
+<section style="background: #ffd84d; padding-bottom: 56px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 0">
+<h1 style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; max-width: 18ch; text-wrap: balance">Follow a decision from idea to law</h1>
+<p style="margin: 16px 0 32px; max-width: 56ch; font-size: 20px">Every law in Sweden passes the same five stops. This week, the reception law reached the vote.</p>
+<ol aria-label="The five stops of a decision" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 16px; position: relative">
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="5">
+<li style="background: {{s.bg}}; color: {{s.fg}}; border-radius: 28px; padding: 22px 20px 20px; min-height: 210px; display: flex; flex-direction: column; gap: 8px; box-shadow: {{s.shadow}}">
+<span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: {{s.dot}}; color: {{s.dotFg}}; display: grid; place-items: center; font-weight: 800; font-size: 24px">{{s.n}}</span>
+<h2 style="margin: 4px 0 0; font-size: 22px; line-height: 1.2">{{s.title}}</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.45">{{s.text}}</p>
+<sc-if value="{{s.now}}" hint-placeholder-val="{{false}}"><span style="margin-top: auto; align-self: flex-start; background: #ffd84d; color: #1d2340; border-radius: 999px; padding: 4px 12px; font-size: 15px; font-weight: 700">Reception law is here</span></sc-if>
+</li>
+</sc-for>
+</ol>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px">
+<h2 style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 36px; line-height: 1.1; margin: 0 0 24px">This week, in plain words</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px">
+<article style="border: 2px solid #1d2340; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700; color: #5a4fcf">Decided</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2"><a href="#" style="color: #1d2340">The reception law passed by four votes</a></h3>
+<p style="margin: 0; font-size: 17px">People seeking asylum will live in reception centres while they wait. Here is who voted for it.</p>
+<time style="margin-top: auto; font-size: 15px; color: #4b5170">11 June</time>
+</article>
+<article style="border: 2px solid #1d2340; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700; color: #5a4fcf">Debated</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2"><a href="#" style="color: #1d2340">Why parliament met on a Saturday</a></h3>
+<p style="margin: 0; font-size: 17px">Four laws on gang crime could not wait. What a special session is, and how rare it is.</p>
+<time style="margin-top: auto; font-size: 15px; color: #4b5170">6 June</time>
+</article>
+<article style="border: 2px solid #1d2340; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 15px; font-weight: 700; color: #5a4fcf">Proposed</span>
+<h3 style="margin: 0; font-size: 24px; line-height: 1.2"><a href="#" style="color: #1d2340">Eleven new bills before the summer</a></h3>
+<p style="margin: 0; font-size: 17px">One sentence each, and which committee will look at them first.</p>
+<time style="margin-top: auto; font-size: 15px; color: #4b5170">29 May</time>
+</article>
+</div>
+<a href="B-News.dc.html" style="display: inline-block; margin-top: 20px; font-weight: 700; padding: 10px 0">See all news</a>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<div style="background: #efeaff; border-radius: 28px; padding: 32px">
+<h2 style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; margin: 0 0 8px">Find out for yourself</h2>
+<p style="margin: 0 0 18px; font-size: 17px">Look up any vote, member or document, or download the numbers.</p>
+<form role="search" style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="bq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search votes, members and documents</label>
+<input id="bq" type="search" placeholder="Try “school choice” or a name" style="flex: 1 1 220px; font: inherit; font-size: 17px; padding: 13px 18px; border: 2px solid #1d2340; border-radius: 999px; background: #fff; color: #1d2340">
+<button type="submit" style="font: inherit; font-weight: 700; padding: 13px 22px; border: 0; border-radius: 999px; background: #1f56c4; color: #fff; cursor: pointer">Search</button>
+</form>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px">
+<a href="B-Dashboard.dc.html" style="background: #fff; color: #1d2340; text-decoration: none; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 16px">How parties vote</a>
+<a href="#" style="background: #fff; color: #1d2340; text-decoration: none; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 16px">Committees</a>
+<a href="#" style="background: #fff; color: #1d2340; text-decoration: none; border-radius: 999px; padding: 10px 16px; font-weight: 700; font-size: 16px">Open data (CSV)</a>
+</div>
+</div>
+<div style="background: #dff3ea; border-radius: 28px; padding: 32px">
+<h2 style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 30px; line-height: 1.1; margin: 0 0 8px">Learn how it works</h2>
+<p style="margin: 0 0 18px; font-size: 17px">Short lessons with questions to discuss, ready for a classroom or a study circle.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 10px">
+<li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; background: #fff; color: #1d2340; text-decoration: none; border-radius: 18px; padding: 14px 18px; font-weight: 700"><span>Who are the 349 members?</span><span style="font-weight: 400; color: #4b5170; white-space: nowrap">10 min</span></a></li>
+<li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; background: #fff; color: #1d2340; text-decoration: none; border-radius: 18px; padding: 14px 18px; font-weight: 700"><span>What does a committee do?</span><span style="font-weight: 400; color: #4b5170; white-space: nowrap">15 min</span></a></li>
+<li><a href="#" style="display: flex; justify-content: space-between; gap: 12px; background: #fff; color: #1d2340; text-decoration: none; border-radius: 18px; padding: 14px 18px; font-weight: 700"><span>How a government is formed</span><span style="font-weight: 400; color: #4b5170; white-space: nowrap">20 min</span></a></li>
+</ul>
+</div>
+</section>
+
+<section style="background: #1d2340; color: #ffffff">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: center">
+<div style="flex: 999 1 460px">
+<h2 style="font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', sans-serif; font-weight: 800; font-size: 32px; line-height: 1.1; margin: 0 0 10px">Go deeper with a subscription</h2>
+<p style="margin: 0; color: #dfe2f2; max-width: 58ch">A weekly briefing, voting histories for every member and early committee forecasts. [YOUR PRICE] a month.</p>
+</div>
+<a href="#" style="background: #ffd84d; color: #1d2340; text-decoration: none; padding: 14px 24px; border-radius: 999px; font-weight: 700">Start a subscription</a>
+</div>
+</section>
+</main>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 16px; color: #4b5170">
+<span>Open source. Data from Riksdagen and the Citizen Intelligence Agency.</span>
+<a href="#">About</a><a href="#">Open data</a><a href="#">Accessibility</a><a href="#">Source code</a>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 14px; color: #4b5170">Design direction mock-up. Headlines are sample content.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = [
+      ['Idea', 'The government writes a bill, or members write motions.'],
+      ['Committee', 'A committee of 17 members studies it and writes a report.'],
+      ['Debate', 'Members argue for and against in the chamber.'],
+      ['Vote', 'All 349 members can vote. A majority decides.'],
+      ['Law', 'The decision is published and comes into force.']
+    ];
+    return {
+      stops: base.map(([title, text], i) => {
+        const now = i === 3, done = i < 3;
+        return {
+          n: i + 1, title, text, now,
+          bg: now ? '#1d2340' : '#ffffff',
+          fg: now ? '#ffffff' : '#1d2340',
+          dot: now ? '#ffd84d' : (done ? '#1d2340' : '#efeaff'),
+          dotFg: now ? '#1d2340' : (done ? '#ffffff' : '#1d2340'),
+          shadow: now ? '0 10px 0 #1f56c4' : '0 6px 0 rgba(29,35,64,0.18)'
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

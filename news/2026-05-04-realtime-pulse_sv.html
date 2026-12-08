@@ -41,16 +41,25 @@
   </script>
 </head>
 <body>
-  <header>
-    <nav aria-label="Webbplatsnavigering">
-      <a href="../index.html?lang=sv">🗳️ Riksdagsmonitor</a>
-      <span aria-hidden="true"> · </span>
-      <a href="../political-intelligence_sv.html">Politisk intelligens</a>
-      <span aria-hidden="true"> · </span>
-      <a href="./2026-05-04-realtime-pulse.html" hreflang="en" lang="en">🇬🇧 English</a>
-    </nav>
-  </header>
-  <main>
+    <a class="rm-skip-link" href="#main" data-rm-frame-item="skip" data-i18n="frame.skipLink">Hoppa till innehållet</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="../index.html?lang=sv" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span><span class="rm-frame-tagline" data-i18n="frame.tagline">Sveriges riksdag, förklarad. Öppen källkod.</span></a>
+        <nav class="rm-frame-menu" aria-label="Huvudmeny" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Medlemssidor">
+            <li><a href="../news/index.html?lang=sv" data-rm-frame-item="news" aria-current="page" data-i18n="frame.menu.news">Nyheter</a></li>
+            <li><a href="../dashboard/index.html?lang=sv" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Översikter</a></li>
+            <li><a href="../learn/index.html?lang=sv" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Lär dig</a></li>
+          </ul>
+        </nav>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">Svenska</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Mörkt tema</button>
+          <a class="rm-frame-account" href="../subscribe/index.html?lang=sv" data-rm-account-link data-rm-account-label="Ditt konto" data-rm-frame-item="account" data-i18n="frame.subscribe">Prenumerera</a>
+        </div>
+      </div>
+    </header>
+<main id="main">
     <article>
       <header>
         <p class="article-type">Riksdagens intelligensrapport</p>
@@ -129,5 +138,39 @@
       </footer>
     </article>
   </main>
+    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Webbplatsinformation" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">Om oss</a></li>
+            <li><a href="../open-data/index.html" data-i18n="frame.footer.openData">Öppna data</a></li>
+            <li><a href="../privacy_sv.html" data-i18n="frame.footer.privacy">Integritet</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Tillgänglighet</a></li>
+            <li><a href="../sitemap_sv.html" data-i18n="frame.footer.sitemap">Webbplatskarta</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Källkod</a></li>
+          </ul>
+        </nav>
+        <nav class="rm-frame-languages" aria-label="Språk" data-i18n-attr="aria-label:frame.footer.languages">
+          <ul class="rm-frame-languages-list" role="list">
+            <li><a href="../news/2026-05-04-realtime-pulse.html" lang="en" hreflang="en" data-rm-frame-language="en">English</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse_sv.html" lang="sv" hreflang="sv" aria-current="true" data-rm-frame-language="sv">Svenska</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=da" lang="da" hreflang="da" data-rm-frame-language="da">Dansk</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=no" lang="nb" hreflang="nb" data-rm-frame-language="no">Norsk</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=fi" lang="fi" hreflang="fi" data-rm-frame-language="fi">Suomi</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=de" lang="de" hreflang="de" data-rm-frame-language="de">Deutsch</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=fr" lang="fr" hreflang="fr" data-rm-frame-language="fr">Français</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=es" lang="es" hreflang="es" data-rm-frame-language="es">Español</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=nl" lang="nl" hreflang="nl" data-rm-frame-language="nl">Nederlands</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=ar" lang="ar" hreflang="ar" dir="rtl" data-rm-frame-language="ar">العربية</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=he" lang="he" hreflang="he" dir="rtl" data-rm-frame-language="he">עברית</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=ja" lang="ja" hreflang="ja" data-rm-frame-language="ja">日本語</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=ko" lang="ko" hreflang="ko" data-rm-frame-language="ko">한국어</a></li>
+            <li><a href="../news/2026-05-04-realtime-pulse.html?lang=zh" lang="zh" hreflang="zh" data-rm-frame-language="zh">中文</a></li>
+          </ul>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor är öppen källkod. Data från Riksdagen och Citizen Intelligence Agency.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/browser/i18n-entry.ts"></script>
 </body>
 </html>

@@ -19,7 +19,13 @@
 describe('All Dashboards - Comprehensive Coverage', () => {
   // Note: PR #2349 split each dashboard onto a dedicated /dashboards/<slug>.html
   // page. Each dashboard's beforeEach below visits the matching page.
-  
+
+  // The 9 dashboards here are for subscribers (U5, ADR-002): the visitor is
+  // an active subscriber so the gate hands their charts to the loader.
+  beforeEach(() => {
+    cy.stubSubscriber();
+  });
+
   /**
    * Dashboard configuration for systematic testing
    */
@@ -116,6 +122,11 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       });
       
       it('should have dashboard heading', () => {
+        // The page's h1 is the dashboard's name (Direction A, U5); the
+        // framework finding is the h2 that opens its section, and the old
+        // dashboard heading is "More charts" above the other charts.
+        cy.get('main h1.rm-dashboard-name').should('be.visible');
+        cy.get(`main [data-rm-dashboard="${dashboard.slug}"] h2[data-rm-part="heading"]`).should('be.visible');
         cy.get(`#${dashboard.id} h2, #${dashboard.id} h3`).first().should('be.visible');
       });
       
@@ -228,12 +239,15 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       expect(slugs).to.have.length(9);
     });
 
-    it('home page hub should link to every dashboard slug', () => {
+    it('home page links the dashboard hub, and the hub links every dashboard slug', () => {
+      // The homepage redesign (U4) replaced its list of dashboards with one
+      // link to the hub; the hub's list now names every dashboard (U5).
       cy.visit('/');
-      cy.get('#political-intelligence-dashboards').should('exist');
+      cy.get('main a[href$="dashboard/index.html"], main a[href$="dashboard/"]').should('exist');
+      cy.visit('/dashboard/index.html');
       dashboards.forEach(dashboard => {
         cy.get(
-          `#political-intelligence-dashboards a[href$="dashboards/${dashboard.slug}.html"]`,
+          `#rm-specialised-dashboards a[href$="dashboards/${dashboard.slug}.html"]`,
         ).should('exist');
       });
     });

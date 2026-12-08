@@ -3,7 +3,7 @@ date: 2026-04-26
 subfolder: monthly-review
 slug: 2026-04-26-monthly-review
 source_folder: analysis/daily/2026-04-26/monthly-review
-generated_at: 2026-10-25T15:04:00.412Z
+generated_at: 2026-12-08T09:16:19.165Z
 language: en
 layout: article
 ---

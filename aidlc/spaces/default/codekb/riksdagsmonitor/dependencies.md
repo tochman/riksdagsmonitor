@@ -39,6 +39,31 @@ Text fallback:
 - CIA Data Sync feeds the data behind the Static Site Pages.
 - In the browser, the Homepage Dashboards and the CIA Intelligence Dashboard Entry use the CIA Data Library, which uses the Browser Shared Library.
 
+### Presentation layer dependencies *(2026-12-06)*
+
+```mermaid
+flowchart LR
+  LOC["Interface Translation Layer: locales frame namespace"] --> FRAME["Shared Page Frame"]
+  SECT["src/browser/frame/current-section.ts"] --> FRAME
+  FRAME --> HOMEP["Direction A Homepage"]
+  FRAME --> PCP["Public Content Pages"]
+  FRAME --> AMP["Account and Members Pages"]
+  FRAME --> SSP2["Static Site Pages"]
+  DAF["Direction A Design Foundation"] --> HOMEP
+  DAF --> PCP
+  DAF --> AMP
+  DAF --> SSP2
+  LSS["Legacy Site Stylesheet"] -->|"overrides on ties"| DAF
+  FONTS["Fontsource packages to public/fonts"] --> DAF
+  THEME["shared/theme.ts chart palettes"] --> SSP2
+```
+
+Text fallback: the frame texts come from the `frame` namespace of the locale files and the menu from `current-section.ts`; the Shared Page Frame is written into the homepage, the public content pages, the account and members pages and the hand-maintained dashboard pages. All of them are styled by the Direction A Design Foundation, which depends on the self-hosted fonts, and by the Legacy Site Stylesheet, which comes later in the cascade and wins ties. Dashboard charts take colours from `src/browser/shared/theme.ts`.
+
+- **Build scripts import browser modules**: `scripts/render-lib/chrome/header.ts` imports `src/browser/frame/current-section.ts`; `scripts/i18n-static-pages.ts` imports `src/browser/i18n/head-script.ts` and `languages.ts`; `scripts/generate-homepage/render.ts` imports `src/browser/cia/csv-utils.ts` and `src/browser/shared/analytics/periods.ts`. A change to those browser modules changes generated pages.
+- **Frame texts are read from JSON at build time** (`scripts/render-lib/chrome/frame-text.ts` reads `src/browser/i18n/locales/<lang>.json`) and fail loudly, naming each key, when a locale lacks a frame text (`tests/design-foundation/header.test.ts`).
+- **One stylesheet for every page**: all pages, including the 560 unmigrated news articles, link the same `styles.css`, so removing a legacy rule affects every page at once.
+
 ### Module-level notes
 
 - `src/browser/` has a clean layering: `shared` has no imports from `cia` or `dashboards`, and `cia` imports `shared`. Dashboards import `shared` and some `cia` modules. No circular imports were observed in the files read. A full graph was not computed.
@@ -60,6 +85,7 @@ Text fallback:
 | Sifo, Novus, Demoskop sites; lagradet.se; riksdagen.se | HTML scrape | polling, Lagradet, calendar fallback | Low to medium | Versioned cache keeps the last good data |
 | AWS S3, CloudFront, IAM (account 172017021075) | Hosting | CI and Release Pipelines | Critical for production | Manual redeploy; GitHub Pages DR |
 | npm registry | Packages | CI | High | `npm ci` with a lockfile; retries for htmlhint and linkinator installs |
+| Supabase, Stripe, email provider *(2026-12-06)* | Account, billing and alert services behind `/api/*` | Account and Members Pages, Shared Page Frame (session check) | Medium (paid tier only) | The frame and free pages keep working when the session check fails (`session-state.ts`); members' content stays hidden |
 
 ## Dependency Management
 
@@ -79,4 +105,5 @@ Text fallback:
 | Vendored libraries outside Dependabot | `js/lib/*` | Missed security fixes for legacy article charts | Generate from npm, as already done for Mermaid |
 | Dual TypeScript toolchains | `typescript` (6.x alias) and `typescript-7` | Maintenance overhead and possible divergence | Migration not finished |
 | Dev-only dependency set | All runtime libraries are devDependencies or peers | Correct for a static site; the npm package consumer supplies the peers | Informational |
+| Caret range on i18next *(2026-12-06)* | `"i18next": "^27.2.10"`, the only non-exact pin | A lockfile refresh can move the translation runtime | Pin exactly, like every other dependency |
 | No IaC for AWS resources | Names hard-coded in `deploy-s3.yml` | Configuration drift; documented controls (replica, WAF) cannot be verified | See `architecture.md` |

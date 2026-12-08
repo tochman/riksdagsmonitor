@@ -134,33 +134,33 @@ describe('Political Intelligence HTML Generation', () => {
           const sitemapFile = lang === 'en' ? 'sitemap.html' : `sitemap_${lang}.html`;
           expect(html).toContain(`/${indexFile}`);
           expect(html).toContain(`/${sitemapFile}`);
-          // Other-language anchor tags
+          // Other-language versions: the Direction A footer has no language
+          // row, so they are announced by the head's hreflang alternates and
+          // reached through the header language picker.
           for (const l of LANGUAGES) {
             if (l === lang) continue;
             const href = l === 'en' ? 'political-intelligence.html' : `political-intelligence_${l}.html`;
-            expect(html).toContain(`href="${href}"`);
+            expect(html).toMatch(new RegExp(`<link rel="alternate" hreflang="${l}" href="[^"]*/${href.replace('.', '\\.')}"`));
           }
         });
 
         it('renders a skip-link, semantic main, and ARIA-labelled TOC', () => {
-          expect(html).toContain('class="skip-link"');
+          expect(html).toContain('class="rm-skip-link"');
           // Unified chrome (render-lib/chrome.ts) targets `#main`.
           expect(html).toContain('href="#main"');
           expect(html).toContain('id="main"');
           expect(html).toContain('aria-label=');
         });
 
-        it('uses the unified `rm-site-header` chrome with theme toggle', () => {
-          expect(html).toContain('class="rm-site-header"');
+        it('uses the Direction A frame header with the theme switch', () => {
+          expect(html).toContain('data-rm-frame="header"');
           expect(html).toContain('id="theme-toggle"');
-          expect(html).toContain('class="rm-theme-toggle"');
+          expect(html).toContain('data-rm-theme-switch');
         });
 
-        it('uses the unified 3-column `rm-site-footer`', () => {
-          expect(html).toContain('class="rm-site-footer"');
-          expect(html).toContain('class="rm-footer-col rm-footer-brand"');
-          expect(html).toContain('class="rm-footer-col rm-footer-navigate"');
-          expect(html).toContain('class="rm-footer-col rm-footer-trust"');
+        it('uses the Direction A frame footer', () => {
+          expect(html).toContain('data-rm-frame="footer"');
+          expect(html).not.toContain('class="rm-footer-col rm-footer-brand"');
         });
 
         it('uses localized title and subtitle from PI_TRANSLATIONS', () => {

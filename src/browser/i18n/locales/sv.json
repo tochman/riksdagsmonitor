@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Nyheter",
-    "subtitle": "Senaste nyheterna och analyser från Sveriges Riksdag. AI-genererad politisk intelligens baserad på OSINT/INTOP-data om riksdag, regering och myndigheter.",
+    "subtitle": "Senaste nyheterna och analyserna från Sveriges riksdag, skrivna med AI utifrån offentliga handlingar om riksdag, regering och myndigheter.",
     "breadcrumbs": {
       "home": "Hem",
       "news": "Nyheter"
@@ -196,7 +196,10 @@
       "sort": "Sortera:",
       "newest": "Nyast först",
       "oldest": "Äldst först",
-      "titleSort": "Titel"
+      "titleSort": "Titel",
+      "kind": "Typ",
+      "more": "Fler filter",
+      "label": "Filter"
     },
     "noResults": "Inga artiklar matchade filtren",
     "i18n": {
@@ -207,7 +210,7 @@
       "showing": "Visar {{shown}} av {{total}} artiklar"
     },
     "aiNewsroomTitle": "AI-styrd nyhetsproduktion",
-    "aiNewsroomText": "Riksdagsmonitors agentbaserade nyhetsproduktionskedja är världens första helt AI-drivna politiska underrättelseredaktion för parlamentsövervakning. Med kraft från Claude Opus via GitHub Copilot Coding Agent producerar våra 10 specialiserade arbetsflöden (9 schemalagda + 1 vid behov) självständigt djupgående politiska analyser — inte ytliga sammanfattningar, utan strukturerade underrättelseprodukter med källverifiering, flerpartibalans och GDPR-kompatibel OSINT-metodik.",
+    "aiNewsroomText": "Riksdagsmonitors nyheter skrivs av AI. Tio automatiska arbetsflöden (nio schemalagda, ett vid behov) använder Claude Opus via GitHub Copilot coding agent för att göra offentliga handlingar till analyser av omröstningar, ledamöter och beslut, med kontrollerade källor, alla partier med och personuppgifter hanterade enligt GDPR.",
     "disclaimer": "Pågående förbättringar — vänligen",
     "disclaimerLink": "rapportera eventuella problem på GitHub",
     "clearFilters": "Rensa filter",
@@ -228,19 +231,15 @@
       "showEnglish": "Visa engelska artiklar",
       "showSwedish": "Visa svenska artiklar"
     },
-    "availableIn": "Tillgänglig på"
+    "availableIn": "Tillgänglig på",
+    "clearSearch": "Rensa sökningen",
+    "articleLanguageNote": {
+      "en": "Den här artikeln är på engelska.",
+      "sv": "Den här artikeln är på svenska."
+    }
   },
   "home": {
-    "skip_to_main_content": "Hoppa till huvudinnehåll",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">Svensk valunderrättelseplattform 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "Riksdagsövervakning i realtid · Koalitionsförutsägelser · 45 riskregler · 50+ års data",
-    "election_in_13_september_2026": "Val om: <span id=\"countdown\">13 september 2026 (Andra söndagen i september)</span>",
-    "t_13_september_2026_second_sunday": "13 september 2026 (Andra söndagen i september)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> Politiker övervakade",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> Riksdagsomröstningar",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> Dokument behandlade",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> Regeringspropositioner",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> Utskottsbeslut",
+    "page_title": "Riksdagsmonitor | Svensk valunderrättelseplattform 2026 | Parlamentsövervakning",
     "attr": {
       "aria_label_news": "Nyheter",
       "aria_label_news_coverage_types": "Typer av nyhetsbevakning",
@@ -251,100 +250,77 @@
       "aria_label_back_to_top": "Tillbaka till toppen",
       "title_back_to_top": "Tillbaka till toppen"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> AI-driven politisk journalistik",
-    "ai_generated_political_intelligence_coverage": "AI-genererad politisk underrättelserapportering av Sveriges riksdag, skapad dagligen av AI-agenter med Citizen Intelligence Agency OSINT-data. Automatiserad analys av regeringspropositioner, utskottsbetänkanden, oppositionsmotioner, riksdagsfrågor och kvällsfördjupningar — på 14 språk.",
-    "committee_reports": "📋 Utskottsbetänkanden",
-    "government_propositions": "📜 Propositioner",
-    "opposition_motions": "✊ Oppositionsmotioner",
-    "parliamentary_questions": "❓ Riksdagsfrågor",
-    "evening_analysis": "🌙 Kvällsanalys",
-    "t_14_languages": "🌍 14 språk",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>Läs senaste nyheterna</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> Underrättelsepanel",
-    "explore_interactive_visualizations_powered_by": "Utforska interaktiva visualiseringar från Citizen Intelligence Agency — valprognos 2026, partiprestandaanalys, 45-reglers riskbedömning för 349 riksdagsledamöter, koalitionsstabilitet och utskottsnätverksanalys.",
-    "election_2026_predictions": "🗳️ Valprognos 2026",
-    "party_performance": "📈 Partiprestanda",
-    "risk_assessment": "⚠️ Riskbedömning",
-    "coalition_analysis": "🤝 Koalitionsanalys",
-    "committee_networks": "🏛️ Utskottsnätverk",
-    "mp_rankings": "👥 Ledamotsranking",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>Öppna panelen</span>",
-    "current_coalition_tido_agreement": "Nuvarande koalition: Tidöavtalet",
-    "formation_october_2022_status_active": "Bildande: oktober 2022 | Status: Aktiv | Majoritet: 176 mandat (av 349 totalt)",
-    "coalition_stability_assessment": "Koalitionsstabilitetsbedömning",
-    "majority_margin_1_seat_narrow": "<strong>Majoritetsmarginal:</strong> 1 mandat (knapp)",
-    "cia_risk_assessment_12_major": "<strong>CIA Riskbedömning:</strong> 12 ALLVARLIGA varningar, 5 KRITISKA varningar upptäckta (senaste 90 dagarna)",
-    "fragility_indicators_ideological_tensions_between": "<strong>Sårbarhetsindikatorer:</strong> Ideologiska spänningar mellan SD och L, sårbar för avhopp",
-    "stability_score_moderate_risk_72": "<strong>Stabilitetspoäng:</strong> Måttlig risk (72%)",
-    "political_intelligence_dashboards": "📊 Politiska underrättelsepaneler",
-    "nine_specialised_dashboards_covering_election": "Nio specialiserade paneler som täcker valcykler, partiprestanda, utskott, koalitioner, säsongsmönster, övervakning före val, anomalidetektion, ministrar och risk — byggda på Citizen Intelligence Agency OSINT-data och Sveriges Riksdags öppna data-API.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/parties_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/committees_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/coalitions_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/seasonal-patterns_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/pre-election_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/anomaly-detection_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/ministers_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a> <a href=\"dashboards/risk_sv.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Öppna panel →</span></span></a>",
-    "comprehensive_intelligence_platform": "Omfattande underrättelseplattform",
-    "cia_delivers_systematic_political_transparency": "CIA levererar systematisk politisk transparens genom 45 riskregler inom 4 domäner och 5 analytiska ramverk.",
-    "real_time_monitoring": "🔍 Övervakning i realtid",
-    "coalition_prediction": "📊 Koalitionsförutsägelse",
-    "t_4_election_scenarios_modeled": "4 valscenarier modellerade",
-    "historical_pattern_analysis_1971_2024": "Historisk mönsteranalys (1971-2024)",
-    "party_discipline_tracking": "Partidisciplinuppföljning",
-    "defection_probability_estimation": "Avhoppsannolikhetsbedömning",
-    "government_formation_simulation": "Regeringsbildningssimulering",
-    "fact_checking_infrastructure": "✅ Faktakontrolleringsinfrastruktur",
-    "politician_claims_vs_voting_records": "Politikers påståenden kontra röstprotokoll",
-    "party_platform_consistency_analysis": "Partiplattformkonsistensanalys",
-    "campaign_promise_tracking": "Vallöftesuppföljning",
-    "real_time_debate_verification": "Debattverifiering i realtid",
-    "historical_accountability_metrics": "Historiska ansvarighetsmått",
-    "t_45_behavioral_risk_rules_active": "45 beteenderiskregler aktiva",
-    "minor_major_critical_severity_levels": "MINDRE/ALLVARLIG/KRITISK allvarlighetsgrader",
-    "automated_alert_system": "Automatiserat varningssystem",
-    "trend_analysis_for_context": "Trendanalys för kontext",
-    "transparent_methodology": "Transparent metodik",
-    "t_45_risk_rules_across_4": "45 riskregler inom 4 domäner",
-    "politician_level_20_rules_attendance": "<strong>Politikernivå (20 regler):</strong> Närvaro, röstkonsistens, rollkonflikter, produktivitet",
-    "party_level_12_rules_coalition": "<strong>Partinivå (12 regler):</strong> Koalitionsdisciplin, ideologisk förskjutning, interna konflikter",
-    "committee_level_8_rules_legislative": "<strong>Utskottsnivå (8 regler):</strong> Lagstiftningsproduktivitet, partipolitisk låsning, expertutlåtanden",
-    "ministry_level_5_rules_budget": "<strong>Departementsnivå (5 regler):</strong> Budgetöverskridanden, policyfel, brister i ansvarighet",
-    "t_5_analytical_frameworks": "5 analytiska ramverk",
-    "temporal_analysis_trend_detection_across": "<strong>Temporalanalys:</strong> Trenddetektering över tidsperioder",
-    "comparative_analysis_cross_party_mp": "<strong>Jämförande analys:</strong> Tvärparti/ledamotsbenchmarking",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>Mönsterigenkänning:</strong> Beteendeavvikelsedetektering",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>Prediktiv underrättelse:</strong> Valprognoser, koalitionsmodellering",
-    "network_analysis_influence_mapping_collaboration": "<strong>Nätverksanalys:</strong> Inflytandekartläggning, samarbetsmönster",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agencys dataprodukter",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor drivs av <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a> — en OSINT-plattform med öppen källkod som bearbetar svenska parlamentariska data till handlingsbara underrättelseprodukter.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> Riskbedömningsrapporter",
-    "t_45_risk_rules_across_4_2": "45 riskregler inom 4 domäner analyserar politikerbeteende, partidisciplin, utskottseffektivitet och departementsansvarighet i realtid.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> Säsongsbetonad aktivitetsanalys",
-    "z_score_anomaly_detection_identifies": "Z-poäng avvikelsedetektering identifierar ovanliga parlamentariska aktivitetsmönster per kvartal, med historiska baslinjer från 2002 till idag.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> Valcykelunderrättelser",
-    "performance_tracking_across_9_election": "Prestandauppföljning över 9+ valcykler (1994–2034) med prediktiv riskprognos, partinivåanalys och koalitionssannolikhetsmodellering.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> Öppen dataintegration",
-    "all_intelligence_products_are_derived": "Alla underrättelseprodukter härleds från officiella öppna datakällor. Visualiseringar uppdateras automatiskt via nattliga datapipelines med 24-timmars cachning.",
-    "all_data_products_available_through": "Alla dataprodukter tillgängliga via Citizen Intelligence Agency-plattformen med realtidsuppdateringar från Sveriges riksdags öppna data-API:er.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> Datakällor &amp; integration",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor integrerar flera auktoritativa svenska och internationella datakällor:",
-    "swedish_parliament_riksdagen": "Sveriges riksdag",
-    "official_parliamentary_data_including_votes": "Officiell parlamentarisk data inklusive omröstningar, dokument, utskottsarbete och ledamotsinformation.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "Valmyndigheten",
-    "historical_election_results_voter_turnout": "Historiska valresultat, valdeltagande och valstatistik för samtliga nationella val.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "Ekonomistyrningsverket (ESV)",
-    "government_budget_data_public_spending": "Statsbudgetdata, analys av offentliga utgifter och finansiell ansvarighetsrapportering.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "Världsbankens öppna data",
-    "country_level_economic_and_development": "Ekonomiska och utvecklingsindikatorer på landsnivå för internationell jämförande analys.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AI-styrd nyhetsproduktion",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitors agentbaserade nyhetsproduktionskedja är världens första helt AI-drivna politiska underrättelseredaktion för parlamentsövervakning. Med kraft från Claude Opus via GitHub Copilot Coding Agent producerar våra 10 specialiserade arbetsflöden (9 schemalagda + 1 vid behov) självständigt djupgående politiska analyser — inte ytliga sammanfattningar, utan strukturerade underrättelseprodukter med källverifiering, flerpartibalans och GDPR-kompatibel OSINT-metodik.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> Politisk Underrättelseanalys",
-    "deep_dive_analysis_of_swedish": "Djupanalys av svensk riksdagsdynamik, partistrategier och lagstiftningstrender.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> Navigera partidynamik",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> Följ lagförslag",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> Övervaka riskindikatorer",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> Undersök röstmönster",
-    "explore_intelligence_products": "Utforska underrättelseprodukter →",
-    "page_title": "Riksdagsmonitor | Svensk valunderrättelseplattform 2026 | Parlamentsövervakning"
+    "hero": {
+      "title": "Vad riksdagen beslutade den här veckan",
+      "lead": "Enkla förklaringar av riksdagens omröstningar, debatter och beslut, med datan bakom dem."
+    },
+    "seats": {
+      "summary": "Riksdagens 349 platser, per parti:",
+      "caption": "Platser per parti",
+      "vacant": "Vakant",
+      "independent": "Politisk vilde",
+      "unit": "platser"
+    },
+    "thisWeek": {
+      "title": "Den här veckan i kammaren",
+      "quiet": "Kammaren har inga beslut den här veckan. Här är de senaste.",
+      "none": "Det finns inga artiklar om beslut ännu.",
+      "allNews": "Alla nyheter"
+    },
+    "search": {
+      "title": "Kolla fakta",
+      "label": "Sök omröstningar, ledamöter och dokument",
+      "button": "Sök",
+      "noMatch": "Inget matchade din sökning. Pröva översikterna eller de öppna datan i stället.",
+      "unavailable": "Sökningen fungerar inte just nu. Pröva översikterna eller de öppna datan i stället.",
+      "kinds": {
+        "member": "Ledamöter",
+        "vote": "Omröstningar",
+        "document": "Dokument"
+      },
+      "votes": "Varje omröstning, per parti och ledamot",
+      "votesLink": "Omröstningar",
+      "dashboards": "Översikter över partier och utskott",
+      "dashboardsLink": "Översikter",
+      "download": "Ladda ner datan som CSV",
+      "downloadLink": "Öppna data"
+    },
+    "steps": {
+      "title": "Hur ett lagförslag blir lag",
+      "lead": "Fyra steg som varje beslut går igenom. Varje steg leder till en kort lektion med frågor att diskutera.",
+      "bill": {
+        "title": "Proposition eller motion",
+        "text": "Regeringen lägger fram ett förslag, och ledamöterna svarar med motioner."
+      },
+      "committee": {
+        "title": "Utskott",
+        "text": "Ett av 15 utskott går igenom förslaget och skriver ett betänkande."
+      },
+      "debate": {
+        "title": "Debatt",
+        "text": "Ledamöterna debatterar betänkandet i kammaren."
+      },
+      "vote": {
+        "title": "Omröstning",
+        "text": "Alla 349 ledamöter kan rösta, och majoriteten bestämmer."
+      }
+    },
+    "subscribe": {
+      "title": "Fördjupad analys varje vecka",
+      "text": "Prenumeranter får en veckorapport, ledamöternas röstningshistorik och prognoser för utskotten. Avsluta när du vill.",
+      "button": "Börja prenumerera",
+      "price": "9 € i månaden"
+    },
+    "parties": {
+      "V": "Vänsterpartiet",
+      "S": "Socialdemokraterna",
+      "MP": "Miljöpartiet",
+      "C": "Centerpartiet",
+      "L": "Liberalerna",
+      "KD": "Kristdemokraterna",
+      "M": "Moderaterna",
+      "SD": "Sverigedemokraterna"
+    }
   },
   "politicians": {
     "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -757,6 +733,520 @@
     "language": {
       "label": "Språk",
       "select": "Välj språk"
+    }
+  },
+  "frame": {
+    "skipLink": "Hoppa till innehållet",
+    "menuLabel": "Huvudmeny",
+    "menu": {
+      "news": "Nyheter",
+      "dashboards": "Översikter",
+      "learn": "Lär dig",
+      "members": "Medlemssidor"
+    },
+    "theme": {
+      "label": "Mörkt tema",
+      "on": "Mörkt tema är på",
+      "off": "Mörkt tema är av"
+    },
+    "subscribe": "Prenumerera",
+    "account": "Ditt konto",
+    "tagline": "Sveriges riksdag, förklarad. Öppen källkod.",
+    "footer": {
+      "label": "Webbplatsinformation",
+      "about": "Om oss",
+      "openData": "Öppna data",
+      "privacy": "Integritet",
+      "accessibility": "Tillgänglighet",
+      "sitemap": "Webbplatskarta",
+      "sourceCode": "Källkod",
+      "languages": "Språk",
+      "credit": "Riksdagsmonitor är öppen källkod. Data från Riksdagen och Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "Lär dig",
+    "lead": "Fem korta lektioner om hur riksdagen fungerar, var och en byggd kring en verklig omröstning, med frågor att diskutera.",
+    "empty": {
+      "title": "Lektionerna finns på engelska och svenska",
+      "body": "Lektionerna är skrivna på engelska och svenska. Välj ett av språken för att läsa.",
+      "showEnglish": "Lektioner på engelska",
+      "showSwedish": "Lektioner på svenska"
+    }
+  },
+  "openData": {
+    "title": "Öppna data",
+    "lead": "Alla tabeller bakom sajten, som CSV-filer du kan öppna i vilket kalkylprogram som helst.",
+    "toc": "På den här sidan",
+    "sourceTitle": "Var datan kommer ifrån",
+    "licence": "Alla filer publiceras enligt riksdagens villkor för öppna data.",
+    "licenceLink": "Riksdagens villkor för öppna data",
+    "credit": "Källa:",
+    "filesTitle": "Filerna",
+    "caption": "Alla CSV-filer bakom sajten, med dagen då sajten senast byggdes.",
+    "dataset": "Datamängd",
+    "format": "Format",
+    "lastUpdated": "Senast uppdaterad",
+    "useTitle": "Att använda datan",
+    "use": "Varje översikt har också en länk för att ladda ner just den tabell den visar. Om du publicerar något som bygger på filerna, ange gärna riksdagen och Citizen Intelligence Agency som källa.",
+    "size": "Storlek",
+    "download": "Ladda ner",
+    "source": "Datan kommer från riksdagens öppna data och samlas i tabeller av Citizen Intelligence Agency, ett projekt med öppen källkod.",
+    "riksdagen": "Riksdagens egna öppna data"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "Senaste data",
+      "label": "Period",
+      "session": "Riksmötet {{session}}",
+      "term": "Mandatperioden {{term}}",
+      "all": "Alla data"
+    },
+    "change": {
+      "points": "{{change}} procentenheter mot föregående period",
+      "value": "{{change}} mot föregående period",
+      "same": "Samma som föregående period",
+      "none": "Ingen tidigare period att jämföra med"
+    },
+    "figure": {
+      "seats": "Platser i riksdagen",
+      "parties": "Partier med platser",
+      "votesCast": "Registrerade röster",
+      "documents": "Dokument",
+      "committees": "Utskott",
+      "pairs": "Jämförda partipar",
+      "votesHeld": "Hållna omröstningar",
+      "perYear": "Omröstningar per år",
+      "unusualQuarters": "Ovanliga kvartal",
+      "criticalQuarters": "Mycket ovanliga kvartal",
+      "bills": "Propositioner",
+      "members": "Räknade ledamöter",
+      "highest": "Högst: {{name}}",
+      "lowest": "Lägst: {{name}}",
+      "votesCounted": "Räknade omröstningar",
+      "votes": "Omröstningar under perioden",
+      "smallestMargin": "Minsta marginal"
+    },
+    "labels": {
+      "score": "Poäng",
+      "term": "Mandatperiod",
+      "approval": "Andel bifall",
+      "severity": "Hur ovanligt",
+      "member": "Ledamot",
+      "rule": "Regel",
+      "noParty": "Inget parti",
+      "seats": "Platser",
+      "votesCast": "Registrerade röster",
+      "documents": "Dokument",
+      "votedAlike": "Röstade lika",
+      "pair": "Partipar",
+      "sharedVotes": "Omröstningar där båda deltog",
+      "votesHeld": "Hållna omröstningar",
+      "quarter": "Kvartal {{quarter}}",
+      "quarterHeading": "Kvartal",
+      "kind": "Slag",
+      "bills": "Propositioner",
+      "riskScore": "Genomsnittlig riskpoäng",
+      "riskLevel": "Risknivå",
+      "ministry": "Departement",
+      "category": "Kategori",
+      "party": "Parti",
+      "shareWithGovernment": "Andel röster med regeringen",
+      "votesWithGovernment": "Röster med regeringen",
+      "votesCounted": "Räknade omröstningar",
+      "matter": "Ärende",
+      "date": "Datum",
+      "yes": "Ja",
+      "no": "Nej",
+      "margin": "Marginal",
+      "attendance": "Närvaro",
+      "received": "Mottagna ärenden",
+      "reported": "Lämnade betänkanden",
+      "committee": "Utskott",
+      "year": "År",
+      "value": "Värde"
+    },
+    "explainerHeading": "Vad detta visar",
+    "download": "Ladda ner data (CSV)",
+    "fullData": "Ladda ner alla data bakom detta (stor CSV-fil)",
+    "noData": "Det finns inga data för den här perioden.",
+    "loadError": "Data kunde inte laddas. Försök igen.",
+    "retry": "Försök igen",
+    "loading": "Laddar data…",
+    "moreCharts": "Fler diagram",
+    "showValues": "Visa värdena"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "Platser i riksdagen",
+      "finding": "{{party}} har flest platser: {{seats}} av {{total}}",
+      "explainer": "Platserna som varje partis ledamöter i riksdagen har nu. Räknade platser: {{total}}."
+    },
+    "parties": {
+      "title": "Registrerade röster per parti",
+      "finding": "{{period}}: ledamöter från {{party}} hade flest registrerade röster ({{count}})",
+      "explainer": "Varje partis registrerade röster under året: ja, nej, avstår och frånvarande. Större partier har fler röster. Registrerade röster: {{total}}."
+    },
+    "committees": {
+      "title": "Dokument per utskott",
+      "finding": "{{period}}: {{committee}} behandlade flest dokument ({{count}})",
+      "explainer": "Dokumenten som varje utskott behandlade under året. Räknade dokument: {{total}}."
+    },
+    "coalitions": {
+      "title": "Hur ofta partier röstar lika",
+      "finding": "{{pair}} röstade oftast lika: i {{share}} av omröstningarna där båda deltog",
+      "explainer": "För varje partipar: andelen omröstningar där båda röstade likadant. Ledamöter utan parti räknas inte. Jämförda par: {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "Omröstningar per år under mandatperioden",
+      "finding": "{{period}}: flest omröstningar hölls {{year}} ({{count}})",
+      "explainer": "Omröstningarna under varje år av mandatperioden. Ett år räknas till den period det börjar i. Räknade år: {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "Omröstningar per kvartal",
+      "finding": "{{period}}: det mest aktiva kvartalet var {{quarter}} (hållna omröstningar: {{count}})",
+      "explainer": "Omröstningarna under varje kvartal av året. Räknade omröstningar: {{total}}."
+    },
+    "preElection": {
+      "title": "Sista kvartalet varje år före valet",
+      "finding": "Omröstningar sista kvartalet {{year}}: {{count}}",
+      "explainer": "Kvartalet oktober till december varje år före valet, jämfört med året innan. Räknade år: {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "Ovanliga kvartal",
+      "finding": "Vanligast: {{type}} ({{count}} av {{total}} ovanliga kvartal)",
+      "explainer": "Kvartal där omröstningar, närvaro eller dokument låg långt från det normala för årstiden. Ovanliga kvartal: {{total}}.",
+      "types": {
+        "attendance": "Ovanlig närvaro",
+        "votes": "Ovanligt antal omröstningar",
+        "document": "Ovanligt antal dokument",
+        "votesAndAttendance": "Ovanliga omröstningar och närvaro"
+      }
+    },
+    "ministers": {
+      "title": "Departementens produktion",
+      "finding": "{{period}}: {{ministry}} tog fram flest dokument ({{count}})",
+      "findingOne": "{{period}}: dokument som {{ministry}} tog fram ({{count}})",
+      "explainer": "Dokument och propositioner som togs fram under varje kvartal av året. Departement i underlaget: {{ministries}}."
+    },
+    "risk": {
+      "title": "Genomsnittlig riskpoäng per parti",
+      "finding": "Ledamöter från {{party}} har högst genomsnittlig riskpoäng: {{score}}",
+      "explainer": "Den genomsnittliga riskpoängen för varje partis ledamöter, viktad efter antalet ledamöter. Ledamöter utan parti räknas inte. Räknade ledamöter: {{members}}."
+    },
+    "politician": {
+      "title": "Ledamöter per risknivå",
+      "finding": "Risknivån som flest ledamöter har: {{level}} ({{count}} av {{total}})",
+      "explainer": "Hur många ledamöter som har låg, medel eller hög risknivå. Räknade ledamöter: {{total}}.",
+      "levels": {
+        "low": "Låg",
+        "medium": "Medel",
+        "high": "Hög"
+      }
+    },
+    "related": "Fler översikter",
+    "allDashboards": "Alla översikter",
+    "newViews": "Omröstningar, närvaro och utskott",
+    "governmentAlignment": {
+      "title": "Röster med regeringen",
+      "pageTitle": "Röster med regeringen | Riksdagsmonitor",
+      "lead": "Hur ofta varje parti röstar som regeringen.",
+      "finding": "{{period}}: {{party}} röstade med regeringen i {{share}} av omröstningarna",
+      "explainer": "Andelen omröstningar där varje parti röstade som regeringspartierna. Räknade omröstningar: {{votes}}. Med få omröstningar kan en enda omröstning ändra en andel mycket."
+    },
+    "closeVotes": {
+      "title": "Jämnaste omröstningarna",
+      "pageTitle": "Jämnaste omröstningarna | Riksdagsmonitor",
+      "lead": "Riksdagens omröstningar med minst skillnad mellan ja och nej.",
+      "finding": "{{period}}: den jämnaste omröstningen gällde {{matter}}, med en marginal på {{margin}}",
+      "narrow": "Marginal på {{margin}} eller mindre",
+      "explainer": "Skillnaden mellan ja och nej i kammaren för varje omröstning, minst först. Omröstningar under perioden: {{votes}}. Varje ärende länkar till artikeln om det, eller till omröstningen på data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "Närvaro",
+      "pageTitle": "Närvaro | Riksdagsmonitor",
+      "lead": "Hur ofta varje partis ledamöter var närvarande vid riksdagens omröstningar.",
+      "finding": "{{period}}: {{party}} hade bäst närvaro, närvarande i {{share}} av omröstningarna",
+      "explainer": "Andelen av varje partis röster där ledamöterna var närvarande. Räknade omröstningar: {{votes}}. Sök upp en ledamot nedan.",
+      "lookupLabel": "Sök upp en ledamot",
+      "lookupButton": "Visa närvaro",
+      "member": "{{name}} var närvarande i {{share}} av omröstningarna under perioden.",
+      "memberNone": "Inga registrerade omröstningar för {{name}} under perioden.",
+      "memberUnknown": "Ingen ledamot med det namnet. Välj ett namn i listan."
+    },
+    "committeeWorkload": {
+      "title": "Utskottens arbetsbörda",
+      "pageTitle": "Utskottens arbetsbörda | Riksdagsmonitor",
+      "lead": "De ärenden varje utskott i riksdagen tog emot och de betänkanden det lämnade.",
+      "finding": "{{period}}: {{committee}} tog emot flest ärenden ({{count}})",
+      "explainer": "Ärenden som varje utskott tog emot och betänkanden det lämnade under året. Mottagna ärenden: {{received}}. Lämnade betänkanden: {{reported}}."
+    }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "Prenumerera",
+      "lead": "Allt på sajten är gratis att läsa. En prenumeration öppnar de interaktiva översikterna för prenumeranter, och du får dessutom en veckogenomgång, varje ledamots fullständiga röstningshistorik och prognoser för utskotten."
+    },
+    "compare": {
+      "title": "Gratis och för prenumeranter",
+      "feature": "Funktion",
+      "free": "Gratis",
+      "subscriber": "Prenumerant",
+      "included": "Ingår",
+      "notIncluded": "Ingår inte",
+      "rows": {
+        "news": "Nyheter och analyser",
+        "dashboards": "De kostnadsfria översikterna",
+        "subscriberDashboards": "De interaktiva översikterna för prenumeranter",
+        "openData": "Öppna data att ladda ner",
+        "learn": "Lektionerna i Lär dig",
+        "briefing": "Veckogenomgång via e-post",
+        "histories": "Varje ledamots fullständiga röstningshistorik",
+        "forecasts": "Prognoser för utskotten",
+        "alerts": "Sparade sökningar med bevakning via e-post"
+      }
+    },
+    "plans": {
+      "legend": "Välj en plan",
+      "monthly": "Månadsvis",
+      "yearly": "Årsvis",
+      "perMonth": "{{price}} i månaden",
+      "perYear": "{{price}} om året",
+      "yearlyNote": "Två månader gratis jämfört med att betala varje månad."
+    },
+    "form": {
+      "email": "E-postadress",
+      "emailHelp": "Logga in innan du betalar. Vi mejlar dig en länk. Öppna den, så kommer du tillbaka hit och betalar för planen du valde.",
+      "sendLink": "Mejla mig en inloggningslänk",
+      "sendingLink": "Skickar länken …",
+      "invalidEmail": "Skriv en giltig e-postadress, till exempel namn@example.org.",
+      "continue": "Fortsätt till betalning",
+      "busy": "Öppnar betalsidan …",
+      "secure": "Du betalar på betaltjänstens säkra sida, och dina kortuppgifter når aldrig den här sajten. Moms läggs till där ditt land kräver det. Du kan säga upp prenumerationen när du vill."
+    },
+    "notice": {
+      "cancelled": "Ingen betalning gjordes. Välj en plan nedan för att försöka igen.",
+      "confirming": "Din betalning bekräftas. Medlemssidorna öppnas så snart det är klart.",
+      "stillConfirming": "Din betalning bekräftas fortfarande. Det kan ta några minuter.",
+      "failed": "Betalningen gick inte igenom, och ingen prenumeration startades. Försök igen eller använd ett annat kort.",
+      "unavailable": "Det går inte att teckna en prenumeration just nu. Resten av sajten fungerar som vanligt. Försök igen senare.",
+      "checkEmail": "Titta i din e-post. Vi har skickat en inloggningslänk till dig. Öppna den på den här enheten för att gå vidare till betalningen.",
+      "signin": "Logga in för att slutföra. Skriv din e-postadress nedan, så skickar vi en inloggningslänk.",
+      "alreadyActive": "Du har redan en prenumeration.",
+      "paymentFailed": "Din senaste betalning gick inte igenom. Uppdatera ditt kort under Ändra eller säg upp plan för att behålla prenumerationen.",
+      "subscriptionEnded": "Din prenumeration har upphört. Välj en plan för att prenumerera igen.",
+      "cancelsOn": "Din prenumeration upphör den {{date}}. Du har full tillgång fram till dess."
+    },
+    "links": {
+      "signIn": "Logga in",
+      "members": "Öppna medlemssidorna",
+      "plans": "Se planerna",
+      "reload": "Kontrollera igen"
+    },
+    "account": {
+      "title": "Ditt konto",
+      "planTitle": "Din plan",
+      "loading": "Hämtar din plan …",
+      "plan": "Plan",
+      "renewsOn": "Förnyas den",
+      "endsOn": "Upphör den",
+      "endedOn": "Upphörde den",
+      "manage": "Ändra eller säg upp plan",
+      "manageHelp": "Du byter eller säger upp din plan på betaltjänstens sida och kommer sedan tillbaka hit.",
+      "signedOut": "Logga in för att se ditt konto.",
+      "noPlan": "Du har ingen prenumeration.",
+      "unavailable": "Din plan kan inte visas just nu. Försök igen senare.",
+      "portalUnavailable": "Det går inte att ändra plan just nu. Försök igen senare."
+    }
+  },
+  "alerts": {
+    "save": {
+      "button": "Spara sökningen",
+      "busy": "Sparar…",
+      "saved": "Sparad – se dina sparade sökningar i medlemsområdet.",
+      "signedOut": "Prenumeranter kan få bevakning av den här sökningen",
+      "ended": "Din prenumeration har upphört. Förnya den för att få bevakning av den här sökningen.",
+      "limit": "Du har redan 25 sparade sökningar, vilket är max. Ta bort en i medlemsområdet för att spara den här.",
+      "invalid": "En sparad sökning måste ha 2 till 200 tecken.",
+      "failed": "Sökningen kunde inte sparas. Försök igen.",
+      "retry": "Försök igen"
+    },
+    "links": {
+      "savedSearches": "Dina sparade sökningar",
+      "renew": "Förnya prenumerationen"
+    }
+  },
+  "members": {
+    "gate": {
+      "checking": "Kontrollerar din prenumeration…",
+      "signedOut": "Logga in för att öppna medlemssidorna.",
+      "sessionExpired": "Din inloggning har gått ut. Logga in igen för att fortsätta.",
+      "ended": "Din prenumeration har upphört. Förnya den för att öppna medlemssidorna igen.",
+      "renew": "Förnya prenumerationen",
+      "unavailable": "Medlemssidorna går inte att nå just nu. Försök igen senare."
+    },
+    "hub": {
+      "title": "Medlemssidor",
+      "lead": "Allt som ingår i din prenumeration, på ett ställe.",
+      "newCount": "Nya träffar i dina senaste bevakningar: {{count}}",
+      "links": {
+        "history": "Röstningshistorik",
+        "forecasts": "Prognoser för utskotten",
+        "briefings": "Veckobrev",
+        "searches": "Sparade sökningar"
+      }
+    },
+    "history": {
+      "title": "Röstningshistorik",
+      "lead": "Varje röst en ledamot har lagt under mandatperioden, den senaste först.",
+      "searchLabel": "Sök en ledamot",
+      "searchHelp": "Skriv en del av ett namn och välj sedan en ledamot i listan.",
+      "matches": "Ledamöter som matchar: {{count}}",
+      "loading": "Hämtar rösterna…",
+      "missing": "Det finns ingen röstningshistorik för den här ledamoten än. Den läggs till vid nästa nattliga uppdatering.",
+      "failed": "Rösterna kunde inte hämtas. Försök igen.",
+      "noVotes": "Den här ledamoten har inte röstat än under mandatperioden.",
+      "tookSeat": "Tog plats i riksdagen den {{date}}.",
+      "caption": "Röster av {{name}} under mandatperioden: {{count}}",
+      "columns": {
+        "date": "Datum",
+        "matter": "Ärende",
+        "subject": "Gäller",
+        "vote": "Röst"
+      },
+      "votes": {
+        "yes": "Ja",
+        "no": "Nej",
+        "abstain": "Avstod",
+        "absent": "Frånvarande"
+      }
+    },
+    "forecasts": {
+      "title": "Prognoser för utskotten",
+      "lead": "När varje utskott väntas lämna betänkande om sina öppna ärenden, utifrån hur lång tid det har tagit under mandatperioden.",
+      "week": "vecka {{week}}, {{year}}",
+      "expected": "Väntas {{week}}",
+      "basis": "Utifrån utskottets mediantid för handläggning under mandatperioden ({{count}} ärenden)",
+      "tooLittleData": "För lite underlag för en prognos",
+      "empty": "Inget utskott har öppna ärenden just nu."
+    },
+    "briefings": {
+      "title": "Veckobrev",
+      "lead": "Alla nummer av veckobrevet, det senaste först.",
+      "empty": "Det finns inga veckobrev än. Det första kommer den här veckan.",
+      "read": "Läs",
+      "readLabel": "Läs {{title}}",
+      "loading": "Hämtar veckobrevet…",
+      "failed": "Veckobrevet kunde inte hämtas. Försök igen."
+    },
+    "searches": {
+      "title": "Sparade sökningar",
+      "lead": "Vi mejlar dig när något nytt matchar en sparad sökning.",
+      "listTitle": "Dina sparade sökningar",
+      "new": "Nytt",
+      "newCount": "Nya träffar i den senaste bevakningen: {{count}}",
+      "savedOn": "Sparad den {{date}}",
+      "delete": "Ta bort",
+      "deleteLabel": "Ta bort den sparade sökningen ”{{query}}”",
+      "deleted": "Den sparade sökningen togs bort.",
+      "deleteFailed": "Den sparade sökningen kunde inte tas bort. Försök igen.",
+      "empty": "Du har inga sparade sökningar. Sök på startsidan och välj sedan att spara sökningen.",
+      "failed": "Dina sparade sökningar kunde inte hämtas. Försök igen."
+    }
+  },
+  "signIn": {
+    "title": "Logga in",
+    "lead": "Vi mejlar dig en länk. Öppna den på den här enheten så är du inloggad; det finns inget lösenord.",
+    "email": "E-postadress",
+    "submit": "Mejla mig en inloggningslänk",
+    "noAccount": "Ingen prenumeration än?",
+    "invalidEmail": "Skriv en giltig e-postadress, till exempel namn@example.org.",
+    "sent": "Titta i din e-post. Vi har skickat en inloggningslänk; öppna den på den här enheten.",
+    "unavailable": "Inloggningen fungerar inte just nu. Försök igen senare.",
+    "errors": {
+      "linkExpired": "Inloggningslänken har gått ut eller har redan använts. Skriv din e-postadress för att få en ny.",
+      "unavailable": "Inloggningen fungerade inte just nu. Försök igen."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Dina uppgifter",
+      "downloadHelp": "Ladda ner allt vi sparar om dig som en fil.",
+      "download": "Ladda ner mina uppgifter",
+      "downloaded": "Dina uppgifter har laddats ner.",
+      "downloadFailed": "Dina uppgifter kunde inte laddas ner. Försök igen.",
+      "deleteHelp": "Om du tar bort ditt konto avslutas prenumerationen direkt och dina sparade sökningar och bevakningar tas bort. Det går inte att ångra.",
+      "delete": "Ta bort mitt konto",
+      "dialogTitle": "Ta bort ditt konto?",
+      "dialogHelp": "Prenumerationen avslutas nu och ditt konto, dina sparade sökningar och bevakningar tas bort. Skriv DELETE för att bekräfta.",
+      "confirmLabel": "Skriv DELETE",
+      "confirm": "Ta bort mitt konto",
+      "cancel": "Avbryt",
+      "deleted": "Ditt konto har tagits bort.",
+      "deleteFailed": "Ditt konto togs inte bort. Försök igen senare.",
+      "home": "Gå till startsidan"
+    }
+  },
+  "dashboardGate": {
+    "checking": "Kontrollerar din prenumeration…",
+    "title": "För prenumeranter",
+    "sentence": "Den här översikten är för prenumeranter. Logga in om du redan prenumererar, eller se vad en prenumeration ger dig.",
+    "subscribe": "Prenumerera",
+    "signIn": "Logga in",
+    "whatYouGet": "Det här får du med översikten",
+    "freeLead": "De fria översikterna är öppna för alla:",
+    "freeNames": {
+      "attendance": "Närvaro",
+      "closeVotes": "Jämna omröstningar",
+      "governmentAlignment": "Röster med regeringen",
+      "committeeWorkload": "Utskottens arbetsbörda"
+    },
+    "ended": "Din prenumeration har upphört. Förnya den för att öppna översikten igen.",
+    "renew": "Förnya prenumerationen",
+    "unavailable": "Vi kan inte kontrollera din prenumeration just nu, så översikten går inte att öppna. Försök igen senare."
+  },
+  "dashboardHub": {
+    "title": "Översikter",
+    "intro": "Diagram och tabeller byggda på riksdagens egna uppgifter. Varje översikt förklarar vad den visar och låter dig ladda ner data som CSV.",
+    "caption": "14 översikter. Gratisöversikterna kräver inget konto; de 10 som är märkta Prenumeranter kräver en prenumeration.",
+    "columns": {
+      "dashboard": "Översikt",
+      "shows": "Vad den visar",
+      "access": "Åtkomst"
+    },
+    "free": "Gratis",
+    "subscribers": "Prenumeranter",
+    "names": {
+      "attendance": "Närvaro",
+      "closeVotes": "Jämna omröstningar",
+      "governmentAlignment": "Röster med regeringen",
+      "committeeWorkload": "Utskottens arbetsbörda",
+      "parties": "Partier",
+      "coalitions": "Koalitioner",
+      "committees": "Utskott",
+      "ministers": "Statsråd",
+      "politician": "Ledamöter",
+      "electionCycle": "Valcykeln",
+      "preElection": "Inför valet",
+      "seasonalPatterns": "Säsongsmönster",
+      "anomalyDetection": "Ovanlig aktivitet",
+      "risk": "Riskindikatorer"
+    },
+    "shows": {
+      "attendance": "Hur ofta varje partis ledamöter var närvarande vid omröstningar, med sökning på enskilda ledamöter.",
+      "closeVotes": "Riksmötets omröstningar med minst skillnad mellan ja och nej.",
+      "governmentAlignment": "Hur ofta varje parti röstar som regeringen, under riksmötet och under mandatperioden.",
+      "committeeWorkload": "De ärenden varje utskott fick och de betänkanden det lämnade, år för år.",
+      "parties": "Hur varje parti har röstat, lagt förslag och vunnit omröstningar över tid.",
+      "coalitions": "Vilka partier som röstar tillsammans, och hur det har förändrats.",
+      "committees": "Vilka som sitter i varje utskott och hur utskotten arbetar tillsammans.",
+      "ministers": "Varje statsråd, departementet och de frågor statsrådet ansvarar för.",
+      "politician": "En ledamot i taget: utskott, röster och förslag.",
+      "electionCycle": "Hur aktiviteten i riksdagen stiger och sjunker under varje fyraårig mandatperiod.",
+      "preElection": "Aktiviteten månaderna före valet i september 2026, jämfört med tidigare mandatperioder.",
+      "seasonalPatterns": "När på året riksdagen röstar, debatterar och beslutar mest.",
+      "anomalyDetection": "Omröstningar och mönster som avviker mycket från det vanliga, och varför de sticker ut.",
+      "risk": "Tecken som lång frånvaro eller ofta avvikande röster, förklarade ett i taget."
     }
   }
 }

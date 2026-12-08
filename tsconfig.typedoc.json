@@ -10,6 +10,8 @@
     "skipLibCheck": true,
     "declaration": false,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "strictNullChecks": true,
     "resolveJsonModule": true,
     "ignoreDeprecations": "6.0",
     "lib": ["ES2025", "DOM", "DOM.Iterable"],

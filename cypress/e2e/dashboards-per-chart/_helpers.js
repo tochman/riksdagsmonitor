@@ -37,8 +37,9 @@ export const DASHBOARDS = Object.freeze([
     path: '/dashboard/index.html',
     containerId: 'dashboard-content',
     isHub: true,
-    loadingId: 'loading-state',
-    errorId: 'error-state',
+    // Loading and errors are shown by the framework section (U5), which
+    // replaced the hub's own #loading-state and #error-state boxes.
+    frameworkSelector: '[data-rm-dashboard="hub"]',
     statCards: [
       { id: 'metric-total-mps', pattern: /\d/ },
       { id: 'metric-total-parties', pattern: /\d/ },

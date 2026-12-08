@@ -47,6 +47,10 @@ import {
 
 import type { CSVRow } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { ministersView } from '../dashboard-views/existing/ministers.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 // D3 is loaded as a global <script> for DOM manipulation / SVG features
 const d3 = (globalThis as unknown as { d3: typeof import('d3') }).d3;
@@ -956,7 +960,8 @@ function renderRiskHeatMap(
     .append('svg')
     .attr('width', width + margin.left + margin.right)
     .attr('height', height + margin.top + margin.bottom)
-    .attr('role', 'img')
+    // A group, not an image: its bars are focusable.
+    .attr('role', 'group')
     .attr('aria-label', uiT.riskHeatMap)
     .append('g')
     .attr('transform', `translate(${margin.left},${margin.top})`);
@@ -1039,6 +1044,17 @@ function renderRiskHeatMap(
     const g = legend.append('g').attr('transform', `translate(${i * 150}, 0)`);
     g.append('rect').attr('width', 20).attr('height', 20).attr('fill', item.color).attr('rx', 4);
     g.append('text').attr('x', 30).attr('y', 15).text(item.label).style('font-size', '12px').style('fill', 'var(--text-color)');
+  });
+
+  // Every bar as a "Show the values" table (U5, AC4.2.1); the bars' own
+  // labels are only reachable one at a time by keyboard.
+  d3ValuesTable(container, {
+    caption: headingCaption(container, uiT.riskHeatMap),
+    columns: [
+      uiText('dashboardFramework.labels.ministry'),
+      uiText('dashboardFramework.labels.riskScore'),
+    ],
+    rows: data.map((d, i) => [ministries[i] ?? d.ministry, String(d.riskScore ?? '—')]),
   });
 }
 
@@ -1231,6 +1247,11 @@ function renderAccessibilityTable(
  * Fetches CIA data, transforms it, and renders D3/Chart.js visualisations.
  */
 export async function init(): Promise<void> {
+  await mountWithCharts(ministersView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   logger.debug('Initializing Ministry Dashboard...');
 
   const lang = detectLanguage();

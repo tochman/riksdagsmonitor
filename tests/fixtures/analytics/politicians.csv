@@ -1,0 +1,6 @@
+person_id,first_name,last_name,party,born_year,gender,first_assignment_date,last_assignment_date,active
+0100000000001,Anna,Andersson,S,1970,KVINNA,2010-10-04,2026-09-28,t
+0100000000002,Bo,Ågren,M,1965,MAN,2014-09-29,2026-09-28,t
+0100000000003,Örjan,Lindqvist,SD,1960,MAN,2006-10-02,2018-01-31,f
+0100000000004,Eva,Öberg,KD,1975,KVINNA,2014-09-29,2022-10-01,f
+,No,Id,C,1980,KVINNA,2018-09-24,2022-09-26,f

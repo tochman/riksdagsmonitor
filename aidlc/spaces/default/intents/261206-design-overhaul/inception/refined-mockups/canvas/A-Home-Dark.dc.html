@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chamber homepage, dark</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#15191f;color-scheme:dark}
+a{color:#8fb0ff}a:hover{color:#b5caff}
+a[href="#main"]:focus{top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #eef0f3; background: #15191f; font-size: 17px; line-height: 1.55">
+<a href="#main" style="position: absolute; left: 8px; top: -60px; background: #eef0f3; color: #15191f; padding: 10px 16px; border-radius: 4px; z-index: 10">Skip to content</a>
+
+<header style="border-bottom: 1px solid #353c47">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="#" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; color: #eef0f3; text-decoration: none; letter-spacing: -0.01em">Riksdagsmonitor</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 420px">
+<a href="A-News.dc.html" style="color: #eef0f3; text-decoration: none; padding: 10px 0">News</a>
+<a href="A-Dashboard.dc.html" style="color: #eef0f3; text-decoration: none; padding: 10px 0">Dashboards</a>
+<a href="#" style="color: #eef0f3; text-decoration: none; padding: 10px 0">Votes</a>
+<a href="#" style="color: #eef0f3; text-decoration: none; padding: 10px 0">Members</a>
+<a href="A-Learn.dc.html" style="color: #eef0f3; text-decoration: none; padding: 10px 0">Learn</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">Language
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #6b7482; border-radius: 4px; background: #15191f; color: #eef0f3"><option>English</option><option>Svenska</option><option>Deutsch</option><option>العربية</option></select>
+</label>
+<button type="button" aria-pressed="true" aria-label="Dark theme" style="font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid #6b7482; border-radius: 4px; background: #15191f; color: #eef0f3; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>Dark</button>
+<a href="A-Subscribe.dc.html" style="background: #8fb0ff; color: #15191f; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Subscribe</a>
+</div>
+</header>
+
+<main id="main">
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 24px">
+<h1 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; margin: 0; max-width: 16ch; text-wrap: balance">What Sweden's parliament decided this week</h1>
+<p style="margin: 20px 0 0; max-width: 60ch; color: #c3cad4; font-size: 19px">Plain explanations of the votes, debates and decisions in the Riksdag, with the data behind them.</p>
+</section>
+
+<section aria-label="Seats in the Riksdag" style="max-width: 1200px; margin: 0 auto; padding: 8px 24px 48px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div style="flex: 999 1 560px; min-width: 0">
+<svg viewBox="0 0 820 430" role="img" aria-label="The 349 seats of the Riksdag, coloured by party" style="width: 100%; height: auto; display: block">
+<sc-for list="{{seats}}" as="s" hint-placeholder-count="349">
+<circle cx="{{s.x}}" cy="{{s.y}}" r="7.2" fill="{{s.c}}"></circle>
+</sc-for>
+<text x="410" y="400" text-anchor="middle" style="font-family: 'Source Serif 4', serif; font-size: 44px; font-weight: 600" fill="#eef0f3">349</text>
+<text x="410" y="424" text-anchor="middle" style="font-size: 15px" fill="#c3cad4">seats</text>
+</svg>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<h2 style="font-family: 'Source Serif 4', serif; font-size: 22px; font-weight: 600; margin: 0 0 12px">Seats by party, 2022–2026 term</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; gap: 6px">
+<sc-for list="{{parties}}" as="p" hint-placeholder-count="8">
+<li style="display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #1d232b; padding: 6px 0"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: {{p.c}}; flex: none"></span><span style="flex: 1">{{p.name}}</span><span style="font-variant-numeric: tabular-nums; font-weight: 600">{{p.seats}}</span></li>
+</sc-for>
+</ul>
+<p style="margin: 14px 0 0; font-size: 14px; color: #aab3bf">Government: M, KD and L, with SD support (Tidö agreement).</p>
+</div>
+</section>
+
+<section style="background: #1d232b">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px">
+<div>
+<h2 style="font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 600; line-height: 1.1; margin: 0 0 20px">This week in the chamber</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 0">
+<li style="padding: 16px 0; border-top: 1px solid #3f4753"><time style="font-size: 14px; color: #aab3bf">Thursday 11 June</time><a href="#" style="display: block; color: #eef0f3; font-family: 'Source Serif 4', serif; font-size: 21px; font-weight: 600; text-decoration: none; margin-top: 2px">Reception law passes after a close vote</a><span style="font-size: 15px; color: #c3cad4">What changes for asylum reception, and how each party voted.</span></li>
+<li style="padding: 16px 0; border-top: 1px solid #3f4753"><time style="font-size: 14px; color: #aab3bf">Saturday 6 June</time><a href="#" style="display: block; color: #eef0f3; font-family: 'Source Serif 4', serif; font-size: 21px; font-weight: 600; text-decoration: none; margin-top: 2px">A special Saturday session on gang crime</a><span style="font-size: 15px; color: #c3cad4">Why the Riksdag met on a weekend, and what it decided.</span></li>
+<li style="padding: 16px 0; border-top: 1px solid #3f4753; border-bottom: 1px solid #3f4753"><time style="font-size: 14px; color: #aab3bf">Friday 29 May</time><a href="#" style="display: block; color: #eef0f3; font-family: 'Source Serif 4', serif; font-size: 21px; font-weight: 600; text-decoration: none; margin-top: 2px">The government's last bills before the summer</a><span style="font-size: 15px; color: #c3cad4">Eleven propositions, explained in a sentence each.</span></li>
+</ol>
+<a href="A-News.dc.html" style="display: inline-block; margin-top: 16px; font-weight: 600; padding: 10px 0">All news</a>
+</div>
+<div>
+<h2 style="font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 600; line-height: 1.1; margin: 0 0 20px">Check the record</h2>
+<form role="search" style="display: flex; gap: 8px; flex-wrap: wrap">
+<label for="q" style="width: 100%; font-size: 15px">Search votes, members and documents</label>
+<input id="q" type="search" placeholder="e.g. reception law, Magdalena Andersson" style="flex: 1 1 240px; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #8a94a3; border-radius: 4px; background: #15191f; color: #eef0f3">
+<button type="submit" style="font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 4px; background: #eef0f3; color: #15191f; cursor: pointer">Search</button>
+</form>
+<ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 0">
+<li style="border-top: 1px solid #3f4753"><a href="#" style="display: flex; justify-content: space-between; padding: 14px 0; color: #eef0f3; text-decoration: none"><span>Every vote, by party and member</span><span style="color: #aab3bf">Votes</span></a></li>
+<li style="border-top: 1px solid #3f4753"><a href="A-Dashboard.dc.html" style="display: flex; justify-content: space-between; padding: 14px 0; color: #eef0f3; text-decoration: none"><span>Party and committee dashboards</span><span style="color: #aab3bf">Dashboards</span></a></li>
+<li style="border-top: 1px solid #3f4753; border-bottom: 1px solid #3f4753"><a href="#" style="display: flex; justify-content: space-between; padding: 14px 0; color: #eef0f3; text-decoration: none"><span>Download the data as CSV</span><span style="color: #aab3bf">Open data</span></a></li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 56px 24px">
+<h2 style="font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 600; line-height: 1.1; margin: 0 0 8px">How a bill becomes law</h2>
+<p style="margin: 0 0 28px; color: #c3cad4; max-width: 60ch">Four steps every decision passes through. Each links to a short lesson with classroom questions.</p>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px; counter-reset: step">
+<li style="border-top: 4px solid #8fb0ff; padding-top: 14px"><span style="font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 600; color: #8fb0ff">1</span><h3 style="margin: 4px 0 6px; font-size: 19px">A bill or motion</h3><p style="margin: 0; font-size: 15px; color: #c3cad4">The government proposes a bill; members answer with motions.</p></li>
+<li style="border-top: 4px solid #8fb0ff; padding-top: 14px"><span style="font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 600; color: #8fb0ff">2</span><h3 style="margin: 4px 0 6px; font-size: 19px">Committee</h3><p style="margin: 0; font-size: 15px; color: #c3cad4">One of 15 committees studies it and writes a report.</p></li>
+<li style="border-top: 4px solid #8fb0ff; padding-top: 14px"><span style="font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 600; color: #8fb0ff">3</span><h3 style="margin: 4px 0 6px; font-size: 19px">Debate</h3><p style="margin: 0; font-size: 15px; color: #c3cad4">Members debate the report in the chamber.</p></li>
+<li style="border-top: 4px solid #8fb0ff; padding-top: 14px"><span style="font-family: 'Source Serif 4', serif; font-size: 36px; font-weight: 600; color: #8fb0ff">4</span><h3 style="margin: 4px 0 6px; font-size: 19px">Vote</h3><p style="margin: 0; font-size: 15px; color: #c3cad4">All 349 members can vote; a majority decides.</p></li>
+</ol>
+</section>
+
+<section style="background: #eef0f3; color: #15191f">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center">
+<div style="flex: 999 1 480px">
+<h2 style="font-family: 'Source Serif 4', serif; font-size: 32px; font-weight: 600; line-height: 1.1; margin: 0 0 10px">Deeper analysis, every week</h2>
+<p style="margin: 0; color: #3a424e; max-width: 60ch">Subscribers get a weekly briefing, member voting histories and committee forecasts. [YOUR PRICE] a month, cancel any time.</p>
+</div>
+<a href="A-Subscribe.dc.html" style="background: #15191f; color: #eef0f3; text-decoration: none; padding: 13px 22px; border-radius: 4px; font-weight: 600">Start a subscription</a>
+</div>
+</section>
+</main>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 48px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: #aab3bf">
+<span>Riksdagsmonitor is open source. Data: Riksdagen and the Citizen Intelligence Agency.</span>
+<a href="#">About</a><a href="#">Open data</a><a href="#">Accessibility</a><a href="#">Source code</a>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #aab3bf">Design direction mock-up. Headlines are sample content.</p>
+</div>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #aab3bf; background: #15191f">Refined mock-up, dark theme: ground #15191f, text #eef0f3, links and Subscribe #8fb0ff.</p></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    if (!this._seats) {
+      const parties = [
+        { name: 'Left Party (V)', seats: 24, c: '#b5121b' },
+        { name: 'Social Democrats (S)', seats: 107, c: '#e8112d' },
+        { name: 'Green Party (MP)', seats: 18, c: '#53a045' },
+        { name: 'Centre Party (C)', seats: 24, c: '#00753a' },
+        { name: 'Liberals (L)', seats: 16, c: '#006ab3' },
+        { name: 'Christian Democrats (KD)', seats: 19, c: '#c7d5ff' },
+        { name: 'Moderates (M)', seats: 68, c: '#52bdec' },
+        { name: 'Sweden Democrats (SD)', seats: 73, c: '#d9b600' }
+      ];
+      const rows = 9, r0 = 150, dr = 26, cx = 410, cy = 360;
+      const radii = Array.from({ length: rows }, (_, i) => r0 + i * dr);
+      const sum = radii.reduce((a, b) => a + b, 0);
+      let counts = radii.map((r) => Math.floor(349 * r / sum));
+      let left = 349 - counts.reduce((a, b) => a + b, 0);
+      for (let i = rows - 1; left > 0; i--, left--) counts[i]++;
+      const pts = [];
+      radii.forEach((r, i) => {
+        const n = counts[i];
+        for (let k = 0; k < n; k++) {
+          const a = Math.PI - (Math.PI * k) / (n - 1);
+          pts.push({ a, x: +(cx + r * Math.cos(a)).toFixed(1), y: +(cy - r * Math.sin(a)).toFixed(1) });
+        }
+      });
+      pts.sort((p, q) => q.a - p.a);
+      let idx = 0;
+      parties.forEach((p) => { for (let k = 0; k < p.seats; k++) pts[idx++].c = p.c; });
+      this._seats = pts;
+      this._parties = parties.slice().sort((a, b) => b.seats - a.seats);
+    }
+    return { seats: this._seats, parties: this._parties };
+  }
+}
+</script>
+</body>
+</html>

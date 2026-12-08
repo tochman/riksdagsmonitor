@@ -50,13 +50,14 @@
   },
   "scripts": {
     "dev": "vite",
-    "predev": "npx tsx scripts/copy-vendor-mermaid.ts --quiet",
+    "predev": "npx tsx scripts/copy-vendor-mermaid.ts --quiet && npx tsx scripts/copy-vendor-fonts.ts --quiet",
     "copy-vendor": "npx tsx scripts/copy-vendor-mermaid.ts",
+    "copy-vendor-fonts": "npx tsx scripts/copy-vendor-fonts.ts",
     "build:csv-contracts-fixture": "npx tsx scripts/build-csv-contracts-fixture.ts",
-    "prebuild": "npx tsx scripts/optimize-images.ts && npx tsx scripts/generate-article-types-doc.ts && npx tsx scripts/copy-vendor-mermaid.ts --quiet && npx tsx scripts/build-csv-contracts-fixture.ts && npx tsx scripts/aggregate-analysis.ts --all --quiet && npx tsx scripts/render-articles.ts --all --lang all --quiet && npx tsx scripts/generate-news-indexes/index.ts && npx tsx scripts/extract-news-metadata.ts && npx tsx scripts/generate-sitemap-html.ts && npx tsx scripts/generate-political-intelligence.ts && npx tsx scripts/generate-rss.ts && npx tsx scripts/generate-sitemap.ts && npx tsx scripts/normalize-static-html-chrome.ts && npx tsx scripts/backfill-translated-chrome.ts && npx tsx scripts/strip-legacy-chrome-script-tags.ts && npx tsx scripts/i18n-static-pages.ts && npx tsx scripts/fix-hreflang.ts --write",
+    "prebuild": "npx tsx scripts/optimize-images.ts && npx tsx scripts/generate-article-types-doc.ts && npx tsx scripts/copy-vendor-mermaid.ts --quiet && npx tsx scripts/copy-vendor-fonts.ts --quiet && npx tsx scripts/build-csv-contracts-fixture.ts && npx tsx scripts/build-search-index.ts && npx tsx scripts/build-dashboard-summaries.ts && npx tsx scripts/aggregate-analysis.ts --all --quiet && npx tsx scripts/render-articles.ts --all --lang all --quiet && npx tsx scripts/generate-news-indexes/index.ts && npx tsx scripts/extract-news-metadata.ts && npx tsx scripts/generate-sitemap-html.ts && npx tsx scripts/generate-political-intelligence.ts && npx tsx scripts/generate-content-pages.ts && npx tsx scripts/generate-learn.ts && npx tsx scripts/generate-homepage.ts && npx tsx scripts/generate-rss.ts && npx tsx scripts/generate-sitemap.ts && npx tsx scripts/normalize-static-html-chrome.ts && npx tsx scripts/backfill-translated-chrome.ts && npx tsx scripts/strip-legacy-chrome-script-tags.ts && npx tsx scripts/i18n-static-pages.ts && npx tsx scripts/check-interface-text.ts && npx tsx scripts/fix-hreflang.ts --write",
     "build": "vite build",
     "build:lib": "node ./node_modules/typescript/bin/tsc -p tsconfig.lib.json && node ./node_modules/typescript/bin/tsc -p tsconfig.npm-scripts.json",
-    "postbuild": "cp rss.xml dist/rss.xml && (cp rss_*.xml dist/ 2>/dev/null; exit 0) && cp sitemap.xml dist/sitemap.xml && cp -r cia-data dist/cia-data && cp manifest.json dist/manifest.json",
+    "postbuild": "cp rss.xml dist/rss.xml && (cp rss_*.xml dist/ 2>/dev/null; exit 0) && cp sitemap.xml dist/sitemap.xml && cp -r cia-data dist/cia-data && cp manifest.json dist/manifest.json && mkdir -p dist/data && cp data/search-index.json dist/data/search-index.json",
     "preview": "vite preview",
     "test": "NODE_OPTIONS='--max-old-space-size=2048' vitest run",
     "test:watch": "vitest",
@@ -74,6 +75,9 @@
     "check:analysis-language": "tsx scripts/check-analysis-language.ts",
     "check:headline-quality": "tsx scripts/check-headline-quality.ts",
     "check:brief-language": "tsx scripts/check-brief-language.ts",
+    "check:interface-text": "tsx scripts/check-interface-text.ts",
+    "lighthouse:batch": "tsx scripts/lighthouse-batch.ts",
+    "side-by-side": "tsx scripts/side-by-side-checklist.ts",
     "generate-types": "npx tsx scripts/generate-types-from-cia-schemas.ts",
     "validate-translations": "npx tsx scripts/validate-translations.ts",
     "validate-news": "npx tsx scripts/validate-news-translations.ts",
@@ -175,6 +179,8 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@fontsource-variable/public-sans": "5.3.0",
+    "@fontsource-variable/source-serif-4": "5.3.1",
     "@types/d3": "7.4.3",
     "@types/hast": "3.0.5",
     "@types/node": "26.6.6",
@@ -183,6 +189,7 @@
     "@vitest/ui": "5.1.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
+    "axe-core": "4.14.1",
     "chart.js": "4.6.1",
     "chartjs-plugin-annotation": "3.1.0",
     "d3": "7.9.2",
@@ -197,9 +204,12 @@
     "json-schema-to-typescript": "16.0.0",
     "jszip": "3.10.2",
     "knip": "6.44.1",
+    "lighthouse": "13.7.0",
+    "lightningcss": "1.33.0",
     "mermaid": "12.3.0",
     "minify": "15.3.1",
     "papaparse": "5.7.0",
+    "postcss": "8.5.32",
     "rehype-autolink-headings": "7.1.0",
     "rehype-raw": "7.0.0",
     "rehype-sanitize": "6.0.0",
@@ -222,7 +232,7 @@
     "worldbank-mcp": "1.0.1"
   },
   "optionalDependencies": {
-    "cypress": "16.2.1"
+    "cypress": "16.5.0"
   },
   "overrides": {
     "glob": "13.0.6",

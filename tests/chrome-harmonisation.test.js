@@ -1,14 +1,16 @@
 /**
- * Vitest unit tests — Cross-family chrome harmonisation block in styles.css
+ * Vitest unit tests — page chrome lives in the Direction A frame, not in
+ * a cross-family harmonisation block in styles.css.
  *
- * Asserts that the new CSS section that visually unifies the static
- * (.site-header / .site-footer) and generated-article (.rm-site-header /
- * .rm-site-footer) chrome families is present and contains the required
- * cross-family selectors. The block is CSS-only by design — no HTML markup
- * was modified — so all of the structural / interaction guarantees live in
- * styles.css and can be guarded by string assertions.
- *
- * Documented in Article-Generation.md §"Shared article chrome".
+ * Until US-0405 U1, styles.css carried a "Cross-family chrome
+ * harmonisation" block that unified the static (.site-header /
+ * .site-footer) and generated-article (.rm-site-header / .rm-site-footer)
+ * chrome families with cyan glass, sticky headers and hover transforms.
+ * U1 deleted the older rules (US1.2): one frame (`styles/foundation/frame.css`,
+ * markup from `scripts/render-lib/chrome`) now styles every header and
+ * footer. These tests were updated on purpose to pin that, and keep the
+ * guarantees the old block gave: touch targets, a visible focus ring and
+ * no !important.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -18,70 +20,48 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 
-const CSS_PATH = resolve(process.cwd(), 'styles.css');
-const css = readFileSync(CSS_PATH, 'utf8');
+const styles = readFileSync(resolve(process.cwd(), 'styles.css'), 'utf8');
+const frame = readFileSync(resolve(process.cwd(), 'styles/foundation/frame.css'), 'utf8');
+const frameCode = frame.replace(/\/\*[\s\S]*?\*\//g, '');
 
-describe('Cross-family chrome harmonisation block (styles.css)', () => {
-  it('includes the section header comment that introduces the block', () => {
-    expect(css).toContain(
-      '── Cross-family chrome harmonisation (static `.site-header`/`.site-footer` + article `.rm-site-header`/`.rm-site-footer`) ──'
-    );
+describe('Page chrome (US-0405 U1)', () => {
+  it('no longer carries the cross-family harmonisation block in styles.css', () => {
+    expect(styles).not.toContain('Cross-family chrome harmonisation');
+    expect(styles).not.toMatch(/:where\(\.site-header,\s*\.rm-site-header\)/);
+    expect(styles).not.toMatch(/:where\(\.site-footer,\s*\.rm-site-footer\)/);
   });
 
-  it('uses :where() to target both header families with controlled specificity', () => {
-    expect(css).toMatch(/:where\(\.site-header,\s*\.rm-site-header\)/);
+  it('imports the frame into the foundation layer', () => {
+    expect(styles).toContain("@import './styles/foundation/frame.css' layer(foundation);");
   });
 
-  it('uses :where() to target both footer families with controlled specificity', () => {
-    expect(css).toMatch(/:where\(\.site-footer,\s*\.rm-site-footer\)/);
+  it('styles the shared header and footer in the frame', () => {
+    expect(frameCode).toMatch(/\.rm-frame-header\[data-rm-frame="header"\]/);
+    expect(frameCode).toMatch(/\.rm-frame-footer\[data-rm-frame="footer"\]/);
   });
 
-  it('harmonises both theme-toggle button variants', () => {
-    expect(css).toMatch(/:where\(#theme-toggle\.theme-toggle-btn,\s*\.rm-theme-toggle\)/);
+  it('keeps 44 px touch targets through the --rm-touch token', () => {
+    expect(frameCode).toMatch(/min-block-size:\s*var\(--rm-touch\)/);
+    expect(frameCode).toMatch(/min-inline-size:\s*var\(--rm-touch\)/);
   });
 
-  it('harmonises both language-switcher variants', () => {
-    expect(css).toMatch(/:where\(\.site-language-switcher,\s*\.rm-lang-switcher\)/);
+  it('gives the skip link a visible focus outline', () => {
+    expect(frameCode).toMatch(/\.rm-skip-link:focus-visible\s*\{[^}]*outline:/);
   });
 
-  it('makes both header families sticky at the top', () => {
-    const block = css.split('── Cross-family chrome harmonisation')[1];
-    expect(block).toBeDefined();
-    expect(block).toMatch(/position:\s*sticky/);
-    expect(block).toMatch(/top:\s*0/);
-    expect(block).toMatch(/z-index:\s*60/);
+  it('builds the frame from tokens only, with no older custom properties', () => {
+    const vars = [...frameCode.matchAll(/var\((--[a-z0-9-]+)/g)].map((m) => m[1]);
+    expect(vars.length).toBeGreaterThan(0);
+    expect(vars.filter((v) => !v.startsWith('--rm-'))).toEqual([]);
   });
 
-  it('provides explicit light-mode polish for the header (rgba glass + cyan border)', () => {
-    expect(css).toMatch(
-      /html\[data-theme="light"\]\s+:where\(\.site-header,\s*\.rm-site-header\)/
-    );
-    expect(css).toContain('rgba(255, 255, 255, 0.92)');
+  it('moves only inside prefers-reduced-motion: no-preference', () => {
+    expect(frameCode).toMatch(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/);
+    const outside = frameCode.replace(/@media\s*\(prefers-reduced-motion:\s*no-preference\)\s*\{[\s\S]*?\}\s*\}/g, '');
+    expect(outside).not.toMatch(/transition:/);
   });
 
-  it('enforces WCAG 2.5.5 touch targets (≥ 44×44) on mobile', () => {
-    expect(css).toMatch(/@media\s*\(max-width:\s*768px\)/);
-    const block = css.split('── Cross-family chrome harmonisation')[1];
-    expect(block).toMatch(/width:\s*44px/);
-    expect(block).toMatch(/height:\s*44px/);
-  });
-
-  it('declares a visible :focus-visible outline using the cyan token', () => {
-    const block = css.split('── Cross-family chrome harmonisation')[1];
-    expect(block).toMatch(/:focus-visible[\s\S]{0,200}outline:\s*2px solid/);
-    expect(block).toMatch(/var\(--primary-cyan/);
-  });
-
-  it('wraps hover transforms inside prefers-reduced-motion: no-preference', () => {
-    expect(css).toMatch(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/);
-  });
-
-  it('does not introduce any !important declarations in the harmonisation block', () => {
-    const block = css.split('── Cross-family chrome harmonisation')[1] ?? '';
-    // Strip CSS block comments before scanning for declarations — the block's
-    // own preamble explains *why* !important is avoided, and that prose must
-    // not trigger the guard.
-    const codeOnly = block.replace(/\/\*[\s\S]*?\*\//g, '');
-    expect(codeOnly).not.toMatch(/!\s*important/);
+  it('uses no !important declarations in the frame', () => {
+    expect(frameCode).not.toMatch(/!\s*important/);
   });
 });

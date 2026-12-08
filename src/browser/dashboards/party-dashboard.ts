@@ -49,6 +49,8 @@ import { addChartKeyboardNav } from '../shared/chart-factory.js';
 import { detectLanguage } from '../shared/index.js';
 import type { CSVRow } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { partiesView } from '../dashboard-views/existing/parties.js';
 
 // ============================================================================
 // INTERFACES
@@ -1128,7 +1130,13 @@ function createMomentumChart(data: CSVRow[]): void {
  * This function is the single entry-point; callers should invoke it after
  * the relevant DOM section has been rendered.
  */
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
+  await mountWithCharts(partiesView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   logger.debug('Initializing Party Performance Dashboard...');
 
   const t = getTranslations();
@@ -1174,7 +1182,7 @@ export async function init(): Promise<void> {
         t.errorMessage,
         () => {
           errContainer.remove();
-          init().catch((err) =>
+          drawCharts().catch((err) =>
             logger.error('Retry failed during party dashboard re-initialization:', err),
           );
         },
@@ -1204,7 +1212,7 @@ export async function init(): Promise<void> {
     dashboardSection.appendChild(errContainer);
     renderErrorFallback(errContainer, t.errorMessage, () => {
       errContainer.remove();
-      init().catch((err) =>
+      drawCharts().catch((err) =>
         logger.error('Retry failed during party dashboard re-initialization:', err),
       );
     }, t.retryMessage);

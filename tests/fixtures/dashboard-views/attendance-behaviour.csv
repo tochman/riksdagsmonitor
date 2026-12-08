@@ -1,0 +1,4 @@
+person_id,period_start,period_end,first_name,last_name,party,total_ballots,total_votes,avg_absence_rate,avg_yes_rate
+0100000000001,2024-11-01 00:00:00+01,2024-11-30,Anna,Andersson,S,60,20000,4,70.1
+0100000000001,2025-03-01 00:00:00+01,2025-03-31,Anna,Andersson,S,30,10000,7,71.0
+0100000000002,2024-11-01 00:00:00+01,2024-11-30,Bo,Ågren,M,0,0,0,0

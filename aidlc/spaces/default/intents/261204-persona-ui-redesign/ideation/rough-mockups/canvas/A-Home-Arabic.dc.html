@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الصفحة الرئيسية</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1f45b5}a:hover{color:#15318a}
+a[href="#main"]:focus{top:8px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #1f45b5;outline-offset:2px}
+</style>
+</helmet>
+<div dir="rtl" lang="ar" style="font-family: 'Noto Sans Arabic', system-ui, sans-serif; color: #15191f; background: #ffffff; font-size: 17px; line-height: 1.7; position: relative">
+<a href="#main" style="position: absolute; right: 8px; top: -60px; background: #15191f; color: #fff; padding: 10px 16px; border-radius: 4px; z-index: 10">انتقل إلى المحتوى</a>
+<header style="border-bottom: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<a href="#" lang="sv" dir="ltr" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; color: #15191f; text-decoration: none">Riksdagsmonitor</a>
+<nav aria-label="القائمة الرئيسية" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 420px">
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">الأخبار</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">لوحات البيانات</a>
+<a href="#" style="color: #15191f; text-decoration: none; padding: 10px 0">تعلّم</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">اللغة
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff"><option>العربية</option><option>English</option><option>Svenska</option></select>
+</label>
+<a href="#" style="background: #1f45b5; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">اشترك</a>
+</div>
+</header>
+<main id="main">
+<section style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 24px">
+<h1 style="font-family: 'Noto Naskh Arabic', serif; font-weight: 700; font-size: 48px; line-height: 1.3; margin: 0; max-width: 18ch">ما الذي قرّره البرلمان السويدي هذا الأسبوع</h1>
+<p style="margin: 16px 0 0; max-width: 60ch; color: #3d4654; font-size: 19px">شرح بسيط للتصويتات والنقاشات والقرارات في الريكسداغ، مع البيانات التي تقف وراءها.</p>
+</section>
+<section style="background: #eef1f6">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 40px">
+<div>
+<h2 style="font-family: 'Noto Naskh Arabic', serif; font-size: 28px; margin: 0 0 16px">هذا الأسبوع في المجلس</h2>
+<ol style="list-style: none; margin: 0; padding: 0">
+<li style="padding: 14px 0; border-top: 1px solid #c9d0da"><time style="font-size: 14px; color: #4a5361">الخميس 11 يونيو</time><a href="#" style="display: block; color: #15191f; font-size: 20px; font-weight: 600; text-decoration: none">إقرار قانون الاستقبال بعد تصويت متقارب</a></li>
+<li style="padding: 14px 0; border-top: 1px solid #c9d0da; border-bottom: 1px solid #c9d0da"><time style="font-size: 14px; color: #4a5361">السبت 6 يونيو</time><a href="#" style="display: block; color: #15191f; font-size: 20px; font-weight: 600; text-decoration: none">جلسة خاصة يوم السبت بشأن جرائم العصابات</a></li>
+</ol>
+<p style="margin: 14px 0 0; font-size: 15px; color: #4a5361">المقالات متاحة بالإنجليزية والسويدية؛ القوائم والأزرار بلغتك.</p>
+</div>
+<div>
+<h2 style="font-family: 'Noto Naskh Arabic', serif; font-size: 28px; margin: 0 0 16px">تحقّق من السجل</h2>
+<form role="search" style="display: flex; gap: 8px; flex-wrap: wrap">
+<label for="aq" style="width: 100%; font-size: 15px">ابحث في التصويتات والأعضاء والوثائق</label>
+<input id="aq" type="search" style="flex: 1 1 240px; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #8a94a3; border-radius: 4px">
+<button type="submit" style="font: inherit; font-weight: 600; padding: 12px 20px; border: 0; border-radius: 4px; background: #15191f; color: #fff">بحث</button>
+</form>
+<div style="margin-top: 20px; display: grid; gap: 8px">
+<div style="display: grid; grid-template-columns: 9em minmax(0, 1fr) 3em; gap: 10px; align-items: center"><span style="font-size: 15px">المعتدلون</span><span style="display: block; height: 18px; background: #fff"><span style="display: block; height: 100%; width: 99%; background: #52bdec"></span></span><span style="font-weight: 600">99٪</span></div>
+<div style="display: grid; grid-template-columns: 9em minmax(0, 1fr) 3em; gap: 10px; align-items: center"><span style="font-size: 15px">الاشتراكيون الديمقراطيون</span><span style="display: block; height: 18px; background: #fff"><span style="display: block; height: 100%; width: 48%; background: #e8112d"></span></span><span style="font-weight: 600">48٪</span></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<p style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 24px; font-size: 13px; color: #4a5361">Right-to-left check: the layout mirrors (menu, bars and skip link start on the right); the name Riksdagsmonitor stays in Latin script. Arabic text is a draft for a native speaker to check.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

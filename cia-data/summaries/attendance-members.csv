@@ -1,0 +1,413 @@
+person_id,first_name,last_name,party,active
+0440673458216,Ulrika,Liljeberg,C,t
+0440225263920,Robert,Olesen,S,t
+0910803550317,Lena,Johansson,S,t
+0246927519019,Karin,Rågsjö,V,t
+028954589415,Ann-Sofie,Alm,M,t
+0245468368228,Yusuf,Aydin,KD,t
+0360160202728,Emma,Ahlström Köster,M,t
+0204240926023,Markus,Wiechel,SD,t
+0742883909221,John,E Weinerhall,M,t
+0749416304126,Marie,Nicholson,M,t
+0376353897112,Leif,Nysmed,S,t
+0410640630411,Ulrik,Nilsson,M,t
+0327372175911,Fredrik,Ahlstedt,M,t
+0653578338415,Agneta,Nilsson,S,t
+0134101155612,Rikard,Larsson,S,t
+0157618290428,Rashid,Farivar,SD,t
+04571388712,Adam,Reuterskiöld,M,t
+0860364634014,Mattias,Ottosson,S,t
+0837394708917,Anders,Ådahl,C,t
+0538387395826,Mats,Green,M,t
+0456522027421,Linnéa,Wickman,S,t
+0545733815610,Patrick,Reslow,SD,t
+0647668663722,Parisa,Liljestrand,M,t
+0880137451720,Emma,Nohrén,MP,t
+0803790353229,Azra,Muranovic,S,t
+075747847023,Gustaf,Lantz,S,t
+0992420223820,Jessica,Rosencrantz,M,t
+0203877548421,Malin,Larsson,S,t
+0992867772421,Nils,Seye Larsen,MP,t
+0256716955026,Serkan,Köse,S,t
+0117203219614,Jörgen,Warborn,M,t
+07012286624,Daniel,Riazat,-,t
+0506482805418,Isak,From,S,t
+0682989845822,Håkan,Svenneling,V,t
+035234573112,Anna-Lena,Hedberg,SD,t
+0442073683012,Zara,Leghissa,S,t
+0961483563503,Gudrun,Nordborg,V,t
+0509415296421,Kjell-Arne,Ottosson,KD,t
+0410231576416,Lars,Johnsson,M,t
+0290003389021,Chris,Dahlqvist,SD,t
+0720250789315,Mats,Wiking,S,t
+0770363683317,Malin,Björk,C,t
+0911490574010,Isabella,Lövin,MP,t
+0493288854424,Niklas,Wykman,M,t
+0369212790927,Sofia,Skönnbrink,S,t
+0970259744617,Margareta,Cederfelt,M,t
+0130640724922,Clara,Aranda,SD,t
+065105536026,Niklas,Karlsson,S,t
+0641953830512,Magnus,Persson,SD,t
+0910272619521,Benjamin,Dousa,M,t
+0588282566419,Lars,Beckman,M,t
+0905254899611,Louise,Thunström,S,t
+0727772954327,Ludvig,Ceimertz,M,t
+0294138886823,Martin,Kinnunen,SD,t
+0714968014016,Anders,Ekegren,L,t
+0140985614421,Peder,Björk,S,t
+0262411569110,Helene,Odenjung,L,t
+0105632258713,Boriana,Åberg,M,t
+0803753212716,Richard,Jomshof,SD,t
+0138741628520,Angelika,Bengtsson,SD,t
+0497217816024,Markus,Selin,S,t
+0889860537413,Krister,Hammarbergh,M,t
+0108109641223,Carl-Oskar,Bohlin,M,t
+0793372891224,Noria,Manouchi,M,t
+0926002991620,Pontus,Andersson Garpvall,SD,t
+0681030112815,Peter,Helander,C,t
+071293048118,Thomas,Ragnarsson,M,t
+0836001490919,Ulrika,Heie,C,t
+0760500234712,Monica,Haider,S,t
+0248492534018,Pia,Trollehjelm,SD,t
+074310796828,Magnus,Resare,M,t
+0171759254626,Alice,Teodorescu Måwe,KD,t
+0229627943828,Jytte,Guteland,S,t
+0502688311316,Anna,Vikström,S,t
+0855286184126,Jessica,Rodén,S,t
+0825441263617,Birger,Lahti,V,t
+0296384583518,Åsa,Eriksson,S,t
+0132818093422,Rickard,Nordin,C,t
+0469384565811,Anders,Alftberg,SD,t
+0810201628512,Ann-Charlotte,Hammar Johnsson,M,t
+0630824497414,Jessica,Polfjärd,M,t
+0481460392727,Jessica,Wetterling,V,t
+0980092192122,Joar,Forssell,L,t
+0412148992926,Hanna,Westerén,S,t
+0409655917321,Jakob,Olofsgård,L,t
+0452755722723,Björn,Söder,SD,t
+0371882294919,Carita,Boulwén,SD,t
+0554852839719,Mikael,Dahlqvist,S,t
+0832311880029,Erik,Ottoson,M,t
+0256404677510,Cecilia,Engström,KD,t
+0418929039326,Patrik,Lundqvist,S,t
+0642224351118,Pål,Jonson,M,t
+0502490570219,Kristina,Axén Olin,M,t
+0516528386117,Patrik,Björck,S,t
+019430605328,Josefin,Malmqvist,M,t
+0537180788018,Dick,Erixon,SD,t
+0427321850912,Lars Mejern,Larsson,S,t
+014744660015,Mikael,Damberg,S,t
+0845133742919,Lili,André,KD,t
+0405594274208,Ewa,Pihl Krabbe,S,t
+0128805841317,Katarina,Brännström,M,t
+0973566938927,Elisabet,Lann,KD,t
+0183544538819,Patrik,Jönsson,SD,t
+0768554866215,Katja,Nyberg,-,t
+0430865615328,Linda,Lindberg,SD,t
+0389220391128,Christian,Carlsson,KD,t
+0706528359123,Linus,Sköld,S,t
+0972636989226,Dzenan,Cisija,S,t
+0985426914829,Anna,Lasses,C,t
+0576122429317,Martin,Melin,L,t
+0119672047211,Madeleine,Atlas,C,t
+0584183916016,Ulf,Holm,MP,t
+0111479807829,Anna,Wallentheim,S,t
+0985943148917,Victoria,Tiblom,SD,t
+0986091320811,Catarina,Deremar,C,t
+0717363246311,Jessica,Stegrud,SD,t
+02910042914,Carina,Ödebrink,S,t
+033935884729,Martina,Johansson,C,t
+0530425150220,Annika,Strandhäll,S,t
+0274462857213,Petter,Löberg,S,t
+0494242537816,Hans,Eklind,KD,t
+0963046628824,Christian,Lindefjärd,SD,t
+0619928872229,Laila,Naraghi,S,t
+0112333043027,Rasmus,Giertz,SD,t
+0103624617217,Helén,Pettersson,S,t
+0955748436811,Robert,Stenkvist,SD,t
+0802091197024,Andrea,Andersson Tay,V,t
+098329342620,Jennie,Wernäng,M,t
+0184968091618,Jan,Riise,MP,t
+0992473266516,Larry,Söder,KD,t
+0937688366013,Peter,Hultqvist,S,t
+0340418158820,Daniel,Persson,SD,t
+0525562399327,Caroline,Högström,M,t
+010643534813,Eric,Westroth,SD,t
+0861447317415,Thomas,Finnborg,M,t
+0202577142527,Matheus,Enholm,SD,t
+0779329190517,Kjell,Jansson,M,t
+0585684563812,Andreas,Norlén,M,t
+0387230530213,Crister,Carlsson,M,t
+068822158616,Katarina,Tolgfors,M,t
+0940980416614,Jan,Ericson,M,t
+0472349361027,Kalle,Olsson,S,t
+0926477102420,Cecilia,Rönn,L,t
+0983984918111,Matilda,Ernkrans,S,t
+0587736055221,Niels,Paarup-Petersen,C,t
+0810852280213,Marie-Louise,Hänel Sandström,M,t
+0476336341120,Anna,Tenje,M,t
+0482689573825,Björn,Wiechel,S,t
+036926802512,Blåvitt,Elofsson,S,t
+0533104339313,Merit,Frost Lindberg,M,t
+0283284978818,Markus,Kallifatides,S,t
+0920901966627,Tony,Haddou,V,t
+0875693083423,Romina,Pourmokhtari,L,t
+0277853016020,Simona,Mohamsson,L,t
+0638497389621,Julia,Kronlid,SD,t
+0791786201912,Maria,Plass,M,t
+0723133822026,Carl,Nordblom,M,t
+0591055036519,Mauricio,Rojas,L,t
+0888807074321,Amanda,Lind,MP,t
+0222691314314,Ulf,Kristersson,M,t
+0663851410627,Beatrice,Timgren,SD,t
+0537400268911,Caroline,Helmersson Olsson,S,t
+0338088431726,Sara,Gille,SD,t
+0168348837024,Peter,Kullgren,KD,t
+0522240580423,Arin,Karapet,-,t
+0903081277919,Helena,Vilhelmsson,C,t
+0496341906327,Alexandra,Völker,S,t
+0220064764318,Camilla,Brunsberg,M,t
+0372414474424,Oskar,Svärd,M,t
+0591020192311,Ulf,Lindholm,SD,t
+0519740099915,Saila,Quicklund,M,t
+0161616238120,Lina,Nordquist,L,t
+0504851635310,Daniel,Helldén,MP,t
+0648224557612,Åsa,Karlsson,S,t
+0339894357417,Jennie,Nilsson,S,t
+0764422217512,Lars,Engsund,M,t
+0678597762924,Martin,Westmont,SD,t
+069534526423,Mathias,Bengtsson,KD,t
+0378597308227,Camilla,Brodin,KD,t
+0890152141226,Nadja,Awad,V,t
+010392780417,Marie,Olsson,S,t
+0559925283228,Teres,Lindberg,S,t
+0600069352021,Fredrik,Kärrholm,M,t
+0899112324519,Elisabeth,Svantesson,M,t
+0897334717419,Gunnar,Strömmer,M,t
+0376395541120,Joakim,Sandell,S,t
+0828721176319,Sten,Bergheden,M,t
+086684470825,Tobias,Andersson,SD,t
+0557180142229,Fredrik,Lindahl,SD,t
+0136268785826,Nima,Gholam Ali Pour,SD,t
+0442629549320,Adnan,Dibrani,S,t
+066036027425,Mikael,Damsgaard,M,t
+07921826010,Anna-Belle,Strömberg,S,t
+0499755198526,Mattias,Jonsson,S,t
+0546731406922,Rebecka,Le Moine,MP,t
+0899169869710,Helena,Gellerman,L,t
+0425115010020,Kadir,Kasirga,S,t
+0249730539015,Anders,Karlsson,C,t
+0877778793323,Johan,Büser,S,t
+0589561178823,Peter,Hedberg,S,t
+0222102752213,Stefan,Olsson,M,t
+0875221317013,Gunilla,Carlsson,S,t
+0121015874810,Torsten,Elofsson,KD,t
+0316505710324,Janine,Alm Ericson,MP,t
+0122987223112,Lotta,Johnsson Fornarve,V,t
+0473783431010,Morgan,Johansson,S,t
+0911067396229,Mattias,Vepsä,S,t
+0652497579621,Johanna,Haraldsson,S,t
+0572788110724,Maria,Malmer Stenergard,M,t
+037561614928,Lawen,Redar,S,t
+0606863154419,Mats,Berglund,MP,t
+0411459873625,Hanna,Gunnarsson,V,t
+0766496753128,Fredrik,Malm,L,t
+0522054204918,Mattias,Karlsson,M,t
+0494843794418,Martin,Ådahl,C,t
+0939158389321,Samuel,Gonzalez Westling,V,t
+0792733370419,Magnus,Oscarsson,KD,t
+0904448094023,Linus,Lakso,MP,t
+0610162335824,Niklas,Sigvardsson,S,t
+0302393368216,Camilla,Rinaldo Miller,KD,t
+0709911904721,Johanna,Rantsi,M,t
+0341628241813,Marianne,Fundahn,S,t
+0613648926029,Johan,Danielsson,S,t
+0932000030511,Maria,Stockhaus,M,t
+0615175917521,Kent,Kumpula,SD,t
+0611350076611,Susanne,Nordström,M,t
+0744993950910,Anders,Ygeman,S,t
+0127744006318,Cecilia,Gustafsson,M,t
+0254021157518,Lars,Andersson,SD,t
+0540190357911,Hans,Hoff,S,t
+0313390540217,Ingela,Nylund Watz,S,t
+0360187680814,Mats,Hellhoff,SD,t
+0121939297619,Jamal,El-Haj,-,t
+0835066063627,Daniel,Spiik,SD,t
+0198917587520,Maj,Karlsson,V,t
+0737824098113,Magnus,Berntsson,KD,t
+0211757295524,Josef,Fransson,SD,t
+0984153507725,Gustaf,Göthberg,M,t
+0802546764724,Åsa,Westlund,S,t
+025877594729,John,Widegren,M,t
+083953568015,Malin,Höglund,M,t
+0199751900210,Annelie,Karlsson,S,t
+065701062615,Runar,Filper,SD,t
+0126797549328,Johan,Forssell,M,t
+0229760896014,Anders,W Jonsson,C,t
+098412828516,Magdalena,Andersson,S,t
+0922497728524,Ardalan,Shekarabi,S,t
+0506541436524,Sanne,Lennström,S,t
+0191189790215,Peter,Ollén,M,t
+0613297818326,Mathias,Tegnér,S,t
+0148424181819,Ann-Christine,Frohm,SD,t
+0796312429425,Viktor,Wärnick,M,t
+0333193598116,Bo,Broman,SD,t
+0612916684825,Johan,Löfstrand,S,t
+0853395328224,Lena,Hallengren,S,t
+0469084171710,Ulrika,Westerlund,MP,t
+051207517226,Jimmie,Åkesson,SD,t
+0838085832923,Ann-Sofie,Lifvenhage,M,t
+0170585430421,Jimmy,Ståhl,SD,t
+0624040854527,Emma,Berginger,MP,t
+0304498908019,Gudrun,Brunegård,KD,t
+0895706637124,Abir,Al-Sahlani,C,t
+0119851690521,David,Perez,SD,t
+0822276103016,Barbro,Holmberg,S,t
+0538404901718,Malin,Löfsjögård,M,t
+0973350087929,Patrik,Karlson,L,t
+0523902030928,Aylin,Nouri,S,t
+0780214960516,Eva,Lindh,S,t
+0783069490115,Mirja,Räihä,S,t
+0575283695521,Helena,Storckenfeldt,M,t
+0362779191527,Erik,Hellsborn,SD,t
+023767922422,Mats,Persson,L,t
+0358514648113,Marléne,Lund Kopparklint,-,t
+0103279988010,Heléne,Fritzon,S,t
+0344222203323,Dennis,Dioukarev,SD,t
+0725043815911,Karin,Karlsbro,L,t
+0911916463828,Fredrik,Lundh Sammeli,S,t
+0515213566019,Lars,Isacsson,S,t
+0456680171315,Charlotte,Quensel,SD,t
+0474290584024,Azadeh,Rojhan,S,t
+0982795248728,Jakob,Forssmed,KD,t
+0281670919717,Jörgen,Grubb,SD,t
+0880018341619,Thomas,Morell,SD,t
+0111697351426,Louise,Eklund,L,t
+0710595759638,Aida,Birinxhiku,S,t
+0178323535715,Johnny,Svedin,SD,t
+0542160909628,Andreas,Carlson,KD,t
+0125036219125,Nina,Larsson,L,t
+0226631365426,Mikael,Larsson,C,t
+0271338654822,Ola,Möller,S,t
+0488980773927,Arba,Kokalari,M,t
+0973782197017,Mikael,Oscarsson,KD,t
+0407081382317,Anna-Caren,Sätherberg,S,t
+0475778011711,Hans,Ekström,S,t
+0240670797111,Björn,Tidland,SD,t
+0671571847522,Mattias,Eriksson Falk,SD,t
+069436402021,Tomas,Tobé,M,t
+0895451884323,Andreas,Exner,SD,t
+0721509806321,Nooshi,Dadgostar,V,t
+0628005785225,Jörgen,Berglund,M,t
+0938534705001,Gunnar,Hedberg,M,t
+0831636664429,Mattias,Karlsson,SD,t
+0526748040023,Ludvig,Aspling,SD,t
+099099202224,Paulina,Brandberg,L,t
+0345062474310,Mona,Olin,SD,t
+0457722435319,Tomas,Kronståhl,S,t
+0386912710815,Mats,Arkhem,SD,t
+0161972600410,Elsa,Widding,-,t
+0951905661227,Christofer,Bergenblock,C,t
+0397205342021,Johan,Britz,L,t
+0737666060225,Joakim,Järrebring,S,t
+0773497241728,Roger,Hedlund,SD,t
+0227531635413,Lars,Püss,M,t
+0607691439013,Karin,Enström,M,t
+0787584650516,Alice,Bah Kuhnke,MP,t
+0492644357418,Per,Söderlund,SD,t
+0616721755222,Louise,Meijer,M,t
+041911485722,Magdalena,Thuresson,M,t
+0947572086414,Anne-Li,Sjölund,C,t
+023001325318,Lotta,Edholm,L,t
+0828001951212,Ingemar,Kihlström,KD,t
+039102787629,Oliver,Rosengren,M,t
+0236597884217,Rose-Marie,Carlsson,S,t
+0604811710522,Ida,Drougge,M,t
+0630820052511,Per-Arne,Håkansson,S,t
+0879782396219,Olle,Thorell,S,t
+0235974887200,Susanne,Eberstein,S,t
+091303475611,Eric,Palmqvist,SD,t
+0665485817222,Daniel,Bäckström,C,t
+0495314169413,Jonas,Jacobsson Gjörtler,M,t
+0130789484021,Mattias,Bäckström Johansson,SD,t
+0210444373111,Katarina,Luhr,MP,t
+0692076685824,Camilla,Hansén,MP,t
+0331791853028,Yasmine,Eriksson,SD,t
+025158809026,Ida,Gabrielsson,V,t
+0512510717328,Ebba,Busch,KD,t
+0309480686522,Leila,Ali Elmi,MP,t
+0383111552218,Jonas,Sjöstedt,V,t
+0750092881021,Joanna,Lewerentz,M,t
+0250583732424,Jesper,Skalberg Karlsson,M,t
+0635943298419,Dan,Hovskär,KD,t
+0667220767927,Erik,Ezelius,S,t
+084624777218,Helena,Lindahl,C,t
+0861521539920,Aron,Emilsson,SD,t
+0161597857912,Tuve,Skånberg,KD,t
+0729710260118,Helena,Bouveng,M,t
+0930305890123,Sara-Lena,Bjälkö,-,t
+0466653728712,Denis,Begic,S,t
+025967059622,Magnus,Manhammar,S,t
+011548866929,Elin,Nilsson,L,t
+0781623040415,Camilla,Waltersson Grönvall,M,t
+0237055280513,Roland,Utbult,KD,t
+0627450126815,Kajsa,Fredholm,V,t
+0315499690028,Teresa,Carvalho,S,t
+0831039938224,Adam,Marttinen,SD,t
+0776705932527,Ciczie,Weidby,V,t
+0381853591928,Malte,Tängmark Roos,MP,t
+0277396025222,Hanna,Gedin,V,t
+0604604418610,Jacob,Risberg,MP,t
+0273506284025,Edward,Riedl,M,t
+0764949934324,Ulrika,Heindorff,M,t
+0433422973328,Kristoffer,Lindberg,S,t
+0448973586529,Adrian,Magnusson,S,t
+0155487380917,Kerstin,Lundgren,C,t
+0662032691523,Amalia,Rud Stenlöf,S,t
+0254695027922,Malcolm Momodou,Jallow,-,t
+0412502344925,Ida,Ekeroth Clausson,S,t
+0834510274913,Charlotte,Nordström,M,t
+0700424025906,Mats,Odell,KD,t
+0257313105220,Arber,Gashi,S,t
+023732429721,Sofie,Eriksson,S,t
+037781229619,Staffan,Eklöf,SD,t
+0653904370212,Fredrik,Olovsson,S,t
+0592345073323,Anna,af Sillén,M,t
+0503029811325,David,Josefsson,M,t
+0767167947420,Erik,Slottner,KD,t
+0964730940415,Johan,Andersson,S,t
+0999976269027,Amanda,Palmstierna,MP,t
+0364687971222,Alireza,Akhondi,C,t
+0521260619925,Sofia,Amloh,S,t
+0229350341619,Ilona,Szatmári Waldau,V,t
+055257333723,Oscar,Sjöstedt,SD,t
+014386615025,Ali,Esbati,V,t
+0819601620927,Annika,Hirvonen,MP,t
+0977592683711,Magnus,Jacobsson,KD,t
+0603366539729,Malin,Danielsson,L,t
+0602744999917,Elisabeth,Thand Ringqvist,C,t
+0859909330720,Sanna,Backeskog,S,t
+0144048894712,Ellen,Juntti,M,t
+046662221815,Teddy,Nilsson,SD,t
+0146133946627,Andreas,Lennkvist Manriquez,V,t
+048561486727,Isabell,Mixter,V,t
+025931369428,Jonas,Andersson,SD,t
+0406831930624,Henrik,Vinge,SD,t
+0966063008623,Leonid,Yurkovskiy,SD,t
+0257612529618,Kenneth G,Forslund,S,t
+0251136832626,Muharrem,Demirok,C,t
+02658325625,Angelica,Lundberg,SD,t
+0228027853620,Vasiliki,Tsouplaki,V,t
+0866055333028,Alexandra,Anstrell,M,t
+0284192765516,Tomas,Eneroth,S,t
+0388994689418,Malin,Östh,V,t
+0279488554424,Alexander,Christiansson,SD,t
+027964311318,Karin,Sundin,S,t
+0970709885516,Inga-Lill,Sjöblom,S,t
+0245113256029,Daniel,Vencu Öhrlund Castro,S,t
+0468956880528,Mikael,Eskilandersson,SD,t
+0926214745119,Heléne,Björklund,S,t
+0847676507229,Stina,Larsson,C,t
+0852475703226,Lorena,Delgado Varas,-,t
+0512645510895,Jonathan,Svensson,S,t
+0509830681123,Ida,Karkiainen,S,t

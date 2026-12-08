@@ -40,6 +40,11 @@ export const DASHBOARD_SLUGS = [
   'pre-election',
   'risk',
   'seasonal-patterns',
+  // The four views on the shared dashboard framework (U5).
+  'government-alignment',
+  'close-votes',
+  'attendance',
+  'committee-workload',
 ] as const;
 
 export interface ModernTarget {

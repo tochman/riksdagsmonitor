@@ -8,9 +8,12 @@ on:
     paths:
       - 'index*.html'
       - 'styles.css'
+      - 'styles/**'
       - 'src/browser/**'
       - 'cypress/e2e/homepage.cy.js'
       - 'cypress/e2e/accessibility.cy.js'
+      - 'cypress/e2e/design-foundation.cy.js'
+      - 'tests/design-foundation/side-by-side.json'
       - '.github/workflows/test-homepage.yml'
   pull_request:
     branches:
@@ -19,9 +22,12 @@ on:
     paths:
       - 'index*.html'
       - 'styles.css'
+      - 'styles/**'
       - 'src/browser/**'
       - 'cypress/e2e/homepage.cy.js'
       - 'cypress/e2e/accessibility.cy.js'
+      - 'cypress/e2e/design-foundation.cy.js'
+      - 'tests/design-foundation/side-by-side.json'
   workflow_dispatch:
 
 permissions:
@@ -78,7 +84,10 @@ jobs:
     name: Homepage & Accessibility Tests
     runs-on: ubuntu-26.04
     needs: build
-    timeout-minutes: 5 # Max 5 minutes
+    # 5 → 30 (US-0405 U9): design-foundation.cy.js checks 16 page kinds at
+    # two widths with axe in both themes, which takes far longer than the
+    # two older specs.
+    timeout-minutes: 30
     # Use the official Cypress browsers image so Chrome/Firefox/Edge are
     # preinstalled at known versions — eliminates the previous risk of
     # cypress↔chrome version drift when GitHub-hosted runner images are
@@ -127,14 +136,14 @@ jobs:
           name: homepage-build
           path: dist/
 
-      - name: Run Cypress tests (homepage + a11y)
+      - name: Run Cypress tests (homepage + a11y + Direction A conformance)
         uses: cypress-io/github-action@18016a55674bd02cabf197de5762a1710cb5577c # v7.4.9
         with:
           start: npm run preview
           wait-on: 'http://localhost:4173'
           wait-on-timeout: 30 # Reduced from 60 for speed
           browser: chrome
-          spec: 'cypress/e2e/homepage.cy.js,cypress/e2e/accessibility.cy.js'
+          spec: 'cypress/e2e/homepage.cy.js,cypress/e2e/accessibility.cy.js,cypress/e2e/design-foundation.cy.js'
           config: video=false
           quiet: true
           # Skip the action's bundled `npm install` — we already ran

@@ -1,0 +1,20 @@
+{
+  "stage": "code-generation",
+  "unit": "u8-static-pages",
+  "upstream_ids": [
+    "AC1.10.1",
+    "AC1.10.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.10.1",
+      "status": "OK",
+      "target": "tests/public-pages/long-text-direction-a.test.ts"
+    },
+    {
+      "id": "AC1.10.2",
+      "status": "OK",
+      "target": "tests/public-pages/no-board-pages.test.ts"
+    }
+  ]
+}

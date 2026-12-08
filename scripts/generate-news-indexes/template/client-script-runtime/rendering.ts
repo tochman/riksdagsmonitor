@@ -1,8 +1,10 @@
 /**
  * @module generate-news-indexes/template/client-script-runtime/rendering
- * @description Card-building and page-rendering string fragment of the
- * inline client runtime. Includes recency bucketing, type-icon mapping,
- * date formatting and `renderPage()`.
+ * @description Item-building and page-rendering string fragment of the
+ * inline client runtime. Each item follows the Direction A news board
+ * (US-0405 U4, AC1.7.1): date, kind, title link, summary and languages as
+ * text, with no emoji. Includes recency bucketing, date formatting and
+ * `renderPage()`.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -17,17 +19,19 @@ export const RENDERING = `
 
     let filteredArticles = [...articles];
 
+    // One item of the Direction A news board (US-0405 U4, AC1.7.1): the date,
+    // then the kind, title link, summary and languages, all as text. No
+    // emoji and no colour-only badge: the kind, recency and language say
+    // what they are in words.
     function buildArticleCard(article) {
-      const flag = LANGUAGE_FLAGS[article.lang] || '🌐';
       const dirAttr = IS_RTL ? ' dir="ltr"' : '';
-      const langBadge = \`<span class="language-badge"\${dirAttr} aria-label="\${esc(article.lang)} language"><span aria-hidden="true">\${flag}</span> \${esc(article.lang.toUpperCase())}</span>\`;
+      const langBadge = \`<span class="language-badge"\${dirAttr} aria-label="\${esc(article.lang)} language">\${esc(article.lang.toUpperCase())}</span>\`;
 
       const availableLangs = article.availableLanguages || [article.lang];
       let availableDisplay = '';
       if (availableLangs.length > 1) {
         const availableBadges = availableLangs.map(l => {
-          const lf = LANGUAGE_FLAGS[l] || '🌐';
-          return \`<span class="lang-badge-sm"\${dirAttr}><span aria-hidden="true">\${lf}</span> \${esc(l.toUpperCase())}</span>\`;
+          return \`<span class="lang-badge-sm"\${dirAttr}>\${esc(l.toUpperCase())}</span>\`;
         }).join(' ');
         availableDisplay = \`<p class="available-languages"><strong>\${AVAILABLE_IN_TEXT}:</strong> \${availableBadges}</p>\`;
       }
@@ -38,22 +42,21 @@ export const RENDERING = `
       const recencyBadge = recency ? \`<span class="recency-badge" data-recency="\${recency}">\${esc(localizeRecency(recency))}</span>\` : '';
 
       return \`
-      <article class="article-card" data-type="\${esc(article.type)}" data-topic="\${esc(primaryTopic)}"\${recencyAttr}>
-        <div class="article-meta">
-          <time class="article-date" datetime="\${esc(article.date)}">\${formatDate(article.date)}</time>
-          <span class="article-type" data-type="\${esc(article.type)}">\${typeIcon(article.type)} \${localizeType(article.type)}</span>
-          \${recencyBadge}
-          \${langBadge}
+      <li class="rm-news-item"><article class="article-card" data-type="\${esc(article.type)}" data-topic="\${esc(primaryTopic)}"\${recencyAttr}>
+        <time class="article-date" datetime="\${esc(article.date)}">\${formatDate(article.date)}</time>
+        <div class="article-main">
+          <p class="article-meta">
+            <span class="article-type" data-type="\${esc(article.type)}">\${localizeType(article.type)}</span>
+            \${recencyBadge}
+            \${langBadge}
+          </p>
+          <h2 class="article-title">
+            <a href="\${safeHref(article.slug)}">\${esc(article.title)}</a>
+          </h2>
+          <p class="article-excerpt">\${esc(article.excerpt)}</p>
+          \${availableDisplay}
         </div>
-        <h2 class="article-title">
-          <a href="\${safeHref(article.slug)}">\${esc(article.title)}</a>
-        </h2>
-        <p class="article-excerpt">\${esc(article.excerpt)}</p>
-        \${availableDisplay}
-        <div class="article-tags">
-          \${article.tags.filter(Boolean).map(tag => \`<span class="tag">\${esc(tag)}</span>\`).join('')}
-        </div>
-      </article>
+      </article></li>
     \`;
     }
 
@@ -77,18 +80,6 @@ export const RENDERING = `
 
     function localizeRecency(bucket) {
       return RECENCY_LABELS[bucket] || bucket;
-    }
-
-    // Emoji icon per article type — keeps the visual language consistent with
-    // the rest of the site (root index.html, political-intelligence.html).
-    function typeIcon(type) {
-      switch (type) {
-        case 'prospective': return '<span aria-hidden="true">🔮</span>';
-        case 'retrospective': return '<span aria-hidden="true">📊</span>';
-        case 'analysis': return '<span aria-hidden="true">🧠</span>';
-        case 'breaking': return '<span aria-hidden="true">⚡</span>';
-        default: return '<span aria-hidden="true">📰</span>';
-      }
     }
 
     function renderPage() {

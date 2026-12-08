@@ -1,0 +1,9 @@
+year,quarter,is_election_year,total_ballots,documents_produced
+2024,1,f,104,500
+2024,2,f,255,600
+2024,3,f,4,20
+2024,4,f,60,900
+2025,1,f,147,510
+2025,2,f,254,640
+2025,2,f,10,5
+2025,3,f,2,30

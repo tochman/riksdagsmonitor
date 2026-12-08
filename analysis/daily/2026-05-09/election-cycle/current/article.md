@@ -3,7 +3,7 @@ date: 2026-05-09
 subfolder: election-cycle/current
 slug: 2026-05-09-election-cycle/current
 source_folder: analysis/daily/2026-05-09/election-cycle/current
-generated_at: 2026-10-25T15:04:02.061Z
+generated_at: 2026-12-08T09:16:20.673Z
 language: en
 layout: article
 ---

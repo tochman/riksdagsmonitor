@@ -30,6 +30,8 @@ const BASE_URL = 'https://riksdagsmonitor.com';
 const DASHBOARD_SLUGS = [
   'anomaly-detection', 'coalitions', 'committees', 'election-cycle', 'ministers',
   'parties', 'pre-election', 'risk', 'seasonal-patterns',
+  // The four views on the shared dashboard framework (U5).
+  'government-alignment', 'close-votes', 'attendance', 'committee-workload',
 ] as const;
 
 /** Pages translated in the browser, relative to the repository root. */
@@ -39,6 +41,8 @@ export const UI_PAGES: readonly string[] = [
   'dashboard/index.html',
   ...DASHBOARD_SLUGS.map((slug) => `dashboards/${slug}.html`),
   'news/index.html',
+  'learn/index.html',
+  'open-data/index.html',
 ];
 
 const HEAD_SCRIPT_RE = /<script data-rm-i18n-head>[\s\S]*?<\/script>/;
@@ -158,13 +162,20 @@ export function rewriteRemovedLanguageLinks(html: string, pagePath: string, exis
     });
 }
 
-/** Content pages: articles, sitemap and political intelligence in English and Swedish. */
+/** Content pages: articles, lessons, sitemap, political intelligence and privacy in English and Swedish. */
 function contentPages(): string[] {
   const news = fs.readdirSync(path.join(ROOT, 'news'))
     .filter((f) => f.endsWith('.html') && f !== 'index.html')
     .map((f) => `news/${f}`);
-  return [...news, 'sitemap.html', 'sitemap_sv.html', 'political-intelligence.html', 'political-intelligence_sv.html']
-    .filter((p) => fs.existsSync(path.join(ROOT, p)));
+  const learnDir = path.join(ROOT, 'learn');
+  const lessons = fs.existsSync(learnDir)
+    ? fs.readdirSync(learnDir).filter((f) => /-(en|sv)\.html$/.test(f)).map((f) => `learn/${f}`)
+    : [];
+  return [
+    ...news, ...lessons,
+    'sitemap.html', 'sitemap_sv.html', 'political-intelligence.html', 'political-intelligence_sv.html',
+    'privacy.html', 'privacy_sv.html',
+  ].filter((p) => fs.existsSync(path.join(ROOT, p)));
 }
 
 function main(): void {

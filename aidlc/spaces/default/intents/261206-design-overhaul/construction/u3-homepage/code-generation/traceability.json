@@ -1,0 +1,20 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-homepage",
+  "upstream_ids": [
+    "AC1.6.1",
+    "AC1.6.2"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.6.1",
+      "status": "OK",
+      "target": "scripts/generate-homepage/sections.ts"
+    },
+    {
+      "id": "AC1.6.2",
+      "status": "OK",
+      "target": "scripts/generate-homepage/hemicycle.ts"
+    }
+  ]
+}

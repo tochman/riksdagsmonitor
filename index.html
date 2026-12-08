@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
-<script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(e){/* storage unavailable */}if(t!=='dark'&&t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(e){/* storage unavailable */}}t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+<script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="styles.css">
 <link rel="canonical" href="https://riksdagsmonitor.com/index.html">
@@ -316,454 +316,547 @@
 
 </head>
 <body class="rm-article-body">
-    <a class="skip-link" href="#main-content" data-i18n="home.skip_to_main_content">Skip to main content</a>
-    <header class="rm-site-header" role="banner">
-      <div class="rm-site-header-inner">
-        <a class="rm-logo" href="index.html" aria-label="Riksdagsmonitor Home">
-          <img class="rm-logo-img" data-rm-logo-img="true" src="images/riksdagsmonitor-logo.webp" srcset="images/riksdagsmonitor-logo-48w.webp 48w, images/riksdagsmonitor-logo-96w.webp 96w, images/riksdagsmonitor-logo-180w.webp 180w" sizes="48px" alt="" width="48" height="48" loading="eager" decoding="async">
-          <span class="rm-logo-glyph" aria-hidden="true">🇸🇪</span>
-          <span class="rm-logo-text">
-            <span class="rm-logo-brand">Riksdagsmonitor</span>
-            <span class="rm-logo-tagline">Swedish parliamentary intelligence · Open-source · Apache-2.0</span>
-          </span>
-        </a>
-        <nav class="rm-site-nav" aria-label="Main platform">
-          <a href="index.html">Home</a>
-          <a href="news/index.html">News</a>
-          <a href="dashboard/index.html">Dashboard</a>
-          <a href="politician-dashboard.html">👤 Politicians</a>
-          <a href="political-intelligence.html">🧠 Political Intelligence</a>
-          <a href="sitemap.html">Sitemap</a>
-          <a href="https://riksdagsmonitor.com/docs/api/index.html">API Documentation</a>
+    <a class="rm-skip-link" href="#main-content" data-rm-frame-item="skip" data-i18n="frame.skipLink">Skip to content</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="index.html" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span><span class="rm-frame-tagline" data-i18n="frame.tagline">Sweden&#039;s parliament, explained. Open source.</span></a>
+        <nav class="rm-frame-menu" aria-label="Main menu" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Members&#039; area">
+            <li><a href="news/index.html" data-rm-frame-item="news" data-i18n="frame.menu.news">News</a></li>
+            <li><a href="dashboard/index.html" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Dashboards</a></li>
+            <li><a href="learn/index.html" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Learn</a></li>
+          </ul>
         </nav>
-        <div class="rm-lang-picker" data-rm-language-slot></div>
-        <a class="rm-header-cta rm-header-cta-pi"
-           href="political-intelligence.html"
-           title="Deep political analysis and intelligence reports"
-           aria-label="Deep political analysis and intelligence reports">
-          <span class="rm-header-cta-icon" aria-hidden="true">🧠</span>
-          <span class="rm-header-cta-label">Political Intelligence</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-transparency"
-           href="https://github.com/Hack23/riksdagsmonitor/blob/main/SECURITY.md"
-           target="_blank" rel="noopener noreferrer"
-           title="Hack23 commitment to transparency and security"
-           aria-label="Hack23 commitment to transparency and security">
-          <span class="rm-header-cta-icon" aria-hidden="true">🔐</span>
-          <span class="rm-header-cta-label">Transparency &amp; Security</span>
-        </a>
-        <a class="rm-header-cta rm-header-cta-sponsor"
-           href="https://github.com/sponsors/Hack23"
-           target="_blank" rel="noopener noreferrer"
-           title="Become a sponsor to Hack23 on GitHub"
-           aria-label="Become a sponsor to Hack23 on GitHub">
-          <span class="rm-header-cta-icon" aria-hidden="true">💖</span>
-          <span class="rm-header-cta-label">Sponsor Hack23</span>
-        </a>
-        <button id="theme-toggle" class="rm-theme-toggle" type="button"
-                aria-pressed="false"
-                aria-label="Switch theme"
-                title="Switch theme"
-                data-label-dark="Switch to light theme"
-                data-label-light="Switch to dark theme">
-          <span class="rm-theme-toggle-icon" aria-hidden="true">🌓</span>
-          <span class="rm-theme-toggle-label">Theme</span>
-        </button>
-      </div>
-      <div class="rm-site-subnav" aria-label="Page context">
-        <nav class="rm-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><a href="index.html">Home</a></li>
-            <li aria-current="page" data-i18n="home.page_title">Riksdagsmonitor | Swedish Election 2026 Intelligence Platform | Parliament Monitoring</li>
-          </ol>
-        </nav>
-        
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">English</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Dark theme</button>
+          <a class="rm-frame-account" href="subscribe/index.html" data-rm-account-link data-rm-account-label="Your account" data-rm-frame-item="account" data-i18n="frame.subscribe">Subscribe</a>
+        </div>
       </div>
     </header>
-    <div class="hero-banner" aria-hidden="true">
-      <picture class="hero-banner-picture">
-        <source type="image/avif" srcset="images/riksdagsmonitor-banner-480w.avif 480w, images/riksdagsmonitor-banner-768w.avif 768w, images/riksdagsmonitor-banner-1024w.avif 1024w, images/riksdagsmonitor-banner-1536w.avif 1536w" sizes="100vw">
-        <source type="image/webp" srcset="images/riksdagsmonitor-banner-480w.webp 480w, images/riksdagsmonitor-banner-768w.webp 768w, images/riksdagsmonitor-banner-1024w.webp 1024w, images/riksdagsmonitor-banner-1536w.webp 1536w" sizes="100vw">
-        <img src="images/riksdagsmonitor-banner.webp" alt="" class="hero-banner-bg" width="1536" height="1024" loading="eager" decoding="async" fetchpriority="high">
-      </picture>
-    </div>
-
-<div class="hero-header-text">
-  <h1 data-i18n-html="home.riksdagsmonitor_swedish_election_intelligence_platform">Riksdagsmonitor<br><span class="h1-subtitle">Swedish election intelligence platform 2026</span></h1>
-  <p class="tagline" data-i18n="home.real_time_parliamentary_monitoring_coalition">Real-time parliamentary monitoring · Coalition predictions · 45 risk rules · 50+ years of data</p>
-</div>
-
-<div class="election-countdown">
-<h2 data-i18n-html="home.election_in_13_september_2026">Election in: <span id="countdown">13 September 2026 (Second Sunday in September)</span></h2>
-<p data-i18n="home.t_13_september_2026_second_sunday">13 September 2026 (Second Sunday in September)</p>
-</div>
-
-<div class="hero-stats">
-<div class="stat">
-<span class="number" data-stat-id="stat-historical-persons">2,494</span>
-<span class="label" data-i18n-html="home.politicians_monitored"><span aria-hidden="true">👥</span> Politicians monitored</span>
-</div>
-<div class="stat">
-<span class="number" data-stat-id="stat-against-proposals">6M+</span>
-<span class="label" data-i18n-html="home.riksdag_ballots"><span aria-hidden="true">🗳️</span> Riksdag ballots</span>
-</div>
-<div class="stat">
-<span class="number" data-stat-id="stat-total-documents">500K+</span>
-<span class="label" data-i18n-html="home.documents_processed"><span aria-hidden="true">📄</span> Documents processed</span>
-</div>
-<div class="stat">
-<span class="number" data-stat-id="stat-government-proposals">10K+</span>
-<span class="label" data-i18n-html="home.government_bills"><span aria-hidden="true">📜</span> Government bills</span>
-</div>
-<div class="stat">
-<span class="number" data-stat-id="stat-committee-decisions">20K+</span>
-<span class="label" data-i18n-html="home.committee_decisions"><span aria-hidden="true">🏛️</span> Committee decisions</span>
-</div>
-</div>
-
-
-<!-- News Navigation -->
-<nav class="news-navigation" aria-label="News" data-i18n-attr="aria-label:home.attr.aria_label_news">
-<p class="news-navigation-heading" data-i18n-html="home.ai_disrupted_political_journalism"><span aria-hidden="true">📰</span> AI-Disrupted Political Journalism</p>
-<p class="news-navigation-description" data-i18n="home.ai_generated_political_intelligence_coverage">AI-generated political intelligence coverage of Sweden's Riksdag produced daily by AI agents using Citizen Intelligence Agency OSINT data. Automated analysis of government propositions, committee reports, opposition motions, parliamentary questions, and evening deep-dives — published in 14 languages.</p>
-<ul class="news-navigation-features" aria-label="News coverage types" data-i18n-attr="aria-label:home.attr.aria_label_news_coverage_types">
-<li data-i18n="home.committee_reports">📋 Committee Reports</li>
-<li data-i18n="home.government_propositions">📜 Government Propositions</li>
-<li data-i18n="home.opposition_motions">✊ Opposition Motions</li>
-<li data-i18n="home.parliamentary_questions">❓ Parliamentary Questions</li>
-<li data-i18n="home.evening_analysis">🌙 Evening Analysis</li>
-<li data-i18n="home.t_14_languages">🌍 14 Languages</li>
-</ul>
-<a href="news/index.html" class="news-navigation-link" aria-label="Read the latest news" data-i18n-html="home.read_latest_news" data-i18n-attr="aria-label:home.attr.aria_label_read_the_latest">
-<span class="news-navigation-link-icon" aria-hidden="true">📰</span>
-<span>Read Latest News</span>
-</a>
-</nav>
-
-<!-- Intelligence Dashboard CTA -->
-<nav class="dashboard-cta" aria-label="Intelligence Dashboard" data-i18n-attr="aria-label:home.attr.aria_label_intelligence_dashboard">
-<h2 class="dashboard-cta-heading" data-i18n-html="home.intelligence_dashboard"><span aria-hidden="true">📊</span> Intelligence Dashboard</h2>
-<p class="dashboard-cta-description" data-i18n="home.explore_interactive_visualizations_powered_by">Explore interactive visualizations powered by Citizen Intelligence Agency — election 2026 forecasts, party performance analytics, 45-rule risk assessment across 349 MPs, coalition stability tracking, and committee network analysis.</p>
-<ul class="dashboard-cta-features" aria-label="Dashboard highlights" data-i18n-attr="aria-label:home.attr.aria_label_dashboard_highlights">
-<li data-i18n="home.election_2026_predictions">🗳️ Election 2026 Predictions</li>
-<li data-i18n="home.party_performance">📈 Party Performance</li>
-<li data-i18n="home.risk_assessment">⚠️ Risk Assessment</li>
-<li data-i18n="home.coalition_analysis">🤝 Coalition Analysis</li>
-<li data-i18n="home.committee_networks">🏛️ Committee Networks</li>
-<li data-i18n="home.mp_rankings">👥 MP Rankings</li>
-</ul>
-<a href="dashboard/index.html" class="dashboard-cta-link" aria-label="Open Intelligence Dashboard" data-i18n-html="home.open_dashboard" data-i18n-attr="aria-label:home.attr.aria_label_open_intelligence_dashboard">
-<span class="dashboard-cta-link-icon" aria-hidden="true">📊</span>
-<span>Open Dashboard</span>
-</a>
-</nav>
-
-<main id="main-content" role="main">
-<section id="coalition-status">
-<h2 data-i18n="home.current_coalition_tido_agreement">Current Coalition: Tidö Agreement</h2>
-<p data-i18n="home.formation_october_2022_status_active">Formation: October 2022 | Status: Active | Majority: 176 seats (of 349 total)</p>
-
-<div class="cards">
-<!-- Coalition party cards dynamically loaded from CIA data -->
-<p class="loading-message"></p>
-</div>
-
-<div class="coalition-stability">
-<h3 data-i18n="home.coalition_stability_assessment">Coalition Stability Assessment</h3>
-<div class="stability-info">
-<p data-i18n-html="home.majority_margin_1_seat_narrow"><strong>Majority Margin:</strong> 1 seat (narrow)</p>
-<p data-i18n-html="home.cia_risk_assessment_12_major"><strong>CIA Risk Assessment:</strong> 12 MAJOR alerts, 5 CRITICAL alerts detected (last 90 days)</p>
-<p data-i18n-html="home.fragility_indicators_ideological_tensions_between"><strong>Fragility Indicators:</strong> Ideological tensions between SD and L, vulnerable to defections</p>
-<p data-i18n-html="home.stability_score_moderate_risk_72"><strong>Stability Score:</strong> Moderate Risk (72%)</p>
-</div>
-</div>
-</section>
-
-<section id="political-intelligence-dashboards" class="dashboard-hub" aria-labelledby="dashboard-hub-heading">
-<h2 id="dashboard-hub-heading" data-i18n="home.political_intelligence_dashboards">📊 Political Intelligence Dashboards</h2>
-<p class="dashboard-hub-intro" data-i18n="home.nine_specialised_dashboards_covering_election">Nine specialised dashboards covering election cycles, party performance, committees, coalitions, seasonal patterns, pre-election monitoring, anomaly detection, ministers and risk — built on Citizen Intelligence Agency OSINT data and the Swedish Riksdag open data API.</p>
-<div class="dashboard-tile-grid dashboard-tile-grid--hub" data-i18n-html="home.election_cycle_intelligence_1994_2034">
-<a href="dashboards/election-cycle.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="election-cycle"><span class="dashboard-tile-icon" aria-hidden="true">🗳️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🗳️ Election Cycle Intelligence (1994-2034)</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/parties.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="parties"><span class="dashboard-tile-icon" aria-hidden="true">🏛️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🗳️ Party Performance &amp; Effectiveness</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/committees.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="committees"><span class="dashboard-tile-icon" aria-hidden="true">👥</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🏛️ Committee Performance &amp; Network Analytics</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/coalitions.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="coalitions"><span class="dashboard-tile-icon" aria-hidden="true">🤝</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🤝 Coalition &amp; Voting Pattern Analysis</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/seasonal-patterns.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="seasonal-patterns"><span class="dashboard-tile-icon" aria-hidden="true">📅</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">📅 Seasonal Activity Patterns (2002-2025)</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/pre-election.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="pre-election"><span class="dashboard-tile-icon" aria-hidden="true">⚠️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/anomaly-detection.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="anomaly-detection"><span class="dashboard-tile-icon" aria-hidden="true">🚨</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🚨 Anomaly Detection &amp; Early Warning System</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/ministers.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="ministers"><span class="dashboard-tile-icon" aria-hidden="true">🎖️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">🎖️ Government Minister Risk &amp; Influence</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-<a href="dashboards/risk.html" class="dashboard-tile dashboard-tile--hub" data-rm-dashboard-slug="risk"><span class="dashboard-tile-icon" aria-hidden="true">⚠️</span><span class="dashboard-tile-body"><span class="dashboard-tile-label">⚠️ Risk Assessment &amp; Anomaly Detection</span><span class="dashboard-tile-cta" aria-hidden="true">Open dashboard →</span></span></a>
-</div>
-</section>
-
-
-<!-- Risk Assessment & Anomaly Detection Dashboard -->
-
-<section id="intelligence-capabilities">
-<h2 data-i18n="home.comprehensive_intelligence_platform">Comprehensive Intelligence Platform</h2>
-<p data-i18n="home.cia_delivers_systematic_political_transparency">CIA delivers systematic political transparency through 45 risk rules across 4 domains and 5 analytical frameworks.</p>
-
-<div class="cards">
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.real_time_monitoring">🔍 Real-Time Monitoring</h3>
-<ul>
-<li>349 MPs tracked (<span data-stat-id="stat-historical-persons">—</span> historical) automatically</li>
-<li><span data-stat-id="stat-total-votes">—</span> individual ballot records analyzed</li>
-<li><span data-stat-id="stat-total-documents">—</span> documents processed</li>
-<li><span data-stat-id="stat-member-proposals">—</span> member proposals tracked</li>
-<li><span data-stat-id="stat-government-proposals">—</span> government proposals monitored</li>
-<li>Committee work quantified (<span data-stat-id="stat-committee-documents">—</span> documents)</li>
-</ul>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.coalition_prediction">📊 Coalition Prediction</h3>
-<ul>
-<li data-i18n="home.t_4_election_scenarios_modeled">4 election scenarios modeled</li>
-<li data-i18n="home.historical_pattern_analysis_1971_2024">Historical pattern analysis (1971-2024)</li>
-<li data-i18n="home.party_discipline_tracking">Party discipline tracking</li>
-<li data-i18n="home.defection_probability_estimation">Defection probability estimation</li>
-<li data-i18n="home.government_formation_simulation">Government formation simulation</li>
-</ul>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.fact_checking_infrastructure">✅ Fact-Checking Infrastructure</h3>
-<ul>
-<li data-i18n="home.politician_claims_vs_voting_records">Politician claims vs. voting records</li>
-<li data-i18n="home.party_platform_consistency_analysis">Party platform consistency analysis</li>
-<li data-i18n="home.campaign_promise_tracking">Campaign promise tracking</li>
-<li data-i18n="home.real_time_debate_verification">Real-time debate verification</li>
-<li data-i18n="home.historical_accountability_metrics">Historical accountability metrics</li>
-</ul>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.risk_assessment">⚠️ Risk Assessment</h3>
-<ul>
-<li data-i18n="home.t_45_behavioral_risk_rules_active">45 behavioral risk rules active</li>
-<li data-i18n="home.minor_major_critical_severity_levels">MINOR/MAJOR/CRITICAL severity levels</li>
-<li data-i18n="home.automated_alert_system">Automated alert system</li>
-<li data-i18n="home.trend_analysis_for_context">Trend analysis for context</li>
-<li data-i18n="home.transparent_methodology">Transparent methodology</li>
-</ul>
-</div>
-</div>
-
-<div class="risk-rules-breakdown">
-<h3 data-i18n="home.t_45_risk_rules_across_4">45 Risk Rules Across 4 Domains</h3>
-<ul>
-<li data-i18n-html="home.politician_level_20_rules_attendance"><strong>Politician-Level (20 rules):</strong> Attendance, voting consistency, role conflicts, productivity</li>
-<li data-i18n-html="home.party_level_12_rules_coalition"><strong>Party-Level (12 rules):</strong> Coalition discipline, ideological drift, internal conflicts</li>
-<li data-i18n-html="home.committee_level_8_rules_legislative"><strong>Committee-Level (8 rules):</strong> Legislative productivity, partisan deadlock, expert testimony</li>
-<li data-i18n-html="home.ministry_level_5_rules_budget"><strong>Ministry-Level (5 rules):</strong> Budget overruns, policy failures, accountability lapses</li>
-</ul>
-
-<h3 data-i18n="home.t_5_analytical_frameworks">5 Analytical Frameworks</h3>
-<ul>
-<li data-i18n-html="home.temporal_analysis_trend_detection_across"><strong>Temporal Analysis:</strong> Trend detection across time periods</li>
-<li data-i18n-html="home.comparative_analysis_cross_party_mp"><strong>Comparative Analysis:</strong> Cross-party/MP benchmarking</li>
-<li data-i18n-html="home.pattern_recognition_behavioral_anomaly_detection"><strong>Pattern Recognition:</strong> Behavioral anomaly detection</li>
-<li data-i18n-html="home.predictive_intelligence_election_outcome_forecasting"><strong>Predictive Intelligence:</strong> Election outcome forecasting, coalition modeling</li>
-<li data-i18n-html="home.network_analysis_influence_mapping_collaboration"><strong>Network Analysis:</strong> Influence mapping, collaboration patterns</li>
-</ul>
-</div>
-</section>
-
-<section id="data-sources">
-<h2 data-i18n-html="home.citizen_intelligence_agency_data_products"><span aria-hidden="true">📊</span> Citizen Intelligence Agency Data Products</h2>
-<p data-i18n-html="home.riksdagsmonitor_is_powered_by_the">Riksdagsmonitor is powered by the <a href="https://www.hack23.com/cia" target="_blank" rel="noopener noreferrer">Citizen Intelligence Agency (CIA)</a> — an open-source OSINT platform that processes Swedish parliamentary data into actionable intelligence products.</p>
-
-<div class="cards">
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n-html="home.risk_assessment_reports"><span aria-hidden="true">📈</span> Risk Assessment Reports</h3>
-<p data-i18n="home.t_45_risk_rules_across_4_2">45 risk rules across 4 domains analyze politician behavior, party discipline, committee effectiveness, and ministry accountability in real-time.</p>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n-html="home.seasonal_activity_analysis"><span aria-hidden="true">📅</span> Seasonal Activity Analysis</h3>
-<p data-i18n="home.z_score_anomaly_detection_identifies">Z-score anomaly detection identifies unusual parliamentary activity patterns by quarter, with historical baselines from 2002 to present.</p>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n-html="home.election_cycle_intelligence"><span aria-hidden="true">🎯</span> Election Cycle Intelligence</h3>
-<p data-i18n="home.performance_tracking_across_9_election">Performance tracking across 9+ election cycles (1994–2034) with predictive risk forecasting, party tier analysis, and coalition probability modeling.</p>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n-html="home.open_data_integration"><span aria-hidden="true">🔗</span> Open Data Integration</h3>
-<p data-i18n="home.all_intelligence_products_are_derived">All intelligence products are derived from official open data sources. Visualizations update automatically via nightly data pipelines with 24-hour caching.</p>
-</div>
-</div>
-
-<p class="note" data-i18n="home.all_data_products_available_through">All data products available through the Citizen Intelligence Agency platform with real-time updates from Swedish Parliament open data APIs.</p>
-</section>
-
-  
-<section id="data-integration">
-<h2 data-i18n-html="home.data_sources_amp_integration"><span aria-hidden="true">🔗</span> Data Sources &amp; Integration</h2>
-<p data-i18n="home.riksdagsmonitor_integrates_multiple_authoritative_swedish">Riksdagsmonitor integrates multiple authoritative Swedish and international data sources:</p>
-
-<div class="cards">
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.swedish_parliament_riksdagen">Swedish Parliament (Riksdagen)</h3>
-<p data-i18n="home.official_parliamentary_data_including_votes">Official parliamentary data including votes, documents, committee work, and MP information.</p>
-<a href="https://data.riksdagen.se/" target="_blank" rel="noopener noreferrer" data-i18n="home.data_riksdagen_se">data.riksdagen.se</a>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.swedish_election_authority">Swedish Election Authority</h3>
-<p data-i18n="home.historical_election_results_voter_turnout">Historical election results, voter turnout, and electoral statistics for all national elections.</p>
-<a href="https://www.val.se/" target="_blank" rel="noopener noreferrer" data-i18n="home.val_se">val.se</a>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.financial_management_authority_esv">Financial Management Authority (ESV)</h3>
-<p data-i18n="home.government_budget_data_public_spending">Government budget data, public spending analysis, and financial accountability reporting.</p>
-<a href="https://www.esv.se/psidata/" target="_blank" rel="noopener noreferrer" data-i18n="home.esv_se_psidata">esv.se/psidata</a>
-</div>
-
-<div class="card">
-<div class="scanner-effect"></div>
-<h3 data-i18n="home.world_bank_open_data">World Bank Open Data</h3>
-<p data-i18n="home.country_level_economic_and_development">Country-level economic and development indicators for international comparative analysis.</p>
-<a href="https://data.worldbank.org/" target="_blank" rel="noopener noreferrer" data-i18n="home.data_worldbank_org">data.worldbank.org</a>
-</div>
-</div>
-</section>
-<section class="ai-newsroom-section" aria-labelledby="ai-newsroom-heading">
-<div class="container">
-<h2 id="ai-newsroom-heading" data-i18n-html="home.ai_disrupted_news_generation"><span aria-hidden="true">🤖</span> AI-Disrupted News Generation</h2>
-<p data-i18n="home.riksdagsmonitor_s_agentic_news_generation">Riksdagsmonitor's agentic news generation pipeline is the world's first fully AI-driven political intelligence newsroom for parliamentary monitoring. Powered by Claude Opus via GitHub Copilot Coding Agent, our 10 specialized workflows (9 scheduled + 1 on-demand) autonomously produce deep political analysis — not shallow summaries, but structured intelligence products with source verification, multi-party balance, and GDPR-compliant OSINT methodology.</p>
-</div>
-</section>
-<section class="political-intelligence-cta" aria-labelledby="pi-cta-heading">
-<h2 class="political-intelligence-cta-heading" id="pi-cta-heading" data-i18n-html="home.political_intelligence"><span aria-hidden="true">🕵️</span> Political Intelligence</h2>
-<p class="political-intelligence-cta-description" data-i18n="home.deep_dive_analysis_of_swedish">Deep-dive analysis of Swedish parliamentary dynamics, party strategies, and legislative trends.</p>
-<ul class="political-intelligence-cta-features">
-<li data-i18n-html="home.navigate_party_dynamics"><span aria-hidden="true">🧭</span> Navigate party dynamics</li>
-<li data-i18n-html="home.track_legislative_proposals"><span aria-hidden="true">📚</span> Track legislative proposals</li>
-<li data-i18n-html="home.monitor_risk_indicators"><span aria-hidden="true">⚠️</span> Monitor risk indicators</li>
-<li data-i18n-html="home.investigate_voting_patterns"><span aria-hidden="true">🔎</span> Investigate voting patterns</li>
-</ul>
-<a class="political-intelligence-cta-link" href="political-intelligence.html" data-i18n="home.explore_intelligence_products">Explore Intelligence Products →</a>
-</section>
-</main>
-
-<footer role="contentinfo" class="site-footer" data-rm-static-footer="true">
-  <div class="footer-content">
-    <div class="footer-section">
-      <a href="index.html" aria-label="Riksdagsmonitor Home">
-        <img src="images/riksdagsmonitor-logo.webp" srcset="images/riksdagsmonitor-logo-96w.webp 96w, images/riksdagsmonitor-logo-180w.webp 180w" sizes="80px" alt="Riksdagsmonitor" class="footer-logo" width="80" height="80" loading="lazy">
-      </a>
-      <h3><span aria-hidden="true">📖</span> About Riksdagsmonitor</h3>
-      <p>Live intelligence platform for Swedish Parliament monitoring using CIA OSINT capabilities. Ongoing improvements — please report any issues on GitHub.</p>
-      <p>Swedish cybersecurity consultancy specializing in political transparency and open-source intelligence.</p>
-      <ul class="footer-stats">
-        <li><strong>349 MPs</strong> tracked</li>
-        <li><strong>45 risk rules</strong> active</li>
-        <li><strong>14 languages</strong> supported</li>
-        <li><strong>50+ years</strong> historical data</li>
-      </ul>
-    </div>
-    <div class="footer-section">
-      <h3><span aria-hidden="true">🔗</span> Quick Links</h3>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="news/index.html">News</a></li>
-        <li><a href="dashboard/index.html">Dashboard</a></li>
-        <li><a href="politician-dashboard.html"><span aria-hidden="true">👤</span> Politicians</a></li>
-        <li><a href="political-intelligence.html"><span aria-hidden="true">🧠</span> Political Intelligence</a></li>
-        <li><a href="sitemap.html"><span aria-hidden="true">🗺️</span> Sitemap</a></li>
-        <li><a href="https://riksdagsmonitor.com/docs/api/index.html"><span aria-hidden="true">📚</span> API Documentation (TypeDoc)</a></li>
-        <li><a href="https://github.com/Hack23/cia" target="_blank" rel="noopener noreferrer">CIA Platform</a></li>
-        <li><a href="https://github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
-        <li><a href="https://www.riksdagen.se" target="_blank" rel="noopener noreferrer">Sveriges Riksdag</a></li>
-      </ul>
-    </div>
-    <div class="footer-section">
-      <h3><span aria-hidden="true">🏢</span> Built by Hack23 AB</h3>
-      <p>Swedish cybersecurity consultancy specializing in political transparency and open-source intelligence.</p>
-      <ul>
-        <li><a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23.com</a></li>
-        <li><a href="https://www.hack23.com/riksdagsmonitor.html" target="_blank" rel="noopener noreferrer">Hack23 · Riksdagsmonitor</a></li>
-        <li><a href="https://www.hack23.com/riksdagsmonitor-features.html" target="_blank" rel="noopener noreferrer">Hack23 · Features</a></li>
-        <li><a href="https://github.com/sponsors/Hack23" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">💖</span> Sponsor Hack23</a></li>
-        <li><a href="https://www.linkedin.com/company/hack23/" target="_blank" rel="noopener noreferrer">Company LinkedIn</a></li>
-        <li><a href="https://github.com/Hack23" target="_blank" rel="noopener noreferrer">Hack23 GitHub Org</a></li>
-        <li><a href="mailto:info@hack23.com">Contact Us</a></li>
-        <li><a href="https://github.com/Hack23/riksdagsmonitor/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a GitHub issue</a></li>
-      </ul>
-    </div>
-    <div class="footer-section rm-footer-isms">
-      <h3><span aria-hidden="true">🛡️</span> Hack23 ISMS</h3>
-      <p>Public ISMS aligned with ISO 27001:2022, NIST CSF 2.0, CIS Controls v8.1, EU CRA &amp; NIS2.</p>
-      <ul>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer">Public ISMS repository</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Information_Security_Policy.md" target="_blank" rel="noopener noreferrer">Information Security Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Privacy_Policy.md" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer">Secure Development Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/AI_Policy.md" target="_blank" rel="noopener noreferrer">AI Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Threat_Modeling.md" target="_blank" rel="noopener noreferrer">Threat Modeling</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Vulnerability_Management.md" target="_blank" rel="noopener noreferrer">Vulnerability Management</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Incident_Response_Plan.md" target="_blank" rel="noopener noreferrer">Incident Response Plan</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Access_Control_Policy.md" target="_blank" rel="noopener noreferrer">Access Control Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Cryptography_Policy.md" target="_blank" rel="noopener noreferrer">Cryptography Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Open_Source_Policy.md" target="_blank" rel="noopener noreferrer">Open Source Policy</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Change_Management.md" target="_blank" rel="noopener noreferrer">Change Management</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/CLASSIFICATION.md" target="_blank" rel="noopener noreferrer">Classification</a></li>
-        <li><a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Security_Metrics.md" target="_blank" rel="noopener noreferrer">Security Metrics</a></li>
-      </ul>
-    </div>
-    <div class="footer-section">
-      <h3><span aria-hidden="true">🌍</span> Languages</h3>
-      <div class="language-grid">
-        <a href="index.html" lang="en" hreflang="en" title="English" aria-label="Switch language: English" aria-current="page" class="active"><span aria-hidden="true">🇬🇧</span> EN</a>
-        <a href="index.html?lang=sv" lang="sv" hreflang="sv" title="Svenska" aria-label="Switch language: Swedish"><span aria-hidden="true">🇸🇪</span> SV</a>
-        <a href="index.html?lang=da" lang="da" hreflang="da" title="Dansk" aria-label="Switch language: Danish"><span aria-hidden="true">🇩🇰</span> DA</a>
-        <a href="index.html?lang=no" lang="nb" hreflang="nb" title="Norsk" aria-label="Switch language: Norwegian"><span aria-hidden="true">🇳🇴</span> NO</a>
-        <a href="index.html?lang=fi" lang="fi" hreflang="fi" title="Suomi" aria-label="Switch language: Finnish"><span aria-hidden="true">🇫🇮</span> FI</a>
-        <a href="index.html?lang=de" lang="de" hreflang="de" title="Deutsch" aria-label="Switch language: German"><span aria-hidden="true">🇩🇪</span> DE</a>
-        <a href="index.html?lang=fr" lang="fr" hreflang="fr" title="Français" aria-label="Switch language: French"><span aria-hidden="true">🇫🇷</span> FR</a>
-        <a href="index.html?lang=es" lang="es" hreflang="es" title="Español" aria-label="Switch language: Spanish"><span aria-hidden="true">🇪🇸</span> ES</a>
-        <a href="index.html?lang=nl" lang="nl" hreflang="nl" title="Nederlands" aria-label="Switch language: Dutch"><span aria-hidden="true">🇳🇱</span> NL</a>
-        <a href="index.html?lang=ar" lang="ar" hreflang="ar" title="العربية" aria-label="Switch language: Arabic"><span aria-hidden="true">🇸🇦</span> AR</a>
-        <a href="index.html?lang=he" lang="he" hreflang="he" title="עברית" aria-label="Switch language: Hebrew"><span aria-hidden="true">🇮🇱</span> HE</a>
-        <a href="index.html?lang=ja" lang="ja" hreflang="ja" title="日本語" aria-label="Switch language: Japanese"><span aria-hidden="true">🇯🇵</span> JA</a>
-        <a href="index.html?lang=ko" lang="ko" hreflang="ko" title="한국어" aria-label="Switch language: Korean"><span aria-hidden="true">🇰🇷</span> KO</a>
-        <a href="index.html?lang=zh" lang="zh" hreflang="zh" title="中文" aria-label="Switch language: Chinese"><span aria-hidden="true">🇨🇳</span> ZH</a>
+<!-- rm-home:start (written by scripts/generate-homepage.ts; edits here are overwritten) -->
+<main id="main-content" class="rm-home" data-rm-home>
+    <section class="rm-home-hero rm-wrap" aria-labelledby="rm-home-title">
+      <h1 id="rm-home-title" data-i18n="home.hero.title">What Sweden's parliament decided this week</h1>
+      <p class="rm-home-lead" data-i18n="home.hero.lead">Plain explanations of the votes, debates and decisions in the Riksdag, with the data behind them.</p>
+    </section>
+    <section class="rm-home-seats rm-wrap" aria-labelledby="rm-home-seats-title">
+      <div class="rm-home-chamber">
+        <svg class="rm-hemicycle" viewBox="0 0 820 430" role="img" aria-labelledby="rm-home-seats-summary" focusable="false">
+<circle cx="260" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="234" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="208" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="182" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="156" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="130" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="104" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="78" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="52" cy="360" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="52.6" cy="339.2" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="78.7" cy="339.2" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="104.7" cy="339.1" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="130.8" cy="339.1" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="156.9" cy="339" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="183" cy="339" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="209.1" cy="338.9" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="54.4" cy="318.4" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="235.4" cy="337.9" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="80.6" cy="318.4" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="106.9" cy="318.3" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="261.7" cy="337.6" r="7.2" fill="#DA291C" data-seat="V" class="rm-seat rm-seat--party"></circle>
+<circle cx="133.1" cy="318.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="159.5" cy="318.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="57.4" cy="297.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="185.9" cy="318.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="83.9" cy="297.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="110.4" cy="297.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="212.4" cy="318" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="137" cy="297.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="61.6" cy="277.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="163.8" cy="297.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="239.5" cy="316.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="88.4" cy="277.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="115.3" cy="277.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="190.7" cy="297.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="67" cy="257.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="266.7" cy="315.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="142.4" cy="277.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="217.9" cy="297.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="94.2" cy="257.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="169.8" cy="277.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="121.7" cy="257.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="73.6" cy="237.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="197.4" cy="277.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="149.4" cy="257.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="246.4" cy="295.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="101.3" cy="237.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="81.3" cy="218.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="129.3" cy="238.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="177.4" cy="258" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="225.5" cy="277.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="109.6" cy="218.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="274.9" cy="294.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="157.7" cy="238.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="205.9" cy="258.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="90.1" cy="199.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="138.3" cy="219.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="186.6" cy="239.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="255.8" cy="275.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="119.1" cy="200.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="235.1" cy="259" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="167.5" cy="220" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="100" cy="181" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="148.5" cy="201" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="216.2" cy="240" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="129.7" cy="182.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="197.4" cy="221.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="110.9" cy="163.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="286.1" cy="275.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="178.7" cy="202.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="160" cy="183.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="267.6" cy="256.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="246.6" cy="241.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="141.4" cy="164.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="122.8" cy="146.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="228.1" cy="222.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="209.6" cy="204" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="191.1" cy="185.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="172.6" cy="166.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="154.2" cy="148.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="135.8" cy="129.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="259.9" cy="224.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="241.5" cy="206.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="223.1" cy="188" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="300" cy="258" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="204.7" cy="169.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="186.4" cy="151.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="281.7" cy="239.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="168" cy="132.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="149.6" cy="114.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="164.3" cy="99.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="182.7" cy="118" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="201.1" cy="136.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="219.6" cy="154.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="238" cy="173.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="256.4" cy="191.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="274.8" cy="209.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="179.9" cy="85.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="297.8" cy="224.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="198.4" cy="104.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="216.9" cy="122.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="316.5" cy="242.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="235.4" cy="141.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="254" cy="159.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="272.6" cy="178.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="196.2" cy="72.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="291.3" cy="196.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="214.9" cy="91.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="233.5" cy="110" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="252.3" cy="128.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="213.3" cy="60.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="271.1" cy="147.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="315.7" cy="211.4" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="232.1" cy="79.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="290" cy="166.2" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="251" cy="98.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="335" cy="230.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="309" cy="185.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="270" cy="117.5" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="231" cy="50" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="250.1" cy="69.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="289.1" cy="136.6" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="269.2" cy="88.3" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="249.3" cy="40.1" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="308.4" cy="155.9" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="288.5" cy="107.7" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="335.1" cy="200.8" r="7.2" fill="#E8112d" data-seat="S" class="rm-seat rm-seat--party"></circle>
+<circle cx="268.6" cy="59.6" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.8" cy="175.5" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="308" cy="127.4" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="288.1" cy="79.3" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="268.2" cy="31.3" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="287.8" cy="51.3" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="355.2" cy="220.4" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="307.7" cy="99.4" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.6" cy="147.4" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="287.6" cy="23.6" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="307.5" cy="71.7" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.5" cy="119.8" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="355.6" cy="192.6" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.6" cy="167.9" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="307.4" cy="44.2" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.5" cy="92.4" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="307.3" cy="17" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.6" cy="140.7" r="7.2" fill="#83CF39" data-seat="MP" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.4" cy="65.3" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.4" cy="38.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.6" cy="113.8" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="327.4" cy="11.6" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="376.6" cy="213.8" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.7" cy="87" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368" cy="162.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.7" cy="60.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="377" cy="187.1" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.8" cy="33.9" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.1" cy="135.9" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="347.8" cy="7.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.2" cy="109.5" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.3" cy="83.1" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.3" cy="56.9" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.4" cy="30.6" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="368.4" cy="4.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="388.9" cy="159.1" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="389" cy="133" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="389" cy="106.9" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="398.8" cy="210.4" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="389.1" cy="80.8" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="389.1" cy="54.7" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="398.9" cy="184.3" r="7.2" fill="#009933" data-seat="C" class="rm-seat rm-seat--party"></circle>
+<circle cx="389.2" cy="28.7" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="389.2" cy="2.6" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="158" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="132" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="106" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="80" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="54" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="28" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="410" cy="2" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="430.8" cy="2.6" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="421.1" cy="184.3" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="430.8" cy="28.7" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="430.9" cy="54.7" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="421.2" cy="210.4" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="430.9" cy="80.8" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="431" cy="106.9" r="7.2" fill="#006AB3" data-seat="L" class="rm-seat rm-seat--party"></circle>
+<circle cx="431" cy="133" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="431.1" cy="159.1" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.6" cy="4.4" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.6" cy="30.6" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.7" cy="56.9" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.7" cy="83.1" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.8" cy="109.5" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.2" cy="7.4" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="451.9" cy="135.9" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="443" cy="187.1" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.2" cy="33.9" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.3" cy="60.4" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="452" cy="162.4" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="443.4" cy="213.8" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.3" cy="87" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.6" cy="11.6" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.4" cy="113.8" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.6" cy="38.4" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.6" cy="65.3" r="7.2" fill="#000077" data-seat="KD" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.4" cy="140.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="512.7" cy="17" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.5" cy="92.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="464.4" cy="192.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="512.6" cy="44.2" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="472.4" cy="167.9" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.5" cy="119.8" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="512.5" cy="71.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="532.4" cy="23.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.4" cy="147.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="464.8" cy="220.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="512.3" cy="99.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="532.2" cy="51.3" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="551.8" cy="31.3" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="531.9" cy="79.3" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="512" cy="127.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="492.2" cy="175.5" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="484.9" cy="200.8" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="551.4" cy="59.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="531.5" cy="107.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="511.6" cy="155.9" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="570.7" cy="40.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="550.8" cy="88.3" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="530.9" cy="136.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="569.9" cy="69.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="485" cy="230.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="511" cy="185.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="550" cy="117.5" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="589" cy="50" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="569" cy="98.5" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="530" cy="166.2" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="504.3" cy="211.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="587.9" cy="79.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="548.9" cy="147.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="606.7" cy="60.9" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="567.7" cy="128.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="586.5" cy="110" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="528.7" cy="196.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="605.1" cy="91.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="623.8" cy="72.8" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="547.4" cy="178.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="566" cy="159.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="503.5" cy="242.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="584.6" cy="141.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="603.1" cy="122.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="522.2" cy="224.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="621.6" cy="104.2" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="640.1" cy="85.8" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="545.2" cy="209.9" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="563.6" cy="191.5" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="582" cy="173.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="600.4" cy="154.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="618.9" cy="136.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="637.3" cy="118" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="655.7" cy="99.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="670.4" cy="114.3" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="538.3" cy="239.5" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="652" cy="132.7" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="633.6" cy="151.1" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="520" cy="258" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="615.3" cy="169.6" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="596.9" cy="188" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="578.5" cy="206.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="560.1" cy="224.8" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="684.2" cy="129.9" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="665.8" cy="148.4" r="7.2" fill="#52BDEC" data-seat="M" class="rm-seat rm-seat--party"></circle>
+<circle cx="647.4" cy="166.9" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="628.9" cy="185.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="610.4" cy="204" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="591.9" cy="222.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="697.2" cy="146.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="552.4" cy="256.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="573.4" cy="241.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="678.6" cy="164.9" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="660" cy="183.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="533.9" cy="275.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="641.3" cy="202.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="709.1" cy="163.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="622.6" cy="221.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="690.3" cy="182.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="603.8" cy="240" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="671.5" cy="201" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="652.5" cy="220" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="584.9" cy="259" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="720" cy="181" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="564.2" cy="275.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="700.9" cy="200.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="633.4" cy="239.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="681.7" cy="219.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="729.9" cy="199.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="614.1" cy="258.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="545.1" cy="294.9" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="662.3" cy="238.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="710.4" cy="218.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="594.5" cy="277.8" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="642.6" cy="258" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="690.7" cy="238.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="738.7" cy="218.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="573.6" cy="295.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="718.7" cy="237.8" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="670.6" cy="257.7" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="622.6" cy="277.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="746.4" cy="237.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="698.3" cy="257.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="650.2" cy="277.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="602.1" cy="297.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="725.8" cy="257.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="553.3" cy="315.8" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="677.6" cy="277.5" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="753" cy="257.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="629.3" cy="297.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="704.7" cy="277.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="580.5" cy="316.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="731.6" cy="277.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="656.2" cy="297.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="758.4" cy="277.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="683" cy="297.7" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="607.6" cy="318" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="709.6" cy="297.7" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="736.1" cy="297.8" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="634.1" cy="318.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="762.6" cy="297.8" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="660.5" cy="318.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="558.3" cy="337.6" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="686.9" cy="318.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="713.1" cy="318.3" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="584.6" cy="337.9" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="739.4" cy="318.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="765.6" cy="318.4" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="610.9" cy="338.9" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="637" cy="339" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="663.1" cy="339" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="689.2" cy="339.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="715.3" cy="339.1" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="741.3" cy="339.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="767.4" cy="339.2" r="7.2" fill="#DDDD00" data-seat="SD" class="rm-seat rm-seat--party"></circle>
+<circle cx="612" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="560" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="586" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="638" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="664" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="690" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="716" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="742" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<circle cx="768" cy="360" r="7.2" fill="#5b6472" data-seat="-" class="rm-seat rm-seat--independent"></circle>
+<text class="rm-hemicycle-total" x="410" y="400" text-anchor="middle">349</text>
+<text class="rm-hemicycle-unit" x="410" y="424" text-anchor="middle" data-i18n="home.seats.unit">seats</text>
+</svg>
+        <p id="rm-home-seats-summary" class="rm-visually-hidden"><span data-i18n="home.seats.summary">The 349 seats of the Riksdag, by party:</span> <span data-i18n="home.parties.V">Left Party</span> <span class="rm-ltr" dir="ltr">(V)</span> 21, <span data-i18n="home.parties.S">Social Democrats</span> <span class="rm-ltr" dir="ltr">(S)</span> 106, <span data-i18n="home.parties.MP">Green Party</span> <span class="rm-ltr" dir="ltr">(MP)</span> 18, <span data-i18n="home.parties.C">Centre Party</span> <span class="rm-ltr" dir="ltr">(C)</span> 24, <span data-i18n="home.parties.L">Liberals</span> <span class="rm-ltr" dir="ltr">(L)</span> 16, <span data-i18n="home.parties.KD">Christian Democrats</span> <span class="rm-ltr" dir="ltr">(KD)</span> 19, <span data-i18n="home.parties.M">Moderates</span> <span class="rm-ltr" dir="ltr">(M)</span> 66, <span data-i18n="home.parties.SD">Sweden Democrats</span> <span class="rm-ltr" dir="ltr">(SD)</span> 70, <span data-i18n="home.seats.independent">Independent</span> 9.</p>
+      </div>
+      <div class="rm-home-seat-key">
+        <h2 id="rm-home-seats-title"><span data-i18n="home.seats.caption">Seats by party</span> <span class="rm-ltr" dir="ltr">2022–2026</span></h2>
+        <ul class="rm-seat-list" role="list">
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="V"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#DA291C"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.V">Left Party</span> <span class="rm-ltr" dir="ltr">(V)</span></span> <span class="rm-seat-share">6.0%</span> <span class="rm-seat-count">21</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="S"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#E8112d"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.S">Social Democrats</span> <span class="rm-ltr" dir="ltr">(S)</span></span> <span class="rm-seat-share">30.4%</span> <span class="rm-seat-count">106</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="MP"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#83CF39"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.MP">Green Party</span> <span class="rm-ltr" dir="ltr">(MP)</span></span> <span class="rm-seat-share">5.2%</span> <span class="rm-seat-count">18</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="C"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#009933"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.C">Centre Party</span> <span class="rm-ltr" dir="ltr">(C)</span></span> <span class="rm-seat-share">6.9%</span> <span class="rm-seat-count">24</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="L"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#006AB3"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.L">Liberals</span> <span class="rm-ltr" dir="ltr">(L)</span></span> <span class="rm-seat-share">4.6%</span> <span class="rm-seat-count">16</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="KD"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#000077"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.KD">Christian Democrats</span> <span class="rm-ltr" dir="ltr">(KD)</span></span> <span class="rm-seat-share">5.4%</span> <span class="rm-seat-count">19</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="M"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#52BDEC"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.M">Moderates</span> <span class="rm-ltr" dir="ltr">(M)</span></span> <span class="rm-seat-share">18.9%</span> <span class="rm-seat-count">66</span></li>
+          <li class="rm-seat-item rm-seat-item--party" data-seat-party="SD"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#DDDD00"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.parties.SD">Sweden Democrats</span> <span class="rm-ltr" dir="ltr">(SD)</span></span> <span class="rm-seat-share">20.1%</span> <span class="rm-seat-count">70</span></li>
+          <li class="rm-seat-item rm-seat-item--independent" data-seat-party="-"><svg class="rm-seat-swatch" viewBox="0 0 14 14" width="14" height="14" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="6" fill="#5b6472"></circle></svg> <span class="rm-seat-name"><span data-i18n="home.seats.independent">Independent</span></span> <span class="rm-seat-share">2.6%</span> <span class="rm-seat-count">9</span></li>
+        </ul>
+      </div>
+    </section>
+    <div class="rm-band rm-band--tinted">
+      <div class="rm-home-band rm-wrap">
+      <section class="rm-home-week" aria-labelledby="rm-home-week-title">
+        <h2 id="rm-home-week-title" data-i18n="home.thisWeek.title">This week in the chamber</h2>
+        <div class="rm-week" data-rm-this-week="en" lang="en" data-testid="home-week-list-en">
+          <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
+          <ol class="rm-week-list" role="list">
+            <li class="rm-week-item">
+              <time datetime="2026-06-13">Saturday 13 June</time>
+              <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-en.html" data-testid="home-week-item-link">Special Saturday Session Hardens State Capacity: Gang…</a>
+              <p class="rm-week-summary">The extraordinary Saturday, June 13, 2026 plenary session represents a watershed moment in Swedish administrative and penal history, demonstrating an unprecedented centralization and hardening of…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">Thursday 28 May</time>
+              <a class="rm-week-title" href="news/2026-05-28-evening-analysis-en.html" data-testid="home-week-item-link">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
+              <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">Thursday 28 May</time>
+              <a class="rm-week-title" href="news/2026-05-28-monthly-review-en.html" data-testid="home-week-item-link">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
+              <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
+            </li>
+          </ol>
+        </div>
+        <div class="rm-week" data-rm-this-week="sv" lang="sv" data-testid="home-week-list-sv" hidden>
+          <p class="rm-week-quiet" data-i18n="home.thisWeek.quiet">The chamber has no decisions this week. These are the most recent ones.</p>
+          <ol class="rm-week-list" role="list">
+            <li class="rm-week-item">
+              <time datetime="2026-06-13">lördag 13 juni</time>
+              <a class="rm-week-title" href="news/2026-06-13-realtime-monitor-sv.html" data-testid="home-week-item-link">Extra lördagssammanträde stärker statsförmågan: Gängstraff…</a>
+              <p class="rm-week-summary">Det extraordinära lördagssammanträdet den 13 juni 2026 utgör en vattendelare i svensk förvaltnings- och straffrättslig historia och visar på en oöverträffad centralisering och skärpning av statens…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">torsdag 28 maj</time>
+              <a class="rm-week-title" href="news/2026-05-28-evening-analysis-sv.html" data-testid="home-week-item-link">Sweden&#039;s Parliamentary Week in Review: Coalition Delivers…</a>
+              <p class="rm-week-summary">Sweden ends the parliamentary week of 2026-05-28 with an unusual density of legislative output: three government propositions, one supplementary budget, five committee report approvals, and 20…</p>
+            </li>
+            <li class="rm-week-item">
+              <time datetime="2026-05-28">torsdag 28 maj</time>
+              <a class="rm-week-title" href="news/2026-05-28-monthly-review-sv.html" data-testid="home-week-item-link">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3</a>
+              <p class="rm-week-summary">Sweden&#039;s Tidö government enters the final pre-election quarter (Q3 2026) with a strong legislative record but contested narrative control. The May 2026 legislative sprint — three major propositions…</p>
+            </li>
+          </ol>
+        </div>
+        <p class="rm-home-more"><a href="news/index.html" data-i18n="home.thisWeek.allNews" data-testid="home-week-all-news-link">All news</a></p>
+      </section>
+      <section class="rm-home-search" aria-labelledby="rm-home-search-title">
+        <h2 id="rm-home-search-title" data-i18n="home.search.title">Check the record</h2>
+        <form class="rm-home-search-form" role="search" action="dashboard/index.html" data-rm-home-search>
+          <label for="rm-home-search-input" data-i18n="home.search.label">Search votes, members and documents</label>
+          <div class="rm-home-search-row">
+            <input type="search" id="rm-home-search-input" name="q" autocomplete="off" required data-testid="home-search-input">
+            <button type="submit" class="rm-button" data-i18n="home.search.button" data-testid="home-search-submit-button">Search</button>
+          </div>
+        </form>
+        <div class="rm-home-search-results" data-rm-home-search-results aria-live="polite"></div>
+        <div class="rm-home-search-texts" hidden>
+          <span data-rm-search-text="noMatch" data-i18n="home.search.noMatch">Nothing matched your search. Try the dashboards or the open data instead.</span>
+          <span data-rm-search-text="unavailable" data-i18n="home.search.unavailable">Search is not available right now. Try the dashboards or the open data instead.</span>
+          <span data-rm-search-text="member" data-i18n="home.search.kinds.member">Members</span>
+          <span data-rm-search-text="vote" data-i18n="home.search.kinds.vote">Votes</span>
+          <span data-rm-search-text="document" data-i18n="home.search.kinds.document">Documents</span>
+          <span data-rm-search-text="dashboards" data-i18n="home.search.dashboardsLink">Dashboards</span>
+          <span data-rm-search-text="open-data" data-i18n="home.search.downloadLink">Open data</span>
+        </div>
+        <ul class="rm-home-search-links" role="list">
+          <li><a href="dashboards/parties.html" data-testid="home-search-link-votes"><span data-i18n="home.search.votes">Every vote, by party and member</span> <span class="rm-home-search-place" data-i18n="home.search.votesLink">Votes</span></a></li>
+          <li><a href="dashboard/index.html" data-testid="home-search-link-dashboards"><span data-i18n="home.search.dashboards">Party and committee dashboards</span> <span class="rm-home-search-place" data-i18n="home.search.dashboardsLink">Dashboards</span></a></li>
+          <li><a href="open-data/index.html" data-testid="home-search-link-open-data"><span data-i18n="home.search.download">Download the data as CSV</span> <span class="rm-home-search-place" data-i18n="home.search.downloadLink">Open data</span></a></li>
+        </ul>
+      </section>
       </div>
     </div>
-  </div>
-  <nav class="rm-footer-trust-badges" aria-label="Open trust, quality and security badges">
-    <a href="https://www.npmjs.com/package/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor on npmjs"><img src="https://img.shields.io/npm/v/riksdagsmonitor.svg?logo=npm&label=npm" alt="Riksdagsmonitor on npmjs" width="100" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://scorecard.dev/viewer/?uri=github.com/Hack23/riksdagsmonitor" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Scorecard"><img src="https://api.securityscorecards.dev/projects/github.com/Hack23/riksdagsmonitor/badge" alt="OpenSSF Scorecard" width="120" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://www.bestpractices.dev/projects/12069" target="_blank" rel="noopener noreferrer" aria-label="OpenSSF Best Practices"><img src="https://www.bestpractices.dev/projects/12069/badge" alt="OpenSSF Best Practices" width="124" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml" target="_blank" rel="noopener noreferrer" aria-label="CodeQL workflow status"><img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/codeql.yml/badge.svg" alt="CodeQL workflow status" width="120" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml" target="_blank" rel="noopener noreferrer" aria-label="Quality checks workflow status"><img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/quality-checks.yml/badge.svg" alt="Quality checks workflow status" width="160" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml" target="_blank" rel="noopener noreferrer" aria-label="Dependency review workflow status"><img src="https://github.com/Hack23/riksdagsmonitor/actions/workflows/dependency-review.yml/badge.svg" alt="Dependency review workflow status" width="170" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/riksdagsmonitor/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" aria-label="Apache-2.0 License"><img src="https://img.shields.io/github/license/Hack23/riksdagsmonitor" alt="Apache-2.0 License" width="120" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/ISMS-PUBLIC" target="_blank" rel="noopener noreferrer" aria-label="Hack23 ISMS-PUBLIC"><img src="https://img.shields.io/badge/Hack23-ISMS-blue?logo=shield" alt="Hack23 ISMS-PUBLIC" width="100" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="ISO 27001:2022 alignment"><img src="https://img.shields.io/badge/ISO-27001:2022-purple" alt="ISO 27001:2022 alignment" width="110" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="NIST CSF 2.0 alignment"><img src="https://img.shields.io/badge/NIST-CSF_2.0-orange" alt="NIST CSF 2.0 alignment" width="100" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://github.com/Hack23/ISMS-PUBLIC/blob/main/Secure_Development_Policy.md" target="_blank" rel="noopener noreferrer" aria-label="CIS Controls v8.1 alignment"><img src="https://img.shields.io/badge/CIS-Controls_v8.1-red" alt="CIS Controls v8.1 alignment" width="120" height="20" loading="lazy" decoding="async"></a>
-    <a href="https://riksdagsmonitor.com" target="_blank" rel="noopener noreferrer" aria-label="Riksdagsmonitor.com website status"><img src="https://img.shields.io/website?url=https%3A%2F%2Friksdagsmonitor.com" alt="Riksdagsmonitor.com website status" width="120" height="20" loading="lazy" decoding="async"></a>
-  </nav>
-  <div class="footer-bottom">
-    <p>&copy; 2008-<time datetime="2026">2026</time> <a href="https://www.hack23.com" target="_blank" rel="noopener noreferrer">Hack23 AB</a> (Org.nr 5595347807) | Gothenburg, Sweden</p>
-    <p class="footer-disclaimer">⚠️ <a href="https://github.com/Hack23/riksdagsmonitor/issues/new/choose" target="_blank" rel="noopener noreferrer">Report a GitHub issue</a></p>
-  </div>
-</footer>
+    <section class="rm-home-steps rm-wrap" aria-labelledby="rm-home-steps-title">
+      <h2 id="rm-home-steps-title"><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.title" data-testid="home-steps-title-link">How a bill becomes law</a></h2>
+      <p class="rm-home-lead" data-i18n="home.steps.lead">Four steps every decision passes through. Each links to a short lesson with questions to discuss.</p>
+      <ol class="rm-home-step-list rm-card-grid" role="list">
+        <li class="rm-step">
+          <span class="rm-step-number" aria-hidden="true">1</span>
+          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.bill.title" data-testid="home-step-bill-link">A bill or motion</a></h3>
+          <p data-i18n="home.steps.bill.text">The government proposes a bill, and members answer with motions.</p>
+        </li>
+        <li class="rm-step">
+          <span class="rm-step-number" aria-hidden="true">2</span>
+          <h3><a href="learn/3-what-a-committee-does-en.html" data-rm-lesson-sv="learn/3-what-a-committee-does-sv.html" data-i18n="home.steps.committee.title" data-testid="home-step-committee-link">Committee</a></h3>
+          <p data-i18n="home.steps.committee.text">One of 15 committees studies it and writes a report.</p>
+        </li>
+        <li class="rm-step">
+          <span class="rm-step-number" aria-hidden="true">3</span>
+          <h3><a href="learn/2-how-a-bill-becomes-law-en.html" data-rm-lesson-sv="learn/2-how-a-bill-becomes-law-sv.html" data-i18n="home.steps.debate.title" data-testid="home-step-debate-link">Debate</a></h3>
+          <p data-i18n="home.steps.debate.text">Members debate the report in the chamber.</p>
+        </li>
+        <li class="rm-step">
+          <span class="rm-step-number" aria-hidden="true">4</span>
+          <h3><a href="learn/1-who-the-349-members-are-en.html" data-rm-lesson-sv="learn/1-who-the-349-members-are-sv.html" data-i18n="home.steps.vote.title" data-testid="home-step-vote-link">Vote</a></h3>
+          <p data-i18n="home.steps.vote.text">All 349 members can vote, and the majority decides.</p>
+        </li>
+      </ol>
+    </section>
+    <section class="rm-home-subscribe" aria-labelledby="rm-home-subscribe-title">
+      <div class="rm-home-subscribe-inner rm-wrap">
+        <div class="rm-home-subscribe-text">
+          <h2 id="rm-home-subscribe-title" data-i18n="home.subscribe.title">Deeper analysis, every week</h2>
+          <p data-i18n="home.subscribe.text">Subscribers get a weekly briefing, member voting histories and committee forecasts. Cancel any time.</p>
+          <p class="rm-home-price" data-i18n="home.subscribe.price">€9 a month</p>
+        </div>
+        <a class="rm-button" href="subscribe/index.html" data-i18n="home.subscribe.button" data-testid="home-subscribe-button">Start a subscription</a>
+      </div>
+    </section>
+</main>
+<!-- rm-home:end -->
+
+<footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Site information" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">About</a></li>
+            <li><a href="open-data/index.html" data-i18n="frame.footer.openData">Open data</a></li>
+            <li><a href="privacy.html" data-i18n="frame.footer.privacy">Privacy</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Accessibility</a></li>
+            <li><a href="sitemap.html" data-i18n="frame.footer.sitemap">Site map</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Source code</a></li>
+          </ul>
+        </nav>
+        <nav class="rm-frame-languages" aria-label="Languages" data-i18n-attr="aria-label:frame.footer.languages">
+          <ul class="rm-frame-languages-list" role="list">
+            <li><a href="index.html" lang="en" hreflang="en" aria-current="true" data-rm-frame-language="en">English</a></li>
+            <li><a href="index.html?lang=sv" lang="sv" hreflang="sv" data-rm-frame-language="sv">Svenska</a></li>
+            <li><a href="index.html?lang=da" lang="da" hreflang="da" data-rm-frame-language="da">Dansk</a></li>
+            <li><a href="index.html?lang=no" lang="nb" hreflang="nb" data-rm-frame-language="no">Norsk</a></li>
+            <li><a href="index.html?lang=fi" lang="fi" hreflang="fi" data-rm-frame-language="fi">Suomi</a></li>
+            <li><a href="index.html?lang=de" lang="de" hreflang="de" data-rm-frame-language="de">Deutsch</a></li>
+            <li><a href="index.html?lang=fr" lang="fr" hreflang="fr" data-rm-frame-language="fr">Français</a></li>
+            <li><a href="index.html?lang=es" lang="es" hreflang="es" data-rm-frame-language="es">Español</a></li>
+            <li><a href="index.html?lang=nl" lang="nl" hreflang="nl" data-rm-frame-language="nl">Nederlands</a></li>
+            <li><a href="index.html?lang=ar" lang="ar" hreflang="ar" dir="rtl" data-rm-frame-language="ar">العربية</a></li>
+            <li><a href="index.html?lang=he" lang="he" hreflang="he" dir="rtl" data-rm-frame-language="he">עברית</a></li>
+            <li><a href="index.html?lang=ja" lang="ja" hreflang="ja" data-rm-frame-language="ja">日本語</a></li>
+            <li><a href="index.html?lang=ko" lang="ko" hreflang="ko" data-rm-frame-language="ko">한국어</a></li>
+            <li><a href="index.html?lang=zh" lang="zh" hreflang="zh" data-rm-frame-language="zh">中文</a></li>
+          </ul>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</p>
+      </div>
+    </footer>
 
 <!-- Back to Top Button -->
 <button id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" data-i18n-attr="aria-label:home.attr.aria_label_back_to_top;title:home.attr.title_back_to_top">
@@ -786,7 +879,6 @@
         }
         if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
         inject('/js/back-to-top.js', true);
-        inject('/js/theme-toggle.js', false);
       })();
     </script>
   </body>

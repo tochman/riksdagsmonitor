@@ -1,0 +1,5 @@
+{
+  "sentenceCaseKeys": ["frame.*"],
+  "checkedKeys": ["frame.*"],
+  "allowedCapitalisedWords": ["Riksdag", "Riksdagsmonitor"]
+}

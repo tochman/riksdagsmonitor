@@ -438,9 +438,10 @@ function sectionMetaForId(id: string): { icon: string; layer: TocLayer } {
 /**
  * Generate a sticky sidebar table of contents from H2 headings.
  *
- * The TOC is rendered as a collapsible `<details>` (open on desktop, easily
- * collapsed on mobile) inside an `<aside>` so it can sit in a sticky left
- * column next to the article body. Each entry carries a semantic icon and a
+ * The TOC is rendered as a collapsible `<details>` (open by default, easily
+ * collapsed) inside an `<aside>`. The article renderer places it above the
+ * body in the one reading column on every width (US-0405 U4, AC1.7.2); it
+ * is no longer a sticky sidebar. Each entry carries a semantic icon and a
  * reading-depth layer badge (L1 quick / L2 analysis / L3 deep dive) derived
  * from the language-stable section `id`, giving readers a fast visual map of
  * the article in any of the 14 supported languages.

@@ -92,3 +92,4 @@
 
 <!-- Project-specific corrections from human feedback. -->
 <!-- Format: NEVER/ALWAYS [behavior] (learned [date]) -->
+- ALWAYS make rough mockups as real rendered visual directions (HTML pages on a private design canvas, built with the frontend-design skill), never text-only wireframes. (learned 2026-12-04) <!-- cid:261204-persona-ui-redesign:rough-mockups:19487d0457d15cd48ed2e475be6cd812d8ace23fb5556255dd57f5d8c0172b31 -->

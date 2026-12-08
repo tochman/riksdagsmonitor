@@ -3,7 +3,7 @@ date: 2026-05-27
 subfolder: interpellations
 slug: 2026-05-27-interpellations
 source_folder: analysis/daily/2026-05-27/interpellations
-generated_at: 2026-10-25T15:04:03.807Z
+generated_at: 2026-12-08T09:16:22.268Z
 language: en
 layout: article
 ---

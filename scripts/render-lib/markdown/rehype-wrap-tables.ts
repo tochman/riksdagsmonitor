@@ -48,7 +48,9 @@ export function rehypeWrapTables() {
       const wrapper: Element = {
         type: 'element',
         tagName: 'div',
-        properties: { className: ['rm-table-wrap'] },
+        // tabindex 0: a box that scrolls must be reachable by keyboard
+        // (WCAG 2.1.1, axe scrollable-region-focusable).
+        properties: { className: ['rm-table-wrap'], tabIndex: 0 },
         children: [node],
       };
       (parent.children as unknown as Element[])[index] = wrapper;

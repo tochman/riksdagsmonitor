@@ -12,6 +12,12 @@
  *
  * Round-6 split: extracted from `scripts/generate-political-intelligence.ts`.
  *
+ * Since US-0405 U8 (AC1.10.2, FR3.7) the page has no board: the frame
+ * without the banner picture, the long-text column with `.rm-lead` and the
+ * contents list, the catalog cards in the one card grid (`.rm-card-grid`),
+ * no heading icons, and no page stylesheet of its own: its `.pi-*` rules
+ * live in `styles/foundation/pages.css`, on tokens only.
+ *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
  */
@@ -32,7 +38,6 @@ import { PI_TRANSLATIONS } from '../i18n/page-translations.js';
 
 import { renderCatalogGrid } from './grid.js';
 import { renderDailyDay } from './daily-day.js';
-import { PI_EXTRA_STYLE } from './style.js';
 
 const BASE_URL = 'https://riksdagsmonitor.com';
 const GITHUB_TREE = 'https://github.com/Hack23/riksdagsmonitor/tree/main';
@@ -48,6 +53,30 @@ const TEMPLATES_DIR = path.join(ANALYSIS_DIR, 'templates');
 const LANGUAGES: readonly Language[] = [
   'en', 'sv',
 ];
+
+/** What {@link sectionStart} needs for one section. */
+interface SectionStart {
+  readonly id: string;
+  readonly title: string;
+  /** The folder under `analysis/` the section's GitHub link opens. */
+  readonly folder: string;
+  readonly linkLabel: string;
+  readonly description: string;
+}
+
+/**
+ * The opening of a catalog or daily section: the heading with its GitHub
+ * link under a fine rule, and the description. The caller closes the
+ * `<section>`.
+ */
+function sectionStart(s: SectionStart): string {
+  return `        <section id="${s.id}" class="pi-section">
+            <div class="pi-section-header">
+                <h2>${escapeHtml(s.title)}</h2>
+                <span class="pi-section-link"><a href="${GITHUB_TREE}/analysis/${s.folder}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.linkLabel)} <span aria-hidden="true">↗</span></a></span>
+            </div>
+            <p class="pi-section-desc">${escapeHtml(s.description)}</p>`;
+}
 
 /** Map a `Language` file-suffix code to its BCP-47 hreflang code. */
 function hreflangCodeOf(lang: Language): string {
@@ -222,15 +251,15 @@ export function generatePoliticalIntelligenceHtml(lang: Language): string {
       { label: t.title },
     ],
     jsonLd,
-    extraStyle: PI_EXTRA_STYLE,
+    heroBanner: false,
     faqItems,
     speakableSelectors: ['.pi-page-hero h1', '.pi-page-hero .pi-subtitle'],
   });
 
-  const body = `    <div class="pi-container">
+  const body = `    <div class="rm-page rm-page--long-text pi-container">
         <header class="pi-page-hero">
-            <h1><span aria-hidden="true">🧠</span> ${escapeHtml(t.title)}</h1>
-            <p class="pi-subtitle">${escapeHtml(t.subtitle)}</p>
+            <h1>${escapeHtml(t.title)}</h1>
+            <p class="rm-lead pi-subtitle">${escapeHtml(t.subtitle)}</p>
             <p class="pi-intro">${escapeHtml(t.intro)}</p>
             <div class="pi-stats" role="list">
                 <span class="pi-stat" role="listitem"><strong>${methodologies.length}</strong> ${escapeHtml(t.methodologies)}</span>
@@ -240,51 +269,37 @@ export function generatePoliticalIntelligenceHtml(lang: Language): string {
             </div>
         </header>
 
-        <nav class="toc-nav" aria-label="${escapeHtml(t.quickJumpTo)}">
-            <h2>${escapeHtml(t.quickJumpTo)}</h2>
-            <ul class="toc-list">
-                <li><a href="#methodologies"><span aria-hidden="true">📚</span> ${escapeHtml(t.methodologies)}</a></li>
-                <li><a href="#templates"><span aria-hidden="true">📋</span> ${escapeHtml(t.templates)}</a></li>
-                <li><a href="#daily"><span aria-hidden="true">📅</span> ${escapeHtml(t.dailyArtifacts)}</a></li>
-                <li><a href="/${sitemapFile}"><span aria-hidden="true">🗺️</span> ${escapeHtml(t.sitemap)}</a></li>
+        <nav class="rm-toc" aria-labelledby="pi-toc-title">
+            <h2 id="pi-toc-title">${escapeHtml(t.quickJumpTo)}</h2>
+            <ul>
+                <li><a href="#methodologies">${escapeHtml(t.methodologies)}</a></li>
+                <li><a href="#templates">${escapeHtml(t.templates)}</a></li>
+                <li><a href="#daily">${escapeHtml(t.dailyArtifacts)}</a></li>
+                <li><a href="#faq">${escapeHtml(FAQ_HEADING[lang])}</a></li>
+                <li><a href="/${sitemapFile}">${escapeHtml(t.sitemap)}</a></li>
             </ul>
         </nav>
 
-        <section id="methodologies" class="pi-section">
-            <div class="pi-section-header">
-                <h2><span aria-hidden="true">📚</span> ${escapeHtml(t.methodologies)}</h2>
-                <span class="pi-section-link"><a href="${GITHUB_TREE}/analysis/methodologies" target="_blank" rel="noopener noreferrer">${escapeHtml(t.browseDirectoryOnGithub)} <span aria-hidden="true">↗</span></a></span>
-            </div>
-            <p class="pi-section-desc">${escapeHtml(t.methodologiesDesc)}</p>
-            <div class="pi-grid">
+${sectionStart({ id: 'methodologies', title: t.methodologies, folder: 'methodologies', linkLabel: t.browseDirectoryOnGithub, description: t.methodologiesDesc })}
+            <div class="rm-card-grid">
 ${methodologyCardsHtml}
             </div>
         </section>
 
-        <section id="templates" class="pi-section">
-            <div class="pi-section-header">
-                <h2><span aria-hidden="true">📋</span> ${escapeHtml(t.templates)}</h2>
-                <span class="pi-section-link"><a href="${GITHUB_TREE}/analysis/templates" target="_blank" rel="noopener noreferrer">${escapeHtml(t.browseDirectoryOnGithub)} <span aria-hidden="true">↗</span></a></span>
-            </div>
-            <p class="pi-section-desc">${escapeHtml(t.templatesDesc)}</p>
-            <div class="pi-grid">
+${sectionStart({ id: 'templates', title: t.templates, folder: 'templates', linkLabel: t.browseDirectoryOnGithub, description: t.templatesDesc })}
+            <div class="rm-card-grid">
 ${templateCardsHtml}
             </div>
         </section>
 
-        <section id="daily" class="pi-section">
-            <div class="pi-section-header">
-                <h2><span aria-hidden="true">📅</span> ${escapeHtml(t.dailyArtifacts)}</h2>
-                <span class="pi-section-link"><a href="${GITHUB_TREE}/analysis/daily" target="_blank" rel="noopener noreferrer">${escapeHtml(t.browseAllDays)} <span aria-hidden="true">↗</span></a></span>
-            </div>
-            <p class="pi-section-desc">${escapeHtml(t.dailyArtifactsDesc)}</p>
+${sectionStart({ id: 'daily', title: t.dailyArtifacts, folder: 'daily', linkLabel: t.browseAllDays, description: t.dailyArtifactsDesc })}
 
-            <h3 style="font-family: var(--font-heading, 'Orbitron', sans-serif); color: var(--primary-yellow, #ffbe0b); font-size: 1.1rem; margin-top: 1.5rem;">${escapeHtml(t.recentDays)}</h3>
+            <h3 class="pi-subheading">${escapeHtml(t.recentDays)}</h3>
 ${recentDaysHtml}
 ${olderDays.length > 0 ? `
             <details class="pi-older-details" id="pi-older-days-wrapper">
               <summary class="pi-older-toggle">
-                <span aria-hidden="true">🕰️</span> ${escapeHtml(t.olderDays)} (${olderDays.length}) — ${escapeHtml(t.showMore)}
+                ${escapeHtml(t.olderDays)} (${olderDays.length}) — ${escapeHtml(t.showMore)}
               </summary>
               <div id="pi-older-days" class="pi-older-content">
 ${olderDaysHtml}
@@ -297,7 +312,7 @@ ${olderDaysHtml}
              so progressive disclosure stays crawlable without JS. -->
         <section id="faq" class="pi-section pi-faq" aria-labelledby="pi-faq-heading">
             <div class="pi-section-header">
-              <h2 id="pi-faq-heading"><span aria-hidden="true">❓</span> ${escapeHtml(FAQ_HEADING[lang])}</h2>
+              <h2 id="pi-faq-heading">${escapeHtml(FAQ_HEADING[lang])}</h2>
             </div>
 ${faqItems.map((f) => `            <details class="pi-faq-item">
               <summary>${escapeHtml(f.question)}</summary>

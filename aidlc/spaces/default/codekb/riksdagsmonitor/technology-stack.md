@@ -1,6 +1,6 @@
 # Technology Stack: riksdagsmonitor
 
-Versions come from `package.json` (exact pins) at commit `7013442c`. The versions `README.md` states differ in several places; see the drift table at the end.
+Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)*. The versions `README.md` states differ in several places; see the drift table at the end.
 
 ## Languages
 
@@ -10,7 +10,7 @@ Versions come from `package.json` (exact pins) at commit `7013442c`. The version
 | JavaScript (ESM/CJS) | `js/*.js`, `public/sw.js`, Vite plugins, configs, `cypress/`, 12 test files, 4 `.cjs` and 1 `.mjs` scripts | Minor |
 | Python 3 | `scripts/build-dashboard-pages.py`, `patch-dashboard-bootstrap.py`, `update-dashboard-i18n.py`, `update-news-indexes-and-sitemap.py` | 4 files (3 orphaned) |
 | Bash | `scripts/deploy-s3.sh`, `fix-s3-mimetypes.sh`, `gh-aw-pat-pr-fallback.sh`, `mcp-setup.sh`, `add-language-switchers.sh`, `cia-data/*.sh` | Deploy and CI glue |
-| HTML5 / CSS3 | about 200 root, dashboard, and per-language pages; `styles.css` (14,165 lines), `styles/` | Static shell |
+| HTML5 / CSS3 | *(2026-12-06)* one file per interface page (homepage, 14 dashboard pages, politician dashboard, news list, Learn, open data, 8 billing and members pages) plus EN/SV content pages; `styles.css` (14,262 lines), `styles/` (11 files, 3,827 lines), `dashboard/styles.css` (856) | Static shell |
 | Markdown | documentation, agent prompts, analysis artifacts | Very large |
 
 ## Runtime and Platform
@@ -40,6 +40,17 @@ Versions come from `package.json` (exact pins) at commit `7013442c`. The version
 | minify | 15.3.1 | Post-build minification |
 | json-schema-to-typescript | 16.0.0 | Types from CIA schemas |
 | start-server-and-test | 3.0.13 | E2E orchestration |
+
+### Front end: type, translation and design *(2026-12-06)*
+
+| Name | Version | Purpose |
+|---|---|---|
+| i18next | `^27.2.10` (the only caret range in `package.json`) | Interface translation in the browser; one JSON locale chunk per language |
+| @fontsource-variable/source-serif-4 | 5.3.1 | Headings font (SIL OFL 1.1), latin and latin-ext variable files copied to `public/fonts/` |
+| @fontsource-variable/public-sans | 5.3.0 | Text font (SIL OFL 1.1), same copy step |
+| Direction A tokens | `styles/foundation/tokens.css` | CSS custom properties (`--rm-*`); no CSS framework, no preprocessor, no CSS linter |
+
+Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK text fall back to Georgia/serif for headings and system-ui for text, because only latin subsets are copied.
 
 ### Testing
 
@@ -100,4 +111,5 @@ Versions come from `package.json` (exact pins) at commit `7013442c`. The version
 | TypeScript | 6.0.2 plus 7.0.1-rc | 6.0.3 plus 7.0.2 |
 | AI model | Claude Opus 4.8 (Sonnet 4.6 for translation) | `claude-opus-5.5` (Sonnet 4.6 for translation) since 2026-10-02 |
 | SRI | "SRI via `vite-plugin-sri-gen`" | Plugin removed (`vite.config.js`) |
+| Fonts *(2026-12-06)* | `styles.css` header and `index.html` comment: "system-ui stack only" | Source Serif 4 and Public Sans self-hosted since U2 (`tokens.css`); body text still system-ui because the legacy `body` rule wins |
 | Unit tests | "2,890 tests, 70% line coverage" | about 3,810 static test cases; threshold 80% lines; last report 87.94% lines |

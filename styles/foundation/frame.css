@@ -1,0 +1,396 @@
+/* ==================================================
+   Direction A page frame (SiteFrame, U2): skip link, header, menu,
+   language picker, theme switch, Subscribe or account, footer.
+
+   Built only from tokens (AC1.3.2). Logical properties and flex rows
+   mirror right to left without extra rules: on Arabic and Hebrew pages
+   the menu starts on the right (AC1.5.1). Every link, button and field
+   is at least 44 x 44 px (AC1.2.3), and long labels wrap at 360 px
+   (AC1.5.3, AC1.7.2).
+
+   The selectors start with :root so they outrank the old element rules
+   in styles.css (`html[data-theme="dark"] header`, `.rm-language-select`,
+   `[lang="ar"] footer`, …), which load after this file until U4 and U5
+   retire them.
+   ================================================== */
+
+/* ── Skip link: off screen until focused, then the first thing seen ── */
+:root .rm-skip-link {
+  position: absolute;
+  inset-inline-start: var(--rm-space-2);
+  inset-block-start: var(--rm-space-2);
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  padding-inline: var(--rm-space-4);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-base);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(calc(-100% - var(--rm-space-4)));
+}
+
+:root .rm-skip-link:focus,
+:root .rm-skip-link:focus-visible {
+  transform: none;
+  outline: var(--rm-focus-width) solid var(--rm-color-on-accent);
+  outline-offset: calc(-1 * var(--rm-focus-width) - var(--rm-focus-offset));
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+:root .rm-frame-header[data-rm-frame="header"] {
+  position: static;
+  display: block;
+  inline-size: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  text-align: start;
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  border: 0;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  box-shadow: none;
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-base);
+  line-height: var(--rm-line-height);
+}
+
+:root .rm-frame-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-2) var(--rm-space-4);
+  box-sizing: border-box;
+  max-inline-size: var(--rm-page-width);
+  margin-inline: auto;
+  padding-block: var(--rm-space-2);
+  /* The same gutter as the page shells, so the frame and the content
+     share their edges at every width (US1.1 AC1.1.2). */
+  padding-inline: var(--rm-space-5);
+}
+
+/* The name: plain serif text, read left to right inside RTL pages. */
+:root .rm-frame-header .rm-frame-name {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+/* The tagline under the name, in the interface language (US1.4). It
+   follows the page direction, so it lines up on the right in RTL. */
+:root .rm-frame-header .rm-frame-tagline {
+  display: block;
+  color: var(--rm-color-secondary);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-xs);
+  font-weight: 400;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Main menu: News, Dashboards, Learn (+ Members' area when signed in). */
+:root .rm-frame-header .rm-frame-menu {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+/* `row` follows the page direction, so the menu starts on the right in
+   RTL. It overrides the old `[lang="ar"] nav ul { row-reverse }`, which
+   would flip the order back to left-first. */
+:root .rm-frame-header .rm-frame-menu-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--rm-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Frame list items: no old `ul li` spacing, width cap or ▸ markers. */
+:root .rm-frame-header .rm-frame-menu-list li,
+:root .rm-frame-footer .rm-frame-footer-list li {
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  line-height: inherit;
+  text-align: start;
+}
+
+:root .rm-frame-header .rm-frame-menu-list li::before,
+:root .rm-frame-footer .rm-frame-footer-list li::before {
+  content: none;
+}
+
+:root .rm-frame-header .rm-frame-menu a,
+:root .rm-frame-header .rm-frame-account {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-base);
+  text-shadow: none;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+:root .rm-frame-header .rm-frame-menu a {
+  padding-inline: var(--rm-space-3);
+  color: var(--rm-color-ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-block-end: var(--rm-current-width) solid transparent;
+}
+
+:root .rm-frame-header .rm-frame-menu a:hover {
+  color: var(--rm-color-link-hover);
+  text-decoration: underline;
+}
+
+/* The current section: a civic-blue bar, not colour alone. */
+:root .rm-frame-header .rm-frame-menu a[aria-current="page"] {
+  font-weight: 700;
+  border-block-end-color: var(--rm-color-accent);
+}
+
+/* Language picker, theme switch and Subscribe sit together at the end. */
+:root .rm-frame-header .rm-frame-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-2);
+  margin-inline-start: auto;
+}
+
+/* The picker's place is reserved before the i18n script swaps the static
+   label for the <select> (loop-back 1, NFR1): the slot is as wide as the
+   select's longest language name ("Nederlands") plus its padding, border
+   and arrow, in ch and rem so it follows the font size. Without it the
+   wider select wrapped the tools row on phones and moved main down. */
+:root .rm-frame-header {
+  --rm-lang-picker-inline: calc(11ch + 2 * var(--rm-space-3) + 2 * var(--rm-rule-width) + 1.5rem);
+}
+
+:root .rm-frame-header .rm-lang-picker-slot {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-inline-size: var(--rm-lang-picker-inline);
+  min-block-size: var(--rm-touch);
+  font-size: var(--rm-font-size-sm);
+}
+
+:root .rm-frame-header .rm-lang-picker-current {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-secondary);
+}
+
+:root .rm-frame-header .rm-language-select,
+:root .rm-frame-header .rm-theme-switch {
+  box-sizing: border-box;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--rm-space-3);
+  border: var(--rm-rule-width) solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-sm);
+  line-height: 1.2;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* The select fills the reserved slot, so swapping it in changes nothing. */
+:root .rm-frame-header .rm-language-select {
+  inline-size: 100%;
+  min-inline-size: var(--rm-lang-picker-inline);
+}
+
+:root .rm-frame-header .rm-language-select option {
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+}
+
+:root .rm-frame-header .rm-theme-switch {
+  cursor: pointer;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Pressed: the dark theme is on. State shown by fill and aria-pressed. */
+:root .rm-frame-header .rm-theme-switch[aria-pressed="true"] {
+  background: var(--rm-color-accent);
+  border-color: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+}
+
+:root .rm-frame-header .rm-frame-account {
+  padding-inline: var(--rm-space-4);
+  background: var(--rm-color-subscribe);
+  color: var(--rm-color-on-subscribe);
+  font-weight: 600;
+  text-decoration: none;
+  border: var(--rm-rule-width) solid var(--rm-color-subscribe);
+}
+
+:root .rm-frame-header .rm-frame-account:hover {
+  background: var(--rm-color-link-hover);
+  border-color: var(--rm-color-link-hover);
+  color: var(--rm-color-on-subscribe);
+}
+
+/* Focus on the filled controls stays visible against the fill. */
+:root .rm-frame-header .rm-frame-account:focus-visible,
+:root .rm-frame-header .rm-theme-switch[aria-pressed="true"]:focus-visible {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+/* ── Footer: the same on every page (AC1.1.3) ────────────────────── */
+:root .rm-frame-footer[data-rm-frame="footer"] {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: var(--rm-space-7) 0 0;
+  padding: 0;
+  text-align: start;
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+  border: 0;
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+  box-shadow: none;
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-sm);
+  line-height: var(--rm-line-height);
+}
+
+:root .rm-frame-footer-inner {
+  box-sizing: border-box;
+  max-inline-size: var(--rm-page-width);
+  margin-inline: auto;
+  padding-block: var(--rm-space-5);
+  padding-inline: var(--rm-space-5);
+}
+
+:root .rm-frame-footer .rm-frame-footer-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--rm-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root .rm-frame-footer .rm-frame-footer-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+:root .rm-frame-footer .rm-frame-footer-list a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+/* The language row: the 14 languages by their own names (US1.5). */
+:root .rm-frame-footer .rm-frame-languages {
+  margin-block-start: var(--rm-space-3);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+:root .rm-frame-footer .rm-frame-languages-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0 var(--rm-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root .rm-frame-footer .rm-frame-languages-list li {
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+}
+
+:root .rm-frame-footer .rm-frame-languages-list li::before {
+  content: none;
+}
+
+:root .rm-frame-footer .rm-frame-languages-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  min-inline-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-shadow: none;
+}
+
+:root .rm-frame-footer .rm-frame-languages-list a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+/* The page's own language: bold and not underlined, not colour alone. */
+:root .rm-frame-footer .rm-frame-languages-list a[aria-current="true"] {
+  color: var(--rm-color-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+:root .rm-frame-footer .rm-frame-credit {
+  margin: var(--rm-space-3) 0 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-xs);
+  direction: inherit;
+  text-align: start;
+}
+
+/* Wider screens: one row for the header. */
+@media (min-width: 900px) {
+  :root .rm-frame-header-inner {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root .rm-skip-link {
+    transition: transform 120ms ease-out;
+  }
+}

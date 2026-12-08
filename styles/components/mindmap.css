@@ -3,6 +3,10 @@
  * Provides layout and visual styles for mindmap / topic-cluster sections
  * embedded in news articles.
  *
+ * Direction A (US-0405 U1): built from the `--rm-*` tokens only. Square
+ * corners, fine rules, no glow, gradient or hover lift. Logical properties,
+ * so right-to-left articles mirror without extra rules.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -10,98 +14,90 @@
 /* Mindmap Section */
 .news-article .mindmap-section-wrapper,
 .mindmap-section-wrapper {
-  margin: 2rem 0;
+  margin-block: var(--rm-space-6);
 }
 
 .news-article .mindmap-section {
-  background: #0a0e27;
-  border: 2px solid var(--type-accent, #00d9ff);
-  border-radius: 12px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 2rem 0;
-  width: 100%;
   box-sizing: border-box;
+  inline-size: 100%;
+  margin-block: var(--rm-space-6);
+  padding: var(--rm-space-5);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-block-start: 4px solid var(--rm-color-ink);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
 }
 
 .news-article .mindmap-section h2 {
-  font-size: 1.4rem;
-  color: var(--type-accent, #00d9ff);
-  border-bottom: 2px solid var(--type-accent, #00d9ff);
-  padding-bottom: 0.75rem;
-  margin: 0 0 1rem 0;
-  font-family: var(--font-heading, 'Orbitron', sans-serif);
+  margin: 0 0 var(--rm-space-4);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
 }
 
 .news-article .mindmap-summary {
-  color: var(--text-secondary, #a0a0a0);
-  font-size: 0.95rem;
-  margin: 0 0 1.5rem 0;
+  margin: 0 0 var(--rm-space-5);
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
 }
 
 .news-article .mindmap-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--rm-space-5);
 }
 
 .news-article .mindmap-center {
-  background: linear-gradient(135deg, #0a2a33, #003344);
-  border: 3px solid var(--type-accent, #00d9ff);
-  border-radius: 12px;
-  padding: 1.25rem 2.5rem;
-  color: var(--type-accent, #00d9ff);
+  max-inline-size: 400px;
+  padding: var(--rm-space-4) var(--rm-space-6);
+  border: 2px solid var(--rm-color-accent);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
   font-weight: 700;
-  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
-  font-family: var(--font-heading, 'Orbitron', sans-serif);
   text-align: center;
-  box-shadow: 0 0 20px rgba(var(--type-accent-rgb, 0, 217, 255), 0.25);
-  max-width: 400px;
 }
 
 .news-article .mindmap-branches {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
   justify-content: center;
-  width: 100%;
+  gap: var(--rm-space-4);
+  inline-size: 100%;
 }
 
 .news-article .mindmap-branch {
-  background: var(--branch-bg, #0a2a33);
-  border: 2px solid var(--branch-border, #00d9ff);
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  min-width: 220px;
-  max-width: 360px;
   flex: 1 1 220px;
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.news-article .mindmap-branch:hover {
-  box-shadow: 0 0 16px rgba(var(--type-accent-rgb, 0, 217, 255), 0.3);
-  transform: translateY(-2px);
+  min-inline-size: min(100%, 220px);
+  max-inline-size: 360px;
+  padding: var(--rm-space-4);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
 }
 
 .news-article .mindmap-branch-label {
-  color: var(--branch-text, #00d9ff);
+  margin-block-end: var(--rm-space-2);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-base);
   font-weight: 700;
-  font-size: 0.9rem;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-heading, 'Orbitron', sans-serif);
 }
 
 .news-article .mindmap-leaf-list {
-  list-style: disc;
   margin: 0;
-  padding-left: 1.25rem;
-  color: #cccccc;
-  font-size: 0.82rem;
-  line-height: 1.5;
+  padding-inline-start: var(--rm-space-5);
+  list-style: disc;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+  line-height: var(--rm-line-height);
 }
 
 .news-article .mindmap-leaf-list li {
-  margin-bottom: 0.2rem;
+  margin-block-end: var(--rm-space-1);
 }
 
 @media (min-width: 768px) {
@@ -109,35 +105,29 @@
     flex-direction: row;
     align-items: flex-start;
   }
-  .news-article .mindmap-center {
+
+  .news-article .mindmap-center,
+  .news-article .mindmap-center-wrapper {
     flex: 0 0 auto;
     align-self: center;
   }
+
   .news-article .mindmap-branches {
-    width: auto;
     flex: 1;
+    inline-size: auto;
+  }
+
+  .news-article .mindmap-thesis {
+    max-inline-size: 360px;
   }
 }
 
 @media (min-width: 1200px) {
   .news-article .mindmap-branch {
-    min-width: 260px;
-    max-width: 420px;
     flex: 1 1 260px;
+    min-inline-size: 260px;
+    max-inline-size: 420px;
   }
-  .news-article .mindmap-branches {
-    gap: 1.25rem;
-  }
-}
-
-[dir="rtl"] .news-article .mindmap-section {
-  direction: rtl;
-  text-align: right;
-}
-
-[dir="rtl"] .news-article .mindmap-leaf-list {
-  padding-left: 0;
-  padding-right: 1.25rem;
 }
 
 /* AI Mindmap — central thesis */
@@ -145,110 +135,85 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--rm-space-2);
 }
 
 .news-article .mindmap-thesis {
-  font-size: 0.9rem;
-  color: var(--type-accent, #00d9ff);
-  font-style: italic;
-  text-align: center;
-  max-width: 400px;
+  max-inline-size: 400px;
   margin: 0;
-  line-height: 1.6;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+  font-style: italic;
+  line-height: var(--rm-line-height);
+  text-align: center;
 }
 
-/* AI Mindmap — weighted items */
+/* AI Mindmap — weighted items: weight shows in the type, not in colour. */
 .news-article .mindmap-ai-item[data-weight="critical"] {
+  color: var(--rm-color-ink);
   font-weight: 700;
-  color: var(--danger-color, #e63946);
-  font-size: 0.87rem;
 }
+
 .news-article .mindmap-ai-item[data-weight="significant"] {
+  color: var(--rm-color-ink);
   font-weight: 600;
-  color: var(--warning-color, #ffbe0b);
-  font-size: 0.84rem;
 }
+
 .news-article .mindmap-ai-item[data-weight="moderate"] {
-  color: var(--text-secondary, #cccccc);
-  font-size: 0.82rem;
+  color: var(--rm-color-secondary);
 }
+
 .news-article .mindmap-ai-item[data-weight="minor"] {
-  color: var(--text-secondary, #aaaaaa);
-  font-size: 0.78rem;
+  color: var(--rm-color-secondary);
   font-style: italic;
 }
 
 /* AI Mindmap — sub-branches */
 .news-article .mindmap-sub-branches {
-  margin-top: 0.5rem;
-  border-top: 1px solid rgba(255,255,255,0.1);
-  padding-top: 0.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: var(--rm-space-2);
+  margin-block-start: var(--rm-space-2);
+  padding-block-start: var(--rm-space-2);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
 .news-article .mindmap-sub-branch {
-  background: rgba(0,0,0,0.2);
-  border-radius: 4px;
-  padding: 0.3rem 0.5rem;
+  padding: var(--rm-space-1) var(--rm-space-2);
+  background: var(--rm-color-band);
 }
 
 .news-article .mindmap-sub-branch-label {
-  color: var(--branch-text, #00d9ff);
-  font-size: 0.78rem;
+  margin-block-end: var(--rm-space-1);
+  color: var(--rm-color-ink);
+  font-size: var(--rm-font-size-xs);
   font-weight: 600;
-  margin-bottom: 0.2rem;
-  opacity: 0.85;
 }
 
 .news-article .mindmap-sub-items {
-  list-style: circle;
   margin: 0;
-  padding-left: 1rem;
-  color: var(--text-secondary, #aaaaaa);
-  font-size: 0.75rem;
-  line-height: 1.4;
+  padding-inline-start: var(--rm-space-4);
+  list-style: circle;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-xs);
 }
 
 /* AI Mindmap — cross-branch connection indicators */
 .news-article .mindmap-connections {
-  margin-top: 0.75rem;
-  padding: 0.5rem 0.75rem;
-  background: rgba(0,0,0,0.15);
-  border-left: 2px solid rgba(255,255,255,0.15);
-  border-radius: 4px;
+  margin-block-start: var(--rm-space-3);
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-inline-start: 2px solid var(--rm-color-rule);
+  background: var(--rm-color-band);
 }
 
 .news-article .mindmap-connection {
-  font-size: 0.75rem;
-  color: var(--text-secondary, #aaaaaa);
-  padding: 0.15rem 0;
+  padding-block: var(--rm-space-1);
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-xs);
   font-style: italic;
 }
 
-/* AI Mindmap dimension color indicators */
-.news-article .mindmap-branch[data-dimension] { border-left-width: 4px; }
-[dir="rtl"] .news-article .mindmap-branch[data-dimension] { border-left-width: 2px; border-right-width: 4px; }
-
-@media (min-width: 768px) {
-  .news-article .mindmap-center-wrapper {
-    flex: 0 0 auto;
-    align-self: center;
-  }
-  .news-article .mindmap-thesis {
-    max-width: 360px;
-  }
+/* AI Mindmap dimension indicator */
+.news-article .mindmap-branch[data-dimension] {
+  border-inline-start-width: 4px;
 }
-
-[dir="rtl"] .news-article .mindmap-sub-items {
-  padding-left: 0;
-  padding-right: 1rem;
-}
-
-[dir="rtl"] .news-article .mindmap-connections {
-  border-left: none;
-  border-right: 2px solid rgba(255,255,255,0.15);
-}
-

@@ -1,0 +1,8 @@
+{
+  "approvals": [
+    { "key": "frame.subscribe", "language": "en", "textHash": "sha256:cc0e38da9c41790bffef1b88af32d39ac285edce93da766810edc237cb2f1625", "approvedOn": "2026-12-01" },
+    { "key": "frame.account", "language": "en", "textHash": "sha256:dbb5f6371b6a2a677f09c24d17fdc581132a41881a818469a92b58588e8764bc", "approvedOn": "2026-12-01" },
+    { "key": "frame.subscribe", "language": "sv", "textHash": "sha256:486d88777c8b087cbc315f717f8945b9b22bcafaecb877d367dca4a21191972a", "approvedOn": "2026-12-01" },
+    { "key": "frame.account", "language": "sv", "textHash": "sha256:5577afc98e95c8b39d77a9bc5ad306bb6a80568a094d2f9f3679284c8dfccfc1", "approvedOn": "2026-12-01" }
+  ]
+}

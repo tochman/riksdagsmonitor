@@ -3,7 +3,7 @@ date: 2026-05-25
 subfolder: motions
 slug: 2026-05-25-motions
 source_folder: analysis/daily/2026-05-25/motions
-generated_at: 2026-10-25T15:04:03.612Z
+generated_at: 2026-12-08T09:16:22.084Z
 language: en
 layout: article
 ---

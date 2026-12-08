@@ -3,7 +3,7 @@ date: 2026-05-09
 subfolder: election-cycle/next
 slug: 2026-05-09-election-cycle/next
 source_folder: analysis/daily/2026-05-09/election-cycle/next
-generated_at: 2026-10-25T15:04:02.070Z
+generated_at: 2026-12-08T09:16:20.682Z
 language: en
 layout: article
 ---

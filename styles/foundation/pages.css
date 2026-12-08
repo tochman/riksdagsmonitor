@@ -1,0 +1,1902 @@
+/* ==================================================
+   Direction A public pages (U4): the homepage bands and hemicycle, the
+   news list layout, article votes, Learn, the contents list, the
+   open-data page, and the political-intelligence and site map pages (U8).
+
+   Built only from the --rm-* tokens. Logical properties throughout, so
+   right-to-left pages mirror (AC1.5.1). Mobile first: side panels stack
+   below the content under 600 px (AC1.7.3), and nothing is wider than
+   the screen (AC1.7.2).
+
+   Contrast (WCAG 2.1 AA): text on the tinted band and the homepage
+   subscription band is at least 4.5:1, and field borders and the focus
+   ring on them at least 3:1. The tinted band uses --rm-color-label for
+   field borders (7.6:1 on --rm-color-band in the light theme) instead of
+   --rm-color-input-border (2.7:1 there). The subscription band is
+   --rm-color-ink with --rm-color-ground text and focus ring (17.6:1 light,
+   15.4:1 dark), so it never takes --rm-color-focus, which fails on it.
+   ================================================== */
+
+/* ---------- Homepage (U3: the board A-Home-Dark, light and dark) ----------
+   In order: the plain top section, the hemicycle beside the seat list,
+   the tinted band with "This week" and the search, the steps on the card
+   grid, and the subscription band. Every section sits on .rm-wrap, so
+   all share the page edges (FR1.2). Both themes come from the tokens
+   alone: the subscription band is the ink colour with ground-coloured
+   text, which is dark in the light theme and light in the dark theme,
+   as on the boards. */
+
+.rm-home .rm-wrap {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--rm-page-width);
+  margin-inline: auto;
+  padding-inline: var(--rm-space-5);
+}
+
+.rm-home h1,
+.rm-home h2,
+.rm-home h3 {
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-ink);
+}
+
+/* Top section: the headline and one sentence on the page ground, with no
+   banner image and no gradient (AC1.6.1). */
+.rm-home-hero {
+  padding-block: var(--rm-space-7) var(--rm-space-5);
+}
+
+/* 34 px on phone and 48 px from the stack breakpoint (design-system-mapping). */
+.rm-home-hero h1 {
+  max-inline-size: 16ch;
+  margin: 0;
+  font-size: calc(var(--rm-font-size-2xl) - 0.125rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.rm-home-lead {
+  max-inline-size: var(--rm-measure);
+  margin: var(--rm-space-5) 0 0;
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+/* The hemicycle beside the seat list; stacked on phone (AC1.6.2). */
+.rm-home-seats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-6);
+  align-items: end;
+  padding-block: var(--rm-space-2) var(--rm-space-7);
+}
+
+.rm-home-chamber,
+.rm-home-seat-key {
+  min-inline-size: 0;
+}
+
+.rm-hemicycle {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.rm-hemicycle .rm-seat--vacant,
+.rm-seat-swatch .rm-seat--vacant {
+  stroke: var(--rm-color-label);
+  stroke-width: 1;
+}
+
+.rm-hemicycle-total {
+  fill: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-3xl);
+  font-weight: 600;
+}
+
+.rm-hemicycle-unit {
+  fill: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-home-seat-key h2 {
+  margin: 0 0 var(--rm-space-3);
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-seat-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-seat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-3);
+  padding-block: var(--rm-space-2);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-seat-swatch {
+  flex: none;
+}
+
+.rm-seat-name {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.rm-seat-share {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-seat-count {
+  min-inline-size: 3ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (min-width: 600px) {
+  .rm-home-hero h1 {
+    font-size: var(--rm-font-size-3xl);
+  }
+
+  .rm-home-seats {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+}
+
+/* The tinted band: "This week" and the search side by side on desktop. */
+.rm-band {
+  padding-block: var(--rm-space-7);
+}
+
+.rm-band--tinted {
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+.rm-band--tinted input,
+.rm-band--tinted select {
+  border-color: var(--rm-color-label);
+}
+
+.rm-home-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-7);
+}
+
+@media (min-width: 900px) {
+  .rm-home-band {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rm-home-band h2,
+.rm-home-steps h2,
+.rm-home-subscribe h2 {
+  margin: 0 0 var(--rm-space-4);
+  font-size: var(--rm-font-size-xl);
+}
+
+.rm-week-quiet,
+.rm-week-none {
+  margin: 0 0 var(--rm-space-4);
+  color: var(--rm-color-secondary);
+}
+
+/* A ruled list, as on the board: a rule above every item and below the last. */
+.rm-week-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-week-item {
+  display: grid;
+  gap: var(--rm-space-1);
+  padding-block: var(--rm-space-4);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-week-item time {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-week-title {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  font-weight: 600;
+  color: var(--rm-color-ink);
+  text-decoration: none;
+}
+
+.rm-week-title:hover,
+.rm-week-title:focus-visible {
+  color: var(--rm-color-link-hover);
+  text-decoration: underline;
+}
+
+.rm-week-summary {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+.rm-home-more {
+  margin-block: var(--rm-space-4) 0;
+  font-weight: 600;
+}
+
+.rm-home-search-form label {
+  display: block;
+  margin-block-end: var(--rm-space-2);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-home-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2);
+}
+
+.rm-home-search-row input {
+  flex: 1 1 15rem;
+  min-inline-size: 0;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-3);
+  border: var(--rm-rule-width) solid var(--rm-color-label);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+.rm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-5);
+  border: 0;
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rm-home-search-results:not(:empty) {
+  margin-block-start: var(--rm-space-4);
+}
+
+.rm-home-search-results h3 {
+  margin: var(--rm-space-4) 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+}
+
+.rm-home-search-results ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-home-search-results li {
+  padding-block: var(--rm-space-1);
+}
+
+/* Ruled rows under the search: what the link leads to, then the place. */
+.rm-home-search-links {
+  margin: var(--rm-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-home-search-links li {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-home-search-links a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rm-space-1) var(--rm-space-4);
+  min-block-size: var(--rm-touch);
+  padding-block: var(--rm-space-2);
+  color: var(--rm-color-ink);
+  text-decoration: none;
+}
+
+.rm-home-search-links a:hover,
+.rm-home-search-links a:focus-visible {
+  color: var(--rm-color-link-hover);
+  text-decoration: underline;
+}
+
+.rm-home-search-place {
+  color: var(--rm-color-label);
+}
+
+.rm-home-steps {
+  padding-block: var(--rm-space-7);
+}
+
+.rm-home-steps h2 {
+  margin-block-end: var(--rm-space-2);
+}
+
+.rm-home-steps .rm-home-lead {
+  margin: 0 0 var(--rm-space-6);
+  font-size: var(--rm-font-size-base);
+}
+
+/* Columns and gap come from the one card grid in layout.css (US1.3). */
+.rm-home-step-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-step {
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-current-width) solid var(--rm-color-accent);
+}
+
+.rm-step-number {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-2xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-accent);
+}
+
+.rm-step h3 {
+  margin: var(--rm-space-1) 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-step p {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+/* The subscription band: ink ground with ground-coloured text, so it is
+   dark in the light theme and light in the dark theme (both 17.6:1 or
+   better), with the button in the reverse pair. */
+.rm-home-subscribe {
+  padding-block: var(--rm-space-7);
+  background: var(--rm-color-ink);
+  color: var(--rm-color-ground);
+}
+
+.rm-home-subscribe-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-5) var(--rm-space-7);
+}
+
+.rm-home-subscribe-text {
+  flex: 999 1 30rem;
+  min-inline-size: 0;
+}
+
+.rm-home-subscribe h2 {
+  margin-block-end: var(--rm-space-3);
+  color: var(--rm-color-ground);
+}
+
+.rm-home-subscribe p {
+  max-inline-size: var(--rm-measure);
+  margin: 0;
+}
+
+.rm-home-subscribe .rm-home-price {
+  margin-block-start: var(--rm-space-2);
+  font-size: var(--rm-font-size-lg);
+  font-weight: 600;
+}
+
+.rm-home-subscribe .rm-button {
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+}
+
+.rm-home-subscribe :where(a, button):focus-visible {
+  outline-color: var(--rm-color-ground);
+}
+
+/* ---------- News list ---------- */
+
+.rm-news-layout {
+  margin-block-start: var(--rm-space-5);
+}
+
+@media (min-width: 600px) {
+  /* The panel comes after the list in the page, so it stacks below on
+     phones; from 600 px it moves to the inline-start column. */
+  .rm-news-layout {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
+  }
+
+  .rm-news-layout > .rm-news-filters {
+    grid-row: 1;
+    grid-column: 1;
+  }
+
+  .rm-news-layout > .rm-news-main {
+    grid-row: 1;
+    grid-column: 2;
+  }
+}
+
+.rm-news-main,
+.rm-news-filters {
+  min-inline-size: 0;
+}
+
+#articles-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Placeholder cards show only while the list loads (aria-busy). */
+#articles-grid:not([aria-busy="true"]) .article-card-skeleton {
+  display: none;
+}
+
+/* The board (U4, AC1.7.1): a plain list, a fine rule above every item, the
+   date in its own column from the stack breakpoint, then kind, serif
+   title, summary and languages, all as text. */
+#articles-grid > li {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+#articles-grid .article-card,
+#articles-grid .article-card-skeleton {
+  padding-block: var(--rm-space-5);
+}
+
+/* A list item, not a card group: the date column beside the text. */
+#articles-grid .rm-news-item > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-1) var(--rm-space-5);
+}
+
+@media (min-width: 600px) {
+  #articles-grid .rm-news-item > article {
+    grid-template-columns: 7.5em minmax(0, 1fr);
+  }
+}
+
+#articles-grid .article-date,
+#articles-grid .article-meta,
+#articles-grid .available-languages {
+  margin: 0;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+}
+
+#articles-grid .article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-1) var(--rm-space-3);
+}
+
+#articles-grid .article-type {
+  color: var(--rm-color-accent);
+  font-weight: 600;
+}
+
+#articles-grid .article-title {
+  margin: var(--rm-space-1) 0 var(--rm-space-2);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  line-height: var(--rm-line-height-heading);
+}
+
+#articles-grid .article-title a {
+  color: var(--rm-color-ink);
+  text-decoration: none;
+}
+
+#articles-grid .article-title a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+#articles-grid .article-excerpt {
+  max-inline-size: var(--rm-measure);
+  margin: 0;
+  color: var(--rm-color-secondary);
+}
+
+/* The heading's facts on one plain line, not a panel of metric cards. */
+.news-page-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-1) var(--rm-space-5);
+  margin: var(--rm-space-4) 0 0;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+}
+
+.news-page-facts div {
+  display: flex;
+  gap: var(--rm-space-2);
+}
+
+.news-page-facts dd {
+  margin: 0;
+  color: var(--rm-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The filter panel opens under a heavy ink rule, as on the board. */
+.rm-news-filters {
+  border-block-start: 4px solid var(--rm-color-ink);
+  padding-block-start: var(--rm-space-4);
+}
+
+#filter-kinds {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#filter-kinds label {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+}
+
+/* ---------- Articles: party votes and related dashboard ---------- */
+
+/* The article header (A-Article-Dark): headline, then date, language and
+   kind on one line, then the summary in the heading face. */
+.rm-article-meta {
+  margin-block: var(--rm-space-3) 0;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-article-kind {
+  color: var(--rm-color-accent);
+  font-weight: 600;
+}
+
+.rm-article-dek {
+  margin-block: var(--rm-space-5) 0;
+  color: var(--rm-color-secondary);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  line-height: var(--rm-line-height);
+}
+
+.rm-article-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-1) var(--rm-space-4);
+  margin: var(--rm-space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-xs);
+}
+
+/* The body opens under a fine rule; the votes under a heavy ink rule; the
+   related dashboard sits between fine rules. */
+.rm-article-header + .rm-article-body,
+.rm-article-header + .rm-article-toc-container {
+  margin-block-start: var(--rm-space-6);
+  padding-block-start: var(--rm-space-5);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-article-votes,
+.rm-article-related {
+  margin-block: var(--rm-space-6);
+}
+
+.rm-article-votes {
+  padding-block-start: var(--rm-space-4);
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-article-related {
+  padding-block: var(--rm-space-4);
+  border-block: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-article-votes h2,
+.rm-article-related h2 {
+  margin: 0;
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-vote {
+  margin-block: var(--rm-space-4);
+}
+
+/* The vote table is a ruled .rm-table (U1), with no box around it. */
+.rm-vote .rm-table-scroll {
+  border: 0;
+}
+
+.rm-vote-table td {
+  text-align: end;
+}
+
+/* Below the stack breakpoint each party is a block: its name first, in the
+   heading face, then each count as label and value (A-Tables-Phone). The
+   labels come from data-label through the .rm-table rule. */
+@media (max-width: 599.98px) {
+  .rm-vote-table tbody,
+  .rm-vote-table tr {
+    display: block;
+  }
+
+  .rm-vote-table th[scope="row"] {
+    display: block;
+    padding-inline: 0;
+    border-block-end: 0;
+    font-family: var(--rm-font-heading);
+    font-size: var(--rm-font-size-lg);
+    font-weight: 600;
+  }
+
+  .rm-vote-table td {
+    text-align: start;
+  }
+}
+
+.rm-vote-bar {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 8rem;
+  block-size: 0.5rem;
+  margin-block-start: var(--rm-space-1);
+}
+
+/* Decoration only (the counts are text in the row), so the bars use the
+   theme's own colours: yes in the accent, no in the ink colour. */
+.rm-vote-bar-yes { fill: var(--rm-color-accent); }
+.rm-vote-bar-no { fill: var(--rm-color-ink); }
+.rm-vote-bar-abstain { fill: var(--rm-color-label); }
+.rm-vote-bar-absent { fill: var(--rm-color-rule); }
+
+.rm-vote-result {
+  margin-block: var(--rm-space-2) 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-article-language-note:not([hidden]) {
+  margin-block: var(--rm-space-3);
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+/* Article tables that scroll get a visible focus ring (they are
+   focusable so keyboard users can scroll them). */
+.rm-table-wrap:focus-visible {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+/* ---------- Article body (kept from the older rules, on tokens) ---------- */
+
+/* Wide article tables scroll inside their own box, never the page. */
+.rm-article-body .rm-table-wrap,
+.rm-reader-guide .rm-table-wrap {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin-block: var(--rm-space-4);
+  overflow-x: auto;
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-article-body .rm-table-wrap > table {
+  margin: 0;
+}
+
+.rm-article-body table {
+  inline-size: 100%;
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-article-body th,
+.rm-article-body td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-article-body thead th {
+  border-block-end-color: var(--rm-color-ink);
+}
+
+/* The Reader Intelligence Guide table keeps a readable width and scrolls
+   in its box on phones. */
+.rm-reader-guide-table {
+  inline-size: 100%;
+  min-width: 42rem;
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-reader-guide-table th,
+.rm-reader-guide-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-reader-guide-table .rm-reader-guide-icon-col {
+  inline-size: 2.5rem;
+  text-align: center;
+}
+
+/* ---------- Older article tables (Feb–early Apr 2026, foundation only) ----------
+   The older pages keep their HTML (ADR-003); their tables take the ruled
+   table look: square, a 4 px ink rule on top, an ink rule under the header
+   and fine rules between rows (US1.7 AC1.7.3). */
+table.dashboard-table,
+.data-table,
+.comparison-table,
+article.news-article table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  border-block-start: 4px solid var(--rm-color-ink);
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+table.dashboard-table th,
+table.dashboard-table td,
+.data-table th,
+.data-table td,
+.comparison-table th,
+.comparison-table td,
+article.news-article table th,
+article.news-article table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border: 0;
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  background: none;
+  color: var(--rm-color-ink);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+article.news-article table thead th {
+  border-block-end-color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+/* Heading anchors appear on hover or focus only. */
+.rm-article-body .anchor {
+  margin-inline-start: var(--rm-space-1);
+  color: var(--rm-color-label);
+  text-decoration: none;
+  opacity: 0;
+}
+
+.rm-article-body :is(h1, h2, h3, h4, h5, h6):hover .anchor,
+.rm-article-body .anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Diagrams and figures never push the page wider. */
+.rm-article-body :is(.mermaid, figure, pre) {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+/* Plain preformatted text wraps instead of scrolling: a scroll box with
+   no focusable content cannot be reached by keyboard (axe
+   scrollable-region-focusable). Mermaid blocks carry tabindex and scroll. */
+.rm-article-body pre:not(.mermaid) {
+  overflow-x: visible;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Ruled tables (US1.3, design-system-mapping.md Layout) ----------
+   Square corners, a 4 px ink top rule, a 1 px ink rule under the header
+   and fine rules between rows. */
+
+.rm-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  border-block-start: 4px solid var(--rm-color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-table caption {
+  padding-block: var(--rm-space-2);
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  text-align: start;
+  caption-side: top;
+}
+
+.rm-table th,
+.rm-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-table thead th {
+  border-block-end: 1px solid var(--rm-color-ink);
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+/* Below the phone breakpoint (--rm-stack-below, 600 px) each row becomes a
+   stack of label and value pairs. The header row stays in the page for
+   screen readers; each cell shows its header text from data-label. */
+@media (max-width: 599.98px) {
+  .rm-table thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .rm-table tbody,
+  .rm-table tr {
+    display: block;
+  }
+
+  .rm-table tr {
+    padding-block: var(--rm-space-2);
+    border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+  }
+
+  .rm-table td {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--rm-space-3);
+    padding-inline: 0;
+    border-block-end: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .rm-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--rm-color-label);
+    font-weight: 600;
+  }
+}
+
+/* ---------- Long-text pages: contents list ---------- */
+
+.rm-lead {
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+.rm-toc {
+  margin-block: var(--rm-space-5) var(--rm-space-6);
+  padding: var(--rm-space-4) var(--rm-space-5);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+}
+
+.rm-toc h2 {
+  margin: 0 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+  color: var(--rm-color-ink);
+}
+
+.rm-toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+}
+
+.rm-page--long-text section,
+.rm-page--long-text p {
+  max-inline-size: var(--rm-measure);
+}
+
+/* ---------- Political intelligence (U8, AC1.10.2, FR3.7) ----------
+   No board: the long-text column, a fine rule above each section and each
+   day, the cards from the one card grid (layout.css), and plain ruled
+   lists. Tokens only; links and summaries keep the 44 px touch size. */
+
+.pi-page-hero {
+  margin-block-end: var(--rm-space-5);
+}
+
+.pi-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2) var(--rm-space-5);
+  margin-block-start: var(--rm-space-4);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-stat {
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.pi-stat strong {
+  margin-inline-end: var(--rm-space-1);
+  color: var(--rm-color-ink);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-section {
+  margin-block-end: var(--rm-space-7);
+}
+
+.pi-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--rm-space-2) var(--rm-space-4);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-section-header h2 {
+  margin: 0;
+}
+
+.pi-section-link a,
+.pi-card-link a,
+.pi-day-github {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+}
+
+.pi-section-desc,
+.pi-stream-desc {
+  color: var(--rm-color-secondary);
+}
+
+.pi-card-title {
+  margin: 0 0 var(--rm-space-2);
+  font-size: var(--rm-font-size-base);
+}
+
+.pi-card-desc,
+.pi-card-meta,
+.pi-card-link {
+  margin: 0 0 var(--rm-space-2);
+}
+
+.pi-card-file,
+.pi-artifact-file {
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+  overflow-wrap: anywhere;
+}
+
+.pi-day {
+  padding-block: var(--rm-space-4);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-day-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rm-space-2) var(--rm-space-4);
+}
+
+.pi-day-header h3 {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-day-total,
+.pi-stream-count,
+.pi-stream-artifacts-count {
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.pi-day-github {
+  margin-inline-start: auto;
+}
+
+.pi-streams {
+  margin: var(--rm-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pi-stream {
+  padding-block: var(--rm-space-2);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-stream-link {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+}
+
+.pi-stream-name {
+  flex: 1;
+  font-weight: 600;
+}
+
+.pi-stream-desc {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+}
+
+.pi-stream-artifacts-summary,
+.pi-older-toggle,
+.pi-faq-item summary,
+.sitemap-faq-item summary {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  cursor: pointer;
+}
+
+.pi-artifact-list {
+  margin: var(--rm-space-2) 0 0;
+  padding-inline-start: var(--rm-space-5);
+}
+
+.pi-artifact {
+  margin-block: var(--rm-space-1);
+}
+
+.pi-artifact a {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rm-space-2);
+}
+
+.pi-older-details,
+.pi-faq-item,
+.sitemap-faq-item {
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.pi-older-details {
+  margin-block-start: var(--rm-space-4);
+}
+
+.pi-faq-item summary,
+.sitemap-faq-item summary {
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+/* ---------- Site map (U8, AC1.10.2, FR3.7) ----------
+   No board: the long-text column and ruled link lists; the language lists
+   take the card grid's columns. The FAQ shares the rules above. */
+
+.sitemap-page-hero {
+  margin-block-end: var(--rm-space-5);
+}
+
+.sitemap-section {
+  margin-block-end: var(--rm-space-7);
+}
+
+.sitemap-section h2 {
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.sitemap-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sitemap-list li {
+  padding-block: var(--rm-space-2);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.sitemap-list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  font-weight: 600;
+}
+
+.sitemap-description {
+  margin: 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.sitemap-description--spaced {
+  margin-block-end: var(--rm-space-4);
+}
+
+.sitemap-article-date {
+  display: block;
+  color: var(--rm-color-label);
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.sitemap-language-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  column-gap: var(--rm-space-5);
+}
+
+/* ---------- Learn ---------- */
+
+/* The index carries both lesson lists and the empty state; the interface
+   language the head script puts on <html data-rm-lang> picks one
+   (AC9.1.1, AC9.3.1). English is the default before the script runs. */
+[data-rm-learn-list="sv"],
+[data-rm-learn-empty] {
+  display: none;
+}
+
+html[data-rm-lang="sv"] [data-rm-learn-list="en"] {
+  display: none;
+}
+
+html[data-rm-lang="sv"] [data-rm-learn-list="sv"] {
+  display: block;
+}
+
+html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-list] {
+  display: none;
+}
+
+html[data-rm-lang]:not([data-rm-lang="en"], [data-rm-lang="sv"]) [data-rm-learn-empty] {
+  display: block;
+}
+
+/* The index (U7, AC1.9.1): a plain list on the page width under the
+   4 px ink rule, one ruled row per lesson, its number in the heading face
+   beside the text. The <ol> carries the order for screen readers. */
+.rm-lesson-list {
+  margin: var(--rm-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-lesson-item {
+  display: grid;
+  grid-template-columns: var(--rm-space-6) minmax(0, 1fr);
+  gap: var(--rm-space-3);
+  padding-block: var(--rm-space-4);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-lesson-number {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-label);
+}
+
+.rm-lesson-text {
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-lesson-title {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  font-weight: 600;
+  color: var(--rm-color-link);
+}
+
+.rm-lesson-summary {
+  margin: var(--rm-space-1) 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-lesson-time,
+.rm-lesson-eyebrow {
+  margin: 0;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-learn-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-3);
+}
+
+/* A lesson (U7, AC1.9.1): the long-text reading column. The article is
+   the page's child, so its own parts keep the reading measure. */
+.rm-lesson > *,
+.rm-lesson-body > * {
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-lesson h1,
+.rm-lesson h2 {
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+}
+
+.rm-lesson-body,
+.rm-lesson-links,
+.rm-lesson-questions {
+  margin-block: var(--rm-space-6);
+}
+
+.rm-lesson h2[id] {
+  scroll-margin-block-start: var(--rm-space-5);
+}
+
+.rm-lesson-questions {
+  padding: var(--rm-space-4) var(--rm-space-5);
+  background: var(--rm-color-band);
+}
+
+.rm-lesson-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-4);
+  margin: var(--rm-space-6) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-lesson-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+}
+
+/* ---------- Open data (U8, A-OpenData) ----------
+   The downloads table is a ruled .rm-table (U1): its rules, header and
+   stacked phone rows come from there. Here only the row header: the
+   dataset's name, with its file path under it. */
+
+.rm-open-data .rm-open-data-name {
+  display: block;
+  font-weight: 600;
+}
+
+.rm-open-data .rm-table code {
+  display: block;
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Billing: Subscribe and account (U6) ---------- */
+
+/* `hidden` wins over the display of `.rm-button` and the layout rules below. */
+.rm-billing [hidden] {
+  display: none;
+}
+
+/* Notices (U7, interaction-spec "Notices", A-Account-States): info is the
+   accent rule on the info ground, error the error rule on the error
+   ground. The text stays --rm-color-ink in both; the icon is drawn in CSS
+   because the browser code writes only the words, and the words carry the
+   meaning (never colour alone). The members' area shares the same rules. */
+.rm-billing-notice,
+.rm-members-notice {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr);
+  column-gap: var(--rm-space-3);
+  max-inline-size: 40rem;
+  margin-block: var(--rm-space-4);
+  padding: var(--rm-space-4) var(--rm-space-5);
+  border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
+  background: var(--rm-color-info-ground);
+  color: var(--rm-color-ink);
+}
+
+.rm-billing-notice[data-rm-tone="error"],
+.rm-members-notice[data-rm-tone="error"] {
+  border-inline-start-color: var(--rm-color-error);
+  background: var(--rm-color-error-ground);
+}
+
+.rm-billing-notice > *,
+.rm-members-notice > * {
+  grid-column: 2;
+}
+
+.rm-billing-notice::before,
+.rm-members-notice::before {
+  content: "";
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0.15em;
+  background: var(--rm-color-accent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 11v5M12 8h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.rm-billing-notice[data-rm-tone="error"]::before,
+.rm-members-notice[data-rm-tone="error"]::before,
+.rm-billing-error::before {
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v5M12 16h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.rm-billing-notice[data-rm-tone="error"]::before,
+.rm-members-notice[data-rm-tone="error"]::before {
+  color: var(--rm-color-error);
+}
+
+.rm-billing-notice p,
+.rm-members-notice p {
+  margin: 0;
+}
+
+.rm-billing-notice p + p,
+.rm-members-notice p + p {
+  margin-block-start: var(--rm-space-3);
+}
+
+/* A notice has at most one action, shown as the primary button
+   (A-Account-States). */
+.rm-billing-notice a,
+.rm-members-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-4);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.rm-billing-notice a:hover,
+.rm-members-notice a:hover {
+  background: var(--rm-color-link-hover);
+  color: var(--rm-color-on-accent);
+}
+
+.rm-billing-notice:focus,
+.rm-members-notice:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: 2px;
+}
+
+/* Narrow form pages (sign-in, A-SignIn): the content keeps the board's
+   30rem form width from the page's inline start. */
+.rm-page--form {
+  --rm-form-width: 30rem;
+}
+
+.rm-page--form > * {
+  max-inline-size: var(--rm-form-width);
+}
+
+.rm-billing-form--ruled {
+  padding-block-start: var(--rm-space-5);
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+/* The compare table is a ruled .rm-table (U1); its rows stack on phones
+   with each cell's data-label. From the stack breakpoint the marks sit
+   centred under their column. */
+@media (min-width: 600px) {
+  .rm-billing-compare td {
+    text-align: center;
+  }
+}
+
+/* Continue to payment, like the frame's Subscribe link (FR2.4): the
+   Subscribe tokens give #1f45b5 / #ffffff light and #8fb0ff / #15191f
+   dark (8.1:1 and 8.2:1). */
+.rm-button.rm-button--subscribe {
+  background: var(--rm-color-subscribe);
+  color: var(--rm-color-on-subscribe);
+}
+
+.rm-billing-form {
+  display: grid;
+  gap: var(--rm-space-4);
+  margin-block-start: var(--rm-space-6);
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-billing-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--rm-space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rm-billing-plans legend {
+  margin-block-end: var(--rm-space-2);
+  padding: 0;
+  font-weight: 600;
+}
+
+.rm-billing-plan {
+  display: flex;
+  gap: var(--rm-space-3);
+  align-items: flex-start;
+  min-block-size: var(--rm-touch);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rm-billing-plan:has(input:checked) {
+  border-color: var(--rm-color-accent);
+}
+
+.rm-billing-plan input {
+  margin-block-start: var(--rm-space-1);
+}
+
+.rm-billing-plan-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-1);
+}
+
+.rm-billing-plan-name {
+  font-weight: 600;
+}
+
+.rm-billing-price {
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-billing-plan-note,
+.rm-billing-help {
+  margin: 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-billing-field {
+  display: grid;
+  gap: var(--rm-space-2);
+}
+
+.rm-billing-field label,
+.rm-billing-details dt {
+  font-weight: 600;
+}
+
+.rm-billing-field input {
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-3);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+.rm-billing-field input[aria-invalid="true"] {
+  border-color: var(--rm-color-error);
+}
+
+/* The field error sits below the field: words in the error colour with an
+   icon before them (A-SignIn). #a4161a on white is 7.4:1, #ff8a8a on the
+   dark ground 8.4:1. */
+.rm-billing-error {
+  display: flex;
+  gap: var(--rm-space-2);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--rm-color-error);
+  font-weight: 600;
+}
+
+.rm-billing-error::before {
+  content: "";
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block-start: 0.2em;
+}
+
+.rm-billing-form .rm-button {
+  justify-self: start;
+}
+
+.rm-billing-form .rm-button:disabled,
+.rm-billing-section .rm-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.rm-billing-details {
+  display: grid;
+  gap: var(--rm-space-3);
+  margin: var(--rm-space-4) 0;
+}
+
+.rm-billing-details dd {
+  margin: 0;
+}
+
+.rm-billing-section .rm-button {
+  margin-block-end: var(--rm-space-2);
+}
+
+/* Ruled sections (U7, A-Account): each section opens with a fine rule,
+   the first on the account page with the 4 px ink rule, and the sections
+   keep the board's 46rem column. */
+.rm-billing-section {
+  max-inline-size: 46rem;
+  margin-block-start: var(--rm-space-6);
+  padding-block: var(--rm-space-4) var(--rm-space-5);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-account > .rm-billing-section:first-of-type {
+  border-block-start: 4px solid var(--rm-color-ink);
+}
+
+.rm-billing-section h2 {
+  margin-block: 0 var(--rm-space-3);
+  font-family: var(--rm-font-heading);
+  line-height: var(--rm-line-height-heading);
+}
+
+.rm-billing-details div {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: var(--rm-space-3);
+}
+
+.rm-billing-details dt {
+  color: var(--rm-color-label);
+}
+
+/* ---------- Account: your data (U8) ---------- */
+
+/* An outlined button for the second action next to a filled one. */
+.rm-button.rm-button--secondary {
+  border: 2px solid var(--rm-color-accent);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+}
+
+/* Delete: outlined in the error colour on the page, filled in the error
+   colour in the confirmation (A-Account). #a4161a with white is 7.4:1;
+   #ff8a8a with the dark ground 8.4:1. */
+.rm-button.rm-button--danger-outline {
+  border-color: var(--rm-color-error);
+  color: var(--rm-color-error);
+}
+
+.rm-button.rm-button--danger {
+  background: var(--rm-color-error);
+  color: var(--rm-color-ground);
+}
+
+.rm-billing-privacy {
+  display: grid;
+  gap: var(--rm-space-2);
+  justify-items: start;
+}
+
+/* The confirmation is a square panel under the error rule. */
+.rm-billing-dialog {
+  max-inline-size: min(34rem, calc(100vw - 2 * var(--rm-space-4)));
+  padding: var(--rm-space-5);
+  border: var(--rm-rule-width) solid var(--rm-color-ink);
+  border-block-start: 4px solid var(--rm-color-error);
+  border-radius: 0;
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+}
+
+.rm-billing-dialog h2 {
+  margin-block-start: 0;
+  font-family: var(--rm-font-heading);
+}
+
+.rm-billing-dialog::backdrop {
+  background: color-mix(in srgb, var(--rm-color-ink) 50%, transparent);
+}
+
+.rm-billing-dialog .rm-billing-form {
+  margin-block-start: 0;
+}
+
+.rm-billing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-3);
+}
+
+/* ---------- Members' area (U8; Direction A U7) ---------- */
+
+/* `hidden` wins over the layout rules below. The notices share the
+   billing notice rules above. */
+.rm-members [hidden] {
+  display: none;
+}
+
+/* "Checking your subscription…", a status line before the content. */
+.rm-members-checking {
+  margin-block: var(--rm-space-4) 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-members-help {
+  margin: 0;
+  color: var(--rm-color-secondary);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-members-content {
+  display: grid;
+  gap: var(--rm-space-4);
+  margin-block-start: var(--rm-space-4);
+}
+
+.rm-members-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--rm-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-members-links a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: 0;
+  font-weight: 600;
+}
+
+.rm-members-list {
+  display: grid;
+  gap: var(--rm-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-members-item {
+  display: grid;
+  gap: var(--rm-space-1);
+  justify-items: start;
+  padding-block: var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-members-item p {
+  margin: 0;
+}
+
+.rm-members-item-title {
+  font-weight: 600;
+}
+
+.rm-members-code {
+  color: var(--rm-color-label);
+}
+
+.rm-members-new {
+  display: inline-block;
+  padding-inline: var(--rm-space-2);
+  border: var(--rm-rule-width) solid var(--rm-color-accent);
+  border-radius: var(--rm-radius);
+  color: var(--rm-color-ink);
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-members-field {
+  display: grid;
+  gap: var(--rm-space-2);
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-members-field label {
+  font-weight: 600;
+}
+
+.rm-members-combobox {
+  position: relative;
+}
+
+.rm-members-combobox input {
+  inline-size: 100%;
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-3);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+.rm-members-options {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 2;
+  max-block-size: 18rem;
+  margin: var(--rm-space-1) 0 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  list-style: none;
+}
+
+.rm-members-option {
+  min-block-size: var(--rm-touch);
+  padding: var(--rm-space-2) var(--rm-space-3);
+  cursor: pointer;
+}
+
+.rm-members-option[aria-selected="true"],
+.rm-members-option:hover {
+  background: var(--rm-color-band);
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: calc(-1 * var(--rm-focus-width));
+}
+
+.rm-members-seat {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The voting table is a ruled .rm-table (U1); its caption names the
+   member, so it keeps the heading weight. */
+.rm-members-table caption {
+  color: var(--rm-color-ink);
+  font-weight: 600;
+}
+
+.rm-members-committee h2 {
+  margin-block: var(--rm-space-4) var(--rm-space-2);
+}
+
+.rm-members-issue {
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-members-issue h2:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Subscriber gate on a dashboard (US-0405 U6, A-Dashboard-Gated) ----------
+   The same notice as the members' area: accent rule on the band for info
+   (role="status"), error rule on the error ground for errors (role="alert").
+   Text stays --rm-color-ink in both, so it keeps the members' notice
+   contrast; the icon is decorative and the words carry the meaning. */
+
+/* `hidden` wins over the layout rules below. */
+.rm-gate [hidden] {
+  display: none;
+}
+
+.rm-gate-notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--rm-space-3);
+  max-inline-size: 40rem;
+  margin-block: var(--rm-space-5) 0;
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border-inline-start: var(--rm-focus-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+}
+
+.rm-gate-notice[data-rm-tone="error"] {
+  border-inline-start-color: var(--rm-color-error);
+  background: var(--rm-color-error-ground);
+}
+
+.rm-gate-notice > * {
+  grid-column: 2;
+}
+
+.rm-gate-notice > .rm-gate-icon {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin-block-start: 0.2em;
+  color: var(--rm-color-accent);
+}
+
+.rm-gate-notice[data-rm-tone="error"] > .rm-gate-icon {
+  color: var(--rm-color-error);
+}
+
+.rm-gate-notice p {
+  margin: 0;
+}
+
+.rm-gate-notice p + p {
+  margin-block-start: var(--rm-space-2);
+}
+
+.rm-gate-notice-title {
+  font-weight: 600;
+}
+
+.rm-gate-notice .rm-button {
+  margin-block-start: var(--rm-space-2);
+}
+
+.rm-gate-status,
+.rm-gate-sign-in,
+.rm-gate-free {
+  max-inline-size: var(--rm-measure);
+  margin-block: var(--rm-space-4) 0;
+}
+
+.rm-gate-status,
+.rm-gate-free {
+  color: var(--rm-color-secondary);
+}
+
+.rm-gate [data-rm-gate-heading]:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: 2px;
+}

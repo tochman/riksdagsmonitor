@@ -3,7 +3,7 @@ date: 2026-05-01
 subfolder: month-ahead
 slug: 2026-05-01-month-ahead
 source_folder: analysis/daily/2026-05-01/month-ahead
-generated_at: 2026-10-25T15:04:01.078Z
+generated_at: 2026-12-08T09:16:19.797Z
 language: en
 layout: article
 ---

@@ -35,6 +35,15 @@ This guide provides comprehensive translation standards and terminology for the 
 - **Language picker and news:** the header picker reloads the page with `?lang=xx`. On an article it goes to the other-language version when there is one, otherwise to the news list in that language. The news list shows only articles in the chosen language, and an empty state with links to the English and Swedish articles for the other 12 languages.
 - **Search engines:** browser-translated pages list 14 `hreflang` alternates pointing at `?lang=xx` addresses (`nb` for Norwegian), added by `scripts/i18n-static-pages.ts` during `prebuild`.
 
+### 📚 Learn lessons, the privacy text and the homepage (since December 2026)
+
+- **Learn lessons are content, in English and Swedish only.** The five lessons live as data in `content/learn/en.json` and `content/learn/sv.json` (not Markdown). Each lesson has a number, slug, title, one-line summary, reading minutes, body blocks (`heading`, `paragraph`, `list`), the ids of the real Riksdag votes it is built around, links, and discussion questions. `scripts/generate-learn.ts` writes `learn/<n>-<slug>-en.html` and `-sv.html` from them during `prebuild`. It fails the build when a file lacks one of the five required lessons, when lessons are out of order, or when a lesson names a vote that is not in the CIA ballot export or is outside the current term.
+- **Keep the two files in step.** A change to one lesson's facts, votes or questions goes into both files in the same pull request. The Swedish text is written in plain Swedish, not translated word by word. Both are written in sentence case and without jargon. Explain a Riksdag term (committee report, motion) the first time it appears.
+- **The Learn page itself (`learn/index.html`) and the open-data page are interface pages.** Their labels use the `learn.*` and `openData.*` keys in all 14 locale files. For the other 12 languages, Learn shows an empty state that links to the English and Swedish lessons.
+- **The privacy text** lives in `scripts/generate-content-pages/privacy.ts` (`PRIVACY_TEXT`), in English and Swedish, and is written to `privacy.html` and `privacy_sv.html`. It must name only what the site actually keeps (email address, plan, subscription status, saved searches) and the companies that handle it. Change it together with the account and payment code, never on its own.
+- **Who approves:** the lesson texts and the privacy text start as AI drafts. The maintainer (repo owner) approves them before they ship, and a native speaker checks the Swedish. The 12 AI-drafted interface translations of the new `home.*`, `learn.*`, `openData.*`, `news.*` and `frame.footer.privacy` keys follow the same review as other locale strings.
+- **The homepage is generated.** The `<main>` of `index.html` between the `rm-home:start` and `rm-home:end` markers is written by `scripts/generate-homepage.ts` on every `prebuild`, so edit its text in the `home.*` locale keys and in `scripts/generate-homepage/sections.ts`, never in `index.html`.
+
 The sections below describe the earlier 14-language article pipeline. They still apply to Swedish; the terminology tables and cultural rules apply to the interface strings in all 14 languages.
 
 ### 📰 News articles are translated out-of-band
@@ -579,6 +588,163 @@ grep -r 'data-translate="true"' news/*.html
 - [ ] Technical term consistency
 - [ ] Political term accuracy
 - [ ] Security terminology correctness
+
+### Interface text records and checks
+
+The interface texts (menus, buttons, labels and page texts shown in the 14
+languages) live in `src/browser/i18n/locales/<lang>.json`. Four records in
+`i18n/` say which texts are checked and who has checked them. They are data,
+edited by hand and reviewed in the pull request like any other change.
+
+| File | What it holds |
+|---|---|
+| `i18n/text-rules.json` | `sentenceCaseKeys` (headings and menu items that must be in sentence case), `checkedKeys` (the rewritten texts the jargon, approval and native checks cover) and `allowedCapitalisedWords` (proper nouns and abbreviations allowed to start with a capital inside a sentence). A pattern is a dotted key; a trailing `.*` covers every key below it. |
+| `i18n/jargon-terms.json` | Banned terms for English and Swedish, each with a `reason` saying what to write instead (for example "political intelligence", "OSINT"). Matched as whole words, ignoring case. |
+| `i18n/copy-approvals.json` | `{ key, language, textHash, approvedOn }`: the maintainer has approved this English or Swedish text. |
+| `i18n/native-checks.json` | `{ language, checkedBy, checkedOn, keysVersion }`: a native speaker has checked this language against this version of the English texts. |
+
+The checks run in two modes:
+
+```bash
+# Build mode: runs in the prebuild chain after i18n-static-pages.
+# Key parity across all 14 locale files, sentence case, banned jargon.
+npm run check:interface-text
+
+# Release mode: runs as a step of the build job in .github/workflows/release.yml.
+# Adds: every checked English and Swedish key approved at its current text,
+# and every non-English language natively checked at the current keysVersion.
+npm run check:interface-text -- --release
+```
+
+A failing check exits with code 1 and prints one line per finding, naming the
+key and language (for example `[jargon] frame.subscribe (en) uses the banned
+term "OSINT"`). Exit code 2 means a record file is missing or malformed.
+
+**Texts written by AI are drafts.** The 12 languages other than English and
+Swedish start as AI drafts. Release mode keeps failing for a language until a
+native speaker has checked it, so a release cannot ship unchecked texts.
+
+**How to record an approval (English and Swedish).** Run release mode. Each
+unapproved key is printed with the hash to record, for example
+`frame.account (en) has no maintainer approval for its current text; record
+textHash sha256:…`. After reading the text, the maintainer adds:
+
+```json
+{ "key": "frame.account", "language": "en", "textHash": "sha256:…", "approvedOn": "2026-12-05" }
+```
+
+`textHash` is the SHA-256 of the text after Unicode NFC normalisation. When
+the text changes, the hash no longer matches and the key needs approving
+again.
+
+**How to record a native check (the other 13 languages).** Run release mode.
+Each language without a current check is printed with the version to record,
+for example `de has no native check recorded (keysVersion sha256:…)`. After
+the native speaker has read every checked key in that language, add:
+
+```json
+{ "language": "de", "checkedBy": "Name of the reviewer", "checkedOn": "2026-12-05", "keysVersion": "sha256:…" }
+```
+
+`keysVersion` is the SHA-256 over the checked English keys and texts, so any
+change to an English text makes every native check stale. Release mode then
+names the languages to check again (`de was checked against an older
+keysVersion`). Only the maintainer records approvals and native checks; AI
+agents never add them.
+
+**When a unit rewrites more texts,** it adds their namespace (for example
+`home.*`) to `sentenceCaseKeys` and `checkedKeys` in `i18n/text-rules.json`,
+so the checks cover them from then on.
+
+### Dashboard texts (`dashboardFramework.*` and `dashboardViews.*`)
+
+The dashboard framework and its views (see `ARCHITECTURE.md`, "Dashboard
+framework and views") take their texts from two namespaces, both covered by
+`checkedKeys`:
+
+| Keys | What they are |
+|---|---|
+| `dashboardFramework.period.*` | The period control: its label, `Session {{session}}`, `Term {{term}}`, "All the data" and "Latest data" (views with one snapshot). |
+| `dashboardFramework.change.*` | The change on the previous period under each key figure. |
+| `dashboardFramework.figure.*` | Key figure labels. `highest` and `lowest` take a `{{name}}`. |
+| `dashboardFramework.labels.*` | Table column headings, chart series and axis names, and "No party" for members outside a party. `quarter` takes a `{{quarter}}` number. |
+| `dashboardFramework.*` (others) | "What this shows", the CSV download link, `fullData` (the link to the full export a summary was built from), "Show the values", "More charts", and the loading, empty and error states. |
+| `dashboardViews.<view>.*` | Per view: `title` (the heading before the data loads, and the related-dashboards link), `finding` (the heading once loaded), `explainer` ("What this shows", which says how many votes or matters the figures rest on) and, for the four new views, `pageTitle`. Some views add their own keys: `ministers.findingOne`, `anomalyDetection.types.*`, `politician.levels.*`, `attendance.lookup*`. |
+| `dashboardViews.related`, `allDashboards`, `newViews` | The related-dashboards list and the hub's list of the four new views. |
+
+Views are named in camelCase (`electionCycle`, `seasonalPatterns`,
+`preElection`, `anomalyDetection`, `governmentAlignment`, `closeVotes`,
+`committeeWorkload`). Findings that depend on a period start with
+`{{period}}:`, so keep the placeholder first and the colon after it. Keep
+numbers as placeholders: the framework formats them for the interface
+language. Avoid plurals that change with the number; write "Votes counted:
+{{votes}}" rather than "{{votes}} votes". Titles, figure labels, column
+headings, `anomalyDetection.types.*` and `politician.levels.*` are listed in
+`sentenceCaseKeys`.
+
+### Billing texts (`billing.*`)
+
+The Subscribe page and the plan section of the account page (see
+`ARCHITECTURE.md`, "Billing Pattern") take their texts from `billing.*`,
+covered by `checkedKeys`. English and Swedish were written by hand; the other
+12 languages are AI drafts that still need a native check.
+
+| Keys | What they are |
+|---|---|
+| `billing.subscribe.*` | The Subscribe page heading and lead. |
+| `billing.compare.*` | The free and subscriber comparison: its heading, column headings, "Included" and "Not included" (read by screen readers in place of the ✓ and – marks), and one row per feature under `rows.*`. |
+| `billing.plans.*` | The plan choice: legend, plan names, and `perMonth` and `perYear`, which take a `{{price}}` the page formats for the interface language (for example `€9` or `9 €`). |
+| `billing.form.*` | The email field (shown only to signed-out visitors, who sign in before paying), its help and error text, the "email me a sign-in link" button and its busy text, the Continue button and its busy text, and the line saying payment happens on the payment provider's page. |
+| `billing.notice.*` | The messages for each `?checkout=` return and status: cancelled, being confirmed, still being confirmed, failed, unavailable, sign in to finish, check your email, already active, payment failed, ended. `cancelsOn` takes a `{{date}}` the page formats. |
+| `billing.links.*` | The next-step links under a message: sign in, members' area, the plans, check again. |
+| `billing.account.*` | The plan section: headings, the "Renews on", "Ends on" and "Ended on" labels, "Change or cancel plan" and its help, and the signed-out, no-plan and unavailable messages. |
+
+Say "payment provider" rather than naming the company, and keep prices and
+dates as placeholders. The headings, column headings, plan names, buttons and
+links are listed in `sentenceCaseKeys`.
+
+### Alert texts (`alerts.*`)
+
+The "Save this search" button under the homepage search
+(`src/browser/home/save-search.ts`, unit U7; `ARCHITECTURE.md`, "Email
+Pattern") takes its texts from `alerts.*`. English and Swedish are written by
+hand; the other 12 languages are AI drafts that still need a native check.
+
+| Key group | What it holds |
+|---|---|
+| `alerts.save.*` | The button and its busy text, the confirmation, the signed-out link text ("Subscribers can get alerts for this search"), the ended, at-the-limit (25), invalid-length and failed messages, and the Try again button. |
+| `alerts.links.*` | The links under a message: your saved searches (in the members' area) and renew your subscription. |
+
+The alert and briefing emails themselves are not interface texts: they are
+written in English and Swedish only, in
+`supabase/functions/_shared/notify/templates/`. The button, Try again and the
+links are listed in `sentenceCaseKeys`.
+
+### Members' area, sign-in and your data (`members.*`, `signIn.*`, `privacy.*`)
+
+The members' area pages (`src/browser/members/`), the sign-in page
+(`src/browser/sign-in/sign-in.ts`) and the "Your data" section of the account
+page (`src/browser/billing/account.ts`), all unit U8 (`ARCHITECTURE.md`,
+"Members' Area Pattern"), take their texts from these three namespaces.
+English and Swedish are written by hand; the other 12 languages are AI drafts
+that still need a native check.
+
+| Key group | What it holds |
+|---|---|
+| `members.gate.*` | The access messages every members page shares: checking, signed out, session ended, subscription ended with its renew link, and unavailable. |
+| `members.hub.*` | The hub's title, lead, the count of new alert items (`{{count}}`), and the four links. |
+| `members.history.*` | The voting history page: the member search box and its help, the match count, the seat date (`{{date}}`), the table caption (`{{name}}`, `{{count}}`), column headings, the four vote choices, and the loading, missing, failed and no-votes messages. |
+| `members.forecasts.*` | The forecasts page: the week (`{{week}}`, `{{year}}`; put them in the order your language uses), "Expected in …", the basis with its matter count, "Too little data to estimate", and the empty message. |
+| `members.briefings.*` | The briefings page: the read button and its label (`{{title}}`), and the empty, loading and failed messages. |
+| `members.searches.*` | The saved searches page: the "New" mark, the new-item count, the saved date, the delete button and its label (`{{query}}`; use your language's quotation marks), and the deleted, failed and empty messages. |
+| `signIn.*` | The sign-in page: the email form, the sent message, the invalid-email and unavailable messages, and the expired-link and failed-sign-in messages from the email link. |
+| `privacy.account.*` | "Your data" on the account page: download, delete, the confirmation dialog, and the downloaded, deleted and failed messages. |
+
+Counts are written as "label: {{count}}" rather than as a plural sentence, so
+no language needs plural forms. The word DELETE that the reader types to
+confirm deletion is checked exactly, so it stays in English in every
+language; the sentence around it is translated. Headings, column headings,
+buttons and links are listed in `sentenceCaseKeys`.
 
 ---
 

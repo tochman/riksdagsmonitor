@@ -1,0 +1,589 @@
+/* ==================================================
+   Direction A dashboards (U5): the shared dashboard framework section.
+
+   Fixed order (AC4.1.1): finding, period control, key figures, main
+   chart with "What this shows" beside it, the values table and the CSV
+   download. Tokens only and logical properties, so right-to-left pages
+   mirror (AC1.5.1). Mobile first: "What this shows" stacks below the
+   chart under 600 px (AC1.7.3), figures wrap, and tables scroll in their
+   own box, never the page (AC1.7.2).
+
+   Direction A pages (US-0405 U5, US1.8): the back link, the dashboard's
+   name as the page h1 and its summary, the subscriber gate section with
+   "What you get" (hidden once subscribed), the "More dashboards" list on
+   the card grid, and the hub's ruled table with its access column and
+   lock. No tiles, no banner, no gradient, shadow or rounded corner.
+   ================================================== */
+
+.rm-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-5);
+  min-inline-size: 0;
+}
+
+/* While the view loads, hold one screen of space, so the links below the
+   section start off screen and do not jump when it fills in (layout shift,
+   Lighthouse). 100svh where supported, 100vh before. */
+.rm-dashboard[aria-busy="true"] {
+  align-content: start;
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
+
+.rm-dashboard h1 {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-xl);
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard h2 {
+  margin: 0 0 var(--rm-space-2);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-5);
+  min-inline-size: 0;
+}
+
+/* ---------- Period control ---------- */
+
+.rm-dashboard-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-2) var(--rm-space-3);
+}
+
+.rm-dashboard-period label,
+.rm-dashboard-period-label {
+  font-weight: 600;
+  color: var(--rm-color-label);
+}
+
+.rm-dashboard-period select,
+.rm-dashboard-lookup input {
+  box-sizing: border-box;
+  min-block-size: var(--rm-touch);
+  max-inline-size: 100%;
+  padding-inline: var(--rm-space-3);
+  border: 2px solid var(--rm-color-input-border);
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+}
+
+/* Static lead sentence under the heading (in the page HTML, so it paints
+   before the data loads). */
+.rm-dashboard-lead {
+  margin: 0;
+  max-inline-size: 65ch;
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-status:empty {
+  display: none;
+}
+
+.rm-dashboard-status {
+  margin: 0;
+  color: var(--rm-color-secondary);
+}
+
+/* ---------- Key figures ---------- */
+
+.rm-dashboard-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--rm-space-3);
+  margin: 0;
+}
+
+.rm-dashboard-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rm-space-1);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border-block-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
+}
+
+.rm-dashboard-figure dt {
+  order: 0;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-dashboard-figure dd {
+  margin: 0;
+}
+
+.rm-dashboard-figure-value {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-xl);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-figure-change {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+/* ---------- Main chart and "What this shows" ---------- */
+
+.rm-dashboard-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-5);
+}
+
+.rm-dashboard-chart {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.rm-dashboard-canvas {
+  position: relative;
+  block-size: 20rem;
+  inline-size: 100%;
+}
+
+.rm-dashboard-explainer {
+  padding: var(--rm-space-4);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-rule);
+  color: var(--rm-color-secondary);
+}
+
+.rm-dashboard-explainer p {
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .rm-dashboard-main {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .rm-dashboard h1 {
+    font-size: var(--rm-font-size-2xl);
+  }
+}
+
+/* ---------- Tables ---------- */
+
+.rm-dashboard-table,
+.rm-values-table {
+  font-size: var(--rm-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-dashboard-table caption,
+.rm-values-table caption {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  text-align: start;
+  font-weight: 600;
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-table th,
+.rm-dashboard-table td,
+.rm-values-table th,
+.rm-values-table td {
+  padding: var(--rm-space-2) var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+  text-align: start;
+  vertical-align: top;
+}
+
+.rm-dashboard-table thead th,
+.rm-values-table thead th {
+  color: var(--rm-color-label);
+}
+
+.rm-dashboard-table td,
+.rm-values-table td {
+  text-align: end;
+}
+
+.rm-table-scroll:focus-visible {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+/* Secondary charts: the values sit in a "Show the values" disclosure. */
+.rm-values {
+  margin-block: var(--rm-space-3);
+}
+
+.rm-values summary {
+  min-block-size: var(--rm-touch);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+/* ---------- Extra controls and download ---------- */
+
+.rm-dashboard-lookup {
+  display: grid;
+  gap: var(--rm-space-2);
+}
+
+.rm-dashboard-lookup label {
+  font-weight: 600;
+}
+
+.rm-dashboard-lookup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2);
+}
+
+.rm-dashboard-lookup-row input {
+  flex: 1 1 14rem;
+}
+
+.rm-dashboard-lookup button {
+  min-block-size: var(--rm-touch);
+  padding-inline: var(--rm-space-5);
+  border: 0;
+  border-radius: var(--rm-radius);
+  background: var(--rm-color-accent);
+  color: var(--rm-color-on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rm-dashboard-lookup-result {
+  margin: 0;
+}
+
+.rm-dashboard-download {
+  margin: 0;
+}
+
+.rm-dashboard-download a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  font-weight: 600;
+  color: var(--rm-color-link);
+}
+
+.rm-dashboard-download a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+/* ---------- Related dashboards ---------- */
+
+/* Columns and gap come from the card grid in layout.css (US1.3). */
+.rm-dashboard-related-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rm-dashboard-related-list a {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  min-block-size: var(--rm-touch);
+  box-sizing: border-box;
+  padding: var(--rm-space-3) var(--rm-space-4);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+.rm-dashboard-related-list a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+.dashboard-related > h2,
+.rm-dashboard-related > h2 {
+  margin: 0 0 var(--rm-space-3);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-more {
+  min-inline-size: 0;
+}
+
+/* ---------- Chart boxes the existing dashboards need (kept from the older rules) ----------
+   Chart.js and D3 size their drawing to the box, so each box needs a
+   height; without one a responsive chart grows without end. */
+
+.chart-container {
+  position: relative;
+  block-size: 400px;
+}
+
+.chart-container--scrollable {
+  block-size: auto;
+  min-block-size: 400px;
+  overflow-x: auto;
+}
+
+.chart-card canvas {
+  inline-size: 100%;
+  block-size: 350px;
+  max-block-size: 400px;
+}
+
+#risk-dashboard canvas {
+  block-size: auto;
+  min-block-size: 300px;
+}
+
+#riskHeatMap {
+  inline-size: 100%;
+  block-size: 600px;
+  overflow: auto;
+}
+
+#seasonal-heatmap {
+  inline-size: 100%;
+  min-block-size: 600px;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+#severity-heatmap {
+  inline-size: 100%;
+  min-block-size: 300px;
+  overflow-x: auto;
+}
+
+#coalition-dashboard .chart-card {
+  min-block-size: 400px;
+}
+
+#coalitionNetwork,
+#alignmentHeatMap {
+  position: relative;
+  min-block-size: 500px;
+}
+
+:is(#riskHeatMap, #seasonal-heatmap, #severity-heatmap, #coalitionNetwork, #alignmentHeatMap) svg {
+  display: block;
+  max-inline-size: none;
+}
+
+.chart-loading-state,
+.chart-empty-state,
+.chart-error-state,
+.chart-skeleton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 300px;
+  color: var(--rm-color-secondary);
+}
+
+.chart-skeleton {
+  background: var(--rm-color-band);
+}
+
+/* Loader and error lines that election-cycle.ts shows by setting
+   style.display. */
+.dashboard-loader,
+.dashboard-error {
+  display: none;
+  padding: var(--rm-space-6);
+  text-align: center;
+}
+
+.dashboard-loader {
+  color: var(--rm-color-secondary);
+}
+
+.dashboard-error {
+  color: var(--rm-color-error);
+}
+
+@media (max-width: 599.98px) {
+  .chart-card canvas {
+    block-size: 280px;
+  }
+
+  #riskHeatMap {
+    block-size: 400px;
+  }
+
+  #seasonal-heatmap {
+    min-block-size: 400px;
+  }
+
+  #coalitionNetwork,
+  #alignmentHeatMap {
+    min-block-size: 350px;
+  }
+}
+
+/* The older banner picture above dashboards, the news list, the sitemap
+   and the political-intelligence page is decoration: never shown
+   (US1.2 AC1.2.2). The pages drop it from their markup in U4, U5 and U8. */
+.hero-banner {
+  display: none;
+}
+
+/* ---------- Dashboard pages (U5): back link, name, summary ---------- */
+
+/* The page name is the one h1; the framework's finding under it is an h2
+   (AC1.8.2). Both share the page edges with every other section. */
+.dashboard-page-back .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rm-space-1);
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+.rm-dashboard-name,
+.rm-hub-title {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-2xl);
+  line-height: var(--rm-line-height-heading);
+  color: var(--rm-color-ink);
+}
+
+.rm-dashboard-name:focus {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}
+
+.rm-dashboard-summary,
+.rm-hub-intro {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-secondary);
+}
+
+/* The gate section stacks its parts with the page's rhythm. */
+.rm-gate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rm-space-4);
+  min-inline-size: 0;
+}
+
+/* "What you get" is for visitors deciding to subscribe: once the
+   dashboard is shown it steps aside (ADR-006 keeps it in the HTML). */
+.rm-gate-offer {
+  padding-block-start: var(--rm-space-4);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-gate-offer h2 {
+  margin: 0 0 var(--rm-space-2);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
+}
+
+.rm-gate-offer p {
+  margin: 0;
+  max-inline-size: var(--rm-measure);
+}
+
+.rm-gate[data-rm-gate-state="subscribed"] .rm-gate-offer {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .rm-dashboard-name,
+  .rm-hub-title {
+    font-size: var(--rm-font-size-3xl);
+  }
+}
+
+/* ---------- The hub (U5): one ruled table of the 14 dashboards ---------- */
+
+/* Rules, caption and the stacked rows below 600 px come from .rm-table
+   (pages.css); the scroll box from layout.css. */
+.rm-hub-list {
+  min-inline-size: 0;
+}
+
+.rm-hub-table th[scope="row"] a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  font-weight: 600;
+}
+
+.rm-hub-table th[scope="row"] a:hover {
+  color: var(--rm-color-link-hover);
+}
+
+/* The access cell: the lock mark beside "Subscribers", both at the inline
+   start, so right to left mirrors them. */
+.rm-hub-table [data-rm-access] {
+  display: flex;
+  align-items: center;
+  gap: var(--rm-space-2);
+  white-space: nowrap;
+}
+
+.rm-hub-lock {
+  flex: none;
+  inline-size: 1em;
+  block-size: 1em;
+  color: var(--rm-color-label);
+}
+
+/* The hub table keeps its rules without the scroll box's own frame. */
+.rm-hub-list .rm-table-scroll {
+  border: 0;
+}
+
+/* "More charts": the dashboard's secondary charts below the framework. */
+.rm-more-charts {
+  margin-block: var(--rm-space-5) var(--rm-space-3);
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-lg);
+  color: var(--rm-color-ink);
+}
+
+/* "Show the values" under every secondary chart (AC4.2.1). */
+.rm-values {
+  margin-block: var(--rm-space-2) var(--rm-space-4);
+  min-inline-size: 0;
+}
+
+.rm-values summary {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--rm-touch);
+  color: var(--rm-color-link);
+  font-size: var(--rm-font-size-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rm-values summary:focus-visible {
+  outline: var(--rm-focus-width) solid var(--rm-color-focus);
+  outline-offset: var(--rm-focus-offset);
+}

@@ -18,21 +18,23 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "./dist/scripts",
-    "rootDir": "./scripts",
+    "rootDir": ".",
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
       "@scripts/*": ["./scripts/*"],
       "@types/*": ["./scripts/types/*"]
     },
-    "lib": ["ES2025"],
+    "lib": ["ES2025", "DOM"],
     "types": ["node"],
     "isolatedModules": true,
     "resolveJsonModule": true,
-    "verbatimModuleSyntax": false
+    "verbatimModuleSyntax": false,
+    "rewriteRelativeImportExtensions": true
   },
   "include": [
-    "scripts/**/*.ts"
+    "scripts/**/*.ts",
+    "supabase/functions/_shared/**/*.ts"
   ],
   "exclude": [
     "node_modules",

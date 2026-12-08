@@ -1,0 +1,71 @@
+name: Nightly saved-search alerts
+
+# Unit U7 (US8.12): emails each active subscriber one digest per saved
+# search with new items. Runs at 05:00 UTC, after the 03:30 data refresh,
+# against the search index that is live on the site, so an item is alerted
+# within 24 hours of being published. Re-running the same day sends nothing
+# (one digest per search and day). Exit status 2 (some emails failed, each
+# logged with the account id and reason) fails the run so it is noticed.
+on:
+  schedule:
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-alerts
+  cancel-in-progress: false
+
+jobs:
+  send-alerts:
+    name: Send saved-search alerts
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            riksdagsmonitor.com:443
+            api.resend.com:443
+            *.supabase.co:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download the published search index
+        env:
+          SITE_ORIGIN: ${{ secrets.SITE_ORIGIN }}
+        run: |
+          mkdir -p data
+          curl --fail --silent --show-error --location --retry 3 \
+            "${SITE_ORIGIN}/data/search-index.json" --output data/search-index.json
+
+      - name: Send alerts
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          SITE_ORIGIN: ${{ secrets.SITE_ORIGIN }}
+        run: npx --no-install tsx scripts/send-alerts.ts --index data/search-index.json

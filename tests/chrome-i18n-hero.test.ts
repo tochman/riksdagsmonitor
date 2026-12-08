@@ -64,29 +64,30 @@ describe('chrome-i18n — hero & header-tagline keys', () => {
   });
 });
 
-describe('chrome.ts — header tagline reflects language', () => {
-  it('renders Swedish tagline for sv chrome', () => {
+describe('chrome.ts — header texts reflect language', () => {
+  it('renders Swedish frame texts and no tagline for sv chrome', () => {
     const chrome = buildChrome({
       lang: 'sv',
       title: 'T',
       description: 'd',
       canonicalPath: 'news/x-sv.html',
     });
-    expect(chrome.headerHtml).toContain('class="rm-logo-tagline"');
-    // Swedish: "Svensk parlamentarisk underrättelse · Öppen källkod · Apache-2.0"
-    expect(chrome.headerHtml).toMatch(/Svensk parlamentarisk underrättelse/);
-    // English string must NOT appear in Swedish chrome.
-    expect(chrome.headerHtml).not.toMatch(/Swedish parliamentary intelligence/);
+    // Direction A drops the tagline ("intelligence" wording, AC7.1.2).
+    expect(chrome.headerHtml).not.toContain('class="rm-logo-tagline"');
+    expect(chrome.headerHtml).not.toMatch(/Svensk parlamentarisk underrättelse/);
+    expect(chrome.headerHtml).toContain('>Hoppa till innehållet</a>');
+    expect(chrome.headerHtml).not.toContain('>Skip to content</a>');
   });
 
-  it('keeps the English tagline for en chrome', () => {
+  it('renders English frame texts for en chrome', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'T',
       description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    expect(chrome.headerHtml).toMatch(/Swedish parliamentary intelligence/);
+    expect(chrome.headerHtml).not.toMatch(/Swedish parliamentary intelligence/);
+    expect(chrome.headerHtml).toContain('>Skip to content</a>');
   });
 });
 
@@ -122,7 +123,9 @@ describe('chrome-i18n — Political Intelligence CTA & ecosystem keys', () => {
     }
   });
 
-  it('renders Political Intelligence CTA in header', () => {
+  // Direction A (U2): the header keeps only News, Dashboards and Learn, and
+  // the footer only About, Open data, Accessibility, Site map and Source code.
+  it('no longer renders the Political Intelligence CTA in the header', () => {
     const en = chromeStrings('en');
     const chrome = buildChrome({
       lang: 'en',
@@ -130,35 +133,22 @@ describe('chrome-i18n — Political Intelligence CTA & ecosystem keys', () => {
       description: 'd',
       canonicalPath: 'index.html',
     });
-    expect(chrome.headerHtml).toContain('rm-header-cta-pi');
-    expect(chrome.headerHtml).toContain(en.politicalIntelligenceLabel);
+    expect(chrome.headerHtml).not.toContain('rm-header-cta-pi');
+    expect(chrome.headerHtml).not.toContain(en.politicalIntelligenceLabel);
   });
 
-  it('renders EU Parliament Monitor link in footer', () => {
-    const en = chromeStrings('en');
+  it('no longer lists the ecosystem links (EU Parliament Monitor, Hack23 blog) in the footer', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'T',
       description: 'd',
       canonicalPath: 'index.html',
     });
-    expect(chrome.footerHtml).toContain('euparliamentmonitor.com');
-    expect(chrome.footerHtml).toContain(en.linkEuParliamentMonitor);
+    expect(chrome.footerHtml).not.toContain('euparliamentmonitor.com');
+    expect(chrome.footerHtml).not.toContain('www.hack23.com/blog.html');
   });
 
-  it('renders Hack23 Blog link in footer', () => {
-    const en = chromeStrings('en');
-    const chrome = buildChrome({
-      lang: 'en',
-      title: 'T',
-      description: 'd',
-      canonicalPath: 'index.html',
-    });
-    expect(chrome.footerHtml).toContain('www.hack23.com/blog.html');
-    expect(chrome.footerHtml).toContain(en.linkHack23Blog);
-  });
-
-  it('renders translated Political Intelligence CTA for Swedish', () => {
+  it('renders no Political Intelligence CTA on Swedish pages either', () => {
     const sv = chromeStrings('sv');
     const chrome = buildChrome({
       lang: 'sv',
@@ -166,7 +156,7 @@ describe('chrome-i18n — Political Intelligence CTA & ecosystem keys', () => {
       description: 'd',
       canonicalPath: 'index_sv.html',
     });
-    expect(chrome.headerHtml).toContain('rm-header-cta-pi');
-    expect(chrome.headerHtml).toContain(sv.politicalIntelligenceLabel);
+    expect(chrome.headerHtml).not.toContain('rm-header-cta-pi');
+    expect(chrome.headerHtml).not.toContain(sv.politicalIntelligenceLabel);
   });
 });

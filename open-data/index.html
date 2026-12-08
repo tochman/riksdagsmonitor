@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+<script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open data — Riksdagsmonitor</title>
+    <meta name="description" content="Every table behind Riksdagsmonitor, as CSV files you can open in any spreadsheet program.">
+    <meta name="keywords" content="Riksdagsmonitor, Swedish Parliament, political intelligence, OSINT, Riksdagen">
+    <meta name="news_keywords" content="Riksdagsmonitor, Swedish Parliament, political intelligence, OSINT, Riksdagen">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="James Pether Sörling, CISSP, CISM">
+    <meta name="publisher" content="Hack23 AB">
+    <meta name="theme-color" content="#0a0e27">
+    <meta name="color-scheme" content="dark light">
+    <meta name="generator" content="riksdagsmonitor:scripts/render-lib">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="Content-Language" content="en">
+
+    <link rel="preconnect" href="https://github.com" crossorigin>
+    <link rel="dns-prefetch" href="https://github.com">
+    <link rel="preconnect" href="https://www.hack23.com" crossorigin>
+
+    <link rel="preload" href="/fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" type="text/css" href="../styles.css">
+
+    <link rel="canonical" href="https://riksdagsmonitor.com/open-data/index.html">
+<link rel="alternate" hreflang="en" href="https://riksdagsmonitor.com/open-data/index.html">
+<link rel="alternate" hreflang="sv" href="https://riksdagsmonitor.com/open-data/index.html?lang=sv">
+<link rel="alternate" hreflang="da" href="https://riksdagsmonitor.com/open-data/index.html?lang=da">
+<link rel="alternate" hreflang="nb" href="https://riksdagsmonitor.com/open-data/index.html?lang=no">
+<link rel="alternate" hreflang="fi" href="https://riksdagsmonitor.com/open-data/index.html?lang=fi">
+<link rel="alternate" hreflang="de" href="https://riksdagsmonitor.com/open-data/index.html?lang=de">
+<link rel="alternate" hreflang="fr" href="https://riksdagsmonitor.com/open-data/index.html?lang=fr">
+<link rel="alternate" hreflang="es" href="https://riksdagsmonitor.com/open-data/index.html?lang=es">
+<link rel="alternate" hreflang="nl" href="https://riksdagsmonitor.com/open-data/index.html?lang=nl">
+<link rel="alternate" hreflang="ar" href="https://riksdagsmonitor.com/open-data/index.html?lang=ar">
+<link rel="alternate" hreflang="he" href="https://riksdagsmonitor.com/open-data/index.html?lang=he">
+<link rel="alternate" hreflang="ja" href="https://riksdagsmonitor.com/open-data/index.html?lang=ja">
+<link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/open-data/index.html?lang=ko">
+<link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/open-data/index.html?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/open-data/index.html">
+
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link rel="alternate" type="application/rss+xml" title="Riksdagsmonitor news (English)" href="/rss.xml">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Riksdagsmonitor">
+    <meta property="og:title" content="Open data — Riksdagsmonitor">
+    <meta property="og:description" content="Every table behind Riksdagsmonitor, as CSV files you can open in any spreadsheet program.">
+    <meta property="og:url" content="https://riksdagsmonitor.com/open-data/index.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="sv_SE">
+    <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Riksdagsmonitor Open data">
+    <meta property="og:updated_time" content="2026-12-08T09:20:32.594Z">
+
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@riksdagsmonitor">
+    <meta name="twitter:creator" content="@hack23ab">
+    <meta name="twitter:title" content="Open data — Riksdagsmonitor">
+    <meta name="twitter:description" content="Every table behind Riksdagsmonitor, as CSV files you can open in any spreadsheet program.">
+    <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
+    <meta name="twitter:image:alt" content="Riksdagsmonitor Open data">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="manifest" href="/site.webmanifest">
+
+
+
+    <!-- Anti-flash theme bootstrap (single source: js/theme-init.js via
+         scripts/shared/theme-init.ts): saved choice, else the computer's setting. -->
+    <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
+    <!-- Translation layer + language picker (src/browser/i18n). -->
+    <script type="module" src="/src/browser/i18n-entry.ts"></script>
+
+</head>
+<body class="rm-article-body">
+    <a class="rm-skip-link" href="#main" data-rm-frame-item="skip" data-i18n="frame.skipLink">Skip to content</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="../index.html" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span><span class="rm-frame-tagline" data-i18n="frame.tagline">Sweden&#039;s parliament, explained. Open source.</span></a>
+        <nav class="rm-frame-menu" aria-label="Main menu" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Members&#039; area">
+            <li><a href="../news/index.html" data-rm-frame-item="news" data-i18n="frame.menu.news">News</a></li>
+            <li><a href="../dashboard/index.html" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Dashboards</a></li>
+            <li><a href="../learn/index.html" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Learn</a></li>
+          </ul>
+        </nav>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">English</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Dark theme</button>
+          <a class="rm-frame-account" href="../subscribe/index.html" data-rm-account-link data-rm-account-label="Your account" data-rm-frame-item="account" data-i18n="frame.subscribe">Subscribe</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="rm-article-main" tabindex="-1">
+    <div class="rm-page rm-open-data">
+      <h1 data-i18n="openData.title">Open data</h1>
+      <p class="rm-lead" data-i18n="openData.lead">Every table behind this site, as CSV files you can open in any spreadsheet program.</p>
+      <nav class="rm-toc" aria-labelledby="rm-toc-title">
+        <h2 id="rm-toc-title" data-i18n="openData.toc">On this page</h2>
+        <ul>
+          <li><a href="#source" data-i18n="openData.sourceTitle">Where the data comes from</a></li>
+          <li><a href="#files" data-i18n="openData.filesTitle">The files</a></li>
+          <li><a href="#use" data-i18n="openData.useTitle">Using the data</a></li>
+        </ul>
+      </nav>
+      <section id="source" aria-labelledby="source-title">
+        <h2 id="source-title" data-i18n="openData.sourceTitle">Where the data comes from</h2>
+        <p><span data-i18n="openData.source">The data comes from the Riksdag's open data, collected into tables by the Citizen Intelligence Agency, an open source project.</span> <a href="https://data.riksdagen.se/" rel="noopener noreferrer" data-i18n="openData.riksdagen">The Riksdag's own open data</a></p>
+        <p><span data-i18n="openData.licence">Every file is published under the Riksdag's open data terms.</span> <a href="https://www.riksdagen.se/sv/dokument-och-lagar/riksdagens-oppna-data/" rel="noopener noreferrer" data-testid="open-data-licence-link" data-i18n="openData.licenceLink">Riksdag open data terms</a></p>
+        <p><span data-i18n="openData.credit">Source:</span> <a href="https://github.com/Hack23/cia" rel="noopener noreferrer" lang="en" data-testid="open-data-source-credit">Citizen Intelligence Agency</a></p>
+      </section>
+      <section id="files" aria-labelledby="files-title">
+        <h2 id="files-title" data-i18n="openData.filesTitle">The files</h2>
+        <table class="rm-table">
+          <caption data-i18n="openData.caption">Every CSV file behind this site, with the day this site was last built.</caption>
+          <thead><tr><th scope="col"><span data-i18n="openData.dataset">Dataset</span></th><th scope="col"><span data-i18n="openData.format">Format</span></th><th scope="col"><span data-i18n="openData.size">Size</span></th><th scope="col"><span data-i18n="openData.lastUpdated">Last updated</span></th><th scope="col"><span class="rm-visually-hidden" data-i18n="openData.download">Download</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Anomaly patterns by party</span> <code class="rm-ltr" dir="ltr">anomaly/distribution_anomaly_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/anomaly/distribution_anomaly_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Anomaly patterns by party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election cycle anomaly patterns (4.1KB)</span> <code class="rm-ltr" dir="ltr">anomaly/view_election_cycle_anomaly_pattern_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">4.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/anomaly/view_election_cycle_anomaly_pattern_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election cycle anomaly patterns (4.1KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal activity anomaly detection (13KB, 42 records)</span> <code class="rm-ltr" dir="ltr">anomaly/view_riksdagen_seasonal_anomaly_detection_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">9.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/anomaly/view_riksdagen_seasonal_anomaly_detection_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal activity anomaly detection (13KB, 42 records)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Detailed voting anomaly detection (197 bytes)</span> <code class="rm-ltr" dir="ltr">anomaly/view_riksdagen_voting_anomaly_detection_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">122.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/anomaly/view_riksdagen_voting_anomaly_detection_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Detailed voting anomaly detection (197 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Coalition collaboration patterns</span> <code class="rm-ltr" dir="ltr">coalition/distribution_coalition_alignment.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/coalition/distribution_coalition_alignment.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Coalition collaboration patterns</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual committee assignments</span> <code class="rm-ltr" dir="ltr">committee/distribution_annual_committee_assignments.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">8.7 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/distribution_annual_committee_assignments.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual committee assignments</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual committee documents</span> <code class="rm-ltr" dir="ltr">committee/distribution_annual_committee_documents.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">13.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/distribution_annual_committee_documents.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual committee documents</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee activity levels</span> <code class="rm-ltr" dir="ltr">committee/distribution_committee_activity.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">691 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/distribution_committee_activity.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee activity levels</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Productivity matrix analysis</span> <code class="rm-ltr" dir="ltr">committee/distribution_committee_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">17 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/distribution_committee_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Productivity matrix analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee productivity metrics</span> <code class="rm-ltr" dir="ltr">committee/distribution_committee_productivity.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/distribution_committee_productivity.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee productivity metrics</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee productivity matrix sample</span> <code class="rm-ltr" dir="ltr">committee/view_committee_productivity_matrix_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">44 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/view_committee_productivity_matrix_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee productivity matrix sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee productivity sample</span> <code class="rm-ltr" dir="ltr">committee/view_committee_productivity_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/view_committee_productivity_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee productivity sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee ballot decision party summary sample</span> <code class="rm-ltr" dir="ltr">committee/view_riksdagen_committee_ballot_decision_party_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">13.3 MB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/view_riksdagen_committee_ballot_decision_party_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee ballot decision party summary sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee decisions sample</span> <code class="rm-ltr" dir="ltr">committee/view_riksdagen_committee_decisions_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">10.8 MB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/committee/view_riksdagen_committee_decisions_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee decisions sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual committee documents</span> <code class="rm-ltr" dir="ltr">distribution_annual_committee_documents.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">13.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_annual_committee_documents.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual committee documents</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Productivity matrix analysis</span> <code class="rm-ltr" dir="ltr">distribution_committee_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">17 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_committee_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Productivity matrix analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Crisis resilience indicators</span> <code class="rm-ltr" dir="ltr">distribution_crisis_resilience.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1009 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_crisis_resilience.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Crisis resilience indicators</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Experience levels per party</span> <code class="rm-ltr" dir="ltr">distribution_experience_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_experience_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Experience levels per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Experience level distribution</span> <code class="rm-ltr" dir="ltr">distribution_experience_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">218 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_experience_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Experience level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Influence level distribution</span> <code class="rm-ltr" dir="ltr">distribution_influence_buckets.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">189 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_influence_buckets.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Influence level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision impact analysis</span> <code class="rm-ltr" dir="ltr">distribution_ministry_decision_impact.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">8.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_ministry_decision_impact.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision impact analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry effectiveness scores</span> <code class="rm-ltr" dir="ltr">distribution_ministry_effectiveness.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_ministry_effectiveness.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry effectiveness scores</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry productivity matrix</span> <code class="rm-ltr" dir="ltr">distribution_ministry_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_ministry_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry productivity matrix</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk level distribution</span> <code class="rm-ltr" dir="ltr">distribution_ministry_risk_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">132 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_ministry_risk_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Quarterly risk trends</span> <code class="rm-ltr" dir="ltr">distribution_ministry_risk_quarterly.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">392 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_ministry_risk_quarterly.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Quarterly risk trends</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Historical effectiveness trends (1990-2026)</span> <code class="rm-ltr" dir="ltr">distribution_party_effectiveness_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_party_effectiveness_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Historical effectiveness trends (1990-2026)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Current party momentum indicators</span> <code class="rm-ltr" dir="ltr">distribution_party_momentum.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">22.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_party_momentum.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Current party momentum indicators</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution person status</span> <code class="rm-ltr" dir="ltr">distribution_person_status.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">7 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_person_status.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution person status</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution politician risk levels</span> <code class="rm-ltr" dir="ltr">distribution_politician_risk_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">82 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_politician_risk_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution politician risk levels</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution risk by party</span> <code class="rm-ltr" dir="ltr">distribution_risk_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">379 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_risk_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution risk by party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution risk evolution temporal</span> <code class="rm-ltr" dir="ltr">distribution_risk_evolution_temporal.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_risk_evolution_temporal.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution risk evolution temporal</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution risk score buckets</span> <code class="rm-ltr" dir="ltr">distribution_risk_score_buckets.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">130 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_risk_score_buckets.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution risk score buckets</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution voting anomaly classification</span> <code class="rm-ltr" dir="ltr">distribution_voting_anomaly_classification.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">226 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution_voting_anomaly_classification.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution voting anomaly classification</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Coalition collaboration patterns</span> <code class="rm-ltr" dir="ltr">distribution/distribution_coalition_alignment.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution/distribution_coalition_alignment.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Coalition collaboration patterns</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision-making trend analysis</span> <code class="rm-ltr" dir="ltr">distribution/distribution_decision_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">10.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution/distribution_decision_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision-making trend analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution risk score buckets</span> <code class="rm-ltr" dir="ltr">distribution/distribution_risk_score_buckets.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">130 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/distribution/distribution_risk_score_buckets.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution risk score buckets</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election cycle comparative analysis sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_election_cycle_comparative_analysis_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_election_cycle_comparative_analysis_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election cycle comparative analysis sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election cycle decision intelligence sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_election_cycle_decision_intelligence_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">65.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_election_cycle_decision_intelligence_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election cycle decision intelligence sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election cycle predictive intelligence sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_election_cycle_predictive_intelligence_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_election_cycle_predictive_intelligence_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election cycle predictive intelligence sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election cycle temporal trends sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_election_cycle_temporal_trends_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">9.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_election_cycle_temporal_trends_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election cycle temporal trends sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election proximity trends sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_riksdagen_election_proximity_trends_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_riksdagen_election_proximity_trends_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election proximity trends sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Pre election quarterly activity sample</span> <code class="rm-ltr" dir="ltr">election-cycle/view_riksdagen_pre_election_quarterly_activity_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election-cycle/view_riksdagen_pre_election_quarterly_activity_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Pre election quarterly activity sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Coalition scenarios</span> <code class="rm-ltr" dir="ltr">election/coalition_scenarios.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">251 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election/coalition_scenarios.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Coalition scenarios</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election region distribution</span> <code class="rm-ltr" dir="ltr">election/distribution_election_regions.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election/distribution_election_regions.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election region distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election forecast</span> <code class="rm-ltr" dir="ltr">election/election_forecast.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">360 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/election/election_forecast.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election forecast</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Extraction summary report</span> <code class="rm-ltr" dir="ltr">extraction_summary_report.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">15.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/extraction_summary_report.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Extraction summary report</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual ministry assignments</span> <code class="rm-ltr" dir="ltr">ministry/distribution_annual_ministry_assignments.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_annual_ministry_assignments.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual ministry assignments</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision impact analysis</span> <code class="rm-ltr" dir="ltr">ministry/distribution_ministry_decision_impact.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">8.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_ministry_decision_impact.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision impact analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry effectiveness scores</span> <code class="rm-ltr" dir="ltr">ministry/distribution_ministry_effectiveness.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_ministry_effectiveness.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry effectiveness scores</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry productivity matrix</span> <code class="rm-ltr" dir="ltr">ministry/distribution_ministry_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_ministry_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry productivity matrix</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk level distribution</span> <code class="rm-ltr" dir="ltr">ministry/distribution_ministry_risk_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">132 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_ministry_risk_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Quarterly risk trends</span> <code class="rm-ltr" dir="ltr">ministry/distribution_ministry_risk_quarterly.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">392 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/distribution_ministry_risk_quarterly.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Quarterly risk trends</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry decision impact percentiles (667 bytes)</span> <code class="rm-ltr" dir="ltr">ministry/percentile_ministry_decision_impact.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">667 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/percentile_ministry_decision_impact.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry decision impact percentiles (667 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry effectiveness percentiles (87 bytes)</span> <code class="rm-ltr" dir="ltr">ministry/percentile_ministry_effectiveness_trend.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">87 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/percentile_ministry_effectiveness_trend.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry effectiveness percentiles (87 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry productivity matrix percentiles (799 bytes)</span> <code class="rm-ltr" dir="ltr">ministry/percentile_ministry_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">791 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/percentile_ministry_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry productivity matrix percentiles (799 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk percentiles (599 bytes)</span> <code class="rm-ltr" dir="ltr">ministry/percentile_ministry_risk_evolution.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">654 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/percentile_ministry_risk_evolution.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk percentiles (599 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician influence percentiles (228 bytes)</span> <code class="rm-ltr" dir="ltr">ministry/percentile_politician_influence_metrics.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">216 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/percentile_politician_influence_metrics.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician influence percentiles (228 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry decision impact sample</span> <code class="rm-ltr" dir="ltr">ministry/view_ministry_decision_impact_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">146.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/view_ministry_decision_impact_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry decision impact sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry effectiveness trends sample</span> <code class="rm-ltr" dir="ltr">ministry/view_ministry_effectiveness_trends_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/view_ministry_effectiveness_trends_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry effectiveness trends sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry productivity matrix sample</span> <code class="rm-ltr" dir="ltr">ministry/view_ministry_productivity_matrix_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/view_ministry_productivity_matrix_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry productivity matrix sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk evolution over time (1.8KB)</span> <code class="rm-ltr" dir="ltr">ministry/view_ministry_risk_evolution_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/ministry/view_ministry_risk_evolution_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk evolution over time (1.8KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Behavioral analysis per party</span> <code class="rm-ltr" dir="ltr">parties/distribution_behavioral_patterns_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">772 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/parties/distribution_behavioral_patterns_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Behavioral analysis per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision-making patterns per party</span> <code class="rm-ltr" dir="ltr">parties/distribution_decision_patterns_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/parties/distribution_decision_patterns_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision-making patterns per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual party membership counts</span> <code class="rm-ltr" dir="ltr">party/distribution_annual_party_members.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_annual_party_members.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual party membership counts</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual voting records by party (2002-2026)</span> <code class="rm-ltr" dir="ltr">party/distribution_annual_party_votes.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_annual_party_votes.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual voting records by party (2002-2026)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Behavioral analysis per party</span> <code class="rm-ltr" dir="ltr">party/distribution_behavioral_patterns_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">772 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_behavioral_patterns_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Behavioral analysis per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Coalition collaboration patterns</span> <code class="rm-ltr" dir="ltr">party/distribution_coalition_alignment.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_coalition_alignment.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Coalition collaboration patterns</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision-making patterns per party</span> <code class="rm-ltr" dir="ltr">party/distribution_decision_patterns_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_decision_patterns_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision-making patterns per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Experience levels per party</span> <code class="rm-ltr" dir="ltr">party/distribution_experience_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_experience_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Experience levels per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Gender distribution per party</span> <code class="rm-ltr" dir="ltr">party/distribution_gender_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">404 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_gender_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Gender distribution per party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Historical effectiveness trends (1990-2026)</span> <code class="rm-ltr" dir="ltr">party/distribution_party_effectiveness_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_party_effectiveness_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Historical effectiveness trends (1990-2026)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Current party momentum indicators</span> <code class="rm-ltr" dir="ltr">party/distribution_party_momentum.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">22.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_party_momentum.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Current party momentum indicators</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Overall party performance metrics</span> <code class="rm-ltr" dir="ltr">party/distribution_party_performance.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">2.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/distribution_party_performance.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Overall party performance metrics</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party effectiveness trends sample</span> <code class="rm-ltr" dir="ltr">party/view_party_effectiveness_trends_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/view_party_effectiveness_trends_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party effectiveness trends sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party performance metrics sample</span> <code class="rm-ltr" dir="ltr">party/view_party_performance_metrics_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">7.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/view_party_performance_metrics_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party performance metrics sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party longitudinal performance sample</span> <code class="rm-ltr" dir="ltr">party/view_riksdagen_party_longitudinal_performance_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">106.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/party/view_riksdagen_party_longitudinal_performance_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party longitudinal performance sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Risk score percentile evolution (520 bytes)</span> <code class="rm-ltr" dir="ltr">percentile_risk_score_evolution.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">618 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile_risk_score_evolution.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Risk score percentile evolution (520 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal activity percentiles (3.1KB)</span> <code class="rm-ltr" dir="ltr">percentile_seasonal_activity_patterns.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile_seasonal_activity_patterns.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal activity percentiles (3.1KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Voting anomaly percentiles (278 bytes)</span> <code class="rm-ltr" dir="ltr">percentile_voting_anomaly_detection.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">393 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile_voting_anomaly_detection.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Voting anomaly percentiles (278 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee productivity matrix percentiles (1.3KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_committee_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_committee_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee productivity matrix percentiles (1.3KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee productivity percentiles (1.2KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_committee_productivity.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_committee_productivity.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee productivity percentiles (1.2KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Crisis resilience percentiles (519 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_crisis_resilience_indicators.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">679 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_crisis_resilience_indicators.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Crisis resilience percentiles (519 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Election proximity trend percentiles (2.8KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_election_proximity_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">2.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_election_proximity_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Election proximity trend percentiles (2.8KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry decision impact percentiles (667 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_ministry_decision_impact.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">667 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_ministry_decision_impact.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry decision impact percentiles (667 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry effectiveness percentiles (87 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_ministry_effectiveness_trend.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">87 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_ministry_effectiveness_trend.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry effectiveness percentiles (87 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry productivity matrix percentiles (799 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_ministry_productivity_matrix.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">791 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_ministry_productivity_matrix.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry productivity matrix percentiles (799 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk percentiles (599 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_ministry_risk_evolution.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">654 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_ministry_risk_evolution.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk percentiles (599 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party effectiveness percentiles (87 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_party_effectiveness_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">87 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_party_effectiveness_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party effectiveness percentiles (87 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party momentum percentiles (559 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_party_momentum_analysis.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">820 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_party_momentum_analysis.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party momentum percentiles (559 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party performance percentiles (1.1KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_party_performance_metrics.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_party_performance_metrics.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party performance percentiles (1.1KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician behavioral percentiles (1.2KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_behavioral_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_behavioral_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician behavioral percentiles (1.2KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician career trajectory percentiles (87 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_career_trajectory.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">944 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_career_trajectory.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician career trajectory percentiles (87 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician decision pattern percentiles (564 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_decision_pattern.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">564 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_decision_pattern.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician decision pattern percentiles (564 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician experience percentiles (726 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_experience_summary.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">718 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_experience_summary.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician experience percentiles (726 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician influence percentiles (228 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_influence_metrics.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">216 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_influence_metrics.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician influence percentiles (228 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician longevity percentiles (980 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_longevity_analysis.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">984 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_longevity_analysis.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician longevity percentiles (980 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician risk percentiles (660 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_risk_summary.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">716 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_risk_summary.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician risk percentiles (660 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician role evolution percentiles (792 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_politician_role_evolution.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">792 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_politician_role_evolution.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician role evolution percentiles (792 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Risk score percentile evolution (520 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_risk_score_evolution.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">618 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_risk_score_evolution.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Risk score percentile evolution (520 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal activity percentiles (3.1KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_seasonal_activity_patterns.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">3.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_seasonal_activity_patterns.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal activity percentiles (3.1KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal anomaly percentiles (1.9KB)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_seasonal_anomaly_detection.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">2.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_seasonal_anomaly_detection.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal anomaly percentiles (1.9KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Voting anomaly percentiles (278 bytes)</span> <code class="rm-ltr" dir="ltr">percentile/percentile_voting_anomaly_detection.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">393 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/percentile/percentile_voting_anomaly_detection.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Voting anomaly percentiles (278 bytes)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Role distribution patterns</span> <code class="rm-ltr" dir="ltr">politician/distribution_assignment_roles.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">609 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/distribution_assignment_roles.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Role distribution patterns</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Experience level distribution</span> <code class="rm-ltr" dir="ltr">politician/distribution_experience_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">218 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/distribution_experience_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Experience level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Influence level distribution</span> <code class="rm-ltr" dir="ltr">politician/distribution_influence_buckets.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">189 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/distribution_influence_buckets.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Influence level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution person status</span> <code class="rm-ltr" dir="ltr">politician/distribution_person_status.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">7 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/distribution_person_status.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution person status</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician behavioral trends sample</span> <code class="rm-ltr" dir="ltr">politician/view_politician_behavioral_trends_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/view_politician_behavioral_trends_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician behavioral trends sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Complete politician risk assessment (69KB, 403 politicians)</span> <code class="rm-ltr" dir="ltr">politician/view_politician_risk_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">67.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/view_politician_risk_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Complete politician risk assessment (69KB, 403 politicians)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician influence metrics sample</span> <code class="rm-ltr" dir="ltr">politician/view_riksdagen_politician_influence_metrics_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">47.7 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician influence metrics sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Pre election quarterly activity sample</span> <code class="rm-ltr" dir="ltr">pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Pre election quarterly activity sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Q4 election year comparison sample</span> <code class="rm-ltr" dir="ltr">pre-election/view_riksdagen_q4_election_year_comparison_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">8.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/pre-election/view_riksdagen_q4_election_year_comparison_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Q4 election year comparison sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Crisis resilience indicators</span> <code class="rm-ltr" dir="ltr">risk/distribution_crisis_resilience.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1009 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/distribution_crisis_resilience.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Crisis resilience indicators</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk level distribution</span> <code class="rm-ltr" dir="ltr">risk/distribution_ministry_risk_levels.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">132 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/distribution_ministry_risk_levels.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk level distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Quarterly risk trends</span> <code class="rm-ltr" dir="ltr">risk/distribution_ministry_risk_quarterly.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">392 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/distribution_ministry_risk_quarterly.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Quarterly risk trends</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Ministry risk evolution over time (1.8KB)</span> <code class="rm-ltr" dir="ltr">risk/view_ministry_risk_evolution_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/view_ministry_risk_evolution_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Ministry risk evolution over time (1.8KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Complete politician risk assessment (69KB, 403 politicians)</span> <code class="rm-ltr" dir="ltr">risk/view_politician_risk_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">67.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/view_politician_risk_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Complete politician risk assessment (69KB, 403 politicians)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Risk score temporal evolution (5.5KB)</span> <code class="rm-ltr" dir="ltr">risk/view_risk_score_evolution_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/risk/view_risk_score_evolution_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Risk score temporal evolution (5.5KB)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal activity patterns sample</span> <code class="rm-ltr" dir="ltr">seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">41.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal activity patterns sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal activity anomaly detection (13KB, 42 records)</span> <code class="rm-ltr" dir="ltr">seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">9.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal activity anomaly detection (13KB, 42 records)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Seasonal quarterly activity sample</span> <code class="rm-ltr" dir="ltr">seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">24.7 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Seasonal quarterly activity sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Attendance-members</span> <code class="rm-ltr" dir="ltr">summaries/attendance-members.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">13.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/summaries/attendance-members.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Attendance-members</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Attendance</span> <code class="rm-ltr" dir="ltr">summaries/attendance.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/summaries/attendance.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Attendance</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Close-votes</span> <code class="rm-ltr" dir="ltr">summaries/close-votes.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">37.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/summaries/close-votes.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Close-votes</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee-workload</span> <code class="rm-ltr" dir="ltr">summaries/committee-workload.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/summaries/committee-workload.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee-workload</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Government-alignment</span> <code class="rm-ltr" dir="ltr">summaries/government-alignment.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">6.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/summaries/government-alignment.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Government-alignment</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee ballot decision party summary</span> <code class="rm-ltr" dir="ltr">view_riksdagen_committee_ballot_decision_party_summary.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">13.3 MB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee ballot decision party summary</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Committee decisions</span> <code class="rm-ltr" dir="ltr">view_riksdagen_committee_decisions.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">10.8 MB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_committee_decisions.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Committee decisions</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Goverment role member sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_goverment_role_member_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">69.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_goverment_role_member_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Goverment role member sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party document summary sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_party_document_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.5 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_party_document_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party document summary sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party role member sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_party_role_member_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">42.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_party_role_member_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party role member sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Party summary sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_party_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">4 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_party_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Party summary sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician experience summary sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_politician_experience_summary_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.7 MB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_politician_experience_summary_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician experience summary sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Politician sample</span> <code class="rm-ltr" dir="ltr">view_riksdagen_politician_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">541 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/view_riksdagen_politician_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Politician sample</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual ballot counts</span> <code class="rm-ltr" dir="ltr">voting/distribution_annual_ballots.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">593 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_annual_ballots.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual ballot counts</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual document status trends</span> <code class="rm-ltr" dir="ltr">voting/distribution_annual_document_status.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">4.3 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_annual_document_status.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual document status trends</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual document type trends</span> <code class="rm-ltr" dir="ltr">voting/distribution_annual_document_types.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.1 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_annual_document_types.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual document type trends</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Annual voting records by party (2002-2026)</span> <code class="rm-ltr" dir="ltr">voting/distribution_annual_party_votes.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">5.6 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_annual_party_votes.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Annual voting records by party (2002-2026)</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Anomaly patterns by party</span> <code class="rm-ltr" dir="ltr">voting/distribution_anomaly_by_party.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.2 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_anomaly_by_party.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Anomaly patterns by party</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Decision-making trend analysis</span> <code class="rm-ltr" dir="ltr">voting/distribution_decision_trends.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">10.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_decision_trends.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Decision-making trend analysis</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Document status distribution</span> <code class="rm-ltr" dir="ltr">voting/distribution_document_status.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">1.9 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_document_status.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Document status distribution</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution of document types</span> <code class="rm-ltr" dir="ltr">voting/distribution_document_types.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">97 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_document_types.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution of document types</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Distribution voting anomaly classification</span> <code class="rm-ltr" dir="ltr">voting/distribution_voting_anomaly_classification.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">226 B</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/distribution_voting_anomaly_classification.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Distribution voting anomaly classification</span></a></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="rm-open-data-name" lang="en">Detailed voting anomaly detection (197 bytes)</span> <code class="rm-ltr" dir="ltr">voting/view_riksdagen_voting_anomaly_detection_sample.csv</code></th>
+              <td data-label="Format" data-i18n-attr="data-label:openData.format">CSV</td>
+              <td data-label="Size" data-i18n-attr="data-label:openData.size"><span class="rm-ltr" dir="ltr">122.8 kB</span></td>
+              <td data-label="Last updated" data-i18n-attr="data-label:openData.lastUpdated"><time class="rm-ltr" dir="ltr" datetime="2026-12-08">2026-12-08</time></td>
+              <td data-label="Download" data-i18n-attr="data-label:openData.download"><a href="../cia-data/voting/view_riksdagen_voting_anomaly_detection_sample.csv" download data-testid="open-data-download"><span data-i18n="openData.download">Download</span><span class="rm-visually-hidden" lang="en"> Detailed voting anomaly detection (197 bytes)</span></a></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="use" aria-labelledby="use-title">
+        <h2 id="use-title" data-i18n="openData.useTitle">Using the data</h2>
+        <p data-i18n="openData.use">Each dashboard also has a Download CSV link for the exact table it shows. If you publish something built on these files, please name the Riksdag and the Citizen Intelligence Agency as the source.</p>
+      </section>
+    </div>
+    </main>
+    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Site information" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">About</a></li>
+            <li><a href="../open-data/index.html" data-i18n="frame.footer.openData">Open data</a></li>
+            <li><a href="../privacy.html" data-i18n="frame.footer.privacy">Privacy</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Accessibility</a></li>
+            <li><a href="../sitemap.html" data-i18n="frame.footer.sitemap">Site map</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Source code</a></li>
+          </ul>
+        </nav>
+        <nav class="rm-frame-languages" aria-label="Languages" data-i18n-attr="aria-label:frame.footer.languages">
+          <ul class="rm-frame-languages-list" role="list">
+            <li><a href="../open-data/index.html" lang="en" hreflang="en" aria-current="true" data-rm-frame-language="en">English</a></li>
+            <li><a href="../open-data/index.html?lang=sv" lang="sv" hreflang="sv" data-rm-frame-language="sv">Svenska</a></li>
+            <li><a href="../open-data/index.html?lang=da" lang="da" hreflang="da" data-rm-frame-language="da">Dansk</a></li>
+            <li><a href="../open-data/index.html?lang=no" lang="nb" hreflang="nb" data-rm-frame-language="no">Norsk</a></li>
+            <li><a href="../open-data/index.html?lang=fi" lang="fi" hreflang="fi" data-rm-frame-language="fi">Suomi</a></li>
+            <li><a href="../open-data/index.html?lang=de" lang="de" hreflang="de" data-rm-frame-language="de">Deutsch</a></li>
+            <li><a href="../open-data/index.html?lang=fr" lang="fr" hreflang="fr" data-rm-frame-language="fr">Français</a></li>
+            <li><a href="../open-data/index.html?lang=es" lang="es" hreflang="es" data-rm-frame-language="es">Español</a></li>
+            <li><a href="../open-data/index.html?lang=nl" lang="nl" hreflang="nl" data-rm-frame-language="nl">Nederlands</a></li>
+            <li><a href="../open-data/index.html?lang=ar" lang="ar" hreflang="ar" dir="rtl" data-rm-frame-language="ar">العربية</a></li>
+            <li><a href="../open-data/index.html?lang=he" lang="he" hreflang="he" dir="rtl" data-rm-frame-language="he">עברית</a></li>
+            <li><a href="../open-data/index.html?lang=ja" lang="ja" hreflang="ja" data-rm-frame-language="ja">日本語</a></li>
+            <li><a href="../open-data/index.html?lang=ko" lang="ko" hreflang="ko" data-rm-frame-language="ko">한국어</a></li>
+            <li><a href="../open-data/index.html?lang=zh" lang="zh" hreflang="zh" data-rm-frame-language="zh">中文</a></li>
+          </ul>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</p>
+      </div>
+    </footer>
+    <!-- Mermaid + back-to-top bootstrap.
+         The src strings below are imperatively assembled at runtime so that
+         Vite's HTML/script-tag transformer does NOT try to bundle, hash and
+         re-emit the underlying modules under `/assets/…`. The unhashed
+         runtime files live under `/js/lib/` and `/js/` and are deployed
+         verbatim to S3 by `.github/workflows/deploy-s3.yml`. -->
+    <script>
+      (function () {
+        function inject(src, isModule) {
+          var s = document.createElement('script');
+          if (isModule) s.type = 'module';
+          else s.defer = true;
+          s.src = src;
+          document.head.appendChild(s);
+        }
+        if (document.querySelector('pre.mermaid')) inject('/js/lib/mermaid-init.mjs', true);
+        inject('/js/back-to-top.js', true);
+      })();
+    </script>
+  </body>
+</html>

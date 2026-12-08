@@ -177,9 +177,13 @@ describe('Sitemap HTML Generation', () => {
       expect(html).toContain('hreflang="sv"');
       expect(html).toContain('hreflang="x-default"');
       // Only the EN + SV static copies exist, so only they are alternates.
+      // The frame footer's language row (U2) links every interface language
+      // with its own hreflang, so look only at the <link rel="alternate"> tags.
       expect(html).toContain('hreflang="sv" href="https://riksdagsmonitor.com/sitemap_sv.html"');
-      expect(html).not.toContain('hreflang="nb"');
-      expect(html).not.toContain('hreflang="de"');
+      const alternates = (html.match(/<link rel="alternate"[^>]*>/g) ?? []).join('\n');
+      expect(alternates).toContain('hreflang="sv"');
+      expect(alternates).not.toContain('hreflang="nb"');
+      expect(alternates).not.toContain('hreflang="de"');
     });
 
     it('should include article links for the target language', () => {
@@ -216,7 +220,7 @@ describe('Sitemap HTML Generation', () => {
     it('should include skip link for accessibility', () => {
       const articlesByLang = module.getArticlesByLanguage();
       const html = module.generateSitemapHtml('en', articlesByLang);
-      expect(html).toContain('skip-link');
+      expect(html).toContain('rm-skip-link');
       // Unified chrome (render-lib/chrome.ts) targets `#main` (not the
       // legacy `#main-content`). Both ID and the skip-link href use it.
       expect(html).toContain('href="#main"');
@@ -262,14 +266,13 @@ describe('Sitemap HTML Generation', () => {
       expect(svHtml).toContain('href="sitemap_sv.html"');
     });
 
-    it('should include the unified `rm-site-header` brand row', () => {
+    it('should include the Direction A frame name row', () => {
       const articlesByLang = module.getArticlesByLanguage();
       const html = module.generateSitemapHtml('en', articlesByLang);
-      // The legacy hero-image logo is replaced by the canonical
-      // `rm-logo` brand row provided by `buildChrome` (article parity).
-      expect(html).toContain('class="rm-site-header"');
-      expect(html).toContain('class="rm-logo"');
-      expect(html).toContain('class="rm-logo-brand"');
+      // The name is plain text in the frame header (no logo image).
+      expect(html).toContain('data-rm-frame="header"');
+      expect(html).toContain('class="rm-frame-name"');
+      expect(html).toContain('<span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span>');
     });
   });
 
@@ -280,22 +283,19 @@ describe('Sitemap HTML Generation', () => {
       html = module.generateSitemapHtml('en', articlesByLang);
     });
 
-    it('emits the canonical `rm-site-header` (with theme toggle and language picker slot)', () => {
-      expect(html).toContain('class="rm-site-header"');
+    it('emits the Direction A frame header (with theme switch and language picker slot)', () => {
+      expect(html).toContain('data-rm-frame="header"');
       expect(html).toContain('id="theme-toggle"');
-      expect(html).toContain('class="rm-theme-toggle"');
-      expect(html).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
+      expect(html).toContain('data-rm-theme-switch');
+      expect(html).toContain('<span class="rm-lang-picker-slot" data-rm-language-slot>');
       expect(html).not.toContain('class="rm-lang-switcher"');
       expect(html).toContain('<script type="module" src="/src/browser/i18n-entry.ts">');
     });
 
-    it('emits the canonical 3-column `rm-site-footer` and footer language row', () => {
-      expect(html).toContain('class="rm-site-footer"');
-      expect(html).toContain('class="rm-footer-col rm-footer-brand"');
-      expect(html).toContain('class="rm-footer-col rm-footer-navigate"');
-      expect(html).toContain('class="rm-footer-col rm-footer-trust"');
-      expect(html).toContain('class="rm-footer-langs"');
-      expect(html).toContain('class="rm-footer-updated"');
+    it('emits the Direction A frame footer', () => {
+      expect(html).toContain('data-rm-frame="footer"');
+      expect(html).toContain('>Site map</a>');
+      expect(html).not.toContain('class="rm-footer-langs"');
     });
 
     it('emits the anti-flash inline theme bootstrap in <head>', () => {
@@ -311,14 +311,14 @@ describe('Sitemap HTML Generation', () => {
     it('emits a localised footer (Swedish)', () => {
       const articlesByLang = module.getArticlesByLanguage();
       const svHtml = module.generateSitemapHtml('sv', articlesByLang);
-      expect(svHtml).toContain('class="rm-footer-col rm-footer-brand"');
-      // Swedish lang attr appears in the footer row
+      expect(svHtml).toContain('data-rm-frame="footer"');
+      expect(svHtml).toContain('>Webbplatskarta</a>');
       expect(svHtml).toContain('lang="sv"');
     });
 
-    it('uses the sitemap-specific lang switcher fallback (`sitemap_sv.html`, not `index_sv.html`)', () => {
-      // Header dropdown should link to sibling sitemaps.
-      expect(html).toContain('href="sitemap_sv.html"');
+    it('announces the Swedish sitemap (`sitemap_sv.html`, not `index_sv.html`) as an alternate', () => {
+      expect(html).toContain('sitemap_sv.html"');
+      expect(html).not.toContain('index_sv.html"');
     });
 
     it('uses og:type="website" (suppresses article:* meta)', () => {

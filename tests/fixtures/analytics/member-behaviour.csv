@@ -1,0 +1,5 @@
+person_id,period_start,period_end,first_name,last_name,party,total_ballots,total_votes,avg_absence_rate,avg_yes_rate
+0100000000001,2026-05-01 00:00:00+02,2026-05-31,Anna,Andersson,S,90,30000,4.5,70.1
+0100000000001,2026-06-01 00:00:00+02,2026-06-30,Anna,Andersson,S,93,32000,10.25,71.0
+0100000000002,2026-06-01 00:00:00+02,2026-06-30,Bo,Ågren,M,0,0,0,0
+0100000000003,garbage,2026-06-30,Örjan,Lindqvist,SD,50,1000,3,60

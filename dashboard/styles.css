@@ -1,854 +1,405 @@
 /* ================================================
-   DASHBOARD-SPECIFIC STYLES
+   Dashboard hub: the "More charts" section (#dashboard-content)
+   Direction A (US-0405 U5). Layout only: type, colours, tables, cards and
+   the page edges come from the foundation in styles.css. Tokens only, no
+   gradient, shadow or hover lift, square corners, logical properties so
+   right to left mirrors.
    ================================================ */
 
-/* Dashboard Container */
 .cia-dashboard {
-  max-width: 100%;
-  margin: 0 auto;
-  padding: var(--spacing-md);
+  min-inline-size: 0;
 }
 
-/* Loading & Error States */
-.loading-state,
+/* Loading and error lines */
 .error-state {
-  text-align: center;
-  padding: var(--spacing-3xl);
-  min-height: 400px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  min-block-size: 12rem;
+  padding: var(--rm-space-6);
+  text-align: center;
+  color: var(--rm-color-error);
+}
+
+.error-state .btn {
+  margin-block-start: var(--rm-space-4);
 }
 
 .loading-spinner {
-  width: 60px;
-  height: 60px;
-  border: 4px solid var(--border-color);
-  border-top-color: var(--primary-color);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+  padding: var(--rm-space-4);
+  color: var(--rm-color-secondary);
 }
 
 .hidden {
   display: none !important;
 }
 
-.error-state {
-  color: var(--danger-color);
-}
-
-.error-state .btn {
-  margin-top: var(--spacing-lg);
-}
-
-/* Data Attribution */
 .data-attribution {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  margin-top: var(--spacing-sm);
+  margin-block-start: var(--rm-space-2);
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
 }
 
 .data-attribution a {
-  color: var(--link-color);
+  color: var(--rm-color-link);
   font-weight: 600;
 }
 
-/* Section Styling */
+/* Sections: separated by a fine rule, on the page ground */
 .chart-section,
 .election-section,
 .rankings-section,
 .heatmap-section,
-.network-section {
-  margin: var(--spacing-xl) 0;
-  padding: var(--spacing-xl);
-  background: var(--card-bg);
-  border-radius: var(--border-radius-lg);
-  box-shadow: 0 2px 8px var(--card-shadow);
+.network-section,
+.metrics-grid {
+  margin-block: var(--rm-space-6);
+  padding-block-start: var(--rm-space-5);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
 .section-heading {
-  font-size: var(--h2-size);
-  color: var(--primary-color);
-  margin-bottom: var(--spacing-md);
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: var(--spacing-sm);
+  margin-block-end: var(--rm-space-3);
 }
 
 .section-description {
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-md);
-  font-size: var(--font-size-base);
+  margin-block-end: var(--rm-space-4);
+  color: var(--rm-color-secondary);
 }
 
-/* Metrics Grid */
-.metrics-grid {
-  margin: var(--spacing-lg) 0;
-  padding: var(--spacing-xl);
-  background: var(--card-bg);
-  border-radius: var(--border-radius-lg);
-  box-shadow: 0 2px 8px var(--card-shadow);
-}
-
+/* Key figures */
 .metrics-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: var(--rm-space-4);
+  margin-block-end: var(--rm-space-5);
 }
 
 .metric-card {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-  color: white;
-  padding: var(--spacing-xl);
-  border-radius: var(--border-radius);
-  text-align: center;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.metric-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  text-align: start;
+  border-block-start: var(--rm-current-width) solid var(--rm-color-accent);
 }
 
 .metric-icon {
-  font-size: 2.5rem;
-  margin-bottom: var(--spacing-sm);
+  margin-block-end: var(--rm-space-2);
 }
 
 .metric-value {
-  font-size: var(--font-size-4xl);
+  margin-block: var(--rm-space-2);
+  font-size: var(--rm-font-size-2xl);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  font-family: var(--font-mono);
-  line-height: 1.2;
-  margin: var(--spacing-sm) 0;
 }
 
 .metric-label {
-  font-size: var(--font-size-sm);
-  opacity: 0.9;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+  font-size: var(--rm-font-size-sm);
   font-weight: 600;
+  color: var(--rm-color-label);
 }
 
-/* Risk Alerts */
+/* Risk alerts */
 .risk-alerts {
-  padding: var(--spacing-lg);
-  background: var(--bg-color);
-  border-radius: var(--border-radius);
-  border-left: 4px solid var(--warning-color);
+  padding: var(--rm-space-4);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
+  background: var(--rm-color-band);
 }
 
 .risk-alerts h3 {
-  font-size: var(--h4-size);
-  color: var(--header-color);
-  margin-bottom: var(--spacing-md);
+  margin-block-end: var(--rm-space-3);
 }
 
 .alert-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-md);
+  gap: var(--rm-space-3);
 }
 
 .alert-badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--spacing-sm) var(--spacing-md);
-  border-radius: var(--border-radius-sm);
+  gap: var(--rm-space-1);
+  padding: var(--rm-space-1) var(--rm-space-3);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  font-size: var(--rm-font-size-sm);
   font-weight: 600;
-  font-size: var(--font-size-sm);
-  color: white;
+  color: var(--rm-color-ink);
 }
 
 .alert-badge.critical {
-  background-color: var(--danger-color);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-error);
 }
 
 .alert-badge.major {
-  background-color: var(--warning-color);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
 }
 
 .alert-badge.minor {
-  background-color: var(--info-color);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-info-rule);
 }
 
 .badge-count {
-  font-size: var(--font-size-xl);
+  font-size: var(--rm-font-size-lg);
   font-weight: 700;
-  margin-right: var(--spacing-xs);
 }
 
-/* Chart Containers */
+/* Chart boxes: Chart.js sizes its drawing to the box, so it needs a height */
 .chart-container {
   position: relative;
-  height: 400px;
-  margin: var(--spacing-xl) 0;
-  padding: var(--spacing-lg);
-  background: var(--bg-color);
-  border-radius: var(--border-radius);
+  block-size: 400px;
+  margin-block: var(--rm-space-5);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 599.98px) {
   .chart-container {
-    height: 300px;
+    block-size: 300px;
   }
 }
 
-/* Predictions Grid */
+/* Election predictions */
 .predictions-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--spacing-lg);
-  margin: var(--spacing-xl) 0;
+  margin-block: var(--rm-space-5);
 }
 
-/* Seats Label */
 .seats-label {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-}
-
-.prediction-card {
-  background: var(--card-bg);
-  border: 2px solid var(--card-border);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-lg);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.prediction-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px var(--card-shadow);
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-secondary);
 }
 
 .prediction-card.gain {
-  border-left: 4px solid var(--success-color);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-accent);
 }
 
 .prediction-card.loss {
-  border-left: 4px solid var(--danger-color);
+  border-inline-start: var(--rm-current-width) solid var(--rm-color-error);
 }
 
 .prediction-party {
-  font-size: var(--h4-size);
+  margin-block-end: var(--rm-space-2);
+  font-size: var(--rm-font-size-lg);
   font-weight: 700;
-  color: var(--primary-color);
-  margin-bottom: var(--spacing-sm);
 }
 
 .prediction-seats {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: var(--spacing-md) 0;
+  margin-block: var(--rm-space-3);
 }
 
 .seats-current,
 .seats-predicted {
-  font-size: var(--font-size-2xl);
+  font-size: var(--rm-font-size-xl);
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
 
 .seats-arrow {
-  font-size: var(--font-size-xl);
-  color: var(--text-secondary);
+  color: var(--rm-color-secondary);
 }
 
 .seats-change {
-  font-size: var(--font-size-lg);
   font-weight: 600;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--border-radius-sm);
 }
 
 .seats-change.positive {
-  color: var(--success-color);
-  background: rgba(0, 136, 56, 0.1);
+  color: var(--rm-color-ink);
 }
 
 .seats-change.negative {
-  color: var(--danger-color);
-  background: rgba(220, 53, 69, 0.1);
+  color: var(--rm-color-error);
 }
 
 .confidence-interval {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  margin-top: var(--spacing-sm);
+  margin-block-start: var(--rm-space-2);
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
 }
 
-/* Coalition Scenarios */
+/* Coalition scenarios */
 .scenarios-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-xl);
+  margin-block-start: var(--rm-space-5);
 }
 
 .scenario-card {
-  background: var(--card-bg);
-  border: 2px solid var(--card-border);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-lg);
-  position: relative;
+  display: grid;
+  gap: var(--rm-space-2);
 }
 
 .scenario-probability {
-  position: absolute;
-  top: var(--spacing-md);
-  right: var(--spacing-md);
-  font-size: var(--font-size-2xl);
+  font-size: var(--rm-font-size-xl);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  color: var(--primary-color);
 }
 
 .scenario-name {
-  font-size: var(--h4-size);
+  font-size: var(--rm-font-size-lg);
   font-weight: 600;
-  margin-bottom: var(--spacing-md);
-  padding-right: 60px;
 }
 
 .scenario-composition {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-xs);
-  margin: var(--spacing-md) 0;
+  gap: var(--rm-space-1);
 }
 
 .party-badge {
   display: inline-block;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  background: var(--primary-color);
-  color: white;
-  border-radius: var(--border-radius-sm);
-  font-size: var(--font-size-sm);
+  padding: var(--rm-space-1) var(--rm-space-2);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  font-size: var(--rm-font-size-sm);
   font-weight: 600;
-}
-
-.scenario-seats {
-  font-size: var(--font-size-lg);
-  margin: var(--spacing-sm) 0;
 }
 
 .scenario-risk-level {
-  margin-top: var(--spacing-sm);
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
 }
 
 .scenario-majority {
-  display: inline-block;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  border-radius: var(--border-radius-sm);
-  font-size: var(--font-size-sm);
+  justify-self: start;
+  font-size: var(--rm-font-size-sm);
   font-weight: 600;
-  margin-top: var(--spacing-sm);
-}
-
-.scenario-majority.yes {
-  background: rgba(0, 136, 56, 0.2);
-  color: var(--success-color);
 }
 
 .scenario-majority.no {
-  background: rgba(220, 53, 69, 0.2);
-  color: var(--danger-color);
+  color: var(--rm-color-error);
 }
 
-/* Rankings List */
+/* Rankings */
 .rankings-list {
   display: grid;
-  gap: var(--spacing-md);
-  margin-top: var(--spacing-xl);
+  gap: var(--rm-space-2);
+  margin-block-start: var(--rm-space-5);
+  padding: 0;
+  list-style: none;
 }
 
 .ranking-item {
   display: grid;
-  grid-template-columns: 60px 1fr auto;
+  grid-template-columns: 3rem minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--spacing-lg);
-  padding: var(--spacing-lg);
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--border-radius);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  gap: var(--rm-space-4);
+  padding-block: var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
-.ranking-item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 2px 8px var(--card-shadow);
-}
-
-.ranking-number {
-  font-size: var(--font-size-3xl);
+.ranking-number,
+.score-value {
+  font-size: var(--rm-font-size-xl);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  color: var(--primary-color);
-  text-align: center;
-  font-family: var(--font-mono);
-}
-
-.ranking-info {
-  flex: 1;
 }
 
 .ranking-name {
-  font-size: var(--h4-size);
   font-weight: 600;
-  margin-bottom: var(--spacing-xs);
 }
 
-.ranking-party {
-  color: var(--text-secondary);
-  font-size: var(--font-size-sm);
-  margin-bottom: var(--spacing-xs);
-}
-
-.ranking-role {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  font-style: italic;
+.ranking-party,
+.ranking-role,
+.score-label {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
 }
 
 .ranking-score {
-  text-align: right;
+  text-align: end;
 }
 
-.score-value {
-  font-size: var(--font-size-3xl);
-  font-weight: 700;
-  color: var(--primary-color);
-  font-family: var(--font-mono);
+@media (max-width: 599.98px) {
+  .ranking-item {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+  }
+
+  .ranking-score {
+    grid-column: 2;
+    text-align: start;
+  }
 }
 
-.score-label {
-  font-size: var(--font-size-xs);
-  color: var(--text-secondary);
-  text-transform: uppercase;
-}
-
-/* Committee Grid */
+/* Committees */
 .committee-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--spacing-lg);
-  margin-top: var(--spacing-xl);
-}
-
-.committee-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-lg);
+  margin-block-start: var(--rm-space-5);
 }
 
 .committee-name {
-  font-size: var(--h4-size);
+  margin-block-end: var(--rm-space-2);
+  font-size: var(--rm-font-size-lg);
   font-weight: 600;
-  color: var(--primary-color);
-  margin-bottom: var(--spacing-sm);
 }
 
 .committee-stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--spacing-sm);
-  margin: var(--spacing-md) 0;
-  font-size: var(--font-size-sm);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--rm-space-2);
+  margin-block: var(--rm-space-3);
+  font-size: var(--rm-font-size-sm);
 }
 
 .committee-stat {
   display: flex;
   justify-content: space-between;
+  gap: var(--rm-space-2);
 }
 
 .stat-label {
-  color: var(--text-secondary);
+  color: var(--rm-color-secondary);
 }
 
 .stat-value {
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: var(--text-color);
 }
 
 .committee-issues {
-  margin-top: var(--spacing-md);
-  padding-top: var(--spacing-md);
-  border-top: 1px solid var(--border-color);
+  margin-block-start: var(--rm-space-3);
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-rule);
 }
 
 .committee-issues h4 {
-  font-size: var(--font-size-sm);
-  color: var(--text-secondary);
-  margin-bottom: var(--spacing-xs);
-  text-transform: uppercase;
+  margin-block-end: var(--rm-space-1);
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
 }
 
 .issue-tag {
   display: inline-block;
-  padding: var(--spacing-xs) var(--spacing-sm);
-  margin: var(--spacing-xs);
-  background: var(--bg-color);
-  border-radius: var(--border-radius-sm);
-  font-size: var(--font-size-xs);
+  margin: var(--rm-space-1);
+  padding: var(--rm-space-1) var(--rm-space-2);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+  border-radius: var(--rm-radius);
+  font-size: var(--rm-font-size-xs);
 }
 
-/* Network Visualization */
+/* Network view */
 .network-container {
-  min-height: 400px;
-  background: var(--bg-color);
-  border-radius: var(--border-radius);
-  padding: var(--spacing-lg);
-  margin-bottom: var(--spacing-xl);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-secondary);
-  font-style: italic;
+  min-block-size: 400px;
+  margin-block-end: var(--rm-space-5);
+  padding: var(--rm-space-4);
+  background: var(--rm-color-band);
+  color: var(--rm-color-secondary);
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .cia-dashboard {
-    padding: var(--spacing-sm);
-  }
-
-  .metrics-cards {
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: var(--spacing-sm);
-  }
-
-  .metric-card {
-    padding: var(--spacing-lg);
-  }
-
-  .metric-icon {
-    font-size: 2rem;
-  }
-
-  .metric-value {
-    font-size: var(--font-size-3xl);
-  }
-
-  .metric-label {
-    font-size: var(--font-size-xs);
-  }
-
-  .ranking-item {
-    grid-template-columns: 40px 1fr;
-    gap: var(--spacing-md);
-  }
-
-  .ranking-number {
-    font-size: var(--font-size-2xl);
-  }
-
-  .ranking-score {
-    grid-column: 2;
-    text-align: left;
-    margin-top: var(--spacing-sm);
-  }
-
-  .predictions-grid,
-  .scenarios-grid,
-  .committee-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Print Styles */
 @media print {
-  .loading-state,
-  .error-state,
-  footer,
-  nav {
+  .error-state {
     display: none;
   }
 
   .chart-container {
-    page-break-inside: avoid;
-  }
-
-  .metric-card {
-    border: 1px solid #ccc;
+    break-inside: avoid;
   }
 }
 
-/* Accessibility Enhancements */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-
-/* High Contrast Mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .metric-card,
   .prediction-card,
   .scenario-card,
-  .ranking-item,
   .committee-card {
-    border: 2px solid currentColor;
+    border-width: 2px;
   }
-}
-
-/* =============================================================================
-   DASHBOARD UI IMPROVEMENTS – Cyberpunk Theme Polish
-   ============================================================================= */
-
-/* ── 1. Chart Container Grid Layout with auto-fit ─────────────────────────── */
-.charts-grid,
-.chart-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-  gap: var(--spacing-lg);
-  margin: var(--spacing-xl) 0;
-}
-
-/* ── 2. Skeleton Loading State for Dashboard ────────────────────────────────── */
-@keyframes dashboard-shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position:  200% center; }
-}
-
-.skeleton-dashboard {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 136, 56, 0.06) 25%,
-    rgba(0, 136, 56, 0.13) 50%,
-    rgba(0, 136, 56, 0.06) 75%
-  );
-  background-size: 200% 100%;
-  animation: dashboard-shimmer 1.6s infinite;
-  border-radius: var(--border-radius);
-  color: transparent !important;
-}
-
-/* Metric card skeleton */
-.metric-card.skeleton-dashboard {
-  min-height: 130px;
-}
-
-/* Chart skeleton */
-.chart-container.skeleton-dashboard {
-  min-height: 300px;
-}
-
-/* Ranking skeleton rows */
-.ranking-item.skeleton-dashboard {
-  min-height: 76px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skeleton-dashboard {
-    animation: none;
-    opacity: 0.5;
-  }
-}
-
-/* ── 3. Custom Tooltip Styling – Cyberpunk Theme ───────────────────────────── */
-.chart-tooltip,
-[role="tooltip"] {
-  position: relative;  /* anchor ::before arrow pseudo-element */
-  background: rgba(10, 14, 39, 0.95);  /* --dark-bg */
-  border: 1px solid rgba(0, 217, 255, 0.4);  /* --primary-cyan */
-  border-radius: var(--border-radius);
-  padding: var(--spacing-sm) var(--spacing-md);
-  color: #e0e0e0;
-  font-size: var(--font-size-sm);
-  font-family: var(--font-main);
-  box-shadow: 0 4px 16px rgba(0, 217, 255, 0.15),
-              0 2px 6px rgba(0, 0, 0, 0.4);
-  pointer-events: none;
-  z-index: 9999;
-  max-width: 260px;
-  line-height: 1.5;
-  /* Subtle entry animation */
-  animation: tooltip-appear 0.12s ease;
-}
-
-@keyframes tooltip-appear {
-  from { opacity: 0; transform: translateY(4px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-.chart-tooltip .tooltip-label {
-  font-size: var(--font-size-xs);
-  color: rgba(0, 217, 255, 0.8);  /* muted cyan */
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  font-weight: 600;
-  margin-block-end: 0.25em;
-}
-
-.chart-tooltip .tooltip-value {
-  font-size: var(--font-size-lg);
-  font-weight: 700;
-  color: #00d9ff;
-  font-family: var(--font-mono, monospace);
-}
-
-.chart-tooltip .tooltip-secondary {
-  font-size: var(--font-size-xs);
-  color: rgba(224, 224, 224, 0.7);
-  margin-block-start: 0.25em;
-}
-
-/* Arrow indicator on tooltip */
-.chart-tooltip::before {
-  content: '';
-  position: absolute;
-  inset-block-end: -6px;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  border-width: 6px 6px 0;
-  border-style: solid;
-  border-color: rgba(0, 217, 255, 0.4) transparent transparent;
-}
-
-/* Forced-colors support for tooltips */
-@media (forced-colors: active) {
-  .chart-tooltip,
-  [role="tooltip"] {
-    border: 2px solid ButtonText;
-    background: Canvas;
-    color: CanvasText;
-    box-shadow: none;
-  }
-
-  .chart-tooltip .tooltip-value {
-    color: Highlight;
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .chart-tooltip,
-  [role="tooltip"] {
-    animation: none;
-  }
-}
-
-/* ── 4. Dashboard Card Focus & Hover Tokens ─────────────────────────────────── */
-.metric-card:focus-within,
-.prediction-card:focus-within,
-.scenario-card:focus-within {
-  outline: 3px solid var(--primary-color);
-  outline-offset: 2px;
-}
-
-@media (prefers-color-scheme: dark) {
-  .skeleton-dashboard {
-    background: linear-gradient(
-      90deg,
-      rgba(0, 204, 102, 0.06) 25%,
-      rgba(0, 204, 102, 0.14) 50%,
-      rgba(0, 204, 102, 0.06) 75%
-    );
-    background-size: 200% 100%;
-    animation: dashboard-shimmer 1.6s infinite;
-  }
-
-  .chart-tooltip,
-  [role="tooltip"] {
-    background: rgba(0, 26, 26, 0.97);
-    border-color: rgba(0, 204, 102, 0.4);
-    box-shadow: 0 4px 16px rgba(0, 204, 102, 0.15), 0 2px 6px rgba(0, 0, 0, 0.6);
-  }
-
-  .chart-tooltip .tooltip-label {
-    color: rgba(0, 204, 102, 0.9);
-  }
-
-  .chart-tooltip .tooltip-value {
-    color: var(--primary-light, #00ff88);
-  }
-}
-
-/* ─── Dashboard: Theme-toggle chart colour adaptation ─────────────────────── */
-
-/* Charts and metric cards adapt automatically via var() references.
-   These rules cover dashboard-specific elements not handled by the
-   global theme override in styles.css. */
-
-html[data-theme="dark"] .chart-section,
-html[data-theme="dark"] .election-section,
-html[data-theme="dark"] .rankings-section,
-html[data-theme="dark"] .heatmap-section,
-html[data-theme="dark"] .network-section,
-html[data-theme="dark"] .metrics-grid {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border, var(--border-color));
-  box-shadow: 0 0 12px rgba(0, 204, 102, 0.15);
-  border-radius: var(--border-radius-lg, 12px);
-}
-
-html[data-theme="dark"] .section-heading {
-  color: var(--primary-color);
-  border-bottom-color: var(--border-color);
-}
-
-html[data-theme="dark"] .metric-card {
-  background: linear-gradient(135deg, rgba(0, 204, 102, 0.15) 0%, rgba(0, 187, 119, 0.15) 100%);
-  border: 1px solid rgba(0, 204, 102, 0.3);
-  box-shadow: 0 2px 8px rgba(0, 204, 102, 0.1);
-}
-
-html[data-theme="dark"] .metric-card:hover {
-  border-color: rgba(0, 204, 102, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 204, 102, 0.2);
-  transform: translateY(-2px);
-}
-
-html[data-theme="dark"] .chart-container {
-  background: rgba(0, 26, 26, 0.6);
-  border: 1px solid rgba(0, 204, 102, 0.15);
-  border-radius: var(--border-radius, 8px);
-}
-
-html[data-theme="dark"] .risk-alerts {
-  border-left-color: var(--warning-color, #B35A00);
-  background: rgba(0, 26, 26, 0.5);
-}
-
-html[data-theme="light"] .chart-section,
-html[data-theme="light"] .election-section,
-html[data-theme="light"] .rankings-section,
-html[data-theme="light"] .heatmap-section,
-html[data-theme="light"] .network-section,
-html[data-theme="light"] .metrics-grid {
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow-resting);
-  border: 1px solid var(--card-border, rgba(0, 0, 0, 0.08));
-  border-radius: var(--border-radius-lg, 12px);
-}
-
-html[data-theme="light"] .chart-container {
-  background: var(--bg-color);
-  border-radius: var(--border-radius, 8px);
-}
-
-html[data-theme="light"] .metric-card {
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
-  box-shadow: 0 2px 8px rgba(0, 102, 51, 0.15);
-}
-
-html[data-theme="light"] .metric-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 102, 51, 0.25);
-  transform: translateY(-2px);
-}
-
-html[data-theme="light"] .section-heading {
-  color: var(--primary-color);
 }

@@ -14,8 +14,19 @@
 import { Chart } from 'chart.js/auto';
 import * as d3 from 'd3';
 import Papa from 'papaparse';
+import type { Plugin } from 'chart.js';
+import { valuesTablePlugin } from '../dashboard-framework/values-table.js';
 
+// The framework views (U5) use `register-chart-globals.ts`, the same minus D3.
+// This chunk keeps its own assignments: the post-build bundle check
+// (`tests/dashboard-bundle-integrity.test.ts`) requires the hub's
+// register-globals chunk itself to set Chart, d3 and Papa.
 export function registerBrowserGlobals(): void {
+  // Every chart the dashboards draw gets series patterns and a "Show the
+  // values" table (U5, AC4.2.1, AC4.2.2), also charts made with `new Chart`.
+  if (!Chart.registry.plugins.get(valuesTablePlugin.id)) {
+    Chart.register(valuesTablePlugin as unknown as Plugin);
+  }
   (globalThis as Record<string, unknown>).Chart = Chart;
   (globalThis as Record<string, unknown>).d3 = d3;
   (globalThis as Record<string, unknown>).Papa = Papa;

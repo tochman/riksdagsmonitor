@@ -21,7 +21,7 @@ describe('Committees Dashboard', () => {
         <div class="dashboard-grid">
           <div class="chart-card wide">
             <h3>Committee Network</h3>
-            <div id="committeeNetwork" role="img" aria-label="Committee network diagram"></div>
+            <div id="committeeNetwork" role="group" aria-label="Committee network diagram"></div>
             <table id="committeeNetworkTable" class="sr-only">
               <caption>Committee Network Data</caption>
               <thead><tr><th>Committee</th><th>Members</th><th>Activity</th></tr></thead>
@@ -36,7 +36,7 @@ describe('Committees Dashboard', () => {
           </div>
           <div class="chart-card wide">
             <h3>Productivity Matrix</h3>
-            <div id="productivityMatrix" role="img" aria-label="Productivity heatmap"></div>
+            <div id="productivityMatrix" role="group" aria-label="Productivity heatmap"></div>
             <table id="productivityMatrixTable" class="sr-only">
               <caption>Productivity Matrix Data</caption>
               <thead><tr><th>Committee</th><th>Metric</th><th>Score</th></tr></thead>
@@ -98,9 +98,11 @@ describe('Committees Dashboard', () => {
     it('should have ARIA labels on D3 containers', () => {
       const network = document.getElementById('committeeNetwork');
       const matrix = document.getElementById('productivityMatrix');
-      expect(network.getAttribute('role')).toBe('img');
+      // Groups, not images: both hold focusable nodes or cells (U5, axe
+      // nested-interactive).
+      expect(network.getAttribute('role')).toBe('group');
       expect(network.getAttribute('aria-label')).toBeTruthy();
-      expect(matrix.getAttribute('role')).toBe('img');
+      expect(matrix.getAttribute('role')).toBe('group');
       expect(matrix.getAttribute('aria-label')).toBeTruthy();
     });
 

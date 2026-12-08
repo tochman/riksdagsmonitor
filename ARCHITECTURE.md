@@ -653,6 +653,27 @@ sequenceDiagram
 - Apply responsive CSS styling
 - Handle user interactions (clicks, navigation)
 
+#### Dashboard framework and views
+
+Every dashboard page opens with the same framework section, in a fixed
+order: the finding as the page's only `h1`, the period control, the key
+figures with the change on the previous period, the main chart with "What
+this shows" beside it, a table of every value, and a link to download the
+CSV it uses. The page's older charts follow under "More charts".
+
+| Part | Where | What it does |
+|---|---|---|
+| Framework | `src/browser/dashboard-framework/` | `render.ts` draws a view into a `[data-rm-dashboard]` section; `mount.ts` finds that section and, through `mountWithCharts`, starts it before a dashboard's other charts; `periods.ts` holds the year, session and term options and the `?period=` parameter; `chart.ts` turns a view's chart into Chart.js with a dash pattern and point style per series and value labels; `load.ts` reads the CSVs (local first, then the CIA repository); `values-table.ts` puts a "Show the values" table after every other chart: a Chart.js plugin registered in `shared/register-globals.ts`, and `d3ValuesTable` for D3 charts. |
+| Views | `src/browser/dashboard-views/` | A view names its CSVs and turns their rows into the finding, figures, chart and table for a period, using the U3 analytics in `src/browser/shared/analytics/`. The four new views (votes with the government, closest votes, attendance, committee workload) have their own pages; `existing/` holds the views of the hub, the nine dashboards and the politician dashboard. |
+| Summaries | `scripts/build-dashboard-summaries.ts`, `src/browser/dashboard-views/summaries.ts` | A prebuild step runs U3's analytics over the 14 MB ballot export and writes `cia-data/summaries/{government-alignment,close-votes,attendance}.csv` (a few KB each). Those three views load and offer their summary, and link the full export under "What this shows". A missing or unreadable source fails the build with the file named. The four framework views load Chart.js and Papa Parse through `shared/register-chart-globals.ts`, without D3, and the loading section holds one screen of height so the links below it do not jump. |
+| Styles | `styles/foundation/dashboard.css` | Design tokens and logical properties only; the explainer stacks under the chart below 600 px and tables scroll in their own box. |
+
+A view whose data cannot support an honest finding says less rather than
+more: with one ministry in the data, the ministers view states that
+ministry's output instead of calling it the busiest. Texts live in the
+`dashboardFramework.*` and `dashboardViews.*` keys of the 14 locale files
+(see `TRANSLATION_GUIDE.md`).
+
 ### Layer 2: 📊 Data Layer
 
 **Purpose:** Data storage and retrieval
@@ -771,6 +792,16 @@ sequenceDiagram
 - Client-side CSV parsing with Papa Parse
 - No dynamic backend dependencies
 
+**Public-page generators in `prebuild` (since December 2026):** three generators run after `generate-political-intelligence` and before `generate-rss`, in this order:
+
+| Step | Script | Reads | Writes |
+|---|---|---|---|
+| 1 | `scripts/generate-content-pages.ts` (`scripts/generate-content-pages/`) | `cia-data/` (every CSV, titles from `data-manifest.json`) | `privacy.html`, `privacy_sv.html`, `open-data/index.html` |
+| 2 | `scripts/generate-learn.ts` (`scripts/generate-learn/`) | `content/learn/{en,sv}.json`, the CIA ballot export | `learn/index.html` and ten lesson pages |
+| 3 | `scripts/generate-homepage.ts` (`scripts/generate-homepage/`) | the CIA party summary (seats), the ballot export (term label), `news/` (the "This week" lists) | the `<main>` of `index.html`, between the `rm-home:start` and `rm-home:end` markers |
+
+Each generator exits 1 with the reason when an input is missing, a lesson names an unknown vote or a vote outside the term, or the homepage markers are gone, so the build stops instead of shipping a half-written page. The homepage hemicycle is an inline SVG that needs no script. In the browser, `src/browser/home/` shows the English or Swedish "This week" list and runs the search box, which fetches `/data/search-index.json` (copied into `dist/data/` by `postbuild`) on first use. `src/browser/news/article-language.ts` shows a note when an article's language differs from the interface language. `render-articles.ts` resolves an article's optional `votes:` front matter against the ballot export to render "How each party voted", and `bake-stats-html.ts` now bakes the stat placeholders of `dist/dashboards/*.html` because the generated homepage has none.
+
 ### 📊 Data Pipeline Pattern
 
 **Description:** Data flows from CIA Platform → CSV files → focused TypeScript loader modules → Chart.js and D3.js rendering
@@ -871,6 +902,111 @@ sequenceDiagram
 
 **RTO:** <5 minutes (DNS TTL + health check interval)  
 **RPO:** <2 minutes (dual deploy on every commit)
+
+### 💳 Billing Pattern (Subscribe page, Stripe Checkout, Supabase)
+
+**Description:** Paid plans (€9 a month, €90 a year) without card data ever reaching the site. The static pages stay static; five Supabase Edge Functions behind `/api/*` talk to Stripe and keep one subscription row per account.
+
+**Parts:**
+- **Pages:** `subscribe/index.html` and `account/index.html` (noindex, not in the sitemap), generated by `scripts/generate-content-pages/` on the shared frame. Both load `src/browser/main.ts`, which lazy-loads `src/browser/billing/subscribe.ts` or `account.ts`. Texts are the `billing.*` keys in the 14 interface locales.
+- **Edge Functions** (`supabase/functions/`, runtime-neutral handlers in `_shared/billing/handlers.ts`, reusing the accounts unit's HTTP helpers, session cookies and operational signals):
+  - `billing-checkout` (POST): signed-in visitors only (401 `session_expired` otherwise). Creates a Stripe Checkout session in subscription mode with automatic tax and a required billing address, using the session's own email and account id (`client_reference_id`); a posted email is ignored. People who are signed out get a sign-in link from the accounts unit's `auth-sign-in` that brings them back to `/subscribe/?plan=<plan>` first.
+  - `billing-return` (GET): Stripe's success URL. Never signs anyone in, creates an account or sets cookies. For the signed-in account whose id matches the session's `client_reference_id`, it saves the subscription, counts the payment once and redirects to `/members/` or to `/subscribe/?checkout=confirming`. A mismatch goes to `?checkout=failed`; a visitor who is not signed in goes to `?checkout=signin`.
+  - `stripe-webhook` (POST): verifies `Stripe-Signature` (HMAC-SHA256, 300 s tolerance, constant-time compare), records each event id once, and updates the row on checkout, subscription and failed-payment events.
+  - `subscription-status` (GET): plan, status, period end and message for the signed-in visitor; 503 `{ available: false }` when the database or Stripe does not answer, which the Subscribe page shows as "temporarily unavailable".
+  - `billing-portal` (POST): opens Stripe's Customer Portal, where subscribers switch plan or cancel at the period end.
+- **Data:** migration `20261205000001_billing.sql`: `subscriptions` (one row per account, Stripe ids unique) and `stripe_events` (processed event ids), both RLS-on with no client access. Billing never looks accounts up by email; the webhook links a checkout only to its `client_reference_id`.
+
+**Flow:**
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant F as Edge Functions (/api/*)
+    participant S as Stripe
+    participant D as Supabase Postgres
+    B->>F: POST billing-checkout (plan, session cookies)
+    F->>S: create Checkout session (account id, email)
+    F-->>B: { url }
+    B->>S: pay on Stripe's page
+    S-->>B: redirect to billing-return?session_id
+    B->>F: GET billing-return (session cookies)
+    F->>S: retrieve session and subscription
+    F->>D: upsert subscription for the matching account, record return once
+    F-->>B: redirect to /members/
+    S->>F: POST stripe-webhook (signed events)
+    F->>D: record event id, update subscription
+```
+Text fallback: the signed-in browser posts the plan; the function creates a Checkout session for that account and the browser pays on Stripe; Stripe returns the browser to `billing-return`, which checks the account matches, saves the subscription and redirects; signed webhooks keep the row in step afterwards.
+
+**Rules:** an account is active while its status is `active`, `trialing` or `past_due` and the paid period has not ended. The browser only follows addresses on `checkout.stripe.com`, `billing.stripe.com` or the site's own origin. Stripe price ids, keys and the webhook secret are Edge Function secrets, never in the repository.
+
+### ✉️ Email Pattern (saved-search alerts and the weekly briefing)
+
+**Description:** Subscribers save searches and get one digest email a day when something new matches; the maintainer publishes a weekly briefing that goes to every active subscriber. Email goes through Resend's HTTP API. Nothing runs in the browser except the save button; sending runs in two GitHub Actions jobs.
+
+**Parts:**
+- **Save button:** `src/browser/home/save-search.ts`, mounted by the homepage search (`src/browser/home/search.ts`). After a search it asks `/api/subscription-status` once and shows "Save this search" (active), a Subscribe link (signed out) or a renew message (lapsed). Texts are the `alerts.*` keys in the 14 interface locales.
+- **Edge Function:** `saved-searches` (GET list, POST save, DELETE remove), runtime-neutral handler in `supabase/functions/_shared/alerts/handlers.ts`. It reuses the accounts unit's session cookies and Origin check and billing's `isActive`; at most 25 searches per account (409 `too_many_searches`), 2 to 200 characters, alert language `en` or `sv`.
+- **Nightly alerts:** `.github/workflows/nightly-alerts.yml` (05:00 UTC, plus manual dispatch) downloads the deployed `/data/search-index.json` and runs `scripts/send-alerts.ts`. `supabase/functions/_shared/alerts/digest.ts` matches each saved search with the site search's own `matchQuery`, keeps items published on or after the last match day that have not been sent, and plans at most one digest per search per UTC day (20 items at most). Lapsed accounts get nothing.
+- **Weekly briefing:** `.github/workflows/publish-briefing.yml` (manual dispatch with a Markdown file and an ISO week, gated by the `briefing` environment) runs `scripts/publish-briefing.ts`. `supabase/functions/_shared/briefings/` parses the bilingual file (front matter `title_en`/`title_sv`, `<!-- en -->`/`<!-- sv -->` sections), stores the issue once per week, records the subscribers active at publication as `pending` deliveries, and emails those recipients in English with a link to the Swedish version on the site. Exit code 2 means some sends failed; a re-run sends only to recorded recipients still `failed` or `pending`, never to someone who subscribed after publication.
+- **Notifier:** `supabase/functions/_shared/notify/` renders the HTML and text emails (every value escaped, links only to `https:` addresses), sends through Resend with a 10 s timeout, one retry on a 5xx, network error or 429 (after `Retry-After`, at most 10 s) and an idempotency key, and logs every attempt in `email_deliveries`. Failure reasons never contain an email address. Each run records an `email` or `alert` operational signal.
+- **Data:** migration `20261206000001_email_alerts.sql`: `saved_searches`, `alert_digests` (one per search per day), `briefing_issues` (one per week) and `email_deliveries` (one per issue and account; `pending` until sent), all RLS-on with no client access and deleted with the account.
+
+**Flow:**
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant F as saved-searches (/api)
+    participant J as GitHub Actions job
+    participant D as Supabase Postgres
+    participant R as Resend
+    B->>F: POST saved search (query, language)
+    F->>D: insert (max 25, active subscribers only)
+    J->>D: read saved searches and subscriptions
+    J->>J: match against the deployed search index
+    J->>D: record digest for the day
+    J->>R: send email (idempotency key)
+    J->>D: log delivery, advance match window
+```
+Text fallback: the browser saves a search through the Edge Function; each night the job reads the saved searches, matches them against the deployed search index, records a digest for the day, sends it through Resend and logs the delivery; the briefing job does the same for one issue per week to every active subscriber.
+
+**Rules:** only active subscribers get email. The service-role key, the Resend key, the sender address and the site origin are GitHub secrets used only by these two jobs, never in the repository. The jobs' egress is limited to Supabase, Resend and the site.
+
+### 🔐 Members' Area Pattern (private members' files, access check, personal data)
+
+**Description:** Subscribers get full voting histories, committee forecasts, the weekly briefings and their saved searches in a members' area. The pages are static shells; every piece of members' content comes from an Edge Function that checks the session and the subscription on each request. Members' files live in a private Supabase Storage bucket, so no members' content is ever on S3 or CloudFront.
+
+**Parts:**
+- **Private store:** migration `20261206000002_members_store.sql` creates the Storage bucket `members` with `public = false` and one policy, for the service role only; `anon` and `authenticated` get nothing.
+- **Access check (MembersAccessGate):** `supabase/functions/_shared/members/gate.ts` reads the accounts unit's session cookies and billing's `isActive`. No cookie answers 401 `signed_out`, a session that cannot be renewed 401 `session_expired`, a lapsed subscription 403 `subscription_ended`. Every answer is `Cache-Control: private, no-store` with `nosniff`.
+- **Edge Functions:** `members-file` (`GET ?path=`, one file from the bucket; the path must be on the allow-list in `members/paths.ts`: `forecasts.json`, `voting-history/index.json` or `voting-history/<digits>.json`) and `members-briefings` (`GET`, the weekly briefing issues, newest first, or `?id=<uuid>` for one). Handlers in `supabase/functions/_shared/members/handlers.ts`.
+- **Nightly members' files (MembersContentBuilder):** `.github/workflows/nightly-members-content.yml` (04:30 UTC, plus manual dispatch) runs `scripts/build-members-content.ts`. For each member seated now (from `cia-data/view_riksdagen_politician_sample.csv`) it reads every vote of the term from the Riksdag open-data `voteringlista` API (at most four requests a second, one retry, paged), and builds the member index and the committee forecasts (`cia-data/view_riksdagen_committee_decisions.csv`, U3's `forecastReportWeek`). Each file is uploaded only when it is complete, so a member whose votes cannot be read keeps yesterday's file; the job then exits 2 and names the members.
+- **Pages (MembersArea):** `members/`, `members/voting-history/`, `members/forecasts/`, `members/briefings/`, `members/saved-searches/` and `sign-in/`, generated by `scripts/generate-content-pages/{members,sign-in}.ts`, `noindex` and out of the sitemap. `src/browser/members/gate.ts` asks the API first and shows the sign-in, session-ended or renew notice; the content area stays hidden until the answer is 200. The voting history search is an ARIA combobox with a list. Texts are the `members.*`, `signIn.*` and `privacy.*` keys in the 14 interface locales.
+- **Personal data (PersonalDataRequests):** `account-export` (`GET`, signed in) returns everything stored about the reader as `riksdagsmonitor-data.json` (account, subscription without card data, saved searches, alert digests, email deliveries), one store read per table keyed to the account (`supabase/functions/_shared/privacy/`). `account-delete` (`POST`, Origin check, body `{ "confirm": "DELETE" }`) cancels the Stripe subscription first (stops with 503 and deletes nothing if Stripe fails), deletes the auth user through the admin API (the database cascades the rest), removes the reader's members' files and clears the session cookies; a replay answers 401. The account page's "Your data" section calls both.
+
+**Flow:**
+```mermaid
+sequenceDiagram
+    participant B as Browser
+    participant F as members-file (/api)
+    participant D as Supabase Auth and Postgres
+    participant S as Storage bucket members
+    participant J as GitHub Actions job
+    participant R as Riksdag open data
+    J->>R: votes per member (paced)
+    J->>S: upload complete files (service role)
+    B->>F: GET ?path=forecasts.json (session cookies)
+    F->>D: check session and subscription
+    alt active
+        F->>S: download file (service role)
+        F-->>B: 200, private, no-store
+    else signed out, expired or lapsed
+        F-->>B: 401 or 403, no content
+    end
+```
+Text fallback: each night the job reads the Riksdag votes and the CIA exports and uploads complete files to the private bucket; when a reader opens a members page, the browser asks `members-file` with the session cookies, the function checks the session and the subscription, and only then reads the file from the bucket and returns it uncached; otherwise it answers 401 or 403 and the page shows the matching notice.
+
+**Rules:** the bucket is never public and only the service role reads or writes it. The nightly job uses only `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`; its egress is limited to Supabase, the Riksdag API and the package registry. Members' pages never contain members' content in their HTML.
 
 ---
 

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "baseline",
+  "run": {
+    "id": "2026-12-07T22:54:29.702Z",
+    "commit": "4e39d8dcab59ba6e3fc442f6c1056e7e91e1b1af",
+    "measuredAt": "2026-12-07T22:54:29.702Z",
+    "lighthouseVersion": "13.7.0",
+    "formFactor": "mobile",
+    "mode": "sample"
+  },
+  "results": [
+    {
+      "pageUrl": "/dashboard/index.html",
+      "pageKind": "dashboard-hub",
+      "performance": 91,
+      "accessibility": 97,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/dashboards/parties.html",
+      "pageKind": "dashboard",
+      "performance": 90,
+      "accessibility": 100,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/index.html",
+      "pageKind": "homepage",
+      "performance": 92,
+      "accessibility": 100,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/news/2026-02-10-biodiversity-citizenship-en.html",
+      "pageKind": "older-article",
+      "performance": 100,
+      "accessibility": 97,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/news/2026-06-13-realtime-monitor-en.html",
+      "pageKind": "article",
+      "performance": 97,
+      "accessibility": 99,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/news/index.html",
+      "pageKind": "news-list",
+      "performance": 87,
+      "accessibility": 100,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/political-intelligence.html",
+      "pageKind": "political-intelligence",
+      "performance": 80,
+      "accessibility": 100,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/politician-dashboard.html",
+      "pageKind": "politician-dashboard",
+      "performance": 74,
+      "accessibility": 97,
+      "run": "2026-12-07T22:54:29.702Z"
+    },
+    {
+      "pageUrl": "/sitemap.html",
+      "pageKind": "sitemap",
+      "performance": 89,
+      "accessibility": 100,
+      "run": "2026-12-07T22:54:29.702Z"
+    }
+  ],
+  "failed": []
+}

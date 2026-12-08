@@ -269,8 +269,8 @@ export default defineConfig({
           // The 9 specialised political-intelligence dashboard pages
           // (anomaly-detection, coalitions, committees, election-cycle,
           // ministers, parties, pre-election, risk, seasonal-patterns)
-          // × 14 languages = 126 files, emitted by
-          // scripts/build-dashboard-pages.py.
+          // with the 4 free views, kept by hand since US-0405 U5 retired
+          // the generator that once sliced them out of index.html.
           //
           // They inherit `<script type="module" src="/src/browser/main.ts">`
           // from index.html, so staticPagesPlugin rewrites that tag to the
@@ -285,6 +285,28 @@ export default defineConfig({
           // 1 passing / 20 failing in run 25549240331).
           label: 'dashboards',
           sources: [{ path: 'dashboards', recurse: false }],
+        },
+        {
+          // The public pages written by the U4 generators: Learn (index
+          // plus one page per lesson and language, scripts/generate-learn),
+          // the open-data list and the privacy page in English and Swedish
+          // (scripts/generate-content-pages). They load
+          // `/src/browser/i18n-entry.ts`, which this plugin rewrites to the
+          // hashed i18n-entry chunk. The billing pages (U6), Subscribe and
+          // the account page, load `/src/browser/main.ts` instead, which
+          // lazy-loads their modules; it is rewritten the same way. The
+          // members' area and the sign-in page (U8) do the same.
+          label: 'public-pages',
+          sources: [
+            { path: 'learn', recurse: true },
+            { path: 'open-data', recurse: true },
+            { path: 'privacy.html' },
+            { path: 'privacy_sv.html' },
+            { path: 'subscribe', recurse: true },
+            { path: 'account', recurse: true },
+            { path: 'members', recurse: true },
+            { path: 'sign-in', recurse: true },
+          ],
         },
       ],
     }),

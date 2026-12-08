@@ -1,0 +1,26 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-news",
+  "upstream_ids": [
+    "AC1.7.1",
+    "AC1.7.2",
+    "AC1.7.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.7.1",
+      "status": "OK",
+      "target": "scripts/generate-news-indexes/template/client-script-runtime/rendering.ts"
+    },
+    {
+      "id": "AC1.7.2",
+      "status": "OK",
+      "target": "scripts/render-lib/article.ts"
+    },
+    {
+      "id": "AC1.7.3",
+      "status": "OK",
+      "target": "styles/foundation/pages.css"
+    }
+  ]
+}

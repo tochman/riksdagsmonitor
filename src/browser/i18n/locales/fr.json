@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "Actualités",
-    "subtitle": "Dernières nouvelles et analyses du Riksdag suédois. Journalisme de renseignement politique généré par IA basé sur des données OSINT/INTOP.",
+    "subtitle": "Dernières nouvelles et analyses du Riksdag suédois, rédigées par IA à partir de documents publics sur le parlement, le gouvernement et les agences.",
     "breadcrumbs": {
       "home": "Accueil",
       "news": "Actualités"
@@ -196,7 +196,10 @@
       "sort": "Trier :",
       "newest": "Plus récent",
       "oldest": "Plus ancien",
-      "titleSort": "Titre"
+      "titleSort": "Titre",
+      "kind": "Type",
+      "more": "Plus de filtres",
+      "label": "Filtres"
     },
     "noResults": "Aucun article ne correspond aux filtres",
     "i18n": {
@@ -207,7 +210,7 @@
       "showing": "Affichage de {{shown}} sur {{total}} articles"
     },
     "aiNewsroomTitle": "Rédaction d'actualités pilotée par l'IA",
-    "aiNewsroomText": "Le pipeline de génération d'actualités agentique de Riksdagsmonitor est la première rédaction d'intelligence politique entièrement pilotée par l'IA dédiée au suivi parlementaire. Propulsés par Claude Opus via GitHub Copilot Coding Agent, nos 10 flux de travail spécialisés (9 planifiés + 1 à la demande) produisent de manière autonome des analyses politiques approfondies — non pas de simples résumés, mais de véritables produits d'intelligence structurés avec vérification des sources, équilibre multipartite et méthodologie OSINT conforme au RGPD.",
+    "aiNewsroomText": "Les actualités de Riksdagsmonitor sont rédigées par une IA. Dix workflows automatisés (neuf planifiés, un à la demande) utilisent Claude Opus via l'agent de codage GitHub Copilot pour transformer des documents publics en analyses des votes, des députés et des décisions, avec des sources vérifiées, tous les partis représentés et des données personnelles traitées conformément au RGPD.",
     "disclaimer": "Améliorations en cours — veuillez",
     "disclaimerLink": "signaler tout problème sur GitHub",
     "clearFilters": "Effacer les filtres",
@@ -228,19 +231,15 @@
       "showEnglish": "Afficher les articles en anglais",
       "showSwedish": "Afficher les articles en suédois"
     },
-    "availableIn": "Disponible en"
+    "availableIn": "Disponible en",
+    "clearSearch": "Effacer la recherche",
+    "articleLanguageNote": {
+      "en": "Cet article est en anglais.",
+      "sv": "Cet article est en suédois."
+    }
   },
   "home": {
-    "skip_to_main_content": "Aller au contenu principal",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">Plateforme d’intelligence électorale suédoise 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "Surveillance parlementaire en temps réel · Prévisions de coalition · 45 règles de risque · 50+ ans de données",
-    "election_in_13_september_2026": "Élections dans : <span id=\"countdown\">13 septembre 2026 (Deuxième dimanche de septembre)</span>",
-    "t_13_september_2026_second_sunday": "13 septembre 2026 (Deuxième dimanche de septembre)",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> Politiciens surveillés",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> Scrutins du Riksdag",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> Documents traités",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> Projets de loi gouvernementaux",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> Décisions des commissions",
+    "page_title": "Riksdagsmonitor | Plateforme d’intelligence électorale suédoise 2026 | Suivi parlementaire",
     "attr": {
       "aria_label_news": "Actualités",
       "aria_label_news_coverage_types": "Types de couverture",
@@ -251,100 +250,77 @@
       "aria_label_back_to_top": "Retour en haut",
       "title_back_to_top": "Retour en haut"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> Journalisme politique transformé par l’IA",
-    "ai_generated_political_intelligence_coverage": "Couverture de renseignement politique du Riksdag suédois générée par IA, produite quotidiennement par des agents IA via les données OSINT de Citizen Intelligence Agency. Analyse automatisée des propositions gouvernementales, rapports de commissions, motions de l’opposition, questions parlementaires et analyses du soir — en 14 langues.",
-    "committee_reports": "📋 Rapports de commissions",
-    "government_propositions": "📜 Propositions gouvernementales",
-    "opposition_motions": "✊ Motions de l’opposition",
-    "parliamentary_questions": "❓ Questions parlementaires",
-    "evening_analysis": "🌙 Analyse du soir",
-    "t_14_languages": "🌍 14 langues",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>Lire les actualités</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> Tableau de bord de renseignement",
-    "explore_interactive_visualizations_powered_by": "Explorez les visualisations interactives de Citizen Intelligence Agency — prévisions électorales 2026, analyse de performance des partis, évaluation des risques à 45 règles pour 349 députés, stabilité des coalitions et analyse des réseaux de commissions.",
-    "election_2026_predictions": "🗳️ Prévisions 2026",
-    "party_performance": "📈 Performance des partis",
-    "risk_assessment": "⚠️ Évaluation des risques",
-    "coalition_analysis": "🤝 Analyse de coalition",
-    "committee_networks": "🏛️ Réseaux de commissions",
-    "mp_rankings": "👥 Classement des députés",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>Ouvrir le tableau de bord</span>",
-    "current_coalition_tido_agreement": "Coalition actuelle : Accord de Tidö",
-    "formation_october_2022_status_active": "Formation : octobre 2022 | Statut : actif | Majorité : 176 sièges (sur 349)",
-    "coalition_stability_assessment": "Évaluation de stabilité de la coalition",
-    "majority_margin_1_seat_narrow": "<strong>Marge de majorité :</strong> 1 siège (étroite)",
-    "cia_risk_assessment_12_major": "<strong>Évaluation des risques CIA :</strong> 12 alertes MAJEURES, 5 alertes CRITIQUES détectées (90 derniers jours)",
-    "fragility_indicators_ideological_tensions_between": "<strong>Indicateurs de fragilité :</strong> tensions idéologiques entre SD et L, vulnérable aux défections",
-    "stability_score_moderate_risk_72": "<strong>Score de stabilité :</strong> Risque modéré (72 %)",
-    "political_intelligence_dashboards": "📊 Tableaux de bord du renseignement politique",
-    "nine_specialised_dashboards_covering_election": "Neuf tableaux de bord spécialisés couvrant les cycles électoraux, la performance des partis, les commissions, les coalitions, les schémas saisonniers, la surveillance pré-électorale, la détection d’anomalies, les ministres et le risque — fondés sur les données OSINT de Citizen Intelligence Agency et l’API ouverte du Riksdag suédois.",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Intelligence des cycles électoraux (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/parties_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Performance et efficacité des partis</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/committees_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ Performance des commissions et analyse de réseau</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/coalitions_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 Analyse des coalitions et des modèles de vote</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/seasonal-patterns_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 Modèles d’activité saisonniers (2002-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/pre-election_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ Tableau de bord de suivi préélectoral (T4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/anomaly-detection_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 Détection d’anomalies et système d’alerte précoce</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/ministers_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ Risque et influence des ministres du gouvernement</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a> <a href=\"dashboards/risk_fr.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ Évaluation des risques et détection d’anomalies</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">Ouvrir le tableau de bord →</span></span></a>",
-    "comprehensive_intelligence_platform": "Plateforme d’intelligence complète",
-    "cia_delivers_systematic_political_transparency": "La CIA fournit une transparence politique systématique grâce à 45 règles de risque réparties sur 4 domaines et 5 cadres analytiques.",
-    "real_time_monitoring": "🔍 Surveillance en temps réel",
-    "coalition_prediction": "📊 Prédiction des coalitions",
-    "t_4_election_scenarios_modeled": "4 scénarios électoraux modélisés",
-    "historical_pattern_analysis_1971_2024": "Analyse des schémas historiques (1971-2024)",
-    "party_discipline_tracking": "Suivi de la discipline partisane",
-    "defection_probability_estimation": "Estimation de la probabilité de défection",
-    "government_formation_simulation": "Simulation de formation gouvernementale",
-    "fact_checking_infrastructure": "✅ Infrastructure de vérification des faits",
-    "politician_claims_vs_voting_records": "Déclarations des politiciens vs historiques de vote",
-    "party_platform_consistency_analysis": "Analyse de cohérence des programmes des partis",
-    "campaign_promise_tracking": "Suivi des promesses de campagne",
-    "real_time_debate_verification": "Vérification des débats en temps réel",
-    "historical_accountability_metrics": "Indicateurs historiques de responsabilité",
-    "t_45_behavioral_risk_rules_active": "45 règles de risque comportemental actives",
-    "minor_major_critical_severity_levels": "MINOR/MAJOR/CRITICAL severity levels",
-    "automated_alert_system": "Système d’alerte automatisé",
-    "trend_analysis_for_context": "Analyse des tendances pour contextualiser",
-    "transparent_methodology": "Méthodologie transparente",
-    "t_45_risk_rules_across_4": "45 règles de risque sur 4 domaines",
-    "politician_level_20_rules_attendance": "<strong>Niveau politicien (20 règles) :</strong> présence, cohérence de vote, conflits de rôle, productivité",
-    "party_level_12_rules_coalition": "<strong>Niveau parti (12 règles) :</strong> discipline de coalition, dérive idéologique, conflits internes",
-    "committee_level_8_rules_legislative": "<strong>Niveau commission (8 règles) :</strong> productivité législative, blocage partisan, auditions d’experts",
-    "ministry_level_5_rules_budget": "<strong>Niveau ministère (5 règles) :</strong> dépassements budgétaires, échecs de politique publique, manquements de responsabilité",
-    "t_5_analytical_frameworks": "5 cadres analytiques",
-    "temporal_analysis_trend_detection_across": "<strong>Analyse temporelle :</strong> détection des tendances selon les périodes",
-    "comparative_analysis_cross_party_mp": "<strong>Analyse comparative :</strong> benchmarking interpartis et interdéputés",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>Reconnaissance de modèles :</strong> détection des anomalies comportementales",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>Intelligence prédictive :</strong> prévision des résultats électoraux et modélisation des coalitions",
-    "network_analysis_influence_mapping_collaboration": "<strong>Analyse de réseau :</strong> cartographie de l’influence et des schémas de collaboration",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Produits de données de la Citizen Intelligence Agency",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor est alimenté par la <a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a> — une plateforme OSINT open source qui transforme les données parlementaires suédoises en produits d’intelligence exploitables.",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> Rapports d’évaluation des risques",
-    "t_45_risk_rules_across_4_2": "45 règles de risque sur 4 domaines analysent en temps réel le comportement des politiciens, la discipline des partis, l’efficacité des commissions et la responsabilité ministérielle.",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> Analyse de l’activité saisonnière",
-    "z_score_anomaly_detection_identifies": "La détection d’anomalies par score Z identifie les schémas d’activité parlementaire inhabituels par trimestre, avec des références historiques de 2002 à aujourd’hui.",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> Intelligence du cycle électoral",
-    "performance_tracking_across_9_election": "Suivi des performances sur plus de 9 cycles électoraux (1994–2034), avec prévision prédictive des risques, analyse des niveaux de partis et modélisation des probabilités de coalition.",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> Intégration des données ouvertes",
-    "all_intelligence_products_are_derived": "Tous les produits d’intelligence sont dérivés de sources officielles de données ouvertes. Les visualisations se mettent à jour automatiquement via des pipelines nocturnes avec cache de 24 heures.",
-    "all_data_products_available_through": "Tous les produits de données sont disponibles via la plateforme Citizen Intelligence Agency avec des mises à jour en temps réel depuis les API de données ouvertes du Parlement suédois.",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> Sources de données et intégration",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor intègre plusieurs sources de données suédoises et internationales faisant autorité :",
-    "swedish_parliament_riksdagen": "Parlement suédois (Riksdagen)",
-    "official_parliamentary_data_including_votes": "Données parlementaires officielles incluant les votes, les documents, les travaux des commissions et les informations sur les députés.",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "Autorité électorale suédoise",
-    "historical_election_results_voter_turnout": "Résultats électoraux historiques, participation des électeurs et statistiques électorales pour toutes les élections nationales.",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "Autorité de gestion financière (ESV)",
-    "government_budget_data_public_spending": "Données budgétaires gouvernementales, analyse des dépenses publiques et rapports de responsabilité financière.",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "Données ouvertes de la Banque mondiale",
-    "country_level_economic_and_development": "Indicateurs économiques et de développement au niveau pays pour l’analyse comparative internationale.",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> Rédaction d'actualités pilotée par l'IA",
-    "riksdagsmonitor_s_agentic_news_generation": "Le pipeline de génération d'actualités agentique de Riksdagsmonitor est la première rédaction d'intelligence politique entièrement pilotée par l'IA dédiée au suivi parlementaire. Propulsés par Claude Opus via GitHub Copilot Coding Agent, nos 10 flux de travail spécialisés (9 planifiés + 1 à la demande) produisent de manière autonome des analyses politiques approfondies — non pas de simples résumés, mais de véritables produits d'intelligence structurés avec vérification des sources, équilibre multipartite et méthodologie OSINT conforme au RGPD.",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> Renseignement Politique",
-    "deep_dive_analysis_of_swedish": "Analyse approfondie de la dynamique parlementaire suédoise, des stratégies de parti et des tendances législatives.",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> Naviguer la dynamique des partis",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> Suivre les propositions de loi",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> Surveiller les indicateurs de risque",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> Analyser les schémas de vote",
-    "explore_intelligence_products": "Explorer les produits de renseignement →",
-    "page_title": "Riksdagsmonitor | Plateforme d’intelligence électorale suédoise 2026 | Suivi parlementaire"
+    "hero": {
+      "title": "Ce que le parlement suédois a décidé cette semaine",
+      "lead": "Des explications simples des votes, débats et décisions du Riksdag, avec les données qui les accompagnent."
+    },
+    "seats": {
+      "summary": "Les 349 sièges du Riksdag, par parti :",
+      "caption": "Sièges par parti",
+      "vacant": "Vacant",
+      "independent": "Non inscrit",
+      "unit": "sièges"
+    },
+    "thisWeek": {
+      "title": "Cette semaine dans l’hémicycle",
+      "quiet": "L’hémicycle n’a aucune décision cette semaine. Voici les plus récentes.",
+      "none": "Il n’y a pas encore d’articles sur des décisions.",
+      "allNews": "Toutes les actualités"
+    },
+    "search": {
+      "title": "Vérifier les faits",
+      "label": "Rechercher des votes, des députés et des documents",
+      "button": "Rechercher",
+      "noMatch": "Aucun résultat. Essayez plutôt les tableaux de bord ou les données ouvertes.",
+      "unavailable": "La recherche n’est pas disponible pour le moment. Essayez plutôt les tableaux de bord ou les données ouvertes.",
+      "kinds": {
+        "member": "Députés",
+        "vote": "Votes",
+        "document": "Documents"
+      },
+      "votes": "Chaque vote, par parti et par député",
+      "votesLink": "Votes",
+      "dashboards": "Tableaux de bord des partis et des commissions",
+      "dashboardsLink": "Tableaux de bord",
+      "download": "Télécharger les données en CSV",
+      "downloadLink": "Données ouvertes"
+    },
+    "steps": {
+      "title": "Comment un projet de loi devient loi",
+      "lead": "Quatre étapes que chaque décision traverse. Chacune mène à une courte leçon avec des questions à discuter.",
+      "bill": {
+        "title": "Projet ou proposition de loi",
+        "text": "Le gouvernement dépose un projet de loi, et les députés répondent par des propositions."
+      },
+      "committee": {
+        "title": "Commission",
+        "text": "L’une des 15 commissions l’étudie et rédige un rapport."
+      },
+      "debate": {
+        "title": "Débat",
+        "text": "Les députés débattent du rapport dans l’hémicycle."
+      },
+      "vote": {
+        "title": "Vote",
+        "text": "Les 349 députés peuvent voter, et la majorité décide."
+      }
+    },
+    "subscribe": {
+      "title": "Une analyse plus poussée, chaque semaine",
+      "text": "Les abonnés reçoivent un point hebdomadaire, l’historique des votes des députés et des prévisions pour les commissions. Résiliable à tout moment.",
+      "button": "Commencer un abonnement",
+      "price": "9 € par mois"
+    },
+    "parties": {
+      "V": "Parti de gauche",
+      "S": "Sociaux-démocrates",
+      "MP": "Parti écologiste",
+      "C": "Parti du centre",
+      "L": "Libéraux",
+      "KD": "Chrétiens-démocrates",
+      "M": "Modérés",
+      "SD": "Démocrates de Suède"
+    }
   },
   "politicians": {
     "skip_to_main_content": "Aller au contenu principal",
@@ -757,6 +733,520 @@
     "language": {
       "label": "Langue",
       "select": "Choisir la langue"
+    }
+  },
+  "frame": {
+    "skipLink": "Aller au contenu",
+    "menuLabel": "Menu principal",
+    "menu": {
+      "news": "Actualités",
+      "dashboards": "Tableaux de bord",
+      "learn": "Apprendre",
+      "members": "Espace membres"
+    },
+    "theme": {
+      "label": "Thème sombre",
+      "on": "Le thème sombre est activé",
+      "off": "Le thème sombre est désactivé"
+    },
+    "subscribe": "S’abonner",
+    "account": "Votre compte",
+    "tagline": "Le Parlement suédois, expliqué. Logiciel libre.",
+    "footer": {
+      "label": "Informations sur le site",
+      "about": "À propos",
+      "openData": "Données ouvertes",
+      "privacy": "Confidentialité",
+      "accessibility": "Accessibilité",
+      "sitemap": "Plan du site",
+      "sourceCode": "Code source",
+      "languages": "Langues",
+      "credit": "Riksdagsmonitor est un logiciel libre. Données du Riksdag et de la Citizen Intelligence Agency."
+    }
+  },
+  "learn": {
+    "title": "Apprendre",
+    "lead": "Cinq courtes leçons sur le fonctionnement du parlement suédois, chacune construite autour d’un vrai vote, avec des questions à discuter.",
+    "empty": {
+      "title": "Les leçons sont en anglais et en suédois",
+      "body": "Les leçons sont écrites en anglais et en suédois. Choisissez l’une de ces langues pour les lire.",
+      "showEnglish": "Leçons en anglais",
+      "showSwedish": "Leçons en suédois"
+    }
+  },
+  "openData": {
+    "title": "Données ouvertes",
+    "lead": "Toutes les tables derrière ce site, en fichiers CSV que vous pouvez ouvrir dans n’importe quel tableur.",
+    "toc": "Sur cette page",
+    "sourceTitle": "D’où viennent les données",
+    "licence": "Tous les fichiers sont publiés selon les conditions des données ouvertes du Riksdag.",
+    "licenceLink": "Conditions des données ouvertes du Riksdag",
+    "credit": "Source :",
+    "filesTitle": "Les fichiers",
+    "caption": "Tous les fichiers CSV derrière ce site, avec le jour où le site a été construit pour la dernière fois.",
+    "dataset": "Jeu de données",
+    "format": "Format",
+    "lastUpdated": "Dernière mise à jour",
+    "useTitle": "Utiliser les données",
+    "use": "Chaque tableau de bord a aussi un lien pour télécharger exactement la table qu’il affiche. Si vous publiez quelque chose fondé sur ces fichiers, merci de citer le Riksdag et Citizen Intelligence Agency comme source.",
+    "size": "Taille",
+    "download": "Télécharger",
+    "source": "Les données proviennent des données ouvertes du Riksdag, réunies en tables par Citizen Intelligence Agency, un projet open source.",
+    "riksdagen": "Les données ouvertes du Riksdag"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "Dernières données",
+      "label": "Période",
+      "session": "Session {{session}}",
+      "term": "Législature {{term}}",
+      "all": "Toutes les données"
+    },
+    "change": {
+      "points": "{{change}} points par rapport à la période précédente",
+      "value": "{{change}} par rapport à la période précédente",
+      "same": "Identique à la période précédente",
+      "none": "Aucune période antérieure à comparer"
+    },
+    "figure": {
+      "seats": "Sièges au Riksdag",
+      "parties": "Partis ayant des sièges",
+      "votesCast": "Votes enregistrés",
+      "documents": "Documents",
+      "committees": "Commissions",
+      "pairs": "Paires de partis comparées",
+      "votesHeld": "Scrutins tenus",
+      "perYear": "Scrutins par an",
+      "unusualQuarters": "Trimestres inhabituels",
+      "criticalQuarters": "Trimestres très inhabituels",
+      "bills": "Projets de loi du gouvernement",
+      "members": "Députés comptés",
+      "highest": "Le plus élevé : {{name}}",
+      "lowest": "Le plus bas : {{name}}",
+      "votesCounted": "Votes comptés",
+      "votes": "Votes sur la période",
+      "smallestMargin": "Plus petit écart"
+    },
+    "labels": {
+      "score": "Score",
+      "term": "Législature",
+      "approval": "Taux d'approbation",
+      "severity": "Degré d'anomalie",
+      "member": "Député",
+      "rule": "Règle",
+      "noParty": "Sans parti",
+      "seats": "Sièges",
+      "votesCast": "Votes enregistrés",
+      "documents": "Documents",
+      "votedAlike": "Ont voté de la même façon",
+      "pair": "Paire de partis",
+      "sharedVotes": "Scrutins avec les deux",
+      "votesHeld": "Scrutins tenus",
+      "quarter": "Trimestre {{quarter}}",
+      "quarterHeading": "Trimestre",
+      "kind": "Type",
+      "bills": "Projets de loi du gouvernement",
+      "riskScore": "Score de risque moyen",
+      "riskLevel": "Niveau de risque",
+      "ministry": "Ministère",
+      "category": "Catégorie",
+      "party": "Parti",
+      "shareWithGovernment": "Part des votes avec le gouvernement",
+      "votesWithGovernment": "Votes avec le gouvernement",
+      "votesCounted": "Votes comptés",
+      "matter": "Objet",
+      "date": "Date",
+      "yes": "Oui",
+      "no": "Non",
+      "margin": "Écart",
+      "attendance": "Présence",
+      "received": "Affaires reçues",
+      "reported": "Rapports remis",
+      "committee": "Commission",
+      "year": "Année",
+      "value": "Valeur"
+    },
+    "explainerHeading": "Ce que cela montre",
+    "download": "Télécharger les données (CSV)",
+    "fullData": "Télécharger toutes les données sources (fichier CSV volumineux)",
+    "noData": "Il n'y a pas de données pour cette période.",
+    "loadError": "Les données n'ont pas pu être chargées. Réessayez.",
+    "retry": "Réessayer",
+    "loading": "Chargement des données…",
+    "moreCharts": "Autres graphiques",
+    "showValues": "Afficher les valeurs"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "Sièges au Riksdag",
+      "finding": "{{party}} a le plus de sièges : {{seats}} sur {{total}}",
+      "explainer": "Les sièges occupés aujourd'hui par les députés de chaque parti au Riksdag. Sièges comptés : {{total}}."
+    },
+    "parties": {
+      "title": "Votes enregistrés par parti",
+      "finding": "{{period}} : les députés de {{party}} ont le plus de votes enregistrés ({{count}})",
+      "explainer": "Les votes enregistrés de chaque parti dans l'année : oui, non, abstention et absent. Les grands partis enregistrent plus de votes. Votes enregistrés : {{total}}."
+    },
+    "committees": {
+      "title": "Documents par commission",
+      "finding": "{{period}} : {{committee}} a traité le plus de documents ({{count}})",
+      "explainer": "Les documents traités par chaque commission dans l'année. Documents comptés : {{total}}."
+    },
+    "coalitions": {
+      "title": "À quelle fréquence les partis votent pareil",
+      "finding": "{{pair}} ont voté le plus souvent de la même façon : dans {{share}} des scrutins avec les deux",
+      "explainer": "Pour chaque paire de partis, la part des scrutins où les deux ont voté de la même façon. Les députés sans parti ne sont pas comptés. Paires comparées : {{pairs}}."
+    },
+    "electionCycle": {
+      "title": "Scrutins par an dans chaque législature",
+      "finding": "{{period}} : le plus de scrutins a eu lieu en {{year}} ({{count}})",
+      "explainer": "Les scrutins tenus chaque année de la législature. Une année compte dans la législature où elle commence. Années comptées : {{years}}."
+    },
+    "seasonalPatterns": {
+      "title": "Scrutins par trimestre",
+      "finding": "{{period}} : le trimestre le plus actif était {{quarter}} ({{count}} scrutins)",
+      "explainer": "Les scrutins tenus chaque trimestre de l'année. Scrutins comptés : {{total}}."
+    },
+    "preElection": {
+      "title": "Le dernier trimestre de chaque année avant l'élection",
+      "finding": "Scrutins au dernier trimestre {{year}} : {{count}}",
+      "explainer": "Le trimestre d'octobre à décembre de chaque année avant l'élection, comparé à l'année précédente. Années comptées : {{years}}."
+    },
+    "anomalyDetection": {
+      "title": "Trimestres inhabituels",
+      "finding": "Le plus fréquent : {{type}} ({{count}} sur {{total}} trimestres inhabituels)",
+      "explainer": "Trimestres dont les scrutins, la présence ou les documents étaient loin de la normale pour la saison. Trimestres inhabituels : {{total}}.",
+      "types": {
+        "attendance": "Présence inhabituelle",
+        "votes": "Nombre de scrutins inhabituel",
+        "document": "Nombre de documents inhabituel",
+        "votesAndAttendance": "Scrutins et présence inhabituels"
+      }
+    },
+    "ministers": {
+      "title": "Production des ministères",
+      "finding": "{{period}} : {{ministry}} a produit le plus de documents ({{count}})",
+      "findingOne": "{{period}} : {{ministry}} a produit {{count}} documents",
+      "explainer": "Les documents et projets de loi produits chaque trimestre de l'année. Ministères dans les données : {{ministries}}."
+    },
+    "risk": {
+      "title": "Score de risque moyen par parti",
+      "finding": "Les députés de {{party}} ont le score de risque moyen le plus élevé : {{score}}",
+      "explainer": "Le score de risque moyen des députés de chaque parti, pondéré par le nombre de députés. Les députés sans parti ne sont pas comptés. Députés comptés : {{members}}."
+    },
+    "politician": {
+      "title": "Députés par niveau de risque",
+      "finding": "Niveau de risque de la plupart des députés : {{level}} ({{count}} sur {{total}})",
+      "explainer": "Combien de députés ont un niveau de risque faible, moyen ou élevé. Députés comptés : {{total}}.",
+      "levels": {
+        "low": "Faible",
+        "medium": "Moyen",
+        "high": "Élevé"
+      }
+    },
+    "related": "Autres tableaux de bord",
+    "allDashboards": "Tous les tableaux de bord",
+    "newViews": "Votes, présence et commissions",
+    "governmentAlignment": {
+      "title": "Votes avec le gouvernement",
+      "pageTitle": "Votes avec le gouvernement | Riksdagsmonitor",
+      "lead": "À quelle fréquence chaque parti vote comme le gouvernement.",
+      "finding": "{{period}} : {{party}} a voté avec le gouvernement dans {{share}} des votes",
+      "explainer": "La part des votes où chaque parti a voté comme les partis du gouvernement. Votes comptés : {{votes}}. Avec peu de votes, un seul vote peut beaucoup changer une part."
+    },
+    "closeVotes": {
+      "title": "Votes les plus serrés",
+      "pageTitle": "Votes les plus serrés | Riksdagsmonitor",
+      "lead": "Les votes du Riksdag avec le plus petit écart entre oui et non.",
+      "finding": "{{period}} : le vote le plus serré portait sur {{matter}}, avec un écart de {{margin}}",
+      "narrow": "Écart de {{margin}} ou moins",
+      "explainer": "L'écart entre oui et non en séance pour chaque vote, le plus petit d'abord. Votes sur la période : {{votes}}. Chaque objet renvoie à l'article qui en parle, ou au vote sur data.riksdagen.se."
+    },
+    "attendance": {
+      "title": "Présence",
+      "pageTitle": "Présence | Riksdagsmonitor",
+      "lead": "À quelle fréquence les députés de chaque parti étaient présents aux votes du Riksdag.",
+      "finding": "{{period}} : {{party}} a la meilleure présence, présent pour {{share}} des votes",
+      "explainer": "La part des votes de chaque parti où ses députés étaient présents. Votes comptés : {{votes}}. Recherchez un député ci-dessous.",
+      "lookupLabel": "Rechercher un député",
+      "lookupButton": "Afficher la présence",
+      "member": "{{name}} était présent pour {{share}} des votes sur cette période.",
+      "memberNone": "Aucun vote enregistré pour {{name}} sur cette période.",
+      "memberUnknown": "Aucun député de ce nom. Choisissez un nom dans la liste."
+    },
+    "committeeWorkload": {
+      "title": "Charge de travail des commissions",
+      "pageTitle": "Charge de travail des commissions | Riksdagsmonitor",
+      "lead": "Les affaires reçues par chaque commission du Riksdag et les rapports qu'elle a rendus.",
+      "finding": "{{period}} : {{committee}} a reçu le plus d'affaires ({{count}})",
+      "explainer": "Les affaires reçues par chaque commission et les rapports qu'elle a remis dans l'année. Affaires reçues : {{received}}. Rapports remis : {{reported}}."
+    }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "S'abonner",
+      "lead": "Tout le contenu du site est gratuit. Un abonnement ouvre les tableaux de bord interactifs pour les abonnés et ajoute un point hebdomadaire, l'historique complet des votes de chaque député et des prévisions pour les commissions."
+    },
+    "compare": {
+      "title": "Gratuit et pour les abonnés",
+      "feature": "Fonctionnalité",
+      "free": "Gratuit",
+      "subscriber": "Abonné",
+      "included": "Inclus",
+      "notIncluded": "Non inclus",
+      "rows": {
+        "news": "Actualités et analyses",
+        "dashboards": "Les tableaux de bord gratuits",
+        "subscriberDashboards": "Les tableaux de bord interactifs pour les abonnés",
+        "openData": "Téléchargement des données ouvertes",
+        "learn": "Leçons de la rubrique Apprendre",
+        "briefing": "Point hebdomadaire par e-mail",
+        "histories": "Historique complet des votes de chaque député",
+        "forecasts": "Prévisions pour les commissions",
+        "alerts": "Recherches enregistrées avec alertes par e-mail"
+      }
+    },
+    "plans": {
+      "legend": "Choisissez une formule",
+      "monthly": "Mensuelle",
+      "yearly": "Annuelle",
+      "perMonth": "{{price}} par mois",
+      "perYear": "{{price}} par an",
+      "yearlyNote": "Deux mois offerts par rapport au paiement mensuel."
+    },
+    "form": {
+      "email": "Adresse e-mail",
+      "emailHelp": "Connectez-vous avant de payer. Nous vous envoyons un lien par e-mail ; ouvrez-le pour revenir ici et payer la formule choisie.",
+      "sendLink": "M'envoyer un lien de connexion",
+      "sendingLink": "Envoi du lien…",
+      "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.org.",
+      "continue": "Passer au paiement",
+      "busy": "Ouverture de la page de paiement…",
+      "secure": "Vous payez sur la page sécurisée du prestataire de paiement, et vos données de carte n'arrivent jamais sur ce site. Les taxes sont ajoutées là où votre pays l'exige. Vous pouvez résilier à tout moment."
+    },
+    "notice": {
+      "cancelled": "Aucun paiement n'a été effectué. Choisissez une formule ci-dessous pour réessayer.",
+      "confirming": "Votre paiement est en cours de confirmation. L'espace membres s'ouvrira dès que ce sera fait.",
+      "stillConfirming": "Votre paiement est toujours en cours de confirmation. Cela peut prendre quelques minutes.",
+      "failed": "Le paiement n'a pas abouti et aucun abonnement n'a été créé. Réessayez ou utilisez une autre carte.",
+      "unavailable": "L'abonnement est temporairement indisponible. Le reste du site fonctionne normalement. Veuillez réessayer plus tard.",
+      "checkEmail": "Consultez vos e-mails. Nous vous avons envoyé un lien de connexion. Ouvrez-le sur cet appareil pour passer au paiement.",
+      "signin": "Connectez-vous pour terminer. Saisissez votre adresse e-mail ci-dessous et nous vous enverrons un lien de connexion.",
+      "alreadyActive": "Vous avez déjà un abonnement.",
+      "paymentFailed": "Votre dernier paiement a échoué. Mettez à jour votre carte sous Modifier ou résilier la formule pour garder votre abonnement.",
+      "subscriptionEnded": "Votre abonnement a pris fin. Choisissez une formule pour vous réabonner.",
+      "cancelsOn": "Votre abonnement prend fin le {{date}}. Vous gardez un accès complet jusque-là."
+    },
+    "links": {
+      "signIn": "Se connecter",
+      "members": "Ouvrir l'espace membres",
+      "plans": "Voir les formules",
+      "reload": "Vérifier à nouveau"
+    },
+    "account": {
+      "title": "Votre compte",
+      "planTitle": "Votre formule",
+      "loading": "Chargement de votre formule…",
+      "plan": "Formule",
+      "renewsOn": "Renouvellement le",
+      "endsOn": "Prend fin le",
+      "endedOn": "A pris fin le",
+      "manage": "Modifier ou résilier la formule",
+      "manageHelp": "Vous modifiez ou résiliez votre formule sur la page du prestataire de paiement, puis revenez ici.",
+      "signedOut": "Connectez-vous pour voir votre compte.",
+      "noPlan": "Vous n'avez pas d'abonnement.",
+      "unavailable": "Votre formule ne peut pas être affichée pour le moment. Veuillez réessayer plus tard.",
+      "portalUnavailable": "Les changements de formule sont temporairement indisponibles. Veuillez réessayer plus tard."
+    }
+  },
+  "alerts": {
+    "save": {
+      "button": "Enregistrer cette recherche",
+      "busy": "Enregistrement…",
+      "saved": "Enregistrée – retrouvez vos recherches enregistrées dans l'espace membres.",
+      "signedOut": "Les abonnés peuvent recevoir des alertes pour cette recherche",
+      "ended": "Votre abonnement a pris fin. Renouvelez-le pour recevoir des alertes pour cette recherche.",
+      "limit": "Vous avez déjà 25 recherches enregistrées, le maximum autorisé. Supprimez-en une dans l'espace membres pour enregistrer celle-ci.",
+      "invalid": "Une recherche enregistrée doit comporter de 2 à 200 caractères.",
+      "failed": "La recherche n'a pas pu être enregistrée. Veuillez réessayer.",
+      "retry": "Réessayer"
+    },
+    "links": {
+      "savedSearches": "Vos recherches enregistrées",
+      "renew": "Renouveler votre abonnement"
+    }
+  },
+  "members": {
+    "gate": {
+      "checking": "Vérification de votre abonnement…",
+      "signedOut": "Connectez-vous pour ouvrir l'espace membres.",
+      "sessionExpired": "Votre session a expiré. Reconnectez-vous pour continuer.",
+      "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir l'espace membres.",
+      "renew": "Renouveler votre abonnement",
+      "unavailable": "L'espace membres est temporairement indisponible. Veuillez réessayer plus tard."
+    },
+    "hub": {
+      "title": "Espace membres",
+      "lead": "Tout ce que votre abonnement apporte, au même endroit.",
+      "newCount": "Nouveaux éléments dans vos dernières alertes : {{count}}",
+      "links": {
+        "history": "Historiques de vote",
+        "forecasts": "Prévisions des commissions",
+        "briefings": "Lettres hebdomadaires",
+        "searches": "Recherches enregistrées"
+      }
+    },
+    "history": {
+      "title": "Historiques de vote",
+      "lead": "Chaque vote exprimé par un député pendant cette législature, du plus récent au plus ancien.",
+      "searchLabel": "Trouver un député",
+      "searchHelp": "Saisissez une partie d'un nom, puis choisissez un député dans la liste.",
+      "matches": "Députés correspondants : {{count}}",
+      "loading": "Chargement des votes…",
+      "missing": "Il n'y a pas encore d'historique de vote pour ce député. Il sera ajouté lors de la prochaine mise à jour nocturne.",
+      "failed": "Les votes n'ont pas pu être chargés. Veuillez réessayer.",
+      "noVotes": "Ce député n'a pas encore voté pendant cette législature.",
+      "tookSeat": "A pris son siège le {{date}}.",
+      "caption": "Votes de {{name}} pendant cette législature : {{count}}",
+      "columns": {
+        "date": "Date",
+        "matter": "Dossier",
+        "subject": "Objet",
+        "vote": "Vote"
+      },
+      "votes": {
+        "yes": "Pour",
+        "no": "Contre",
+        "abstain": "Abstention",
+        "absent": "Absent"
+      }
+    },
+    "forecasts": {
+      "title": "Prévisions des commissions",
+      "lead": "Quand chaque commission devrait rendre son rapport sur ses dossiers ouverts, d'après la durée observée pendant cette législature.",
+      "week": "semaine {{week}}, {{year}}",
+      "expected": "Attendu en {{week}}",
+      "basis": "D'après la durée médiane de traitement de la commission pendant cette législature ({{count}} dossiers)",
+      "tooLittleData": "Trop peu de données pour estimer",
+      "empty": "Aucune commission n'a de dossier ouvert pour le moment."
+    },
+    "briefings": {
+      "title": "Lettres hebdomadaires",
+      "lead": "Tous les numéros de la lettre hebdomadaire, du plus récent au plus ancien.",
+      "empty": "Il n'y a pas encore de lettre. La première arrive cette semaine.",
+      "read": "Lire",
+      "readLabel": "Lire {{title}}",
+      "loading": "Chargement de la lettre…",
+      "failed": "La lettre n'a pas pu être chargée. Veuillez réessayer."
+    },
+    "searches": {
+      "title": "Recherches enregistrées",
+      "lead": "Nous vous envoyons un e-mail quand un nouvel élément correspond à une recherche enregistrée.",
+      "listTitle": "Vos recherches enregistrées",
+      "new": "Nouveau",
+      "newCount": "Nouveaux éléments dans la dernière alerte : {{count}}",
+      "savedOn": "Enregistrée le {{date}}",
+      "delete": "Supprimer",
+      "deleteLabel": "Supprimer la recherche enregistrée « {{query}} »",
+      "deleted": "La recherche enregistrée a été supprimée.",
+      "deleteFailed": "La recherche enregistrée n'a pas pu être supprimée. Veuillez réessayer.",
+      "empty": "Vous n'avez aucune recherche enregistrée. Lancez une recherche sur la page d'accueil, puis choisissez de l'enregistrer.",
+      "failed": "Vos recherches enregistrées n'ont pas pu être chargées. Veuillez réessayer."
+    }
+  },
+  "signIn": {
+    "title": "Se connecter",
+    "lead": "Nous vous envoyons un lien par e-mail. Ouvrez-le sur cet appareil et vous êtes connecté ; il n'y a pas de mot de passe.",
+    "email": "Adresse e-mail",
+    "submit": "M'envoyer un lien de connexion",
+    "noAccount": "Pas encore d'abonnement ?",
+    "invalidEmail": "Saisissez une adresse e-mail valide, par exemple nom@example.org.",
+    "sent": "Consultez vos e-mails. Nous vous avons envoyé un lien de connexion ; ouvrez-le sur cet appareil.",
+    "unavailable": "La connexion est temporairement indisponible. Veuillez réessayer plus tard.",
+    "errors": {
+      "linkExpired": "Ce lien de connexion a expiré ou a déjà été utilisé. Saisissez votre e-mail pour en recevoir un nouveau.",
+      "unavailable": "La connexion n'a pas fonctionné pour le moment. Veuillez réessayer."
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "Vos données",
+      "downloadHelp": "Téléchargez en un seul fichier tout ce que nous conservons à votre sujet.",
+      "download": "Télécharger mes données",
+      "downloaded": "Vos données ont été téléchargées.",
+      "downloadFailed": "Vos données n'ont pas pu être téléchargées. Veuillez réessayer.",
+      "deleteHelp": "Supprimer votre compte met fin immédiatement à votre abonnement et efface vos recherches enregistrées et vos alertes. Cette action est irréversible.",
+      "delete": "Supprimer mon compte",
+      "dialogTitle": "Supprimer votre compte ?",
+      "dialogHelp": "Votre abonnement prend fin maintenant, et votre compte, vos recherches enregistrées et vos alertes sont supprimés. Saisissez DELETE pour confirmer.",
+      "confirmLabel": "Saisissez DELETE",
+      "confirm": "Supprimer mon compte",
+      "cancel": "Annuler",
+      "deleted": "Votre compte a été supprimé.",
+      "deleteFailed": "Votre compte n'a pas été supprimé. Veuillez réessayer plus tard.",
+      "home": "Aller à la page d'accueil"
+    }
+  },
+  "dashboardGate": {
+    "checking": "Vérification de votre abonnement…",
+    "title": "Pour les abonnés",
+    "sentence": "Ce tableau de bord est destiné aux abonnés. Connectez-vous si vous êtes déjà abonné, ou découvrez ce que comprend un abonnement.",
+    "subscribe": "S’abonner",
+    "signIn": "Se connecter",
+    "whatYouGet": "Ce que vous offre ce tableau de bord",
+    "freeLead": "Les tableaux de bord gratuits restent ouverts à tous :",
+    "freeNames": {
+      "attendance": "Présence",
+      "closeVotes": "Votes serrés",
+      "governmentAlignment": "Votes avec le gouvernement",
+      "committeeWorkload": "Charge de travail des commissions"
+    },
+    "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir ce tableau de bord.",
+    "renew": "Renouveler votre abonnement",
+    "unavailable": "Nous ne pouvons pas vérifier votre abonnement pour le moment, ce tableau de bord ne peut donc pas s'ouvrir. Veuillez réessayer plus tard."
+  },
+  "dashboardHub": {
+    "title": "Tableaux de bord",
+    "intro": "Des graphiques et des tableaux tirés des archives du Riksdag. Chacun explique ce qu'il montre et permet de télécharger les données en CSV.",
+    "caption": "14 tableaux de bord. Les tableaux gratuits ne demandent aucun compte ; les 10 marqués Abonnés demandent un abonnement.",
+    "columns": {
+      "dashboard": "Tableau de bord",
+      "shows": "Ce qu'il montre",
+      "access": "Accès"
+    },
+    "free": "Gratuit",
+    "subscribers": "Abonnés",
+    "names": {
+      "attendance": "Présence",
+      "closeVotes": "Votes serrés",
+      "governmentAlignment": "Votes avec le gouvernement",
+      "committeeWorkload": "Charge de travail des commissions",
+      "parties": "Partis",
+      "coalitions": "Coalitions",
+      "committees": "Commissions",
+      "ministers": "Ministres",
+      "politician": "Députés",
+      "electionCycle": "Cycle électoral",
+      "preElection": "Avant l'élection",
+      "seasonalPatterns": "Rythmes saisonniers",
+      "anomalyDetection": "Activité inhabituelle",
+      "risk": "Indicateurs de risque"
+    },
+    "shows": {
+      "attendance": "La fréquence à laquelle les députés de chaque parti étaient présents aux votes, avec une recherche par député.",
+      "closeVotes": "Les votes de cette session avec le plus petit écart entre oui et non.",
+      "governmentAlignment": "La fréquence à laquelle chaque parti vote comme le gouvernement, sur cette session et cette législature.",
+      "committeeWorkload": "Les affaires reçues par chaque commission et les rapports qu'elle a rendus, année par année.",
+      "parties": "Comment chaque parti a voté, proposé et remporté des votes au fil du temps.",
+      "coalitions": "Quels partis votent ensemble, et comment cela a évolué.",
+      "committees": "Qui siège dans chaque commission et comment les commissions travaillent ensemble.",
+      "ministers": "Chaque ministre, son ministère et les dossiers dont il répond.",
+      "politician": "Un député à la fois : ses commissions, ses votes et ses propositions.",
+      "electionCycle": "Comment l'activité du Riksdag monte et descend au fil de chaque législature de quatre ans.",
+      "preElection": "L'activité des mois précédant l'élection de septembre 2026, comparée aux législatures précédentes.",
+      "seasonalPatterns": "À quel moment de l'année le Riksdag vote, débat et décide le plus.",
+      "anomalyDetection": "Les votes et les tendances très éloignés de l'habitude, et pourquoi ils se distinguent.",
+      "risk": "Des signes comme de longues absences ou des votes dissidents fréquents, expliqués un par un."
     }
   }
 }

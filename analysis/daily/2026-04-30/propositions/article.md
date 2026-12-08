@@ -3,7 +3,7 @@ date: 2026-04-30
 subfolder: propositions
 slug: 2026-04-30-propositions
 source_folder: analysis/daily/2026-04-30/propositions
-generated_at: 2026-10-25T15:04:00.984Z
+generated_at: 2026-12-08T09:16:19.734Z
 language: en
 layout: article
 ---

@@ -37,18 +37,25 @@
   </script>
 </head>
 <body>
-  <header role="banner">
-    <nav aria-label="Main navigation">
-      <a href="/" class="logo">Riksdagsmonitor</a>
-      <ul>
-        <li><a href="/index.html">Dashboard</a></li>
-        <li><a href="/news/" aria-current="page">News</a></li>
-        <li><a href="/political-intelligence.html">Intelligence</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main id="main-content">
+    <a class="rm-skip-link" href="#main-content" data-rm-frame-item="skip" data-i18n="frame.skipLink">Skip to content</a>
+    <header class="rm-frame-header" data-rm-frame="header" role="banner">
+      <div class="rm-frame-header-inner rm-wrap">
+        <a class="rm-frame-name" href="../../index.html" data-rm-frame-item="name"><span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span><span class="rm-frame-tagline" data-i18n="frame.tagline">Sweden&#039;s parliament, explained. Open source.</span></a>
+        <nav class="rm-frame-menu" aria-label="Main menu" data-i18n-attr="aria-label:frame.menuLabel">
+          <ul class="rm-frame-menu-list" role="list" data-rm-frame-menu data-rm-members-label="Members&#039; area">
+            <li><a href="../../news/index.html" data-rm-frame-item="news" aria-current="page" data-i18n="frame.menu.news">News</a></li>
+            <li><a href="../../dashboard/index.html" data-rm-frame-item="dashboards" data-i18n="frame.menu.dashboards">Dashboards</a></li>
+            <li><a href="../../learn/index.html" data-rm-frame-item="learn" data-i18n="frame.menu.learn">Learn</a></li>
+          </ul>
+        </nav>
+        <div class="rm-frame-tools">
+          <span class="rm-frame-language" data-rm-frame-item="language"><span class="rm-lang-picker-slot" data-rm-language-slot><span class="rm-lang-picker-current" aria-hidden="true">English</span></span></span>
+          <button id="theme-toggle" class="rm-theme-switch" type="button" aria-pressed="false" data-rm-theme-switch data-rm-frame-item="theme" data-i18n="frame.theme.label">Dark theme</button>
+          <a class="rm-frame-account" href="../../subscribe/index.html" data-rm-account-link data-rm-account-label="Your account" data-rm-frame-item="account" data-i18n="frame.subscribe">Subscribe</a>
+        </div>
+      </div>
+    </header>
+<main id="main-content">
     <article aria-labelledby="article-title">
       <header class="article-header">
         <div class="article-meta">
@@ -122,5 +129,39 @@
   <footer role="contentinfo">
     <p>Riksdagsmonitor is an open-source Swedish parliamentary intelligence platform by <a href="https://hack23.com">Hack23 AB</a>.</p>
   </footer>
+    <footer class="rm-frame-footer" data-rm-frame="footer" role="contentinfo">
+      <div class="rm-frame-footer-inner rm-wrap">
+        <nav class="rm-frame-footer-nav" aria-label="Site information" data-i18n-attr="aria-label:frame.footer.label">
+          <ul class="rm-frame-footer-list" role="list">
+            <li><a href="https://www.hack23.com/riksdagsmonitor.html" rel="noopener noreferrer" data-i18n="frame.footer.about">About</a></li>
+            <li><a href="../../open-data/index.html" data-i18n="frame.footer.openData">Open data</a></li>
+            <li><a href="../../privacy.html" data-i18n="frame.footer.privacy">Privacy</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" data-i18n="frame.footer.accessibility">Accessibility</a></li>
+            <li><a href="../../sitemap.html" data-i18n="frame.footer.sitemap">Site map</a></li>
+            <li><a href="https://github.com/Hack23/riksdagsmonitor" rel="noopener noreferrer" data-i18n="frame.footer.sourceCode">Source code</a></li>
+          </ul>
+        </nav>
+        <nav class="rm-frame-languages" aria-label="Languages" data-i18n-attr="aria-label:frame.footer.languages">
+          <ul class="rm-frame-languages-list" role="list">
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html" lang="en" hreflang="en" aria-current="true" data-rm-frame-language="en">English</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index_sv.html" lang="sv" hreflang="sv" data-rm-frame-language="sv">Svenska</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=da" lang="da" hreflang="da" data-rm-frame-language="da">Dansk</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=no" lang="nb" hreflang="nb" data-rm-frame-language="no">Norsk</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=fi" lang="fi" hreflang="fi" data-rm-frame-language="fi">Suomi</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=de" lang="de" hreflang="de" data-rm-frame-language="de">Deutsch</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=fr" lang="fr" hreflang="fr" data-rm-frame-language="fr">Français</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=es" lang="es" hreflang="es" data-rm-frame-language="es">Español</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=nl" lang="nl" hreflang="nl" data-rm-frame-language="nl">Nederlands</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=ar" lang="ar" hreflang="ar" dir="rtl" data-rm-frame-language="ar">العربية</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=he" lang="he" hreflang="he" dir="rtl" data-rm-frame-language="he">עברית</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=ja" lang="ja" hreflang="ja" data-rm-frame-language="ja">日本語</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=ko" lang="ko" hreflang="ko" data-rm-frame-language="ko">한국어</a></li>
+            <li><a href="../../news/2026-05-08-realtime-pulse/index.html?lang=zh" lang="zh" hreflang="zh" data-rm-frame-language="zh">中文</a></li>
+          </ul>
+        </nav>
+        <p class="rm-frame-credit" data-i18n="frame.footer.credit">Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/browser/i18n-entry.ts"></script>
 </body>
 </html>

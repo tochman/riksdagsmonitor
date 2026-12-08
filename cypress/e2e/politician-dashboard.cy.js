@@ -14,6 +14,9 @@
 
 describe('Politician Dashboard', () => {
   beforeEach(() => {
+    // A subscriber dashboard (U5, ADR-002): an active subscriber, so the
+    // gate shows the charts.
+    cy.stubSubscriber();
     cy.visit('/politician-dashboard.html');
   });
 
@@ -30,8 +33,14 @@ describe('Politician Dashboard', () => {
     });
 
     it('should have dashboard header', () => {
+      // The page heading is the dashboard's name (Direction A, U5); the
+      // framework's finding opens its section as an h2, and the old header
+      // opens "More charts", below the demo-data notice.
+      cy.get('main h1.rm-dashboard-name').should('be.visible');
+      cy.get('[data-rm-dashboard="politician"] h2[data-rm-part="heading"]').should('be.visible');
       cy.get('.dashboard-header').should('be.visible');
-      cy.get('.dashboard-header h1').should('be.visible');
+      cy.get('.dashboard-header h2.rm-more-charts').should('be.visible');
+      cy.get('.wip-banner').should('be.visible');
     });
 
     it('should have chart cards container', () => {
@@ -205,7 +214,7 @@ describe('Politician Dashboard', () => {
 
     it('should have sufficient color contrast', () => {
       // Visual check - ensure text is visible
-      cy.get('.dashboard-header h1').should('be.visible');
+      cy.get('[data-rm-dashboard="politician"] h2[data-rm-part="heading"]').should('be.visible');
       cy.get('.chart-card').first().then(($card) => {
         if ($card.length > 0) {
           cy.wrap($card).should('be.visible');
@@ -283,12 +292,21 @@ describe('Politician Dashboard', () => {
       cy.get('link[rel="stylesheet"]').should('exist');
     });
 
-    it('should have cyberpunk theme elements', () => {
-      cy.get('.chart-card').first().then(($card) => {
-        if ($card.length > 0) {
-          // Check for border styling (cyberpunk theme)
-          cy.wrap($card).should('have.css', 'border');
-        }
+    // US-0405 U9: the old "cyberpunk theme elements" check, updated on
+    // purpose to the Direction A ground, ink and square panel edges.
+    it('should have the Direction A ground, ink and square panel edges', () => {
+      cy.visit('/politician-dashboard.html', {
+        onBeforeLoad(win) {
+          win.localStorage.setItem('riksdagsmonitor-theme', 'light');
+        },
+      });
+      cy.get('body').should('have.css', 'background-color', 'rgb(255, 255, 255)');
+      cy.get('body').should('have.css', 'color', 'rgb(21, 25, 31)');
+      cy.get('.chart-card, .rm-gate, .rm-gate-notice').should('have.length.at.least', 1).each(($panel) => {
+        const cs = getComputedStyle($panel[0]);
+        expect(cs.borderRadius, `${$panel[0].className} corners`).to.equal('0px');
+        expect(cs.boxShadow, `${$panel[0].className} shadow`).to.equal('none');
+        expect(cs.backgroundImage, `${$panel[0].className} background`).to.equal('none');
       });
     });
   });

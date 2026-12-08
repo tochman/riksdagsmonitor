@@ -40,11 +40,14 @@ function collectArticleFiles(dir: string): string[] {
 /**
  * Scan news directory and group articles by language.
  * Supports date-based subdirectory structure: news/{year}/{month}/article.html
+ *
+ * @param newsDir - The folder to scan; defaults to the site's `news/`. The
+ *   homepage generator passes its own input folder (U4).
  */
-export function scanNewsArticles(): Record<string, NewsArticleMetadata[]> {
+export function scanNewsArticles(newsDir: string = NEWS_DIR): Record<string, NewsArticleMetadata[]> {
   console.log('\n📰 Scanning for articles...');
 
-  const filePaths: string[] = collectArticleFiles(NEWS_DIR);
+  const filePaths: string[] = collectArticleFiles(newsDir);
 
   console.log(`  Found ${filePaths.length} article files`);
 
@@ -56,7 +59,7 @@ export function scanNewsArticles(): Record<string, NewsArticleMetadata[]> {
     const metadata: NewsArticleMetadata | null = parseArticleMetadata(filePath);
 
     if (metadata) {
-      metadata.slug = path.relative(NEWS_DIR, filePath).split(path.sep).join('/');
+      metadata.slug = path.relative(newsDir, filePath).split(path.sep).join('/');
 
       if (articlesByLang[metadata.lang]) {
         articlesByLang[metadata.lang]!.push(metadata);

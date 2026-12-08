@@ -26,14 +26,14 @@ export const SORTING = `
     }
 
     function updateURL() {
-      const typeFilter = document.getElementById('filter-type').value;
+      const kinds = selectedKinds();
       const topicFilter = document.getElementById('filter-topic').value;
       const sortFilter = document.getElementById('filter-sort').value;
       const searchInput = document.getElementById('search-input').value.trim();
       const params = new URLSearchParams();
       const keepLang = new URLSearchParams(window.location.search).get('lang');
       if (keepLang) params.set('lang', keepLang);
-      if (typeFilter !== 'all') params.set('type', typeFilter);
+      if (kinds.length > 0) params.set('type', kinds.join(','));
       if (topicFilter !== 'all') params.set('topic', topicFilter);
       if (sortFilter !== 'date-desc') params.set('sort', sortFilter);
       if (searchInput) params.set('q', searchInput);

@@ -36,6 +36,45 @@ const NEWS_DIR = path.join(ROOT_DIR, 'news');
 
 const LANGUAGES: readonly Language[] = ['en', 'sv'];
 
+/** A lesson page file name: `<n>-<slug>-<en|sv>.html`. */
+const LESSON_FILE = /^(\d+-[a-z0-9-]+)-(en|sv)\.html$/;
+
+/**
+ * The U4 public pages that exist on disk: Learn and its lessons (each
+ * lesson linked to its other language), the privacy page in English and
+ * Swedish, and the open-data page; and the U6 Subscribe page.
+ */
+function publicPageEntries(): string {
+  let xml = '';
+  const entry = (rel: string, changefreq: string, priority: string, alternates?: HreflangAlternate[]): void => {
+    if (!existsAtRoot(rel)) return;
+    xml += generateUrlEntry(rel, getFileModTime(path.join(ROOT_DIR, rel)), changefreq, priority, alternates);
+  };
+  entry('learn/index.html', 'monthly', '0.7');
+  const learnDir = path.join(ROOT_DIR, 'learn');
+  const lessons = fs.existsSync(learnDir) ? fs.readdirSync(learnDir).filter((f) => LESSON_FILE.test(f)).sort() : [];
+  for (const file of lessons) {
+    const base = LESSON_FILE.exec(file)?.[1] ?? '';
+    const alternates: HreflangAlternate[] = (['en', 'sv'] as const)
+      .map((lang) => ({ lang, href: `learn/${base}-${lang}.html` }))
+      .filter((alt) => existsAtRoot(alt.href));
+    entry(`learn/${file}`, 'monthly', '0.6', alternates);
+  }
+  const privacyAlternates: HreflangAlternate[] = [
+    { lang: 'en', href: 'privacy.html' },
+    { lang: 'sv', href: 'privacy_sv.html' },
+    { lang: 'x-default', href: 'privacy.html' },
+  ].filter((alt) => existsAtRoot(alt.href));
+  entry('privacy.html', 'monthly', '0.3', privacyAlternates);
+  entry('privacy_sv.html', 'monthly', '0.3', privacyAlternates);
+  entry('open-data/index.html', 'weekly', '0.6');
+  // U6: the Subscribe page. The account page is personal (noindex) and is
+  // left out on purpose, as are U8's members' area (`members/`) and
+  // sign-in page (`sign-in/`).
+  entry('subscribe/index.html', 'monthly', '0.5');
+  return xml;
+}
+
 /** True when `relPath` (relative to the site root) exists on disk. */
 function existsAtRoot(relPath: string): boolean {
   return fs.existsSync(path.join(ROOT_DIR, relPath));
@@ -118,6 +157,11 @@ export function generateSitemap(): string {
     'anomaly-detection',
     'ministers',
     'risk',
+    // The four views on the shared dashboard framework (U5).
+    'government-alignment',
+    'close-votes',
+    'attendance',
+    'committee-workload',
   ] as const;
 
   SPECIALISED_DASHBOARDS.forEach((slug) => {
@@ -185,6 +229,8 @@ export function generateSitemap(): string {
     const lastmod = getFileModTime(path.join(ROOT_DIR, file));
     xml += generateUrlEntry(file, lastmod, 'daily', '0.7');
   }
+
+  xml += publicPageEntries();
 
   const newsIndexFileFor = (lang: Language): string =>
     lang === 'en' ? 'index.html' : `index_${lang}.html`;

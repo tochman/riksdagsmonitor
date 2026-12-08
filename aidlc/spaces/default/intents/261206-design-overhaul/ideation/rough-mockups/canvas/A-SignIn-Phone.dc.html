@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chamber sign-in, phone</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#1f45b5}a:hover{color:#15318a}
+a[href="#main"]:focus{top:8px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1f45b5;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff; font-size: 17px; line-height: 1.55">
+<a href="#main" style="position: absolute; left: 8px; top: -60px; background: #15191f; color: #fff; padding: 10px 16px; border-radius: 4px; z-index: 10">Skip to content</a>
+
+<header style="border-bottom: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px">
+<div style="display: grid; gap: 0">
+<a href="Main.dc.html" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: 26px; line-height: 1.15; color: #15191f; text-decoration: none; letter-spacing: -0.01em">Riksdagsmonitor</a>
+<span style="font-size: 14px; color: #4a5361">Sweden's parliament, explained. Open source.</span>
+</div>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 360px">
+<a href="A-News.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">News</a>
+<a href="A-Dashboards-Hub.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">Dashboards</a>
+<a href="A-Learn.dc.html" style="color: #15191f; text-decoration: none; padding: 10px 0">Learn</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">Language
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff; color: #15191f"><option>English</option><option>Svenska</option></select>
+</label>
+<button type="button" aria-pressed="false" aria-label="Dark theme" style="font: inherit; font-size: 15px; padding: 9px 12px; border: 1px solid #9aa3b0; border-radius: 4px; background: #fff; color: #15191f; cursor: pointer; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>Dark</button>
+<a href="A-Subscribe.dc.html" style="background: #1f45b5; color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 4px; font-weight: 600">Subscribe</a>
+</div>
+</header>
+
+<main id="main" style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<section aria-labelledby="signin-title" style="flex: 1 1 280px; max-width: 30rem">
+<h1 id="signin-title" style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 44px; line-height: 1.08; letter-spacing: -0.02em; margin: 0">Sign in</h1>
+<p style="margin: 12px 0 0; color: #3d4654">We'll email you a link that signs you in. There is no password to remember.</p>
+<form style="margin-top: 28px; display: grid; gap: 18px; border-top: 4px solid #15191f; padding-top: 24px">
+<div style="display: grid; gap: 6px">
+<label for="email" style="font-weight: 600; font-size: 15px">Email address</label>
+<input id="email" type="email" autocomplete="email" style="font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid #8a94a3; border-radius: 4px">
+</div>
+<button type="submit" style="justify-self: start; font: inherit; font-weight: 600; padding: 13px 24px; border: 0; border-radius: 4px; background: #1f45b5; color: #fff; cursor: pointer">Email me a sign-in link</button>
+</form>
+<p style="margin: 24px 0 0; font-size: 15px; color: #4a5361">No account yet? The same link creates one. <a href="A-Subscribe.dc.html">See what subscribers get</a>.</p>
+</section>
+
+<aside aria-label="About accounts" style="flex: 1 1 280px; border-top: 1px solid #d9dde3; padding-top: 20px; font-size: 16px; color: #3d4654">
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0 0 10px; color: #15191f">What an account is for</h2>
+<ul style="margin: 0; padding-left: 20px; display: grid; gap: 8px">
+<li>Saved searches, with an email when something new matches</li>
+<li>The weekly briefing</li>
+<li>Subscriber dashboards, if you subscribe</li>
+</ul>
+<p style="margin: 14px 0 0">Everything else on the site works without one. <a href="A-Privacy.dc.html">What we keep about you</a></p>
+</aside>
+</div>
+
+<section aria-label="Other states of this page" style="margin-top: 64px; border-top: 1px dashed #9aa3b0; padding-top: 16px">
+<p style="margin: 0 0 20px; font-size: 14px; color: #4a5361">Other states of this page, shown here for the mock-up</p>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+
+<div style="flex: 1 1 280px; border: 1px solid #d9dde3; padding: 20px">
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.1; margin: 0">Check your email</h2>
+<p style="margin: 12px 0 0; color: #3d4654">We sent a sign-in link to <strong style="color: #15191f">anna.lind@example.se</strong>. It works once, for 15 minutes.</p>
+<p style="margin: 12px 0 0; font-size: 15px; color: #4a5361">Nothing there? Check your spam folder, or <a href="#">send the link again</a>.</p>
+<p style="margin: 6px 0 0; font-size: 15px"><a href="#">Use a different email address</a></p>
+</div>
+
+<div style="flex: 1 1 280px; border: 1px solid #d9dde3; padding: 20px">
+<h2 style="font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; font-size: 32px; line-height: 1.1; margin: 0">Sign in</h2>
+<div role="alert" style="margin-top: 16px; border-top: 3px solid #a4161a; background: #fbeeee; padding: 12px 14px; font-size: 16px; display: flex; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a4161a" stroke-width="2" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 17h.01"></path></svg>
+<span>That address is missing an @. Enter it like name@example.se.</span>
+</div>
+<form style="margin-top: 16px; display: grid; gap: 14px">
+<div style="display: grid; gap: 6px">
+<label for="email2" style="font-weight: 600; font-size: 15px">Email address</label>
+<input id="email2" type="email" value="anna.lind.example.se" aria-invalid="true" aria-describedby="email2-err" style="font: inherit; font-size: 17px; padding: 12px 14px; border: 2px solid #a4161a; border-radius: 4px">
+<span id="email2-err" style="font-size: 15px; color: #a4161a">Enter an address with an @</span>
+</div>
+<button type="submit" style="justify-self: start; font: inherit; font-weight: 600; padding: 13px 24px; border: 0; border-radius: 4px; background: #1f45b5; color: #fff; cursor: pointer">Email me a sign-in link</button>
+</form>
+</div>
+
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #d9dde3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px 16px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; color: #4a5361">
+<span>Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.</span>
+<a href="#">About</a><a href="A-OpenData.dc.html">Open data</a><a href="A-Privacy.dc.html">Privacy</a><a href="#">Accessibility</a><a href="#">Source code</a>
+</div>
+<nav aria-label="Languages" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 40px">
+<ul style="list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid #eef0f3; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="14">
+<li><a href="#" lang="{{l.code}}" style="color: #3d4654">{{l.name}}</a></li>
+</sc-for>
+</ul>
+</nav>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: #4a5361">Design direction mock-up. The email address and link lifetime are sample content.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":360,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      langs: [
+        { code: 'en', name: 'English' }, { code: 'sv', name: 'Svenska' }, { code: 'da', name: 'Dansk' },
+        { code: 'no', name: 'Norsk' }, { code: 'fi', name: 'Suomi' }, { code: 'de', name: 'Deutsch' },
+        { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' }, { code: 'nl', name: 'Nederlands' },
+        { code: 'ar', name: 'العربية' }, { code: 'he', name: 'עברית' }, { code: 'ja', name: '日本語' },
+        { code: 'ko', name: '한국어' }, { code: 'zh', name: '中文' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

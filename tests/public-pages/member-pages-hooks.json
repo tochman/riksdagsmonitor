@@ -1,0 +1,131 @@
+{
+  "description": "U7 baseline: every script hook on the member pages, read from the generated pages on 2026-12-07 before the Direction A change. Each selector maps to how many times it appears on the page. The browser modules in src/browser/{billing,sign-in,members} and the Learn language CSS depend on them.",
+  "pages": {
+    "learn": {
+      "path": "learn/index.html",
+      "hooks": {
+        "[data-rm-learn-list=\"en\"]": 1,
+        "[data-rm-learn-list=\"sv\"]": 1,
+        "[data-rm-learn-empty]": 1
+      }
+    },
+    "subscribe": {
+      "path": "subscribe/index.html",
+      "hooks": {
+        "#billing-subscribe": 1,
+        "[data-rm-billing-notice]": 1,
+        "[data-rm-billing-form]": 1,
+        "[data-rm-billing-email-field]": 1,
+        "#billing-email": 1,
+        "#billing-email-help": 1,
+        "#billing-email-error": 1,
+        "[data-rm-billing-email-error]": 1,
+        "[data-rm-billing-continue]": 1,
+        "input[name=\"plan\"]": 2,
+        "input[name=\"plan\"][value=\"monthly\"]": 1,
+        "input[name=\"plan\"][value=\"yearly\"]": 1,
+        "[data-rm-billing-price]": 2,
+        "[data-rm-billing-price=\"monthly\"]": 1,
+        "[data-rm-billing-price=\"yearly\"]": 1,
+        "[data-rm-price-eur]": 2,
+        "[data-rm-price-key]": 2
+      }
+    },
+    "signIn": {
+      "path": "sign-in/index.html",
+      "hooks": {
+        "#sign-in": 1,
+        "[data-rm-signin-form]": 1,
+        "#signin-email": 1,
+        "#signin-email-error": 1,
+        "[data-rm-signin-error]": 1,
+        "[data-rm-signin-notice]": 1,
+        "[data-rm-signin-submit]": 1
+      }
+    },
+    "account": {
+      "path": "account/index.html",
+      "hooks": {
+        "#billing-account": 1,
+        "[data-rm-billing-plan-section]": 1,
+        "[data-rm-billing-loading]": 1,
+        "[data-rm-billing-notice]": 1,
+        "[data-rm-billing-plan-details]": 1,
+        "[data-rm-billing-plan-name]": 1,
+        "[data-rm-billing-date-label]": 1,
+        "[data-rm-billing-date]": 1,
+        "[data-rm-billing-portal]": 1,
+        "[data-rm-billing-portal-help]": 1,
+        "[data-rm-privacy-notice]": 1,
+        "[data-rm-privacy-controls]": 1,
+        "[data-rm-privacy-download]": 1,
+        "[data-rm-privacy-delete]": 1,
+        "dialog[data-rm-privacy-dialog]": 1,
+        "#privacy-confirm": 1,
+        "[data-rm-privacy-confirm-input]": 1,
+        "[data-rm-privacy-confirm]": 1,
+        "[data-rm-privacy-cancel]": 1
+      }
+    },
+    "membersHub": {
+      "path": "members/index.html",
+      "hooks": {
+        "#members-hub": 1,
+        "[data-rm-members-loading]": 1,
+        "[data-rm-members-notice]": 1,
+        "[data-rm-members-content]": 1,
+        "[data-rm-members-new-count]": 1
+      }
+    },
+    "membersVotingHistory": {
+      "path": "members/voting-history/index.html",
+      "hooks": {
+        "#members-voting-history": 1,
+        "[data-rm-members-loading]": 1,
+        "[data-rm-members-notice]": 1,
+        "[data-rm-members-content]": 1,
+        "#members-search": 1,
+        "[data-rm-members-search]": 1,
+        "#members-options": 1,
+        "[data-rm-members-options]": 1,
+        "[data-rm-members-match-count]": 1,
+        "[data-rm-members-history-status]": 1,
+        "[data-rm-members-seat]": 1,
+        "[data-rm-members-votes]": 1
+      }
+    },
+    "membersForecasts": {
+      "path": "members/forecasts/index.html",
+      "hooks": {
+        "#members-forecasts": 1,
+        "[data-rm-members-loading]": 1,
+        "[data-rm-members-notice]": 1,
+        "[data-rm-members-content]": 1,
+        "[data-rm-members-committees]": 1
+      }
+    },
+    "membersBriefings": {
+      "path": "members/briefings/index.html",
+      "hooks": {
+        "#members-briefings": 1,
+        "[data-rm-members-loading]": 1,
+        "[data-rm-members-notice]": 1,
+        "[data-rm-members-content]": 1,
+        "[data-rm-members-briefings]": 1,
+        "[data-rm-members-issue]": 1
+      }
+    },
+    "membersSavedSearches": {
+      "path": "members/saved-searches/index.html",
+      "hooks": {
+        "#members-saved-searches": 1,
+        "[data-rm-members-loading]": 1,
+        "[data-rm-members-notice]": 1,
+        "[data-rm-members-content]": 1,
+        "[data-rm-members-searches-heading]": 1,
+        "[data-rm-members-status]": 1,
+        "[data-rm-members-searches]": 1
+      }
+    }
+  }
+}

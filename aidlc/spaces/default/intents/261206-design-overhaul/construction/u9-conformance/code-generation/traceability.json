@@ -1,0 +1,68 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-conformance",
+  "upstream_ids": [
+    "AC1.12.1",
+    "AC1.12.2",
+    "AC2.1.1",
+    "AC2.1.2",
+    "AC2.1.3",
+    "AC2.2.1",
+    "AC2.2.2",
+    "AC2.3.1",
+    "AC2.3.2",
+    "AC2.3.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.12.1",
+      "status": "OK",
+      "target": "cypress/e2e/politician-dashboard.cy.js"
+    },
+    {
+      "id": "AC1.12.2",
+      "status": "OK",
+      "target": "cypress/e2e/design-foundation.cy.js"
+    },
+    {
+      "id": "AC2.1.1",
+      "status": "OK",
+      "target": "cypress/e2e/design-foundation.cy.js"
+    },
+    {
+      "id": "AC2.1.2",
+      "status": "OK",
+      "target": "aidlc/spaces/default/intents/261206-design-overhaul/construction/u9-conformance/code-generation/memory.md"
+    },
+    {
+      "id": "AC2.1.3",
+      "status": "Deferred",
+      "target": "Build and Test: the full Vitest suite with coverage (80/80/70/70) was not run in U9, as the brief says; the tests that pinned the old header were updated on purpose (tests/chrome-decomposition.test.ts, tests/render-lib.test.ts, tests/render-lib-architecture.test.ts)"
+    },
+    {
+      "id": "AC2.2.1",
+      "status": "OK",
+      "target": "tests/conformance/side-by-side.test.ts"
+    },
+    {
+      "id": "AC2.2.2",
+      "status": "N/A",
+      "target": "Settled in Refined Mockups (inception/refined-mockups) before any page was built; U9 builds nothing for it"
+    },
+    {
+      "id": "AC2.3.1",
+      "status": "OK",
+      "target": "tests/conformance/lighthouse-batch.test.ts"
+    },
+    {
+      "id": "AC2.3.2",
+      "status": "OK",
+      "target": "tests/conformance/lighthouse-result.test.ts"
+    },
+    {
+      "id": "AC2.3.3",
+      "status": "OK",
+      "target": "cypress/e2e/design-foundation.cy.js"
+    }
+  ]
+}

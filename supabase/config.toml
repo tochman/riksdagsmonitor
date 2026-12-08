@@ -1,0 +1,162 @@
+# Supabase project configuration for riksdagsmonitor.com accounts (unit U1).
+#
+# The browser never talks to Supabase directly: it calls only the Edge
+# Functions below, served under the site's own domain at
+# https://riksdagsmonitor.com/api/<function> through a CloudFront route, so the
+# HttpOnly session cookies reach them. Supabase keys live only in the
+# functions' secrets.
+#
+# Required Edge Function secrets (values are never committed; set them with
+# `supabase secrets set NAME=value`, or in the Supabase dashboard):
+#   SUPABASE_URL                 project API URL (provided by the platform)
+#   SUPABASE_ANON_KEY            public anon key, used for the sign-in flows
+#                                (provided by the platform)
+#   SUPABASE_SERVICE_ROLE_KEY    service role key, used for sign-out
+#                                revocation and the signal_events table
+#                                (provided by the platform; never in the browser)
+#   SITE_ORIGIN                  https://riksdagsmonitor.com (Origin check,
+#                                redirects, email link base)
+#   OPS_HEALTH_TOKEN             bearer token for /api/ops-health (a long
+#                                random value)
+#   SIGNAL_ERROR_RATE_THRESHOLD  error-rate alert threshold as a fraction
+#                                (optional, default 0.05 over 60 minutes)
+#
+# Billing (unit U6) adds four Stripe secrets, used only by the billing
+# functions (billing-checkout, billing-return, stripe-webhook,
+# subscription-status, billing-portal); the browser never sees them:
+#   STRIPE_SECRET_KEY            Stripe secret API key (sk_live_... in
+#                                production, sk_test_... in test mode)
+#   STRIPE_WEBHOOK_SECRET        signing secret of the stripe-webhook
+#                                endpoint (whsec_...)
+#   STRIPE_PRICE_MONTHLY         price id of the EUR 9 monthly price
+#   STRIPE_PRICE_YEARLY          price id of the EUR 90 yearly price
+#
+# Email and alerts (unit U7). The saved-searches function needs only
+# SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY and SITE_ORIGIN
+# above. The email jobs run in GitHub Actions, not as Edge Functions, and
+# read these as GitHub repository secrets (never function secrets):
+#   SUPABASE_URL                 project API URL
+#   SUPABASE_SERVICE_ROLE_KEY    service role key (reads saved searches,
+#                                subscriptions and recipient addresses)
+#   RESEND_API_KEY               Resend API key (re_...)
+#   EMAIL_FROM                   sender, for example
+#                                "Riksdagsmonitor <briefings@example.org>"
+#                                on the domain verified in Resend
+#   SITE_ORIGIN                  https://riksdagsmonitor.com (links in emails)
+#
+# Email link: the magic-link email template must link to the callback with
+# the token hash, for example
+#   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
+# (RedirectTo is https://riksdagsmonitor.com/api/auth-callback?returnTo=...).
+
+project_id = "riksdagsmonitor"
+
+[auth]
+enabled = true
+site_url = "https://riksdagsmonitor.com"
+# The email link lands on the auth-callback function only.
+additional_redirect_urls = ["https://riksdagsmonitor.com/api/auth-callback"]
+# Access tokens live one hour (matches the rm_access cookie).
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+
+[auth.sessions]
+# 30 days without use ends the session (AC8.4.4), matching the 30-day
+# Max-Age of the rm_refresh cookie that each /api/session call renews.
+inactivity_timeout = "720h"
+
+[auth.email]
+# Sign-in by email link only; the site keeps no passwords.
+enable_signup = true
+enable_confirmations = false
+double_confirm_changes = true
+otp_expiry = 3600
+
+# Cookie-based functions: the session lives in HttpOnly cookies, not in an
+# Authorization header, so the platform JWT check is off and each function
+# checks the cookies itself. ops-health checks its own bearer token.
+[functions.auth-sign-in]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.auth-callback]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.auth-sign-out]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.session]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.ops-health]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Billing (unit U6). The browser calls these with the session cookies, and
+# Stripe calls stripe-webhook with no JWT at all (it checks the
+# Stripe-Signature header itself), so the platform JWT check is off for
+# all five.
+[functions.billing-checkout]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.billing-return]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.stripe-webhook]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.subscription-status]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.billing-portal]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Saved searches (unit U7): the browser calls it with the session cookies,
+# so the platform JWT check is off and the function checks the cookies.
+[functions.saved-searches]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Members' area and personal data (unit U8). The browser calls all four with
+# the session cookies, so the platform JWT check is off and each function
+# checks the cookies itself (U1) and, for members-file and
+# members-briefings, the active subscription (U6's isActive).
+#   members-file       SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY (reads the private
+#                      "members" Storage bucket)
+#   members-briefings  SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY
+#   account-export     SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY
+#   account-delete     SUPABASE_URL, SUPABASE_ANON_KEY,
+#                      SUPABASE_SERVICE_ROLE_KEY, SITE_ORIGIN (Origin check),
+#                      STRIPE_SECRET_KEY, STRIPE_PRICE_MONTHLY,
+#                      STRIPE_PRICE_YEARLY (cancels the subscription first)
+# The nightly members-content job runs in GitHub Actions
+# (.github/workflows/nightly-members-content.yml) and reads only the GitHub
+# repository secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+[functions.members-file]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.members-briefings]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.account-export]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.account-delete]
+verify_jwt = false
+import_map = "./functions/deno.json"

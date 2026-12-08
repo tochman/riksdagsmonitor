@@ -1,0 +1,7 @@
+year,is_election_year,total_ballots,attendance_rate,documents_produced
+2019,f,400,80.1,4000
+2020,f,426,79.0,4100
+2021,f,557,23.52,5185
+2022,t,684,81.0,3800
+2023,f,390,84.0,4200
+2024,f,423,85.0,4300

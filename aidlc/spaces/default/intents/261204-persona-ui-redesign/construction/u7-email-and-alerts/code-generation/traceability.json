@@ -1,0 +1,14 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-email-and-alerts",
+  "upstream_ids": ["AC8.5.1", "AC8.5.2", "AC8.5.3", "AC8.12.1", "AC8.12.2", "AC8.12.3", "AC8.12.4"],
+  "coverage": [
+    { "id": "AC8.5.1", "status": "OK", "target": "supabase/functions/_shared/briefings/publish.ts" },
+    { "id": "AC8.5.2", "status": "OK", "target": "supabase/functions/_shared/briefings/store.ts" },
+    { "id": "AC8.5.3", "status": "OK", "target": "supabase/functions/_shared/notify/notifier.ts" },
+    { "id": "AC8.12.1", "status": "OK", "target": "src/browser/home/save-search.ts" },
+    { "id": "AC8.12.2", "status": "OK", "target": "scripts/send-alerts/index.ts" },
+    { "id": "AC8.12.3", "status": "OK", "target": "supabase/functions/_shared/alerts/digest.ts" },
+    { "id": "AC8.12.4", "status": "OK", "target": "supabase/functions/_shared/alerts/store.ts" }
+  ]
+}

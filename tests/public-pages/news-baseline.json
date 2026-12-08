@@ -1,0 +1,36 @@
+{
+  "description": "US-0405 U4 Step 1: the hooks the news list and the generated articles must keep (FR5.1), and the visible text of the 486 generated articles (main.rm-article-main) before any U4 change. Visible text is read by tests/public-pages/news-visible-text.ts: the words and numbers of article.rm-article without scripts, styles and aria-hidden parts. Each article's SHA-256 is recomputed from the page as committed at baselineCommit (git show <commit>:<path>); combinedSha256 is the SHA-256 of the lines '<path> <sha256>\\n' sorted by path, so the per-page list is pinned without repeating it here. The older pages' body hashes are in tests/design-foundation/older-news-baseline.json (U2). Recorded on 2026-12-07 before any product change.",
+  "recordedOn": "2026-12-07",
+  "baselineCommit": "b85203c4e3e501c3c4269bb44f5bfdea15cadfa0",
+  "generatedArticles": {
+    "selector": "main.rm-article-main",
+    "count": 486,
+    "combinedSha256": "21883207ad329e4d0ccbbca030e8844fe9040a3490324b92b0fcafbd6fd6d524"
+  },
+  "hooks": {
+    "newsListIds": [
+      "articles-grid",
+      "no-articles",
+      "no-results",
+      "article-counter",
+      "load-more-btn",
+      "clear-filters-btn",
+      "filter-kinds",
+      "filter-topic",
+      "filter-sort",
+      "search-input",
+      "filter-active-count",
+      "news-metric-articles"
+    ],
+    "newsListSelectors": [
+      "input[name=\"kind\"]",
+      "[data-rm-kind-count]",
+      ".article-card"
+    ],
+    "articleSelectors": [
+      "[data-rm-article-language-note]",
+      ".rm-article-toc"
+    ],
+    "dataI18n": "every data-i18n key on news/index.html stays"
+  }
+}

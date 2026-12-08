@@ -1017,13 +1017,12 @@ describe('render-lib — buildChrome', () => {
       description: 'd',
       canonicalPath: 'news/x.html',
     });
-    expect(chrome.headerHtml).toContain('class="skip-link"');
-    expect(chrome.headerHtml).toContain('class="rm-site-header"');
-    expect(chrome.headerHtml).toContain('class="rm-site-nav"');
-    expect(chrome.headerHtml).toContain('<div class="rm-lang-picker" data-rm-language-slot>');
-    expect(chrome.footerHtml).toContain('class="rm-site-footer"');
-    expect(chrome.footerHtml).toContain('Apache-2.0');
-    expect(chrome.footerHtml).toContain('GDPR');
+    expect(chrome.headerHtml).toContain('class="rm-skip-link"');
+    expect(chrome.headerHtml).toContain('data-rm-frame="header"');
+    expect(chrome.headerHtml).toContain('class="rm-frame-menu"');
+    expect(chrome.headerHtml).toContain('<span class="rm-lang-picker-slot" data-rm-language-slot>');
+    expect(chrome.footerHtml).toContain('data-rm-frame="footer"');
+    expect(chrome.footerHtml).toContain('Source code');
   });
 
   it('renders an empty language-picker slot (filled in the browser) instead of a link list', () => {
@@ -1033,7 +1032,7 @@ describe('render-lib — buildChrome', () => {
       description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    const slot = chrome.headerHtml.match(/<div class="rm-lang-picker" data-rm-language-slot>[\s\S]*?<\/div>/)?.[0] ?? '';
+    const slot = chrome.headerHtml.match(/<span class="rm-lang-picker-slot" data-rm-language-slot>[\s\S]*?<\/span><\/span>/)?.[0] ?? '';
     expect(slot).not.toBe('');
     // The no-JS placeholder shows only the current language, no links.
     expect(slot).toContain('class="rm-lang-picker-current"');
@@ -1054,10 +1053,12 @@ describe('render-lib — buildChrome', () => {
     expect(sv.headerHtml).toContain('href="../index.html?lang=sv"');
     expect(sv.headerHtml).toContain('href="../news/index.html?lang=sv"');
     expect(sv.headerHtml).toContain('href="../dashboard/index.html?lang=sv"');
-    expect(sv.headerHtml).toContain('href="../politician-dashboard.html?lang=sv"');
-    // Sitemap and political-intelligence keep their static Swedish copies.
-    expect(sv.headerHtml).toContain('href="../sitemap_sv.html"');
-    expect(sv.headerHtml).toContain('href="../political-intelligence_sv.html"');
+    expect(sv.headerHtml).toContain('href="../learn/index.html?lang=sv"');
+    // Politicians and political intelligence left the menu (reached from
+    // Dashboards); the sitemap moved to the footer, keeping its Swedish copy.
+    expect(sv.headerHtml).not.toContain('politician-dashboard.html');
+    expect(sv.headerHtml).not.toContain('political-intelligence');
+    expect(sv.footerHtml).toContain('href="../sitemap_sv.html"');
     expect(sv.headerHtml).not.toMatch(/href="[^"]*index_sv\.html"/);
   });
 
@@ -1108,12 +1109,26 @@ describe('render-lib — buildChrome', () => {
     }
   });
 
-  it('renders the hero banner immediately after the site header by default', () => {
+  // US-0405 U9: Direction A has no hero banner; a page asks for it with
+  // heroBanner: true (updated on purpose).
+  it('renders no hero banner by default (Direction A)', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'T',
       description: 'd',
       canonicalPath: 'news/x-en.html',
+    });
+    expect(chrome.headerHtml).not.toContain('hero-banner');
+    expect(chrome.headerHtml).not.toContain('riksdagsmonitor-banner');
+  });
+
+  it('renders the hero banner immediately after the site header when heroBanner is true', () => {
+    const chrome = buildChrome({
+      lang: 'en',
+      title: 'T',
+      description: 'd',
+      canonicalPath: 'news/x-en.html',
+      heroBanner: true,
     });
     // Banner appears after </header> and before any <main>, with the
     // canonical decorative image and width/height attributes for CLS.
@@ -1134,6 +1149,7 @@ describe('render-lib — buildChrome', () => {
       title: 'T',
       description: 'd',
       canonicalPath: 'news/2026-04-29-realtime-pulse-en.html',
+      heroBanner: true,
     });
     // News articles live at /news/* → prefix is `../`.
     expect(nested.headerHtml).toMatch(/srcset="\.\.\/images\/riksdagsmonitor-banner-480w\.avif 480w/);
@@ -1167,17 +1183,17 @@ describe('render-lib — buildChrome', () => {
     expect(nested.headerHtml).toMatch(/href="\.\.\/\.\.\/\.\.\/index\.html"/);
   });
 
-  it('renders a tagline under the logo on wider viewports', () => {
+  it('renders the name as text, read left to right, with no logo image or tagline', () => {
     const chrome = buildChrome({
       lang: 'en', title: 'T', description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    expect(chrome.headerHtml).toContain('class="rm-logo-brand"');
-    expect(chrome.headerHtml).toContain('class="rm-logo-tagline"');
-    expect(chrome.headerHtml).toMatch(/Swedish parliamentary intelligence/);
+    expect(chrome.headerHtml).toContain('<span class="rm-ltr" dir="ltr" lang="sv">Riksdagsmonitor</span>');
+    expect(chrome.headerHtml).not.toContain('class="rm-logo-tagline"');
+    expect(chrome.headerHtml).not.toContain('rm-logo-img');
   });
 
-  it('renders a breadcrumb row in the sub-navigation and a published-date indicator', () => {
+  it('no longer renders a breadcrumb row or a published-date indicator in the header', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'Executive Brief — Propositions 2026-04-24',
@@ -1185,70 +1201,48 @@ describe('render-lib — buildChrome', () => {
       canonicalPath: 'news/2026-04-24-propositions-en.html',
       publishedIso: '2026-04-24T00:00:00Z',
     });
-    expect(chrome.headerHtml).toContain('class="rm-site-subnav"');
-    expect(chrome.headerHtml).toContain('class="rm-breadcrumb"');
-    expect(chrome.headerHtml).toMatch(/aria-current="page">Executive Brief — Propositions 2026-04-24</);
-    expect(chrome.headerHtml).toContain('class="rm-article-published"');
-    expect(chrome.headerHtml).toContain('datetime="2026-04-24T00:00:00Z"');
+    expect(chrome.headerHtml).not.toContain('class="rm-site-subnav"');
+    expect(chrome.headerHtml).not.toContain('class="rm-breadcrumb"');
+    expect(chrome.headerHtml).not.toContain('class="rm-article-published"');
+    // The publication date stays in the head metadata.
+    expect(chrome.head).toContain('2026-04-24T00:00:00Z');
   });
 
-  it('renders a 3-column footer with brand, navigate and trust sections plus RSS link', () => {
+  it('renders the Direction A footer: About, Open data, Accessibility, Site map and Source code', () => {
     const chrome = buildChrome({
       lang: 'en', title: 'T', description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    // 3 columns
-    expect(chrome.footerHtml).toContain('class="rm-footer-col rm-footer-brand"');
-    expect(chrome.footerHtml).toContain('class="rm-footer-col rm-footer-navigate"');
-    expect(chrome.footerHtml).toContain('class="rm-footer-col rm-footer-trust"');
-    // Trust links
-    expect(chrome.footerHtml).toMatch(/SECURITY\.md/);
-    expect(chrome.footerHtml).toMatch(/CRA-ASSESSMENT\.md/);
-    expect(chrome.footerHtml).toMatch(/THREAT_MODEL\.md/);
-    expect(chrome.footerHtml).toMatch(/TRANSLATION_GUIDE\.md/);
-    expect(chrome.footerHtml).toMatch(/CONTRIBUTING\.md/);
-    expect(chrome.footerHtml).toMatch(/ISMS-PUBLIC/);
-    // RSS feed
-    expect(chrome.footerHtml).toContain('rss.xml');
-    expect(chrome.footerHtml).toContain('type="application/rss+xml"');
-    // Last-updated indicator
-    expect(chrome.footerHtml).toContain('class="rm-footer-updated"');
-    expect(chrome.footerHtml).toMatch(/<time datetime="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:/);
+    for (const label of ['About', 'Open data', 'Accessibility', 'Site map', 'Source code']) {
+      expect(chrome.footerHtml).toContain(`>${label}</a>`);
+    }
+    expect(chrome.footerHtml).toContain('href="../sitemap.html"');
+    expect(chrome.footerHtml).toContain('https://github.com/Hack23/riksdagsmonitor');
+    // The old columns, badges and language row are gone.
+    expect(chrome.footerHtml).not.toContain('rm-footer-col');
+    expect(chrome.footerHtml).not.toContain('rm-footer-trust-badges');
+    expect(chrome.footerHtml).not.toContain('rm-footer-langs');
   });
 
-  it('uses a language-specific RSS feed for non-English articles', () => {
+  it('keeps a language-specific RSS feed for non-English pages in the head', () => {
     const sv = buildChrome({
       lang: 'sv', title: 'T', description: 'd',
       canonicalPath: 'news/x-sv.html',
     });
-    expect(sv.footerHtml).toContain('rss_sv.xml');
+    expect(sv.head).toContain('rss_sv.xml');
   });
 
-  it('renders a secondary always-visible language row in the footer', () => {
+  it('emits the header dark theme switch (aria-pressed, id="theme-toggle")', () => {
     const chrome = buildChrome({
       lang: 'en', title: 'T', description: 'd',
       canonicalPath: 'news/x-en.html',
     });
-    expect(chrome.footerHtml).toContain('class="rm-footer-langs"');
-    expect(chrome.footerHtml).toContain('aria-label="Switch language"');
-    // The only other build language (sv) in the footer row
-    const langAttrs = (chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '')
-      .match(/lang="[a-zA-Z-]+"/g) ?? [];
-    expect(langAttrs).toEqual(['lang="sv"']);
-  });
-
-  it('emits a header dark/light theme toggle button (id="theme-toggle")', () => {
-    const chrome = buildChrome({
-      lang: 'en', title: 'T', description: 'd',
-      canonicalPath: 'news/x-en.html',
-    });
-    // Button lives inside the rm-site-header, not the footer.
+    // The switch lives inside the frame header, not the footer.
     expect(chrome.headerHtml).toContain('id="theme-toggle"');
-    expect(chrome.headerHtml).toContain('class="rm-theme-toggle"');
-    // Accessibility metadata required by js/theme-toggle.js for label sync.
+    expect(chrome.headerHtml).toContain('class="rm-theme-switch"');
+    expect(chrome.headerHtml).toContain('data-rm-theme-switch');
     expect(chrome.headerHtml).toMatch(/aria-pressed="false"/);
-    expect(chrome.headerHtml).toMatch(/data-label-dark="[^"]+"/);
-    expect(chrome.headerHtml).toMatch(/data-label-light="[^"]+"/);
+    expect(chrome.footerHtml).not.toContain('theme-toggle');
   });
 
   it('emits the anti-flash theme bootstrap inline script in <head>', () => {
@@ -1262,7 +1256,7 @@ describe('render-lib — buildChrome', () => {
     expect(head).toContain("document.documentElement.setAttribute('data-theme'");
   });
 
-  it('bootstraps mermaid + back-to-top + theme-toggle via inline DOM injection (Vite-bypass)', () => {
+  it('bootstraps mermaid + back-to-top via inline DOM injection (Vite-bypass), without the old theme toggle', () => {
     const chrome = buildChrome({
       lang: 'en', title: 'T', description: 'd',
       canonicalPath: 'news/x-en.html',
@@ -1274,10 +1268,10 @@ describe('render-lib — buildChrome', () => {
     // imperative bootstrapper, so Vite's HTML transformer leaves it alone.
     expect(chrome.footerHtml).toContain("'/js/lib/mermaid-init.mjs'");
     expect(chrome.footerHtml).toContain("'/js/back-to-top.js'");
-    expect(chrome.footerHtml).toContain("'/js/theme-toggle.js'");
+    expect(chrome.footerHtml).not.toContain("'/js/theme-toggle.js'");
   });
 
-  it('renders a custom breadcrumb when `breadcrumb` is supplied (skips the legacy 3-tier default)', () => {
+  it('ignores a supplied `breadcrumb`: the frame has no breadcrumb row', () => {
     const chrome = buildChrome({
       lang: 'en',
       title: 'Sitemap',
@@ -1288,29 +1282,8 @@ describe('render-lib — buildChrome', () => {
         { label: 'Sitemap' },
       ],
     });
-    // Last item has aria-current and no <a>
-    expect(chrome.headerHtml).toMatch(/<li aria-current="page">Sitemap<\/li>/);
-    // Penultimate item is a link
-    expect(chrome.headerHtml).toMatch(/<li><a href="index\.html">Home<\/a><\/li>/);
-    // Legacy "Political Intelligence" middle node must NOT be present in the breadcrumb
-    const breadcrumbBlock =
-      chrome.headerHtml.match(/<nav class="rm-breadcrumb"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(breadcrumbBlock).not.toMatch(/Political Intelligence/);
-  });
-
-  it('uses `defaultAlternateBase` for the lang-switcher fallback hrefs', () => {
-    const chrome = buildChrome({
-      lang: 'en',
-      title: 'Sitemap',
-      description: 'd',
-      canonicalPath: 'sitemap.html',
-      defaultAlternateBase: 'sitemap.html',
-    });
-    // SV alternate in the footer language row should fall back to
-    // sitemap_sv.html, not index_sv.html
-    const footerLangs = chrome.footerHtml.match(/class="rm-footer-langs"[\s\S]*?<\/nav>/)?.[0] ?? '';
-    expect(footerLangs).toContain('href="sitemap_sv.html"');
-    expect(footerLangs).not.toContain('href="index_sv.html"');
+    expect(chrome.headerHtml).not.toContain('<li aria-current="page">Sitemap</li>');
+    expect(chrome.headerHtml).not.toContain('rm-breadcrumb');
   });
 });
 
@@ -1377,17 +1350,13 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
       artifactsUsed: ['executive-brief.md', 'risk-assessment.md'],
     });
     expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
-    // The wrapper always carries `rm-article` + the `rm-article-type-<id>`
-    // class. A two-section article (Executive Brief + Risk Assessment)
-    // clears the ≥2-heading TOC threshold (see article-scannability.test.ts),
-    // so the wrapper also gains the `rm-article--with-toc` modifier. Match
-    // the type class while tolerating that optional, intended modifier
-    // instead of pinning the closing quote directly after the type slug.
-    expect(html).toMatch(
-      /<article class="rm-article rm-article-type-propositions( rm-article--with-toc)?"/,
-    );
+    // The wrapper carries `rm-article` + the `rm-article-type-<id>` class.
+    // Since US-0405 U4 the article is one reading column, so there is no
+    // `rm-article--with-toc` modifier, and the kind sits on the metadata
+    // line without an icon.
+    expect(html).toMatch(/<article class="rm-article rm-article-type-propositions"/);
     expect(html).toContain('data-article-type="propositions"');
-    expect(html).toContain('<p class="rm-article-eyebrow"><span class="rm-icon" aria-hidden="true">📜</span> Propositions</p>');
+    expect(html).toContain('<span class="rm-article-kind">Propositions</span>');
     expect(html).toContain('<h1>Propositions 2099-01-01</h1>');
     expect(html).toContain('<p class="rm-article-dek">Real BLUF for propositions.</p>');
     // Keywords meta follows the `buildArticleKeywords` ordering contract:
@@ -2283,6 +2252,8 @@ describe('render-lib — stripBodyDuplicateSections', () => {
       expect(html, `lang=${lang} should contain localized heading`).toContain(heading);
       expect(html, `lang=${lang} should contain localized audit-row label`).toContain(auditLabel);
       expect(html, `lang=${lang} should render responsive Reader Guide table chrome`).toContain('class="rm-reader-guide-table"');
+      // U4: the scrolling table box is keyboard-reachable (WCAG 2.1.1).
+      expect(html, `lang=${lang} table box is focusable`).toContain('<div class="rm-table-wrap" tabindex="0">');
       // Table column headers should also be localized (not English "Reader need")
       if (lang !== 'en') {
         expect(html, `lang=${lang} should not have English table header`).not.toContain('<th>Reader need</th>');
@@ -2292,7 +2263,8 @@ describe('render-lib — stripBodyDuplicateSections', () => {
   });
 
   it('styles Reader Intelligence Guide table outside the article body', () => {
-    const css = fs.readFileSync(path.join(process.cwd(), 'styles.css'), 'utf-8');
+    // US-0405 U1: the article rules moved from styles.css into the foundation.
+    const css = fs.readFileSync(path.join(process.cwd(), 'styles/foundation/pages.css'), 'utf-8');
     expect(css).toContain('.rm-reader-guide .rm-table-wrap');
     expect(css).toContain('.rm-reader-guide-table');
     expect(css).toMatch(/\.rm-reader-guide-table\s*\{[\s\S]*?min-width:\s*42rem/);

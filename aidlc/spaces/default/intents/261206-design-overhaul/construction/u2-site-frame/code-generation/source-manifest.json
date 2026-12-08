@@ -1,0 +1,130 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-site-frame",
+  "version": 1,
+  "writes": [
+    {
+      "path": "scripts/normalize-static-html-chrome/news/older-frame.ts"
+    },
+    {
+      "path": "tests/design-foundation/older-news-body.ts"
+    },
+    {
+      "path": "tests/design-foundation/older-news-baseline.json"
+    },
+    {
+      "path": "tests/design-foundation/normalize-older-news.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/frame-page-set.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/frame-runtime.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/frame-styles.test.ts"
+    },
+    {
+      "path": "tests/fixtures/older-news/2026-03-03-ai-facial-recognition-police-en.html"
+    },
+    {
+      "path": "tests/fixtures/older-news/2026-04-10-evening-analysis-sv.html"
+    },
+    {
+      "path": "tests/fixtures/older-news/2026-05-04-realtime-pulse_sv-no-header.html"
+    },
+    {
+      "path": "cypress/e2e/site-frame.cy.js"
+    },
+    {
+      "path": "scripts/render-lib/chrome/header.ts"
+    },
+    {
+      "path": "scripts/render-lib/chrome/footer.ts"
+    },
+    {
+      "path": "scripts/render-lib/chrome/helpers.ts"
+    },
+    {
+      "path": "scripts/render-lib/chrome/frame-text.ts"
+    },
+    {
+      "path": "scripts/normalize-static-html-chrome/cli.ts"
+    },
+    {
+      "path": "scripts/normalize-static-html-chrome/chrome/footer.ts"
+    },
+    {
+      "path": "src/browser/i18n/index.ts"
+    },
+    {
+      "path": "cypress/e2e/frame.cy.js"
+    },
+    {
+      "path": "styles/foundation/frame.css"
+    },
+    {
+      "path": "styles/foundation/tokens.css"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "tests/design-foundation/header.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/footer.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/contrast.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/frame-locales.test.ts"
+    },
+    {
+      "path": "tests/design-foundation/interface-text-checks.test.ts"
+    },
+    {
+      "path": "tests/chrome-decomposition.test.ts"
+    }
+  ]
+}

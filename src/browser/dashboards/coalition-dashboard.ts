@@ -27,6 +27,10 @@ import {
 
 import type { DataSourceType } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
+import { mountWithCharts } from '../dashboard-framework/mount.js';
+import { coalitionsView } from '../dashboard-views/existing/coalitions.js';
+import { d3ValuesTable, headingCaption } from '../dashboard-framework/values-table.js';
+import { t as uiText } from '../i18n/index.js';
 
 const d3 = (globalThis as unknown as { d3: typeof import('d3') }).d3;
 const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
@@ -340,15 +344,19 @@ function renderCoalitionNetwork(): void {
     });
 
   const node = svg.append('g').attr('class', 'nodes').selectAll('g').data(nodes).enter().append('g')
-    .attr('tabindex', '0').attr('role', 'button').attr('aria-label', (d: PartyNode) => `${d.fullName} party node`).style('cursor', 'pointer')
+    .attr('tabindex', '0').attr('role', 'button').attr('aria-label', (d: PartyNode) => `${d.id} ${d.name}: ${d.fullName} party node`).style('cursor', 'pointer')
     .call(d3.drag<SVGGElement, PartyNode>()
       .on('start', (event: { active: boolean }, d: PartyNode) => { if (!event.active) simulation.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
       .on('drag', (_event: { x: number; y: number }, d: PartyNode) => { d.fx = _event.x; d.fy = _event.y; })
       .on('end', (event: { active: boolean }, d: PartyNode) => { if (!event.active) simulation.alphaTarget(0); d.fx = null; d.fy = null; }));
 
   node.append('circle').attr('r', (d: PartyNode) => d.influence * 3).attr('fill', (d: PartyNode) => d.color).attr('stroke', '#fff').attr('stroke-width', 2);
-  node.append('text').text((d: PartyNode) => d.id).attr('x', 0).attr('y', 0).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').attr('fill', '#fff').attr('font-weight', 'bold').attr('font-size', '14px').attr('pointer-events', 'none');
-  node.append('text').text((d: PartyNode) => d.name).attr('x', 0).attr('y', (d: PartyNode) => d.influence * 3 + 15).attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', 'var(--text-color)').attr('pointer-events', 'none');
+  // The node's aria-label names the party (WCAG 2.5.3); the drawn letters
+  // repeat it, so they are hidden from assistive technology.
+  node.append('text').attr('aria-hidden', 'true').text((d: PartyNode) => d.id).attr('x', 0).attr('y', 0).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').attr('fill', '#fff').attr('font-weight', 'bold').attr('font-size', '14px').attr('pointer-events', 'none');
+  // The leading space keeps the node's text "S Socialdemokraterna" rather
+  // than "SSocialdemokraterna", so it matches the start of the aria-label.
+  node.append('text').attr('aria-hidden', 'true').text((d: PartyNode) => ` ${d.name}`).attr('x', 0).attr('y', (d: PartyNode) => d.influence * 3 + 15).attr('text-anchor', 'middle').attr('font-size', '12px').attr('fill', 'var(--text-color)').attr('pointer-events', 'none');
 
   node.on('mouseover', function(this: SVGGElement, event: MouseEvent, d: PartyNode) {
     d3.select(this).select('circle').attr('stroke-width', 4).attr('stroke', '#ff6600');
@@ -395,6 +403,24 @@ function renderAlignmentHeatMap(): void {
       const alignmentVal = party1 === party2 ? 1.0 : alignmentSource;
       heatMapData.push({ party1, party2, alignment: alignmentVal });
     });
+  });
+
+  // Each pair once as a "Show the values" table (U5, AC4.2.1). Pairs the data
+  // does not cover show a dash: the heat map paints them at 50%.
+  const pairRows: (string | number)[][] = [];
+  partyIds.forEach((party1, i) => {
+    partyIds.slice(i + 1).forEach((party2) => {
+      const direct = dataCache.coalitionAlignment?.[party1]?.[party2];
+      const reverse = dataCache.coalitionAlignment?.[party2]?.[party1];
+      const rate = typeof direct === 'number' ? direct : reverse;
+      pairRows.push([`${party1}–${party2}`, typeof rate === 'number' ? Math.round(rate * 100) : '—']);
+    });
+  });
+  d3ValuesTable(container, {
+    caption: headingCaption(container, 'Party voting alignment'),
+    columns: [uiText('dashboardFramework.labels.pair'), uiText('dashboardFramework.labels.votedAlike')],
+    rows: pairRows,
+    unit: 'percent',
   });
 
   g.selectAll('rect').data(heatMapData).enter().append('rect')
@@ -619,7 +645,13 @@ export function generateMockAnnualVotesData(): Record<string, AnnualVoteEntry[]>
 // EXPORTED INIT
 // ============================================================================
 
+/** The framework section first (U5, US4.1), then the dashboard's other charts. */
 export async function init(): Promise<void> {
+  await mountWithCharts(coalitionsView, drawCharts);
+}
+
+/** The dashboard's other charts, under "More charts". */
+async function drawCharts(): Promise<void> {
   const dashboard = document.getElementById('coalition-dashboard');
   if (!dashboard) return;
 

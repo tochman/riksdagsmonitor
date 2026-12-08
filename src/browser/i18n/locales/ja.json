@@ -172,7 +172,7 @@
   },
   "news": {
     "title": "ニュース",
-    "subtitle": "スウェーデン国会からの最新ニュースと分析。OSINT/INTOPデータに基づくAI生成の政治インテリジェンスジャーナリズム。",
+    "subtitle": "スウェーデン国会の最新ニュースと分析。議会、政府、行政機関に関する公文書をもとにAIが執筆しています。",
     "breadcrumbs": {
       "home": "ホーム",
       "news": "ニュース"
@@ -196,7 +196,10 @@
       "sort": "並び替え：",
       "newest": "最新順",
       "oldest": "古い順",
-      "titleSort": "タイトル"
+      "titleSort": "タイトル",
+      "kind": "種類",
+      "more": "その他の絞り込み",
+      "label": "絞り込み"
     },
     "noResults": "フィルターに一致する記事がありません",
     "i18n": {
@@ -207,7 +210,7 @@
       "showing": "{{shown}} / {{total}} 件の記事"
     },
     "aiNewsroomTitle": "AIによるニュース生成革命",
-    "aiNewsroomText": "Riksdagsmonitor のエージェント型ニュース生成パイプラインは、議会モニタリングのための世界初のフルAI駆動型「政治インテリジェンス・ニュースルーム」です。GitHub Copilot Coding Agent 経由で動作する Claude Opus を中核に、10個の専門ワークフロー（定期実行9本＋オンデマンド1本）が、自律的に高度な政治分析を生成します。単なる要約ではなく、情報源検証、複数政党への公平性、GDPRに準拠したOSINT手法に基づく構造化インテリジェンスとして提供します。",
+    "aiNewsroomText": "Riksdagsmonitor のニュースは AI が執筆しています。10 の自動ワークフロー（定期実行 9、オンデマンド 1）が GitHub Copilot コーディングエージェント経由で Claude Opus を使い、公文書から採決、議員、決定の分析を作成します。情報源は確認済みで、すべての政党を扱い、個人データは GDPR に沿って取り扱います。",
     "disclaimer": "継続的な改善を行っています —",
     "disclaimerLink": "問題があればGitHubで報告してください",
     "clearFilters": "フィルタをクリア",
@@ -228,19 +231,15 @@
       "showEnglish": "英語の記事を表示",
       "showSwedish": "スウェーデン語の記事を表示"
     },
-    "availableIn": "利用可能な言語"
+    "availableIn": "利用可能な言語",
+    "clearSearch": "検索をクリア",
+    "articleLanguageNote": {
+      "en": "この記事は英語です。",
+      "sv": "この記事はスウェーデン語です。"
+    }
   },
   "home": {
-    "skip_to_main_content": "メインコンテンツへスキップ",
-    "riksdagsmonitor_swedish_election_intelligence_platform": "Riksdagsmonitor<br><span class=\"h1-subtitle\">スウェーデン選挙インテリジェンスプラットフォーム 2026</span>",
-    "real_time_parliamentary_monitoring_coalition": "リアルタイム議会監視 · 連立予測 · 45のリスクルール · 50年以上のデータ",
-    "election_in_13_september_2026": "選挙まで: <span id=\"countdown\">2026年9月13日（9月の第2日曜日）</span>",
-    "t_13_september_2026_second_sunday": "2026年9月13日（9月の第2日曜日）",
-    "politicians_monitored": "<span aria-hidden=\"true\">👥</span> 監視中の政治家",
-    "riksdag_ballots": "<span aria-hidden=\"true\">🗳️</span> リクスダーグの投票",
-    "documents_processed": "<span aria-hidden=\"true\">📄</span> 処理済みドキュメント",
-    "government_bills": "<span aria-hidden=\"true\">📜</span> 政府法案",
-    "committee_decisions": "<span aria-hidden=\"true\">🏛️</span> 委員会決定",
+    "page_title": "Riksdagsmonitor | スウェーデン総選挙2026インテリジェンス・プラットフォーム | 議会モニタリング",
     "attr": {
       "aria_label_news": "ニュース",
       "aria_label_news_coverage_types": "ニュース報道の種類",
@@ -251,100 +250,77 @@
       "aria_label_back_to_top": "トップに戻る",
       "title_back_to_top": "トップに戻る"
     },
-    "ai_disrupted_political_journalism": "<span aria-hidden=\"true\">📰</span> AI活用の政治ジャーナリズム",
-    "ai_generated_political_intelligence_coverage": "OSINT/INTOPデータに基づくAI生成の政治インテリジェンス報道を、Citizen Intelligence AgencyのOSINTデータを使用してAIエージェントが毎日生成。政府法案、委員会報告、野党動議、議会質問、夕方の深掘り分析を自動分析 — 14言語で配信。",
-    "committee_reports": "📋 委員会報告",
-    "government_propositions": "📜 政府法案",
-    "opposition_motions": "✊ 野党動議",
-    "parliamentary_questions": "❓ 議会質問",
-    "evening_analysis": "🌙 夕方分析",
-    "t_14_languages": "🌍 14言語",
-    "read_latest_news": "<span class=\"news-navigation-link-icon\" aria-hidden=\"true\">📰</span> <span>ニュースを読む</span>",
-    "intelligence_dashboard": "<span aria-hidden=\"true\">📊</span> インテリジェンスダッシュボード",
-    "explore_interactive_visualizations_powered_by": "Citizen Intelligence Agencyのインタラクティブな可視化を探索 — 2026年選挙予測、政党業績分析、349名の議員に対する45ルールのリスク評価、連立安定性、委員会ネットワーク分析。",
-    "election_2026_predictions": "🗳️ 2026年選挙予測",
-    "party_performance": "📈 政党業績",
-    "risk_assessment": "⚠️ リスク評価",
-    "coalition_analysis": "🤝 連立分析",
-    "committee_networks": "🏛️ 委員会ネットワーク",
-    "mp_rankings": "👥 議員ランキング",
-    "open_dashboard": "<span class=\"dashboard-cta-link-icon\" aria-hidden=\"true\">📊</span> <span>ダッシュボードを開く</span>",
-    "current_coalition_tido_agreement": "現在の連立: ティデ協定",
-    "formation_october_2022_status_active": "発足: 2022年10月 | 状態: 稼働中 | 過半数: 176議席（全349議席中）",
-    "coalition_stability_assessment": "連立安定性評価",
-    "majority_margin_1_seat_narrow": "<strong>過半数マージン:</strong> 1議席（僅差）",
-    "cia_risk_assessment_12_major": "<strong>CIAリスク評価:</strong> 重大アラート12件、危機的アラート5件を検知（直近90日）",
-    "fragility_indicators_ideological_tensions_between": "<strong>脆弱性指標:</strong> SDとLの間のイデオロギー的緊張、離反に脆弱",
-    "stability_score_moderate_risk_72": "<strong>安定性スコア:</strong> 中程度リスク（72%）",
-    "political_intelligence_dashboards": "📊 政治インテリジェンス・ダッシュボード",
-    "nine_specialised_dashboards_covering_election": "選挙サイクル、政党のパフォーマンス、委員会、連立、季節パターン、選挙前モニタリング、異常検知、大臣、リスクを網羅する 9 つの専門ダッシュボード — Citizen Intelligence Agency の OSINT データとスウェーデン国会のオープンデータ API に基づいています。",
-    "election_cycle_intelligence_1994_2034": "<a href=\"dashboards/election-cycle_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/parties_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/committees_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/coalitions_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/seasonal-patterns_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/pre-election_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/anomaly-detection_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/ministers_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a> <a href=\"dashboards/risk_ja.html\" class=\"dashboard-tile dashboard-tile--hub\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-body\"><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span><span class=\"dashboard-tile-cta\" aria-hidden=\"true\">ダッシュボードを開く →</span></span></a>",
-    "comprehensive_intelligence_platform": "総合インテリジェンスプラットフォーム",
-    "cia_delivers_systematic_political_transparency": "CIAは4領域の45リスクルールと5つの分析フレームワークにより、政治的透明性を体系的に提供します。",
-    "real_time_monitoring": "🔍 リアルタイム監視",
-    "coalition_prediction": "📊 連合の予測",
-    "t_4_election_scenarios_modeled": "4つの選挙シナリオをモデル化",
-    "historical_pattern_analysis_1971_2024": "履歴パターン分析（1971-2024）",
-    "party_discipline_tracking": "党規律の追跡",
-    "defection_probability_estimation": "離反確率の推定",
-    "government_formation_simulation": "政権形成シミュレーション",
-    "fact_checking_infrastructure": "✅ ファクトチェック基盤",
-    "politician_claims_vs_voting_records": "政治家発言と投票記録の照合",
-    "party_platform_consistency_analysis": "パーティプラットフォームの一貫性分析",
-    "campaign_promise_tracking": "公約トラッキング",
-    "real_time_debate_verification": "リアルタイム討論検証",
-    "historical_accountability_metrics": "履歴説明責任指標",
-    "t_45_behavioral_risk_rules_active": "45の行動リスクルールを運用",
-    "minor_major_critical_severity_levels": "MINOR/MAJOR/CRITICAL の重大度区分",
-    "automated_alert_system": "自動アラートシステム",
-    "trend_analysis_for_context": "文脈を踏まえたトレンド分析",
-    "transparent_methodology": "透明性のある方法論",
-    "t_45_risk_rules_across_4": "4領域にわたる45のリスクルール",
-    "politician_level_20_rules_attendance": "<strong>政治家レベル（20ルール）:</strong> 出席、投票一貫性、役割衝突、生産性",
-    "party_level_12_rules_coalition": "<strong>パーティーレベル (12 ルール):</strong> 連立規律、理念の乖離、内部対立",
-    "committee_level_8_rules_legislative": "<strong>委員会レベル（8ルール）:</strong> 立法生産性、党派的行き詰まり、専門家証言",
-    "ministry_level_5_rules_budget": "<strong>省庁レベル（5ルール）:</strong> 予算超過、政策失敗、説明責任の欠如",
-    "t_5_analytical_frameworks": "5つの分析フレームワーク",
-    "temporal_analysis_trend_detection_across": "<strong>時系列分析:</strong> 期間横断のトレンド検出",
-    "comparative_analysis_cross_party_mp": "<strong>比較分析:</strong> 政党/議員間ベンチマーク",
-    "pattern_recognition_behavioral_anomaly_detection": "<strong>パターン認識:</strong> 行動異常検知",
-    "predictive_intelligence_election_outcome_forecasting": "<strong>予測インテリジェンス:</strong> 選挙結果予測、連立モデリング",
-    "network_analysis_influence_mapping_collaboration": "<strong>ネットワーク分析:</strong> 影響力マッピング、協調パターン",
-    "citizen_intelligence_agency_data_products": "<span aria-hidden=\"true\">📊</span> Citizen Intelligence Agency データ製品",
-    "riksdagsmonitor_is_powered_by_the": "Riksdagsmonitor は、<a href=\"https://www.hack23.com/cia\" target=\"_blank\" rel=\"noopener noreferrer\">Citizen Intelligence Agency (CIA)</a>— スウェーデンの議会データを処理して実用的なインテリジェンス製品を作成するオープンソースの OSINT プラットフォーム。",
-    "risk_assessment_reports": "<span aria-hidden=\"true\">📈</span> リスク評価レポート",
-    "t_45_risk_rules_across_4_2": "4領域の45リスクルールにより、政治家行動・政党規律・委員会有効性・省庁説明責任をリアルタイム分析します。",
-    "seasonal_activity_analysis": "<span aria-hidden=\"true\">📅</span> 季節別活動分析",
-    "z_score_anomaly_detection_identifies": "Zスコア異常検知により四半期ごとの異常議会活動を特定し、2002年以降の基準線と比較します。",
-    "election_cycle_intelligence": "<span aria-hidden=\"true\">🎯</span> 選挙サイクル・インテリジェンス",
-    "performance_tracking_across_9_election": "9回以上の選挙サイクル（1994-2034）でパフォーマンスを追跡し、予測リスク、政党階層分析、連立確率モデリングを提供します。",
-    "open_data_integration": "<span aria-hidden=\"true\">🔗</span> オープンデータ統合",
-    "all_intelligence_products_are_derived": "すべてのインテリジェンス製品は公式のオープンデータソースに基づいています。可視化は夜間データパイプラインにより自動更新され、24時間キャッシュされます。",
-    "all_data_products_available_through": "すべてのデータ製品は、スウェーデン議会のオープン データ API からのリアルタイム更新を備えた市民情報局プラットフォームを通じて利用できます。",
-    "data_sources_amp_integration": "<span aria-hidden=\"true\">🔗</span> データソースと統合",
-    "riksdagsmonitor_integrates_multiple_authoritative_swedish": "Riksdagsmonitor は、複数の信頼できるスウェーデンおよび国際的なデータ ソースを統合します。",
-    "swedish_parliament_riksdagen": "スウェーデン議会 (リクスダーゲン)",
-    "official_parliamentary_data_including_votes": "投票、文書、委員会活動、議員情報を含む公式議会データ。",
-    "data_riksdagen_se": "data.riksdagen.se",
-    "swedish_election_authority": "スウェーデン選挙管理局",
-    "historical_election_results_voter_turnout": "全国選挙の履歴結果、投票率、選挙統計データ。",
-    "val_se": "val.se",
-    "financial_management_authority_esv": "財政管理庁（ESV）",
-    "government_budget_data_public_spending": "政府予算データ、公共支出分析、財政説明責任レポート。",
-    "esv_se_psidata": "esv.se/psidata",
-    "world_bank_open_data": "世界銀行オープンデータ",
-    "country_level_economic_and_development": "国際比較分析のための国別経済・開発指標。",
-    "data_worldbank_org": "data.worldbank.org",
-    "ai_disrupted_news_generation": "<span aria-hidden=\"true\">🤖</span> AIによるニュース生成革命",
-    "riksdagsmonitor_s_agentic_news_generation": "Riksdagsmonitor のエージェント型ニュース生成パイプラインは、議会モニタリングのための世界初のフルAI駆動型「政治インテリジェンス・ニュースルーム」です。GitHub Copilot Coding Agent 経由で動作する Claude Opus を中核に、10個の専門ワークフロー（定期実行9本＋オンデマンド1本）が、自律的に高度な政治分析を生成します。単なる要約ではなく、情報源検証、複数政党への公平性、GDPRに準拠したOSINT手法に基づく構造化インテリジェンスとして提供します。",
-    "political_intelligence": "<span aria-hidden=\"true\">🕵️</span> 政治インテリジェンス",
-    "deep_dive_analysis_of_swedish": "スウェーデン議会の動態、政党戦略、立法傾向の深層分析。",
-    "navigate_party_dynamics": "<span aria-hidden=\"true\">🧭</span> 政党動態をナビゲート",
-    "track_legislative_proposals": "<span aria-hidden=\"true\">📚</span> 法案を追跡",
-    "monitor_risk_indicators": "<span aria-hidden=\"true\">⚠️</span> リスク指標を監視",
-    "investigate_voting_patterns": "<span aria-hidden=\"true\">🔎</span> 投票パターンを調査",
-    "explore_intelligence_products": "インテリジェンス製品を探索 →",
-    "page_title": "Riksdagsmonitor | スウェーデン総選挙2026インテリジェンス・プラットフォーム | 議会モニタリング"
+    "hero": {
+      "title": "今週スウェーデン議会が決めたこと",
+      "lead": "スウェーデン議会の採決、討論、決定をわかりやすく説明し、その元になったデータも示します。"
+    },
+    "seats": {
+      "summary": "スウェーデン議会の349議席（政党別）：",
+      "caption": "政党別の議席",
+      "vacant": "空席",
+      "independent": "無所属",
+      "unit": "議席"
+    },
+    "thisWeek": {
+      "title": "今週の本会議",
+      "quiet": "今週は本会議での決定がありません。最近の決定を表示しています。",
+      "none": "決定に関する記事はまだありません。",
+      "allNews": "すべてのニュース"
+    },
+    "search": {
+      "title": "記録を確かめる",
+      "label": "採決、議員、文書を検索",
+      "button": "検索",
+      "noMatch": "検索に一致するものはありませんでした。ダッシュボードかオープンデータをお試しください。",
+      "unavailable": "現在、検索を利用できません。ダッシュボードかオープンデータをお試しください。",
+      "kinds": {
+        "member": "議員",
+        "vote": "採決",
+        "document": "文書"
+      },
+      "votes": "すべての採決（政党別・議員別）",
+      "votesLink": "採決",
+      "dashboards": "政党と委員会のダッシュボード",
+      "dashboardsLink": "ダッシュボード",
+      "download": "データをCSVでダウンロード",
+      "downloadLink": "オープンデータ"
+    },
+    "steps": {
+      "title": "法案が法律になるまで",
+      "lead": "すべての決定が通る4つの段階です。各段階から、話し合うための質問がついた短いレッスンに進めます。",
+      "bill": {
+        "title": "法案または動議",
+        "text": "政府が法案を出し、議員は動議で応えます。"
+      },
+      "committee": {
+        "title": "委員会",
+        "text": "15の委員会のひとつが審査し、報告書を書きます。"
+      },
+      "debate": {
+        "title": "討論",
+        "text": "議員が本会議で報告書について討論します。"
+      },
+      "vote": {
+        "title": "採決",
+        "text": "349人の議員全員が投票でき、多数で決まります。"
+      }
+    },
+    "subscribe": {
+      "title": "毎週、より深い分析を",
+      "text": "購読者には、毎週のまとめ、議員の投票履歴、委員会の予測が届きます。いつでも解約できます。",
+      "button": "購読を始める",
+      "price": "月9ユーロ"
+    },
+    "parties": {
+      "V": "左翼党",
+      "S": "社会民主党",
+      "MP": "環境党",
+      "C": "中央党",
+      "L": "自由党",
+      "KD": "キリスト教民主党",
+      "M": "穏健党",
+      "SD": "スウェーデン民主党"
+    }
   },
   "politicians": {
     "skip_to_main_content": "メインコンテンツへスキップ",
@@ -757,6 +733,520 @@
     "language": {
       "label": "言語",
       "select": "言語を選択"
+    }
+  },
+  "frame": {
+    "skipLink": "本文へ移動",
+    "menuLabel": "メインメニュー",
+    "menu": {
+      "news": "ニュース",
+      "dashboards": "ダッシュボード",
+      "learn": "学ぶ",
+      "members": "会員エリア"
+    },
+    "theme": {
+      "label": "ダークテーマ",
+      "on": "ダークテーマはオンです",
+      "off": "ダークテーマはオフです"
+    },
+    "subscribe": "購読する",
+    "account": "アカウント",
+    "tagline": "スウェーデン議会を、わかりやすく。オープンソース。",
+    "footer": {
+      "label": "サイト情報",
+      "about": "このサイトについて",
+      "openData": "オープンデータ",
+      "privacy": "プライバシー",
+      "accessibility": "アクセシビリティ",
+      "sitemap": "サイトマップ",
+      "sourceCode": "ソースコード",
+      "languages": "言語",
+      "credit": "Riksdagsmonitor はオープンソースです。データはスウェーデン議会（Riksdag）と Citizen Intelligence Agency によるものです。"
+    }
+  },
+  "learn": {
+    "title": "学ぶ",
+    "lead": "スウェーデン議会のしくみを学ぶ5つの短いレッスンです。どれも実際の採決をもとにしていて、話し合うための質問がついています。",
+    "empty": {
+      "title": "レッスンは英語とスウェーデン語です",
+      "body": "レッスンは英語とスウェーデン語で書かれています。どちらかの言語を選んでください。",
+      "showEnglish": "英語のレッスン",
+      "showSwedish": "スウェーデン語のレッスン"
+    }
+  },
+  "openData": {
+    "title": "オープンデータ",
+    "lead": "このサイトのもとになっている表を、どの表計算ソフトでも開けるCSVファイルで提供しています。",
+    "toc": "このページの内容",
+    "sourceTitle": "データの出典",
+    "licence": "すべてのファイルは、スウェーデン議会のオープンデータ利用条件のもとで公開しています。",
+    "licenceLink": "スウェーデン議会のオープンデータ利用条件",
+    "credit": "出典：",
+    "filesTitle": "ファイル一覧",
+    "caption": "このサイトのもとになっているすべてのCSVファイルと、サイトを最後に構築した日付。",
+    "dataset": "データセット",
+    "format": "形式",
+    "lastUpdated": "最終更新",
+    "useTitle": "データの使い方",
+    "use": "各ダッシュボードにも、表示している表そのものをダウンロードできるリンクがあります。これらのファイルをもとに何かを公開する場合は、出典としてスウェーデン議会と Citizen Intelligence Agency を明記してください。",
+    "size": "サイズ",
+    "download": "ダウンロード",
+    "source": "データはスウェーデン議会のオープンデータで、オープンソースのプロジェクト Citizen Intelligence Agency が表にまとめています。",
+    "riksdagen": "スウェーデン議会のオープンデータ"
+  },
+  "dashboardFramework": {
+    "period": {
+      "current": "最新のデータ",
+      "label": "期間",
+      "session": "会期 {{session}}",
+      "term": "任期 {{term}}",
+      "all": "すべてのデータ"
+    },
+    "change": {
+      "points": "前の期間から {{change}} ポイント",
+      "value": "前の期間から {{change}}",
+      "same": "前の期間と同じ",
+      "none": "比較できる前の期間がありません"
+    },
+    "figure": {
+      "seats": "リクスダーグの議席",
+      "parties": "議席のある政党",
+      "votesCast": "記録された票",
+      "documents": "文書",
+      "committees": "委員会",
+      "pairs": "比較した政党の組",
+      "votesHeld": "実施された採決",
+      "perYear": "1年あたりの採決",
+      "unusualQuarters": "異例の四半期",
+      "criticalQuarters": "非常に異例の四半期",
+      "bills": "政府法案",
+      "members": "数えた議員",
+      "highest": "最高: {{name}}",
+      "lowest": "最低: {{name}}",
+      "votesCounted": "集計した採決",
+      "votes": "期間中の採決",
+      "smallestMargin": "最小の差"
+    },
+    "labels": {
+      "score": "スコア",
+      "term": "会期",
+      "approval": "承認率",
+      "severity": "異例の度合い",
+      "member": "議員",
+      "rule": "ルール",
+      "noParty": "無所属",
+      "seats": "議席",
+      "votesCast": "記録された票",
+      "documents": "文書",
+      "votedAlike": "同じ投票をした割合",
+      "pair": "政党の組",
+      "sharedVotes": "両党が参加した採決",
+      "votesHeld": "実施された採決",
+      "quarter": "第{{quarter}}四半期",
+      "quarterHeading": "四半期",
+      "kind": "種類",
+      "bills": "政府法案",
+      "riskScore": "平均リスクスコア",
+      "riskLevel": "リスクレベル",
+      "ministry": "省庁",
+      "category": "区分",
+      "party": "政党",
+      "shareWithGovernment": "政府と同じ投票の割合",
+      "votesWithGovernment": "政府と同じ投票",
+      "votesCounted": "集計した採決",
+      "matter": "案件",
+      "date": "日付",
+      "yes": "賛成",
+      "no": "反対",
+      "margin": "差",
+      "attendance": "出席",
+      "received": "受け付けた案件",
+      "reported": "提出した報告",
+      "committee": "委員会",
+      "year": "年",
+      "value": "値"
+    },
+    "explainerHeading": "この図が示すこと",
+    "download": "データをダウンロード (CSV)",
+    "fullData": "元になったすべてのデータをダウンロード (大きな CSV ファイル)",
+    "noData": "この期間のデータはありません。",
+    "loadError": "データを読み込めませんでした。もう一度お試しください。",
+    "retry": "もう一度試す",
+    "loading": "データを読み込んでいます…",
+    "moreCharts": "その他のグラフ",
+    "showValues": "値を表示"
+  },
+  "dashboardViews": {
+    "hub": {
+      "title": "リクスダーグの議席",
+      "finding": "議席が最も多いのは{{party}}：{{total}}議席中{{seats}}議席",
+      "explainer": "各党の議員が現在リクスダーグで持つ議席。数えた議席：{{total}}。"
+    },
+    "parties": {
+      "title": "政党別の記録された票",
+      "finding": "{{period}}：記録された票が最も多かったのは{{party}}の議員（{{count}}）",
+      "explainer": "年間の各党の記録された票：賛成、反対、棄権、欠席。大きな政党ほど票が多くなります。記録された票：{{total}}。"
+    },
+    "committees": {
+      "title": "委員会別の文書",
+      "finding": "{{period}}：最も多くの文書を扱ったのは{{committee}}（{{count}}）",
+      "explainer": "各委員会が年間に扱った文書。数えた文書：{{total}}。"
+    },
+    "coalitions": {
+      "title": "政党が同じ投票をする頻度",
+      "finding": "最も多く同じ投票をしたのは{{pair}}：両党が参加した採決の{{share}}",
+      "explainer": "政党の組ごとに、両党が同じ投票をした採決の割合。無所属の議員は数えません。比較した組：{{pairs}}。"
+    },
+    "electionCycle": {
+      "title": "各会期の年ごとの採決",
+      "finding": "{{period}}：採決が最も多かったのは{{year}}年（{{count}}）",
+      "explainer": "会期の各年に実施された採決。年はその年が始まる会期に数えます。数えた年：{{years}}。"
+    },
+    "seasonalPatterns": {
+      "title": "四半期ごとの採決",
+      "finding": "{{period}}：最も忙しかったのは{{quarter}}（採決{{count}}件）",
+      "explainer": "年の各四半期に実施された採決。数えた採決：{{total}}。"
+    },
+    "preElection": {
+      "title": "選挙前の各年の最後の四半期",
+      "finding": "{{year}}年の最後の四半期の採決：{{count}}",
+      "explainer": "選挙前の各年の10月から12月の四半期を前年と比べたもの。数えた年：{{years}}。"
+    },
+    "anomalyDetection": {
+      "title": "異例の四半期",
+      "finding": "最も多い種類：{{type}}（異例の四半期{{total}}件中{{count}}件）",
+      "explainer": "採決、出席、文書がその時期の通常から大きく外れた四半期。異例の四半期：{{total}}。",
+      "types": {
+        "attendance": "異例の出席",
+        "votes": "異例の採決数",
+        "document": "異例の文書数",
+        "votesAndAttendance": "異例の採決と出席"
+      }
+    },
+    "ministers": {
+      "title": "省庁の成果",
+      "finding": "{{period}}：最も多くの文書を作成したのは{{ministry}}（{{count}}）",
+      "findingOne": "{{period}}：{{ministry}}は{{count}}件の文書を作成",
+      "explainer": "年の各四半期に作成された文書と政府法案。データにある省庁：{{ministries}}。"
+    },
+    "risk": {
+      "title": "政党別の平均リスクスコア",
+      "finding": "平均リスクスコアが最も高いのは{{party}}の議員：{{score}}",
+      "explainer": "各党の議員の平均リスクスコア（議員数で加重）。無所属の議員は数えません。数えた議員：{{members}}。"
+    },
+    "politician": {
+      "title": "リスクレベル別の議員",
+      "finding": "最も多くの議員のリスクレベル：{{level}}（{{total}}人中{{count}}人）",
+      "explainer": "リスクレベルが低、中、高の議員の数。数えた議員：{{total}}。",
+      "levels": {
+        "low": "低",
+        "medium": "中",
+        "high": "高"
+      }
+    },
+    "related": "その他のダッシュボード",
+    "allDashboards": "すべてのダッシュボード",
+    "newViews": "採決、出席、委員会",
+    "governmentAlignment": {
+      "title": "政府と同じ投票",
+      "pageTitle": "政府と同じ投票 | Riksdagsmonitor",
+      "lead": "各政党が政府と同じ投票をする頻度です。",
+      "finding": "{{period}}: {{party}} は採決の {{share}} で政府と同じ投票をしました",
+      "explainer": "各政党が与党と同じ投票をした採決の割合です。集計した採決: {{votes}}。採決が少ないと、1 回の採決で割合が大きく変わることがあります。"
+    },
+    "closeVotes": {
+      "title": "最も接戦だった採決",
+      "pageTitle": "最も接戦だった採決 | Riksdagsmonitor",
+      "lead": "賛成と反対の差が最も小さかった国会の採決です。",
+      "finding": "{{period}}: 最も接戦だった採決は {{matter}} で、差は {{margin}} でした",
+      "narrow": "差が {{margin}} 以下",
+      "explainer": "各採決における本会議での賛成と反対の差で、小さい順です。期間中の採決: {{votes}}。各案件は関連記事、または data.riksdagen.se の採決にリンクしています。"
+    },
+    "attendance": {
+      "title": "出席",
+      "pageTitle": "出席 | Riksdagsmonitor",
+      "lead": "各政党の議員が国会の採決に出席した頻度です。",
+      "finding": "{{period}}: {{party}} の出席率が最も高く、採決の {{share}} に出席しました",
+      "explainer": "各政党の投票のうち、議員が出席していた割合です。集計した採決: {{votes}}。下で議員を検索できます。",
+      "lookupLabel": "議員を検索",
+      "lookupButton": "出席を表示",
+      "member": "{{name}} はこの期間の採決の {{share}} に出席しました。",
+      "memberNone": "この期間に {{name}} の採決記録はありません。",
+      "memberUnknown": "その名前の議員はいません。一覧から名前を選んでください。"
+    },
+    "committeeWorkload": {
+      "title": "委員会の作業量",
+      "pageTitle": "委員会の作業量 | Riksdagsmonitor",
+      "lead": "国会の各委員会が受け付けた案件と提出した報告書です。",
+      "finding": "{{period}}: {{committee}} が最も多くの案件を受け付けました ({{count}})",
+      "explainer": "各委員会がその年に受け付けた案件と提出した報告です。受け付けた案件: {{received}}。提出した報告: {{reported}}。"
+    }
+  },
+  "billing": {
+    "subscribe": {
+      "title": "購読する",
+      "lead": "このサイトの内容はすべて無料で読めます。購読すると、購読者向けのインタラクティブなダッシュボードが使えるようになり、週刊ブリーフィング、各議員の全投票履歴、委員会の予測が加わります。"
+    },
+    "compare": {
+      "title": "無料版と購読者向けの機能",
+      "feature": "機能",
+      "free": "無料",
+      "subscriber": "購読者",
+      "included": "含まれる",
+      "notIncluded": "含まれない",
+      "rows": {
+        "news": "ニュースと分析",
+        "dashboards": "無料のダッシュボード",
+        "subscriberDashboards": "購読者向けのインタラクティブなダッシュボード",
+        "openData": "オープンデータのダウンロード",
+        "learn": "「学ぶ」のレッスン",
+        "briefing": "メールでの週刊ブリーフィング",
+        "histories": "各議員の全投票履歴",
+        "forecasts": "委員会の予測",
+        "alerts": "保存した検索とメール通知"
+      }
+    },
+    "plans": {
+      "legend": "プランを選ぶ",
+      "monthly": "月額",
+      "yearly": "年額",
+      "perMonth": "月 {{price}}",
+      "perYear": "年 {{price}}",
+      "yearlyNote": "月払いに比べて2か月分お得です。"
+    },
+    "form": {
+      "email": "メールアドレス",
+      "emailHelp": "お支払いの前にログインしてください。メールでリンクをお送りします。リンクを開くとこのページに戻り、選んだプランのお支払いに進めます。",
+      "sendLink": "ログイン用リンクをメールで受け取る",
+      "sendingLink": "リンクを送信しています…",
+      "invalidEmail": "有効なメールアドレスを入力してください（例：name@example.org）。",
+      "continue": "お支払いに進む",
+      "busy": "お支払いページを開いています…",
+      "secure": "お支払いは決済サービスの安全なページで行われ、カード情報がこのサイトに届くことはありません。お住まいの国で必要な場合は税金が加算されます。いつでも解約できます。"
+    },
+    "notice": {
+      "cancelled": "お支払いは行われませんでした。下のプランを選んで、もう一度お試しください。",
+      "confirming": "お支払いを確認しています。確認が終わり次第、会員エリアが開きます。",
+      "stillConfirming": "お支払いの確認がまだ続いています。数分かかることがあります。",
+      "failed": "お支払いが完了せず、購読は開始されませんでした。もう一度お試しいただくか、別のカードをお使いください。",
+      "unavailable": "現在、購読の申し込みは一時的にできません。サイトのその他の部分は通常どおり使えます。しばらくしてからもう一度お試しください。",
+      "checkEmail": "メールをご確認ください。ログイン用リンクをお送りしました。この端末でリンクを開くと、お支払いに進めます。",
+      "signin": "完了するにはログインしてください。下にメールアドレスを入力すると、ログイン用リンクをお送りします。",
+      "alreadyActive": "すでに購読中です。",
+      "paymentFailed": "前回のお支払いができませんでした。購読を続けるには「プランの変更・解約」でカードを更新してください。",
+      "subscriptionEnded": "購読は終了しました。もう一度購読するにはプランを選んでください。",
+      "cancelsOn": "購読は{{date}}に終了します。それまではすべての機能を使えます。"
+    },
+    "links": {
+      "signIn": "ログイン",
+      "members": "会員エリアを開く",
+      "plans": "プランを見る",
+      "reload": "もう一度確認する"
+    },
+    "account": {
+      "title": "アカウント",
+      "planTitle": "ご利用中のプラン",
+      "loading": "プランを読み込んでいます…",
+      "plan": "プラン",
+      "renewsOn": "次回更新日",
+      "endsOn": "終了日",
+      "endedOn": "終了した日",
+      "manage": "プランの変更・解約",
+      "manageHelp": "プランの変更や解約は決済サービスのページで行い、終わったらこのページに戻ります。",
+      "signedOut": "アカウントを見るにはログインしてください。",
+      "noPlan": "購読していません。",
+      "unavailable": "現在、プランを表示できません。しばらくしてからもう一度お試しください。",
+      "portalUnavailable": "現在、プランの変更は一時的にできません。しばらくしてからもう一度お試しください。"
+    }
+  },
+  "alerts": {
+    "save": {
+      "button": "この検索を保存",
+      "busy": "保存しています…",
+      "saved": "保存しました。保存した検索はメンバーエリアで確認できます。",
+      "signedOut": "購読者はこの検索の通知を受け取れます",
+      "ended": "購読は終了しました。この検索の通知を受け取るには購読を更新してください。",
+      "limit": "保存できる検索は最大25件で、すでに上限に達しています。この検索を保存するには、メンバーエリアで1件削除してください。",
+      "invalid": "保存する検索は2〜200文字にしてください。",
+      "failed": "検索を保存できませんでした。もう一度お試しください。",
+      "retry": "もう一度試す"
+    },
+    "links": {
+      "savedSearches": "保存した検索",
+      "renew": "購読を更新"
+    }
+  },
+  "members": {
+    "gate": {
+      "checking": "購読を確認しています…",
+      "signedOut": "メンバーエリアを開くにはログインしてください。",
+      "sessionExpired": "セッションの有効期限が切れました。続けるには再度ログインしてください。",
+      "ended": "購読が終了しました。メンバーエリアを再び開くには購読を更新してください。",
+      "renew": "購読を更新",
+      "unavailable": "メンバーエリアは一時的に利用できません。後でもう一度お試しください。"
+    },
+    "hub": {
+      "title": "メンバーエリア",
+      "lead": "購読で利用できるすべてを一か所に。",
+      "newCount": "最新のアラートの新着項目：{{count}}",
+      "links": {
+        "history": "投票履歴",
+        "forecasts": "委員会の予測",
+        "briefings": "週刊ブリーフィング",
+        "searches": "保存した検索"
+      }
+    },
+    "history": {
+      "title": "投票履歴",
+      "lead": "議員が今任期中に投じたすべての票（新しい順）。",
+      "searchLabel": "議員を探す",
+      "searchHelp": "名前の一部を入力し、リストから議員を選んでください。",
+      "matches": "一致する議員：{{count}}",
+      "loading": "投票を読み込んでいます…",
+      "missing": "この議員の投票履歴はまだありません。次の夜間更新で追加されます。",
+      "failed": "投票を読み込めませんでした。もう一度お試しください。",
+      "noVotes": "この議員は今任期中にまだ投票していません。",
+      "tookSeat": "{{date}}に就任。",
+      "caption": "{{name}}の今任期中の投票：{{count}}",
+      "columns": {
+        "date": "日付",
+        "matter": "案件",
+        "subject": "対象",
+        "vote": "投票"
+      },
+      "votes": {
+        "yes": "賛成",
+        "no": "反対",
+        "abstain": "棄権",
+        "absent": "欠席"
+      }
+    },
+    "forecasts": {
+      "title": "委員会の予測",
+      "lead": "今任期中の処理期間をもとに、各委員会が未処理の案件について報告する見込みの時期。",
+      "week": "{{year}}年 第{{week}}週",
+      "expected": "見込み：{{week}}",
+      "basis": "今任期中の委員会の処理期間の中央値に基づく（{{count}}件）",
+      "tooLittleData": "推定に十分なデータがありません",
+      "empty": "現在、未処理の案件がある委員会はありません。"
+    },
+    "briefings": {
+      "title": "週刊ブリーフィング",
+      "lead": "週刊ブリーフィングの全号（新しい順）。",
+      "empty": "まだブリーフィングはありません。最初の号は今週届きます。",
+      "read": "読む",
+      "readLabel": "{{title}}を読む",
+      "loading": "ブリーフィングを読み込んでいます…",
+      "failed": "ブリーフィングを読み込めませんでした。もう一度お試しください。"
+    },
+    "searches": {
+      "title": "保存した検索",
+      "lead": "保存した検索に新しい項目が一致すると、メールでお知らせします。",
+      "listTitle": "保存した検索",
+      "new": "新着",
+      "newCount": "最新のアラートの新着項目：{{count}}",
+      "savedOn": "{{date}}に保存",
+      "delete": "削除",
+      "deleteLabel": "保存した検索「{{query}}」を削除",
+      "deleted": "保存した検索を削除しました。",
+      "deleteFailed": "保存した検索を削除できませんでした。もう一度お試しください。",
+      "empty": "保存した検索はありません。ホームページで検索し、検索を保存してください。",
+      "failed": "保存した検索を読み込めませんでした。もう一度お試しください。"
+    }
+  },
+  "signIn": {
+    "title": "ログイン",
+    "lead": "メールでリンクをお送りします。この端末で開くとログインできます。パスワードはありません。",
+    "email": "メールアドレス",
+    "submit": "ログインリンクをメールで送る",
+    "noAccount": "まだ購読していませんか？",
+    "invalidEmail": "有効なメールアドレスを入力してください（例：name@example.org）。",
+    "sent": "メールを確認してください。ログインリンクをお送りしました。この端末で開いてください。",
+    "unavailable": "ログインは一時的に利用できません。後でもう一度お試しください。",
+    "errors": {
+      "linkExpired": "ログインリンクの有効期限が切れたか、すでに使用されています。新しいリンクを受け取るにはメールアドレスを入力してください。",
+      "unavailable": "ただいまログインできませんでした。もう一度お試しください。"
+    }
+  },
+  "privacy": {
+    "account": {
+      "title": "あなたのデータ",
+      "downloadHelp": "当サイトが保存しているあなたの情報をすべて1つのファイルでダウンロードします。",
+      "download": "データをダウンロード",
+      "downloaded": "データをダウンロードしました。",
+      "downloadFailed": "データをダウンロードできませんでした。もう一度お試しください。",
+      "deleteHelp": "アカウントを削除すると、購読はすぐに解約され、保存した検索とアラートが削除されます。元に戻すことはできません。",
+      "delete": "アカウントを削除",
+      "dialogTitle": "アカウントを削除しますか？",
+      "dialogHelp": "購読は今すぐ解約され、アカウント、保存した検索、アラートが削除されます。確認のため DELETE と入力してください。",
+      "confirmLabel": "DELETE と入力",
+      "confirm": "アカウントを削除",
+      "cancel": "キャンセル",
+      "deleted": "アカウントを削除しました。",
+      "deleteFailed": "アカウントは削除されませんでした。後でもう一度お試しください。",
+      "home": "ホームページへ"
+    }
+  },
+  "dashboardGate": {
+    "checking": "購読を確認しています…",
+    "title": "購読者向け",
+    "sentence": "このダッシュボードは購読者向けです。すでに購読している場合はログインしてください。購読の内容もご確認いただけます。",
+    "subscribe": "購読する",
+    "signIn": "ログイン",
+    "whatYouGet": "このダッシュボードでできること",
+    "freeLead": "無料のダッシュボードはどなたでも利用できます：",
+    "freeNames": {
+      "attendance": "出席",
+      "closeVotes": "接戦の採決",
+      "governmentAlignment": "政府と同じ投票",
+      "committeeWorkload": "委員会の作業量"
+    },
+    "ended": "購読が終了しました。このダッシュボードを再び開くには購読を更新してください。",
+    "renew": "購読を更新",
+    "unavailable": "現在、購読を確認できないため、このダッシュボードを開けません。後でもう一度お試しください。"
+  },
+  "dashboardHub": {
+    "title": "ダッシュボード",
+    "intro": "スウェーデン国会（リクスダーグ）自身の記録から作ったグラフと表です。それぞれが何を示すかを説明し、データをCSVでダウンロードできます。",
+    "caption": "ダッシュボードは14件。無料のダッシュボードはアカウント不要です。「購読者」と表示された10件は購読が必要です。",
+    "columns": {
+      "dashboard": "ダッシュボード",
+      "shows": "内容",
+      "access": "利用"
+    },
+    "free": "無料",
+    "subscribers": "購読者",
+    "names": {
+      "attendance": "出席",
+      "closeVotes": "接戦の採決",
+      "governmentAlignment": "政府と同じ投票",
+      "committeeWorkload": "委員会の作業量",
+      "parties": "政党",
+      "coalitions": "連立",
+      "committees": "委員会",
+      "ministers": "大臣",
+      "politician": "議員",
+      "electionCycle": "選挙サイクル",
+      "preElection": "選挙前",
+      "seasonalPatterns": "季節のパターン",
+      "anomalyDetection": "通常と異なる動き",
+      "risk": "リスクの兆候"
+    },
+    "shows": {
+      "attendance": "各政党の議員が採決に出席した頻度。議員ごとに調べることもできます。",
+      "closeVotes": "今会期の採決のうち、賛成と反対の差が最も小さかったもの。",
+      "governmentAlignment": "各政党が政府と同じ投票をする頻度を、今会期と今任期で示します。",
+      "committeeWorkload": "各委員会が受け付けた案件と提出した報告書を年ごとに示します。",
+      "parties": "各政党がこれまでにどう投票し、提案し、採決で勝ってきたか。",
+      "coalitions": "どの政党が一緒に投票しているか、そしてそれがどう変わってきたか。",
+      "committees": "各委員会の委員と、委員会同士の協力のしかた。",
+      "ministers": "各大臣と、その省庁、担当する案件。",
+      "politician": "議員を一人ずつ：所属委員会、投票、提案。",
+      "electionCycle": "4年の任期ごとに国会の活動がどう増減するか。",
+      "preElection": "2026年9月の選挙前の数か月間の活動を、過去の任期と比べて示します。",
+      "seasonalPatterns": "国会が1年のうちいつ最も多く投票し、討論し、決定するか。",
+      "anomalyDetection": "通常から大きく外れた採決やパターンと、それが目立つ理由。",
+      "risk": "長期の欠席や頻繁な造反投票などの兆候を、一つずつ説明します。"
     }
   }
 }

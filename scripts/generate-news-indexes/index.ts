@@ -55,7 +55,6 @@ export {
   generateIndexHTML,
   generateHreflangTags,
   generateRTLStyles,
-  generateLanguageNotice,
 } from './template.js';
 
 // ---------------------------------------------------------------------------

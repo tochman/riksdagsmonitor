@@ -1,0 +1,87 @@
+name: Publish weekly briefing
+
+# Unit U7 (US8.5): publishes one weekly briefing from a markdown file in the
+# repository and emails it to every subscriber active at that moment. Only
+# the maintainer dispatches it, and the `briefing` environment requires the
+# maintainer's approval before the job gets the secrets. Re-running the same
+# week retries only the failed or unsent deliveries. Exit status 2 (some
+# emails failed, each logged with the account id and reason) fails the run.
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: 'Briefing markdown file in the repository, for example briefings/2026-W50.md'
+        required: true
+        type: string
+      week:
+        description: 'ISO week of the issue, YYYY-Www, for example 2026-W50'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-briefing
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish the briefing
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    environment: briefing
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            api.resend.com:443
+            *.supabase.co:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the inputs
+        env:
+          BRIEFING_FILE: ${{ inputs.file }}
+          BRIEFING_WEEK: ${{ inputs.week }}
+        run: |
+          if [[ ! "$BRIEFING_FILE" =~ ^[A-Za-z0-9._/-]+\.md$ || "$BRIEFING_FILE" == *..* || "$BRIEFING_FILE" == /* ]]; then
+            echo "::error::file must be a relative .md path inside the repository"
+            exit 1
+          fi
+          if [[ ! "$BRIEFING_WEEK" =~ ^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$ ]]; then
+            echo "::error::week must look like 2026-W50"
+            exit 1
+          fi
+          test -f "$BRIEFING_FILE" || { echo "::error::$BRIEFING_FILE does not exist"; exit 1; }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish and email
+        env:
+          BRIEFING_FILE: ${{ inputs.file }}
+          BRIEFING_WEEK: ${{ inputs.week }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          SITE_ORIGIN: ${{ secrets.SITE_ORIGIN }}
+        run: npx --no-install tsx scripts/publish-briefing.ts --file "$BRIEFING_FILE" --week "$BRIEFING_WEEK"
