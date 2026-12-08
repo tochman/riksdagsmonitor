@@ -7665,3 +7665,133 @@
 **Context**: construction > u1-dashboard-framework > code-generation > code-summary.md
 
 ---
+
+## Unit Started
+**Timestamp**: 2026-12-08T14:05:24Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-08T14:05:29Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T14:05:46Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/verification-command.txt
+**Context**: verification-command.txt
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T14:05:47Z
+**Event**: DECISION_RECORDED
+**Stage**: code-generation
+**Decision**: Use this command to verify each completed Unit?
+**Options**: Approve,Request Changes
+**Checkpoint**: Construction Verification Command
+**Command SHA-256**: 87b9d25305490711cf0bf285e4a3eda641a419c9f5ac2f1e624bc38aadd2c2ee
+**Command Label**: npx vitest run --changed main
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Id**: 5f13011b
+**Question Type**: verification-command
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:f5788918af37c1ef7a55968866ca88200915d879d72324dc70898d43f4d52bfd
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T14:09:06Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a6881544d3dadb1ce
+**Message**: We're building the US-0106 dashboard review, and the first piece (the shared dashboard framework) is built, reviewed and committed. Next, I need your approval to check each finished unit with `npx vit
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T14:48:02Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: typed
+**Message Id**: e7314cf5
+**Open Questions**: 5f13011b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-questions.md","entries":{"Plan Approval":"937922c7c0a5cc00"}}
+
+---
+
+## Verification Command Recorded
+**Timestamp**: 2026-12-08T14:48:13Z
+**Event**: VERIFICATION_COMMAND_RECORDED
+**Stage**: code-generation
+**Details**: Approve
+**Checkpoint**: Construction Verification Command
+**Command SHA-256**: 87b9d25305490711cf0bf285e4a3eda641a419c9f5ac2f1e624bc38aadd2c2ee
+**Command Label**: npx vitest run --changed main
+**User Input**: Approve
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Person Reply**: 1
+**Message Id**: e7314cf5
+**Git Name**: github-actions[bot]
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T14:48:43Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/traceability.json, aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-summary.md
+**Recorded**: sha256:c2b9efb967f8c1714b2f0fc9dda8489e90fa6bea7d7668affc765958bc12906c
+**Current**: sha256:3616a11c67388b3db281288b270f0222c80c2c78e312289b8c4a85512563c971
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/traceability.json, aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-summary.md changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-08T14:49:40Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u1-dashboard-framework
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: 04359619-aa32-414b-b7c8-ee5293ce9e3b
+**Fingerprint**: sha256:cfff44fec939d72107cc57403db40973efc73179f21b40c79648ee93799713a8
+**Command SHA-256**: 87b9d25305490711cf0bf285e4a3eda641a419c9f5ac2f1e624bc38aadd2c2ee
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-08T14:50:10Z
+**Event**: GATE_APPROVED
+**Unit**: u1-dashboard-framework
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:cfff44fec939d72107cc57403db40973efc73179f21b40c79648ee93799713a8
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: 87b9d25305490711cf0bf285e4a3eda641a419c9f5ac2f1e624bc38aadd2c2ee
+**Verification Id**: 04359619-aa32-414b-b7c8-ee5293ce9e3b
+**Approved Evidence**: {"code-generation":["sha256:c2b9efb967f8c1714b2f0fc9dda8489e90fa6bea7d7668affc765958bc12906c","sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:4109fe6323c54b7b677c769e040d53061f7d7112058685b1643d33a144907b03","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u1-dashboard-framework/858c4a0a7942071d/1.json","digest":"sha256:a8e427bfc9db750f30dd9d584da1531b2378f697d0c8635466ffe4e397e954f1"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:8f78f007a6d3dd0a4082e0de8e802072e699a1ba98ed1e0d875903da16ca12e4","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u1-dashboard-framework/858c4a0a7942071d/1.json","digest":"sha256:a8e427bfc9db750f30dd9d584da1531b2378f697d0c8635466ffe4e397e954f1"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:31debd1208911ea900fc06aa517e3ce6025c1520f70f043dc22bfd81806f949c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u1-dashboard-framework/858c4a0a7942071d/1.json","digest":"sha256:a8e427bfc9db750f30dd9d584da1531b2378f697d0c8635466ffe4e397e954f1"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:45c201e788e32a5f8aca0015f037bdfe4c116c2954dec8587a5ca552d28123f0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u1-dashboard-framework/858c4a0a7942071d/1.json","digest":"sha256:a8e427bfc9db750f30dd9d584da1531b2378f697d0c8635466ffe4e397e954f1"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:055af9db7cb6920739d298e315c7ea138d5b91b68b0b8966be6e7240bc7117a2","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u1-dashboard-framework/858c4a0a7942071d/1.json","digest":"sha256:a8e427bfc9db750f30dd9d584da1531b2378f697d0c8635466ffe4e397e954f1"}}]}
+
+---

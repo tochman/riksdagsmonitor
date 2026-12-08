@@ -54,6 +54,11 @@
 
 - **Skeleton Stance**: off
 
+
+
+
+- **Construction Verification Command**: npx vitest run --changed main
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -114,7 +119,7 @@
 - **Current Stage**: code-generation
 - **Next Stage**: build-and-test
 - **Status**: Running
-- **Last Updated**: 2026-12-08T13:01:02Z
+- **Last Updated**: 2026-12-08T14:05:29Z
 
 - **Construction Autonomy Mode**: autonomous
 
