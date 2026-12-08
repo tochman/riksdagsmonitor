@@ -18580,3 +18580,501 @@
 **Message Id**: b4cf2ce2
 
 ---
+
+## Gate Rejected
+**Timestamp**: 2026-12-08T06:28:54Z
+**Event**: GATE_REJECTED
+**Stage**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Unit**: u2-site-frame
+**Reopen**: jump
+**Feedback**: Reopened Code Generation for unit u2-site-frame (/aidlc --stage code-generation).
+**Moved From**: build-and-test
+
+---
+
+## Question Asked
+**Timestamp**: 2026-12-08T06:29:15Z
+**Event**: QUESTION_ASKED
+**Question Id**: ff974659
+**Question Type**: plan-approval
+**Question Chat**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Question Shows**: sha256:45de8a2d53504807c93e5593d39526646c8f90db204bbfb41c6c036095eaadd6
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Ask Id**: 9ef34457796942b75c26d447fd5110bf
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: c8adf0945c19833634863a0a7558b35b0b126f8eb78413bc8a24635f8d4adb38
+**Questions File**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:29:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Question Shown
+**Timestamp**: 2026-12-08T06:30:06Z
+**Event**: QUESTION_SHOWN
+**Question Id**: ff974659
+**Question Type**: plan-approval
+**Question Chat**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Question Shows**: sha256:52aca2ffbbfc6bc0e4afbf4876e813a3ca0491fb644b07ab2cff7da08b5e9523
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Questions File**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md
+**Ask Id**: bb6dd3870e543ff90660d3a5945ebbef
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T06:42:38Z
+**Event**: HUMAN_TURN
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve Plan"]
+**Message Id**: 238f169f
+**Open Questions**: 695d679f, ff974659
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md","entries":{"Plan Approval":"50f88868b8f4d10f"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-08T06:42:55Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u2-site-frame
+**Intent**: 01a24bd4-28ff-72f3-a83c-2288fc3084ce
+**Directive Epoch**: sha256:1777227c537ffb34f9e65f81d9bf30047d3e37b2ee3cbcca323a0d7f947ff847
+**Run floor**: GATE_REJECTED:2026-12-08T06:28:54Z#1
+**Approval Fingerprint**: sha256:v3:4d4f299b907646110beaeefb7c19d5b31f0da922fd844aff2d2e1a4a03a4fbe7
+**Questions File**: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-questions.md
+**Questions SHA-256**: bde654c1b47cf4dc18ef508887695985d937f0fe700a1ebcbe720605dcd659b8
+**Prompt SHA-256**: 90dc49ebd5b4a3ead5ce39bbf2b177f9348cce926baa39fd6475ed148ac91d78
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Asked By**: engine
+**Person Reply**: Approve Plan
+**Message Id**: 238f169f
+**Unit**: u2-site-frame
+**Git Name**: github-actions[bot]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T06:42:55Z
+**Event**: QUESTION_REPLIED
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Question**: Approve the updated code plan for U2 (site frame)? It adds steps 17 to 19: failing tests first, then reserve the language menu's space in the header so the page no longer moves down on phones, then rebuild and re-run the 16-page Lighthouse sample. Plan: aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Reply**: Approve Plan
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-08T06:43:06Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Stage**: code-generation
+**Unit**: (missing marker)
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-08T06:43:29Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Run floor**: GATE_REJECTED:2026-12-08T06:28:54Z#1
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-08T06:44:03Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T06:44:15Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-9ec1087b-5f4e-4203-a2b0-10ab3f49ddd4.jsonl, .thadeus/tokens/261206-design-overhaul.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: bc09062ca80a8497c5331afa765800747437096051ad50c3c9d2605f823f68b5
+**Current**: e1d8b8037428ba3c2b9b9dad204aee7ae9ec0311581b99847fee4990f4ab7f76
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-9ec1087b-5f4e-4203-a2b0-10ab3f49ddd4.jsonl, .thadeus/tokens/261206-design-overhaul.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u2-site-frame now.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:17Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:22Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:35Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:40Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:49Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:54Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:46:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:07Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:12Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:16Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:21Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T06:47:25Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:04:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:04:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:04:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/source-manifest.json
+**Context**: construction > u2-site-frame > code-generation > source-manifest.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:10:24Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/memory.md
+**Context**: construction > u2-site-frame > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:10:29Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/memory.md
+**Context**: construction > u2-site-frame > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:10:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-summary.md
+**Context**: construction > u2-site-frame > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T07:11:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/construction/u2-site-frame/code-generation/code-generation-plan.md
+**Context**: construction > u2-site-frame > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T07:11:52Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a252825dbca82102d
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-08T07:11:52Z
+**Event**: HOST_TURN
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T07:12:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-static-pages
+**Checkpoint**: review-receipt
+**Changed**: open-data/index.html, political-intelligence.html, political-intelligence_sv.html, privacy.html, privacy_sv.html, sitemap.html, sitemap_sv.html
+**Recorded**: sha256:162287a3c165536e547a11d977eca6afb805963e9781bc146a446f39594fd9cf
+**Current**: sha256:9263b5c5f31b535152b8a67d4a6bb1172e7adb008d738ac8684935dbf53a1b79
+**Details**: open-data/index.html, political-intelligence.html, political-intelligence_sv.html, privacy.html, privacy_sv.html, sitemap.html, sitemap_sv.html changed after the static pages Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T07:12:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u7-member-pages
+**Checkpoint**: review-receipt
+**Changed**: account/index.html, learn/1-who-the-349-members-are-en.html, learn/1-who-the-349-members-are-sv.html, learn/2-how-a-bill-becomes-law-en.html, learn/2-how-a-bill-becomes-law-sv.html, learn/3-what-a-committee-does-en.html, learn/3-what-a-committee-does-sv.html, learn/4-how-a-government-is-formed-en.html, learn/4-how-a-government-is-formed-sv.html, learn/5-reading-the-data-yourself-en.html (and 9 more)
+**Recorded**: sha256:2101c6f55f82c39ba993acf9c4b6b0d71e9d604eb179a7df928122b15ccb0543
+**Current**: sha256:442dbba6b4a4f6229bb0e3bbf4a20f597bf8d22cb5c365492af4eb9dbaa32287
+**Details**: account/index.html, learn/1-who-the-349-members-are-en.html, learn/1-who-the-349-members-are-sv.html, learn/2-how-a-bill-becomes-law-en.html, learn/2-how-a-bill-becomes-law-sv.html, learn/3-what-a-committee-does-en.html, learn/3-what-a-committee-does-sv.html, learn/4-how-a-government-is-formed-en.html, learn/4-how-a-government-is-formed-sv.html, learn/5-reading-the-data-yourself-en.html (and 9 more) changed after the member pages Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T07:12:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-news
+**Checkpoint**: review-receipt
+**Changed**: news/2026-04-17-realtime-1434-en.html, news/2026-04-17-realtime-1434-sv.html, news/2026-04-18-realtime-1705-en.html, news/2026-04-18-realtime-1705-sv.html, news/2026-04-18-weekly-review-en.html, news/2026-04-18-weekly-review-sv.html, news/2026-04-19-deep-inspection-en.html, news/2026-04-19-deep-inspection-sv.html, news/2026-04-19-month-ahead-en.html, news/2026-04-19-month-ahead-sv.html (and 477 more)
+**Recorded**: sha256:e95dd6cbdaa7ff23aa25bc09e7a50ae11ef0955bc5958a98da4f9cb42affb1d7
+**Current**: sha256:134ead1acf9c7df54d39f1f4cf840176ccaf4d16c54c7b4ef2e0fbbb8aa6673b
+**Details**: news/2026-04-17-realtime-1434-en.html, news/2026-04-17-realtime-1434-sv.html, news/2026-04-18-realtime-1705-en.html, news/2026-04-18-realtime-1705-sv.html, news/2026-04-18-weekly-review-en.html, news/2026-04-18-weekly-review-sv.html, news/2026-04-19-deep-inspection-en.html, news/2026-04-19-deep-inspection-sv.html, news/2026-04-19-month-ahead-en.html, news/2026-04-19-month-ahead-sv.html (and 477 more) changed after the news Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T07:12:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-foundation
+**Checkpoint**: review-receipt
+**Changed**: styles/foundation/frame.css, styles/foundation/tokens.css, tests/design-foundation/contrast.test.ts
+**Recorded**: sha256:2b336e78d1182cf16a2a6a973fcb760bf586ffa4f7f1383c0da2f8e0490d2496
+**Current**: sha256:489b51f572b895363d6f9aba591fa2057dce0de1ea195b78ba4bd4faac897b48
+**Details**: styles/foundation/frame.css, styles/foundation/tokens.css, tests/design-foundation/contrast.test.ts changed after the foundation Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-08T07:12:09Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-site-frame
+**Iteration**: 1
+**Recovery**: stale-receipt
+**Recovery Cause**: artifact
+**Artifact Fingerprint**: sha256:7f938a991f8232f745ce267983a213170c4d2b79bbe8440b99b3c9da88d9b68e
+**Request Id**: review:86026f5136bafe7384a44dd2dcad2d95
+**Source Fingerprint**: 5ac11f9024e361e7fcb546c636c41e33f30116aeef3644298f5978d23ff7f280
+**Unit Source Fingerprint**: sha256:d1a36a392080ba9fed554988c747f8ae393d202fd93cf812fcac02ac71f610f7
+**Review File**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/49560070470b49cd/1.86026f5136bafe7384a44dd2dcad2d95.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-08T07:12:23Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T07:12:50Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261206-design-overhaul/.aidlc-engine/reviews/code-generation/units/u2-site-frame/49560070470b49cd/1.86026f5136bafe7384a44dd2dcad2d95.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u2-site-frame > 49560070470b49cd > 1.86026f5136bafe7384a44dd2dcad2d95.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T07:12:58Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a20465c71fa28245f
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/49560070470b49cd/1.86026f5136bafe7384a44dd2dcad2d95.review.md=691fc28296ed6c7ff42dfb579c129b193128ef21f6e44ce1a140f7d8b48dff90
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-08T07:12:59Z
+**Event**: HOST_TURN
+**Session**: 8b4e86d4-f725-490e-a48f-6f2cc91fb646
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-08T07:13:05Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u2-site-frame
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:7f938a991f8232f745ce267983a213170c4d2b79bbe8440b99b3c9da88d9b68e
+**Artifact Fingerprint**: sha256:7f938a991f8232f745ce267983a213170c4d2b79bbe8440b99b3c9da88d9b68e
+**Request Id**: review:86026f5136bafe7384a44dd2dcad2d95
+**Request Source Fingerprint**: 5ac11f9024e361e7fcb546c636c41e33f30116aeef3644298f5978d23ff7f280
+**Source Fingerprint**: 5ac11f9024e361e7fcb546c636c41e33f30116aeef3644298f5978d23ff7f280
+**Unit Source Fingerprint**: sha256:d1a36a392080ba9fed554988c747f8ae393d202fd93cf812fcac02ac71f610f7
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u2-site-frame/49560070470b49cd/1.json
+**Review Record Digest**: sha256:c0c37aaf5f715c2a11b2dc01e1cebeb7c408a8dd9c6c55e0d352710c57fcde6e
+**Testing Contract**: sha256:3b0594cd6fad421606d97048383c3514c1ee924cc2a09aed0c9f679da1259214
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-08T07:13:10Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u2-site-frame
+**Run floor**: GATE_REJECTED:2026-12-08T06:28:54Z#1
+
+---

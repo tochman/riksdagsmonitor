@@ -150,6 +150,21 @@ Layers that do not apply to U2: data model, repository and API. U2 has no databa
   - Update the `@module` headers of the changed builders and normaliser files.
   - Write `code-summary.md`, `source-manifest.json` and `traceability.json`.
 
+### Repair for Build and Test loop-back 1 (2026-12-08)
+
+Build and Test found mobile Lighthouse performance at 72–87 on all 16 sampled pages (NFR1, AC2.3.2). The cause is a cumulative layout shift of 0.283 from this unit's frame header. On phone-width screens (`.rm-frame-header-inner` wraps below 900 px), the header is first laid out with the static language label in `.rm-lang-picker-slot`. `src/browser/i18n/switcher.ts` then replaces it with the wider `<select class="rm-language-select">`, the tools row wraps onto another line, and `main` moves down by 0.257. Web-font loading moves `.rm-frame-tools` by a further 0.025. Diagnosis and evidence: `construction/build-and-test/test-results.md`, Loop-back 1. Only these steps run in this attempt; Steps 1–16 stay done.
+
+- [x] **Step 17. Frontend behaviour, Red: no header shift.** Write the failing tests first:
+  - `tests/design-foundation/frame-styles.test.ts` (new or extended), 3 tests on `styles/foundation/frame.css`:
+    - `.rm-lang-picker-slot` reserves the same minimum inline and block size as `.rm-language-select`
+    - the static label inside the slot cannot make the slot narrower than that reserved size
+    - the reserved size uses only `--rm-*` tokens or `ch`/`rem` units, so it follows the font size
+  - `cypress/e2e/frame.cy.js`, 2 new checks at 360 px and at 412 px (Lighthouse's mobile width), on the homepage and one news article: the header's height and the top of `main` are the same before the language script runs (script blocked with `cy.intercept`) and after it has run.
+
+  Record the failing output.
+- [x] **Step 18. Frontend behaviour, Green.** Reserve the picker's size in `styles/foundation/frame.css`: give `.rm-lang-picker-slot` `display: inline-flex` with the `<select>`'s minimum inline size (its longest language name plus padding and border, in `ch`) and `min-block-size: var(--rm-touch)`, and make the select fill the slot. No change to the markup, `switcher.ts` or any other unit's files. Then re-run the Step 17 tests, the unit-scoped command, `cypress/e2e/frame.cy.js`, `site-frame.cy.js` and `design-foundation.cy.js`.
+- [x] **Step 19. Verify the score.** `npm run build`, then `npm run lighthouse:batch -- --sample`. Record CLS for the homepage and every page's performance score in `code-summary.md`. If CLS is still above 0.1, look at the web-font shift (fallback font metrics with `size-adjust` in `styles/foundation/base.css`) as a second, separate change, recorded before it is made. Update `code-summary.md`, `source-manifest.json` and `traceability.json`.
+
 ## Story to step map
 
 | Story | Steps |

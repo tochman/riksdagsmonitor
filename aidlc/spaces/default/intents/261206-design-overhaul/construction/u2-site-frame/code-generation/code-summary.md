@@ -2,7 +2,50 @@
 
 Unit: `u2-site-frame` (US-0405 design overhaul). Method: TDD, as set out in the plan's Testing Contract. Branch `wip/persona-ui-redesign`. Nothing was pushed.
 
-**Status: all 16 plan steps done.** Step 13 was widened on 2026-12-07 at the person's request, to allow a frame-only change in `src/browser/i18n/index.ts`.
+**Status: all 16 plan steps done, plus the Build and Test loop-back 1 repair (Steps 17–19, 2026-12-08).** Step 13 was widened on 2026-12-07 at the person's request, to allow a frame-only change in `src/browser/i18n/index.ts`.
+
+## Loop-back 1 repair (Steps 17–19, 2026-12-08)
+
+- **Cause.** On phone widths the header was first laid out with the static language label in `.rm-lang-picker-slot`. The i18n script then put the wider `<select>` in its place, the tools row wrapped onto another line, and `main` moved down (homepage CLS 0.283).
+- **Fix, `styles/foundation/frame.css` only.** No markup, `switcher.ts` or other unit's file changed.
+  - New frame-local `--rm-lang-picker-inline: calc(11ch + 2 * var(--rm-space-3) + 2 * var(--rm-rule-width) + 1.5rem)` on `:root .rm-frame-header`. That is the longest language name ("Nederlands"), plus padding, border and the arrow.
+  - `.rm-lang-picker-slot` is `inline-flex`, with that minimum inline size, `min-block-size: var(--rm-touch)` and `font-size: var(--rm-font-size-sm)`, so `ch` means the same as on the select. The static label fills it (`flex: 1 1 auto`).
+  - `.rm-language-select` has the same minimum inline size and `inline-size: 100%`, so it fills the slot.
+- **Tests, Red then Green.**
+  - New `tests/design-foundation/frame-styles.test.ts`, 3 tests. Red: 3 of 3 failed (no slot rule: `expected undefined`, `expected '' to match /\d(?:ch|rem)\b/`). Green: 3 of 3 pass.
+  - `cypress/e2e/frame.cy.js`, 4 new checks: homepage and `/news/2026-04-19-deep-inspection-en.html` at 360 px and 412 px. The "before" state blocks the bundled scripts with `cy.intercept`. Red against the old build: 4 of 4 failed, 24 passed, with `header height: expected 220.890625 to be close to 168.890625 +/- 1` in all four. Green after the rebuild: 28 of 28 pass.
+  - Unit-scoped command: 26 files, 384 tests, all pass.
+  - `site-frame.cy.js` 31 of 31 and `design-foundation.cy.js` 211 of 211 pass.
+- **Build.** `npx vite build` then `npm run postbuild`. The change is CSS only, and `npm run build`'s prebuild rewrites timestamps in about 760 tracked pages (open item 2).
+- **Lighthouse sample** (`npm run lighthouse:batch -- --sample --port 4176`, mobile; "before" is the Build and Test run):
+
+| Page | Baseline | Before repair | After repair (perf / a11y) |
+|---|---|---|---|
+| `/index.html` | 92 | 85 | 100 / 100 |
+| `/news/index.html` | 87 | 85 | 98 / 100 |
+| `/news/2026-06-13-realtime-monitor-en.html` | 97 | 87 | 100 / 100 |
+| `/news/2026-02-10-biodiversity-citizenship-en.html` | 100 | 83 | **87** / 99 |
+| `/dashboard/index.html` | 91 | 86 | 100 / 100 |
+| `/dashboards/parties.html` | 90 | 87 | 99 / 100 |
+| `/politician-dashboard.html` | 74 | 86 | 99 / 100 |
+| `/political-intelligence.html` | 80 | 72 | **84** / 100 |
+| `/sitemap.html` | 89 | 86 | 100 / 100 |
+| `/learn/index.html` | – | 87 | 100 / 100 |
+| `/subscribe/index.html` | – | 84 | 97 / 100 |
+| `/sign-in/index.html` | – | 84 | 96 / 100 |
+| `/account/index.html` | – | 83 | 94 / 100 |
+| `/members/index.html` | – | 84 | 99 / 100 |
+| `/privacy.html` | – | 87 | 100 / 100 |
+| `/open-data/index.html` | – | 87 | 100 / 100 |
+
+- **CLS** (single Lighthouse runs against `vite preview --port 4177`):
+  - Homepage: **0.021**, down from 0.283. What is left is `section.rm-home-seats`; the header no longer shifts.
+  - The plan's web-font step only applies if homepage CLS stays above 0.1, so it was not done.
+- **Two pages still below 90. Neither is the header shift.**
+  - `/news/2026-02-10-biodiversity-citizenship-en.html`: perf 87, CLS 0.255 on `div.article-content`.
+    - With `*.woff2` blocked it scores 100 with CLS 0.000, so the cause is the web-font swap: the long serif `h1` rewraps.
+    - The fix would be fallback font metrics (`size-adjust`) in `styles/foundation/base.css`, a U1 file. It is outside this repair and waits for a decision.
+  - `/political-intelligence.html`: perf 84 (baseline 80), CLS 0.000, TBT 562 ms. The cause is the page's script weight, not U2.
 
 ## What was built
 

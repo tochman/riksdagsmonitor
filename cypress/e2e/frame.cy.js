@@ -136,6 +136,51 @@ describe('Direction A frame', () => {
     });
   });
 
+  // Loop-back 1 (NFR1, AC2.3.2): the i18n script swaps the static language
+  // label for the wider <select>. The header must not grow and main must not
+  // move when it does, or mobile Lighthouse reports a layout shift.
+  [360, 412].forEach((width) => {
+    [
+      ['homepage', '/index.html'],
+      ['news article', '/news/2026-04-19-deep-inspection-en.html'],
+    ].forEach(([name, path]) => {
+      it(`keeps the header height and the top of main when the language picker loads, ${name} at ${width} px (loop-back 1)`, () => {
+        cy.viewport(width, 800);
+        const measure = () =>
+          cy.document().then((doc) => cy.wrap(doc.fonts.ready).then(() => {
+            const header = doc.querySelector('header[data-rm-frame="header"]');
+            const main = doc.querySelector('main');
+            expect(header, 'frame header').to.not.equal(null);
+            expect(main, 'main').to.not.equal(null);
+            return {
+              header: header.getBoundingClientRect().height,
+              mainTop: main.getBoundingClientRect().top + doc.defaultView.scrollY,
+            };
+          }));
+
+        // Before: block the bundled scripts so the static label stays in the slot.
+        cy.intercept({ method: 'GET', pathname: /^\/assets\/js\/.+\.js$/ }, {
+          statusCode: 200,
+          headers: { 'content-type': 'application/javascript' },
+          body: '',
+        }).as('blockedScripts');
+        visitClean(path);
+        cy.get('[data-rm-language-slot] .rm-lang-picker-current').should('exist');
+        cy.get('[data-rm-language-slot] select').should('not.exist');
+        measure().then((before) => {
+          // After: a fresh visit with the scripts, once the select is in.
+          cy.intercept({ method: 'GET', pathname: /^\/assets\/js\/.+\.js$/ }, (req) => req.continue());
+          visitClean(path);
+          cy.get('[data-rm-language-slot] select[data-rm-language-select]').should('exist');
+          measure().then((after) => {
+            expect(after.header, 'header height').to.be.closeTo(before.header, 1);
+            expect(after.mainTop, 'top of main').to.be.closeTo(before.mainTop, 1);
+          });
+        });
+      });
+    });
+  });
+
   ['de', 'fi'].forEach((lang) => {
     it(`wraps the ${lang} frame labels without overlap at 360 px (AC1.5.3)`, () => {
       cy.viewport(360, 740);

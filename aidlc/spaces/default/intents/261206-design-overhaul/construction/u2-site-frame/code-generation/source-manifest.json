@@ -22,6 +22,9 @@
       "path": "tests/design-foundation/frame-runtime.test.ts"
     },
     {
+      "path": "tests/design-foundation/frame-styles.test.ts"
+    },
+    {
       "path": "tests/fixtures/older-news/2026-03-03-ai-facial-recognition-police-en.html"
     },
     {

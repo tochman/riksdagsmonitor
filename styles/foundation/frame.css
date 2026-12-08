@@ -182,8 +182,27 @@
   margin-inline-start: auto;
 }
 
+/* The picker's place is reserved before the i18n script swaps the static
+   label for the <select> (loop-back 1, NFR1): the slot is as wide as the
+   select's longest language name ("Nederlands") plus its padding, border
+   and arrow, in ch and rem so it follows the font size. Without it the
+   wider select wrapped the tools row on phones and moved main down. */
+:root .rm-frame-header {
+  --rm-lang-picker-inline: calc(11ch + 2 * var(--rm-space-3) + 2 * var(--rm-rule-width) + 1.5rem);
+}
+
+:root .rm-frame-header .rm-lang-picker-slot {
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  min-inline-size: var(--rm-lang-picker-inline);
+  min-block-size: var(--rm-touch);
+  font-size: var(--rm-font-size-sm);
+}
+
 :root .rm-frame-header .rm-lang-picker-current {
   display: inline-flex;
+  flex: 1 1 auto;
   align-items: center;
   min-block-size: var(--rm-touch);
   color: var(--rm-color-secondary);
@@ -206,6 +225,12 @@
   line-height: 1.2;
   box-shadow: none;
   text-shadow: none;
+}
+
+/* The select fills the reserved slot, so swapping it in changes nothing. */
+:root .rm-frame-header .rm-language-select {
+  inline-size: 100%;
+  min-inline-size: var(--rm-lang-picker-inline);
 }
 
 :root .rm-frame-header .rm-language-select option {
