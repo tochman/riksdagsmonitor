@@ -309,7 +309,7 @@
         "dashboards.risk.voting_anomalies_with_statistical_thresholds"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "f3c1967888602ba78a7265e89bdb2b4a3c7aab81a1640e63255ebe66f0977ed5"
+      "containerHash": "0f1150a407efd02f713709d5785693fa6e547b85f1191916ee2ff3ac35c2a53c"
     },
     {
       "file": "politician-dashboard.html",

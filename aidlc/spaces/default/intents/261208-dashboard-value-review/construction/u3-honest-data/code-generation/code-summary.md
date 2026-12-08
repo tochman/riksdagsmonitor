@@ -62,6 +62,10 @@ All 12 plan steps are done, test first (TDD). No displayed value on the Risk, Co
 
 None meets 80/80/70/70, so all four stay excluded, and no threshold changed. The gaps go to U17, U9, U16 and U8. The exclusion is one glob, `src/browser/dashboards/**`, so taking one module out of it later means splitting that entry.
 
+## After the unit check
+
+The first unit check (`npx vitest run --changed main`) failed one test: `tests/public-pages/dashboard-pages-direction-a.test.ts` pins a fingerprint of the Risk page's chart markup, and U3's `hidden` attributes changed it on purpose. Every canvas id and recorded hook is unchanged, so the recorded fingerprint in `tests/public-pages/dashboard-pages-hooks.json` was updated to the new markup. That test now passes 95 of 95.
+
 ## Tests written but not executed
 
 - **Cypress:** the two edited specs, `all-dashboards.cy.js` and the per-chart helpers, were not run. They need a full build and run in Build and Test, or before merge.

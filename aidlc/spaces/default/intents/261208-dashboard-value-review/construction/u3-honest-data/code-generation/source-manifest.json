@@ -17,6 +17,7 @@
     { "path": "tests/party-dashboard.test.js" },
     { "path": "tests/risk-dashboard.test.js" },
     { "path": "tests/anomaly-detection.test.ts" },
-    { "path": "tests/dashboards/no-invented-values.test.ts" }
+    { "path": "tests/dashboards/no-invented-values.test.ts" },
+    { "path": "tests/public-pages/dashboard-pages-hooks.json" }
   ]
 }
