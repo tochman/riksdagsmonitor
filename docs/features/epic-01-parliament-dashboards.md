@@ -90,4 +90,5 @@ Interactive dashboards that show how Sweden's parties, members, committees and m
   - [ ] Given a reviewed subscriber dashboard, when a subscriber opens it, then it shows the agreed added data and interface changes that the free version does not
   - [ ] Given a changed dashboard, when it loads, then it keeps the Direction A design, the 14 interface languages and WCAG 2.1 AA
 - **Notes:** Raised by the maintainer on 2026-12-08 after viewing the subscriber dashboards on the local subscriber preview. They want to go through every dashboard one at a time, review it, and update its interface elements and the data it presents, so each one adds more value for subscribers.
+- **Progress:** Committees ✅ approved by the maintainer on 2026-12-08 (rebuilt on the dashboard framework from its refined board; five old charts removed). The story stays 🚧 In progress until all 14 dashboards are approved.
 - **Dependencies:** US-0405.

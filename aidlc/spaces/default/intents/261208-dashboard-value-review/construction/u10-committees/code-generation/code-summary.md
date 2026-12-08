@@ -1,106 +1,102 @@
-# Code summary: U10 Committees (u10-committees), paused after Step 7
+# Code Summary: U10 Committees (u10-committees)
 
-The work was paused at the person's request after Step 7 (Green). Steps 1–7 are done and ticked. Every test written so far passes. The page, the loader in `main.ts` and the old module are still unchanged.
+The Committees subscriber dashboard is rebuilt on the shared dashboard framework from its refined board. The maintainer approved it on the local subscriber preview on 2026-12-08 (plan Step 15). All 16 plan steps are done.
 
 ## Files
 
-- **Created**
-  - `scripts/build-dashboard-summaries/modules/committees.ts`: the builder module, which writes 4 files.
-  - `src/browser/dashboard-views/summaries/committees.ts`: the committee list (codes and name keys), the export parsers, the 4 summary builders and the parsers the browser uses.
-  - `src/browser/dashboard-views/existing/committees-yearly.ts`: the "year by year" view.
-  - `src/browser/dashboard-views/existing/committees-quarters.ts`: the "by quarter" view.
-  - Tests: `tests/dashboard-summaries/committees-module.test.ts` (8), `tests/dashboard-views/committees.test.ts` (12), `tests/dashboard-views/committees-more-charts.test.ts` (6).
-- **Modified**
-  - `src/browser/dashboard-views/existing/committees.ts`: now the full main view (summary, 4 figures, comparison, top 10 plus a full table, drill-down).
-  - `scripts/build-dashboard-summaries/sources.ts`: the reader cache fix (see Deviations).
-  - The 14 files in `src/browser/i18n/locales/`: `dashboardViews.committees.*` was rewritten, and `committeesYearly.*` and `committeesQuarters.*` were added. English and Swedish are written properly; the other 12 are drafts that need review.
-  - `tests/dashboard-summaries/data-builder.test.ts`, `tests/dashboard-summaries/build-script.test.ts`: they now expect the new module and its 4 files.
-  - `tests/dashboard-views/existing.test.ts`: the old Committees block was removed, because it moved to `committees.test.ts`.
-- **Generated** (Step 4 real run): `cia-data/summaries/committees-{documents,decisions,quarters,latest}.csv`, and `cia-data/summaries/data-dates.json` (4 new entries; the other summaries are byte-identical).
+**Created**
+- `scripts/build-dashboard-summaries/modules/committees.ts`: build-time module that reads the committee documents and decisions exports and writes 4 prepared files.
+- `src/browser/dashboard-views/summaries/committees.ts`: the summary builders the module uses.
+- `src/browser/dashboard-views/existing/committees-yearly.ts`, `committees-quarters.ts`: the two kept "More charts" as framework views.
+- `src/browser/dashboard-views/pages/committees.ts`: the page entry that mounts the main view and the two chart views.
+- Generated: `cia-data/summaries/committees-{documents,decisions,quarters,latest}.csv`. The dates are in `cia-data/summaries/data-dates.json`.
+- Tests:
+  - `tests/dashboard-summaries/committees-module.test.ts`
+  - `tests/dashboard-views/committees.test.ts`
+  - `tests/dashboard-views/committees-more-charts.test.ts`
+  - `tests/dashboard-views/committees-page-entry.test.ts`
+  - `tests/public-pages/committees-page.test.ts`
 
-## Key decisions
+**Modified**
+- Committees files:
+  - `src/browser/dashboard-views/existing/committees.ts`: the main view, with the shared helpers `totalPerCommittee` and `cellOf`.
+  - `dashboards/committees.html`
+  - `src/browser/main.ts`: the Committees entry only.
+  - The 14 locale files: the new `dashboardViews.committees.*` keys.
+  - `scripts/build-dashboard-summaries/sources.ts`
+  - `styles/foundation/dashboard.css`: see Deviations.
+  - `docs/features/epic-01-parliament-dashboards.md`: Committees approved under US-0106.
+- Test and config references to the old module were removed:
+  - Tests: `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-pages.test.js`, `tests/dashboard-views/existing.test.ts`, `tests/dashboard-summaries/data-builder.test.ts`, `tests/dashboard-summaries/build-script.test.ts`, `tests/public-pages/dashboard-pages-direction-a.test.ts`, `tests/public-pages/dashboard-gate-offer.test.ts`, `tests/public-pages/dashboard-pages-hooks.json` (Committees entry only).
+  - Cypress: `cypress/e2e/dashboards-per-chart/committees.cy.js` (rewritten), `_helpers.js`, `cypress/e2e/all-dashboards.cy.js`.
+  - Scripts and config: `scripts/strip-in-method-comments.ts`, `vitest.config.js`, `knip.json`, `tsconfig.scripts.json`, `tsconfig.npm-scripts.json`, `tsconfig.typedoc.json`, `typedoc.json`.
 
-- **Reports:** a report is keyed on (`rm`, `committee_report`). SoU37 really does repeat, in 2020/21, 2021/22 and 2025/26.
-- **What counts as decided:** a decision point counts as decided only when `decision_type` is `acklamation` or `röstning`. A blank or `-` type counts as not decided, never as an acclamation.
-  - A report counts as "by vote" when any of its points went to a vote.
-  - "The committee won" means the committee won every decided point.
-- **Years:** the year of a decision is the year of its `public_date`. That is the date the board shows, and the export has no separate decision date.
-- **Complete years only:** the documents and quarters files keep only complete years (up to `now − 1`), so the partial year 2026 is never offered. This matches the board, which offers 2025, 2024, 2023.
-- **Committees covered:** the 15 standing committees, UFöU, and LU and BoU (both closed in 2006). Other joint committees (JuSoU, KUU and others, 118 points in all years) are left out of every file.
-- **Periods:** the main view's periods are newest first, and the newest is shown by default.
-- **Data dates:**
-  - The documents file is the first source, so the chart and the key figures both carry the documents file's date, 31 Dec 2025.
-  - The framework shows only one date per view (see Deviations).
-- **Link checks:** the drill links are `https://data.riksdagen.se/dokument/<id>.html`. A curl HEAD on HD01SoU37 returned 200.
+**Deleted**
+- `src/browser/dashboards/committees-dashboard.ts`
+- `scripts/committees-dashboard.ts`
+- `scripts/committees-dashboard/`: `charts.ts`, `data.ts`, `init.ts`, `table.ts`, `types.ts`.
+- `tests/committees-dashboard.test.js`: it tested only the dropped charts' markup.
 
-## Deviations from the plan
+## Key implementation decisions
 
-1. **Shared file `scripts/build-dashboard-summaries/sources.ts` edited.**
-   - The reader cache was keyed on the file name only. The committee-workload module runs first and reads the decisions with its own parser, so the Committees module would have been handed workload's records.
-   - The cache is now keyed on file and parser.
-   - A test covers it: the 1 MB test runs both modules.
-2. **No shared summary lists edited.** The Committees module keeps its own file list (`COMMITTEES_FILES` and `COMMITTEES_OUTPUTS`) instead of adding entries to `SUMMARY_FILES` and `SUMMARY_OUTPUTS`. Because of that, `data-builder.test.ts` and `build-script.test.ts` needed small edits to expect the 4 extra files.
-3. **`existing.test.ts` changed ahead of plan.** Its Committees block was removed now (the plan has this in Step 11), so the tests stay green.
-4. **Comparison wording.** The thin bar's words come from the framework key `dashboardFramework.comparison.value`. The page reads "2021: 617", not the board's "was 617". Matching the board needs a change to the shared framework text.
-5. **Data dates.** The board shows two dates: figures as of 28 May 2026, and the chart as of the end of 2025. The framework gives one date per view, so both show 31 Dec 2025. Two dates need a shared framework change.
-6. **"Open every report from this committee".** `DrillSpec.link` is one fixed link per view, not one per bar. The link is therefore "Open every committee report on the Riksdag’s site", pointing to `https://www.riksdagen.se/sv/dokument-och-lagar/?doktyp=bet` (returns 200). A per-committee link needs a shared framework change.
-7. **Chart note.** The board's chart note sits under the finding. The view puts it in "What this shows" (the explainer), the framework's place for it.
-8. **Shares are written as percentages.** The board says "one in six was settled by a vote"; the summary gives the share as a percentage. Figures use the framework's one-decimal format ("28.4%", "−38.1%"), not the board's whole numbers.
-9. **Process slip.** One edit to `summaries/committees.ts` was made through a shell `python3` script, not the file tools. The content is correct and was reviewed.
-
-## Figures that differ from the board
-
-All are built from the data, and none were changed to match the board.
-
-| Board | Data | Why |
-|---|---|---|
-| SoU 557, was 617 (2021) | 557, was 617 | Same. |
-| Top 10 of 16 committees and their values | Same 10 in the same order, same values | Same. |
-| −38 %, Social Insurance (SfU) | −38.1 %, SfU (174 against 281) | Same. SfU, not SoU, has the largest fall; the board's label is right. |
-| 338 committee reports decided in 2025 | **225** | 338 is every report with a 2025 public date. 113 of them have no recorded decision yet (decision_type blank; mostly Oct–Dec 2025). |
-| 16 % settled by a vote ("one in six") | **28.4 %** (306 of 1,076 decided points) | 16 % (306 of 1,941) divides by every point, including 865 with no decision recorded. |
-| "nearly every decision" backed the committee | **every decision** (1,076 of 1,076 in 2025) | The sentence follows the data: every, nearly every (95 % or more), or the share. |
-| "Foreign Affairs and Defence handled more" | **Constitution, Foreign Affairs and Defence** | KU also rose, 321 against 319. 12 committees fell, 3 rose and UFöU stayed the same. |
-| Data as of 28 May 2026 | Newest decided point 25 May 2026; the page shows 31 Dec 2025 (see Deviation 5) | 28 May is the newest row, which is undecided. |
-| SoU drill: SoU37, SoU19, SoU1, SoU8, SoU11, all "by acclamation" | SoU37 (acclamation), **SoU19 (by vote)**, SoU1 (acclamation), **SoU11 (acclamation), SoU10 (by vote)** | SoU19 had 3 votes among 10 points. SoU10, SoU8 and SoU11 share 19 Aug 2025; ties go by higher report number, so SoU8 drops out. |
-| "Reports per committee since 2002" (yearly view) | The series counts documents (`doc_count`) | This is the plan's assumption. The board's word "reports" is kept, but the series is documents. |
+The maintainer's decisions are recorded in the stage diary.
+- **What counts as "decided":** only points the export records as acclamation or vote. That gives 225 reports in 2025, with 28.4 % decided by vote.
+- **Yearly view:** it says "documents", because the series counts documents.
+- **Joint committees:** they are left out of every file, and the chart note says so.
+- **Kept as the framework builds them**, instead of the board's version:
+  - The comparison label reads "2021: 617".
+  - There is one data date.
+  - There is one link to every committee report.
+- **Page text:** the description and the locked view use the page's own `lede`. The locked view uses the page's own "what you get" lines.
+- **More dashboards:** Committee workload, Ministers and Close votes, as on the board.
+- **Page layout:** the main view is the page's only `[data-rm-dashboard]`. The two chart views are `[data-rm-dashboard-view]` sections inside the existing `#committee-dashboard` container, so the access gate needs no change.
 
 ## Tests
 
-- **Baseline** (Step 1, unchanged tree): `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` gave 3 files and 166 passed.
-- **Red runs**
-  - Step 2, `committees-module.test.ts`: the file failed to load (the module does not exist yet), so its 8 tests did not run.
-  - Step 5, `committees.test.ts`: 11 failed and 1 passed (12). The one that passed is the empty-data case, which the old view also meets.
-  - Step 6, `committees-more-charts.test.ts`: the file failed to load (the views do not exist yet), so its 6 tests did not run.
-  - After Step 3, `data-builder.test.ts` failed 2 tests (the module list and the dates keys) and `build-script.test.ts` failed 1 test (the log count) until they were updated.
-- **Current run** (after Step 7): `npx vitest run tests/dashboard-summaries/committees-module.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-views/committees.test.ts tests/dashboard-views/committees-more-charts.test.ts tests/dashboard-views/existing.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts tests/public-pages/dashboard-gate-offer.test.ts` gave 8 files and 224 passed.
-- **Also run:** `tests/dashboard-framework/texts.test.ts` and the i18n tests, 68 passed. All 14 locale files parse as JSON.
-- **Checks**
-  - `npx tsc --noEmit -p tsconfig.browser.json`: clean.
-  - `npx tsc --noEmit -p tsconfig.scripts.json`: clean.
-  - ESLint on the new and changed files: clean.
-  - HTMLHint and `check:interface-text` were not run (Steps 11–12).
-- **Cypress:** not run (Step 14).
-- **Full unit command:** the full command from `unit-test-instructions.md` was not run, because `committees-page.test.ts` does not exist yet (Step 9).
+The Red runs were recorded before the code they test:
+- **Step 9 Red:** `npx vitest run tests/public-pages/committees-page.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts tests/public-pages/dashboard-gate-offer.test.ts` gave 7 failed and 119 passed. All 6 page tests failed, plus the Committees hooks test.
+- **Step 10 Red:** the Committees Cypress spec against the old build failed 7 of 7 (it could not find `[data-rm-dashboard-view="committees-yearly"]`).
 
-## Coverage of the new files
+The Green and final runs:
+- **Unit command:** the one in `unit-test-instructions.md` (11 files) passed 469 of 469.
+- **Neighbouring tests:** bundle, lazy loader, access policy, gate, page sets, i18n and dashboard styles all passed.
+- **Static checks:** `tsc` for the browser and scripts is clean. ESLint on the touched files is clean. HTMLHint on `dashboards/committees.html` is clean. `npm run check:interface-text` passes.
+- **Coverage of the new files, scoped run:**
 
-Not measured yet; coverage is checked in Step 13 and in Build and Test. The new builder, summary and view files are exercised by 26 new tests.
+  | Statements | Branches | Functions | Lines |
+  |---|---|---|---|
+  | 97.3 % | 87.1 % | 98.4 % | 99.2 % |
 
-## Tests written but not executed
+- **Build and Cypress:** `npm run build` exits 0. The Committees Cypress spec passes 7 of 7. It covers:
+  - the chart, table and comparison
+  - the drill-down by keyboard, with Escape
+  - both "More charts"
+  - axe in light and dark
+  - 360 px
 
-None. Every test written so far has been run.
+## Tests not executed in this stage
 
-## Not yet done
+- **The full Vitest suite and the full Cypress suite:** not run, on the maintainer's instruction. Only targeted tests run during units, and the full run happens once before merge. Build and Test checks the coverage floor on the full suite.
 
-- Step 8: Refactor the views (ESLint and `tsc` are already clean).
-- Step 9: Page test `tests/public-pages/committees-page.test.ts` (Red), and the hooks update in `dashboard-pages-hooks.json`.
-- Step 10: Rewrite `cypress/e2e/dashboards-per-chart/committees.cy.js`.
-- Step 11: `dashboards/committees.html` to the board, the Committees entry in `main.ts`, the new page module, and deleting the old module.
-  - Deleting the old module also needs reference edits outside the plan's list: `tsconfig.scripts.json`, `tsconfig.npm-scripts.json`, `vitest.config.js`, `tsconfig.typedoc.json`, `knip.json`, `typedoc.json`, and `tests/committees-dashboard.test.js` (the old module's own test, which would be deleted).
-  - `tests/public-pages/dashboard-pages-direction-a.test.ts` (the summary-key and single `[data-rm-dashboard]` assertions) and `tests/public-pages/dashboard-gate-offer.test.ts` (per-dashboard "what you get" keys) need small changes to accept the page's own description and the Committees wording.
-  - The locale keys only the dropped charts used still need removing.
-- Step 12: HTMLHint and `check:interface-text`.
-- Step 13: The full unit command, `tsc` and ESLint.
-- Step 14: `npm run build` and Cypress.
-- Steps 15–16: For the conductor (the maintainer's review, the epic status). The `@module` headers of the new files are already written.
+## Deviations from the plan
+
+- **Shared CSS.** At 360 px the key figures' citation line, which ends in an unbreakable page address, widened the page to 377 px. `.rm-dashboard-citation-text` in `styles/foundation/dashboard.css` got `min-inline-size: 0; overflow-wrap: anywhere;`. This affects every dashboard's citation line. The plan said no shared files would change. The maintainer approved the dashboard with this fix in place.
+- **Files outside the plan's list:** removing the old module also touched `tests/dashboard-pages.test.js`, `cypress/e2e/all-dashboards.cy.js`, `_helpers.js`, the tsconfig and typedoc files, `knip.json` and `vitest.config.js`, and deleted `tests/committees-dashboard.test.js`.
+- **Test-after for the page entry.** `pages/committees.ts` was written in Green before its unit test, which came at Step 13.
+- **Old locale keys kept.** The 27 old `dashboards.committees.*` keys were not removed, because `check:interface-text` has no unused-key check, so the plan's condition was never met.
+
+## Open points for the maintainer
+
+- **Page title and meta.** The `<title>`, meta description, keywords and JSON-LD still describe the removed charts ("Committee Performance & Network Analytics", productivity heatmap, decision effectiveness). This was not in the plan.
+- **`?period=`:** the main view and the quarters view share it, so picking a year in one moves the other on reload.
+- **Figures against the board:**
+
+  | Figure | Board | Real data |
+  |---|---|---|
+  | Reports decided in 2025 | 338 | 225 |
+  | Share decided by vote | 16 % | 28.4 % |
+  | Chamber backed the committee | nearly every decision | every decision (1,076 of 1,076) |
+  | Committees that rose | Foreign Affairs, Defence | Constitution, Foreign Affairs, Defence |
+  | SoU drill-down | includes SoU8, all by acclamation | SoU37, SoU19, SoU1, SoU11, SoU10; three by vote |
+
+  These match the board: SoU 557 against 617, and the largest fall, Social Insurance at −38 %.
