@@ -1,5 +1,42 @@
 # Test Results: US-0405 design overhaul
 
+## Run 3 (after loop-back 2): 2026-12-08, at `9554f88038`
+
+**Result: PASSED, with one accepted exception.** Every command passes. Lighthouse mobile performance is 93–100 on 15 of 16 sampled pages; `/political-intelligence.html` is 82 (80 on `main`), which the person accepted in the Run 2 decision as an existing problem for its own story.
+
+| Command | Exit | Result |
+|---|---|---|
+| `npm run build` | 0 | 1,089 `.html` in `dist/`, `dist/cia-data` copied |
+| `npm run test:coverage` | 0 | 1,797 suites, 6,369 tests: 6,368 passed, 0 failed, 1 skipped |
+| Coverage (v8, `all: true`) | — | statements 89.3%, branches 80.1%, functions 92%, lines 90.85%; floor 80/70/70/80: Met |
+| `tsc --noEmit` browser, scripts | 0, 0 | clean |
+| `npx eslint .` | 1 | unchanged: the only error is in the git-ignored `.cache/u1-foundation/legacy-usage.ts`; 1 warning; 0 errors in tracked files |
+| Full Cypress against `vite preview` of the full build (Chromium) | 0 | 36 specs, 1,192 tests: 1,192 passed (25 min 44 s) |
+| `npm run lighthouse:batch -- --sample --port 4176` | 0 | 16 pages measured, 0 failed, 1 below 90, 0 below their `main` baseline |
+
+**Lighthouse, mobile:**
+
+| Page | Baseline (`main`) | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|---|
+| `/index.html` | 92 | 85 | 100 | 100 |
+| `/news/index.html` | 87 | 85 | 99 | 99 |
+| `/news/2026-06-13-realtime-monitor-en.html` | 97 | 87 | 100 | 100 |
+| `/news/2026-02-10-biodiversity-citizenship-en.html` | 100 | 83 | 87 | **100** |
+| `/dashboard/index.html` | 91 | 86 | 100 | 100 |
+| `/dashboards/parties.html` | 90 | 87 | 99 | 97 |
+| `/politician-dashboard.html` | 74 | 86 | 99 | 99 |
+| `/political-intelligence.html` | 80 | 72 | 82 | 82 (accepted) |
+| `/sitemap.html` | 89 | 86 | 99 | 99 |
+| `/learn/index.html` | — | 87 | 100 | 100 |
+| `/subscribe/index.html` | — | 84 | 96 | 97 |
+| `/sign-in/index.html` | — | 84 | 96 | 95 |
+| `/account/index.html` | — | 83 | 93 | 93 |
+| `/members/index.html` | — | 84 | 97 | 99 |
+| `/privacy.html` | — | 87 | 100 | 100 |
+| `/open-data/index.html` | — | 87 | 100 | 99 |
+
+Accessibility 99–100 on every page. The biodiversity article's CLS is 0.0005 (was 0.255), measured on Linux, where the Times-metric fallback (Liberation Serif) is the local font used; the Georgia path (iOS, macOS, Windows) uses computed but unmeasured overrides, and Android (Noto Serif, Roboto) has no matching fallback face, so a small shift remains there (`u1-foundation/code-generation/code-summary.md`).
+
 ## Run 2 (after loop-back 1): 2026-12-08, at `193ca75e5d`
 
 **Result: FAILED on one target.** Every command passes after one test-only fix. Lighthouse mobile performance is 90 or more on 14 of 16 sampled pages, but two pages are still below 90, so NFR1 / AC2.3.2 stays **Not Met**. The earlier header shift is fixed.
@@ -172,3 +209,4 @@ These can be combined (for example 1 now, 2 as a separate story).
 - **Planned fix:** fallback `@font-face` rules with `size-adjust` and ascent/descent/line-gap overrides matched to Source Serif 4 and Public Sans, used as the next family in the `--rm-font-*` stacks, so the fallback occupies the same space. Test first (Vitest on the CSS; a Cypress check that the article `h1` height does not change between fonts blocked and loaded at 412 px). Then re-run the 16-page Lighthouse sample.
 - **Estimated impact:** about 1–2 hours, no cost, low risk (styles only). Expected biodiversity article 95–100 and less font shift on all older news pages.
 - **Decided by the person** (Run 2 decision, option 1). `/political-intelligence.html` (82; 80 on `main`) is accepted as an existing problem for its own story: its 6 MB page needs splitting, outside the design overhaul.
+- **Outcome:** fix committed in `9554f88038`; biodiversity article 87 → 100, CLS 0.255 → 0.0005 (Run 3).

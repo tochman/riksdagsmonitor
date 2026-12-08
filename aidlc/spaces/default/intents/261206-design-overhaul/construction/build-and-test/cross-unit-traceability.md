@@ -1,6 +1,6 @@
 # Cross-Unit Traceability: US-0405 design overhaul
 
-Taken from `aidlc engine sensor-traceability --stage build-and-test` on 2026-12-08, after all nine units settled; re-run unchanged after loop-back 1 (run 2, `193ca75e5d`).
+Taken from `aidlc engine sensor-traceability --stage build-and-test` on 2026-12-08, after all nine units settled; re-run unchanged after loop-backs 1 and 2 (run 3, `9554f88038`).
 
 **Verdict: FAIL.** Two acceptance criteria have no build entry:
 - **AC2.1.3** (the coverage floor) is met by this stage's full-suite coverage run instead: 89.31% statements, 80.13% branches, 92% functions and 90.86% lines (run 2), all above 80/70/70/80. See `test-results.md`.
@@ -42,7 +42,7 @@ Each of the nine requirements listed as uncovered (FR1.1–FR1.5, FR2.2, NFR3, N
 | NFR5 | no | AC2.1.1–AC2.1.3, AC1.12.1, AC1.12.2 | AC2.1.3 |
 | NFR6 | yes | AC2.3.1–AC2.3.3 | |
 
-NFR1 is traced as built: the Lighthouse batch exists and records scores. Its target (90 or more on every page) is **not met** on the sample (run 2: 14 of 16 pages at 90 or more): see the Target Verification Matrix in `build-and-test-summary.md`.
+NFR1 is traced as built: the Lighthouse batch exists and records scores. Its target (90 or more on every page) is **not met** on the sample (run 3: 15 of 16 pages at 90 or more; political intelligence accepted as an exception by the person): see the Target Verification Matrix in `build-and-test-summary.md`.
 
 ## Acceptance criteria
 
