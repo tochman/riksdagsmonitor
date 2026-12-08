@@ -15,7 +15,9 @@ const IMAGE_DIR = path.join(REPO_ROOT, 'public', 'images');
 // corpus via the article renderer's own tests, so we deliberately exclude
 // `news/` here and limit this suite to hand-authored HTML elsewhere in
 // the repo. Update the test names below if you change this scope.
-const SKIP_HTML_DIRS = new Set(['node_modules', 'dist', 'docs', 'builds', 'scripts', '.git', 'news']);
+// `fixtures` folders hold frozen test inputs (for example the pre-overhaul
+// older news pages under tests/fixtures/older-news/), not pages the site serves.
+const SKIP_HTML_DIRS = new Set(['node_modules', 'dist', 'docs', 'builds', 'scripts', '.git', 'news', 'fixtures']);
 
 async function collectHtmlFiles(dir: string): Promise<string[]> {
   const entries = await fs.readdir(dir, { withFileTypes: true });
