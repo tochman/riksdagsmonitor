@@ -2063,13 +2063,13 @@
     },
     "01a25554-e56a-70fa-9fe8-360169aff021": {
       "totals": {
-        "usd": 58.035831100000024,
+        "usd": 61.07730250000004,
         "tokens": {
-          "input": 1152,
-          "output": 622558,
-          "cacheCreate5m": 1288394,
-          "cacheCreate1h": 1957047,
-          "cacheRead": 128642007
+          "input": 1234,
+          "output": 649592,
+          "cacheCreate5m": 1498172,
+          "cacheCreate1h": 1981027,
+          "cacheRead": 134940674
         }
       },
       "byStage": {
@@ -2595,36 +2595,46 @@
         },
         "code-generation": {
           "totals": {
-            "usd": 3.7860750000000003,
+            "usd": 6.827546399999999,
             "tokens": {
-              "input": 58,
-              "output": 17519,
-              "cacheCreate5m": 0,
-              "cacheCreate1h": 195576,
-              "cacheRead": 9354275
+              "input": 140,
+              "output": 44553,
+              "cacheCreate5m": 209778,
+              "cacheCreate1h": 219556,
+              "cacheRead": 15652942
             }
           },
           "byModel": {
             "opus-5-5": {
-              "usd": 3.7860750000000003,
+              "usd": 6.827546399999999,
               "tokens": {
-                "input": 58,
-                "output": 17519,
-                "cacheCreate5m": 0,
-                "cacheCreate1h": 195576,
-                "cacheRead": 9354275
+                "input": 140,
+                "output": 44553,
+                "cacheCreate5m": 209778,
+                "cacheCreate1h": 219556,
+                "cacheRead": 15652942
               }
             }
           },
           "byAgent": {
             "main": {
-              "usd": 3.7860750000000003,
+              "usd": 4.253810200000001,
               "tokens": {
-                "input": 58,
-                "output": 17519,
+                "input": 70,
+                "output": 20832,
                 "cacheCreate5m": 0,
-                "cacheCreate1h": 195576,
-                "cacheRead": 9354275
+                "cacheCreate1h": 219556,
+                "cacheRead": 10402211
+              }
+            },
+            "aidlc-developer-agent": {
+              "usd": 2.5737362000000004,
+              "tokens": {
+                "input": 70,
+                "output": 23721,
+                "cacheCreate5m": 209778,
+                "cacheCreate1h": 0,
+                "cacheRead": 5250731
               }
             }
           }
@@ -2632,13 +2642,13 @@
       },
       "byModel": {
         "opus-5-5": {
-          "usd": 55.789146800000026,
+          "usd": 58.83061820000004,
           "tokens": {
-            "input": 1076,
-            "output": 578857,
-            "cacheCreate5m": 658395,
-            "cacheCreate1h": 1957047,
-            "cacheRead": 126296759
+            "input": 1158,
+            "output": 605891,
+            "cacheCreate5m": 868173,
+            "cacheCreate1h": 1981027,
+            "cacheRead": 132595426
           }
         },
         "sonnet-5-5": {
@@ -2654,13 +2664,13 @@
       },
       "byAgent": {
         "main": {
-          "usd": 45.33094720000004,
+          "usd": 45.79868240000004,
           "tokens": {
-            "input": 860,
-            "output": 422447,
+            "input": 872,
+            "output": 425760,
             "cacheCreate5m": 0,
-            "cacheCreate1h": 1957047,
-            "cacheRead": 106110956
+            "cacheCreate1h": 1981027,
+            "cacheRead": 107158892
           }
         },
         "aidlc-product-lead-agent": {
@@ -2674,13 +2684,13 @@
           }
         },
         "aidlc-developer-agent": {
-          "usd": 8.988926600000001,
+          "usd": 11.562662800000004,
           "tokens": {
-            "input": 170,
-            "output": 133046,
-            "cacheCreate5m": 533287,
+            "input": 240,
+            "output": 156767,
+            "cacheCreate5m": 743065,
             "cacheCreate1h": 0,
-            "cacheRead": 18304458
+            "cacheRead": 23555189
           }
         },
         "general-purpose": {
