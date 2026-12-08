@@ -4,7 +4,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 
 **Stories:** US-0401 to US-0405
 
-**Status (2026-12-06):** 🚧 In progress (3 of 5 stories done; the design overhaul US-0405 is in progress)
+**Status (2026-12-08):** 🚧 In progress (4 of 5 stories done; the design overhaul US-0405 was built and approved on 2026-12-08)
 
 ---
 
@@ -65,7 +65,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Notes:** Described under "Where it is going" in `README.md`.
 - **Dependencies:** US-0403.
 
-**US-0405: Professional design overhaul matching Direction A** 🚧 In progress
+**US-0405: Professional design overhaul matching Direction A** ✅ Done
 
 - **As a** visitor
 - **in order to** trust the site at first sight
@@ -74,11 +74,11 @@ How the site looks and feels: the shared header and footer, the visual design, t
 - **Priority:** High
 - **Complexity:** L
 - **Acceptance Criteria:**
-  - [ ] Given the homepage, when it loads, then its top section matches the Direction A mockup, and the old banner image and gradient hero are gone
-  - [ ] Given any page with cards, when it loads, then the cards share one size system, spacing and alignment on a common grid
-  - [ ] Given any page with a repeating background, when it is viewed at any width, then the background shows no visible seams or misalignment where it repeats
+  - [x] Given the homepage, when it loads, then its top section matches the Direction A mockup, and the old banner image and gradient hero are gone
+  - [x] Given any page with cards, when it loads, then the cards share one size system, spacing and alignment on a common grid
+  - [x] Given any page with a repeating background, when it is viewed at any width, then the background shows no visible seams or misalignment where it repeats
   - [ ] Given any page, when it loads at 360 px and 1600 px, then every section (hero, cards, bands) shares one content width and edges, and cards in a row start at the same top with their headings on one line
-  - [ ] Given any page body, when it renders, then headings use Source Serif 4 without hyphenation, body text uses Public Sans, and no old `styles.css` rule (list bullets, hero gradient, section numbers) shows through
+  - [x] Given any page body, when it renders, then headings use Source Serif 4 without hyphenation, body text uses Public Sans, and no old `styles.css` rule (list bullets, hero gradient, section numbers) shows through
   - [ ] Given the Direction A canvas pages (`A-*.dc.html`), when each redesigned page is compared side by side, then the header, footer, type, colours and layout match, and every difference is listed and agreed by the maintainer
 - **Notes:** Raised by the maintainer on 2026-12-05 during US-0403 (persona UI redesign intent). They called it "the overall feel": the hero image differs from the mockup, the cards are not consistent and well aligned, the background does not line up where it repeats, and the site "needs an overhaul and a professional design". Also covers the U2 frame differences: the header tagline and footer language row were removed, and the dark-mode Subscribe colour differs. Their screenshot of the Swedish homepage (2026-12-05) shows the problems:
   - the green background stops in a hard line under the hero;
@@ -89,4 +89,6 @@ How the site looks and feels: the shared header and footer, the visual design, t
   - the hemicycle is cut off and its "349" label is tiny.
 
   Those come from U4's homepage body, which passed its review without a side-by-side check against the mockup. Deferred until the redesign intent is finished.
+
+  Built and approved on 2026-12-08 (AI-DLC intent `261206-design-overhaul`, units U1–U9). Two criteria are not met yet: three layout gaps are open (news-list section width, article sources grid, hub key-figures grid), and 25 side-by-side differences in `tests/design-foundation/side-by-side.json` wait for the maintainer to agree or reject. Lighthouse mobile performance is 93–100 on 15 of 16 sampled pages; `political-intelligence.html` (82, 80 before) is accepted as an existing problem for its own story. The AI-drafted texts in 13 languages need the maintainer's approval before release.
 - **Dependencies:** US-0403.
