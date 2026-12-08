@@ -934,9 +934,90 @@
       "explainer": "De geregistreerde stemmen van elke partij in het jaar: voor, tegen, onthouding en afwezig. Grotere partijen hebben meer stemmen. Geregistreerde stemmen: {{total}}."
     },
     "committees": {
-      "title": "Documenten per commissie",
-      "finding": "{{period}}: {{committee}} behandelde de meeste documenten ({{count}})",
-      "explainer": "De documenten die elke commissie in het jaar behandelde. Getelde documenten: {{total}}."
+      "title": "Commissies",
+      "lede": "Wat elke commissie behandelt, en hoe de Kamer over haar verslagen beslist.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandelt de meeste documenten; de meeste commissies behandelen minder dan vier jaar geleden",
+      "findingMore": "{{committee}} behandelt de meeste documenten; de meeste commissies behandelen meer dan vier jaar geleden",
+      "findingPlain": "{{committee}} behandelt de meeste documenten",
+      "summary": {
+        "busiestFewer": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, maar minder dan in {{compareYear}}.",
+        "busiestMore": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, meer dan in {{compareYear}}.",
+        "busiestSame": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, evenveel als in {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}.",
+        "trendMostFewer": "De meeste commissies behandelden minder dan vier jaar geleden; {{risers}} behandelden meer.",
+        "trendAllFewer": "Alle commissies behandelden minder dan vier jaar geleden.",
+        "trendCount": "{{fell}} van de {{total}} commissies behandelden minder dan vier jaar geleden.",
+        "decisionsAll": "De Kamer volgde de commissie bij elk besluit; {{share}} werd met een stemming beslist.",
+        "decisionsNearly": "De Kamer volgde de commissie bij bijna elk besluit; {{share}} werd met een stemming beslist.",
+        "decisionsShare": "De Kamer volgde de commissie bij {{won}} van de besluiten; {{share}} werd met een stemming beslist."
+      },
+      "figure": {
+        "busiest": "Documenten die {{committee}} in {{year}} behandelde, de meeste",
+        "reports": "Commissieverslagen waarover de Kamer in {{year}} besliste",
+        "byVote": "Besluiten in {{year}} met een stemming in plaats van bij acclamatie",
+        "largestFall": "Daling van de documenten van {{committee}} sinds {{compareYear}}, de grootste",
+        "largestFallNone": "Grootste daling van de documenten van een commissie sinds {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "De gegevens bevatten voor dit jaar geen beslist commissieverslag.",
+        "noFall": "Geen commissie behandelde minder documenten dan vier jaar eerder.",
+        "noCompare": "De gegevens bevatten geen documenten van vier jaar eerder."
+      },
+      "explainer": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. De grootste {{shown}} van {{total}} commissies.",
+      "explainerAll": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}.",
+      "table": {
+        "caption": "Documenten die elke commissie in {{year}} en {{compareYear}} behandelde"
+      },
+      "drill": {
+        "title": "laatste verslagen en hoe de Kamer besliste",
+        "what": "de laatste verslagen",
+        "link": "Alle commissieverslagen openen op de website van de Riksdag",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} nieuwste verslagen waarover de Kamer heeft beslist.",
+        "moreOne": "Het nieuwste verslag waarover de Kamer heeft beslist.",
+        "none": "De Kamer heeft in de gegevens over geen enkel verslag van deze commissie beslist.",
+        "acclamationWon": "{{date}} · bij acclamatie, het voorstel van de commissie won",
+        "acclamationLost": "{{date}} · bij acclamatie, het voorstel van de commissie won niet op elk punt",
+        "voteWon": "{{date}} · met een stemming, het voorstel van de commissie won",
+        "voteLost": "{{date}} · met een stemming, het voorstel van de commissie won niet op elk punt"
+      },
+      "youGet": {
+        "summary": "Welke commissie het drukst was, en hoe de Kamer over de verslagen besliste.",
+        "figures": "Documenten, beslist verslagen en het aandeel met een stemming, met datum en bron.",
+        "comparison": "De drukste commissies, vergeleken met vier jaar eerder.",
+        "drill": "De nieuwste verslagen van een commissie, en hoe erover werd beslist."
+      },
+      "names": {
+        "au": "Commissie Arbeidsmarkt",
+        "bou": "Commissie Wonen",
+        "cu": "Commissie Burgerlijke Zaken",
+        "fiu": "Commissie Financiën",
+        "fou": "Commissie Defensie",
+        "juu": "Commissie Justitie",
+        "kru": "Commissie Cultuur",
+        "ku": "Constitutionele Commissie",
+        "lu": "Commissie Wetgeving",
+        "mju": "Commissie Milieu en Landbouw",
+        "nu": "Commissie Economische Zaken",
+        "sfu": "Commissie Sociale Verzekeringen",
+        "sku": "Commissie Belastingen",
+        "sou": "Commissie Volksgezondheid en Welzijn",
+        "tu": "Commissie Verkeer",
+        "ubu": "Commissie Onderwijs",
+        "ufou": "Gezamenlijke Commissie Buitenlandse Zaken en Defensie",
+        "uu": "Commissie Buitenlandse Zaken"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hoeveel levert elke commissie, jaar na jaar?",
+      "lead": "Verslagen per commissie sinds 2002.",
+      "explainer": "Documenten die elke commissie per jaar behandelde, {{first}} tot {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Wanneer hebben de commissies het drukst?",
+      "lead": "Verslagen per commissie per kwartaal.",
+      "explainer": "Verslagen per commissie in elk kwartaal van {{year}}, naar de datum waarop elk verslag werd opgesteld. Getelde verslagen: {{total}}."
     },
     "coalitions": {
       "title": "Hoe vaak partijen hetzelfde stemmen",

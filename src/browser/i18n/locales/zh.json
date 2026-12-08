@@ -934,9 +934,90 @@
       "explainer": "各党一年内记录的投票：赞成、反对、弃权和缺席。较大的政党投票更多。记录的投票：{{total}}。"
     },
     "committees": {
-      "title": "各委员会的文件",
-      "finding": "{{period}}：处理文件最多的是{{committee}}（{{count}}）",
-      "explainer": "各委员会一年内处理的文件。统计的文件：{{total}}。"
+      "title": "委员会",
+      "lede": "每个委员会处理什么，以及议会全体会议如何就其报告作出决定。",
+      "committeeLabel": "{{name}}（{{code}}）",
+      "findingFewer": "{{committee}}处理的文件最多；大多数委员会处理的比四年前少",
+      "findingMore": "{{committee}}处理的文件最多；大多数委员会处理的比四年前多",
+      "findingPlain": "{{committee}}处理的文件最多",
+      "summary": {
+        "busiestFewer": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，但少于{{compareYear}}年。",
+        "busiestMore": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，多于{{compareYear}}年。",
+        "busiestSame": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，与{{compareYear}}年相同。",
+        "busiestOnly": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份。",
+        "trendMostFewer": "大多数委员会处理的比四年前少；{{risers}}处理的更多。",
+        "trendAllFewer": "所有委员会处理的都比四年前少。",
+        "trendCount": "{{total}}个委员会中有{{fell}}个处理的比四年前少。",
+        "decisionsAll": "全体会议在每项决定中都支持委员会；{{share}}通过表决决定。",
+        "decisionsNearly": "全体会议几乎在每项决定中都支持委员会；{{share}}通过表决决定。",
+        "decisionsShare": "全体会议在{{won}}的决定中支持委员会；{{share}}通过表决决定。"
+      },
+      "figure": {
+        "busiest": "{{committee}}在{{year}}年处理的文件（最多）",
+        "reports": "{{year}}年全体会议作出决定的委员会报告",
+        "byVote": "{{year}}年通过表决而非鼓掌通过作出的决定",
+        "largestFall": "自{{compareYear}}年以来{{committee}}文件的降幅（最大）",
+        "largestFallNone": "自{{compareYear}}年以来委员会文件的最大降幅"
+      },
+      "na": {
+        "noDecisions": "数据中没有该年已作出决定的委员会报告。",
+        "noFall": "没有委员会处理的文件比四年前少。",
+        "noCompare": "数据中没有四年前的文件。"
+      },
+      "explainer": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。{{total}}个委员会中的前{{shown}}个。",
+      "explainerAll": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。",
+      "table": {
+        "caption": "每个委员会在{{year}}年和{{compareYear}}年处理的文件"
+      },
+      "drill": {
+        "title": "最新报告及全体会议的决定",
+        "what": "最新报告",
+        "link": "在瑞典议会网站上打开所有委员会报告",
+        "item": "{{title}}（{{report}}）",
+        "more": "全体会议已作出决定的最新{{count}}份报告。",
+        "moreOne": "全体会议已作出决定的最新报告。",
+        "none": "数据中全体会议尚未就该委员会的任何报告作出决定。",
+        "acclamationWon": "{{date}} · 鼓掌通过，委员会的提案获胜",
+        "acclamationLost": "{{date}} · 鼓掌通过，委员会的提案并非每一点都获胜",
+        "voteWon": "{{date}} · 表决通过，委员会的提案获胜",
+        "voteLost": "{{date}} · 表决通过，委员会的提案并非每一点都获胜"
+      },
+      "youGet": {
+        "summary": "哪个委员会最忙，以及全体会议如何就报告作出决定。",
+        "figures": "文件、已决定的报告和通过表决决定的比例，附日期和来源。",
+        "comparison": "最忙的委员会与四年前的比较。",
+        "drill": "某个委员会的最新报告及其决定方式。"
+      },
+      "names": {
+        "au": "劳动力市场委员会",
+        "bou": "住房委员会",
+        "cu": "民事委员会",
+        "fiu": "财政委员会",
+        "fou": "国防委员会",
+        "juu": "司法委员会",
+        "kru": "文化委员会",
+        "ku": "宪法委员会",
+        "lu": "法律委员会",
+        "mju": "环境与农业委员会",
+        "nu": "工业与贸易委员会",
+        "sfu": "社会保险委员会",
+        "sku": "税务委员会",
+        "sou": "卫生与福利委员会",
+        "tu": "交通委员会",
+        "ubu": "教育委员会",
+        "ufou": "外交与国防联合委员会",
+        "uu": "外交委员会"
+      }
+    },
+    "committeesYearly": {
+      "title": "每个委员会每年产出多少？",
+      "lead": "自2002年以来各委员会的报告。",
+      "explainer": "每个委员会每年处理的文件，{{first}}年至{{last}}年。"
+    },
+    "committeesQuarters": {
+      "title": "委员会什么时候最忙？",
+      "lead": "各委员会按季度的报告。",
+      "explainer": "{{year}}年每个季度各委员会的报告（按每份报告的创建日期）。统计的报告：{{total}}。"
     },
     "coalitions": {
       "title": "政党投票相同的频率",

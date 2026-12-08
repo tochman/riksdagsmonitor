@@ -8506,3 +8506,327 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:b789c27d218c50fc6c95c074fdebeee3663d151cd986553a05455c248eb06a6d","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u3-honest-data/858c4a0a7942071d/1.json","digest":"sha256:ae6ffadfed6a8cc5e1cf4a5ee6651d4de5cbf7eae8341e201342a02b9c2e7852"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:c62fe0a3f4e31e17473c150bd0a352bfa367885d49b85ccd763a8afe332d75a8","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u3-honest-data/858c4a0a7942071d/1.json","digest":"sha256:ae6ffadfed6a8cc5e1cf4a5ee6651d4de5cbf7eae8341e201342a02b9c2e7852"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:e3a8f96856e5b5ece1db0d776269496f3b020b081de1c78c9a94d19d18223ace","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u3-honest-data/858c4a0a7942071d/1.json","digest":"sha256:ae6ffadfed6a8cc5e1cf4a5ee6651d4de5cbf7eae8341e201342a02b9c2e7852"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:77f1c311465195d3095b95499d0957108ce0ba5fd26ee45cbd038c6eee6d11d0","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u3-honest-data/858c4a0a7942071d/1.json","digest":"sha256:ae6ffadfed6a8cc5e1cf4a5ee6651d4de5cbf7eae8341e201342a02b9c2e7852"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:b56b97a09a0b7420e6bc04713cc0e9d2169b642390526922053601e99cdbea7c","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u3-honest-data/858c4a0a7942071d/1.json","digest":"sha256:ae6ffadfed6a8cc5e1cf4a5ee6651d4de5cbf7eae8341e201342a02b9c2e7852"}}]}
 
 ---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T15:24:37Z
+**Event**: DECISION_RECORDED
+**Stage**: code-generation
+**Decision**: Next unit: the build picked U10 Committees; the agreed order is U2 profile foundation next, then the dashboards in hub order starting with Attendance (U4). Which next?
+**Options**: U2 then hub order,Committees next
+**Question Id**: fc04d30e
+**Question Type**: stage-question
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:49e9bdc142c3f16de63228778fa6f04714b2a8d3cb7f8952d9d9d8038f65e4dc
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T15:24:50Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad258eac6078470ba
+**Message**: 1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T15:25:07Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: typed
+**Message Id**: 1bc916a4
+**Open Questions**: fc04d30e
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T15:25:11Z
+**Event**: QUESTION_ANSWERED
+**Stage**: code-generation
+**Details**: Committees next
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-08T15:25:49Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: grep -m3 ",SoU37," cia-data/view_riksdagen_committee_decisions.csv | cut -c1-500; python3 -I -c "\nimport csv,collections\nr=list(csv.DictReader(open('cia-data/vi
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Stage**: code-generation
+**Unit**: u10-committees
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T15:27:38Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T15:27:46Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/unit-test-instructions.md
+**Context**: construction > u10-committees > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-12-08T15:27:54Z
+**Event**: QUESTION_ASKED
+**Question Id**: 55c756c5
+**Question Type**: plan-approval
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:bffd04f535fbb4637be74da801024085cb99da39271b79f44af3de732410b19c
+**Stage**: code-generation
+**Unit**: u10-committees
+**Ask Id**: 879c16ec91a7ffd5d82a1a234b6c5498
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 27f52044742929c53fa5443dc2329b62f670bbe20dc59b0ce5847d11041a29e3
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-questions.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T15:31:18Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aad751fa4c4c7b16a
+**Message**: We're reviewing the 14 dashboards one at a time to add value for subscribers, and Committees is up next. Its code plan is waiting for you: reply 1 to approve it, or tell me what to change.
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T15:41:24Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: typed
+**Message Id**: b451b4a9
+**Open Questions**: fc04d30e, 55c756c5
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-questions.md","entries":{"Plan Approval":"b6ab7cf6d1229d59"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-08T15:41:34Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u10-committees
+**Intent**: 01a25554-e56a-70fa-9fe8-360169aff021
+**Directive Epoch**: sha256:fc5eff4c024a3be6fb2a6516aee54f85e40f047a6d6696c07c2a843619b1d067
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Approval Fingerprint**: sha256:v3:558a2b34966f374556619a0868e67991dd7c4422f3155e4d637f305b38be75a4
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-questions.md
+**Questions SHA-256**: fac23394882f1437829497c22f10d0eb838366166cb2e79ef0959e74ed5b9dbb
+**Prompt SHA-256**: 3c13d0f81e1540c821f46aa8abc7bb46722d9934c6a135a345e36226f7878810
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Asked By**: engine
+**Person Reply**: 1
+**Message Id**: b451b4a9
+**Unit**: u10-committees
+**Git Name**: github-actions[bot]
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-08T15:42:18Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T15:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-committees
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-9ec1087b-5f4e-4203-a2b0-10ab3f49ddd4.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: db6a5bef18b4b9a53676435ec7ddaa6a791a4ffbcffb8efc3810e5a0b00df708
+**Current**: f35c34912acbdd182a24c7b6d255a7fcd94f78267a3f145fd5064652ea3cb623
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-9ec1087b-5f4e-4203-a2b0-10ab3f49ddd4.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u10-committees now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T15:42:42Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:50:45Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:52:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:56:53Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:56:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:57:45Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T15:58:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T16:01:32Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: typed
+**Message Id**: 80c480c2
+**Open Questions**: fc04d30e
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-questions.md","entries":{"Plan Approval":"ab6278f464a4393b"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:01:38Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a2751e900a5c60c67
+**Message**: ok
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T16:01:57Z
+**Event**: DECISION_RECORDED
+**Stage**: code-generation
+**Decision**: Park the work once the developer reaches a clean step boundary
+**Options**: Park when possible
+**Question Id**: f3557e60
+**Question Type**: stage-question
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:71fee8079833495c7e729adab201aceb5ded2ba91fc045861623268776417b3a
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:02:02Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a48c9bfab7f314a67
+**Message**: ok
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-08T16:04:12Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:04:54Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: abe76c91a67702fb2
+**Message**: <analysis>\nI was dispatched as the developer agent for unit u10-committees: plan Steps 1–14 and the `@module` headers from Step 16. I am not to do Step 15, not to change the epic doc, and not to commi
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T16:05:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-generation-plan.md
+**Context**: construction > u10-committees > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T16:05:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/source-manifest.json
+**Context**: construction > u10-committees > code-generation > source-manifest.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T16:06:42Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u10-committees/code-generation/code-summary.md
+**Context**: construction > u10-committees > code-generation > code-summary.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-08T16:07:10Z
+**Event**: HOST_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T16:07:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a6fad24a41873698b
+
+---

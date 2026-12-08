@@ -934,9 +934,90 @@
       "explainer": "Los votos registrados de cada partido en el año: sí, no, abstención y ausente. Los partidos grandes registran más votos. Votos registrados: {{total}}."
     },
     "committees": {
-      "title": "Documentos por comisión",
-      "finding": "{{period}}: {{committee}} tramitó más documentos ({{count}})",
-      "explainer": "Los documentos que tramitó cada comisión en el año. Documentos contados: {{total}}."
+      "title": "Comisiones",
+      "lede": "Qué tramita cada comisión y cómo decide el pleno sobre sus informes.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} tramita más documentos; la mayoría de las comisiones tramitan menos que hace cuatro años",
+      "findingMore": "{{committee}} tramita más documentos; la mayoría de las comisiones tramitan más que hace cuatro años",
+      "findingPlain": "{{committee}} tramita más documentos",
+      "summary": {
+        "busiestFewer": "{{committee}} tramitó más documentos en {{year}}, {{count}}, aunque menos que en {{compareYear}}.",
+        "busiestMore": "{{committee}} tramitó más documentos en {{year}}, {{count}}, más que en {{compareYear}}.",
+        "busiestSame": "{{committee}} tramitó más documentos en {{year}}, {{count}}, tantos como en {{compareYear}}.",
+        "busiestOnly": "{{committee}} tramitó más documentos en {{year}}, {{count}}.",
+        "trendMostFewer": "La mayoría de las comisiones tramitaron menos que hace cuatro años; {{risers}} tramitaron más.",
+        "trendAllFewer": "Todas las comisiones tramitaron menos que hace cuatro años.",
+        "trendCount": "{{fell}} de {{total}} comisiones tramitaron menos que hace cuatro años.",
+        "decisionsAll": "El pleno respaldó a la comisión en todas las decisiones; {{share}} se resolvieron por votación.",
+        "decisionsNearly": "El pleno respaldó a la comisión en casi todas las decisiones; {{share}} se resolvieron por votación.",
+        "decisionsShare": "El pleno respaldó a la comisión en el {{won}} de las decisiones; {{share}} se resolvieron por votación."
+      },
+      "figure": {
+        "busiest": "Documentos que tramitó {{committee}} en {{year}}, la que más",
+        "reports": "Informes de comisión sobre los que decidió el pleno en {{year}}",
+        "byVote": "Decisiones de {{year}} resueltas por votación en lugar de por aclamación",
+        "largestFall": "Caída de los documentos de {{committee}} desde {{compareYear}}, la mayor",
+        "largestFallNone": "Mayor caída de los documentos de una comisión desde {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Los datos no tienen informes de comisión decididos para este año.",
+        "noFall": "Ninguna comisión tramitó menos documentos que cuatro años antes.",
+        "noCompare": "Los datos no tienen documentos de cuatro años antes."
+      },
+      "explainer": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}. Las {{shown}} primeras de {{total}} comisiones.",
+      "explainerAll": "Documentos que tramitó cada comisión. Barra gruesa {{year}}, barra fina {{compareYear}}.",
+      "table": {
+        "caption": "Documentos que tramitó cada comisión en {{year}} y {{compareYear}}"
+      },
+      "drill": {
+        "title": "últimos informes y cómo decidió el pleno",
+        "what": "los últimos informes",
+        "link": "Abrir todos los informes de comisión en el sitio del Riksdag",
+        "item": "{{title}} ({{report}})",
+        "more": "Los {{count}} informes más recientes sobre los que ha decidido el pleno.",
+        "moreOne": "El informe más reciente sobre el que ha decidido el pleno.",
+        "none": "El pleno no ha decidido sobre ningún informe de esta comisión en los datos.",
+        "acclamationWon": "{{date}} · por aclamación, ganó la propuesta de la comisión",
+        "acclamationLost": "{{date}} · por aclamación, la propuesta de la comisión no ganó en todos los puntos",
+        "voteWon": "{{date}} · por votación, ganó la propuesta de la comisión",
+        "voteLost": "{{date}} · por votación, la propuesta de la comisión no ganó en todos los puntos"
+      },
+      "youGet": {
+        "summary": "Qué comisión tuvo más trabajo y cómo decidió el pleno sobre los informes.",
+        "figures": "Documentos, informes decididos y la parte resuelta por votación, con fecha y fuente.",
+        "comparison": "Las comisiones con más trabajo, frente a hace cuatro años.",
+        "drill": "Los informes más recientes de una comisión y cómo se decidieron."
+      },
+      "names": {
+        "au": "Comisión de Mercado Laboral",
+        "bou": "Comisión de Vivienda",
+        "cu": "Comisión de Asuntos Civiles",
+        "fiu": "Comisión de Hacienda",
+        "fou": "Comisión de Defensa",
+        "juu": "Comisión de Justicia",
+        "kru": "Comisión de Asuntos Culturales",
+        "ku": "Comisión Constitucional",
+        "lu": "Comisión de Legislación",
+        "mju": "Comisión de Medio Ambiente y Agricultura",
+        "nu": "Comisión de Industria y Comercio",
+        "sfu": "Comisión de Seguridad Social",
+        "sku": "Comisión de Impuestos",
+        "sou": "Comisión de Sanidad y Bienestar",
+        "tu": "Comisión de Transportes",
+        "ubu": "Comisión de Educación",
+        "ufou": "Comisión Mixta de Asuntos Exteriores y Defensa",
+        "uu": "Comisión de Asuntos Exteriores"
+      }
+    },
+    "committeesYearly": {
+      "title": "¿Cuánto produce cada comisión, año tras año?",
+      "lead": "Informes por comisión desde 2002.",
+      "explainer": "Documentos que tramitó cada comisión por año, de {{first}} a {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "¿Cuándo tienen más trabajo las comisiones?",
+      "lead": "Informes por comisión y trimestre.",
+      "explainer": "Informes por comisión en cada trimestre de {{year}}, según la fecha en que se creó cada informe. Informes contados: {{total}}."
     },
     "coalitions": {
       "title": "Con qué frecuencia los partidos votan igual",

@@ -45,7 +45,11 @@ import {
   parseGovernmentRoles,
   parsePoliticians,
 } from '../../src/browser/shared/analytics/records.js';
+import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
 import { fixtureRows } from '../dashboard-framework/helpers.js';
+
+/** Every file the repository's modules write; the Committees module (U10) keeps its own file list. */
+const ALL_OUTPUTS = [...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS)].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
 const NOW = new Date('2026-12-08T12:00:00Z');
@@ -92,10 +96,10 @@ afterEach(() => {
 describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
-      'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'government-alignment',
+      'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees', 'government-alignment',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
-    expect(written.map((w) => w.file).sort()).toEqual(Object.values(SUMMARY_OUTPUTS).sort());
+    expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);
   });
 
   it('adds a module found in a modules folder, and its file and date, without editing build.ts', async () => {
@@ -118,7 +122,7 @@ describe('dashboard data builder', () => {
   it('writes data-dates.json with the newest record date, the export and the rule of every prepared file', () => {
     expect(main({ ciaDir, outDir, log: quiet, now: NOW })).toBe(0);
     const dates = readDates();
-    expect(Object.keys(dates.files).sort()).toEqual(Object.values(SUMMARY_OUTPUTS).sort());
+    expect(Object.keys(dates.files).sort()).toEqual(ALL_OUTPUTS);
     const ballots = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
     const newestVote = ballots.map((r) => r.voteDate).sort().at(-1);
     expect(dates.files[SUMMARY_OUTPUTS.attendance]).toEqual({

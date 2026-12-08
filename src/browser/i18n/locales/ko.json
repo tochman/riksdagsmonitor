@@ -934,9 +934,90 @@
       "explainer": "한 해 동안 각 정당의 기록된 표: 찬성, 반대, 기권, 불참. 큰 정당일수록 표가 많습니다. 기록된 표: {{total}}."
     },
     "committees": {
-      "title": "위원회별 문서",
-      "finding": "{{period}}: 가장 많은 문서를 다룬 위원회는 {{committee}} ({{count}})",
-      "explainer": "각 위원회가 한 해 동안 다룬 문서입니다. 집계된 문서: {{total}}."
+      "title": "위원회",
+      "lede": "각 위원회가 무엇을 다루고, 본회의가 그 보고서를 어떻게 결정하는지.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}}가 가장 많은 문서를 다룹니다. 대부분의 위원회는 4년 전보다 적게 다룹니다",
+      "findingMore": "{{committee}}가 가장 많은 문서를 다룹니다. 대부분의 위원회는 4년 전보다 많이 다룹니다",
+      "findingPlain": "{{committee}}가 가장 많은 문서를 다룹니다",
+      "summary": {
+        "busiestFewer": "{{year}}년 가장 많은 문서를 다룬 곳은 {{committee}}로 {{count}}건이지만, {{compareYear}}년보다 적습니다.",
+        "busiestMore": "{{year}}년 가장 많은 문서를 다룬 곳은 {{committee}}로 {{count}}건이며, {{compareYear}}년보다 많습니다.",
+        "busiestSame": "{{year}}년 가장 많은 문서를 다룬 곳은 {{committee}}로 {{count}}건이며, {{compareYear}}년과 같습니다.",
+        "busiestOnly": "{{year}}년 가장 많은 문서를 다룬 곳은 {{committee}}로 {{count}}건입니다.",
+        "trendMostFewer": "대부분의 위원회는 4년 전보다 적게 다뤘고, {{risers}}는 더 많이 다뤘습니다.",
+        "trendAllFewer": "모든 위원회가 4년 전보다 적게 다뤘습니다.",
+        "trendCount": "{{total}}개 위원회 중 {{fell}}개가 4년 전보다 적게 다뤘습니다.",
+        "decisionsAll": "본회의는 모든 결정에서 위원회를 지지했고, {{share}}가 표결로 결정되었습니다.",
+        "decisionsNearly": "본회의는 거의 모든 결정에서 위원회를 지지했고, {{share}}가 표결로 결정되었습니다.",
+        "decisionsShare": "본회의는 결정의 {{won}}에서 위원회를 지지했고, {{share}}가 표결로 결정되었습니다."
+      },
+      "figure": {
+        "busiest": "{{committee}}가 {{year}}년에 다룬 문서 (최다)",
+        "reports": "{{year}}년 본회의가 결정한 위원회 보고서",
+        "byVote": "{{year}}년 이의 없음이 아닌 표결로 결정된 결정",
+        "largestFall": "{{compareYear}}년 이후 {{committee}} 문서 감소 (최대)",
+        "largestFallNone": "{{compareYear}}년 이후 위원회 문서의 최대 감소"
+      },
+      "na": {
+        "noDecisions": "이 해에 결정된 위원회 보고서가 데이터에 없습니다.",
+        "noFall": "4년 전보다 문서가 줄어든 위원회가 없습니다.",
+        "noCompare": "4년 전의 문서가 데이터에 없습니다."
+      },
+      "explainer": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년. {{total}}개 위원회 중 상위 {{shown}}개.",
+      "explainerAll": "각 위원회가 다룬 문서. 굵은 막대 {{year}}년, 가는 막대 {{compareYear}}년.",
+      "table": {
+        "caption": "각 위원회가 {{year}}년과 {{compareYear}}년에 다룬 문서"
+      },
+      "drill": {
+        "title": "최신 보고서와 본회의의 결정",
+        "what": "최신 보고서",
+        "link": "릭스다그 사이트에서 모든 위원회 보고서 열기",
+        "item": "{{title}} ({{report}})",
+        "more": "본회의가 결정한 최신 보고서 {{count}}건.",
+        "moreOne": "본회의가 결정한 최신 보고서.",
+        "none": "데이터에서 본회의가 이 위원회의 보고서를 결정한 적이 없습니다.",
+        "acclamationWon": "{{date}} · 이의 없음으로, 위원회 제안 통과",
+        "acclamationLost": "{{date}} · 이의 없음으로, 위원회 제안이 모든 항목에서 통과되지는 않음",
+        "voteWon": "{{date}} · 표결로, 위원회 제안 통과",
+        "voteLost": "{{date}} · 표결로, 위원회 제안이 모든 항목에서 통과되지는 않음"
+      },
+      "youGet": {
+        "summary": "가장 바빴던 위원회와 본회의가 보고서를 어떻게 결정했는지.",
+        "figures": "문서, 결정된 보고서, 표결로 결정된 비율을 날짜와 출처와 함께.",
+        "comparison": "가장 바쁜 위원회를 4년 전과 비교.",
+        "drill": "위원회의 최신 보고서와 그 결정 방식."
+      },
+      "names": {
+        "au": "노동시장위원회",
+        "bou": "주택위원회",
+        "cu": "민사위원회",
+        "fiu": "재정위원회",
+        "fou": "국방위원회",
+        "juu": "사법위원회",
+        "kru": "문화위원회",
+        "ku": "헌법위원회",
+        "lu": "법률위원회",
+        "mju": "환경농업위원회",
+        "nu": "산업통상위원회",
+        "sfu": "사회보험위원회",
+        "sku": "조세위원회",
+        "sou": "보건복지위원회",
+        "tu": "교통위원회",
+        "ubu": "교육위원회",
+        "ufou": "외교국방합동위원회",
+        "uu": "외교위원회"
+      }
+    },
+    "committeesYearly": {
+      "title": "각 위원회는 해마다 얼마나 성과를 내는가?",
+      "lead": "2002년 이후 위원회별 보고서.",
+      "explainer": "각 위원회가 해마다 다룬 문서, {{first}}년부터 {{last}}년까지."
+    },
+    "committeesQuarters": {
+      "title": "위원회는 언제 가장 바쁜가?",
+      "lead": "분기별 위원회 보고서.",
+      "explainer": "{{year}}년 각 분기의 위원회별 보고서(각 보고서의 작성일 기준). 집계된 보고서: {{total}}."
     },
     "coalitions": {
       "title": "정당들이 같은 표를 던지는 빈도",

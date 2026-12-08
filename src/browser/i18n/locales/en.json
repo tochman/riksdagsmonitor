@@ -934,9 +934,90 @@
       "explainer": "Each party's recorded votes in the year: yes, no, abstain and absent. Bigger parties record more votes. Votes recorded: {{total}}."
     },
     "committees": {
-      "title": "Documents per committee",
-      "finding": "{{period}}: {{committee}} handled the most documents ({{count}})",
-      "explainer": "The documents each committee handled in the year. Documents counted: {{total}}."
+      "title": "Committees",
+      "lede": "What each committee handles, and how the chamber decides on its reports.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} handles the most documents; most committees handle fewer than four years ago",
+      "findingMore": "{{committee}} handles the most documents; most committees handle more than four years ago",
+      "findingPlain": "{{committee}} handles the most documents",
+      "summary": {
+        "busiestFewer": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, though fewer than in {{compareYear}}.",
+        "busiestMore": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, more than in {{compareYear}}.",
+        "busiestSame": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, as many as in {{compareYear}}.",
+        "busiestOnly": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}.",
+        "trendMostFewer": "Most committees handled less than four years ago; {{risers}} handled more.",
+        "trendAllFewer": "Every committee handled less than four years ago.",
+        "trendCount": "{{fell}} of {{total}} committees handled less than four years ago.",
+        "decisionsAll": "The chamber backed the committee in every decision; {{share}} were settled by a vote.",
+        "decisionsNearly": "The chamber backed the committee in nearly every decision; {{share}} were settled by a vote.",
+        "decisionsShare": "The chamber backed the committee in {{won}} of decisions; {{share}} were settled by a vote."
+      },
+      "figure": {
+        "busiest": "Documents the {{committee}} Committee handled in {{year}}, the most",
+        "reports": "Committee reports the chamber decided in {{year}}",
+        "byVote": "Decisions in {{year}} settled by a vote rather than acclamation",
+        "largestFall": "Fall in the {{committee}} Committee’s documents since {{compareYear}}, the largest",
+        "largestFallNone": "Largest fall in a committee’s documents since {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "The data has no decided committee reports for this year.",
+        "noFall": "No committee handled fewer documents than four years earlier.",
+        "noCompare": "The data has no documents for four years earlier."
+      },
+      "explainer": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Top {{shown}} of {{total}} committees.",
+      "explainerAll": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}.",
+      "table": {
+        "caption": "Documents each committee handled in {{year}} and {{compareYear}}"
+      },
+      "drill": {
+        "title": "latest reports and how the chamber decided",
+        "what": "the latest reports",
+        "link": "Open every committee report on the Riksdag’s site",
+        "item": "{{title}} ({{report}})",
+        "more": "The {{count}} newest reports the chamber has decided.",
+        "moreOne": "The newest report the chamber has decided.",
+        "none": "The chamber has not decided any of this committee’s reports in the data.",
+        "acclamationWon": "{{date}} · by acclamation, the committee’s proposal won",
+        "acclamationLost": "{{date}} · by acclamation, the committee’s proposal did not win every point",
+        "voteWon": "{{date}} · by vote, the committee’s proposal won",
+        "voteLost": "{{date}} · by vote, the committee’s proposal did not win every point"
+      },
+      "youGet": {
+        "summary": "Which committee was busiest, and how the chamber decided on the reports.",
+        "figures": "Documents, reports decided and the share settled by a vote, with date and source.",
+        "comparison": "The busiest committees, against four years earlier.",
+        "drill": "The newest reports behind a committee, and how they were decided."
+      },
+      "names": {
+        "au": "Labour Market",
+        "bou": "Housing",
+        "cu": "Civil Affairs",
+        "fiu": "Finance",
+        "fou": "Defence",
+        "juu": "Justice",
+        "kru": "Cultural Affairs",
+        "ku": "Constitution",
+        "lu": "Law",
+        "mju": "Environment and Agriculture",
+        "nu": "Industry and Trade",
+        "sfu": "Social Insurance",
+        "sku": "Taxation",
+        "sou": "Health and Welfare",
+        "tu": "Transport",
+        "ubu": "Education",
+        "ufou": "Foreign Affairs and Defence",
+        "uu": "Foreign Affairs"
+      }
+    },
+    "committeesYearly": {
+      "title": "How much does each committee deliver, year by year?",
+      "lead": "Reports per committee since 2002.",
+      "explainer": "Documents each committee handled per year, {{first}} to {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "When are committees busiest?",
+      "lead": "Reports per committee by quarter.",
+      "explainer": "Reports per committee in each quarter of {{year}}, by the date each report was created. Reports counted: {{total}}."
     },
     "coalitions": {
       "title": "How often parties vote alike",

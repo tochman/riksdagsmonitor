@@ -20,6 +20,26 @@
       "source": "distribution_annual_committee_documents.csv",
       "rule": "newest-full-year"
     },
+    "committees-decisions.csv": {
+      "asOf": "2026-05-25",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
+    },
+    "committees-documents.csv": {
+      "asOf": "2025-12-31",
+      "source": "distribution_annual_committee_documents.csv",
+      "rule": "newest-full-year"
+    },
+    "committees-latest.csv": {
+      "asOf": "2026-05-25",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
+    },
+    "committees-quarters.csv": {
+      "asOf": "2025-12-31",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-full-year"
+    },
     "government-alignment.csv": {
       "asOf": "2025-02-26",
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",

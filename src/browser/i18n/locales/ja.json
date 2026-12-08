@@ -934,9 +934,90 @@
       "explainer": "年間の各党の記録された票：賛成、反対、棄権、欠席。大きな政党ほど票が多くなります。記録された票：{{total}}。"
     },
     "committees": {
-      "title": "委員会別の文書",
-      "finding": "{{period}}：最も多くの文書を扱ったのは{{committee}}（{{count}}）",
-      "explainer": "各委員会が年間に扱った文書。数えた文書：{{total}}。"
+      "title": "委員会",
+      "lede": "各委員会が何を扱い、本会議がその報告書をどう決めるか。",
+      "committeeLabel": "{{name}}（{{code}}）",
+      "findingFewer": "最も多くの文書を扱うのは{{committee}}。ほとんどの委員会は4年前より少ない",
+      "findingMore": "最も多くの文書を扱うのは{{committee}}。ほとんどの委員会は4年前より多い",
+      "findingPlain": "最も多くの文書を扱うのは{{committee}}",
+      "summary": {
+        "busiestFewer": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件でしたが、{{compareYear}}年より少なくなりました。",
+        "busiestMore": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件、{{compareYear}}年より多くなりました。",
+        "busiestSame": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件、{{compareYear}}年と同じでした。",
+        "busiestOnly": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件でした。",
+        "trendMostFewer": "ほとんどの委員会は4年前より少なく、{{risers}}は多くなりました。",
+        "trendAllFewer": "すべての委員会が4年前より少なくなりました。",
+        "trendCount": "{{total}}委員会のうち{{fell}}委員会が4年前より少なくなりました。",
+        "decisionsAll": "本会議はすべての決定で委員会を支持し、{{share}}が採決で決まりました。",
+        "decisionsNearly": "本会議はほぼすべての決定で委員会を支持し、{{share}}が採決で決まりました。",
+        "decisionsShare": "本会議は決定の{{won}}で委員会を支持し、{{share}}が採決で決まりました。"
+      },
+      "figure": {
+        "busiest": "{{committee}}が{{year}}年に扱った文書（最多）",
+        "reports": "{{year}}年に本会議が決定した委員会報告書",
+        "byVote": "{{year}}年に発声ではなく採決で決まった決定",
+        "largestFall": "{{compareYear}}年以降の{{committee}}の文書の減少（最大）",
+        "largestFallNone": "{{compareYear}}年以降の委員会の文書の最大の減少"
+      },
+      "na": {
+        "noDecisions": "この年に決定された委員会報告書はデータにありません。",
+        "noFall": "4年前より文書が減った委員会はありません。",
+        "noCompare": "4年前の文書はデータにありません。"
+      },
+      "explainer": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。{{total}}委員会のうち上位{{shown}}。",
+      "explainerAll": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。",
+      "table": {
+        "caption": "各委員会が{{year}}年と{{compareYear}}年に扱った文書"
+      },
+      "drill": {
+        "title": "最新の報告書と本会議の決定",
+        "what": "最新の報告書",
+        "link": "リクスダーグのサイトですべての委員会報告書を開く",
+        "item": "{{title}}（{{report}}）",
+        "more": "本会議が決定した最新の報告書{{count}}件。",
+        "moreOne": "本会議が決定した最新の報告書。",
+        "none": "データでは、この委員会の報告書について本会議はまだ決定していません。",
+        "acclamationWon": "{{date}} · 発声により、委員会の提案が通過",
+        "acclamationLost": "{{date}} · 発声により、委員会の提案はすべての点では通過せず",
+        "voteWon": "{{date}} · 採決により、委員会の提案が通過",
+        "voteLost": "{{date}} · 採決により、委員会の提案はすべての点では通過せず"
+      },
+      "youGet": {
+        "summary": "最も忙しかった委員会と、本会議が報告書をどう決めたか。",
+        "figures": "文書、決定された報告書、採決で決まった割合を、日付と出典つきで。",
+        "comparison": "最も忙しい委員会を4年前と比較。",
+        "drill": "委員会の最新の報告書と、その決まり方。"
+      },
+      "names": {
+        "au": "労働市場委員会",
+        "bou": "住宅委員会",
+        "cu": "民事委員会",
+        "fiu": "財政委員会",
+        "fou": "防衛委員会",
+        "juu": "司法委員会",
+        "kru": "文化委員会",
+        "ku": "憲法委員会",
+        "lu": "法律委員会",
+        "mju": "環境・農業委員会",
+        "nu": "産業・貿易委員会",
+        "sfu": "社会保険委員会",
+        "sku": "税務委員会",
+        "sou": "保健福祉委員会",
+        "tu": "運輸委員会",
+        "ubu": "教育委員会",
+        "ufou": "外交・防衛合同委員会",
+        "uu": "外交委員会"
+      }
+    },
+    "committeesYearly": {
+      "title": "各委員会は年ごとにどれだけ成果を出しているか？",
+      "lead": "2002年以降の委員会別の報告書。",
+      "explainer": "各委員会が年ごとに扱った文書、{{first}}年から{{last}}年。"
+    },
+    "committeesQuarters": {
+      "title": "委員会が最も忙しいのはいつか？",
+      "lead": "四半期ごとの委員会別の報告書。",
+      "explainer": "{{year}}年の各四半期の委員会別報告書（報告書の作成日による）。数えた報告書：{{total}}。"
     },
     "coalitions": {
       "title": "政党が同じ投票をする頻度",

@@ -934,9 +934,90 @@
       "explainer": "Les votes enregistrés de chaque parti dans l'année : oui, non, abstention et absent. Les grands partis enregistrent plus de votes. Votes enregistrés : {{total}}."
     },
     "committees": {
-      "title": "Documents par commission",
-      "finding": "{{period}} : {{committee}} a traité le plus de documents ({{count}})",
-      "explainer": "Les documents traités par chaque commission dans l'année. Documents comptés : {{total}}."
+      "title": "Commissions",
+      "lede": "Ce que traite chaque commission, et comment la chambre se prononce sur ses rapports.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} traite le plus de documents ; la plupart des commissions en traitent moins qu’il y a quatre ans",
+      "findingMore": "{{committee}} traite le plus de documents ; la plupart des commissions en traitent plus qu’il y a quatre ans",
+      "findingPlain": "{{committee}} traite le plus de documents",
+      "summary": {
+        "busiestFewer": "{{committee}} a traité le plus de documents en {{year}}, {{count}}, mais moins qu’en {{compareYear}}.",
+        "busiestMore": "{{committee}} a traité le plus de documents en {{year}}, {{count}}, plus qu’en {{compareYear}}.",
+        "busiestSame": "{{committee}} a traité le plus de documents en {{year}}, {{count}}, autant qu’en {{compareYear}}.",
+        "busiestOnly": "{{committee}} a traité le plus de documents en {{year}}, {{count}}.",
+        "trendMostFewer": "La plupart des commissions ont traité moins qu’il y a quatre ans ; {{risers}} ont traité plus.",
+        "trendAllFewer": "Toutes les commissions ont traité moins qu’il y a quatre ans.",
+        "trendCount": "{{fell}} commissions sur {{total}} ont traité moins qu’il y a quatre ans.",
+        "decisionsAll": "La chambre a suivi la commission dans chaque décision ; {{share}} ont été tranchées par un vote.",
+        "decisionsNearly": "La chambre a suivi la commission dans presque chaque décision ; {{share}} ont été tranchées par un vote.",
+        "decisionsShare": "La chambre a suivi la commission dans {{won}} des décisions ; {{share}} ont été tranchées par un vote."
+      },
+      "figure": {
+        "busiest": "Documents traités par {{committee}} en {{year}}, le plus",
+        "reports": "Rapports de commission sur lesquels la chambre s’est prononcée en {{year}}",
+        "byVote": "Décisions de {{year}} tranchées par un vote plutôt que par acclamation",
+        "largestFall": "Baisse des documents de {{committee}} depuis {{compareYear}}, la plus forte",
+        "largestFallNone": "Plus forte baisse des documents d’une commission depuis {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Les données ne contiennent aucun rapport de commission tranché pour cette année.",
+        "noFall": "Aucune commission n’a traité moins de documents qu’il y a quatre ans.",
+        "noCompare": "Les données ne contiennent aucun document pour quatre ans plus tôt."
+      },
+      "explainer": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}. Les {{shown}} premières sur {{total}} commissions.",
+      "explainerAll": "Documents traités par chaque commission. Barre épaisse {{year}}, barre fine {{compareYear}}.",
+      "table": {
+        "caption": "Documents traités par chaque commission en {{year}} et {{compareYear}}"
+      },
+      "drill": {
+        "title": "derniers rapports et décision de la chambre",
+        "what": "les derniers rapports",
+        "link": "Ouvrir tous les rapports de commission sur le site du Riksdag",
+        "item": "{{title}} ({{report}})",
+        "more": "Les {{count}} rapports les plus récents sur lesquels la chambre s’est prononcée.",
+        "moreOne": "Le rapport le plus récent sur lequel la chambre s’est prononcée.",
+        "none": "La chambre ne s’est prononcée sur aucun rapport de cette commission dans les données.",
+        "acclamationWon": "{{date}} · par acclamation, la proposition de la commission l’a emporté",
+        "acclamationLost": "{{date}} · par acclamation, la proposition de la commission ne l’a pas emporté sur chaque point",
+        "voteWon": "{{date}} · par un vote, la proposition de la commission l’a emporté",
+        "voteLost": "{{date}} · par un vote, la proposition de la commission ne l’a pas emporté sur chaque point"
+      },
+      "youGet": {
+        "summary": "Quelle commission a été la plus occupée, et comment la chambre s’est prononcée sur les rapports.",
+        "figures": "Documents, rapports tranchés et part réglée par un vote, avec date et source.",
+        "comparison": "Les commissions les plus occupées, comparées à il y a quatre ans.",
+        "drill": "Les rapports les plus récents d’une commission, et comment ils ont été tranchés."
+      },
+      "names": {
+        "au": "Commission du marché du travail",
+        "bou": "Commission du logement",
+        "cu": "Commission des affaires civiles",
+        "fiu": "Commission des finances",
+        "fou": "Commission de la défense",
+        "juu": "Commission de la justice",
+        "kru": "Commission des affaires culturelles",
+        "ku": "Commission de la Constitution",
+        "lu": "Commission des lois",
+        "mju": "Commission de l’environnement et de l’agriculture",
+        "nu": "Commission de l’industrie et du commerce",
+        "sfu": "Commission des assurances sociales",
+        "sku": "Commission des impôts",
+        "sou": "Commission de la santé et des affaires sociales",
+        "tu": "Commission des transports",
+        "ubu": "Commission de l’éducation",
+        "ufou": "Commission mixte des affaires étrangères et de la défense",
+        "uu": "Commission des affaires étrangères"
+      }
+    },
+    "committeesYearly": {
+      "title": "Combien chaque commission produit-elle, année après année ?",
+      "lead": "Rapports par commission depuis 2002.",
+      "explainer": "Documents traités par chaque commission par an, de {{first}} à {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Quand les commissions sont-elles le plus occupées ?",
+      "lead": "Rapports par commission et par trimestre.",
+      "explainer": "Rapports par commission pour chaque trimestre de {{year}}, selon la date de création de chaque rapport. Rapports comptés : {{total}}."
     },
     "coalitions": {
       "title": "À quelle fréquence les partis votent pareil",

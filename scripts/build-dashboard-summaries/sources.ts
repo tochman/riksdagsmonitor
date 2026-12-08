@@ -60,16 +60,23 @@ export function requireColumns(file: string, rows: readonly Readonly<Record<stri
   }
 }
 
-/** A module context over `ciaDir` whose reader parses each export once. */
+/**
+ * A module context over `ciaDir` whose reader parses each export once per
+ * parser. The cache is keyed on the file and the parser (US-0106 U10): two
+ * modules that read the same export into different records (committee
+ * workload and Committees both read the decisions) each get their own.
+ */
 export function createModuleContext(ciaDir: string, now: Date): ModuleContext {
-  const cache = new Map<string, unknown[]>();
+  const cache = new Map<string, Map<SourceParser<unknown>, unknown[]>>();
   return {
     now,
     read<T>(file: string, parse: SourceParser<T>): T[] {
-      const cached = cache.get(file);
+      const byParser = cache.get(file) ?? new Map<SourceParser<unknown>, unknown[]>();
+      cache.set(file, byParser);
+      const cached = byParser.get(parse);
       if (cached) return cached as T[];
       const records = readSource(ciaDir, file, parse);
-      cache.set(file, records);
+      byParser.set(parse, records);
       return records;
     },
   };

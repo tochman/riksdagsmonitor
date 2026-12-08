@@ -934,9 +934,90 @@
       "explainer": "Die erfassten Stimmen jeder Partei im Jahr: Ja, Nein, Enthaltung und abwesend. Größere Parteien haben mehr Stimmen. Erfasste Stimmen: {{total}}."
     },
     "committees": {
-      "title": "Dokumente pro Ausschuss",
-      "finding": "{{period}}: {{committee}} behandelte die meisten Dokumente ({{count}})",
-      "explainer": "Die Dokumente, die jeder Ausschuss im Jahr behandelte. Gezählte Dokumente: {{total}}."
+      "title": "Ausschüsse",
+      "lede": "Was jeder Ausschuss behandelt und wie das Plenum über seine Berichte entscheidet.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandelt die meisten Dokumente; die meisten Ausschüsse behandeln weniger als vor vier Jahren",
+      "findingMore": "{{committee}} behandelt die meisten Dokumente; die meisten Ausschüsse behandeln mehr als vor vier Jahren",
+      "findingPlain": "{{committee}} behandelt die meisten Dokumente",
+      "summary": {
+        "busiestFewer": "{{committee}} behandelte {{year}} die meisten Dokumente, {{count}}, aber weniger als {{compareYear}}.",
+        "busiestMore": "{{committee}} behandelte {{year}} die meisten Dokumente, {{count}}, mehr als {{compareYear}}.",
+        "busiestSame": "{{committee}} behandelte {{year}} die meisten Dokumente, {{count}}, so viele wie {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandelte {{year}} die meisten Dokumente, {{count}}.",
+        "trendMostFewer": "Die meisten Ausschüsse behandelten weniger als vor vier Jahren; {{risers}} behandelten mehr.",
+        "trendAllFewer": "Alle Ausschüsse behandelten weniger als vor vier Jahren.",
+        "trendCount": "{{fell}} von {{total}} Ausschüssen behandelten weniger als vor vier Jahren.",
+        "decisionsAll": "Das Plenum folgte dem Ausschuss in jeder Entscheidung; {{share}} wurden durch Abstimmung entschieden.",
+        "decisionsNearly": "Das Plenum folgte dem Ausschuss in fast jeder Entscheidung; {{share}} wurden durch Abstimmung entschieden.",
+        "decisionsShare": "Das Plenum folgte dem Ausschuss in {{won}} der Entscheidungen; {{share}} wurden durch Abstimmung entschieden."
+      },
+      "figure": {
+        "busiest": "Dokumente, die {{committee}} {{year}} behandelte, die meisten",
+        "reports": "Ausschussberichte, über die das Plenum {{year}} entschied",
+        "byVote": "Entscheidungen {{year}}, die durch Abstimmung statt per Akklamation fielen",
+        "largestFall": "Rückgang der Dokumente: {{committee}}, seit {{compareYear}}, der größte",
+        "largestFallNone": "Größter Rückgang der Dokumente eines Ausschusses seit {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Die Daten enthalten für dieses Jahr keine entschiedenen Ausschussberichte.",
+        "noFall": "Kein Ausschuss behandelte weniger Dokumente als vier Jahre zuvor.",
+        "noCompare": "Die Daten enthalten keine Dokumente für vier Jahre zuvor."
+      },
+      "explainer": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}. Die {{shown}} größten von {{total}} Ausschüssen.",
+      "explainerAll": "Dokumente, die jeder Ausschuss behandelte. Dicker Balken {{year}}, dünner Balken {{compareYear}}.",
+      "table": {
+        "caption": "Dokumente, die jeder Ausschuss {{year}} und {{compareYear}} behandelte"
+      },
+      "drill": {
+        "title": "neueste Berichte und wie das Plenum entschied",
+        "what": "die neuesten Berichte",
+        "link": "Alle Ausschussberichte auf der Website des Riksdag öffnen",
+        "item": "{{title}} ({{report}})",
+        "more": "Die {{count}} neuesten Berichte, über die das Plenum entschieden hat.",
+        "moreOne": "Der neueste Bericht, über den das Plenum entschieden hat.",
+        "none": "Das Plenum hat in den Daten über keinen Bericht dieses Ausschusses entschieden.",
+        "acclamationWon": "{{date}} · per Akklamation, der Vorschlag des Ausschusses setzte sich durch",
+        "acclamationLost": "{{date}} · per Akklamation, der Vorschlag des Ausschusses setzte sich nicht in jedem Punkt durch",
+        "voteWon": "{{date}} · durch Abstimmung, der Vorschlag des Ausschusses setzte sich durch",
+        "voteLost": "{{date}} · durch Abstimmung, der Vorschlag des Ausschusses setzte sich nicht in jedem Punkt durch"
+      },
+      "youGet": {
+        "summary": "Welcher Ausschuss am meisten zu tun hatte und wie das Plenum über die Berichte entschied.",
+        "figures": "Dokumente, entschiedene Berichte und der Anteil der Abstimmungen, mit Datum und Quelle.",
+        "comparison": "Die meistbeschäftigten Ausschüsse im Vergleich zu vor vier Jahren.",
+        "drill": "Die neuesten Berichte eines Ausschusses und wie über sie entschieden wurde."
+      },
+      "names": {
+        "au": "Arbeitsmarktausschuss",
+        "bou": "Wohnungsausschuss",
+        "cu": "Ausschuss für Zivilrecht",
+        "fiu": "Finanzausschuss",
+        "fou": "Verteidigungsausschuss",
+        "juu": "Justizausschuss",
+        "kru": "Kulturausschuss",
+        "ku": "Verfassungsausschuss",
+        "lu": "Rechtsausschuss",
+        "mju": "Umwelt- und Landwirtschaftsausschuss",
+        "nu": "Wirtschaftsausschuss",
+        "sfu": "Sozialversicherungsausschuss",
+        "sku": "Steuerausschuss",
+        "sou": "Ausschuss für Gesundheit und Soziales",
+        "tu": "Verkehrsausschuss",
+        "ubu": "Bildungsausschuss",
+        "ufou": "Gemeinsamer Ausschuss für Auswärtiges und Verteidigung",
+        "uu": "Auswärtiger Ausschuss"
+      }
+    },
+    "committeesYearly": {
+      "title": "Wie viel liefert jeder Ausschuss, Jahr für Jahr?",
+      "lead": "Berichte pro Ausschuss seit 2002.",
+      "explainer": "Dokumente, die jeder Ausschuss pro Jahr behandelte, {{first}} bis {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Wann haben die Ausschüsse am meisten zu tun?",
+      "lead": "Berichte pro Ausschuss nach Quartal.",
+      "explainer": "Berichte pro Ausschuss in jedem Quartal {{year}}, nach dem Datum, an dem der Bericht erstellt wurde. Gezählte Berichte: {{total}}."
     },
     "coalitions": {
       "title": "Wie oft Parteien gleich abstimmen",

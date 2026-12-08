@@ -934,9 +934,90 @@
       "explainer": "Hvert partis registrerte stemmer i året: ja, nei, avstår og fraværende. Større partier har flere stemmer. Registrerte stemmer: {{total}}."
     },
     "committees": {
-      "title": "Dokumenter per komité",
-      "finding": "{{period}}: {{committee}} behandlet flest dokumenter ({{count}})",
-      "explainer": "Dokumentene hver komité behandlet i året. Telte dokumenter: {{total}}."
+      "title": "Komiteer",
+      "lede": "Hva hver komité behandler, og hvordan salen beslutter om komiteens innstillinger.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandler flest dokumenter; de fleste komiteer behandler færre enn for fire år siden",
+      "findingMore": "{{committee}} behandler flest dokumenter; de fleste komiteer behandler flere enn for fire år siden",
+      "findingPlain": "{{committee}} behandler flest dokumenter",
+      "summary": {
+        "busiestFewer": "{{committee}} behandlet flest dokumenter i {{year}}, {{count}}, men færre enn i {{compareYear}}.",
+        "busiestMore": "{{committee}} behandlet flest dokumenter i {{year}}, {{count}}, flere enn i {{compareYear}}.",
+        "busiestSame": "{{committee}} behandlet flest dokumenter i {{year}}, {{count}}, like mange som i {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandlet flest dokumenter i {{year}}, {{count}}.",
+        "trendMostFewer": "De fleste komiteer behandlet færre enn for fire år siden; {{risers}} behandlet flere.",
+        "trendAllFewer": "Alle komiteer behandlet færre enn for fire år siden.",
+        "trendCount": "{{fell}} av {{total}} komiteer behandlet færre enn for fire år siden.",
+        "decisionsAll": "Salen fulgte komiteen i hvert vedtak; {{share}} ble avgjort ved votering.",
+        "decisionsNearly": "Salen fulgte komiteen i nesten hvert vedtak; {{share}} ble avgjort ved votering.",
+        "decisionsShare": "Salen fulgte komiteen i {{won}} av vedtakene; {{share}} ble avgjort ved votering."
+      },
+      "figure": {
+        "busiest": "Dokumenter {{committee}} behandlet i {{year}}, flest",
+        "reports": "Komitéinnstillinger salen vedtok i {{year}}",
+        "byVote": "Vedtak i {{year}} avgjort ved votering i stedet for akklamasjon",
+        "largestFall": "Nedgang i dokumentene i {{committee}} siden {{compareYear}}, den største",
+        "largestFallNone": "Største nedgang i en komités dokumenter siden {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Dataene har ingen vedtatte komitéinnstillinger for dette året.",
+        "noFall": "Ingen komité behandlet færre dokumenter enn fire år tidligere.",
+        "noCompare": "Dataene har ingen dokumenter for fire år tidligere."
+      },
+      "explainer": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}. De {{shown}} største av {{total}} komiteer.",
+      "explainerAll": "Dokumenter hver komité behandlet. Tykk søyle {{year}}, tynn søyle {{compareYear}}.",
+      "table": {
+        "caption": "Dokumenter hver komité behandlet i {{year}} og {{compareYear}}"
+      },
+      "drill": {
+        "title": "siste innstillinger og hvordan salen vedtok",
+        "what": "de siste innstillingene",
+        "link": "Åpne alle komitéinnstillinger på Riksdagens nettsted",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} nyeste innstillingene salen har vedtatt.",
+        "moreOne": "Den nyeste innstillingen salen har vedtatt.",
+        "none": "Salen har ikke vedtatt noen av komiteens innstillinger i dataene.",
+        "acclamationWon": "{{date}} · ved akklamasjon, komiteens forslag vant",
+        "acclamationLost": "{{date}} · ved akklamasjon, komiteens forslag vant ikke på hvert punkt",
+        "voteWon": "{{date}} · ved votering, komiteens forslag vant",
+        "voteLost": "{{date}} · ved votering, komiteens forslag vant ikke på hvert punkt"
+      },
+      "youGet": {
+        "summary": "Hvilken komité hadde mest å gjøre, og hvordan salen vedtok innstillingene.",
+        "figures": "Dokumenter, vedtatte innstillinger og andelen avgjort ved votering, med dato og kilde.",
+        "comparison": "De travleste komiteene sammenlignet med fire år tidligere.",
+        "drill": "De nyeste innstillingene bak en komité, og hvordan de ble vedtatt."
+      },
+      "names": {
+        "au": "Arbeidsmarkedskomiteen",
+        "bou": "Boligkomiteen",
+        "cu": "Komiteen for sivile saker",
+        "fiu": "Finanskomiteen",
+        "fou": "Forsvarskomiteen",
+        "juu": "Justiskomiteen",
+        "kru": "Kulturkomiteen",
+        "ku": "Konstitusjonskomiteen",
+        "lu": "Lovkomiteen",
+        "mju": "Miljø- og landbrukskomiteen",
+        "nu": "Næringskomiteen",
+        "sfu": "Trygdekomiteen",
+        "sku": "Skattekomiteen",
+        "sou": "Helse- og sosialkomiteen",
+        "tu": "Transportkomiteen",
+        "ubu": "Utdanningskomiteen",
+        "ufou": "Den felles utenriks- og forsvarskomiteen",
+        "uu": "Utenrikskomiteen"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hvor mye leverer hver komité, år for år?",
+      "lead": "Innstillinger per komité siden 2002.",
+      "explainer": "Dokumenter hver komité behandlet per år, {{first}} til {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Når har komiteene mest å gjøre?",
+      "lead": "Innstillinger per komité per kvartal.",
+      "explainer": "Innstillinger per komité i hvert kvartal av {{year}}, etter datoen hver innstilling ble opprettet. Telte innstillinger: {{total}}."
     },
     "coalitions": {
       "title": "Hvor ofte partier stemmer likt",

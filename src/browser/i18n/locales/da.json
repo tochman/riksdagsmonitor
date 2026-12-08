@@ -934,9 +934,90 @@
       "explainer": "Hvert partis registrerede stemmer i året: ja, nej, hverken for eller imod og fraværende. Større partier har flere stemmer. Registrerede stemmer: {{total}}."
     },
     "committees": {
-      "title": "Dokumenter pr. udvalg",
-      "finding": "{{period}}: {{committee}} behandlede flest dokumenter ({{count}})",
-      "explainer": "De dokumenter, hvert udvalg behandlede i året. Talte dokumenter: {{total}}."
+      "title": "Udvalg",
+      "lede": "Hvad hvert udvalg behandler, og hvordan salen beslutter om udvalgets betænkninger.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandler flest dokumenter; de fleste udvalg behandler færre end for fire år siden",
+      "findingMore": "{{committee}} behandler flest dokumenter; de fleste udvalg behandler flere end for fire år siden",
+      "findingPlain": "{{committee}} behandler flest dokumenter",
+      "summary": {
+        "busiestFewer": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, dog færre end i {{compareYear}}.",
+        "busiestMore": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, flere end i {{compareYear}}.",
+        "busiestSame": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, lige så mange som i {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}.",
+        "trendMostFewer": "De fleste udvalg behandlede færre end for fire år siden; {{risers}} behandlede flere.",
+        "trendAllFewer": "Alle udvalg behandlede færre end for fire år siden.",
+        "trendCount": "{{fell}} af {{total}} udvalg behandlede færre end for fire år siden.",
+        "decisionsAll": "Salen fulgte udvalget i hver beslutning; {{share}} blev afgjort ved afstemning.",
+        "decisionsNearly": "Salen fulgte udvalget i næsten hver beslutning; {{share}} blev afgjort ved afstemning.",
+        "decisionsShare": "Salen fulgte udvalget i {{won}} af beslutningerne; {{share}} blev afgjort ved afstemning."
+      },
+      "figure": {
+        "busiest": "Dokumenter, {{committee}} behandlede i {{year}}, flest",
+        "reports": "Udvalgsbetænkninger, salen besluttede om i {{year}}",
+        "byVote": "Beslutninger i {{year}} afgjort ved afstemning frem for akklamation",
+        "largestFall": "Fald i dokumenterne i {{committee}} siden {{compareYear}}, det største",
+        "largestFallNone": "Største fald i et udvalgs dokumenter siden {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Dataene har ingen besluttede udvalgsbetænkninger for dette år.",
+        "noFall": "Intet udvalg behandlede færre dokumenter end fire år tidligere.",
+        "noCompare": "Dataene har ingen dokumenter for fire år tidligere."
+      },
+      "explainer": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. De {{shown}} største af {{total}} udvalg.",
+      "explainerAll": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}.",
+      "table": {
+        "caption": "Dokumenter, hvert udvalg behandlede i {{year}} og {{compareYear}}"
+      },
+      "drill": {
+        "title": "seneste betænkninger og hvordan salen besluttede",
+        "what": "de seneste betænkninger",
+        "link": "Åbn alle udvalgsbetænkninger på Riksdagens websted",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} nyeste betænkninger, salen har besluttet om.",
+        "moreOne": "Den nyeste betænkning, salen har besluttet om.",
+        "none": "Salen har ikke besluttet om nogen af udvalgets betænkninger i dataene.",
+        "acclamationWon": "{{date}} · ved akklamation, udvalgets forslag vandt",
+        "acclamationLost": "{{date}} · ved akklamation, udvalgets forslag vandt ikke på hvert punkt",
+        "voteWon": "{{date}} · ved afstemning, udvalgets forslag vandt",
+        "voteLost": "{{date}} · ved afstemning, udvalgets forslag vandt ikke på hvert punkt"
+      },
+      "youGet": {
+        "summary": "Hvilket udvalg havde mest at lave, og hvordan salen besluttede om betænkningerne.",
+        "figures": "Dokumenter, besluttede betænkninger og andelen afgjort ved afstemning, med dato og kilde.",
+        "comparison": "De travleste udvalg sammenlignet med fire år tidligere.",
+        "drill": "De nyeste betænkninger bag et udvalg, og hvordan de blev besluttet."
+      },
+      "names": {
+        "au": "Arbejdsmarkedsudvalget",
+        "bou": "Boligudvalget",
+        "cu": "Udvalget for civile anliggender",
+        "fiu": "Finansudvalget",
+        "fou": "Forsvarsudvalget",
+        "juu": "Retsudvalget",
+        "kru": "Kulturudvalget",
+        "ku": "Forfatningsudvalget",
+        "lu": "Lovudvalget",
+        "mju": "Miljø- og landbrugsudvalget",
+        "nu": "Erhvervsudvalget",
+        "sfu": "Socialforsikringsudvalget",
+        "sku": "Skatteudvalget",
+        "sou": "Sundheds- og socialudvalget",
+        "tu": "Trafikudvalget",
+        "ubu": "Uddannelsesudvalget",
+        "ufou": "Det fælles udenrigs- og forsvarsudvalg",
+        "uu": "Udenrigsudvalget"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hvor meget leverer hvert udvalg, år for år?",
+      "lead": "Betænkninger pr. udvalg siden 2002.",
+      "explainer": "Dokumenter, hvert udvalg behandlede pr. år, {{first}} til {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Hvornår har udvalgene mest at lave?",
+      "lead": "Betænkninger pr. udvalg pr. kvartal.",
+      "explainer": "Betænkninger pr. udvalg i hvert kvartal af {{year}}, efter datoen hver betænkning blev oprettet. Talte betænkninger: {{total}}."
     },
     "coalitions": {
       "title": "Hvor ofte partier stemmer ens",

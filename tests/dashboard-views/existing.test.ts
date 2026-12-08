@@ -15,7 +15,6 @@ import { describe, expect, it } from 'vitest';
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { anomalyDetectionView } from '../../src/browser/dashboard-views/existing/anomaly-detection.js';
 import { coalitionsView } from '../../src/browser/dashboard-views/existing/coalitions.js';
-import { committeesView } from '../../src/browser/dashboard-views/existing/committees.js';
 import { electionCycleView } from '../../src/browser/dashboard-views/existing/election-cycle.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
@@ -108,32 +107,7 @@ describe('partiesView — votes cast per party', () => {
   });
 });
 
-describe('committeesView — documents per committee', () => {
-  const { build, periods, empty } = setUp(committeesView, 'annual-committee-docs.csv');
-
-  it('loads the yearly committee documents', () => {
-    expect(Object.values(committeesView.sources)[0]?.path).toBe('/cia-data/distribution_annual_committee_documents.csv');
-  });
-
-  it('offers the years in the data', () => {
-    expect(periods()).toEqual(['2024', '2025']);
-  });
-
-  it('finds the committee with the most documents', () => {
-    expect(build('2025').finding).toBe('dashboardViews.committees.finding committee=TU count=310 period=2025');
-  });
-
-  it('gives all documents and the committees as figures, and charts each committee', () => {
-    const result = build('2025');
-    expect(figures(result)).toEqual([['total', 740], ['committees', 3]]);
-    expect(result.chart.labels).toEqual(['TU', 'FiU', 'SoU']);
-    expect(result.chart.series[0]?.data).toEqual([310, 280, 150]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Committees view moved to its own tests (US-0106 U10): tests/dashboard-views/committees.test.ts.
 
 describe('coalitionsView — how often two parties vote alike', () => {
   const { build, periods, empty } = setUp(coalitionsView, 'coalition-alignment.csv');

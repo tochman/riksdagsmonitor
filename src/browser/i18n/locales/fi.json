@@ -934,9 +934,90 @@
       "explainer": "Kunkin puolueen kirjatut äänet vuoden aikana: jaa, ei, tyhjä ja poissa. Suuremmilla puolueilla on enemmän ääniä. Kirjatut äänet: {{total}}."
     },
     "committees": {
-      "title": "Asiakirjat valiokunnittain",
-      "finding": "{{period}}: {{committee}} käsitteli eniten asiakirjoja ({{count}})",
-      "explainer": "Asiakirjat, jotka kukin valiokunta käsitteli vuoden aikana. Lasketut asiakirjat: {{total}}."
+      "title": "Valiokunnat",
+      "lede": "Mitä kukin valiokunta käsittelee ja miten täysistunto päättää sen mietinnöistä.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} käsittelee eniten asiakirjoja; useimmat valiokunnat käsittelevät vähemmän kuin neljä vuotta sitten",
+      "findingMore": "{{committee}} käsittelee eniten asiakirjoja; useimmat valiokunnat käsittelevät enemmän kuin neljä vuotta sitten",
+      "findingPlain": "{{committee}} käsittelee eniten asiakirjoja",
+      "summary": {
+        "busiestFewer": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, mutta vähemmän kuin vuonna {{compareYear}}.",
+        "busiestMore": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, enemmän kuin vuonna {{compareYear}}.",
+        "busiestSame": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, saman verran kuin vuonna {{compareYear}}.",
+        "busiestOnly": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}.",
+        "trendMostFewer": "Useimmat valiokunnat käsittelivät vähemmän kuin neljä vuotta sitten; {{risers}} käsittelivät enemmän.",
+        "trendAllFewer": "Kaikki valiokunnat käsittelivät vähemmän kuin neljä vuotta sitten.",
+        "trendCount": "{{fell}}/{{total}} valiokuntaa käsitteli vähemmän kuin neljä vuotta sitten.",
+        "decisionsAll": "Täysistunto tuki valiokuntaa jokaisessa päätöksessä; {{share}} ratkaistiin äänestyksellä.",
+        "decisionsNearly": "Täysistunto tuki valiokuntaa lähes jokaisessa päätöksessä; {{share}} ratkaistiin äänestyksellä.",
+        "decisionsShare": "Täysistunto tuki valiokuntaa {{won}} päätöksistä; {{share}} ratkaistiin äänestyksellä."
+      },
+      "figure": {
+        "busiest": "Asiakirjat, jotka {{committee}} käsitteli vuonna {{year}}, eniten",
+        "reports": "Valiokuntien mietinnöt, joista täysistunto päätti vuonna {{year}}",
+        "byVote": "Päätökset vuonna {{year}}, jotka ratkaistiin äänestyksellä eikä yksimielisesti",
+        "largestFall": "Lasku: {{committee}}, asiakirjat vuodesta {{compareYear}}, suurin",
+        "largestFallNone": "Suurin lasku valiokunnan asiakirjoissa vuodesta {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Tiedoissa ei ole päätettyjä valiokuntien mietintöjä tälle vuodelle.",
+        "noFall": "Mikään valiokunta ei käsitellyt vähemmän asiakirjoja kuin neljä vuotta aiemmin.",
+        "noCompare": "Tiedoissa ei ole asiakirjoja neljän vuoden takaa."
+      },
+      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. {{shown}} suurinta {{total}} valiokunnasta.",
+      "explainerAll": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}.",
+      "table": {
+        "caption": "Kunkin valiokunnan käsittelemät asiakirjat vuosina {{year}} ja {{compareYear}}"
+      },
+      "drill": {
+        "title": "uusimmat mietinnöt ja miten täysistunto päätti",
+        "what": "uusimmat mietinnöt",
+        "link": "Avaa kaikki valiokuntien mietinnöt valtiopäivien sivustolla",
+        "item": "{{title}} ({{report}})",
+        "more": "{{count}} uusinta mietintöä, joista täysistunto on päättänyt.",
+        "moreOne": "Uusin mietintö, josta täysistunto on päättänyt.",
+        "none": "Täysistunto ei ole päättänyt yhdestäkään tämän valiokunnan mietinnöstä tiedoissa.",
+        "acclamationWon": "{{date}} · yksimielisesti, valiokunnan ehdotus voitti",
+        "acclamationLost": "{{date}} · yksimielisesti, valiokunnan ehdotus ei voittanut joka kohdassa",
+        "voteWon": "{{date}} · äänestyksellä, valiokunnan ehdotus voitti",
+        "voteLost": "{{date}} · äänestyksellä, valiokunnan ehdotus ei voittanut joka kohdassa"
+      },
+      "youGet": {
+        "summary": "Mikä valiokunta oli kiireisin ja miten täysistunto päätti mietinnöistä.",
+        "figures": "Asiakirjat, päätetyt mietinnöt ja äänestyksellä ratkaistujen osuus, päivämäärän ja lähteen kanssa.",
+        "comparison": "Kiireisimmät valiokunnat verrattuna neljän vuoden takaiseen.",
+        "drill": "Valiokunnan uusimmat mietinnöt ja miten niistä päätettiin."
+      },
+      "names": {
+        "au": "Työmarkkinavaliokunta",
+        "bou": "Asuntovaliokunta",
+        "cu": "Siviiliasiainvaliokunta",
+        "fiu": "Valtiovarainvaliokunta",
+        "fou": "Puolustusvaliokunta",
+        "juu": "Oikeusvaliokunta",
+        "kru": "Kulttuurivaliokunta",
+        "ku": "Perustuslakivaliokunta",
+        "lu": "Lakivaliokunta",
+        "mju": "Ympäristö- ja maatalousvaliokunta",
+        "nu": "Elinkeinovaliokunta",
+        "sfu": "Sosiaalivakuutusvaliokunta",
+        "sku": "Verovaliokunta",
+        "sou": "Sosiaali- ja terveysvaliokunta",
+        "tu": "Liikennevaliokunta",
+        "ubu": "Opetusvaliokunta",
+        "ufou": "Yhdistetty ulko- ja puolustusvaliokunta",
+        "uu": "Ulkoasiainvaliokunta"
+      }
+    },
+    "committeesYearly": {
+      "title": "Kuinka paljon kukin valiokunta tuottaa vuosittain?",
+      "lead": "Mietinnöt valiokunnittain vuodesta 2002.",
+      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat vuosittain, {{first}}–{{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Milloin valiokunnilla on kiireisintä?",
+      "lead": "Mietinnöt valiokunnittain neljännesvuosittain.",
+      "explainer": "Mietinnöt valiokunnittain vuoden {{year}} kullakin neljänneksellä, mietinnön luontipäivän mukaan. Lasketut mietinnöt: {{total}}."
     },
     "coalitions": {
       "title": "Kuinka usein puolueet äänestävät samoin",

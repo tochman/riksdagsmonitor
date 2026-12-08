@@ -934,9 +934,90 @@
       "explainer": "Varje partis registrerade röster under året: ja, nej, avstår och frånvarande. Större partier har fler röster. Registrerade röster: {{total}}."
     },
     "committees": {
-      "title": "Dokument per utskott",
-      "finding": "{{period}}: {{committee}} behandlade flest dokument ({{count}})",
-      "explainer": "Dokumenten som varje utskott behandlade under året. Räknade dokument: {{total}}."
+      "title": "Utskott",
+      "lede": "Vad varje utskott behandlar och hur kammaren beslutar om utskottens betänkanden.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandlar flest dokument; de flesta utskott behandlar färre än för fyra år sedan",
+      "findingMore": "{{committee}} behandlar flest dokument; de flesta utskott behandlar fler än för fyra år sedan",
+      "findingPlain": "{{committee}} behandlar flest dokument",
+      "summary": {
+        "busiestFewer": "{{committee}} behandlade flest dokument {{year}}, {{count}}, men färre än {{compareYear}}.",
+        "busiestMore": "{{committee}} behandlade flest dokument {{year}}, {{count}}, fler än {{compareYear}}.",
+        "busiestSame": "{{committee}} behandlade flest dokument {{year}}, {{count}}, lika många som {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandlade flest dokument {{year}}, {{count}}.",
+        "trendMostFewer": "De flesta utskott behandlade färre än för fyra år sedan; {{risers}} behandlade fler.",
+        "trendAllFewer": "Alla utskott behandlade färre än för fyra år sedan.",
+        "trendCount": "{{fell}} av {{total}} utskott behandlade färre än för fyra år sedan.",
+        "decisionsAll": "Kammaren följde utskottet i varje beslut; {{share}} avgjordes genom votering.",
+        "decisionsNearly": "Kammaren följde utskottet i nästan varje beslut; {{share}} avgjordes genom votering.",
+        "decisionsShare": "Kammaren följde utskottet i {{won}} av besluten; {{share}} avgjordes genom votering."
+      },
+      "figure": {
+        "busiest": "Dokument som {{committee}} behandlade {{year}}, flest",
+        "reports": "Utskottsbetänkanden som kammaren beslutade om {{year}}",
+        "byVote": "Beslut {{year}} som avgjordes genom votering i stället för acklamation",
+        "largestFall": "Minskning av dokumenten i {{committee}} sedan {{compareYear}}, den största",
+        "largestFallNone": "Största minskningen av ett utskotts dokument sedan {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Uppgifterna har inga beslutade utskottsbetänkanden för det här året.",
+        "noFall": "Inget utskott behandlade färre dokument än fyra år tidigare.",
+        "noCompare": "Uppgifterna har inga dokument för fyra år tidigare."
+      },
+      "explainer": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}. De {{shown}} största av {{total}} utskott.",
+      "explainerAll": "Dokument som varje utskott behandlade. Tjock stapel {{year}}, tunn stapel {{compareYear}}.",
+      "table": {
+        "caption": "Dokument som varje utskott behandlade {{year}} och {{compareYear}}"
+      },
+      "drill": {
+        "title": "senaste betänkanden och hur kammaren beslutade",
+        "what": "de senaste betänkandena",
+        "link": "Öppna alla utskottsbetänkanden på riksdagens webbplats",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} senaste betänkandena som kammaren har beslutat om.",
+        "moreOne": "Det senaste betänkandet som kammaren har beslutat om.",
+        "none": "Kammaren har inte beslutat om något av utskottets betänkanden i uppgifterna.",
+        "acclamationWon": "{{date}} · med acklamation, utskottets förslag vann",
+        "acclamationLost": "{{date}} · med acklamation, utskottets förslag vann inte i varje punkt",
+        "voteWon": "{{date}} · genom votering, utskottets förslag vann",
+        "voteLost": "{{date}} · genom votering, utskottets förslag vann inte i varje punkt"
+      },
+      "youGet": {
+        "summary": "Vilket utskott som hade mest att göra och hur kammaren beslutade om betänkandena.",
+        "figures": "Dokument, beslutade betänkanden och andelen voteringar, med datum och källa.",
+        "comparison": "De mest arbetande utskotten jämfört med fyra år tidigare.",
+        "drill": "De senaste betänkandena bakom ett utskott och hur de beslutades."
+      },
+      "names": {
+        "au": "Arbetsmarknadsutskottet",
+        "bou": "Bostadsutskottet",
+        "cu": "Civilutskottet",
+        "fiu": "Finansutskottet",
+        "fou": "Försvarsutskottet",
+        "juu": "Justitieutskottet",
+        "kru": "Kulturutskottet",
+        "ku": "Konstitutionsutskottet",
+        "lu": "Lagutskottet",
+        "mju": "Miljö- och jordbruksutskottet",
+        "nu": "Näringsutskottet",
+        "sfu": "Socialförsäkringsutskottet",
+        "sku": "Skatteutskottet",
+        "sou": "Socialutskottet",
+        "tu": "Trafikutskottet",
+        "ubu": "Utbildningsutskottet",
+        "ufou": "Sammansatta utrikes- och försvarsutskottet",
+        "uu": "Utrikesutskottet"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hur mycket levererar varje utskott, år för år?",
+      "lead": "Betänkanden per utskott sedan 2002.",
+      "explainer": "Dokument som varje utskott behandlade per år, {{first}} till {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "När har utskotten mest att göra?",
+      "lead": "Betänkanden per utskott per kvartal.",
+      "explainer": "Betänkanden per utskott i varje kvartal {{year}}, efter datumet då betänkandet skapades. Räknade betänkanden: {{total}}."
     },
     "coalitions": {
       "title": "Hur ofta partier röstar lika",

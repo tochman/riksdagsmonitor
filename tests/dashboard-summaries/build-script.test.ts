@@ -20,6 +20,7 @@ import {
   SUMMARY_OUTPUTS,
   main,
 } from '../../scripts/build-dashboard-summaries.js';
+import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
 
@@ -126,7 +127,8 @@ describe('build-dashboard-summaries', () => {
   it('logs to the console when no log is given', () => {
     const info = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     expect(main({ ciaDir, outDir })).toBe(0);
-    expect(info).toHaveBeenCalledTimes(5);
+    // One line per prepared file, the Committees module's four (U10) included.
+    expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length);
     info.mockRestore();
   });
 
