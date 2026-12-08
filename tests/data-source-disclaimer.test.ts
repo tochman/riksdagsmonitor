@@ -36,20 +36,6 @@ describe('Data Source Disclaimer', () => {
       expect(disclaimer).not.toBeNull();
       expect(disclaimer!.textContent).toContain('Live data');
     });
-
-    it('should create a disclaimer element for synthetic data', () => {
-      showDataSourceDisclaimer(container, 'synthetic');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer).not.toBeNull();
-      expect(disclaimer!.textContent).toContain('Synthetic fallback data');
-    });
-
-    it('should create a disclaimer element for mock data', () => {
-      showDataSourceDisclaimer(container, 'mock');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer).not.toBeNull();
-      expect(disclaimer!.textContent).toContain('Mock demonstration data');
-    });
   });
 
   // ============================================================================
@@ -61,18 +47,6 @@ describe('Data Source Disclaimer', () => {
       showDataSourceDisclaimer(container, 'live');
       const disclaimer = container.querySelector('.data-source-disclaimer');
       expect(disclaimer!.classList.contains('data-source-live')).toBe(true);
-    });
-
-    it('should have data-source-synthetic class for synthetic data', () => {
-      showDataSourceDisclaimer(container, 'synthetic');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer!.classList.contains('data-source-synthetic')).toBe(true);
-    });
-
-    it('should have data-source-mock class for mock data', () => {
-      showDataSourceDisclaimer(container, 'mock');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer!.classList.contains('data-source-mock')).toBe(true);
     });
   });
 
@@ -124,20 +98,11 @@ describe('Data Source Disclaimer', () => {
   describe('Deduplication', () => {
     it('should replace existing disclaimer when called again', () => {
       showDataSourceDisclaimer(container, 'live');
-      showDataSourceDisclaimer(container, 'synthetic');
+      showDataSourceDisclaimer(container, 'live');
 
       const disclaimers = container.querySelectorAll('.data-source-disclaimer');
       expect(disclaimers.length).toBe(1);
-      expect(disclaimers[0].textContent).toContain('Synthetic');
-    });
-
-    it('should update CSS class when source type changes', () => {
-      showDataSourceDisclaimer(container, 'live');
-      showDataSourceDisclaimer(container, 'mock');
-
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer!.classList.contains('data-source-mock')).toBe(true);
-      expect(disclaimer!.classList.contains('data-source-live')).toBe(false);
+      expect(disclaimers[0].textContent).toContain('Live data');
     });
   });
 
@@ -151,18 +116,6 @@ describe('Data Source Disclaimer', () => {
       const disclaimer = container.querySelector('.data-source-disclaimer');
       expect(disclaimer!.textContent).toContain('✅');
     });
-
-    it('should show ⚠️ icon for synthetic data', () => {
-      showDataSourceDisclaimer(container, 'synthetic');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer!.textContent).toContain('⚠️');
-    });
-
-    it('should show 🔧 icon for mock data', () => {
-      showDataSourceDisclaimer(container, 'mock');
-      const disclaimer = container.querySelector('.data-source-disclaimer');
-      expect(disclaimer!.textContent).toContain('🔧');
-    });
   });
 
   // ============================================================================
@@ -171,7 +124,7 @@ describe('Data Source Disclaimer', () => {
 
   describe('Type Safety', () => {
     it('should accept all valid DataSourceType values', () => {
-      const types: DataSourceType[] = ['live', 'synthetic', 'mock'];
+      const types: DataSourceType[] = ['live'];
       types.forEach(type => {
         showDataSourceDisclaimer(container, type);
         const disclaimer = container.querySelector('.data-source-disclaimer');

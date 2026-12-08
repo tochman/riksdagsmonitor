@@ -10,6 +10,193 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
+// The module draws its Chart.js charts through the chart factory; the stub
+// captures each call so the tests can read what would be drawn.
+const createChart = vi.hoisted(() => vi.fn());
+vi.mock('../src/browser/shared/chart-factory.js', () => ({
+  createChart,
+  addChartKeyboardNav: vi.fn(),
+}));
+
+const MODULE_PATH = '../src/browser/dashboards/risk-dashboard.js';
+
+/** The export's real header (`view_politician_risk_summary_sample.csv`). */
+const RISK_HEADER = 'person_id,first_name,last_name,party,status,total_violations,latest_violation_date,absenteeism_violations,effectiveness_violations,discipline_violations,productivity_violations,collaboration_violations,annual_absence_rate,annual_rebel_rate,annual_vote_count,documents_last_year,risk_score,risk_level,risk_assessment';
+
+const RISK_CSV = [
+  RISK_HEADER,
+  'P1,Member,A,S,Serving,6,2026-08-29 00:00:00,3,1,1,0,1,20.08,0.00,971,0,7.50,MEDIUM,Moderate risk',
+  'P2,Member,B,M,Serving,9,2026-08-29 00:00:00,5,1,2,1,0,12.77,0.21,971,0,9.20,HIGH,High risk',
+].join('\n');
+
+/** Rows as the module's CSV parser returns them. */
+function riskRows(csv) {
+  const [header, ...lines] = csv.split('\n');
+  const keys = header.split(',');
+  return lines.map((line) => Object.fromEntries(line.split(',').map((v, i) => [keys[i], v])));
+}
+
+/**
+ * A stand-in for the D3 global: every property and call returns itself, so
+ * the heat map's chained D3 calls run without drawing anything.
+ */
+function chainableD3() {
+  const proxy = new Proxy(function d3Stub() { return proxy; }, {
+    get(_target, prop) {
+      if (prop === Symbol.toPrimitive) return () => 0;
+      if (prop === 'then') return undefined;
+      if (prop === 'node') return () => null;
+      if (prop === 'empty') return () => true;
+      return proxy;
+    },
+    apply() { return proxy; },
+  });
+  return proxy;
+}
+
+/** The risk page's section, with every card the module looks up. */
+function riskPage() {
+  document.body.innerHTML = `
+    <section id="risk-dashboard" class="dashboard-container">
+      <h2>Risk</h2>
+      <div class="alert-banner" id="earlyWarnings" role="alert"></div>
+      <div class="dashboard-grid">
+        <div class="chart-card full-width"><h3>Heat map</h3>
+          <select id="riskRuleFilter"><option value="">All Rules</option></select>
+          <div id="riskHeatMap"></div><div id="heatMapLegend"></div></div>
+        <div class="chart-card"><h3>Distribution</h3><canvas id="riskDistributionChart"></canvas></div>
+        <div class="chart-card"><h3>Anomaly</h3><canvas id="anomalyDetectionChart"></canvas></div>
+        <div class="chart-card"><h3>Resilience</h3><canvas id="crisisResilienceChart"></canvas></div>
+        <div class="chart-card"><h3>Evolution</h3><canvas id="riskEvolutionChart"></canvas></div>
+        <div class="chart-card"><h3>Ethics</h3><ol id="ethicsConcernsList"></ol></div>
+        <div class="chart-card"><h3>Electoral</h3><ol id="electoralRiskList"></ol></div>
+      </div>
+    </section>`;
+}
+
+describe('Risk dashboard draws only real data (US2.1)', () => {
+  let originalFetch;
+  let originalD3;
+
+  /** A fresh copy of the module, built against the D3 stand-in. */
+  async function loadModule() {
+    vi.resetModules();
+    return import(MODULE_PATH);
+  }
+
+  /** The ids of the canvases the chart factory was asked to draw on. */
+  function drawnCanvasIds() {
+    return createChart.mock.calls.map(([canvas]) => canvas.id);
+  }
+
+  beforeEach(() => {
+    originalFetch = global.fetch;
+    originalD3 = globalThis.d3;
+    globalThis.d3 = chainableD3();
+    createChart.mockClear();
+    riskPage();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    globalThis.d3 = originalD3;
+    document.body.innerHTML = '';
+  });
+
+  it('the heat map has only the 5 categories the export has, each cell the real violation count', async () => {
+    const { buildRiskCells } = await loadModule();
+
+    const cells = buildRiskCells(riskRows(RISK_CSV));
+
+    expect(new Set(cells.map((c) => c.ruleName))).toEqual(
+      new Set(['Absenteeism', 'Effectiveness', 'Discipline', 'Productivity', 'Collaboration']),
+    );
+    expect(cells).toHaveLength(10);
+    const memberB = Object.fromEntries(cells.filter((c) => c.politicianId === 'P2').map((c) => [c.ruleName, c.score]));
+    expect(memberB).toEqual({ Absenteeism: 5, Effectiveness: 1, Discipline: 2, Productivity: 1, Collaboration: 0 });
+  });
+
+  it('the same input always draws the same cells', async () => {
+    const { buildRiskCells } = await loadModule();
+    const random = vi.spyOn(Math, 'random');
+
+    const first = buildRiskCells(riskRows(RISK_CSV));
+    const second = buildRiskCells(riskRows(RISK_CSV));
+
+    expect(second).toEqual(first);
+    expect(random).not.toHaveBeenCalled();
+    random.mockRestore();
+  });
+
+  it('the anomaly, crisis resilience, risk evolution and ethics parts are not drawn, and their cards are hidden', async () => {
+    global.fetch = vi.fn(async () => new Response(RISK_CSV, { status: 200 }));
+    const { init } = await loadModule();
+
+    await init();
+
+    expect(drawnCanvasIds()).toEqual(['riskDistributionChart']);
+    ['anomalyDetectionChart', 'crisisResilienceChart', 'riskEvolutionChart', 'ethicsConcernsList'].forEach((id) => {
+      const el = document.getElementById(id);
+      expect(el.closest('.chart-card').hidden, id).toBe(true);
+    });
+    expect(document.getElementById('ethicsConcernsList').children).toHaveLength(0);
+    expect(document.getElementById('electoralRiskList').closest('.chart-card').hidden).toBe(false);
+  });
+
+  it('the electoral list ranks members by their real risk score, with no variation', async () => {
+    global.fetch = vi.fn(async () => new Response(RISK_CSV, { status: 200 }));
+    const { init } = await loadModule();
+
+    await init();
+
+    const items = [...document.querySelectorAll('#electoralRiskList li')].map((li) => li.textContent);
+    expect(items).toEqual(['Member B (M) - Electoral Risk: 92%', 'Member A (S) - Electoral Risk: 75%']);
+  });
+
+  it('the top 10 list builds its items with DOM methods, so a name with < shows as text', async () => {
+    const csv = RISK_CSV.replace('P1,Member,A', 'P1,Member,<b>A</b>');
+    global.fetch = vi.fn(async () => new Response(csv, { status: 200 }));
+    const { init } = await loadModule();
+
+    await init();
+
+    const items = document.querySelectorAll('#electoralRiskList li');
+    expect(items[1].textContent).toContain('Member <b>A</b>');
+    expect(items[1].querySelector('b')).toBeNull();
+  });
+
+  it('a failed risk file shows the failed state on the heat map, the distribution and the list', async () => {
+    global.fetch = vi.fn(async () => new Response('', { status: 404 }));
+    const { init } = await loadModule();
+
+    await init();
+
+    ['riskHeatMap', 'riskDistributionChart', 'electoralRiskList'].forEach((id) => {
+      const target = document.getElementById(id);
+      expect(target.hidden, id).toBe(true);
+      const failure = target.nextElementSibling;
+      expect(failure?.getAttribute('data-testid'), id).toBe('chart-failure');
+      expect(failure.querySelector('[role="alert"]'), id).not.toBeNull();
+      expect(failure.querySelector('[data-testid="chart-failure-retry"]'), id).not.toBeNull();
+    });
+    expect(createChart).not.toHaveBeenCalled();
+  });
+
+  it('Try again loads the file again and draws the dashboard', async () => {
+    global.fetch = vi.fn(async () => new Response('', { status: 404 }));
+    const { init } = await loadModule();
+    await init();
+
+    global.fetch = vi.fn(async () => new Response(RISK_CSV, { status: 200 }));
+    document.querySelector('[data-testid="chart-failure-retry"]').click();
+    await vi.waitFor(() => expect(drawnCanvasIds()).toEqual(['riskDistributionChart']));
+
+    expect(document.querySelectorAll('[data-testid="chart-failure"]')).toHaveLength(0);
+    expect(document.getElementById('riskHeatMap').hidden).toBe(false);
+    expect(document.querySelectorAll('#electoralRiskList li')).toHaveLength(2);
+  });
+});
+
 describe('Risk Dashboard', () => {
   let container;
 

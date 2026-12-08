@@ -1,0 +1,22 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-honest-data",
+  "version": 1,
+  "writes": [
+    { "path": "cypress/e2e/all-dashboards.cy.js" },
+    { "path": "cypress/e2e/dashboards-per-chart/_helpers.js" },
+    { "path": "dashboards/risk.html" },
+    { "path": "src/browser/dashboards/anomaly-detection.ts" },
+    { "path": "src/browser/dashboards/coalition-dashboard.ts" },
+    { "path": "src/browser/dashboards/party-dashboard.ts" },
+    { "path": "src/browser/dashboards/risk-dashboard.ts" },
+    { "path": "src/browser/shared/dom-utils.ts" },
+    { "path": "src/browser/shared/fallback-ui.ts" },
+    { "path": "tests/coalition-dashboard.test.js" },
+    { "path": "tests/data-source-disclaimer.test.ts" },
+    { "path": "tests/party-dashboard.test.js" },
+    { "path": "tests/risk-dashboard.test.js" },
+    { "path": "tests/anomaly-detection.test.ts" },
+    { "path": "tests/dashboards/no-invented-values.test.ts" }
+  ]
+}

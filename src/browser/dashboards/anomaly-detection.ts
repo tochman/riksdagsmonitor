@@ -20,6 +20,13 @@
  *
  * - `view_riksdagen_seasonal_anomaly_detection_sample.csv`
  *
+ * ## Invented values removed (US-0106 U3, US2.1, FR2.1)
+ *
+ * When every source failed, the module used to make up eight years of
+ * quarterly z-scores and label them "synthetic". It now returns no rows,
+ * reports the failure, and shows the failed state with a Try again in place of
+ * the charts. U16 (Anomaly detection) redesigns this page.
+ *
  * @author Hack23 AB - Political Intelligence Team
  * @license Apache-2.0
  * @version 2.0.0
@@ -39,9 +46,11 @@ import {
   safeSetItem,
   detectLanguage,
   showDataSourceDisclaimer,
+  renderChartFailure,
+  clearChartFailure,
 } from '../shared/index.js';
 
-import type { CSVRow, DataSourceType, ChartLike } from '../shared/index.js';
+import type { CSVRow, ChartLike } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
 import { mountWithCharts } from '../dashboard-framework/mount.js';
 import { anomalyDetectionView } from '../dashboard-views/existing/anomaly-detection.js';
@@ -277,78 +286,19 @@ function getTranslations(): AnomalyTranslationsFull {
   return t as AnomalyTranslationsFull;
 }
 
-/**
- * Generate synthetic fallback data when all CSV sources are unavailable.
- * Ensures charts render with representative sample data rather than showing
- * an error state, consistent with how other dashboards handle data failures.
- */
-function generateFallbackData(): CSVRow[] {
-  const data: CSVRow[] = [];
-  const quarterLabels = ['Q1_JAN_MAR', 'Q2_APR_JUN', 'Q3_JUL_SEP', 'Q4_OCT_DEC'];
-  const periods = ['Winter Session', 'Spring Session', 'Summer Recess/Election', 'Autumn Session'];
-
-  for (let year = 2018; year <= 2025; year++) {
-    for (let quarter = 1; quarter <= 4; quarter++) {
-      const ballotZRaw = (((year * 31 + quarter * 17) % 300) / 100) - 1.5;
-      const docZRaw = (((year * 19 + quarter * 23) % 300) / 100) - 1.5;
-      const ballotZ = ballotZRaw.toFixed(4);
-      const docZ = docZRaw.toFixed(4);
-      const absBallotZ = Math.abs(ballotZRaw);
-      const absDocZ = Math.abs(docZRaw);
-      const maxZ = Math.max(absBallotZ, absDocZ);
-      let severity = 'LOW';
-      let anomalyType = 'NO_ANOMALY';
-      let direction = 'WITHIN_NORMAL_RANGE';
-      const dominantZ = absBallotZ >= absDocZ ? ballotZRaw : docZRaw;
-
-      if (maxZ >= 3.0) { severity = 'CRITICAL'; anomalyType = absBallotZ >= absDocZ ? 'BALLOT_ANOMALY' : 'DOCUMENT_ANOMALY'; direction = dominantZ > 0 ? 'UNUSUALLY_HIGH' : 'UNUSUALLY_LOW'; }
-      else if (maxZ >= 2.0) { severity = 'HIGH'; anomalyType = absBallotZ >= absDocZ ? 'BALLOT_ANOMALY' : 'DOCUMENT_ANOMALY'; direction = dominantZ > 0 ? 'UNUSUALLY_HIGH' : 'UNUSUALLY_LOW'; }
-      else if (maxZ >= 1.0) { severity = 'MODERATE'; }
-
-      data.push({
-        year: String(year),
-        quarter: String(quarter),
-        is_election_year: (year === 2022) ? 't' : 'f',
-        total_ballots: String(100 + ((year * 13 + quarter * 7) % 200)),
-        active_politicians: '349',
-        attendance_rate: '100.00',
-        documents_produced: String(200 + ((year * 29 + quarter * 11) % 500)),
-        q_baseline_ballots: '150.00',
-        q_stddev_ballots: '40.00',
-        ballot_z_score: ballotZ,
-        q_baseline_docs: '300.00',
-        q_stddev_docs: '100.00',
-        doc_z_score: docZ,
-        q_baseline_attendance: '100.00',
-        q_stddev_attendance: '0',
-        attendance_z_score: '0',
-        activity_classification: maxZ >= 2 ? 'ANOMALY_DETECTED' : 'NORMAL_ACTIVITY',
-        quarter_label: quarterLabels[quarter - 1],
-        parliamentary_period: periods[quarter - 1],
-        anomaly_type: anomalyType,
-        anomaly_direction: direction,
-        max_z_score: maxZ.toFixed(4),
-        anomaly_severity: severity,
-      });
-    }
-  }
-
-  data.sort((a, b) => {
-    const yearDiff = parseInt(b.year as string, 10) - parseInt(a.year as string, 10);
-    if (yearDiff !== 0) return yearDiff;
-    return parseInt(b.quarter as string, 10) - parseInt(a.quarter as string, 10);
-  });
-
-  return data;
-}
-
 // ============================================================================
 // DATA MANAGER
 // ============================================================================
 
-class AnomalyDetectionDataManager {
+/**
+ * Loads the seasonal anomaly file (local first, then upstream). When every
+ * source fails it returns no rows and sets `loadFailed`; it never makes up
+ * rows in their place (US-0106 U3, US2.1). Exported for its unit tests.
+ */
+export class AnomalyDetectionDataManager {
   data: CSVRow[] | null = null;
-  dataSourceType: DataSourceType = 'live';
+  /** True when every source failed or the file held no rows. */
+  loadFailed = false;
 
   getTranslations(): AnomalyTranslationsFull {
     return getTranslations();
@@ -383,20 +333,28 @@ class AnomalyDetectionDataManager {
     }
 
     if (!response) {
-      logger.warn('All data sources failed, using synthetic fallback data');
-      const fallback = generateFallbackData();
-      this.data = fallback;
-      this.dataSourceType = 'synthetic';
-      return fallback;
+      logger.warn('All anomaly data sources failed');
+      return this.markFailed();
     }
 
     const csvText = await response.text();
     const parsedData = this.parseCSV(csvText);
+    if (parsedData.length === 0) {
+      logger.warn('The anomaly data file held no rows');
+      return this.markFailed();
+    }
     this.setCachedData(parsedData);
     this.data = parsedData;
 
     logger.debug(`Loaded ${parsedData.length} anomaly records`);
     return parsedData;
+  }
+
+  /** Record a failed load: no rows, and `loadFailed` set. */
+  private markFailed(): CSVRow[] {
+    this.data = [];
+    this.loadFailed = true;
+    return [];
   }
 
   parseCSV(csvText: string): CSVRow[] {
@@ -1166,6 +1124,26 @@ function showDashboardError(message: string): void {
   dashboard.insertBefore(errorDiv, dashboard.firstChild);
 }
 
+/**
+ * Every source failed: the charts are hidden and the failed state takes their
+ * place, with a Try again that loads the file again (US-0106 U3, US2.1).
+ */
+function showLoadFailure(dashboard: HTMLElement | null): void {
+  document.querySelectorAll('#anomaly-detection-dashboard .loading-indicator')
+    .forEach((indicator) => indicator.remove());
+  if (!dashboard) return;
+  const charts = dashboard.querySelector<HTMLElement>('.dashboard-grid') ?? dashboard;
+  renderChartFailure(
+    charts,
+    uiText('dashboardFramework.loadError'),
+    () => {
+      clearChartFailure(charts);
+      drawCharts().catch((err) => logger.error('Retry failed during anomaly dashboard re-initialization:', err));
+    },
+    uiText('dashboardFramework.retry'),
+  );
+}
+
 // ============================================================================
 // PUBLIC API
 // ============================================================================
@@ -1196,8 +1174,12 @@ async function drawCharts(): Promise<void> {
     await dataManager.fetchData();
 
     const dashboard = document.getElementById('anomaly-detection-dashboard');
+    if (dataManager.loadFailed) {
+      showLoadFailure(dashboard);
+      return;
+    }
     if (dashboard) {
-      showDataSourceDisclaimer(dashboard, dataManager.dataSourceType);
+      showDataSourceDisclaimer(dashboard, 'live');
     }
 
     const criticalAnomaly = dataManager.checkForCriticalAnomalies();

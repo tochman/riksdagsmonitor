@@ -6,7 +6,49 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { generateMockAnomalyData, generateMockAnnualVotesData } from '../src/browser/dashboards/coalition-dashboard.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const MODULE_PATH = '../src/browser/dashboards/coalition-dashboard.js';
+
+/** The ids of the charts the dashboard draws, each with its own data file. */
+const CHART_IDS = ['coalitionNetwork', 'alignmentHeatMap', 'votingAnomalyChart', 'behavioralPatternsChart', 'decisionTrendsChart'];
+
+const BEHAVIORAL_CSV = [
+  'party,behavioral_assessment,politician_count,avg_absence_rate',
+  'S,STANDARD_BEHAVIOR,80,5.32',
+  'S,ELEVATED_RISK,20,14.50',
+  'M,STANDARD_BEHAVIOR,50,6.10',
+].join('\n');
+
+const BEHAVIORAL_HEADER_ONLY = 'party,behavioral_assessment,politician_count,avg_absence_rate\n';
+
+/**
+ * A fetch stub answering each URL that contains a key of `files` with that
+ * CSV text, and every other URL with a 404.
+ */
+function fetchServing(files) {
+  return vi.fn(async (url) => {
+    const key = Object.keys(files).find((k) => String(url).includes(k));
+    if (key === undefined) return new Response('', { status: 404 });
+    return new Response(files[key], { status: 200 });
+  });
+}
+
+/** The page's coalition section with every chart the module draws. */
+function coalitionPage() {
+  document.body.innerHTML = `
+    <section id="coalition-dashboard" class="dashboard-container">
+      <h2>Coalition &amp; Voting Patterns</h2>
+      <div class="dashboard-grid">
+        <div class="chart-card wide"><h3>Network</h3><div id="coalitionNetwork"></div><table id="coalitionNetworkTable"></table></div>
+        <div class="chart-card"><h3>Anomalies</h3><canvas id="votingAnomalyChart"></canvas></div>
+        <div class="chart-card"><h3>Consistency</h3><canvas id="behavioralPatternsChart"></canvas></div>
+        <div class="chart-card wide"><h3>Trends</h3><canvas id="decisionTrendsChart"></canvas></div>
+        <div class="chart-card"><h3>Alignment</h3><div id="alignmentHeatMap"></div></div>
+      </div>
+    </section>`;
+}
 
 describe('Coalition Dashboard', () => {
   let container;
@@ -284,41 +326,6 @@ describe('Coalition Dashboard', () => {
       expect(hasData).toBe(false);
     });
 
-    it('should provide fallback coalition data when CSV is empty', () => {
-      // Simulates generateMockCoalitionData behavior
-      const data = {};
-      const parties = ['S', 'M', 'SD', 'V', 'MP', 'C', 'L', 'KD'];
-      const rightBloc = ['M', 'KD', 'L', 'SD'];
-      const leftBloc = ['S', 'V', 'MP'];
-      parties.forEach(p1 => {
-        data[p1] = {};
-        parties.forEach(p2 => {
-          if (p1 !== p2) {
-            const sameBloc = (rightBloc.includes(p1) && rightBloc.includes(p2)) ||
-                            (leftBloc.includes(p1) && leftBloc.includes(p2));
-            data[p1][p2] = sameBloc ? 0.70 : 0.35;
-          }
-        });
-      });
-      expect(data.S.V).toBe(0.70);
-      expect(data.M.KD).toBe(0.70);
-      expect(data.S.M).toBe(0.35);
-    });
-
-    it('should handle fetch failures with mock fallback', async () => {
-      const fetchMock = vi.fn().mockRejectedValue(new Error('Network error'));
-      global.fetch = fetchMock;
-      
-      // Should not throw, should fall back to mock data
-      try {
-        const _response = await fetch('cia-data/nonexistent.csv');
-      } catch (error) {
-        expect(error.message).toBe('Network error');
-      }
-      
-      // Fetch will be restored in afterEach
-    });
-
     it('should skip aggregate rows with party "-"', () => {
       const rows = [
         { party: '-', behavioral_assessment: 'ELEVATED_RISK', politician_count: '19' },
@@ -448,37 +455,117 @@ describe('Coalition Dashboard', () => {
     });
   });
 
-  describe('Mock Data Quality', () => {
-    it('should generate deterministic non-empty mock anomaly data for all parties', () => {
-      const anomalies = generateMockAnomalyData();
-      // Must always produce exactly 8 entries (one per party)
-      expect(anomalies.length).toBe(8);
-      expect(anomalies[0]).toHaveProperty('party');
-      expect(anomalies[0]).toHaveProperty('deviation');
-      expect(anomalies[0]).toHaveProperty('severity');
-      // Verify deterministic: running again yields same result
-      const anomalies2 = generateMockAnomalyData();
-      expect(anomalies).toEqual(anomalies2);
-      // Verify known values from the real generator
-      const sdEntry = anomalies.find(a => a.party === 'SD');
-      expect(sdEntry.deviation).toBe(3.25);
-      expect(sdEntry.severity).toBe('critical');
+  // ==========================================================================
+  // NO INVENTED DATA (US-0106 U3, US2.1 AC2.1.2): a failed or empty file
+  // leaves its chart in the failed state; nothing is made up in its place.
+  // ==========================================================================
+
+  describe('No invented data (US2.1)', () => {
+    let charts;
+    let originalChart;
+    let originalGetContext;
+
+    /** Load a fresh copy of the module, drawing into a capturing Chart stub. */
+    async function loadModule() {
+      vi.resetModules();
+      return import(MODULE_PATH);
+    }
+
+    /** The captured Chart config drawn on the canvas with `id`, if any. */
+    function chartOn(id) {
+      return charts.find((c) => c.canvas === document.getElementById(id));
+    }
+
+    beforeEach(() => {
+      coalitionPage();
+      charts = [];
+      originalChart = globalThis.Chart;
+      globalThis.Chart = class CapturingChart {
+        constructor(ctx, config) {
+          charts.push({ canvas: ctx?.canvas ?? null, config });
+        }
+        destroy() { /* noop */ }
+      };
+      originalGetContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function getContext() { return { canvas: this }; };
     });
 
-    it('should generate deterministic non-empty mock annual votes data', () => {
-      const data = generateMockAnnualVotesData();
-      expect(Object.keys(data).length).toBe(8);
-      expect(data['S'].length).toBeGreaterThan(0);
-      expect(data['S'][0]).toHaveProperty('year');
-      expect(data['S'][0]).toHaveProperty('votes');
-      // Verify deterministic: running again yields same result
-      const data2 = generateMockAnnualVotesData();
-      expect(data).toEqual(data2);
-      // Verify per-party baselines from the real generator (S=50000, not generic 15000)
-      const sVotes2002 = data['S'].find(v => v.year === 2002);
-      expect(sVotes2002.votes).toBe(Math.round(50000 * 0.9)); // even year → 0.9x
-      const mVotes2003 = data['M'].find(v => v.year === 2003);
-      expect(mVotes2003.votes).toBe(Math.round(35000 * 1.1)); // odd year → 1.1x
+    afterEach(() => {
+      globalThis.Chart = originalChart;
+      HTMLCanvasElement.prototype.getContext = originalGetContext;
+    });
+
+    it('a failed or empty file leaves its chart in the failed state, with a Try again button', async () => {
+      global.fetch = fetchServing({ behavioral_patterns: BEHAVIORAL_HEADER_ONLY });
+      const { init } = await loadModule();
+
+      await init();
+
+      CHART_IDS.forEach((id) => {
+        const target = document.getElementById(id);
+        expect(target.hidden, id).toBe(true);
+        const failure = target.nextElementSibling;
+        expect(failure?.getAttribute('data-testid'), id).toBe('chart-failure');
+        expect(failure.querySelector('[role="alert"]'), id).not.toBeNull();
+        expect(failure.querySelector('[data-testid="chart-failure-retry"]'), id).not.toBeNull();
+      });
+      expect(charts).toHaveLength(0);
+    });
+
+    it('exports no mock data generators', async () => {
+      const mod = await loadModule();
+      expect(Object.keys(mod).filter((name) => /mock|fallback/i.test(name))).toEqual([]);
+    });
+
+    it('has no switch that forces mock data', () => {
+      const source = readFileSync(join(__dirname, '..', 'src/browser/dashboards/coalition-dashboard.ts'), 'utf8');
+      expect(source).not.toMatch(/useMockData/);
+    });
+
+    it('a good file still loads as before, and a party it does not cover gets no bar', async () => {
+      global.fetch = fetchServing({ behavioral_patterns: BEHAVIORAL_CSV });
+      const { init } = await loadModule();
+
+      await init();
+
+      const drawn = chartOn('behavioralPatternsChart');
+      expect(drawn).toBeDefined();
+      expect(document.getElementById('behavioralPatternsChart').hidden).toBe(false);
+      const labels = drawn.config.data.labels;
+      const values = drawn.config.data.datasets[0].data;
+      expect(values[labels.indexOf('Socialdemokraterna')]).toBe(80);
+      expect(values[labels.indexOf('Moderaterna')]).toBe(100);
+      expect(values[labels.indexOf('Vänsterpartiet')]).toBeNull();
+    });
+
+    it('never shows a "mock" data-source disclaimer', async () => {
+      global.fetch = fetchServing({});
+      const failed = await loadModule();
+      await failed.init();
+      expect(document.querySelector('.data-source-mock')).toBeNull();
+      expect(document.querySelector('.data-source-disclaimer')).toBeNull();
+
+      coalitionPage();
+      global.fetch = fetchServing({ behavioral_patterns: BEHAVIORAL_CSV });
+      const loaded = await loadModule();
+      await loaded.init();
+      expect(document.querySelector('.data-source-mock')).toBeNull();
+      expect(document.querySelector('.data-source-live')).not.toBeNull();
+    });
+
+    it('Try again reloads the failed file and draws its chart', async () => {
+      global.fetch = fetchServing({});
+      const { init } = await loadModule();
+      await init();
+      const target = document.getElementById('behavioralPatternsChart');
+      const retry = target.nextElementSibling.querySelector('[data-testid="chart-failure-retry"]');
+
+      global.fetch = fetchServing({ behavioral_patterns: BEHAVIORAL_CSV });
+      retry.click();
+      await vi.waitFor(() => expect(chartOn('behavioralPatternsChart')).toBeDefined());
+
+      expect(target.hidden).toBe(false);
+      expect(target.nextElementSibling).toBeNull();
     });
   });
 });

@@ -116,13 +116,21 @@ export function detectLanguage(): string {
 // ─── Data Source Disclaimer ──────────────────────────────────────────────────
 
 /**
- * Data source type for dashboard disclaimers.
+ * Data source type for dashboard disclaimers. Only live data is ever shown:
+ * the `synthetic` and `mock` values went with the last dashboards that made
+ * up data in place of a failed file (US-0106 U3); a failed file now shows the
+ * failed state instead.
  */
-export type DataSourceType = 'live' | 'synthetic' | 'mock';
+export type DataSourceType = 'live';
+
+/** The disclaimer's icon and text for each data source type. */
+const DATA_SOURCE_LABELS: Readonly<Record<DataSourceType, { icon: string; text: string }>> = {
+  live: { icon: '✅', text: 'Live data loaded from CIA Platform CSV exports' },
+};
 
 /**
  * Show a data source disclaimer banner inside a dashboard container.
- * Informs users whether data is live CSV, synthetic fallback, or mock.
+ * Informs users that the data is live, from the CIA Platform CSV exports.
  */
 export function showDataSourceDisclaimer(
   container: HTMLElement,
@@ -135,24 +143,7 @@ export function showDataSourceDisclaimer(
   disclaimer.className = `data-source-disclaimer data-source-${sourceType}`;
   disclaimer.setAttribute('role', 'status');
 
-  let icon: string;
-  let text: string;
-
-  switch (sourceType) {
-    case 'live':
-      icon = '✅';
-      text = 'Live data loaded from CIA Platform CSV exports';
-      break;
-    case 'synthetic':
-      icon = '⚠️';
-      text = 'Synthetic fallback data — live CSV sources unavailable';
-      break;
-    case 'mock':
-      icon = '🔧';
-      text = 'Mock demonstration data — not based on real parliamentary records';
-      break;
-  }
-
+  const { icon, text } = DATA_SOURCE_LABELS[sourceType];
   disclaimer.textContent = `${icon} ${text}`;
 
   const heading = container.querySelector('h2, h3');

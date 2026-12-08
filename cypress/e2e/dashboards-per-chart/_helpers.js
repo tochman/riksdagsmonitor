@@ -193,10 +193,9 @@ export const DASHBOARDS = Object.freeze([
     path: '/dashboards/risk.html',
     containerId: 'risk-dashboard',
     charts: [
+      // The anomaly, crisis resilience and risk evolution charts had no real
+      // source and are hidden, not drawn (US-0106 U3, AC2.1.3).
       { id: 'riskDistributionChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'anomalyDetectionChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'crisisResilienceChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'riskEvolutionChart', minDatasets: 1, minDataPoints: 1 },
     ],
     d3Containers: [
       { id: 'riskHeatMap', minChildren: 1 },

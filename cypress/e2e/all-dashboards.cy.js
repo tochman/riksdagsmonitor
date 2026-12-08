@@ -97,7 +97,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       id: 'risk-dashboard',
       slug: 'risk',
       name: 'Risk Dashboard',
-      charts: ['riskDistributionChart', 'anomalyDetectionChart', 'crisisResilienceChart', 'riskEvolutionChart'],
+      // The other three risk charts had no real source and are hidden (US-0106 U3).
+      charts: ['riskDistributionChart'],
       hasD3: true,
       d3Container: 'riskHeatMap'
     }

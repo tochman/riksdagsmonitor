@@ -7,6 +7,17 @@
  * into pattern intelligence revealing party alliances, behavioral anomalies, and political
  * realignments.
  *
+ * ## Invented values removed (US-0106 U3, US2.1, FR2.1)
+ *
+ * Each data file used to fall back to generated stand-in data when it failed
+ * or was empty, and a switch could force that stand-in data. The generators
+ * and the switch are gone: a failed or empty file leaves its dataset empty and
+ * its chart shows the failed state, with a Try again that reloads that file.
+ * A party a file does not cover gets no bar (it used to get 80%), and a year
+ * with no row is left out of the trend lines (it used to be drawn as 0). The
+ * disclaimer says "live" only when real data arrived. U9 (Coalitions)
+ * redesigns this page.
+ *
  * @author Hack23 AB - Political Intelligence & Coalition Analysis
  * @license Apache-2.0
  * @version 2.0.0
@@ -23,9 +34,10 @@
 import {
   logger,
   showDataSourceDisclaimer,
+  renderChartFailure,
+  clearChartFailure,
 } from '../shared/index.js';
 
-import type { DataSourceType } from '../shared/index.js';
 import type { ChartConstructor } from '../shared/global-libs.js';
 import { mountWithCharts } from '../dashboard-framework/mount.js';
 import { coalitionsView } from '../dashboard-views/existing/coalitions.js';
@@ -88,7 +100,16 @@ interface DataCache {
 
 interface DataConfig {
   files: Record<string, string[]>;
-  useMockData: boolean;
+}
+
+/**
+ * One chart group on the page: the elements it draws into, the loader of its
+ * own data file (true when real rows arrived), and its drawing.
+ */
+interface ChartPart {
+  readonly targetIds: readonly string[];
+  readonly load: () => Promise<boolean>;
+  readonly draw: () => void;
 }
 
 // ============================================================================
@@ -120,20 +141,16 @@ const DATA_CONFIG: DataConfig = {
     annualVotes: ['/cia-data/voting/distribution_annual_party_votes.csv', REMOTE_BASE_URL + 'distribution_annual_party_votes.csv'],
     decisionTrends: ['/cia-data/voting/distribution_decision_trends.csv', REMOTE_BASE_URL + 'distribution_decision_trends.csv'],
     partyMomentum: ['/cia-data/distribution_party_momentum.csv', REMOTE_BASE_URL + 'distribution_party_momentum.csv']
-  },
-  useMockData: false
+  }
 };
 
-let dataCache: DataCache = {
+const dataCache: DataCache = {
   coalitionAlignment: null,
   behavioralPatterns: null,
   decisionPatterns: null,
   votingAnomalies: null,
   annualVotes: null
 };
-
-/** Tracks whether any data source fell back to mock/synthetic data. */
-let coalitionDataSourceType: DataSourceType = 'live';
 
 // ============================================================================
 // CSV UTILITIES
@@ -177,115 +194,123 @@ async function fetchCSV(urls: string[]): Promise<Record<string, string>[] | null
 // DATA FETCHERS
 // ============================================================================
 
-async function fetchCoalitionData(): Promise<void> {
+// Each fetcher fills its dataset from its file and returns true, or leaves the
+// dataset empty (null) and returns false when the file failed or held no rows.
+// Nothing is made up in place of a missing file (US-0106 U3, US2.1).
+
+async function fetchCoalitionData(): Promise<boolean> {
+  dataCache.coalitionAlignment = null;
   try {
-    if (DATA_CONFIG.useMockData) { dataCache.coalitionAlignment = generateMockCoalitionData(); coalitionDataSourceType = 'mock'; return; }
     const csvData = await fetchCSV(DATA_CONFIG.files['coalition']);
-    if (csvData && csvData.length > 0) {
-      const alignment: Record<string, Record<string, number>> = {};
-      csvData.forEach(row => {
-        const party1 = row['party1']; const party2 = row['party2']; const alignmentRate = parseFloat(row['alignment_rate']);
-        if (!PARTIES[party1] || !PARTIES[party2]) return;
-        if (!alignment[party1]) alignment[party1] = {};
-        alignment[party1][party2] = alignmentRate;
-        if (!alignment[party2]) alignment[party2] = {};
-        alignment[party2][party1] = alignmentRate;
-      });
-      dataCache.coalitionAlignment = alignment;
-      logger.info('Coalition data loaded from CSV');
-    } else { dataCache.coalitionAlignment = generateMockCoalitionData(); coalitionDataSourceType = 'mock'; logger.info('Coalition data loaded (mock fallback)'); }
-  } catch (error) { logger.error('Failed to fetch coalition data:', error); dataCache.coalitionAlignment = generateMockCoalitionData(); coalitionDataSourceType = 'mock'; }
+    if (!csvData || csvData.length === 0) return false;
+    const alignment: Record<string, Record<string, number>> = {};
+    csvData.forEach(row => {
+      const party1 = row['party1']; const party2 = row['party2']; const alignmentRate = parseFloat(row['alignment_rate']);
+      if (!PARTIES[party1] || !PARTIES[party2]) return;
+      if (!alignment[party1]) alignment[party1] = {};
+      alignment[party1][party2] = alignmentRate;
+      if (!alignment[party2]) alignment[party2] = {};
+      alignment[party2][party1] = alignmentRate;
+    });
+    if (Object.keys(alignment).length === 0) return false;
+    dataCache.coalitionAlignment = alignment;
+    logger.info('Coalition data loaded from CSV');
+    return true;
+  } catch (error) { logger.error('Failed to fetch coalition data:', error); return false; }
 }
 
-async function fetchBehavioralData(): Promise<void> {
+async function fetchBehavioralData(): Promise<boolean> {
+  dataCache.behavioralPatterns = null;
   try {
-    if (DATA_CONFIG.useMockData) { dataCache.behavioralPatterns = generateMockBehavioralData(); coalitionDataSourceType = 'mock'; return; }
     const csvData = await fetchCSV(DATA_CONFIG.files['behavioral']);
-    if (csvData && csvData.length > 0) {
-      const partyData: Record<string, { total: number; standardBehavior: number }> = {};
-      csvData.forEach(row => {
-        const party = row['party'];
-        if (party === '-') return;
-        if (!partyData[party]) partyData[party] = { total: 0, standardBehavior: 0 };
-        const count = parseInt(row['politician_count']) || 0;
-        partyData[party].total += count;
-        if (row['behavioral_assessment'] === 'STANDARD_BEHAVIOR') partyData[party].standardBehavior += count;
-      });
-      const patterns: Record<string, number> = {};
-      Object.keys(partyData).forEach(party => {
-        if (partyData[party].total > 0) {
-          const consistency = (partyData[party].standardBehavior / partyData[party].total) * 100;
-          patterns[party] = Math.round(consistency * 10) / 10;
-        }
-      });
-      dataCache.behavioralPatterns = patterns;
-      logger.info('Behavioral data loaded from CSV');
-    } else { dataCache.behavioralPatterns = generateMockBehavioralData(); coalitionDataSourceType = 'mock'; }
-  } catch (error) { logger.error('Failed to fetch behavioral data:', error); dataCache.behavioralPatterns = generateMockBehavioralData(); coalitionDataSourceType = 'mock'; }
+    if (!csvData || csvData.length === 0) return false;
+    const partyData: Record<string, { total: number; standardBehavior: number }> = {};
+    csvData.forEach(row => {
+      const party = row['party'];
+      if (party === '-') return;
+      if (!partyData[party]) partyData[party] = { total: 0, standardBehavior: 0 };
+      const count = parseInt(row['politician_count']) || 0;
+      partyData[party].total += count;
+      if (row['behavioral_assessment'] === 'STANDARD_BEHAVIOR') partyData[party].standardBehavior += count;
+    });
+    const patterns: Record<string, number> = {};
+    Object.keys(partyData).forEach(party => {
+      if (partyData[party].total > 0) {
+        const consistency = (partyData[party].standardBehavior / partyData[party].total) * 100;
+        patterns[party] = Math.round(consistency * 10) / 10;
+      }
+    });
+    if (Object.keys(patterns).length === 0) return false;
+    dataCache.behavioralPatterns = patterns;
+    logger.info('Behavioral data loaded from CSV');
+    return true;
+  } catch (error) { logger.error('Failed to fetch behavioral data:', error); return false; }
 }
 
-async function fetchDecisionData(): Promise<void> {
+async function fetchDecisionData(): Promise<boolean> {
+  dataCache.decisionPatterns = null;
   try {
-    if (DATA_CONFIG.useMockData) { dataCache.decisionPatterns = generateMockDecisionData(); coalitionDataSourceType = 'mock'; return; }
     const csvData = await fetchCSV(DATA_CONFIG.files['decision']);
-    if (csvData && csvData.length > 0) { dataCache.decisionPatterns = csvData; }
-    else { dataCache.decisionPatterns = generateMockDecisionData(); coalitionDataSourceType = 'mock'; }
-  } catch (error) { logger.error('Failed to fetch decision data:', error); dataCache.decisionPatterns = generateMockDecisionData(); coalitionDataSourceType = 'mock'; }
+    if (!csvData || csvData.length === 0) return false;
+    dataCache.decisionPatterns = csvData;
+    return true;
+  } catch (error) { logger.error('Failed to fetch decision data:', error); return false; }
 }
 
-async function fetchAnomalyData(): Promise<void> {
+async function fetchAnomalyData(): Promise<boolean> {
+  dataCache.votingAnomalies = null;
   try {
-    if (DATA_CONFIG.useMockData) { dataCache.votingAnomalies = generateMockAnomalyData(); coalitionDataSourceType = 'mock'; return; }
     const csvData = await fetchCSV(DATA_CONFIG.files['anomalyByParty']);
-    if (csvData && csvData.length > 0) {
-      const anomalies: AnomalyEntry[] = [];
-      const partyAnomalies: Record<string, { totalRebellions: number; totalCount: number; classifications: string[] }> = {};
-      csvData.forEach(row => {
-        const party = row['party'];
-        if (party === '-' || !party || !PARTIES[party]) return;
-        const avgRebellions = parseFloat(row['avg_rebellions']) || 0;
-        const count = parseInt(row['politician_count']) || 0;
-        const classification = row['anomaly_classification'] || 'PARTY_ALIGNED';
-        if (!partyAnomalies[party]) partyAnomalies[party] = { totalRebellions: 0, totalCount: 0, classifications: [] };
-        partyAnomalies[party].totalRebellions += avgRebellions * count;
-        partyAnomalies[party].totalCount += count;
-        partyAnomalies[party].classifications.push(classification);
-      });
-      Object.entries(partyAnomalies).forEach(([party, data]) => {
-        if (data.totalCount > 0) {
-          const weightedAvg = data.totalRebellions / data.totalCount;
-          const deviation = Math.min(6, weightedAvg / 5);
-          const hasHighRebels = data.classifications.some(c => c === 'FREQUENT_STRONG_REBEL' || c === 'CONSISTENT_REBEL');
-          anomalies.push({
-            party,
-            date: '2024-06-15',
-            deviation,
-            severity: hasHighRebels && deviation > 3 ? 'critical' : deviation > 2 ? 'major' : 'minor'
-          });
-        }
-      });
-      dataCache.votingAnomalies = anomalies;
-      logger.info(`Anomaly data loaded from CSV (${anomalies.length} parties)`);
-    } else { dataCache.votingAnomalies = generateMockAnomalyData(); coalitionDataSourceType = 'mock'; }
-  } catch (error) { logger.error('Failed to fetch anomaly data:', error); dataCache.votingAnomalies = generateMockAnomalyData(); coalitionDataSourceType = 'mock'; }
+    if (!csvData || csvData.length === 0) return false;
+    const anomalies: AnomalyEntry[] = [];
+    const partyAnomalies: Record<string, { totalRebellions: number; totalCount: number; classifications: string[] }> = {};
+    csvData.forEach(row => {
+      const party = row['party'];
+      if (party === '-' || !party || !PARTIES[party]) return;
+      const avgRebellions = parseFloat(row['avg_rebellions']) || 0;
+      const count = parseInt(row['politician_count']) || 0;
+      const classification = row['anomaly_classification'] || 'PARTY_ALIGNED';
+      if (!partyAnomalies[party]) partyAnomalies[party] = { totalRebellions: 0, totalCount: 0, classifications: [] };
+      partyAnomalies[party].totalRebellions += avgRebellions * count;
+      partyAnomalies[party].totalCount += count;
+      partyAnomalies[party].classifications.push(classification);
+    });
+    Object.entries(partyAnomalies).forEach(([party, data]) => {
+      if (data.totalCount > 0) {
+        const weightedAvg = data.totalRebellions / data.totalCount;
+        const deviation = Math.min(6, weightedAvg / 5);
+        const hasHighRebels = data.classifications.some(c => c === 'FREQUENT_STRONG_REBEL' || c === 'CONSISTENT_REBEL');
+        anomalies.push({
+          party,
+          date: '2024-06-15',
+          deviation,
+          severity: hasHighRebels && deviation > 3 ? 'critical' : deviation > 2 ? 'major' : 'minor'
+        });
+      }
+    });
+    if (anomalies.length === 0) return false;
+    dataCache.votingAnomalies = anomalies;
+    logger.info(`Anomaly data loaded from CSV (${anomalies.length} parties)`);
+    return true;
+  } catch (error) { logger.error('Failed to fetch anomaly data:', error); return false; }
 }
 
-async function fetchAnnualVotesData(): Promise<void> {
+async function fetchAnnualVotesData(): Promise<boolean> {
+  dataCache.annualVotes = null;
   try {
-    if (DATA_CONFIG.useMockData) { dataCache.annualVotes = generateMockAnnualVotesData(); coalitionDataSourceType = 'mock'; return; }
     const csvData = await fetchCSV(DATA_CONFIG.files['annualVotes']);
-    if (csvData && csvData.length > 0) {
-      const annualData: Record<string, AnnualVoteEntry[]> = {};
-      csvData.forEach(row => {
-        const year = parseInt(row['year']); const party = row['party']; const voteCount = parseInt(row['vote_count']) || 0;
-        if (!annualData[party]) annualData[party] = [];
-        annualData[party].push({ year, votes: voteCount });
-      });
-      Object.keys(annualData).forEach(party => { annualData[party].sort((a, b) => a.year - b.year); });
-      dataCache.annualVotes = annualData;
-      logger.info('Annual votes data loaded from CSV');
-    } else { dataCache.annualVotes = generateMockAnnualVotesData(); coalitionDataSourceType = 'mock'; }
-  } catch (error) { logger.error('Failed to fetch annual votes data:', error); dataCache.annualVotes = generateMockAnnualVotesData(); coalitionDataSourceType = 'mock'; }
+    if (!csvData || csvData.length === 0) return false;
+    const annualData: Record<string, AnnualVoteEntry[]> = {};
+    csvData.forEach(row => {
+      const year = parseInt(row['year']); const party = row['party']; const voteCount = parseInt(row['vote_count']) || 0;
+      if (!annualData[party]) annualData[party] = [];
+      annualData[party].push({ year, votes: voteCount });
+    });
+    Object.keys(annualData).forEach(party => { annualData[party].sort((a, b) => a.year - b.year); });
+    dataCache.annualVotes = annualData;
+    logger.info('Annual votes data loaded from CSV');
+    return true;
+  } catch (error) { logger.error('Failed to fetch annual votes data:', error); return false; }
 }
 
 // ============================================================================
@@ -468,7 +493,7 @@ function renderBehavioralPatternsChart(): void {
 
   new Chart(ctx, {
     type: 'bar',
-    data: { labels: partyIds.map(id => PARTIES[id].name), datasets: [{ label: 'Party Consistency Score (%)', data: partyIds.map(id => dataCache.behavioralPatterns?.[id] || 80), backgroundColor: partyIds.map(id => PARTIES[id].color), borderColor: partyIds.map(id => PARTIES[id].color), borderWidth: 1 }] },
+    data: { labels: partyIds.map(id => PARTIES[id].name), datasets: [{ label: 'Party Consistency Score (%)', data: partyIds.map(id => dataCache.behavioralPatterns?.[id] ?? null), backgroundColor: partyIds.map(id => PARTIES[id].color), borderColor: partyIds.map(id => PARTIES[id].color), borderWidth: 1 }] },
     options: {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { title: { display: true, text: 'Party Voting Consistency (2019-2024)', font: { size: 16, weight: 'bold' } }, legend: { display: false }, tooltip: { callbacks: { label: (context: { parsed: { x: number; y: number }; dataset: { label?: string }; label: string; raw: Record<string, unknown> }) => `Consistency: ${context.parsed.x.toFixed(1)}%` } } },
@@ -481,24 +506,16 @@ function renderDecisionTrendsChart(): void {
   const canvas = document.getElementById('decisionTrendsChart') as HTMLCanvasElement | null;
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let years: number[] = [];
-  let useRealData = false;
+  const annualVotes = dataCache.annualVotes ?? {};
+  const allYears = new Set<number>();
+  Object.values(annualVotes).forEach(partyData => { partyData.forEach(d => allYears.add(d.year)); });
+  const years = Array.from(allYears).sort((a, b) => a - b);
 
-  if (dataCache.annualVotes && Object.keys(dataCache.annualVotes).length > 0) {
-    const allYears = new Set<number>();
-    Object.values(dataCache.annualVotes).forEach(partyData => { partyData.forEach(d => allYears.add(d.year)); });
-    years = Array.from(allYears).sort((a, b) => a - b);
-    useRealData = true;
-  }
-  if (years.length === 0) { for (let year = 1990; year <= 2026; year++) years.push(year); }
-
+  // A year the file has no row for is left out of the line (null), not drawn as 0.
   const datasets = Object.keys(PARTIES).map(partyId => {
-    let data: number[];
-    if (useRealData && dataCache.annualVotes?.[partyId]) {
-      const partyYearData: Record<number, number> = {};
-      dataCache.annualVotes[partyId].forEach(d => { partyYearData[d.year] = d.votes; });
-      data = years.map(year => partyYearData[year] || 0);
-    } else { data = years.map(() => 0); }
+    const partyYearData: Record<number, number> = {};
+    (annualVotes[partyId] ?? []).forEach(d => { partyYearData[d.year] = d.votes; });
+    const data = years.map(year => partyYearData[year] ?? null);
     return { label: PARTIES[partyId].name, data, borderColor: PARTIES[partyId].color, backgroundColor: PARTIES[partyId].color + '20', tension: 0.4, fill: false };
   });
 
@@ -584,61 +601,46 @@ function showErrorState(message: string): void {
 }
 
 // ============================================================================
-// MOCK DATA GENERATORS
+// CHART PARTS AND THEIR FAILED STATE
 // ============================================================================
 
-function generateMockCoalitionData(): Record<string, Record<string, number>> {
-  const data: Record<string, Record<string, number>> = {};
-  const rightBloc = ['M', 'KD', 'L', 'SD'];
-  const leftBloc = ['S', 'V', 'MP'];
-  Object.keys(PARTIES).forEach(p1 => {
-    data[p1] = {};
-    Object.keys(PARTIES).forEach(p2 => {
-      if (p1 !== p2) {
-        const sameBloc = (rightBloc.includes(p1) && rightBloc.includes(p2)) || (leftBloc.includes(p1) && leftBloc.includes(p2));
-        data[p1][p2] = sameBloc ? 0.70 : 0.35;
-      }
-    });
-  });
-  return data;
+/** Each chart group with its own file; the alignment file feeds two drawings. */
+const CHART_PARTS: readonly ChartPart[] = [
+  { targetIds: ['coalitionNetwork', 'alignmentHeatMap'], load: fetchCoalitionData, draw: () => { renderCoalitionNetwork(); renderAlignmentHeatMap(); } },
+  { targetIds: ['votingAnomalyChart'], load: fetchAnomalyData, draw: renderVotingAnomalyChart },
+  { targetIds: ['behavioralPatternsChart'], load: fetchBehavioralData, draw: renderBehavioralPatternsChart },
+  { targetIds: ['decisionTrendsChart'], load: fetchAnnualVotesData, draw: renderDecisionTrendsChart },
+];
+
+/** The page elements `part` draws into. */
+function partTargets(part: ChartPart): HTMLElement[] {
+  return part.targetIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
 }
 
-function generateMockBehavioralData(): Record<string, number> {
-  const data: Record<string, number> = {};
-  Object.keys(PARTIES).forEach(p => { data[p] = 80; });
-  return data;
+/**
+ * Draw `part` when its file loaded; otherwise show the failed state in each of
+ * its elements, with a Try again that reloads just that file.
+ */
+function showPart(part: ChartPart, loaded: boolean): void {
+  const targets = partTargets(part);
+  targets.forEach(clearChartFailure);
+  if (loaded) { part.draw(); return; }
+  targets.forEach((target) => renderChartFailure(
+    target,
+    uiText('dashboardFramework.loadError'),
+    () => { void retryPart(part); },
+    uiText('dashboardFramework.retry'),
+  ));
 }
 
-function generateMockDecisionData(): Record<string, string>[] { return []; }
-
-export function generateMockAnomalyData(): AnomalyEntry[] {
-  const deviations: Record<string, number> = {
-    'S': 1.85, 'M': 2.10, 'SD': 3.25, 'V': 1.45,
-    'MP': 2.70, 'C': 1.30, 'L': 1.95, 'KD': 2.50
-  };
-  return Object.keys(PARTIES).map(party => ({
-    party,
-    date: '2024-06-15',
-    deviation: deviations[party] || 1.50,
-    severity: (deviations[party] || 1.50) > 3 ? 'critical' : (deviations[party] || 1.50) > 2 ? 'major' : 'minor'
-  }));
-}
-
-export function generateMockAnnualVotesData(): Record<string, AnnualVoteEntry[]> {
-  const data: Record<string, AnnualVoteEntry[]> = {};
-  const partyBaselines: Record<string, number> = {
-    'S': 50000, 'M': 35000, 'SD': 25000, 'V': 12000,
-    'MP': 10000, 'C': 12000, 'L': 10000, 'KD': 10000
-  };
-  Object.keys(PARTIES).forEach(party => {
-    data[party] = [];
-    const baseline = partyBaselines[party] || 15000;
-    for (let year = 2002; year <= 2025; year++) {
-      const variation = year % 2 === 0 ? 0.9 : 1.1;
-      data[party].push({ year, votes: Math.round(baseline * variation) });
-    }
-  });
-  return data;
+/** Reload `part`'s file and draw it, or show its failed state again. */
+async function retryPart(part: ChartPart): Promise<void> {
+  const loaded = await part.load();
+  const dashboard = document.getElementById('coalition-dashboard');
+  if (loaded && dashboard) showDataSourceDisclaimer(dashboard, 'live');
+  showPart(part, loaded);
 }
 
 // ============================================================================
@@ -657,24 +659,18 @@ async function drawCharts(): Promise<void> {
 
   try {
     logger.info('Initializing Coalition & Voting Pattern Dashboard...');
-    coalitionDataSourceType = 'live';
     showLoadingState();
 
-    await Promise.all([
-      fetchCoalitionData(),
-      fetchBehavioralData(),
-      fetchDecisionData(),
-      fetchAnomalyData(),
-      fetchAnnualVotesData()
+    const [loaded] = await Promise.all([
+      Promise.all(CHART_PARTS.map((part) => part.load())),
+      fetchDecisionData()
     ]);
 
-    showDataSourceDisclaimer(dashboard, coalitionDataSourceType);
+    // The disclaimer says "live" only when real data arrived; with none, the
+    // charts show the failed state and no disclaimer is shown.
+    if (loaded.some(Boolean)) showDataSourceDisclaimer(dashboard, 'live');
 
-    renderCoalitionNetwork();
-    renderAlignmentHeatMap();
-    renderVotingAnomalyChart();
-    renderBehavioralPatternsChart();
-    renderDecisionTrendsChart();
+    CHART_PARTS.forEach((part, i) => showPart(part, loaded[i] === true));
 
     hideLoadingState();
     logger.info('Coalition Dashboard initialized successfully');

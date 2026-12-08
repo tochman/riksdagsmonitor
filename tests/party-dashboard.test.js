@@ -11,8 +11,145 @@
  * @license Apache-2.0
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
-import { alignmentRateToPercent } from '../src/browser/dashboards/party-dashboard.js';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { alignmentRateToPercent, init } from '../src/browser/dashboards/party-dashboard.js';
+
+// Keyboard navigation needs a real Chart.js chart; the tests draw into a stub.
+vi.mock('../src/browser/shared/chart-factory.js', () => ({
+  addChartKeyboardNav: vi.fn(),
+  createChart: vi.fn(),
+}));
+
+const PARTY_FILES = {
+  performance: 'party,docs_per_member\nS,45.5\nM,30.0',
+  effectiveness: 'party,year,avg_win_rate\nS,2022,61.0\nS,2023,63.5\nM,2023,58.0',
+  momentum: 'party,year,quarter,momentum\nS,2026,1,0.12\nM,2026,1,0.30',
+  coalition_alignment: 'party1,party2,alignment_rate\nKD,M,0.84\nS,V,0.65',
+};
+
+const HEADER_ONLY_FILES = {
+  performance: 'party,docs_per_member\n',
+  effectiveness: 'party,year,avg_win_rate\n',
+  momentum: 'party,year,quarter,momentum\n',
+  coalition_alignment: 'party1,party2,alignment_rate\n',
+};
+
+/**
+ * A fetch stub answering each party file whose name contains a key of
+ * `files` with that CSV text, and every other URL with a 404.
+ */
+function fetchServing(files) {
+  return vi.fn(async (url) => {
+    const key = Object.keys(files).find((k) => String(url).includes(k));
+    if (key === undefined) return new Response('', { status: 404 });
+    return new Response(files[key], { status: 200 });
+  });
+}
+
+/** The parties page's chart section, as `dashboards/parties.html` has it. */
+function partyPage() {
+  document.body.innerHTML = `
+    <section id="party-dashboard" class="dashboard-container">
+      <h2>Parties</h2>
+      <div class="dashboard-grid">
+        <div class="chart-card"><h3>Effectiveness</h3><canvas id="partyEffectivenessChart"></canvas><span class="sr-only"></span></div>
+        <div class="chart-card"><h3>Comparison</h3><canvas id="partyComparisonChart"></canvas><span class="sr-only"></span></div>
+        <div class="chart-card"><h3>Coalition</h3><div id="coalitionAlignmentChart"></div><span class="sr-only"></span></div>
+        <div class="chart-card"><h3>Momentum</h3><canvas id="partyMomentumChart"></canvas><span class="sr-only"></span></div>
+      </div>
+    </section>`;
+}
+
+describe('Party dashboard invents no values (US2.1)', () => {
+  let originalFetch;
+  let originalChart;
+  let charts;
+
+  /** The captured Chart config drawn on the canvas with `id`, if any. */
+  function chartOn(id) {
+    return charts.find((c) => c.canvas === document.getElementById(id));
+  }
+
+  beforeEach(() => {
+    originalFetch = global.fetch;
+    originalChart = globalThis.Chart;
+    charts = [];
+    globalThis.Chart = class CapturingChart {
+      static defaults = { font: {}, plugins: { legend: { labels: {} }, tooltip: {} } };
+      constructor(canvas, config) { charts.push({ canvas, config }); }
+      destroy() { /* noop */ }
+    };
+    localStorage.clear();
+    partyPage();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
+    globalThis.Chart = originalChart;
+    vi.restoreAllMocks();
+    document.body.innerHTML = '';
+  });
+
+  it('the attribution line has no "Last updated" and no date from the current day', async () => {
+    global.fetch = fetchServing(PARTY_FILES);
+
+    await init();
+
+    const attribution = document.querySelector('#party-dashboard .data-attribution');
+    expect(attribution).not.toBeNull();
+    expect(attribution.textContent).not.toMatch(/Last Updated/i);
+    expect(attribution.textContent).not.toContain(new Date().toLocaleDateString());
+  });
+
+  it('the attribution is built with DOM methods: its link is an element, never parsed HTML', async () => {
+    global.fetch = fetchServing(PARTY_FILES);
+    const innerHtml = vi.spyOn(Element.prototype, 'innerHTML', 'set');
+
+    await init();
+
+    const link = document.querySelector('#party-dashboard .data-attribution a');
+    expect(link?.getAttribute('href')).toBe('https://www.hack23.com/cia');
+    expect(link?.getAttribute('rel')).toContain('noopener');
+    const parsedAttribution = innerHtml.mock.calls.filter(([html]) => String(html).includes('hack23.com/cia'));
+    expect(parsedAttribution).toEqual([]);
+  });
+
+  it('with no data, the page shows the failed state rather than a "synthetic" disclaimer', async () => {
+    global.fetch = fetchServing(HEADER_ONLY_FILES);
+
+    await init();
+
+    expect(document.querySelector('.data-source-synthetic')).toBeNull();
+    const failure = document.querySelector('#party-dashboard [role="alert"]');
+    expect(failure).not.toBeNull();
+    expect(failure.querySelector('button')).not.toBeNull();
+  });
+
+  it('a party the files do not cover gets no bar and no slice, never a default of 50', async () => {
+    global.fetch = fetchServing(PARTY_FILES);
+
+    await init();
+
+    const comparison = chartOn('partyComparisonChart').config.data;
+    expect(comparison.labels).toHaveLength(2);
+    expect(comparison.datasets[0].data).toEqual([45.5, 30]);
+    const momentum = chartOn('partyMomentumChart').config.data;
+    expect(momentum.labels).toHaveLength(2);
+    expect(momentum.datasets[0].data).not.toContain(50);
+  });
+
+  it('an empty coalition file shows its failed state, never made-up coalition pairs', async () => {
+    global.fetch = fetchServing({ ...PARTY_FILES, coalition_alignment: HEADER_ONLY_FILES.coalition_alignment });
+
+    await init();
+
+    const target = document.getElementById('coalitionAlignmentChart');
+    expect(target.textContent).not.toMatch(/85%|72%|55%/);
+    expect(target.hidden).toBe(true);
+    expect(target.nextElementSibling?.getAttribute('data-testid')).toBe('chart-failure');
+    expect(target.nextElementSibling.querySelector('[data-testid="chart-failure-retry"]')).not.toBeNull();
+  });
+});
 
 describe('Party Dashboard', () => {
   let container;

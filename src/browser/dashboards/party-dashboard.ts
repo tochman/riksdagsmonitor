@@ -24,6 +24,19 @@
  * - `distribution_party_momentum.csv`
  * - `distribution_coalition_alignment.csv`
  *
+ * ## Invented values removed (US-0106 U3, US2.1, FR2.1)
+ *
+ * - The attribution line showed "Last updated" with today's date, which was
+ *   the page's load time, not the data's date; it now names the source only,
+ *   built with DOM methods.
+ * - A page with no data used to show a "synthetic" disclaimer; it now shows
+ *   the failed state with Try again.
+ * - Stand-ins for missing data are gone: a party with no row got a score or a
+ *   momentum of 50, an empty coalition file showed three made-up pairs, and an
+ *   empty trend file drew a 1990-2026 axis. A party with no row now gets no
+ *   bar or slice, and a chart with nothing to draw shows its failed state with
+ *   a Try again that reloads its file. U8 (Parties) redesigns this page.
+ *
  * @author Hack23 AB - Political Intelligence Team
  * @license Apache-2.0
  * @version 2.0.0
@@ -43,6 +56,8 @@ import {
   safeSetItem,
   showDataSourceDisclaimer,
   renderErrorFallback,
+  renderChartFailure,
+  clearChartFailure,
 } from '../shared/index.js';
 import { addChartKeyboardNav } from '../shared/chart-factory.js';
 
@@ -762,9 +777,9 @@ function initChartDefaults(): void {
  * Create Effectiveness Trends line chart (1990-2026).
  * Shows all 8 parties' effectiveness scores as multi-line time series.
  */
-function createEffectivenessChart(data: CSVRow[]): void {
+function createEffectivenessChart(data: CSVRow[]): boolean {
   const ctx = document.getElementById('partyEffectivenessChart') as HTMLCanvasElement | null;
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
   const t = getTranslations();
@@ -796,10 +811,9 @@ function createEffectivenessChart(data: CSVRow[]): void {
     }
   });
 
+  // No plottable year: nothing is drawn (no made-up 1990–2026 axis).
   const years: number[] = Array.from(allYears).sort((a, b) => a - b);
-  if (years.length === 0) {
-    years.push(...Array.from({ length: 37 }, (_, i) => 1990 + i));
-  }
+  if (years.length === 0) return false;
 
   const datasets = PARTIES.map((party) => ({
     label: t.parties[party] ?? party,
@@ -857,15 +871,17 @@ function createEffectivenessChart(data: CSVRow[]): void {
   });
 
   addChartKeyboardNav(chart, ctx);
+  return true;
 }
 
 /**
  * Create Party Comparison horizontal bar chart (current period).
- * Ranks all 8 parties by performance score.
+ * Ranks the parties the file covers by performance score; a party with no
+ * row gets no bar.
  */
-function createComparisonChart(data: CSVRow[]): void {
+function createComparisonChart(data: CSVRow[]): boolean {
   const ctx = document.getElementById('partyComparisonChart') as HTMLCanvasElement | null;
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
   const t = getTranslations();
@@ -880,22 +896,21 @@ function createComparisonChart(data: CSVRow[]): void {
       t.comparisonSrOnly ?? TRANSLATIONS.en.comparisonSrOnly ?? '';
   }
 
-  const chartData: ComparisonDataPoint[] = PARTIES.map((party) => {
+  const chartData: ComparisonDataPoint[] = PARTIES.flatMap((party) => {
     const partyRow = data.find((row) => row.party === party);
-    let score = 50;
+    if (!partyRow) return [];
 
-    if (partyRow) {
-      score = parseFloat(partyRow.docs_per_member) || 0;
-      if (score > 0 && score < 10) score *= 10;
-      if (score > 100) score = 100;
-    }
+    let score = parseFloat(partyRow.docs_per_member) || 0;
+    if (score > 0 && score < 10) score *= 10;
+    if (score > 100) score = 100;
 
-    return {
+    return [{
       party: t.parties[party] ?? party,
       score,
       color: CONFIG.chartColors[party],
-    };
+    }];
   });
+  if (chartData.length === 0) return false;
 
   chartData.sort((a, b) => b.score - a.score);
 
@@ -941,6 +956,7 @@ function createComparisonChart(data: CSVRow[]): void {
   });
 
   addChartKeyboardNav(chart, ctx);
+  return true;
 }
 
 /**
@@ -955,13 +971,13 @@ export function alignmentRateToPercent(rate: number): number {
  * Create Coalition Alignment HTML visualization.
  * Renders the top-6 coalition pairs as progress bars.
  */
-function createCoalitionNetwork(data: CSVRow[]): void {
+function createCoalitionNetwork(data: CSVRow[]): boolean {
   // The party dashboard HTML uses `id="coalitionAlignmentChart"` for
   // this region. There is no fallback for any legacy id — adding
   // one masks shell/code drift. If the HTML id changes, update
   // dashboards/parties.html and this lookup in the same commit.
   const container = document.getElementById('coalitionAlignmentChart');
-  if (!container) return;
+  if (!container) return false;
 
   const t = getTranslations();
 
@@ -994,27 +1010,9 @@ function createCoalitionNetwork(data: CSVRow[]): void {
 
   coalitions.sort((a, b) => b.strength - a.strength);
 
-  let topCoalitions = coalitions.slice(0, 6);
-
-  if (topCoalitions.length === 0) {
-    topCoalitions = [
-      {
-        name: (t.parties['M'] ?? 'M') + ' + ' + (t.parties['KD'] ?? 'KD'),
-        strength: 85,
-        parties: ['M', 'KD'],
-      },
-      {
-        name: (t.parties['M'] ?? 'M') + ' + ' + (t.parties['L'] ?? 'L'),
-        strength: 72,
-        parties: ['M', 'L'],
-      },
-      {
-        name: (t.parties['S'] ?? 'S') + ' + ' + (t.parties['V'] ?? 'V'),
-        strength: 55,
-        parties: ['S', 'V'],
-      },
-    ];
-  }
+  // No pair in the file: nothing is drawn, never a made-up list of pairs.
+  const topCoalitions = coalitions.slice(0, 6);
+  if (topCoalitions.length === 0) return false;
 
   const html = topCoalitions
     .map(
@@ -1033,15 +1031,16 @@ function createCoalitionNetwork(data: CSVRow[]): void {
     .join('');
 
   container.innerHTML = html;
+  return true;
 }
 
 /**
  * Create Momentum Indicators doughnut chart.
  * Shows relative momentum scores for all 8 parties.
  */
-function createMomentumChart(data: CSVRow[]): void {
+function createMomentumChart(data: CSVRow[]): boolean {
   const ctx = document.getElementById('partyMomentumChart') as HTMLCanvasElement | null;
-  if (!ctx) return;
+  if (!ctx) return false;
 
   const Chart = (globalThis as unknown as { Chart: ChartConstructor }).Chart;
   const t = getTranslations();
@@ -1056,38 +1055,35 @@ function createMomentumChart(data: CSVRow[]): void {
       t.momentumSrOnly ?? TRANSLATIONS.en.momentumSrOnly ?? '';
   }
 
-  const momentumData: MomentumDataPoint[] = PARTIES.map((party) => {
+  // Only parties with a momentum row get a slice; a missing or zero value is
+  // never replaced by a default.
+  const momentumData: MomentumDataPoint[] = PARTIES.flatMap((party) => {
     const partyRows = data.filter(
       (row) => row.party === party && row.momentum !== undefined && row.momentum !== '',
     );
+    if (partyRows.length === 0) return [];
 
-    if (partyRows.length > 0) {
-      partyRows.sort((a, b) => {
-        const yearDiff = parseInt(b.year, 10) - parseInt(a.year, 10);
-        if (yearDiff !== 0) return yearDiff;
-        return parseInt(b.quarter, 10) - parseInt(a.quarter, 10);
-      });
+    partyRows.sort((a, b) => {
+      const yearDiff = parseInt(b.year, 10) - parseInt(a.year, 10);
+      if (yearDiff !== 0) return yearDiff;
+      return parseInt(b.quarter, 10) - parseInt(a.quarter, 10);
+    });
 
-      const momentum = parseFloat(partyRows[0].momentum) || 0;
-      return {
-        party,
-        momentum: Math.abs(momentum) * 100 || 50, // Default to 50 if 0
-      };
-    }
-
-    return { party, momentum: 50 };
+    const momentum = parseFloat(partyRows[0].momentum) || 0;
+    return [{ party, momentum: Math.abs(momentum) * 100 }];
   });
+  if (momentumData.length === 0) return false;
 
   const chart = new Chart(ctx, {
     type: 'doughnut',
     data: {
-      labels: PARTIES.map((p) => t.parties[p] ?? p),
+      labels: momentumData.map((d) => t.parties[d.party] ?? d.party),
       datasets: [
         {
           label: t.momentumTitle,
           data: momentumData.map((d) => d.momentum),
-          backgroundColor: PARTIES.map((p) => CONFIG.chartColors[p] + '80'),
-          borderColor: PARTIES.map((p) => CONFIG.chartColors[p]),
+          backgroundColor: momentumData.map((d) => CONFIG.chartColors[d.party] + '80'),
+          borderColor: momentumData.map((d) => CONFIG.chartColors[d.party]),
           borderWidth: 2,
         },
       ],
@@ -1114,6 +1110,7 @@ function createMomentumChart(data: CSVRow[]): void {
   });
 
   addChartKeyboardNav(chart, ctx);
+  return true;
 }
 
 // ============================================================================
@@ -1174,47 +1171,92 @@ async function drawCharts(): Promise<void> {
         ),
       ]);
 
-    if (failures.length === 4) {
-      const errContainer = document.createElement('div');
-      dashboardSection.appendChild(errContainer);
-      renderErrorFallback(
-        errContainer,
-        t.errorMessage,
-        () => {
-          errContainer.remove();
-          drawCharts().catch((err) =>
-            logger.error('Retry failed during party dashboard re-initialization:', err),
-          );
-        },
-        t.retryMessage,
-      );
+    // Nothing loaded at all (every file failed or was empty): the failed
+    // state, never a "synthetic" disclaimer (US-0106 U3, US2.1).
+    const loaded: Readonly<Record<string, CSVRow[]>> = {
+      [CONFIG.dataSources.partyPerformance]: partyPerformance,
+      [CONFIG.dataSources.partyEffectiveness]: partyEffectiveness,
+      [CONFIG.dataSources.partyMomentum]: partyMomentum,
+      [CONFIG.dataSources.coalitionAlignment]: coalitionAlignment,
+    };
+    const hasData = Object.values(loaded).some((rows) => rows.length > 0);
+    if (failures.length === 4 || !hasData) {
+      showDashboardFailure(dashboardSection, t);
       return;
     }
 
-    const hasData = partyEffectiveness.length > 0 || partyPerformance.length > 0;
-    showDataSourceDisclaimer(dashboardSection, hasData ? 'live' : 'synthetic');
-    createEffectivenessChart(partyEffectiveness);
-    createComparisonChart(partyPerformance);
-    createCoalitionNetwork(coalitionAlignment);
-    createMomentumChart(partyMomentum);
+    showDataSourceDisclaimer(dashboardSection, 'live');
+    partyChartParts().forEach((part) => showPartyPart(part, loaded[part.source] ?? [], t));
 
     const attribution = document.createElement('p');
     attribution.className = 'data-attribution';
     attribution.style.cssText =
       'text-align: center; margin-top: 2rem; font-size: 0.875rem; color: var(--text-secondary);';
-    attribution.innerHTML = `${t.dataAttribution} | <a href="https://www.hack23.com/cia" target="_blank" rel="noopener">CIA Platform</a> | ${t.lastUpdated}: ${new Date().toLocaleDateString()}`;
+    appendAttribution(attribution, t);
     dashboardSection.appendChild(attribution);
 
     logger.debug('✅ Party dashboard initialized successfully');
   } catch (error) {
     logger.error('Error initializing party dashboard:', error);
-    const errContainer = document.createElement('div');
-    dashboardSection.appendChild(errContainer);
-    renderErrorFallback(errContainer, t.errorMessage, () => {
-      errContainer.remove();
-      drawCharts().catch((err) =>
-        logger.error('Retry failed during party dashboard re-initialization:', err),
-      );
-    }, t.retryMessage);
+    showDashboardFailure(dashboardSection, t);
   }
+}
+
+/** The whole dashboard's failed state, with a Try again that draws it again. */
+function showDashboardFailure(dashboardSection: HTMLElement, t: LocaleTranslations): void {
+  const errContainer = document.createElement('div');
+  dashboardSection.appendChild(errContainer);
+  renderErrorFallback(errContainer, t.errorMessage, () => {
+    errContainer.remove();
+    drawCharts().catch((err) =>
+      logger.error('Retry failed during party dashboard re-initialization:', err),
+    );
+  }, t.retryMessage);
+}
+
+/**
+ * The attribution line, built with DOM methods: the source and its link. It
+ * carries no "last updated" date: the page load time is not the data's date.
+ */
+function appendAttribution(attribution: HTMLElement, t: LocaleTranslations): void {
+  const link = document.createElement('a');
+  link.href = 'https://www.hack23.com/cia';
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.textContent = 'CIA Platform';
+  attribution.append(`${t.dataAttribution} | `, link);
+}
+
+/** One chart on the page: its element, its data file and its drawing. */
+interface PartyChartPart {
+  readonly targetId: string;
+  readonly source: string;
+  /** Draws the chart; false when the rows hold nothing to draw. */
+  readonly draw: (data: CSVRow[]) => boolean;
+}
+
+function partyChartParts(): readonly PartyChartPart[] {
+  return [
+    { targetId: 'partyEffectivenessChart', source: CONFIG.dataSources.partyEffectiveness, draw: createEffectivenessChart },
+    { targetId: 'partyComparisonChart', source: CONFIG.dataSources.partyPerformance, draw: createComparisonChart },
+    { targetId: 'coalitionAlignmentChart', source: CONFIG.dataSources.coalitionAlignment, draw: createCoalitionNetwork },
+    { targetId: 'partyMomentumChart', source: CONFIG.dataSources.partyMomentum, draw: createMomentumChart },
+  ];
+}
+
+/**
+ * Draw `part` from `rows`; when its file failed, was empty or held nothing to
+ * draw, show its failed state with a Try again that reloads just that file.
+ */
+function showPartyPart(part: PartyChartPart, rows: CSVRow[], t: LocaleTranslations): void {
+  const target = document.getElementById(part.targetId);
+  if (!target) return;
+  clearChartFailure(target);
+  if (rows.length > 0 && part.draw(rows)) return;
+  renderChartFailure(target, t.errorMessage, () => {
+    fetchData(part.source)
+      .catch((err: unknown) => { logger.warn(`${part.source}:`, err); return [] as CSVRow[]; })
+      .then((reloaded) => showPartyPart(part, reloaded, t))
+      .catch((err: unknown) => logger.error(`Retry failed for ${part.source}:`, err));
+  }, t.retryMessage);
 }

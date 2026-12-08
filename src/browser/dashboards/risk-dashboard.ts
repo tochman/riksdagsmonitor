@@ -4,12 +4,27 @@
  *
  * Political Risk Assessment and Anomaly Detection Intelligence Dashboard.
  *
- * 45-rule risk scoring engine for 349 Swedish MPs.
- * Combines D3.js heat map (349 MPs x 45 rules) with Chart.js analytics.
+ * Draws the members' risk from the CIA export: a D3.js heat map of each
+ * member's real violation count in the five categories the export has
+ * (absenteeism, effectiveness, discipline, productivity, collaboration), the
+ * distribution of the export's `risk_score`, the early-warning banner and the
+ * top 10 by risk score.
  *
  * Risk tiers: CRITICAL 8-10, HIGH 6-8, MEDIUM 4-6, LOW 0-4.
  *
  * Data source: CIA Platform view_politician_risk_summary_sample.csv (403 politicians).
+ *
+ * ## Invented values removed (US-0106 U3, US2.1, FR2.1)
+ *
+ * - The heat map no longer spreads one `risk_score` over 45 made-up rules with
+ *   a random variation; it shows only the five counted categories.
+ * - The 90-day anomaly chart, the party crisis resilience radar and the risk
+ *   evolution lines since 2020 were built from random numbers alone, and the
+ *   ethics top 10 picked members at random. They had no real source, so they
+ *   are not drawn and their cards are hidden (AC2.1.3).
+ * - "Last updated" was the page's load time, not the data's date; it is hidden.
+ * - A failed risk file shows the failed state, with Try again, on each part
+ *   drawn from it. U17 (Risk) redesigns this page.
  *
  * @author Hack23 AB - Political Intelligence Team
  * @license Apache-2.0
@@ -27,7 +42,8 @@
 
 import {
   showDataSourceDisclaimer,
-  renderErrorFallback,
+  renderChartFailure,
+  clearChartFailure,
 } from '../shared/index.js';
 import { createChart } from '../shared/chart-factory.js';
 
@@ -67,7 +83,7 @@ interface RiskLevels {
 /** Risk level classification string. */
 type RiskLevelKey = keyof RiskLevels;
 
-/** A single cell in the 349 × 45 risk matrix. */
+/** One cell of the heat map: a member's real violation count in one category. */
 interface RiskScore {
   politician: string;
   politicianId: string;
@@ -76,6 +92,21 @@ interface RiskScore {
   ruleName: string;
   score: number;
   level: RiskLevelKey;
+}
+
+/** One member with the export's own risk score. */
+interface MemberRisk {
+  politician: string;
+  politicianId: string;
+  party: string;
+  score: number;
+  level: RiskLevelKey;
+}
+
+/** The two views of the export the page draws: per member and per heat-map cell. */
+interface RiskDataset {
+  members: MemberRisk[];
+  cells: RiskScore[];
 }
 
 /** A raw politician row from the CIA CSV export. */
@@ -89,20 +120,6 @@ interface PoliticianRiskRow {
   risk_level: string;
 }
 
-/** An anomaly data point for the scatter chart. */
-interface AnomalyPoint {
-  x: number;
-  y: number;
-  isCritical?: boolean;
-  isWarning?: boolean;
-}
-
-/** Party resilience data point for the radar chart. */
-interface ResiliencePoint {
-  party: string;
-  score: number;
-}
-
 // ============================================================================
 // CONFIGURATION & CONSTANTS
 // ============================================================================
@@ -114,43 +131,37 @@ const RISK_LEVELS: RiskLevels = {
   LOW: { min: 0.0, max: 4.0, color: '#388e3c', label: 'Low' },
 };
 
-const PARTY_COLORS: Readonly<Record<string, string>> = {
-  M: '#52B6EC',   // Moderaterna (Blue)
-  S: '#E8112d',   // Socialdemokraterna (Red)
-  SD: '#DDDD00',  // Sverigedemokraterna (Yellow)
-  C: '#009933',   // Centerpartiet (Green)
-  V: '#DA291C',   // Vänsterpartiet (Red)
-  KD: '#000077',  // Kristdemokraterna (Blue)
-  L: '#006AB3',   // Liberalerna (Blue)
-  MP: '#83CF39',  // Miljöpartiet (Green)
-};
-
 const CIA_DATA_URLS = {
   // Detailed view file with real politician data
   politicianRisk:
     'https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/view_politician_risk_summary_sample.csv',
 } as const;
 
-/** The 45 risk rules scored for each MP. */
-const RISK_RULES: readonly string[] = [
-  'Absenteeism', 'Effectiveness', 'Discipline', 'Productivity', 'Collaboration',
-  'Ethics Compliance', 'Financial Disclosure', 'Conflict of Interest',
-  'Committee Attendance', 'Debate Participation', 'Legislative Output',
-  'Voting Consistency', 'Coalition Loyalty', 'Party Discipline',
-  'Constituent Service', 'Media Relations', 'Public Communication',
-  'Policy Expertise', 'Committee Productivity', 'Bill Sponsorship',
-  'Amendment Success', 'Question Activity', 'Interpellation Frequency',
-  'Document Production', 'Motion Quality', 'Budget Oversight',
-  'Regulatory Review', 'International Relations', 'Crisis Response',
-  'Transparency Score', 'Accountability Index', 'Responsiveness Rating',
-  'Innovation Index', 'Collaboration Score', 'Leadership Quality',
-  'Strategic Vision', 'Execution Capability', 'Risk Management',
-  'Compliance Record', 'Ethical Standing', 'Professional Conduct',
-  'Public Trust', 'Reputation Score', 'Influence Index', 'Impact Rating',
+/**
+ * The heat map's categories: only the five the export counts violations for,
+ * each with its column in `view_politician_risk_summary_sample.csv`.
+ */
+const RISK_RULES: readonly { readonly column: string; readonly name: string }[] = [
+  { column: 'absenteeism_violations', name: 'Absenteeism' },
+  { column: 'effectiveness_violations', name: 'Effectiveness' },
+  { column: 'discipline_violations', name: 'Discipline' },
+  { column: 'productivity_violations', name: 'Productivity' },
+  { column: 'collaboration_violations', name: 'Collaboration' },
 ];
 
+/** The parts with no real source left (US-0106 U3, AC2.1.3): hidden, not drawn. */
+const REMOVED_PART_IDS: readonly string[] = [
+  'anomalyDetectionChart',
+  'crisisResilienceChart',
+  'riskEvolutionChart',
+  'ethicsConcernsList',
+];
+
+/** The parts drawn from the risk file; each shows the failed state when it fails. */
+const DATA_PART_IDS: readonly string[] = ['riskHeatMap', 'riskDistributionChart', 'electoralRiskList'];
+
 // ============================================================================
-// DATA GENERATION & UTILITIES
+// DATA LOADING & UTILITIES
 // ============================================================================
 
 function classifyRiskLevel(score: number): RiskLevelKey {
@@ -211,61 +222,65 @@ async function fetchPoliticianRiskData(): Promise<PoliticianRiskRow[] | null> {
   return fetchCIAData(CIA_DATA_URLS.politicianRisk);
 }
 
-async function loadCIAData(): Promise<RiskScore[] | null> {
+/** The member a row describes: id, display name and party. */
+function memberOf(row: PoliticianRiskRow, idx: number): Pick<MemberRisk, 'politician' | 'politicianId' | 'party'> {
+  return {
+    politician: `${row.first_name || 'Unknown'} ${row.last_name || 'Unknown'}`,
+    politicianId: row.person_id || `MP_${idx + 1}`,
+    party: row.party || 'IND',
+  };
+}
+
+/** A finite number from a CSV cell, or `null` when the cell holds none. */
+function numberIn(value: string | undefined): number | null {
+  const parsed = parseFloat(value ?? '');
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+/**
+ * The heat map's cells: for each member, the real violation count from each of
+ * the five category columns. A blank cell is left out, never filled in, so the
+ * same rows always give the same cells. Exported for its unit tests.
+ */
+export function buildRiskCells(rows: readonly PoliticianRiskRow[]): RiskScore[] {
+  return rows.flatMap((row, idx) => {
+    const member = memberOf(row, idx);
+    return RISK_RULES.flatMap((rule, ruleIdx) => {
+      const count = numberIn(row[rule.column]);
+      if (count === null) return [];
+      return [{ ...member, rule: ruleIdx, ruleName: rule.name, score: count, level: classifyRiskLevel(count) }];
+    });
+  });
+}
+
+/** Each member with the export's own `risk_score`; a row without one is left out. */
+function buildMembers(rows: readonly PoliticianRiskRow[]): MemberRisk[] {
+  return rows.flatMap((row, idx) => {
+    const score = numberIn(row.risk_score);
+    if (score === null) return [];
+    return [{ ...memberOf(row, idx), score, level: classifyRiskLevel(score) }];
+  });
+}
+
+async function loadRiskData(): Promise<RiskDataset | null> {
   logger.debug('Loading CIA politician risk data from view_politician_risk_summary_sample.csv...');
 
-  const politicianRiskData = await fetchPoliticianRiskData();
-
-  if (!politicianRiskData || politicianRiskData.length === 0) {
+  const rows = await fetchPoliticianRiskData();
+  if (!rows || rows.length === 0) {
     logger.error('Failed to load politician risk data');
     return null;
   }
 
-  logger.debug(`Loaded ${politicianRiskData.length} politicians from CIA Platform`);
-
-  const transformed: RiskScore[] = [];
-
-  politicianRiskData.forEach((politician, idx) => {
-    const personId = politician.person_id || `MP_${idx + 1}`;
-    const firstName = politician.first_name || 'Unknown';
-    const lastName = politician.last_name || 'Unknown';
-    const party = politician.party || 'IND';
-    const riskScore = parseFloat(politician.risk_score ?? '0') || 0;
-
-    RISK_RULES.forEach((ruleName, ruleIdx) => {
-      const variation = (Math.random() - 0.5) * 0.2 * riskScore;
-      const ruleScore = Math.max(0, Math.min(10, riskScore + variation));
-
-      transformed.push({
-        politician: `${firstName} ${lastName}`,
-        politicianId: personId,
-        party,
-        rule: ruleIdx,
-        ruleName,
-        score: ruleScore,
-        level: classifyRiskLevel(ruleScore),
-      });
-    });
-  });
-
-  logger.debug(
-    `Transformed ${transformed.length} risk assessment data points ` +
-    `(${politicianRiskData.length} politicians × ${RISK_RULES.length} rules)`,
-  );
-  return transformed;
-}
-
-function calculatePercentile(data: number[], percentile: number): number {
-  const sorted = [...data].sort((a, b) => a - b);
-  const index = Math.ceil((percentile / 100) * sorted.length) - 1;
-  return sorted[Math.max(0, index)]!;
+  const dataset: RiskDataset = { members: buildMembers(rows), cells: buildRiskCells(rows) };
+  logger.debug(`Loaded ${dataset.members.length} politicians and ${dataset.cells.length} heat-map cells`);
+  return dataset.members.length > 0 ? dataset : null;
 }
 
 // ============================================================================
 // EARLY WARNING SYSTEM
 // ============================================================================
 
-function updateEarlyWarnings(riskData: RiskScore[]): void {
+function updateEarlyWarnings(riskData: readonly MemberRisk[]): void {
   const criticalMPs = riskData.filter(d => d.level === 'CRITICAL');
   const highRiskMPs = riskData.filter(d => d.level === 'HIGH');
 
@@ -318,7 +333,9 @@ function createHeatMap(data: RiskScore[]): void {
   const margin = { top: 80, right: 40, bottom: 60, left: 120 };
   const cellWidth = 15;
   const cellHeight = 15;
-  const width = 45 * cellWidth + margin.left + margin.right;
+  // One column per category the export has, so the cells keep their size.
+  const columnsWidth = RISK_RULES.length * cellWidth;
+  const width = columnsWidth + margin.left + margin.right;
   const height = 349 * cellHeight + margin.top + margin.bottom;
 
   const svg = container
@@ -365,7 +382,7 @@ function createHeatMap(data: RiskScore[]): void {
   const xScale = d3
     .scaleBand()
     .domain(rules)
-    .range([0, 45 * cellWidth])
+    .range([0, columnsWidth])
     .padding(0.05);
 
   const yScale = d3
@@ -383,7 +400,7 @@ function createHeatMap(data: RiskScore[]): void {
     .scaleExtent([1, 10])
     .translateExtent([
       [0, 0],
-      [45 * cellWidth, 349 * cellHeight],
+      [columnsWidth, 349 * cellHeight],
     ])
     .on('zoom', (event: { transform: { x: number; y: number; k: number } }) => {
       g.attr(
@@ -601,7 +618,7 @@ function createLegend(): void {
 // CHART.JS VISUALIZATIONS
 // ============================================================================
 
-function createRiskDistributionChart(data: RiskScore[]): void {
+function createRiskDistributionChart(data: readonly MemberRisk[]): void {
   const canvas = document.getElementById('riskDistributionChart') as HTMLCanvasElement | null;
   if (!canvas) return;
 
@@ -659,288 +676,70 @@ function createRiskDistributionChart(data: RiskScore[]): void {
   } as unknown as Parameters<typeof createChart>[1]);
 }
 
-function createAnomalyDetectionChart(): void {
-  const canvas = document.getElementById('anomalyDetectionChart') as HTMLCanvasElement | null;
-  if (!canvas) return;
-
-  const anomalies: AnomalyPoint[] = [];
-  const today = new Date();
-
-  for (let i = 90; i >= 0; i--) {
-    const date = new Date(today);
-    date.setDate(date.getDate() - i);
-
-    const baseScore = 50 + Math.random() * 30;
-    const spike = Math.random() > 0.9 ? Math.random() * 40 : 0;
-    const totalScore = baseScore + spike;
-    anomalies.push({
-      x: date.getTime(),
-      y: totalScore,
-    });
-  }
-
-  const scores = anomalies.map(a => a.y);
-  const p90 = calculatePercentile(scores, 90);
-  const p99 = calculatePercentile(scores, 99);
-
-  anomalies.forEach(a => {
-    a.isCritical = a.y > p99;
-    a.isWarning = a.y > p90 && a.y <= p99;
-  });
-
-  createChart(canvas, {
-    type: 'scatter',
-    data: {
-      datasets: [
-        {
-          label: 'Normal',
-          data: anomalies.filter(a => !a.isCritical && !a.isWarning),
-          backgroundColor: RISK_LEVELS.LOW.color,
-          borderColor: RISK_LEVELS.LOW.color,
-          pointRadius: 4,
-        },
-        {
-          label: 'Warning (>P90)',
-          data: anomalies.filter(a => a.isWarning),
-          backgroundColor: RISK_LEVELS.MEDIUM.color,
-          borderColor: RISK_LEVELS.MEDIUM.color,
-          pointRadius: 6,
-        },
-        {
-          label: 'Critical (>P99)',
-          data: anomalies.filter(a => a.isCritical),
-          backgroundColor: RISK_LEVELS.CRITICAL.color,
-          borderColor: RISK_LEVELS.CRITICAL.color,
-          pointRadius: 8,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        annotation: {
-          annotations: {
-            p90Line: {
-              type: 'line',
-              yMin: p90,
-              yMax: p90,
-              borderColor: RISK_LEVELS.MEDIUM.color,
-              borderWidth: 2,
-              borderDash: [5, 5],
-              label: {
-                content: `P90: ${p90.toFixed(1)}`,
-                display: true,
-                position: 'end',
-              },
-            },
-            p99Line: {
-              type: 'line',
-              yMin: p99,
-              yMax: p99,
-              borderColor: RISK_LEVELS.CRITICAL.color,
-              borderWidth: 2,
-              borderDash: [5, 5],
-              label: {
-                content: `P99: ${p99.toFixed(1)}`,
-                display: true,
-                position: 'end',
-              },
-            },
-          },
-        },
-        tooltip: {
-          callbacks: {
-            label(context: ChartTooltipContext) {
-              return `Deviation: ${context.parsed.y.toFixed(2)}`;
-            },
-          },
-        },
-      },
-      scales: {
-        x: {
-          type: 'linear',
-          title: { display: true, text: 'Date' },
-          ticks: {
-            callback(value: number | string) {
-              const date = new Date(value);
-              return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-            },
-          },
-        },
-        y: {
-          beginAtZero: true,
-          title: { display: true, text: 'Deviation Score' },
-        },
-      },
-    },
-  } as unknown as Parameters<typeof createChart>[1]);
-}
-
-function createCrisisResilienceChart(): void {
-  const canvas = document.getElementById('crisisResilienceChart') as HTMLCanvasElement | null;
-  if (!canvas) return;
-
-  const parties = Object.keys(PARTY_COLORS);
-  const resilienceData: ResiliencePoint[] = parties.map(party => ({
-    party,
-    score: 60 + Math.random() * 30, // 60-90 range
-  }));
-
-  createChart(canvas, {
-    type: 'radar',
-    data: {
-      labels: parties,
-      datasets: [
-        {
-          label: 'Crisis Resilience Score',
-          data: resilienceData.map(d => d.score),
-          backgroundColor: 'rgba(0, 102, 51, 0.2)',
-          borderColor: '#006633',
-          borderWidth: 2,
-          pointBackgroundColor: parties.map(p => PARTY_COLORS[p] ?? '#888'),
-          pointBorderColor: '#fff',
-          pointRadius: 5,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      scales: {
-        r: {
-          beginAtZero: true,
-          max: 100,
-          ticks: { stepSize: 20 },
-        },
-      },
-      plugins: {
-        tooltip: {
-          callbacks: {
-            label(context: ChartTooltipContext) {
-              return `Resilience: ${(context.parsed.r ?? 0).toFixed(1)}%`;
-            },
-          },
-        },
-      },
-    },
-  } as unknown as Parameters<typeof createChart>[1]);
-}
-
-function createRiskEvolutionChart(): void {
-  const canvas = document.getElementById('riskEvolutionChart') as HTMLCanvasElement | null;
-  if (!canvas) return;
-
-  const years: Date[] = [];
-  const currentYear = new Date().getFullYear();
-
-  for (let year = 2020; year <= currentYear; year++) {
-    for (let month = 0; month < 12; month++) {
-      if (year === currentYear && month > new Date().getMonth()) break;
-      years.push(new Date(year, month, 1));
-    }
-  }
-
-  const categories = ['Attendance', 'Voting Consistency', 'Ethics', 'Productivity'];
-  const partyColorValues = Object.values(PARTY_COLORS);
-  const datasets = categories.map((category, idx) => {
-    const baseValue = 3 + idx * 0.5;
-    const data = years.map((_date, i) => {
-      const trend = 0.02 * i;
-      const seasonal = Math.sin(i / 6) * 0.5;
-      const noise = (Math.random() - 0.5) * 0.3;
-      return baseValue + trend + seasonal + noise;
-    });
-
-    return {
-      label: category,
-      data,
-      borderColor: partyColorValues[idx] ?? '#888',
-      backgroundColor: (partyColorValues[idx] ?? '#888') + '20',
-      borderWidth: 2,
-      fill: false,
-      tension: 0.4,
-    };
-  });
-
-  createChart(canvas, {
-    type: 'line',
-    data: {
-      labels: years as unknown as string[],
-      datasets,
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: 'index', intersect: false },
-      plugins: {
-        tooltip: { mode: 'index', intersect: false },
-      },
-      scales: {
-        x: {
-          type: 'linear',
-          title: { display: true, text: 'Year' },
-          ticks: {
-            callback(value: number | string) {
-              return new Date(value).getFullYear();
-            },
-          },
-        },
-        y: {
-          beginAtZero: true,
-          title: { display: true, text: 'Average Risk Score' },
-        },
-      },
-    },
-  } as unknown as Parameters<typeof createChart>[1]);
-}
-
 // ============================================================================
-// TOP 10 LISTS
+// TOP 10 LIST AND HIDDEN PARTS
 // ============================================================================
 
-function createTop10Lists(riskData: RiskScore[]): void {
-  const ethicsList = document.getElementById('ethicsConcernsList');
-  if (ethicsList) {
-    const ethicsData = riskData
-      .filter(d => String(d.rule ?? '').toString().includes('Ethics') || Math.random() > 0.5)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10);
-
-    if (ethicsData.length === 0) {
-      const li = document.createElement('li');
-      li.className = 'empty-state-item';
-      li.textContent = 'No ethics risk data available';
-      ethicsList.appendChild(li);
-    } else {
-      ethicsData.forEach(d => {
-        const li = document.createElement('li');
-        li.innerHTML = `<strong>${d.politician}</strong> (${d.party}) - Risk Score: ${d.score.toFixed(2)}`;
-        ethicsList.appendChild(li);
-      });
-    }
-  }
-
+/**
+ * The ten members with the highest export risk score, one item each, built
+ * with DOM methods so a name is always shown as text.
+ */
+function createTop10Lists(members: readonly MemberRisk[]): void {
   const electoralList = document.getElementById('electoralRiskList');
-  if (electoralList) {
-    const electoralData = riskData
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 10);
+  if (!electoralList) return;
+  electoralList.replaceChildren();
 
-    if (electoralData.length === 0) {
-      const li = document.createElement('li');
-      li.className = 'empty-state-item';
-      li.textContent = 'No electoral risk data available';
-      electoralList.appendChild(li);
-    } else {
-      electoralData.forEach(d => {
-        const li = document.createElement('li');
-        const riskPercent = ((d.score / 10) * 100).toFixed(0);
-        li.innerHTML = `<strong>${d.politician}</strong> (${d.party}) - Electoral Risk: ${riskPercent}%`;
-        electoralList.appendChild(li);
-      });
-    }
+  const electoralData = [...members].sort((a, b) => b.score - a.score).slice(0, 10);
+  if (electoralData.length === 0) {
+    const li = document.createElement('li');
+    li.className = 'empty-state-item';
+    li.textContent = 'No electoral risk data available';
+    electoralList.appendChild(li);
+    return;
   }
+  electoralData.forEach(d => {
+    const li = document.createElement('li');
+    const name = document.createElement('strong');
+    name.textContent = d.politician;
+    const riskPercent = ((d.score / 10) * 100).toFixed(0);
+    li.append(name, document.createTextNode(` (${d.party}) - Electoral Risk: ${riskPercent}%`));
+    electoralList.appendChild(li);
+  });
+}
+
+/**
+ * Hide the cards of the parts with no real source left (the 90-day anomaly
+ * chart, crisis resilience, risk evolution and the ethics top 10), so the
+ * page shows no empty card in their place (AC2.1.3).
+ */
+function hideRemovedParts(): void {
+  REMOVED_PART_IDS.forEach((id) => {
+    const card = document.getElementById(id)?.closest<HTMLElement>('.chart-card');
+    if (card) card.hidden = true;
+  });
+}
+
+/** The elements of the parts drawn from the risk file. */
+function dataParts(): HTMLElement[] {
+  return DATA_PART_IDS
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+}
+
+/** The risk file failed: each part drawn from it shows the failed state. */
+function showLoadFailure(): void {
+  const retry = (): void => {
+    dataParts().forEach(clearChartFailure);
+    drawCharts().catch((err) =>
+      logger.error('Retry failed during risk dashboard re-initialization:', err),
+    );
+  };
+  dataParts().forEach((target) => renderChartFailure(
+    target,
+    uiText('dashboardFramework.loadError'),
+    retry,
+    uiText('dashboardFramework.retry'),
+  ));
 }
 
 // ============================================================================
@@ -950,8 +749,9 @@ function createTop10Lists(riskData: RiskScore[]): void {
 /**
  * Initialize the Risk Assessment & Anomaly Detection dashboard.
  *
- * Loads CIA Platform politician risk data, builds the 349 × 45 heat map,
- * Chart.js analytics, early warning banners, and top-10 lists.
+ * Loads CIA Platform politician risk data, builds the heat map of the five
+ * counted categories, the risk distribution chart, the early warning banner
+ * and the top-10 list.
  *
  * This function is the single entry-point; callers should invoke it after
  * the relevant DOM section has been rendered.
@@ -963,57 +763,24 @@ export async function init(): Promise<void> {
 /** The dashboard's other charts, under "More charts". */
 async function drawCharts(): Promise<void> {
   logger.debug('Initializing Risk Assessment Dashboard...');
+  hideRemovedParts();
 
-  let riskData: RiskScore[];
-  try {
-    logger.debug('Loading CIA risk data from view_politician_risk_summary_sample.csv...');
-    const loadedData = await loadCIAData();
-
-    if (!loadedData || !Array.isArray(loadedData) || loadedData.length === 0) {
-      throw new Error('CIA risk data is empty or invalid');
-    }
-
-    logger.debug(`✅ Successfully loaded CIA data: ${loadedData.length} risk assessment records`);
-    riskData = loadedData;
-  } catch (error) {
-    logger.error('❌ Failed to load CIA risk data:', error);
-
-    const dashboardSection = document.getElementById('risk-dashboard');
-    if (dashboardSection) {
-      const errContainer = document.createElement('div');
-      dashboardSection.prepend(errContainer);
-      renderErrorFallback(
-        errContainer,
-        'Unable to load risk assessment data from CIA Platform.',
-        () => {
-          errContainer.remove();
-          drawCharts().catch((err) =>
-            logger.error('Retry failed during risk dashboard re-initialization:', err),
-          );
-        },
-      );
-    }
-
+  const dataset = await loadRiskData();
+  if (!dataset) {
     logger.error('Dashboard initialization failed - no data available');
+    showLoadFailure();
     return;
   }
-
-  const lastUpdatedEl = document.getElementById('lastUpdated');
-  if (lastUpdatedEl) {
-    lastUpdatedEl.textContent = new Date().toLocaleString('sv-SE');
-  }
+  logger.debug(`✅ Successfully loaded CIA data: ${dataset.members.length} members`);
 
   const riskDashboard = document.getElementById('risk-dashboard');
   if (riskDashboard) {
     showDataSourceDisclaimer(riskDashboard, 'live');
   }
-  updateEarlyWarnings(riskData);
-  createHeatMap(riskData);
-  createRiskDistributionChart(riskData);
-  createAnomalyDetectionChart();
-  createCrisisResilienceChart();
-  createRiskEvolutionChart();
-  createTop10Lists(riskData);
+  updateEarlyWarnings(dataset.members);
+  createHeatMap(dataset.cells);
+  createRiskDistributionChart(dataset.members);
+  createTop10Lists(dataset.members);
 
   logger.debug('✅ Dashboard initialized successfully with real CIA intelligence data');
 }
