@@ -192,7 +192,6 @@
     "axe-core": "4.14.1",
     "chart.js": "4.6.1",
     "chartjs-plugin-annotation": "3.1.0",
-    "cypress": "16.5.0",
     "d3": "7.9.2",
     "eslint": "10.14.0",
     "github-slugger": "2.0.0",
@@ -233,7 +232,7 @@
     "worldbank-mcp": "1.0.1"
   },
   "optionalDependencies": {
-    "cypress": "16.2.1"
+    "cypress": "16.5.0"
   },
   "overrides": {
     "glob": "13.0.6",
