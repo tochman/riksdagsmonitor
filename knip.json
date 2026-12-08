@@ -37,6 +37,9 @@
     "js/lib/**"
   ],
   "ignoreDependencies": [
+    "@fontsource-variable/public-sans",
+    "@fontsource-variable/source-serif-4",
+    "axe-core",
     "htmlhint",
     "js-yaml",
     "chartjs-plugin-annotation",
