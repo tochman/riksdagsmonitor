@@ -4,7 +4,7 @@ Interactive dashboards that show how Sweden's parties, members, committees and m
 
 **Stories:** US-0101 to US-0106
 
-**Status (2026-12-08):** 📋 Planned (5 of 6 stories done; the subscriber dashboard review US-0106 is planned)
+**Status (2026-12-08):** 🚧 In progress (5 of 6 stories done; the subscriber dashboard review US-0106 is in progress)
 
 ---
 
@@ -77,7 +77,7 @@ Interactive dashboards that show how Sweden's parties, members, committees and m
 - **Notes:** The homepage is part of the planned redesign (US-0403).
 - **Dependencies:** US-0103.
 
-**US-0106: Subscriber value review of each dashboard** 📋 Planned
+**US-0106: Subscriber value review of each dashboard** 🚧 In progress
 
 - **As a** subscriber
 - **in order to** get clear value for my subscription from every dashboard
