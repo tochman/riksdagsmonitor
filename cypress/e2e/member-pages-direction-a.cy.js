@@ -98,6 +98,10 @@ function eachPage(theme, check) {
       visit(path, theme);
     }
     if (name === 'account') cy.get('[data-rm-billing-plan-details]').should('be.visible');
+    // Wait for the access check to finish: on a cold first visit the
+    // "Checking your subscription…" line can still be showing when the
+    // file stub has answered, and the layout check would measure it.
+    if (name === 'members') cy.get('[data-rm-members-loading]').should('not.be.visible');
     cy.document().then((doc) => check(doc, name));
   });
 }

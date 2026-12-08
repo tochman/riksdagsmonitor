@@ -1,12 +1,12 @@
 # Build and Test Summary: US-0405 design overhaul
 
-All nine units (U1–U9) assembled on `wip/persona-ui-redesign`, tested on 2026-12-08. Standard test strategy, scope `ui-redesign`, TDD.
+All nine units (U1–U9) assembled on `wip/persona-ui-redesign`, tested on 2026-12-08. Standard test strategy, scope `ui-redesign`, TDD. This is run 2, at `193ca75e5d`, after loop-back 1 fixed the header layout shift in U2.
 
 ## Overall status
 
 - **Build:** succeeds (`npm run build`, 1,089 pages in `dist/`).
-- **Tests:** every command passes after one test-config fix. 6,362 Vitest tests and 1,186 Cypress tests in a real browser. Coverage is above the floor.
-- **Stage result: FAILED** on one target: Lighthouse mobile performance is below 90 (NFR1, AC2.3.2). A loop-back to Code Generation for U2 is planned in `test-results.md` (Loop-back 1).
+- **Tests:** every command passes. 6,365 Vitest tests (0 failed) and 1,190 Cypress tests in a real browser (1 timing failure fixed in the test, then 28/28 twice). Coverage is above the floor.
+- **Stage result: FAILED** on one target: Lighthouse mobile performance is 90 or more on 14 of 16 sampled pages; the biodiversity article (87) and political intelligence (82) are below (NFR1, AC2.3.2). The person decides how to proceed (`test-results.md`, Run 2 decision).
 
 ## Test types
 
@@ -29,13 +29,13 @@ Standard strategy writes no separate performance or security instruction files; 
 
 | Target ID | Source | Expected | Actual | Evidence | Owning Stage | Verdict |
 |---|---|---|---|---|---|---|
-| T-COV-PROJECT | `team.md` Testing Posture; `vitest.config.js`; AC2.1.3 | lines ≥80, statements ≥80, functions ≥70, branches ≥70 on the full suite | 90.85 / 89.30 / 92.00 / 80.10 | `npm run test:coverage`, `test-results.md` § Full suite | build-and-test | Met |
-| T-SUITE-GREEN | Testing Contract scope floor ("keep the existing test suite green") | every existing test passes | 6,360 passed, 1 failed, then fixed (test config); re-run 6/6 | `test-results.md` § Full suite | build-and-test | Met |
+| T-COV-PROJECT | `team.md` Testing Posture; `vitest.config.js`; AC2.1.3 | lines ≥80, statements ≥80, functions ≥70, branches ≥70 on the full suite | run 2: 90.86 / 89.31 / 92.00 / 80.13 | `npm run test:coverage`, `test-results.md` § Full suite | build-and-test | Met |
+| T-SUITE-GREEN | Testing Contract scope floor ("keep the existing test suite green") | every existing test passes | run 2: 6,364 passed, 0 failed, 1 skipped | `test-results.md` § Run 2 | build-and-test | Met |
 | T-UNIT-CMDS | each unit's `unit-test-instructions.md` | every unit command passes | 11 commands, all exit 0 | `test-results.md` § Per-unit commands | build-and-test | Met |
-| T-E2E | US1.12 AC1.12.1; Testing Contract | existing and new Cypress specs pass, with only deliberate markup updates | 1,186 / 1,186 in Chromium | `test-results.md` § End-to-end | build-and-test | Met |
+| T-E2E | US1.12 AC1.12.1; Testing Contract | existing and new Cypress specs pass, with only deliberate markup updates | run 2: 1,189 / 1,190 in Chromium; the one timing failure fixed in the test (members' area waited for the access check), spec then 28 / 28 twice | `test-results.md` § End-to-end | build-and-test | Met |
 | T-CONFORMANCE | US2.1 AC2.1.1; NFR4; FR1.1–FR1.5, FR2.2, FR4.2 | 16 page kinds at 360 and 1600 px: fonts, edges, card grid, no old decorations, theme rule | `design-foundation.cy.js` 211 / 211 in Chromium (3 recorded gaps allowed while open in `side-by-side.json`) | Cypress run | build-and-test | Met |
 | T-A11Y | NFR2 (WCAG 2.1 AA), US1.12 AC1.12.2 | no axe issues; visible focus; keyboard reach; Lighthouse accessibility ≥90 | axe clean in all Direction A specs; Lighthouse accessibility 99–100 on 16 pages | Cypress run; Lighthouse sample | build-and-test | Met |
-| T-LH-PERF | NFR1; US2.3 AC2.3.2 | mobile performance ≥90 on every HTML page, any page below listed | 72–87 on all 16 sampled pages; 8 below their `main` baseline | `npm run lighthouse:batch -- --sample`; `test-results.md` § Lighthouse | build-and-test | Not Met |
+| T-LH-PERF | NFR1; US2.3 AC2.3.2 | mobile performance ≥90 on every HTML page, any page below listed | run 2: 14 of 16 at 93–100; biodiversity article 87 (font rewrap), political intelligence 82 (6 MB HTML; 80 on `main`) | `npm run lighthouse:batch -- --sample`; `test-results.md` § Lighthouse | build-and-test | Not Met |
 | T-LH-RECORD | NFR1; US2.3 AC2.3.1 | each page's mobile performance and accessibility recorded, with a baseline | sample of 16 recorded, baseline from `main` (9 comparable kinds); full batch over about 1,090 pages not run | `builds/lighthouse/results.json`; `tests/design-foundation/lighthouse-baseline.json` | build-and-test | Unverified |
 | T-CSS-BYTES | NFR6; US2.3 AC2.3.3 | CSS per page at or below `css-baseline.json`; no new font or third-party CSS | within baseline on every page kind checked | `design-foundation.cy.js`; `tests/design-foundation/*` | build-and-test | Met |
 | T-COPY | NFR3; FR2.2 | interface texts pass the copy rules, including the groups added in U9 | `check-interface-text.ts` passes in the prebuild | build log | build-and-test | Met |
@@ -49,14 +49,15 @@ Standard strategy writes no separate performance or security instruction files; 
 - **Build-ready:** yes.
 - **Test-ready:** yes. Every command passes.
 - **Deployment-ready:** **no**, for two reasons:
-  - mobile performance is below 90 on every sampled page (T-LH-PERF), and the full Lighthouse batch has not been run (T-LH-RECORD)
+  - mobile performance is below 90 on 2 of 16 sampled pages (T-LH-PERF), and the full Lighthouse batch has not been run (T-LH-RECORD)
   - the maintainer's translation approvals are not yet recorded (T-I18N-APPROVAL)
 
 ## Known limitations and outstanding items
 
-1. **Lighthouse performance.** A layout shift in the shared frame header (CLS 0.283) costs about 10 points on every page. Loop-back 1 in `test-results.md` holds the fix plan.
+1. **Lighthouse performance.** The header shift is fixed (loop-back 1). Two pages remain below 90: the biodiversity article (web-font rewrap; fix in U1's fallback font metrics) and political intelligence (6 MB page, already below 90 on `main`). Options in `test-results.md`, Run 2 decision.
 2. **Full Lighthouse batch** (`lighthouse-batch.yml`, about 4.5 hours) is still to be started by hand before release.
 3. **Type errors outside this work.** `tsconfig.lib.json` and `tsconfig.npm-scripts.json` have 3 errors in `supabase/functions/_shared/` files from an earlier piece of work on this branch (`b908811df4`). They would stop `npm run build:lib` and the npm-publish job in `release.yml`.
 4. **25 open side-by-side differences** in `tests/design-foundation/side-by-side.json` to agree or reject, including 3 the conformance spec lets through while they stay open.
-5. **AI-drafted translations** in 13 languages for every new text: maintainer review and approval records (AC2.4.2).
-6. **Regenerated pages.** The build rewrote 700+ committed generated pages (timestamps, and the hidden hero banner removed from news pages). They are not committed yet.
+5. **Members' area status line** sits about 34 px in from the page edge at 360 px while "Checking your subscription…" shows (transient; seen in run 2).
+6. **AI-drafted translations** in 13 languages for every new text: maintainer review and approval records (AC2.4.2).
+7. **Regenerated pages.** The build rewrote 700+ committed generated pages (timestamps, and the hidden hero banner removed from news pages). They are not committed yet.

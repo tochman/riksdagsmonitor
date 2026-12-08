@@ -1,5 +1,53 @@
 # Test Results: US-0405 design overhaul
 
+## Run 2 (after loop-back 1): 2026-12-08, at `193ca75e5d`
+
+**Result: FAILED on one target.** Every command passes after one test-only fix. Lighthouse mobile performance is 90 or more on 14 of 16 sampled pages, but two pages are still below 90, so NFR1 / AC2.3.2 stays **Not Met**. The earlier header shift is fixed.
+
+| Command | Exit | Result |
+|---|---|---|
+| `npm run build` | 0 | 1,086 pages emitted, 1,089 `.html` in `dist/`, `dist/cia-data` copied, `BUILD_ID=193ca75e5dcd` |
+| `npm run test:coverage` | 0 | 1,795 suites, 6,365 tests: 6,364 passed, 0 failed, 1 skipped |
+| Coverage (v8, `all: true`) | — | statements 89.31%, branches 80.13% (6,646/8,293), functions 92.00% (2,266/2,463), lines 90.86% (10,037/11,046); floor 80/70/70/80: Met |
+| `tsc --noEmit` browser, scripts | 0, 0 | clean |
+| `npx eslint .` | 1 | same as run 1: the only error is in the git-ignored `.cache/u1-foundation/legacy-usage.ts`; 1 warning in `scripts/build-csv-contracts-fixture.ts`; 0 errors in tracked files |
+| Full Cypress against `vite preview` of the full build | 1 | 36 specs, 1,190 tests: 1,189 passed, 1 failed |
+| `member-pages-direction-a.cy.js` after the in-stage fix | 0 | 28 / 28, run twice |
+| `npm run lighthouse:batch -- --sample --port 4176` | 0 | 16 pages measured, 2 below 90 |
+
+**In-stage fix (run 2, attempt 1 of 2).** `member-pages-direction-a.cy.js` › "360 px, light › sets headings … on the page edges" failed with `members P.rm-members-checking: expected 34.39 to be at most 1`. On the first, cold visit the members' area was still showing "Checking your subscription…" when the file stub answered, so the layout check measured a transient status line; the screenshot shows the finished page. The other three width/theme runs passed. Fix: the test now waits for `[data-rm-members-loading]` to be hidden before measuring, as it already waits for the account page. Test-only. Re-run: 28 of 28, twice. Open observation: while it shows, the status line sits about 34 px in from the page edge at 360 px; not measured further.
+
+**Lighthouse, mobile (Lighthouse 13.7.0, Chromium):**
+
+| Page | Baseline (`main`) | Run 1 | Run 2 |
+|---|---|---|---|
+| `/index.html` | 92 | 85 | 100 |
+| `/news/index.html` | 87 | 85 | 99 |
+| `/news/2026-06-13-realtime-monitor-en.html` | 97 | 87 | 100 |
+| `/news/2026-02-10-biodiversity-citizenship-en.html` | 100 | 83 | **87** |
+| `/dashboard/index.html` | 91 | 86 | 100 |
+| `/dashboards/parties.html` | 90 | 87 | 99 |
+| `/politician-dashboard.html` | 74 | 86 | 99 |
+| `/political-intelligence.html` | 80 | 72 | **82** |
+| `/sitemap.html` | 89 | 86 | 99 |
+| `/learn/index.html` | — | 87 | 100 |
+| `/subscribe/index.html` | — | 84 | 96 |
+| `/sign-in/index.html` | — | 84 | 96 |
+| `/account/index.html` | — | 83 | 93 |
+| `/members/index.html` | — | 84 | 97 |
+| `/privacy.html` | — | 87 | 100 |
+| `/open-data/index.html` | — | 87 | 100 |
+
+Accessibility 99–100 on every page. One page is below its `main` score (the biodiversity article).
+
+**Diagnosis of the two pages below 90:**
+- **`/news/2026-02-10-biodiversity-citizenship-en.html` (87).** CLS 0.255 on `div.article-content`; with `*.woff2` blocked it scores 100 with CLS 0 (U2 builder's measurement). The serif web font is wider than its fallback, so the long `h1` rewraps when the font arrives and pushes the article down. Root cause: U1's font loading (`styles/foundation/base.css`). Fix: fallback `@font-face` rules with `size-adjust` / `ascent-override` matched to Source Serif 4 and Public Sans, so the fallback takes the same space.
+- **`/political-intelligence.html` (82, baseline 80).** CLS 0, scripts small (124 ms evaluation). The HTML is 5.96 MB (about 20,800 elements); `main` had 6.02 MB. Parse HTML & CSS 852 ms, Style & Layout 451 ms, TBT 460 ms, FCP/LCP 1.9 s. The page weight comes from the generator writing every item into one page, and was already below 90 on `main`. Fix: split or paginate the page (or render only the first part and load the rest on demand), which changes its generator, URLs and tests.
+
+**Escalation.** Construction autonomy is `autonomous` and 1 of 3 loop-backs is used, but the second fix is a change to how the political intelligence page is built (outside the design overhaul), and the person said before this run that they would decide on these two pages. So this run stops for the person (halt-and-ask) rather than looping back on its own. Options and estimated impact are in the Loop-Back Log under "Run 2 decision".
+
+## Run 1: 2026-12-08, at `f060a70bd1`
+
 Run on 2026-12-08 on branch `wip/persona-ui-redesign` at `f060a70bd1` plus this stage's one test fix, on Linux, Node from `.nvmrc`, Chromium for Cypress and Lighthouse.
 
 **Result: FAILED.** Every build and test command passed. The Lighthouse target (NFR1, AC2.3.2: 90 or more on every page) is **Not Met**. See the Loop-Back Log.
@@ -105,3 +153,14 @@ The shift happens in the shared frame, so it affects every page kind.
 - **Planned fix:** reserve the language picker's final size before the script runs: give `.rm-lang-picker-slot` the same minimum inline and block size as `.rm-language-select`, so the header wraps the same way before and after. Keep the fonts' `font-display` and fallback metrics as they are unless the shift stays above 0.1. Test first: a Vitest check on `frame.css` for the reserved size, and a Cypress check that the header height does not change after load at 360 px. Then re-run the 16-page Lighthouse sample.
 - **Estimated impact:** about 1–2 hours, no cost, low risk (styles only, no markup or behaviour change; the frame tests and `design-foundation.cy.js` guard it). Expected CLS below 0.05, which on the homepage's other metrics gives a performance score above 90. `/political-intelligence.html` (72, baseline 80) may still fall short and would then need its own look (its page weight).
 - **How it runs:** Construction runs stage by stage, so the loop-back reopens Code Generation for every unit (U2 changes, the other eight keep their work but each needs its plan approved again and a fresh review), unless Construction is switched to one unit at a time first, which reopens only U2.
+- **Outcome:** the person chose to switch to one unit at a time and reopen only U2. Fix committed in `193ca75e5d`; homepage CLS 0.283 → 0.021; 14 of 16 sampled pages at 90 or more (Run 2).
+
+### Run 2 decision (halt-and-ask) — 2026-12-08T08:33:20Z
+
+Two sampled pages are still below 90. Candidate fixes, with estimated impact:
+
+1. **Font fallback metrics (U1).** Add fallback `@font-face` rules with `size-adjust` and ascent/descent overrides for Source Serif 4 and Public Sans in `styles/foundation/base.css`, test first. Fixes the biodiversity article (expected 95–100) and reduces font shift on every older news page. Effort about 1–2 hours, no cost, low risk (styles only; the foundation tests and `design-foundation.cy.js` guard it). Reopens U1 only.
+2. **Split the political intelligence page (U8 / its generator).** Paginate or split the 6 MB page, or render the first part and load the rest on demand. Expected 90+. Effort about half a day to a day, no cost, medium risk: it changes the page's generator, possibly its URLs and sitemap entries, and its tests; the page was already at 80 on `main`, so this is a performance fix outside the design overhaul.
+3. **Accept the two pages for this work.** Record NFR1 as met on 14 of 16 sampled pages, with the two exceptions as known issues (the political intelligence page as an existing problem for its own story). No effort now.
+
+These can be combined (for example 1 now, 2 as a separate story).
