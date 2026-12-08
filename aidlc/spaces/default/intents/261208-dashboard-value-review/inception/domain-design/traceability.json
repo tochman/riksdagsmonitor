@@ -1,0 +1,145 @@
+{
+  "stage": "domain-design",
+  "upstream_ids": [
+    "US1.1",
+    "US1.2",
+    "US1.3",
+    "US1.4",
+    "US1.5",
+    "US1.6",
+    "US2.1",
+    "US3.1",
+    "US11.2",
+    "US4.1",
+    "US5.1",
+    "US6.1",
+    "US7.1",
+    "US8.1",
+    "US9.1",
+    "US10.1",
+    "US10.2",
+    "US11.1",
+    "US12.1",
+    "US13.1",
+    "US14.1",
+    "US15.1",
+    "US16.1"
+  ],
+  "coverage": [
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "DashboardFramework (ViewResult, KeyFigure); DashboardDataBuilder (DataDate)"
+    },
+    {
+      "id": "US1.2",
+      "status": "OK",
+      "target": "DashboardFramework (DrillPanel); DashboardDataBuilder (DrillItemSet)"
+    },
+    {
+      "id": "US1.3",
+      "status": "OK",
+      "target": "DashboardFramework"
+    },
+    {
+      "id": "US1.4",
+      "status": "OK",
+      "target": "DashboardFramework; DashboardViews (ViewDefinition)"
+    },
+    {
+      "id": "US1.5",
+      "status": "OK",
+      "target": "ProfilePageGenerator (ProfilePage); ProfileView; DashboardAccessGate (AccessPolicyEntry)"
+    },
+    {
+      "id": "US1.6",
+      "status": "N/A",
+      "target": "maintainer process story (review on the local preview, story records); no code component"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "LegacyChartModules; DashboardDataBuilder (PreparedFile)"
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "DashboardViews (ViewDefinition)"
+    },
+    {
+      "id": "US11.2",
+      "status": "OK",
+      "target": "ProfilePageGenerator (ProfilePage); ProfileView; DashboardDataBuilder (PersonFigures)"
+    },
+    {
+      "id": "US4.1",
+      "status": "OK",
+      "target": "DashboardViews (ViewDefinition)"
+    },
+    {
+      "id": "US5.1",
+      "status": "OK",
+      "target": "DashboardViews (ViewDefinition)"
+    },
+    {
+      "id": "US6.1",
+      "status": "OK",
+      "target": "DashboardViews (ViewDefinition)"
+    },
+    {
+      "id": "US7.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US8.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US9.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US10.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US10.2",
+      "status": "OK",
+      "target": "ProfilePageGenerator (ProfilePage); ProfileView; DashboardDataBuilder (PersonFigures)"
+    },
+    {
+      "id": "US11.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet, PersonFigures); LegacyChartModules"
+    },
+    {
+      "id": "US12.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US13.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US14.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US15.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    },
+    {
+      "id": "US16.1",
+      "status": "OK",
+      "target": "DashboardViews; DashboardDataBuilder (DrillItemSet); LegacyChartModules"
+    }
+  ]
+}

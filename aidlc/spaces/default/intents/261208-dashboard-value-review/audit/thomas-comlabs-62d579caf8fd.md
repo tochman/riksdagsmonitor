@@ -5819,3 +5819,541 @@
 **Answer Mode**: guide (reused from intent-capture)
 
 ---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T12:48:03Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/domain-design-questions.md
+**Context**: inception > domain-design > domain-design-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T12:48:06Z
+**Event**: DECISION_RECORDED
+**Stage**: domain-design
+**Decision**: Q1-Q4 (several charts per page, data dates, profile data, drill-down data owner)
+**Options**: |Q1: One view per section|Q1: One view, several charts|Q1: Per dashboard|Q2: Dates file from build|Q2: Views work it out|Q2: Date column per file|Q3: Free in HTML, rest per person|Q3: All in HTML, hidden|Q3: Shell only|Q4: One data builder|Q4: Separate drill-down builder|Q4: Builder per view
+**Question Id**: 8bd7a1cc
+**Question Type**: stage-question
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:07d28a02e3629676e17974931d73e5c281492f6f41e39c0fda9ffd5c0e009a06
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T12:48:51Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: picker
+**Picked**: ["One view per section","Dates file from build","Free in HTML, rest per person","One data builder"]
+**Message Id**: c8b7faa8
+**Open Questions**: 8bd7a1cc
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/domain-design-questions.md","entries":{"Design plan":"f767a5a49c9a98c4","Q1":"409f81660da1af01","Q2":"8c72526d8ebf13f7","Q3":"0b475a584be281ee","Q4":"713d0d7597493d1a"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:48:52Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: [Architect] When the kept "More charts" move into the shared dashboard framework, how should a dashboard page hold more than one chart?
+**Reply**: One view per section
+**Options**: ["One view per section","One view, several charts","Per dashboard"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:48:52Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: [Architect] Each "Data as of" date is the newest record in that chart's data, but the large exports (14 MB and 11 MB) never reach the browser. Where should the dates come from?
+**Reply**: Dates file from build
+**Options**: ["Dates file from build","Views work it out","Date column per file"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:48:52Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: [Architect] Each profile is a page per person and language. The free basics and free figure, and the subscriber figures, all come from public exports. The voting record comes from the server-checked members' file. How should a profile page get its data?
+**Reply**: Free in HTML, rest per person
+**Options**: ["Free in HTML, rest per person","All in HTML, hidden","Shell only"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:48:52Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: [Architect] Each subscriber dashboard's drill-down lists the members, votes, reports or ministers behind a bar, prepared at build time. Who should own that data?
+**Reply**: One data builder
+**Options**: ["One data builder","Separate drill-down builder","Builder per view"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T12:48:58Z
+**Event**: QUESTION_ANSWERED
+**Stage**: domain-design
+**Details**: Q1: One view per section; Q2: Dates file from build; Q3: Free in HTML, rest per person; Q4: One data builder
+**Message Id**: c8b7faa8
+**Person Reply**: One view per section\nDates file from build\nFree in HTML, rest per person\nOne data builder
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T12:50:40Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+**Context**: inception > domain-design > components.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T12:51:10Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md
+**Context**: inception > domain-design > decisions.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:51:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0cfc3463
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:51:43Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0cfc3463
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+**Duration ms**: 212
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:51:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1a624375
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:51:43Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1a624375
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md
+**Duration ms**: 194
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:51:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: e8545fa8
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:51:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: e8545fa8
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+**Duration ms**: 191
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:51:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: ce16642e
+**Sensor ID**: upstream-coverage
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:51:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: ce16642e
+**Sensor ID**: upstream-coverage
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+**Duration ms**: 196
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:51:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3f1ab98f
+**Sensor ID**: traceability
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:51:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3f1ab98f
+**Sensor ID**: traceability
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+**Duration ms**: 228
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-08T12:51:45Z
+**Event**: REVIEW_REQUESTED
+**Stage**: domain-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:ee1b1bb50ec0ebcbccacc78bb91db88628abc5c14e68b94c1bc783f48540abf3
+**Request Id**: review:67321f445fb4462a2d0c9501e3cbd7d4
+**Review File**: .aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.67321f445fb4462a2d0c9501e3cbd7d4.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-08T12:51:55Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T12:52:38Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.67321f445fb4462a2d0c9501e3cbd7d4.review.md
+**Context**: .aidlc-engine > reviews > domain-design > stage > 971d1cc401b30269 > 1.67321f445fb4462a2d0c9501e3cbd7d4.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-08T12:52:47Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: abae702add2b93687
+**Review File Digest**: .aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.67321f445fb4462a2d0c9501e3cbd7d4.review.md=5233e0d769eb2bb41c5d33a18680ff3a01a32a43009e4e45f53752d1546b0a23
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-08T12:52:47Z
+**Event**: HOST_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-08T12:52:54Z
+**Event**: REVIEW_COMPLETED
+**Stage**: domain-design
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:ee1b1bb50ec0ebcbccacc78bb91db88628abc5c14e68b94c1bc783f48540abf3
+**Artifact Fingerprint**: sha256:ee1b1bb50ec0ebcbccacc78bb91db88628abc5c14e68b94c1bc783f48540abf3
+**Request Id**: review:67321f445fb4462a2d0c9501e3cbd7d4
+**Review Record**: .aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json
+**Review Record Digest**: sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T12:53:00Z
+**Event**: DECISION_RECORDED
+**Stage**: domain-design
+**Decision**: Q5: profile pages per language vs one page per person translated in the browser
+**Options**: One page per person,Page per person and language,Per language for EN/SV only
+**Question Id**: 4cbb47e2
+**Question Type**: stage-question
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:932c768b1c95e9ff393c1a4a71c6fafeda759a482c0e67da1308b1b2e2c4d5b1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T12:53:14Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: picker
+**Picked**: ["One page per person"]
+**Message Id**: 43a7d889
+**Open Questions**: 8bd7a1cc, 4cbb47e2
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/domain-design-questions.md","entries":{"Design plan":"f767a5a49c9a98c4","Q1":"409f81660da1af01","Q2":"8c72526d8ebf13f7","Q3":"0b475a584be281ee","Q4":"713d0d7597493d1a"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:53:14Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: [Architect] For profiles, the requirements say "one page per person and language" (about 5,200 pages). But on 4 December you set the site rule: one page per URL, with the interface translated in the browser by i18next in 14 languages, and no per-language page copies. Which should profiles follow?
+**Reply**: One page per person
+**Options**: ["One page per person","Page per person and language","Per language for EN/SV only"]
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T12:53:50Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: grant
+**Grant**: turn-marker
+**Actor**: main
+**Stage**: domain-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T12:53:51Z
+**Event**: QUESTION_ANSWERED
+**Stage**: domain-design
+**Details**: One page per person
+**Message Id**: 43a7d889
+**Person Reply**: One page per person
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-08T12:53:58Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: domain-design
+**Tool**: Bash
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-08T12:54:05Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: domain-design
+**Checkpoint**: review-receipt
+**Changed**: (paths unavailable)
+**Recorded**: sha256:ee1b1bb50ec0ebcbccacc78bb91db88628abc5c14e68b94c1bc783f48540abf3
+**Current**: sha256:122894b81d32a7942eb7f7b6a6b2655d9b42adce5b54717e0ac35551658bb563
+**Details**: The Domain Design documents changed after they were reviewed; carrying on.
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:54:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4681a0c7
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:54:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4681a0c7
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+**Duration ms**: 201
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:54:05Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8a28eb9a
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:54:05Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8a28eb9a
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md
+**Duration ms**: 214
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:54:06Z
+**Event**: SENSOR_FIRED
+**Fire id**: 5c79d3b3
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:54:06Z
+**Event**: SENSOR_PASSED
+**Fire id**: 5c79d3b3
+**Sensor ID**: required-sections
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+**Duration ms**: 235
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:54:06Z
+**Event**: SENSOR_FIRED
+**Fire id**: f141e96a
+**Sensor ID**: upstream-coverage
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:54:06Z
+**Event**: SENSOR_PASSED
+**Fire id**: f141e96a
+**Sensor ID**: upstream-coverage
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md
+**Duration ms**: 198
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T12:54:07Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1ee03e9f
+**Sensor ID**: traceability
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T12:54:07Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1ee03e9f
+**Sensor ID**: traceability
+**Stage slug**: domain-design
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json
+**Duration ms**: 197
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-08T12:54:07Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: domain-design
+**Next Stage**: units-generation
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/decisions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json=passed; upstream-coverage@aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md=passed; traceability@aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/traceability.json=passed
+**Open Decisions**: 0
+**Question Id**: 0e3ae3d2
+**Question Type**: gate
+**Question Chat**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question Shows**: sha256:de106eb1396ddf9fa0bebad9af3d2787d3377ac5dc032c39c5e81da70f83f008
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T12:54:23Z
+**Event**: HUMAN_TURN
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 34e1380c
+**Open Questions**: 8bd7a1cc, 4cbb47e2, 0e3ae3d2
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/domain-design-questions.md","entries":{"Design plan":"f767a5a49c9a98c4","Q1":"409f81660da1af01","Q2":"8c72526d8ebf13f7","Q3":"0b475a584be281ee","Q4":"713d0d7597493d1a","Q5":"c626d1ae85615613"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T12:54:24Z
+**Event**: QUESTION_REPLIED
+**Session**: 11333d66-3b5b-4f4c-94e5-192cd5d99b0c
+**Question**: Domain Design complete. How would you like to proceed?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-08T12:54:30Z
+**Event**: GATE_APPROVED
+**Stage**: domain-design
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 34e1380c
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-01","fingerprint":"sha256:5cfdcc2b5e87a5349e579e921f14e1af7bb8219ac46372b34546cfd3ecb1b673","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-02","fingerprint":"sha256:ad89c532880066036afd40a17bf4a3236110eeedcd37ab4a54ce84faa0207ef5","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-03","fingerprint":"sha256:85b27f5138491af7fd2991472c3f5255e5ea8c405591a0162b56b9be0b064753","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-04","fingerprint":"sha256:25f87e4467550dbdb12e81bc52e951584be70bd8c1addb3ffb0fd02a7886cb60","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-05","fingerprint":"sha256:6a55338cd56c96d478e3bbfadf538b8669fd052af794ee12eef407df642852d4","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-06","fingerprint":"sha256:013c2b17f51287ccb2aa844cd6ea7a4cb0dded2d8a0d914941d0e3b3afbdaaed","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/inception/domain-design/components.md","id":"R-07","fingerprint":"sha256:6c50ca920fd43c21a4a368abbb71a9911e5bf5d823e50b30e543c749bd223855","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/domain-design/stage/971d1cc401b30269/1.json","digest":"sha256:9c45d2f65e865ab9f1f8a5a8b83cf634f149edfd85e5cf319905311a1d11c3ad"}}]}
+**Brief Digest**: sha256:7c404f2c94c8802c2c0928c328eaf8f226c3ff550fbfe6b86131399127467b68
+**Git Name**: github-actions[bot]
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-08T12:54:30Z
+**Event**: STAGE_COMPLETED
+**Stage**: domain-design
+**Validation Basis**: {"graphContract":"sha256:4e5ba0b6334a8c25f8dea5929cee93c113f34e58b422ef110b998ef5ff29e179","inputs":[{"artifact":"architecture","contentHash":"sha256:28501b4b795678a94b775a242ed494283ab8603cc5d050c59edff0a83a62d828","instanceCount":1,"presentCount":1,"producer":"reverse-engineering","required":false,"structureHash":"sha256:84fb406d20b43749d454d316f27ecd6391fee71e0a6f0f63f5631e3a721190cd"},{"artifact":"component-inventory","contentHash":"sha256:eae5238878e0ccc700ed36ae8c27bc4384d34609781ccaa2c803410d184ba993","instanceCount":1,"presentCount":1,"producer":"reverse-engineering","required":false,"structureHash":"sha256:aef96f1d943ab1a22dc48dfe6ed349dfaf5c657e437c03b7b59b23e6b8e457da"},{"artifact":"requirements","contentHash":"sha256:0d22b32c88508933ac0d20a71591b9af90c454078b71b78e918f43d1d38d80ce","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:005c900e254f0fb88d5a7c30e5e1f91538aa748e1f876f6ca808557a6b6417a8"},{"artifact":"stories","contentHash":"sha256:99dec07dc3d47d9c19a5914b0459413779d8bf422a5e816075ae91d8c278cfce","instanceCount":1,"presentCount":1,"producer":"user-stories","required":false,"structureHash":"sha256:e856e587b70e3e4196dd935d3b2acba096013a6ad4554b691193ac56cfda865b"}],"outputs":[{"artifact":"components","contentHash":"sha256:ebd037189c6602871d9074ea7a928c0dcbb4675fa5bd9363dbbb66e393d7a0f3","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:48cb2ef508bee858ae132f8d04bd73548970aac59a0439ad0c57d5d84f7faf49"},{"artifact":"decisions","contentHash":"sha256:98634183e76c519411aac7bc4bb209fc4ca92766904be5b600a558c1e806b360","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:0cc53de099647b88232a6c68a354cc541294bb203f356a2b0adf583dc25772a7"},{"artifact":"traceability","contentHash":"sha256:444cdaf2f4d0668f343081394a6edb1b1ec6e074017a3c15a7b353c9078febf8","instanceCount":1,"presentCount":1,"producer":"domain-design","required":true,"structureHash":"sha256:30c8e6a8b015933112b36554e560f0c4b1221f4347a79f5ac2ec24d5ec8cd8b9"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Domain Design approved by gate
+**Tokens In**: 60
+**Tokens Out**: 38343
+**Cache Read**: 6171785
+**Cache Write**: 151703
+**Cost USD**: 2.67
+**By Model**: opus-5-5=2.38; sonnet-5-5=0.29
+**By Agent**: main=2.38; aidlc-architecture-reviewer-agent=0.29
+**Tokens By Model**: opus-5-5=50/32.4k/5.9M/69.6k; sonnet-5-5=10/6k/286.5k/82.1k
+**Tokens By Agent**: main=50/32.4k/5.9M/69.6k; aidlc-architecture-reviewer-agent=10/6k/286.5k/82.1k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-08T12:54:30Z
+**Event**: STAGE_STARTED
+**Stage**: units-generation
+**Agent**: aidlc-architect-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
