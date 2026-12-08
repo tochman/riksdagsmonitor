@@ -1,0 +1,466 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T13:10:00Z"
+ },
+ "title": "Riksdagsmonitor dashboard review, refined (US-0106)",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 300,
+   "w": 960,
+   "h": 1500,
+   "title": "Read me first: what changed since the rough boards"
+  },
+  "Dashboard.dc.html": {
+   "x": 1040,
+   "y": 300,
+   "w": 1280,
+   "h": 2400,
+   "title": "Shared dashboard pattern, refined (shows every panel state)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DrillStates.dc.html": {
+   "x": 2400,
+   "y": 300,
+   "w": 1280,
+   "h": 1050,
+   "title": "Drill-down panel: ready, loading, failed, nothing behind this value"
+  },
+  "ChartStates.dc.html": {
+   "x": 3760,
+   "y": 300,
+   "w": 1280,
+   "h": 1300,
+   "title": "Chart panel: loading, error and no data"
+  },
+  "LockedView.dc.html": {
+   "x": 5120,
+   "y": 300,
+   "w": 1280,
+   "h": 1400,
+   "title": "Locked view: what subscribers get on this dashboard",
+   "is_interactive": true
+  },
+  "PartiesDark.dc.html": {
+   "x": 0,
+   "y": 3343,
+   "w": 1280,
+   "h": 2400,
+   "title": "Parties, dark theme",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MemberProfileDark.dc.html": {
+   "x": 1360,
+   "y": 3343,
+   "w": 1280,
+   "h": 2200,
+   "title": "Member profile, dark theme",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PartiesArabic.dc.html": {
+   "x": 2720,
+   "y": 3343,
+   "w": 1280,
+   "h": 2400,
+   "title": "Parties in Arabic, right to left",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MemberProfileArabic.dc.html": {
+   "x": 4080,
+   "y": 3343,
+   "w": 1280,
+   "h": 2200,
+   "title": "Member profile in Arabic, right to left",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PartiesPhone.dc.html": {
+   "x": 5440,
+   "y": 3343,
+   "w": 360,
+   "h": 4400,
+   "title": "Parties, phone 360 px",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Attendance.dc.html": {
+   "x": 0,
+   "y": 8386,
+   "w": 1280,
+   "h": 1500,
+   "title": "1 · Attendance (free)",
+   "is_interactive": true
+  },
+  "CloseVotes.dc.html": {
+   "x": 1360,
+   "y": 8386,
+   "w": 1280,
+   "h": 1500,
+   "title": "2 · Close votes (free)",
+   "is_interactive": true
+  },
+  "GovernmentAlignment.dc.html": {
+   "x": 2720,
+   "y": 8386,
+   "w": 1280,
+   "h": 1500,
+   "title": "3 · Government alignment (free)",
+   "is_interactive": true
+  },
+  "CommitteeWorkload.dc.html": {
+   "x": 4080,
+   "y": 8386,
+   "w": 1280,
+   "h": 1700,
+   "title": "4 · Committee workload (free)",
+   "is_interactive": true
+  },
+  "Parties.dc.html": {
+   "x": 0,
+   "y": 11229,
+   "w": 1280,
+   "h": 2400,
+   "title": "5 · Parties (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Coalitions.dc.html": {
+   "x": 1360,
+   "y": 11229,
+   "w": 1280,
+   "h": 2300,
+   "title": "6 · Coalitions (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Committees.dc.html": {
+   "x": 2720,
+   "y": 11229,
+   "w": 1280,
+   "h": 2550,
+   "title": "7 · Committees (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Ministers.dc.html": {
+   "x": 4080,
+   "y": 11229,
+   "w": 1280,
+   "h": 2300,
+   "title": "8 · Ministers (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Politician.dc.html": {
+   "x": 5440,
+   "y": 11229,
+   "w": 1280,
+   "h": 2400,
+   "title": "9 · Politician (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ElectionCycle.dc.html": {
+   "x": 0,
+   "y": 14922,
+   "w": 1280,
+   "h": 2300,
+   "title": "10 · Election cycle (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PreElection.dc.html": {
+   "x": 1360,
+   "y": 14922,
+   "w": 1280,
+   "h": 2300,
+   "title": "11 · Pre-election (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "SeasonalPatterns.dc.html": {
+   "x": 2720,
+   "y": 14922,
+   "w": 1280,
+   "h": 2300,
+   "title": "12 · Seasonal patterns (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AnomalyDetection.dc.html": {
+   "x": 4080,
+   "y": 14922,
+   "w": 1280,
+   "h": 2300,
+   "title": "13 · Anomaly detection (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Risk.dc.html": {
+   "x": 5440,
+   "y": 14922,
+   "w": 1280,
+   "h": 2300,
+   "title": "14 · Risk (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Profile.dc.html": {
+   "x": 0,
+   "y": 18365,
+   "w": 1280,
+   "h": 2200,
+   "title": "Shared profile pattern",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MemberProfile.dc.html": {
+   "x": 1360,
+   "y": 18365,
+   "w": 1280,
+   "h": 2200,
+   "title": "Member of the Riksdag profile (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MinisterProfile.dc.html": {
+   "x": 2720,
+   "y": 18365,
+   "w": 1280,
+   "h": 2100,
+   "title": "Minister profile (subscribers)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MemberProfileFree.dc.html": {
+   "x": 4080,
+   "y": 18365,
+   "w": 1280,
+   "h": 1500,
+   "title": "Member profile, free view (basics and attendance free)",
+   "expand": "fill"
+  },
+  "MinisterProfileFree.dc.html": {
+   "x": 5440,
+   "y": 18365,
+   "w": 1280,
+   "h": 1450,
+   "title": "Minister profile, free view (basics and bills free)",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Dashboard.dc.html",
+  "DrillStates.dc.html",
+  "ChartStates.dc.html",
+  "LockedView.dc.html",
+  "PartiesDark.dc.html",
+  "MemberProfileDark.dc.html",
+  "PartiesArabic.dc.html",
+  "MemberProfileArabic.dc.html",
+  "PartiesPhone.dc.html",
+  "Attendance.dc.html",
+  "CloseVotes.dc.html",
+  "GovernmentAlignment.dc.html",
+  "CommitteeWorkload.dc.html",
+  "Parties.dc.html",
+  "Coalitions.dc.html",
+  "Committees.dc.html",
+  "Ministers.dc.html",
+  "Politician.dc.html",
+  "ElectionCycle.dc.html",
+  "PreElection.dc.html",
+  "SeasonalPatterns.dc.html",
+  "AnomalyDetection.dc.html",
+  "Risk.dc.html",
+  "Profile.dc.html",
+  "MemberProfile.dc.html",
+  "MinisterProfile.dc.html",
+  "MemberProfileFree.dc.html",
+  "MinisterProfileFree.dc.html"
+ ],
+ "notes": {
+  "titleShared": {
+   "x": 0,
+   "y": 0,
+   "text": "Shared parts: read me, the dashboard pattern, drill-down and chart states, the locked view",
+   "kind": "title1",
+   "maxW": 6400
+  },
+  "titleVariants": {
+   "x": 0,
+   "y": 3043,
+   "text": "Variants: dark theme, Arabic (right to left), phone",
+   "kind": "title1",
+   "maxW": 5800
+  },
+  "titleFree": {
+   "x": 0,
+   "y": 8086,
+   "text": "Free dashboards: interface fixes only",
+   "kind": "title1",
+   "maxW": 5360
+  },
+  "noteAttendance": {
+   "x": 0,
+   "y": 10146,
+   "text": "Data: 2025 is the newest full year. 2020–21 are distorted by the pandemic pairing agreement (only 55 members voted), so no year from then is used.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteCloseVotes": {
+   "x": 1360,
+   "y": 10146,
+   "text": "Data (Q8): session 2013/14, the newest with full vote-by-vote records. Left out: FiU18 “Direktupphandling” 21–18, a source error with only 39 votes recorded.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteGovernmentAlignment": {
+   "x": 2720,
+   "y": 10146,
+   "text": "Data (Q8): session 2013/14. The government then was M, C, FP (now L) and KD, so those four show 100 %. Vote counts for 2013/14 differ by export (473 in the vote list, 479 here, 488 on Close votes); the review settles which count to show.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteCommitteeWorkload": {
+   "x": 4080,
+   "y": 10146,
+   "text": "Data: 2025, the newest full year. The joint committee UFöU (3 reports) is left off the chart.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "titleSubs1": {
+   "x": 0,
+   "y": 10929,
+   "text": "Subscriber dashboards 5–9, in hub order",
+   "kind": "title1",
+   "maxW": 6720
+  },
+  "noteParties": {
+   "x": 0,
+   "y": 13839,
+   "text": "Replaced: “this term against last” is now 2025 against 2021, since the export is yearly. Drill-down counts are all-time (the export is a snapshot that includes former members), so they show [N] until the review picks a period.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteCoalitions": {
+   "x": 1360,
+   "y": 13839,
+   "text": "Replaced: no last-term bar (the export adds up all years). The drill-down shows votes from 2013/14. The export has no date column, so its data date needs a source in the build.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteCommittees": {
+   "x": 2720,
+   "y": 13839,
+   "text": "Replaced: “how often the chamber follows the committee” is 99.5 %, too uniform to say much; shown instead: the share settled by a vote (16 %). Only the busiest committee’s reports were extracted; the others show [brackets].",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteMinisters": {
+   "x": 4080,
+   "y": 13839,
+   "text": "Replaced: “questions answered on time” (no data) by bills from Justice; “latest bills” (no bill titles per ministry) by the ministers and their bills. No last-term bar: ministry data starts in 2023.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "notePolitician": {
+   "x": 5440,
+   "y": 13839,
+   "text": "Replaced: “speeches” and “latest motions” (no data) by documents, votes cast and absence; the drill-down shows the member’s year in figures. Documents come from the politician export (the risk summary’s column is empty).",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "titleSubs2": {
+   "x": 0,
+   "y": 14622,
+   "text": "Subscriber dashboards 10–14, in hub order",
+   "kind": "title1",
+   "maxW": 6720
+  },
+  "noteElectionCycle": {
+   "x": 0,
+   "y": 17282,
+   "text": "Replaced: “subjects with the most votes” (no data) by the year in figures. 2026 holds the spring only. “This term” is 2023–2026 and “last term” 2019–2022, by year of the term; 2022, an election year, is year 4 of the last term.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "notePreElection": {
+   "x": 1360,
+   "y": 17282,
+   "text": "Replaced: “closest votes of autumn 2025” (vote data ends February 2025) by each election autumn against a usual one, since 2002. Autumn 2026 is not in the data yet.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteSeasonalPatterns": {
+   "x": 2720,
+   "y": 17282,
+   "text": "Replaced: “busiest weeks” (week data ends February 2025) by the quarter in figures.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteAnomalyDetection": {
+   "x": 4080,
+   "y": 17282,
+   "text": "Data: “what drove it” is the measure furthest from normal; the export has no topics or events, and holds 25 quarters.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteRisk": {
+   "x": 5440,
+   "y": 17282,
+   "text": "Replaced: “against last term” (no score history) by risk levels in the figures; “45 rules” by kinds of warning sign. Whether members are named is the Risk review’s call; names are plain text here.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "titleProfiles": {
+   "x": 0,
+   "y": 18065,
+   "text": "Profiles: a member and a minister, for subscribers and free visitors",
+   "kind": "title1",
+   "maxW": 6720
+  },
+  "noteMemberProfile": {
+   "x": 1360,
+   "y": 20625,
+   "text": "Replaced: photo by initials on the party colour; constituency left out; “votes with the party by subject” (needs a join the data lacks) by attendance against the party and chamber. Committee roles have no dates in the data.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  },
+  "noteMinisterProfile": {
+   "x": 2720,
+   "y": 20625,
+   "text": "Replaced: “questions answered on time” and “interpellations answered” (no data) by bills, documents, days in office and the ministry’s bills.",
+   "w": 620,
+   "fill": "gray",
+   "size": "m"
+  }
+ },
+ "designSystems": []
+}

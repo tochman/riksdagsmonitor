@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Election cycle dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Election cycle",
+ "slug": "election-cycle",
+ "access": "Subscribers",
+ "lede": "How the Riksdag’s work rises and falls over the four years between elections.",
+ "summary": "The chamber held more votes in each full year of this term, from 390 in 2023 to 452 in 2025, but fewer than in the same years of the last term. 2025 brought 4,617 documents, the most in a single year since 2021. Pick a year to compare it with last term.",
+ "figures": [
+  {
+   "value": "452",
+   "label": "Votes in 2025, the third year of the term"
+  },
+  {
+   "value": "4,617",
+   "label": "Documents in 2025, the most since 2021"
+  },
+  {
+   "value": "85 %",
+   "label": "Members present for votes in 2025"
+  },
+  {
+   "value": "684",
+   "label": "Votes in 2022, year 4 of the last term"
+  }
+ ],
+ "asOf": "June 2026",
+ "chartAsOf": "June 2026. 2026 holds the spring only; the autumn after the election is not in the data yet.",
+ "finding": "Votes rose each full year of this term, but stayed below the last term",
+ "chartNote": "Votes in the chamber per year of the term. Wide column this term, narrow column the same year last term.",
+ "kind": "columns",
+ "series": {
+  "a": "This term (2023–2026)",
+  "b": "Last term (2019–2022)"
+ },
+ "drill": true,
+ "drillWhat": "the year in figures",
+ "drillTitle": "the year in figures",
+ "drillLink": "Open every year since 2002",
+ "openIndex": 2,
+ "rows": [
+  {
+   "label": "Year 1 (2023)",
+   "value": 390,
+   "display": "390",
+   "cmp": 461,
+   "cmpDisplay": "was 461",
+   "more": "2023 against 2019, the same year last term.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "390 (was 461)"
+    },
+    {
+     "name": "Documents",
+     "detail": "3,395"
+    },
+    {
+     "name": "Motions",
+     "detail": "2,887"
+    },
+    {
+     "name": "Government bills",
+     "detail": "187"
+    },
+    {
+     "name": "Attendance",
+     "detail": "86 %"
+    }
+   ]
+  },
+  {
+   "label": "Year 2 (2024)",
+   "value": 423,
+   "display": "423",
+   "cmp": 426,
+   "cmpDisplay": "was 426",
+   "more": "2024 against 2020, the same year last term.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "423 (was 426)"
+    },
+    {
+     "name": "Documents",
+     "detail": "3,979"
+    },
+    {
+     "name": "Motions",
+     "detail": "3,421"
+    },
+    {
+     "name": "Government bills",
+     "detail": "211"
+    },
+    {
+     "name": "Attendance",
+     "detail": "85 %"
+    }
+   ]
+  },
+  {
+   "label": "Year 3 (2025)",
+   "value": 452,
+   "display": "452",
+   "cmp": 557,
+   "cmpDisplay": "was 557",
+   "more": "2025 against 2021, the same year last term.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "452 (was 557)"
+    },
+    {
+     "name": "Documents",
+     "detail": "4,617"
+    },
+    {
+     "name": "Motions",
+     "detail": "4,020"
+    },
+    {
+     "name": "Government bills",
+     "detail": "217"
+    },
+    {
+     "name": "Attendance",
+     "detail": "85 %"
+    }
+   ]
+  },
+  {
+   "label": "Year 4 (2026, January–June only)",
+   "value": 455,
+   "display": "455",
+   "cmp": 684,
+   "cmpDisplay": "was 684",
+   "more": "2026 against 2022, the same year last term.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "455 (was 684)"
+    },
+    {
+     "name": "Documents",
+     "detail": "785"
+    },
+    {
+     "name": "Motions",
+     "detail": "334"
+    },
+    {
+     "name": "Government bills",
+     "detail": "208"
+    },
+    {
+     "name": "Attendance",
+     "detail": "89 %"
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How does each party behave through the term?",
+   "shows": "Winning share per party, half-year by half-year."
+  },
+  {
+   "title": "Is this term like the ones before?",
+   "shows": "Votes and documents per year of the term, since 2002."
+  }
+ ],
+ "related": [
+  "Pre-election",
+  "Seasonal patterns",
+  "Anomaly detection"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

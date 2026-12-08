@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Risk dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Risk",
+ "slug": "risk",
+ "access": "Subscribers",
+ "lede": "Warning signs in members’ records, such as absence, added up per party.",
+ "summary": "A risk score is a prompt to look closer, not a judgement. It adds up warning signs in a member’s record, mostly absence. Left Party members score highest on average, 30.7; Moderates lowest, 21.2. Two of 410 members are at high risk.",
+ "figures": [
+  {
+   "value": "2",
+   "label": "Members at high risk, of 410 (serving and substitutes)"
+  },
+  {
+   "value": "166",
+   "label": "Members at medium risk"
+  },
+  {
+   "value": "1,027",
+   "label": "Absence warnings recorded for serving members (one member can have several), the most common sign"
+  },
+  {
+   "value": "30.7",
+   "label": "Average score in the Left Party, the highest"
+  }
+ ],
+ "asOf": "29 August 2026",
+ "chartAsOf": "29 August 2026, the newest warning in the member risk export.",
+ "finding": "Left Party members carry the highest scores, mostly from absence",
+ "chartNote": "Average risk score per party, 0–100, over serving members and substitutes. There is no score history to compare with last term.",
+ "kind": "bars",
+ "drill": true,
+ "drillWhat": "the members",
+ "drillTitle": "members with the highest scores",
+ "drillLink": "How the scores are built, by kind of warning sign",
+ "openIndex": 0,
+ "rows": [
+  {
+   "label": "Left Party (V)",
+   "value": 30.7,
+   "display": "30.7",
+   "cmpDisplay": "",
+   "more": "23 members: 2 low, 21 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 40 (V)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 41 (V)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Liberals (L)",
+   "value": 25.2,
+   "display": "25.2",
+   "cmpDisplay": "",
+   "more": "18 members: 7 low, 11 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 42 (L)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 43 (L)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Christian Democrats (KD)",
+   "value": 24.5,
+   "display": "24.5",
+   "cmpDisplay": "",
+   "more": "21 members: 11 low, 10 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 44 (KD)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 45 (KD)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Green Party (MP)",
+   "value": 24.4,
+   "display": "24.4",
+   "cmpDisplay": "",
+   "more": "26 members: 10 low, 16 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 46 (MP)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 47 (MP)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Centre Party (C)",
+   "value": 24.2,
+   "display": "24.2",
+   "cmpDisplay": "",
+   "more": "29 members: 13 low, 16 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 48 (C)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 49 (C)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Sweden Democrats (SD)",
+   "value": 22.1,
+   "display": "22.1",
+   "cmpDisplay": "",
+   "more": "81 members: 58 low, 22 medium, 1 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 50 (SD)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 51 (SD)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Social Democrats (S)",
+   "value": 21.5,
+   "display": "21.5",
+   "cmpDisplay": "",
+   "more": "134 members: 93 low, 40 medium, 1 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 52 (S)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 53 (S)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  },
+  {
+   "label": "Moderates (M)",
+   "value": 21.2,
+   "display": "21.2",
+   "cmpDisplay": "",
+   "more": "69 members: 47 low, 22 medium, 0 high. Highest scores first; what raised each score:",
+   "items": [
+    {
+     "name": "Member 54 (M)",
+     "detail": "score [NN] · mostly absence"
+    },
+    {
+     "name": "Member 55 (M)",
+     "detail": "score [NN] · absence and party discipline"
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "Which warning signs are most common?",
+   "shows": "Warnings by kind: absence, effectiveness, discipline, productivity, collaboration."
+  },
+  {
+   "title": "How are members spread across risk levels?",
+   "shows": "Low, medium and high, per party."
+  }
+ ],
+ "related": [
+  "Politician",
+  "Parties",
+  "Attendance"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Politician dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Politician",
+ "slug": "politician",
+ "access": "Subscribers",
+ "lede": "What each member of the Riksdag does: documents, votes and attendance.",
+ "summary": "A few members write most of the Riksdag’s documents. In the 12 months to 29 August 2026, 68 of 349 members wrote half of them, and the typical member wrote 22. Five of the ten most active writers are Green Party members. Pick a member to see their year in figures and open their profile.",
+ "figures": [
+  {
+   "value": "22",
+   "label": "Documents the typical member wrote last year"
+  },
+  {
+   "value": "68",
+   "label": "Members who wrote half of all documents"
+  },
+  {
+   "value": "10",
+   "label": "Members who wrote 100 or more"
+  },
+  {
+   "value": "349",
+   "label": "Members serving now"
+  }
+ ],
+ "asOf": "29 August 2026",
+ "chartAsOf": "29 August 2026, the newest record in the member exports.",
+ "finding": "Ten members wrote one in seven of the Riksdag’s documents last year",
+ "chartNote": "Documents (motions, questions and other papers) written in the 12 months to 29 August 2026. The ten most active serving members.",
+ "kind": "bars",
+ "trend": {
+  "label": "Measure",
+  "options": [
+   "Documents",
+   "Votes cast",
+   "Absence"
+  ],
+  "picked": 0
+ },
+ "drill": true,
+ "drillWhat": "the member’s year",
+ "drillTitle": "the last year in figures",
+ "drillLink": "Open this member’s profile",
+ "openIndex": 0,
+ "rows": [
+  {
+   "label": "Member 1 (M)",
+   "value": 205,
+   "display": "205",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "205"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "1,881"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "3.6 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 2 (M)",
+   "value": 192,
+   "display": "192",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "192"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "774"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "13.4 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 3 (independent)",
+   "value": 184,
+   "display": "184",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "184"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "564"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "24.1 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 4 (MP)",
+   "value": 150,
+   "display": "150",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "150"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "561"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "7.3 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 5 (SD)",
+   "value": 139,
+   "display": "139",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "139"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "1,620"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "21.5 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 6 (MP)",
+   "value": 136,
+   "display": "136",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "136"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "155"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "10.9 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 7 (MP)",
+   "value": 127,
+   "display": "127",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "127"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "387"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "10.0 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 8 (MP)",
+   "value": 104,
+   "display": "104",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "104"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "385"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "19.3 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 9 (MP)",
+   "value": 103,
+   "display": "103",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "103"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "274"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "10.2 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  },
+  {
+   "label": "Member 10 (MP)",
+   "value": 101,
+   "display": "101",
+   "more": "Last year in figures. The full record is on the profile.",
+   "items": [
+    {
+     "name": "Documents last year",
+     "detail": "101"
+    },
+    {
+     "name": "Documents in all",
+     "detail": "309"
+    },
+    {
+     "name": "Absent from votes in the last year",
+     "detail": "12.8 %"
+    },
+    {
+     "name": "Votes in the last year",
+     "detail": "971"
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How many documents do most members write?",
+   "shows": "Members by number of documents last year."
+  },
+  {
+   "title": "Look up a member",
+   "shows": "Find any serving member by name and open their profile."
+  },
+  {
+   "title": "How experienced is the chamber?",
+   "shows": "Members by years in the Riksdag."
+  }
+ ],
+ "related": [
+  "Parties",
+  "Risk",
+  "Ministers"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

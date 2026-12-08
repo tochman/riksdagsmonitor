@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared dashboard pattern, refined</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rm a{color:var(--rm-link)}.rm a:hover{color:var(--rm-link-hover)}
+.rm a[href="#main"]:focus{top:8px}
+.rm a:focus-visible,.rm button:focus-visible,.rm select:focus-visible{outline:3px solid var(--rm-focus);outline-offset:2px}
+@media (prefers-reduced-motion: no-preference){.rm-pulse{animation:rmp 1.4s ease-in-out infinite}}
+@keyframes rmp{50%{opacity:.45}}
+</style>
+</helmet>
+<div class="rm" dir="{{dir}}" lang="{{lang}}" style="--rm-link: {{c.link}}; --rm-link-hover: {{c.linkHover}}; --rm-focus: {{c.accent}}; font-family: {{fontText}}; color: {{c.ink}}; background: {{c.ground}}; font-size: 17px; line-height: 1.55">
+<a href="#main" style="position: absolute; inset-inline-start: 8px; top: -60px; background: {{c.ink}}; color: {{c.ground}}; padding: 10px 16px; border-radius: 4px; z-index: 10">{{t.skip}}</a>
+
+<header style="border-bottom: 1px solid {{c.rule}}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="display: grid">
+<a href="#" style="font-family: {{fontHead}}; font-weight: 700; font-size: 26px; line-height: 1.15; color: {{c.ink}}; text-decoration: none">Riksdagsmonitor</a>
+<span style="font-size: 14px; color: {{c.label}}">{{t.tagline}}</span>
+</div>
+<nav aria-label="{{t.mainNav}}" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 260px">
+<a href="#" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0">{{t.news}}</a>
+<a href="#" aria-current="page" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0; border-bottom: 3px solid {{c.accent}}; font-weight: 600">{{t.dashboards}}</a>
+<a href="#" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0">{{t.learn}}</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">{{t.language}}
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid {{c.input}}; border-radius: 0; background: {{c.ground}}; color: {{c.ink}}"><option>{{t.langName}}</option></select>
+</label>
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; color: {{c.ink}}; text-decoration: none; padding: 6px 0; font-weight: 600"><span aria-hidden="true" style="display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: {{c.infoGround}}; color: {{c.accent}}; font-size: 14px">AL</span>{{t.account}}</a>
+</sc-if>
+<sc-if value="{{free}}" hint-placeholder-val="{{ false }}">
+<a href="#" style="background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; padding: 11px 18px; font-weight: 600">{{t.subscribe}}</a>
+</sc-if>
+</div>
+</header>
+
+<main id="main" style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px">
+<nav aria-label="{{t.crumbNav}}" style="font-size: 15px; color: {{c.label}}"><a href="#">{{t.dashboards}}</a> <span aria-hidden="true">/</span> {{d.name}}</nav>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 14px">
+<h1 style="font-family: {{fontHead}}; font-weight: 600; font-size: 46px; line-height: 1.1; margin: 0">{{d.name}}</h1>
+<span style="font-size: 14px; font-weight: 600; color: {{c.sec}}; border: 1px solid {{c.input}}; padding: 2px 8px">{{d.access}}</span>
+</div>
+<p style="margin: 10px 0 0; color: {{c.sec}}; max-width: 64ch; font-size: 18px">{{d.lede}}</p>
+
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="sum-h" style="margin-top: 28px; border-top: 4px solid {{c.ink}}; border-bottom: 1px solid {{c.rule}}; padding: 16px 0 20px; max-width: 820px">
+<h2 id="sum-h" style="font-size: 15px; font-weight: 600; margin: 0 0 6px; color: {{c.sec}}">{{t.inShort}}</h2>
+<p style="margin: 0; font-family: {{fontHead}}; font-size: 21px; line-height: 1.5">{{d.summary}}</p>
+</section>
+
+<section aria-labelledby="fig-h" style="margin-top: 28px">
+<h2 id="fig-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 24px; margin: 0 0 12px">{{t.keyFigures}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid {{c.ink}}">
+<sc-for list="{{figures}}" as="f" hint-placeholder-count="4">
+<div style="padding: 16px 20px 14px 0; padding-inline: 0 20px; border-bottom: 1px solid {{c.rule}}; display: grid; gap: 4px; align-content: start">
+<div style="font-family: {{fontHead}}; font-size: 40px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums">{{f.value}}</div>
+<div style="font-size: 15px; color: {{c.sec}}; max-width: 30ch">{{f.label}}</div>
+<button type="button" onClick="{{f.copy}}" aria-label="{{f.copyLabel}}" style="justify-self: start; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; margin-top: 6px; padding: 8px 12px; min-height: 44px; border: 1px solid {{c.input}}; background: {{c.ground}}; color: {{c.ink}}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12"></rect><path d="M16 8V4H4v12h4"></path></svg>{{f.copyText}}</button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 15px; color: {{c.sec}}">{{asOfLine}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px">
+<p style="margin: 0; font-size: 15px; color: {{c.sec}}; flex: 1 1 520px">{{citeLine}}</p>
+<button type="button" onClick="{{copyCite}}" style="display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; min-height: 44px; border: 1px solid {{c.ink}}; background: {{c.ground}}; color: {{c.ink}}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12"></rect><path d="M16 8V4H4v12h4"></path></svg>{{citeBtn}}</button>
+</div>
+<p role="status" style="margin: 6px 0 0; font-size: 14px; color: {{c.label}}; min-height: 22px">{{copiedMsg}}</p>
+</section>
+</sc-if>
+
+<section aria-labelledby="main-h" style="margin-top: 32px">
+<h2 id="main-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 28px; line-height: 1.25; margin: 0; max-width: 40ch">{{d.finding}}</h2>
+<p style="margin: 6px 0 0; font-size: 15px; color: {{c.label}}">{{d.chartNote}}</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 16px">
+<sc-if value="{{hasTrend}}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="{{d.trend.label}}" style="display: flex; flex-wrap: wrap; border: 1px solid {{c.ink}}">
+<sc-for list="{{trendOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="font: inherit; font-size: 15px; padding: 10px 16px; border: 0; border-inline-end: 1px solid {{c.ink}}; background: {{o.bg}}; color: {{o.fg}}; cursor: pointer; min-height: 44px">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasSeries}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: {{c.sec}}">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 10px; background: {{c.accent}}"></span>{{d.series.a}}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 18px; height: 4px; background: {{c.cmp}}"></span>{{d.series.b}}</span>
+</div>
+</sc-if>
+<sc-if value="{{canDrill}}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 15px; color: {{c.sec}}">{{pickHint}}</span>
+</sc-if>
+</div>
+
+<div style="margin-top: 16px; border-top: 1px solid {{c.ink}}; padding-top: 8px">
+<sc-if value="{{isBars}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<sc-if value="{{canDrill}}" hint-placeholder-val="{{ true }}">
+<button type="button" aria-pressed="{{r.pressed}}" aria-controls="drill" onClick="{{r.pick}}" style="font: inherit; width: 100%; display: grid; grid-template-columns: minmax(110px, 240px) minmax(0, 1fr) 96px; align-items: center; gap: 14px; padding: 8px 6px; border: 0; border-bottom: 1px solid {{c.band}}; background: {{r.rowBg}}; color: {{c.ink}}; text-align: start; cursor: pointer; min-height: 44px">
+<span style="font-size: 16px; font-weight: {{r.weight}}">{{r.label}}</span>
+<span style="display: grid; gap: 3px">
+<span style="display: block; height: 16px; width: {{r.w}}; background: {{r.bar}}"></span>
+<sc-if value="{{r.hasCmp}}" hint-placeholder-val="{{ false }}"><span style="display: block; height: 4px; width: {{r.cw}}; background: {{c.cmp}}"></span></sc-if>
+</span>
+<span style="font-size: 16px; text-align: end; font-variant-numeric: tabular-nums">{{r.display}}<sc-if value="{{r.hasCmp}}" hint-placeholder-val="{{ false }}"><span style="display: block; font-size: 13px; color: {{c.label}}">{{r.cmpDisplay}}</span></sc-if></span>
+</button>
+</sc-if>
+<sc-if value="{{noDrill}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: minmax(110px, 240px) minmax(0, 1fr) 96px; align-items: center; gap: 14px; padding: 8px 6px; border-bottom: 1px solid {{c.band}}; min-height: 44px; box-sizing: border-box">
+<span style="font-size: 16px">{{r.label}}</span>
+<span style="display: block; height: 16px; width: {{r.w}}; background: {{c.accent}}"></span>
+<span style="font-size: 16px; text-align: end; font-variant-numeric: tabular-nums">{{r.display}}</span>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{isColumns}}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x: auto">
+<div style="display: flex; align-items: flex-end; gap: 6px; min-width: 560px; height: 300px; padding-top: 8px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+<button type="button" aria-pressed="{{r.pressed}}" aria-controls="drill" aria-label="{{r.label}}: {{r.display}}" onClick="{{r.pick}}" style="font: inherit; flex: 1 1 0; min-width: 40px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding: 0 2px; border: 0; background: {{r.rowBg}}; color: {{c.ink}}; cursor: pointer">
+<span style="font-size: 13px; font-variant-numeric: tabular-nums">{{r.display}}</span>
+<span style="display: flex; align-items: flex-end; gap: 3px; width: 100%; justify-content: center">
+<span style="display: block; width: 60%; height: {{r.ch}}; background: {{r.bar}}"></span>
+<sc-if value="{{r.hasCmp}}" hint-placeholder-val="{{ false }}"><span style="display: block; width: 14%; height: {{r.cch}}; background: {{c.cmp}}"></span></sc-if>
+</span>
+<span style="font-size: 13px; color: {{c.sec}}; font-weight: {{r.weight}}; white-space: nowrap">{{r.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: {{c.label}}">{{chartAsOf}}</p>
+
+<sc-if value="{{showPanel}}" hint-placeholder-val="{{ true }}">
+<section id="drill" aria-labelledby="drill-h" aria-busy="{{panelBusy}}" style="margin-top: 16px; border-top: 4px solid {{c.accent}}; background: {{c.band}}; padding: 18px 20px 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 16px">
+<h3 id="drill-h" tabindex="-1" style="font-family: {{fontHead}}; font-weight: 600; font-size: 22px; margin: 0">{{openRow.label}}: {{d.drillTitle}}</h3>
+<button type="button" onClick="{{close}}" style="font: inherit; font-size: 15px; padding: 8px 14px; border: 1px solid {{c.input}}; background: {{c.ground}}; color: {{c.ink}}; cursor: pointer; min-height: 44px">{{t.close}}</button>
+</div>
+
+<sc-if value="{{pReady}}" hint-placeholder-val="{{ true }}">
+<p style="margin: 4px 0 12px; font-size: 15px; color: {{c.sec}}">{{openRow.more}}</p>
+<ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid {{c.rule}}">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid {{c.rule}}">
+<sc-if value="{{it.isLink}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-weight: 600">{{it.name}}</a></sc-if>
+<sc-if value="{{it.isText}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 600">{{it.name}}</span></sc-if>
+<span style="color: {{c.sec}}; font-size: 15px">{{it.detail}}</span>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{hasDrillLink}}" hint-placeholder-val="{{ true }}"><p style="margin: 12px 0 0; font-size: 15px"><a href="#">{{d.drillLink}}</a></p></sc-if>
+</sc-if>
+
+<sc-if value="{{pLoading}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; border-top: 1px solid {{c.rule}}; padding-top: 10px; display: grid; gap: 12px">
+<div class="rm-pulse" style="height: 14px; width: 70%; background: {{c.skeleton}}"></div>
+<div class="rm-pulse" style="height: 14px; width: 58%; background: {{c.skeleton}}"></div>
+<div class="rm-pulse" style="height: 14px; width: 64%; background: {{c.skeleton}}"></div>
+</div>
+<p role="status" style="margin: 12px 0 0; font-size: 15px; color: {{c.sec}}">{{loadingMsg}}</p>
+</sc-if>
+
+<sc-if value="{{pFailed}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="margin-top: 12px; border: 1px solid {{c.err}}; background: {{c.errGround}}; padding: 14px 16px; display: grid; gap: 8px">
+<p style="margin: 0; display: flex; gap: 10px; align-items: flex-start"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{c.err}}" stroke-width="2" style="flex: none; margin-top: 3px"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 16.5v.5"></path></svg><span><strong>{{t.failedTitle}}</strong> {{t.failedBody}}</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center">
+<button type="button" style="font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; border: 0; background: {{c.accent}}; color: {{c.onAccent}}; cursor: pointer; min-height: 44px">{{t.tryAgain}}</button>
+<a href="#" style="font-size: 15px">{{t.openData}}</a>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; border-top: 1px solid {{c.rule}}; padding-top: 12px; display: grid; gap: 6px">
+<p style="margin: 0"><strong>{{t.emptyTitle}}</strong></p>
+<p style="margin: 0; font-size: 15px; color: {{c.sec}}">{{openRow.why}}</p>
+</div>
+</sc-if>
+</section>
+</sc-if>
+</section>
+
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="more-h" style="margin-top: 44px">
+<h2 id="more-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 24px; margin: 0 0 12px">{{t.more}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 32px; border-top: 1px solid {{c.ink}}">
+<sc-for list="{{d.moreCharts}}" as="m" hint-placeholder-count="3">
+<div style="padding: 14px 0; border-bottom: 1px solid {{c.rule}}">
+<h3 style="font-size: 17px; font-weight: 600; margin: 0">{{m.title}}</h3>
+<p style="margin: 2px 0 0; font-size: 15px; color: {{c.sec}}">{{m.shows}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<section aria-labelledby="rel-h" style="margin-top: 44px">
+<h2 id="rel-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 22px; margin: 0 0 10px">{{t.moreDash}}</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+<sc-for list="{{d.related}}" as="rl" hint-placeholder-count="3"><li><a href="#">{{rl}}</a></li></sc-for>
+</ul>
+</section>
+</main>
+
+<footer style="border-top: 1px solid {{c.rule}}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 12px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; color: {{c.label}}">
+<span>{{t.footer}}</span>
+<a href="#">{{t.about}}</a><a href="#">{{t.openData}}</a><a href="#">{{t.privacy}}</a><a href="#">{{t.a11y}}</a><a href="#">{{t.source}}</a>
+</div>
+<nav aria-label="{{t.langNav}}" style="max-width: 1200px; margin: 0 auto; padding: 0 24px 28px">
+<ul style="list-style: none; margin: 0; padding: 12px 0 0; border-top: 1px solid {{c.band}}; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px">
+<sc-for list="{{langs}}" as="l" hint-placeholder-count="14"><li><a href="#" lang="{{l.code}}" style="color: {{c.sec}}">{{l.name}}</a></li></sc-for>
+</ul>
+</nav>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: {{c.label}}">{{note}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"d":{"editor":null},"t":{"editor":null},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const EN = {
+      skip: 'Skip to content', tagline: 'Sweden’s parliament, explained. Open source.', mainNav: 'Main', crumbNav: 'Breadcrumb',
+      news: 'News', dashboards: 'Dashboards', learn: 'Learn', language: 'Language', langName: 'English',
+      account: 'Your account', subscribe: 'Subscribe', inShort: 'In short', keyFigures: 'Key figures',
+      copy: 'Copy', copied: 'Copied', copyCite: 'Copy citation', copiedFigure: 'Copied: {v} {l}, data as of {date}.', copiedCite: 'Citation copied.',
+      copyLabel: 'Copy this figure with its date and source: {v}, {l}',
+      asOf: 'Data as of {date}. Source: CIA open data, built from the Riksdag’s records.',
+      cite: 'How to cite this: Riksdagsmonitor, “{name}” dashboard, data as of {date}, riksdagsmonitor.com/dashboards/{slug}',
+      chartAsOf: 'Data as of {date}.', pick: 'Pick a bar to see {what} behind it.', close: 'Close',
+      loading: 'Loading {what}…', failedTitle: 'These details didn’t load.', failedBody: 'The chart and the rest of the page still work.',
+      tryAgain: 'Try again', openData: 'Open data', emptyTitle: 'Nothing behind this value.',
+      more: 'More charts on this dashboard', moreDash: 'More dashboards',
+      footer: 'Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.',
+      about: 'About', privacy: 'Privacy', a11y: 'Accessibility', source: 'Source code', langNav: 'Languages',
+      note: 'Refined mockup for the dashboard review (US-0106). Figures are from the CIA exports; member names are placeholders.'
+    };
+    const d = this.props.d ?? {
+      name: 'Parties', slug: 'parties', access: 'Subscribers', free: false,
+      lede: 'How each party has voted and won votes, this term and the last.',
+      summary: 'Two or three sentences: what the dashboard shows, and why it matters now.',
+      figures: [{ value: '[NN] %', label: 'One line on what this figure means' }, { value: '[NN]', label: 'One line on what this figure means' }, { value: '[N]', label: 'One line on what this figure means' }],
+      asOf: '[newest record date]', finding: 'The finding, written as one sentence in the reader’s words',
+      chartNote: 'What the bars count, over which period, and from which export.', kind: 'bars',
+      trend: { label: 'Period', options: ['This term', 'Last term'], picked: 0 },
+      series: { a: 'This term', b: 'Last term' }, drill: true, drillWhat: 'the members', drillTitle: 'the members behind this figure',
+      drillLink: 'Open the full list', openIndex: 0,
+      rows: [
+        { label: 'Party A', value: 80, display: '80 %', cmp: 70, cmpDisplay: 'was 70 %', more: 'Items behind this value.', items: [{ name: 'Member 1', detail: 'detail', href: true }, { name: 'Member 2', detail: 'no profile page yet' }] },
+        { label: 'Party B', value: 60, display: '60 %', cmp: 65, cmpDisplay: 'was 65 %', state: 'loading', items: [] },
+        { label: 'Party C', value: 40, display: '40 %', cmp: 30, cmpDisplay: 'was 30 %', state: 'failed', items: [] },
+        { label: 'Party D', value: 20, display: '20 %', cmp: 25, cmpDisplay: 'was 25 %', state: 'empty', why: 'One sentence on why nothing sits behind this value.', items: [] }
+      ],
+      moreCharts: [{ title: 'A chart title written as a question?', shows: 'One line on what it shows.' }],
+      related: ['Coalitions', 'Government alignment']
+    };
+    const t = { ...EN, ...(this.props.t || {}) };
+    const dark = (this.props.theme ?? d.theme ?? 'light') === 'dark';
+    const c = dark ? {
+      ground: '#15191f', ink: '#eef0f3', sec: '#c3cad4', label: '#aab3bf', link: '#8fb0ff', linkHover: '#b5caff', band: '#1c222b', rule: '#353c47',
+      input: '#6b7482', accent: '#8fb0ff', onAccent: '#15191f', infoGround: '#1b2333', err: '#ff8a8a', errGround: '#2e1a1c', cmp: '#8a93a1', sel: '#1b2333', barSel: '#eef0f3', skeleton: '#2a313b'
+    } : {
+      ground: '#ffffff', ink: '#15191f', sec: '#3d4654', label: '#4a5361', link: '#1f45b5', linkHover: '#15318a', band: '#eef1f6', rule: '#d9dde3',
+      input: '#858e9b', accent: '#1f45b5', onAccent: '#ffffff', infoGround: '#eef2fb', err: '#a4161a', errGround: '#fbeeee', cmp: '#8a93a1', sel: '#eef2fb', barSel: '#15191f', skeleton: '#e4e7ec'
+    };
+    const rtl = !!(this.props.t && this.props.t.dir === 'rtl');
+    const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+    const s = this.state || {};
+    const free = !!d.free;
+    const subs = !free;
+    const open = s.open !== undefined ? s.open : (d.openIndex ?? -1);
+    const period = s.period !== undefined ? s.period : (d.trend ? d.trend.picked : 0);
+    const canDrill = subs && !!d.drill;
+    let max = 0;
+    d.rows.forEach((r) => { max = Math.max(max, r.value, r.cmp ?? 0); });
+    const pct = (v) => (max ? Math.max(1, Math.round((v / max) * 100)) : 0) + '%';
+    const px = (v) => (max ? Math.max(2, Math.round((v / max) * 220)) : 0) + 'px';
+    const rows = d.rows.map((r, i) => {
+      const on = canDrill && i === open;
+      return {
+        ...r, w: pct(r.value), cw: pct(r.cmp ?? 0), ch: px(r.value), cch: px(r.cmp ?? 0),
+        hasCmp: r.cmp !== undefined && r.cmp !== null,
+        pressed: String(on), rowBg: on ? c.sel : 'transparent', bar: on ? c.barSel : c.accent, weight: on ? '600' : '400',
+        pick: () => this.setState({ open: i === open ? -1 : i })
+      };
+    });
+    const openRow = canDrill && open >= 0 ? rows[open] : null;
+    const st = openRow ? (openRow.state || ((openRow.items || []).length ? 'ready' : 'empty')) : 'none';
+    const figures = (d.figures || []).map((f, i) => ({
+      ...f, copyText: s.copied === i ? t.copied : t.copy, copyLabel: fill(t.copyLabel, { v: f.value, l: f.label }),
+      copy: () => this.setState({ copied: i })
+    }));
+    const trendOpts = d.trend ? d.trend.options.map((o, i) => ({
+      label: o, pressed: String(i === period), bg: i === period ? c.ink : c.ground, fg: i === period ? c.ground : c.ink,
+      pick: () => this.setState({ period: i })
+    })) : [];
+    const copiedMsg = s.copied === 'cite' ? t.copiedCite : (typeof s.copied === 'number' && figures[s.copied] ? fill(t.copiedFigure, { v: figures[s.copied].value, l: figures[s.copied].label, date: d.asOf }) : '');
+    return {
+      d, t, c, free, subs, canDrill, noDrill: !canDrill, rows, figures, trendOpts,
+      dir: rtl ? 'rtl' : 'ltr', lang: (this.props.t && this.props.t.lang) || 'en',
+      fontText: rtl ? '\'Noto Sans Arabic\', \'Public Sans\', system-ui, sans-serif' : '\'Public Sans\', system-ui, sans-serif',
+      fontHead: rtl ? '\'Noto Naskh Arabic\', \'Source Serif 4\', Georgia, serif' : '\'Source Serif 4\', Georgia, serif',
+      asOfLine: fill(t.asOf, { date: d.asOf }), citeLine: fill(t.cite, { name: d.name, date: d.asOf, slug: d.slug }),
+      chartAsOf: fill(t.chartAsOf, { date: d.chartAsOf || d.asOf }), pickHint: fill(t.pick, { what: d.drillWhat }),
+      loadingMsg: fill(t.loading, { what: d.drillWhat }),
+      citeBtn: s.copied === 'cite' ? t.copied : t.copyCite, copyCite: () => this.setState({ copied: 'cite' }), copiedMsg,
+      openRow: openRow || { label: '', items: [], more: '', why: '' }, showPanel: !!openRow,
+      items: (openRow ? openRow.items || [] : []).map((it) => ({ ...it, isLink: !!it.href, isText: !it.href })),
+      pReady: st === 'ready', pLoading: st === 'loading', pFailed: st === 'failed', pEmpty: st === 'empty', panelBusy: String(st === 'loading'),
+      hasDrillLink: !!d.drillLink,
+      close: () => this.setState({ open: -1 }),
+      hasTrend: subs && !!d.trend, hasSeries: subs && !!d.series,
+      isBars: d.kind !== 'columns', isColumns: d.kind === 'columns',
+      hasMore: !!(d.moreCharts && d.moreCharts.length), note: t.note,
+      langs: [
+        { code: 'en', name: 'English' }, { code: 'sv', name: 'Svenska' }, { code: 'da', name: 'Dansk' },
+        { code: 'no', name: 'Norsk' }, { code: 'fi', name: 'Suomi' }, { code: 'de', name: 'Deutsch' },
+        { code: 'fr', name: 'Français' }, { code: 'es', name: 'Español' }, { code: 'nl', name: 'Nederlands' },
+        { code: 'ar', name: 'العربية' }, { code: 'he', name: 'עברית' }, { code: 'ja', name: '日本語' },
+        { code: 'ko', name: '한국어' }, { code: 'zh', name: '中文' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

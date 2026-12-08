@@ -1,21 +1,22 @@
 # Code Quality Assessment: riksdagsmonitor
 
-Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
+Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`), and the Dashboard Findings and the TD-21 to TD-30 debt items from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
 
 ## Summary Scorecard
 
 | Dimension | Rating | Basis |
 |---|---|---|
 | Type safety | Good | `strict` in all tsconfigs, `no-explicit-any` set to error, 5 `any` occurrences in `src` plus `scripts` |
-| Test presence | Good | 249 Vitest files (about 3,810 cases), 22 Cypress specs; tests mirror `scripts/` subfolders |
-| Coverage gate | Fair | Threshold 80/80/70/70 enforced, but 159 exclusions narrow the denominator; the last report shows 87.94% lines |
+| Test presence | Good | 249 Vitest files (about 3,810 cases), 22 Cypress specs; tests mirror `scripts/` subfolders. *(2026-12-08)* 36 Cypress specs at `5e114186` |
+| Coverage gate | Fair | Threshold 80/80/70/70 enforced, but 159 exclusions narrow the denominator; the last report shows 87.94% lines. *(2026-12-08)* `src/browser/dashboards/**` is excluded, including the tested gate files |
 | Linting and static analysis | Good | ESLint in CI (blocking), CodeQL, Knip, SonarCloud config, HTMLHint, Scorecard |
 | CI/CD and supply chain | Good | Harden-runner everywhere, SHA-pinned actions, Dependabot, dependency review, SBOM and SLSA, OIDC deploy |
-| Error handling | Good (scripts), fair (browser) | Retry, backoff, retry queue, typed error envelopes. Some best-effort `catch {}` blocks (documented). Browser uses error boundaries and fallback UI. |
+| Error handling | Good (scripts), fair (browser) | Retry, backoff, retry queue, typed error envelopes. Some best-effort `catch {}` blocks (documented). Browser uses error boundaries and fallback UI. *(2026-12-08)* The framework has explicit loading, no-data and failure states; three older modules fall back to invented data instead |
 | Naming clarity | Good | Descriptive module and file names; consistent `@module` headers |
 | Function and file size | Fair to poor | 5 browser dashboards over 1,000 lines; `styles.css` at 14,262 lines; several 500 to 900-line script modules |
 | CSS architecture *(2026-12-06)* | Poor | Two design systems in one cascade; the newer one is imported first and loses ties (see Presentation Layer Findings) |
-| Duplication | Poor | Duplicated `js/` and `public/js/`, legacy IIFE dashboards duplicating TS dashboards, two CIA data trees, at least eight card systems. *(2026-12-06)* The 14 HTML copies per page family were removed on 2026-12-04 |
+| Duplication | Poor | Duplicated `js/` and `public/js/`, legacy IIFE dashboards duplicating TS dashboards, two CIA data trees, at least eight card systems. *(2026-12-06)* The 14 HTML copies per page family were removed on 2026-12-04. *(2026-12-08)* Party colours, translation tables and CSV fetching repeated per dashboard module; several CIA exports copied into two or three folders |
+| Data integrity in dashboards *(2026-12-08)* | Poor | Random values shown as data in Risk indicators; mock fallbacks in Coalitions and Unusual activity; "Last updated" set to today's date (see Dashboard Findings) |
 | Dead code | Fair | Knip in CI, but at least 9 orphan or legacy scripts remain (see `component-inventory.md`, Legacy and Orphan Scripts) |
 | Repository hygiene | Poor | 27,591 tracked files, most generated; about 84 MB of `political-intelligence*.html`, a 13.5 MB `sitemap.xml`, committed coverage and TypeDoc output |
 | Documentation volume | Very high | 35 root Markdown files (about 44k lines) plus agents, skills, prompts, and methodologies |
@@ -24,10 +25,22 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 ## Testing
 
 - **Unit**: Vitest 5 with happy-dom, the `forks` pool, and `maxWorkers: 1` (chosen for heap stability, per the config comment). `mockReset`, `restoreMocks`, and `clearMocks` are on. The setup file is `tests/setup.ts`.
-- **Contract tests** are a strong point: `tests/pir-status-contract/`, `cia-dashboard-entry-contract`, `vite-config-page-sets.test.ts`, `article-types.test.ts` (registry parity), `theme-init-ssot.test.ts`, and the gate-check tests.
+- **Contract tests** are a strong point: `tests/pir-status-contract/`, `cia-dashboard-entry-contract`, `vite-config-page-sets.test.ts`, `article-types.test.ts` (registry parity), `theme-init-ssot.test.ts`, and the gate-check tests. *(2026-12-08)* Also `cia-csv-contracts.test.ts` (29 column contracts), `dashboard-access-policy.test.ts` (hub table against `DASHBOARD_ACCESS`), `dashboard-gate-page.test.ts` (gate markup on every subscriber page).
 - **E2E**: Cypress against `vite preview` (port 4173). Specs cover homepage, accessibility, every dashboard per chart, CSV contracts, news, sitemap, and multi-language sanity. `retries: 0` (fail fast).
 - **Coverage**: v8, `all: true`, thresholds lines 80 / statements 80 / functions 70 / branches 70. The committed report (`docs/coverage/`, v1.0.102) shows statements 86.88%, branches 77.4%, functions 91.3%, and lines 87.94%. **Caveat**: 159 exclude entries remove browser-only and CLI glue from the denominator, with the rationale that Cypress or the workflows exercise them. Large browser dashboards are therefore mostly outside the unit coverage figure.
 - **Gaps**: no tests for the 4 Python scripts or for the shell deploy scripts (`deploy-s3.sh` has 357 lines). No IaC means no infrastructure tests are possible.
+
+### Tests that cover the dashboards *(2026-12-08)*
+
+| Area | Unit (Vitest) | End to end (Cypress) |
+|---|---|---|
+| Framework | `tests/dashboard-framework/` (11 test files plus `helpers.ts`: render, model, periods, patterns, chart globals, chart table, secondary charts, load, mount, lazy view, styles) | `dashboard-framework.cy.js` |
+| Views and summaries | `tests/dashboard-views/` (6), `tests/dashboard-summaries/summaries.test.ts`, `build-script.test.ts` | `dashboard-page.cy.js` |
+| Gate and access | `tests/public-pages/dashboard-gate.test.ts`, `dashboard-gate-wiring.test.ts`, `dashboard-gate-texts.test.ts`, `dashboard-access-policy.test.ts`, `dashboard-gate-page.test.ts`, `tests/members/gate.test.ts`, `tests/public-pages/members-access.test.ts`, `dashboard-styles.test.ts` | `members.cy.js` (members' gate) |
+| Pages and hub | `tests/dashboard-pages.test.js`, `tests/public-pages/dashboard-pages-direction-a.test.ts`, `dashboard-hub-direction-a.test.ts` | `dashboards-direction-a.cy.js`, `all-dashboards.cy.js`, `dashboards-no-scroll.cy.js` |
+| Older modules | `tests/party-dashboard.test.js`, `risk-dashboard.test.js`, `coalition-dashboard.test.js`, `committees-dashboard.test.js` | `dashboards-per-chart/` (11 specs plus `csv-contracts.cy.js`) |
+
+Not covered by any test found: whether a shown figure is real (no test fails on `Math.random()` output), data dates, and the six older modules without a unit test (ministry, politician, election cycle, pre-election, seasonal, anomaly).
 
 ## Linting, Formatting, Static Analysis
 
@@ -48,13 +61,15 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 
 | Finding | Location | Severity (assessment) |
 |---|---|---|
-| `innerHTML` with interpolated CSV-derived values (no escaping helper exists in `src/`) | `src/browser/dashboards/risk-dashboard.ts:897` and `:918`; 39 `innerHTML` uses across `src/browser` | Low to moderate: the data is first-party or upstream CIA, but the runtime fallback fetches from GitHub raw |
+| `innerHTML` with interpolated CSV-derived values (no escaping helper exists in `src/`) | `src/browser/dashboards/risk-dashboard.ts:897` and `:918`; 39 `innerHTML` uses across `src/browser`. *(2026-12-08)* 32 uses across 11 dashboard modules at `5e114186`; `risk-dashboard.ts:916` writes real member names next to random scores | Low to moderate: the data is first-party or upstream CIA, but the runtime fallback fetches from GitHub raw |
 | Runtime fallback to `raw.githubusercontent.com` | `src/browser/shared/data-loader.ts` `createDataSource`, `src/browser/cia/sources.ts` | Low: widens the CSP and trust boundary to GitHub |
 | No SRI on first-party assets (deliberate) | `vite.config.js` | Accepted risk, documented; contradicts the README claim |
 | Unpinned MCP package | `.github/copilot-mcp.json` `@playwright/mcp@latest` | Low to moderate (supply chain, dev and agent environment only) |
 | Secrets handling | MCP tokens read from env or the gh-aw config file; no hard-coded secrets found in `src`, `scripts`, or `js` by pattern scan | Good |
 | AI-authored content published without a human editor (doc claim) | `.github/workflows/news-*.md` | Reputational and integrity risk, mitigated by the analysis gate, sanitised rendering, and translation validators |
 | HTML sanitisation of rendered Markdown | `scripts/render-lib/markdown/sanitize-schema.ts` with `rehype-sanitize` | Good |
+| *(2026-12-08)* Subscriber dashboards gated only in the browser | `src/browser/dashboards/gate.ts`; the CSVs are public under `/cia-data/` | Accepted by design (product gate, open data); members' files are enforced on the server (`/api/members-file` allow-list) |
+| *(2026-12-08)* Invented scores attached to named people | `src/browser/dashboards/risk-dashboard.ts:906-916` random "ethics" top 10 with real names | Moderate (integrity and reputational, possibly defamatory for a political site); not a code-execution risk |
 
 ## Technical Debt Register
 
@@ -80,6 +95,35 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 | TD-18 *(2026-12-06)* | 560 news pages without the frame | Feb to early Apr 2026 articles with `<header role="banner">`, `language-switcher`, `site-footer`, no `data-rm-frame` | Re-render or migrate them before removing the legacy rules they use |
 | TD-19 *(2026-12-06)* | Chart colours outside the tokens | `src/browser/shared/theme.ts` green and neon palettes used by `dashboard-framework/chart.ts` | Read colours from the Direction A tokens |
 | TD-20 *(2026-12-06)* | Stale presentation metadata | `theme-color #0a0e27` (`render-lib/chrome/head.ts:223`, `index.html`); "system-ui only" comments in `styles.css` and `index.html`; no font preloads on the homepage and dashboard pages; `homepage.cy.js` test titled "should use system-ui font stack" | Update with the overhaul |
+| TD-21 *(2026-12-08)* | Invented values shown as data | `risk-dashboard.ts:236` (per-rule scores), `:673` (90-day series), `:787` (crisis resilience, while the real CSV goes unused), `:851` (trend), `:906` (random "ethics" top 10); `coalition-dashboard.ts` mock fallbacks; `anomaly-detection.ts:281-389` synthetic fallback | Delete; show the no-data or failure state instead, and add a test that fails on non-deterministic output |
+| TD-22 *(2026-12-08)* | "Last updated" is today's date | `party-dashboard.ts:1201` (`new Date()`, with an inline style) | Show the data's own latest date |
+| TD-23 *(2026-12-08)* | No data date anywhere in the framework or summaries | `dashboard-framework/types.ts` has no field; `build-dashboard-summaries` writes none | Carry each source's latest date into the summaries and a `ViewResult` field |
+| TD-24 *(2026-12-08)* | Stale and thin upstream exports | ballot export ends 2025-02-26; ministry effectiveness one ministry; pre-election quarterly 3 rows; behaviour 26 members | Upstream refresh, switch to fuller exports already present, or state the coverage in the finding |
+| TD-25 *(2026-12-08)* | Repeated per-module code | each older module defines its own `PARTY_COLORS`, 14-language label tables and CSV fetch; `politician-dashboard.ts` has its own CSV parser | One party-colour source (tokens), i18next texts, the shared loader |
+| TD-26 *(2026-12-08)* | Two rendering styles on one page | framework section plus "More charts" with old-style titles ("Effectiveness Trends (1990-2026)") and canvases pinned by per-chart Cypress specs | Move the useful charts into views, retire the rest with their specs |
+| TD-27 *(2026-12-08)* | Gate code outside coverage | `vitest.config.js` excludes `src/browser/dashboards/**`, which now includes the tested `gate.ts` and `access-policy.ts` | Narrow the exclusion to the older chart modules (also part of the Q5 coverage direction) |
+| TD-28 *(2026-12-08)* | Stale data manifest and page metadata | `cia-data/data-manifest.json` 2026-02-18, 69 files; dashboard `<meta name="description">` and `og:` texts with "50+ years of CIA platform data"; politician page "Work In Progress - Demo Data" banner | Regenerate or delete the manifest; rewrite the meta texts; remove the banner when the page uses real data only |
+| TD-29 *(2026-12-08)* | Duplicate copies of exports | coalition alignment in `coalition/`, `distribution/`, `party/`; ministry and risk files in two folders | One path per export, declared in `csv-contracts.ts` |
+| TD-30 *(2026-12-08)* | Missing CSV contracts for framework sources | the 5 summaries and several framework view sources are not in `csv-contracts.ts` | Add contracts so a renamed column fails a test |
+
+## Dashboard Findings *(2026-12-08)*
+
+Scope: the 14 dashboard pages, the hub, the gates, the framework and views, the older chart modules, the summaries builder and `cia-data/`, as listed in `reverse-engineering-timestamp.md`. The findings bear on whether each dashboard can show what the US-0106 boards draw.
+
+| # | Finding | Evidence | Effect on the intent |
+|---|---|---|---|
+| D1 | Framework is solid and shared | `dashboard-framework/` (1,347 lines, 12 test files): fixed order, states, period control, values table, CSV download | Board parts can be added once (summary box, data date, drill-down) and reach all 14 dashboards |
+| D2 | Contract lacks the drawn parts | No `summary`, `dataDate`, `citation`, `drillDown`, `related` in `ViewResult` | A contract extension is the first construction step; it changes the published `./dashboards/*` surface |
+| D3 | Free dashboards stop at early 2025 | ballot export latest `vote_date` 2025-02-26; `summaries/attendance.csv` 2024/25 `party_votes=1` | "This session" findings are about 2024/25 with one ballot; the data date must say so, or the boards' "this session" wording changes |
+| D4 | Invented data in three subscriber dashboards | TD-21 | Must go before subscribers pay for these dashboards |
+| D5 | Ministers dashboard reads one ministry | `distribution_ministry_effectiveness.csv` (12 rows, Kulturdepartementet) | Switch the main view to `distribution_ministry_productivity_matrix.csv` (11 ministries by year) |
+| D6 | Members lookup finds 26 people | `view_politician_behavioral_trends_sample.csv` (26 members) | The Attendance lookup and any per-member figure must use the risk summary (410 members) |
+| D7 | Several drawn figures have no source | questions answered on time, interpellations answered, latest bills and motions per ministry or member, speeches, constituency, photo | Drop or replace per figure with the maintainer's approval (brief's "data support" risk) |
+| D8 | Profiles have building blocks but no code | person id across member CSVs; members' voting history per person; page-generator and Vite page-set patterns | Profiles are new pages; one-page-per-person vs `?id=` is an open design choice (about 349 members plus ministers) |
+| D9 | Gate already does the partly-free split | dashboard gate (browser) and members' gate (server) exist side by side | A profile can show basics to everyone, CSV figures behind the dashboard gate and the voting record behind the members' gate |
+| D10 | Older modules carry the debt | 5 files over 1,000 lines, 32 `innerHTML`, own colours, texts and fetch (TD-25) | Moving charts into views is cheaper than restyling them in place |
+| D11 | Text volume | `dashboards` namespace about 44 KB of English JSON; every new label needs 14 locales and passes `check-interface-text` | New board texts are a large share of the work; native-speaker records are maintainer-only |
+| D12 | Orphan copies may confuse | `scripts/coalition-dashboard.ts`, `scripts/committees-dashboard.ts` (not run) | Do not edit these by mistake; candidates for deletion (TD-03) |
 
 ## Presentation Layer Findings *(2026-12-06)*
 
@@ -153,6 +197,8 @@ Clean, with 0 missing: `README.md`, `DATA_MODEL.md`, `WORKFLOWS.md`, `CONTRIBUTI
 
 **F8. Agent-facing documentation is executable policy.** `.github/prompts/` (about 2.8k lines), `analysis/methodologies/` (about 13.4k lines), and `analysis/templates/` are not passive docs: the agentic workflows import them, and the Analysis Gate enforces parts of them. They are the most operationally relevant documentation in the repo and are mostly recent (2026-05 to 2026-10). `scripts/prompts/v2/` (2026-03 to 2026-04) appears superseded **(hypothesis)**.
 
+**F9 *(2026-12-08)*. Data documentation in `cia-data/` is stale.** `data-manifest.json` (2026-02-18) lists 69 files and fields that no longer match the 143 CSVs; `cia-data/README.md` cites deleted `js/*-dashboard.js` files (F2). The dashboards' real data contract is `src/browser/cia/csv-contracts.ts` plus the view sources, now summarised in `api-documentation.md` section 7.
+
 ### Relevance Classification (for the person's documentation review)
 
 | Class | Documents | Rationale |
@@ -162,9 +208,11 @@ Clean, with 0 missing: `README.md`, `DATA_MODEL.md`, `WORKFLOWS.md`, `CONTRIBUTI
 | **C. Governance and ISMS records** (compliance value; review overdue) | `BCPPlan.md`, `End-of-Life-Strategy.md`, `FinancialSecurityPlan.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `LABELS.md`, `SWOT.md`, `MINDMAP.md`, `FLOWCHART.md`, `STATEDIAGRAM.md` | Needed for Hack23 ISMS alignment; review cycles lapsed |
 | **D. Strategic / future** | 9 `FUTURE_*.md` | Vision; no traceability to code or backlog |
 | **E. Content outputs misplaced as docs** | `SwedishElection2026PoliticalAttacks.md`, `media-framing-analysis.md`, `analysis/audits/*`, `analysis/weekly/*/weekly-synthesis.md` | Product output, not project documentation |
-| **F. Obsolete** | `PROJECT_DELIVERY_SUMMARY.txt`, `docs/JSDOC_README.md`, `scripts/prompts/v2/**` (hypothesis), `cia-data/IMPLEMENTATION_SUMMARY.md` and `cia-data/ANALYSIS_SUMMARY.md` (2026-02-09, **hypothesis**) | Refer to removed files or superseded tooling |
+| **F. Obsolete** | `PROJECT_DELIVERY_SUMMARY.txt`, `docs/JSDOC_README.md`, `scripts/prompts/v2/**` (hypothesis), `cia-data/IMPLEMENTATION_SUMMARY.md` and `cia-data/ANALYSIS_SUMMARY.md` (2026-02-09, **hypothesis**), *(2026-12-08)* `cia-data/data-manifest.json` | Refer to removed files or superseded tooling |
 | **G. Generated** | `docs/api|coverage|test-results|cypress|dependencies`, `analysis/daily/**`, `news/**` | Regenerated; do not hand-edit |
 
 ## Overall Assessment
 
 The hand-written code is disciplined: strict TS, strong CI and supply-chain controls, extensive contract tests, and modular refactors with stable shims. The main quality problems are structural rather than code-level: generated output stored in the source repository, page-level duplication across 14 languages, leftover legacy scripts, and a documentation portfolio whose size (about 44k root lines plus about 16k agent and methodology lines) exceeds the maintenance capacity evident since mid-2026. The result is measurable drift between the documentation and the code.
+
+*(2026-12-08)* For the dashboards specifically: the new framework, views, gate and summaries builder are well built and well tested. The older chart modules carry the debt (size, duplication, `innerHTML`, invented data), and the data itself is the main limit: the ballot-level export stops in February 2025 and several exports are thin, so some board figures cannot be shown with today's data.

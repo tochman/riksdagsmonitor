@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Coalitions dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Coalitions",
+ "slug": "coalitions",
+ "access": "Subscribers",
+ "lede": "Which parties vote alike, and how often.",
+ "summary": "Each pair among the Moderates, Christian Democrats and Liberals voted the same way in 84 % of votes, the closest pairs in the chamber, counted over all years in the data. On the other side, the Greens agree with the Social Democrats more often than the Left Party does. Pick a pair to see where it split.",
+ "figures": [
+  {
+   "value": "84 %",
+   "label": "Votes where the Moderates and Christian Democrats voted alike"
+  },
+  {
+   "value": "70 %",
+   "label": "The closest pair on the left: Greens and Social Democrats"
+  },
+  {
+   "value": "60 %",
+   "label": "Christian Democrats and Sweden Democrats, the closest pair with SD"
+  },
+  {
+   "value": "10,790",
+   "label": "Votes compared for each pair"
+  }
+ ],
+ "asOf": "[newest vote in the export]",
+ "chartAsOf": "[newest vote in the export]. The export adds up all years and has no date column.",
+ "finding": "Each pair among M, KD and L agrees in 84 % of votes; no pair on the left comes close",
+ "chartNote": "Share of votes where both parties voted the same way, all years together. Top 10 of 36 pairs.",
+ "kind": "bars",
+ "drill": true,
+ "drillWhat": "the votes",
+ "drillTitle": "votes where the pair split, 2013/14",
+ "drillLink": "Open every vote where this pair split",
+ "openIndex": 3,
+ "rows": [
+  {
+   "label": "KD and M",
+   "value": 84,
+   "display": "84 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 9,115. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "L and M",
+   "value": 84,
+   "display": "84 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 9,051. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "KD and L",
+   "value": 84,
+   "display": "84 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 9,048. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "C and L",
+   "value": 77,
+   "display": "77 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 8,262. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "C and KD",
+   "value": 76,
+   "display": "76 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 8,170. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "C and M",
+   "value": 74,
+   "display": "74 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 8,024. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "MP and S",
+   "value": 70,
+   "display": "70 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 7,598. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "MP and V",
+   "value": 69,
+   "display": "69 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 7,420. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "S and V",
+   "value": 64,
+   "display": "64 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 6,943. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "KD and SD",
+   "value": 60,
+   "display": "60 %",
+   "more": "Of 10,790 votes where both voted, they agreed in 4,548. Showing session 2013/14, the newest with vote-by-vote records.",
+   "items": [
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] yes, [party 2] no",
+     "href": true
+    },
+    {
+     "name": "[Vote title] ([report])",
+     "detail": "[date] · [party 1] no, [party 2] yes",
+     "href": true
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "Which parties vote alike, in every pair?",
+   "shows": "All 36 pairs as a grid."
+  },
+  {
+   "title": "Which blocs hold together?",
+   "shows": "Agreement inside the government side and inside the opposition."
+  }
+ ],
+ "related": [
+  "Parties",
+  "Government alignment",
+  "Close votes"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

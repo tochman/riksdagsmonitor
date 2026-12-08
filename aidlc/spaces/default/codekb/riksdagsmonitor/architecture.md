@@ -1,6 +1,6 @@
 # Architecture: riksdagsmonitor
 
-> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`. The Presentation Layer section and Transactions 4 and 5 come from the focused scan at commit `418d9609` (2026-12-06); the rest is from the full scan at `7013442c` and was not re-verified.
+> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`. The Presentation Layer section and Transactions 4 and 5 come from the focused scan at commit `418d9609` (2026-12-06). The Dashboards Layer section and Transactions 6 to 8 come from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The rest is from the full scan at `7013442c` and was not re-verified.
 
 ## Architecture Analysis
 
@@ -106,6 +106,8 @@ Text fallback:
 - Vite Build Plugins bundle Static Site Pages and emit news pages to `dist/`. The result is deployed to S3 and CloudFront, with GitHub Pages as DR.
 - In the browser, Homepage Dashboards and the CIA Intelligence Dashboard Entry use the CIA Data Library and Browser Shared Library. These fetch `cia-data/` CSVs same-origin, falling back to GitHub raw URLs.
 
+*(2026-12-08)* The browser dashboard side of this diagram is shown in more detail in the Dashboards Layer section below, using the component names Dashboard Pages and Hub, Subscriber Access Gates, Dashboard Framework and Views, Dashboard Chart Modules, Dashboard Summaries Builder and CIA Data Exports.
+
 ### Data Flow
 
 1. **Parliamentary data in.** `scripts/download-parliamentary-data.ts` (implementation in `scripts/download-parliamentary-data/` and `scripts/parliamentary-data/`) calls MCP tools such as `search_dokument`, `get_dokument_innehall`, and `search_voteringar`. A JSON-RPC 2.0 session runs with retry, timeout, and an error envelope. Results are persisted under `analysis/daily/<date>/<subfolder>/documents/` plus a `data-download-manifest.md`. Failed calls are queued in `data/mcp-retry-queue.json`.
@@ -113,7 +115,7 @@ Text fallback:
 3. **Analysis.** The Claude agent follows `.github/prompts/00` to `07` and `analysis/methodologies` and `analysis/templates`, writing 9 or 14 or more artifacts per run.
 4. **Gate.** `scripts/agentic/analysis-gate.ts` runs 10 check groups (artifact existence, per-document coverage, no-stubs, evidence citations, Mermaid validity, Pass-2 evidence, Family C and D structure, PIR status, Statskontoret evidence). A failure blocks article generation.
 5. **Publish.** `aggregate-analysis.ts` writes `article.md`. `render-articles.ts` uses unified/remark/rehype with a custom sanitise schema to write `news/<date>-<slug>-<lang>.html`. Index, RSS, sitemap, and chrome normalisers run in `prebuild`. A single PR per article type is opened through safe outputs. `news-pat-pr-fallback.yml` is the host-side PAT fallback.
-6. **Dashboards data.** `update-cia-csv-data.yml` refreshes `cia-data/**` daily from `Hack23/cia` and opens a PR. At deploy, `bake-stats-html.ts` bakes CIA stats into `index*.html`. In the browser, `src/browser/shared/data-loader.ts` fetches CSVs with 3 retries, exponential backoff, and a `localStorage` cache (default TTL 7 days) with quota eviction.
+6. **Dashboards data.** `update-cia-csv-data.yml` refreshes `cia-data/**` daily from `Hack23/cia` and opens a PR. At deploy, `bake-stats-html.ts` bakes CIA stats into `index*.html`. In the browser, `src/browser/shared/data-loader.ts` fetches CSVs with 3 retries, exponential backoff, and a `localStorage` cache (default TTL 7 days) with quota eviction. *(2026-12-08)* `prebuild` step 13 (`scripts/build-dashboard-summaries.ts`) turns the 14 MB ballot export, the 11 MB committee decisions, the member export, the minister roles and the yearly committee documents into five small CSVs under `cia-data/summaries/`, which the four free views load; the framework loader asks each URL once (`retries: 1`) and offers Try again.
 7. **Deploy.** `deploy-s3.yml` (manual `workflow_dispatch` since 2026-05-17) runs the full prebuild, the Vite build, `minify-dist.ts`, then `scripts/deploy-s3.sh` (sync with cache headers) using OIDC role `GithubWorkFlowRole`. `release.yml` (manual) builds an SBOM and SLSA attestations, deploys GitHub Pages, and publishes to npm with provenance.
 
 ### Key Design Decisions
@@ -131,8 +133,11 @@ Text fallback:
 | Local-first CSV with GitHub raw fallback | `src/browser/shared/data-loader.ts` `createDataSource` | Resilience. The browser may fetch third-party-hosted (GitHub) data at runtime; CSP must allow it. |
 | Dual TypeScript compilers (6.x and 7.x) | `package.json` `typescript`, `typescript-7` | Migration in progress, with two toolchains to keep green. |
 | Deploy by manual dispatch | `deploy-s3.yml` `on: workflow_dispatch` | Human control over production. Differs from the org default "deploy on merge". |
+| *(2026-12-08)* One dashboard section for every dashboard, older charts kept under "More charts" | `dashboard-framework/render.ts`, `mountWithCharts` in 10 older modules | Every dashboard gets the same order, states, table and CSV download, and the older charts keep working. Two rendering styles live on one page, and the older half carries most of the debt (see Dashboard Findings). |
+| *(2026-12-08)* Prebuilt summaries instead of 14 MB and 11 MB downloads | `scripts/build-dashboard-summaries/`, `dashboard-views/summaries.ts` (shared pure builders) | Fast free dashboards with figures identical to the browser analytics. A stale upstream export shows up as a stale summary with no warning. |
+| *(2026-12-08)* Product gate in the browser, data stays public | `dashboards/access-policy.ts`, `gate.ts`, `members/access.ts` | No server change per dashboard and the open-data promise is kept. Anyone can still fetch the CSVs; only the members' files are enforced on the server. |
 
-**Security and compliance implications.** (a) Agentic workflows run with read-only tokens and safe outputs (`permissions: contents: read`, `max-ai-credits`, `max-turns`), and harden-runner egress policies restrict outbound hosts. These are positive controls. (b) The `riksdag-regering` MCP server is external (onrender.com) and is a single upstream for parliamentary data: an integrity or availability dependency. (c) There is no infrastructure-as-code in the repo for S3, CloudFront, or IAM, so the documented multi-region replica (eu-west-1) and WAF cannot be verified from code. (d) Unescaped `innerHTML` with CSV-derived strings in dashboards is a low-to-moderate XSS vector if upstream CIA data were tampered with. Details are in `code-quality-assessment.md`.
+**Security and compliance implications.** (a) Agentic workflows run with read-only tokens and safe outputs (`permissions: contents: read`, `max-ai-credits`, `max-turns`), and harden-runner egress policies restrict outbound hosts. These are positive controls. (b) The `riksdag-regering` MCP server is external (onrender.com) and is a single upstream for parliamentary data: an integrity or availability dependency. (c) There is no infrastructure-as-code in the repo for S3, CloudFront, or IAM, so the documented multi-region replica (eu-west-1) and WAF cannot be verified from code. (d) Unescaped `innerHTML` with CSV-derived strings in dashboards is a low-to-moderate XSS vector if upstream CIA data were tampered with. Details are in `code-quality-assessment.md`. (e) *(2026-12-08)* The subscriber gate trusts the browser: a visitor can read any subscriber dashboard's data from `/cia-data/`. That is by design (ADR-002 per the module headers); profile fields meant for subscribers that come from public CSVs are a UI tier, not a secret.
 
 ### Improvement Opportunities
 
@@ -142,7 +147,8 @@ Text fallback:
 - Add IaC (CDK or CloudFormation) for S3, CloudFront, WAF, and the OIDC role, so documented controls are versioned and verifiable.
 - Finish the `article-types.json` registry wiring. The registry's own description says the aggregator, renderer, index generator, and validator are "planned follow-up work".
 - Remove legacy and orphan scripts (see `component-inventory.md`, Legacy and Orphan Scripts).
-
+- *(2026-12-08)* Extend the `DashboardView` contract (summary, data date, citation, drill-down, related links) so the board parts are built once; move each older module's useful charts into views and delete invented data (Risk, Coalitions, Unusual activity fallbacks).
+- *(2026-12-08)* Carry each source's latest date (for example the newest `vote_date`, `year` or `public_date`) into the summaries, so the data date shown is the data's and never today's.
 
 ## Presentation Layer: Pages, Frame, Styles and Languages
 
@@ -154,7 +160,7 @@ Text fallback:
 |---|---|---|---|---|---|
 | Homepage | `index.html` | Hand-maintained `<head>`; `<main>` between `rm-home:start/end` markers by `scripts/generate-homepage/` | `normalize-static-html-chrome` (modern pass) | `src/browser/main.ts` | Interface page (head script, i18next) |
 | Dashboard hub and 13 dashboard pages | `dashboard/index.html`, `dashboards/*.html` | Hand-maintained | `normalize-static-html-chrome` | `cia-entry.ts` (hub), `main.ts` (pages) | Interface page |
-| Politician dashboard | `politician-dashboard.html` | Hand-maintained | `normalize-static-html-chrome` | `main.ts` | Interface page (outside the 2026-12-06 scan) |
+| Politician dashboard | `politician-dashboard.html` | Hand-maintained | `normalize-static-html-chrome` | `main.ts` | Interface page (outside the 2026-12-06 scan; analyzed 2026-12-08, see Dashboards Layer) |
 | News list | `news/index.html` | `scripts/generate-news-indexes/template/` via `buildChrome` | `render-lib/chrome` | `i18n-entry.ts` | Interface page |
 | Articles | `news/<date>-<slug>-{en,sv}.html` | `scripts/render-lib/article.ts` via `buildChrome` (487 files); 560 older files never re-rendered | `render-lib/chrome`, or none (legacy) | `i18n-entry.ts` | Content page, EN or SV |
 | Learn | `learn/index.html`, `learn/<n>-<slug>-{en,sv}.html` | `scripts/generate-learn/` via `renderChromedPage` | `render-lib/chrome` | `i18n-entry.ts` | Index: interface page; lessons: content pages |
@@ -196,6 +202,61 @@ Consequences seen on Direction A pages (evidence in `code-quality-assessment.md`
 - `initI18n` loads `en` plus the active locale chunk and replaces the text of every `[data-i18n]`, `[data-i18n-attr]` and `[data-i18n-html]` element. Pages without `data-rm-lang` (articles, lessons, privacy, sitemap) keep their own language and only get the picker.
 - Frame labels have one source: the `frame` namespace in the locale files. The header and footer builders read it at build time (`scripts/render-lib/chrome/frame-text.ts`) and write the `data-i18n` keys; i18next replaces them in the browser.
 - New interface texts must pass `scripts/check-interface-text.ts` in `prebuild` (key parity across 14 locales, sentence case for `frame.*`, jargon list); the release mode also requires maintainer approval records in `i18n/copy-approvals.json` and native-speaker records in `i18n/native-checks.json`, which AI agents never write.
+
+## Dashboards Layer: Pages, Gate, Framework, Charts and Data *(2026-12-08)*
+
+> From the focused scan at commit `5e114186` (2026-12-08). Covers what intent `dashboard-value-review` changes.
+
+### Overview
+
+The 14 dashboards are 14 hand-maintained HTML pages (13 under `dashboards/`, plus `politician-dashboard.html` at the root) and one hub (`dashboard/index.html`). Each dashboard page has, inside `main.rm-page--dashboard`, a back link, the page's own `h1` and one-line summary, a framework section `section.rm-dashboard[data-rm-dashboard="<view id>"]` with a static `h2[data-rm-part="heading"]`, and links to related dashboards. Subscriber pages wrap all of that in `section.rm-gate[data-rm-gate="<slug>"]` and add the older module's container (for example `#party-dashboard`) under "More charts". Free pages have no gate and no "More charts".
+
+```mermaid
+flowchart LR
+  subgraph Page["Dashboard page (dashboards/slug.html or politician-dashboard.html)"]
+    H1["h1 name and one-line summary"]
+    GATESEC["section data-rm-gate (subscriber pages only)"]
+    FW["section data-rm-dashboard: framework section"]
+    MORE["older container, e.g. id party-dashboard: More charts"]
+    REL["More dashboards links"]
+  end
+  MAIN["src/browser/main.ts startDashboards"] --> GATE["Subscriber Access Gates: dashboards/gate.ts + access-policy.ts"]
+  GATE --> ACCESS["members/access.ts readAccess"]
+  ACCESS --> API["GET /api/subscription-status"]
+  MAIN --> LAZY["lazy-loader.ts IntersectionObserver"]
+  GATE -->|"subscribed: hand over gated containers"| LAZY
+  LAZY --> VIEWPAGE["dashboard-views/pages/*.ts (free views)"]
+  LAZY --> MOD["Dashboard Chart Modules: dashboards/*.ts init"]
+  VIEWPAGE --> FWK["Dashboard Framework and Views: mountDashboard, renderDashboard"]
+  MOD -->|"mountWithCharts(view, drawCharts)"| FWK
+  FWK --> LOAD["dashboard-framework/load.ts loadTables"]
+  MOD --> FETCH["own fetch or shared loadCSV"]
+  LOAD --> DATA["CIA Data Exports: /cia-data/*.csv and /cia-data/summaries/*.csv"]
+  FETCH --> DATA
+  SUMB["Dashboard Summaries Builder (prebuild step 13)"] --> DATA
+  FWK --> FW
+  MOD --> MORE
+```
+
+Text fallback: `main.ts` looks for a gate section. If there is one, the gate asks `members/access.ts` for the visitor's access (cached five minutes, otherwise `GET /api/subscription-status`) and only when the answer is "subscribed" hands the containers inside the gate to the lazy loader. Free pages hand their container over at once. The lazy loader imports either a free view's page entry, which mounts its view through the framework, or an older chart module, whose `init()` mounts its framework section and draws its own "More charts". The framework loads its CSVs through `load.ts` (same-origin, then the CIA repository on GitHub); the older modules fetch their own CSVs. The prebuild summaries builder writes the small CSVs the free views read.
+
+### The dashboard section contract
+
+A view (`DashboardView<D>` in `dashboard-framework/types.ts`) declares: `id` (texts under `dashboardViews.<camelCase id>`), `sources` (CSV files by key; the first is the download), optional `fullSource` (the full export a summary was built from), optional `prepare`, `periods` (oldest first), optional `defaultPeriod`, and `build(data, periodId, context)` returning a `ViewResult` (finding sentence, key `figures` with optional `previous`, a library-independent `chart` spec, `explainer` text, optional `table`, optional `extra` controls) or `{ empty: true }`.
+
+`renderDashboard` (`render.ts`) fills the section in a fixed order: heading (the finding written into the page's static `h2`), the static lead if present, period control (`select` when more than one period, written to `?period=`), key figures (`dl` with value and change against the previous period), the main chart in a `figure` with "What this shows" in an `aside` (plus a full-data link), the values table in a scrolling region, the `extra` area, and the CSV download link. States: loading (`aria-busy`, status "Loading the data…"), no data for the period (descriptive title, message, download link), load failure (message and Try again button), Chart.js missing (chart removed, table keeps every value).
+
+What the contract has no field for today, and the boards draw: a summary box ("In short"), a data date and citation line, a drill-down panel opened from a bar, related-dashboard links built from data, and member or minister name links.
+
+### Gate and tiers
+
+`DASHBOARD_ACCESS` (`access-policy.ts`) is the one list of slugs, tiers and container ids: 4 `free`, 10 `subscribers`. `initDashboardGate` (`gate.ts`) returns `'none'` without a gate section and `'free'` for a free slug; otherwise it shows `checking`, then `subscribed` (mount), `for-subscribers` (notice, Subscribe, Sign in back to the page with `?rm-gate=signed-in`, links to the free dashboards), `ended` (Renew) or `unavailable` (alert). Back from sign-in, it skips the cache, removes the parameter and moves focus to the `h1`. The flow is one-way: the gate decides, then mounts.
+
+The members' pages use a different, server-enforced gate (`members/gate.ts` `openGate`): the content area stays hidden until `/api/members-file` or `/api/members-briefings` answers 200, and 401 or 403 replies become sign-in, session-ended or renew notices. A partly free profile can use both: the dashboard gate for the stats drawn from public CSVs, and the members' file for the per-vote record.
+
+### Profiles (not built)
+
+No member or minister profile exists. Candidate building blocks found: the members' voting history (`/api/members-file?path=voting-history/<person id>.json`, built nightly for every seated member), the person id shared by every member-level CSV, the member and role exports listed in `api-documentation.md` section 7, the static page generators (`scripts/generate-content-pages/` pattern) and the Vite page sets (`vite.config.js`, guarded by `tests/vite-config-page-sets.test.ts`). Whether profiles are one page per person (about 349 members plus ministers, built in the prebuild) or one page reading `?id=` is a design decision for later stages.
 
 ## Interaction Diagrams
 
@@ -242,7 +303,7 @@ Text fallback: the scheduler triggers the compiled workflow. A pre-warm action i
 
 ### Transaction 2: Visitor opens the homepage and a dashboard loads
 
-> *(2026-12-06)* Since the redesign the homepage (`index.html`, one file, no `index_sv.html`) holds no dashboards; the same lazy flow below now runs on the `dashboards/*.html` pages and `politician-dashboard.html`, and the four framework views load Chart.js and PapaParse without D3. Transaction 4 shows the current page start-up with languages and the frame.
+> *(2026-12-06)* Since the redesign the homepage (`index.html`, one file, no `index_sv.html`) holds no dashboards; the same lazy flow below now runs on the `dashboards/*.html` pages and `politician-dashboard.html`, and the four framework views load Chart.js and PapaParse without D3. Transaction 4 shows the current page start-up with languages and the frame. *(2026-12-08)* Transactions 6 and 7 show the current dashboard flow with the subscriber gate and the framework section.
 
 ```mermaid
 sequenceDiagram
@@ -357,3 +418,112 @@ flowchart TD
 ```
 
 Text fallback: the frame texts come from the `frame` locale namespace and the menu from `current-section.ts`. The header and footer builders are used by `buildChrome` for every generated page (articles, news list, Learn, content and billing pages, sitemap, political intelligence) and by the normaliser, which replaces the header and footer of the hand-maintained homepage and dashboard pages without touching their `<main>`. The homepage generator rewrites only the homepage `<main>`. Then `i18n-static-pages` adds the language head script and alternates to interface pages, and the interface-text and hreflang checks run. The 560 legacy news pages have no frame header for the normaliser to match and are left as they are.
+
+### Transaction 6: Visitor opens a subscriber dashboard (gate, load, render) *(2026-12-08)*
+
+```mermaid
+sequenceDiagram
+  participant User as Visitor
+  participant Page as dashboards/parties.html
+  participant Main as main.ts startDashboards
+  participant Gate as dashboards/gate.ts
+  participant Acc as members/access.ts
+  participant API as GET /api/subscription-status
+  participant Lazy as lazy-loader.ts
+  participant Mod as dashboards/party-dashboard.ts
+  participant FW as dashboard-framework render.ts
+  participant Load as dashboard-framework load.ts
+  participant CSV as /cia-data CSVs
+
+  User->>Page: open page
+  Page-->>User: h1, summary and What you get (all visitors)
+  Page->>Main: initAll, then initI18n
+  Main->>Gate: initDashboardGate for data-rm-gate parties
+  Gate-->>User: status Checking your subscription
+  Gate->>Acc: readAccess
+  alt cached under 5 minutes
+    Acc-->>Gate: cached result
+  else ask the server
+    Acc->>API: GET with cookies
+    API-->>Acc: signedIn, status, active
+    Acc-->>Gate: subscribed, no-subscription, ended, signed-out or unavailable
+  end
+  alt subscribed
+    Gate->>Lazy: hand over containers inside data-rm-gate-dashboard
+    Lazy->>Mod: import and init when in view
+    Mod->>FW: mountWithCharts(partiesView, drawCharts)
+    FW->>Load: loadTables(view.sources)
+    Load->>CSV: same-origin, then GitHub fallback
+    alt load failed
+      FW-->>User: error message and Try again
+    else loaded
+      FW-->>User: finding, period, key figures, chart, What this shows, table, CSV link
+    end
+    Mod->>CSV: fetch More charts CSVs
+    Mod-->>User: More charts (Chart.js and D3)
+  else for-subscribers
+    Gate-->>User: For subscribers notice, Subscribe, Sign in, free dashboards
+  else ended
+    Gate-->>User: Subscription ended, Renew
+  else unavailable
+    Gate-->>User: alert, nothing mounted
+  end
+```
+
+Text fallback: every visitor gets the page's name, summary and "What you get" from the HTML. `main.ts` runs the gate on the page's gate section. The gate shows "Checking your subscription", reads the access result from the five-minute session cache or from `GET /api/subscription-status`, and only for "subscribed" hands the containers to the lazy loader. When the container comes into view, the older module's `init()` mounts its framework section, which loads the view's CSVs and draws the finding, period control, key figures, chart, "What this shows", table and CSV link, or an error with Try again; the module then draws its own "More charts". Otherwise the gate shows the subscriber notice with Subscribe, Sign in and links to the free dashboards, the renew notice, or an alert, and loads no chart code or data.
+
+### Transaction 7: Free dashboard and the prebuilt summary *(2026-12-08)*
+
+```mermaid
+flowchart TD
+  subgraph Build["prebuild step 13"]
+    SRC["cia-data: ballot export 14 MB, committee decisions 11 MB, politician export, minister roles, yearly committee documents"] --> SB["scripts/build-dashboard-summaries build.ts"]
+    SB --> PURE["dashboard-views/summaries.ts builders over shared/analytics"]
+    PURE --> OUT["cia-data/summaries: government-alignment, close-votes, attendance, attendance-members, committee-workload"]
+  end
+  subgraph Browser["Visitor browser, no gate"]
+    MAIN["main.ts: no data-rm-gate, hand over at once"] --> LV["dashboard-framework lazy-view.ts"]
+    LV --> PAPA["register PapaParse"]
+    LV --> CHART["start Chart.js, not awaited"]
+    LV --> PAGE["dashboard-views/pages/attendance.ts init"]
+    PAGE --> MD["mountDashboard(attendanceView)"]
+    MD --> RD["renderDashboard: loadTables(summary, behaviour, members)"]
+    RD --> FIG["finding, figures, table shown"]
+    CHART --> DRAW["chart drawn when Chart.js arrives, or left out"]
+    FIG --> DRAW
+  end
+  OUT --> RD
+```
+
+Text fallback: in the prebuild, the summaries step reads five CIA exports, runs the same pure builders the browser analytics use, and writes five small CSVs, failing without writing anything when a source is missing or empty. In the browser a free page has no gate, so `main.ts` hands its container over at once. The lazy view registers PapaParse, starts Chart.js without waiting for it and runs the page entry, which mounts the view. The framework loads the summary CSVs and shows the finding, figures and table first, then draws the chart when Chart.js arrives or leaves it out with the table kept.
+
+### Transaction 8: Drill-down from a dashboard to a profile (target, not built) *(2026-12-08)*
+
+```mermaid
+sequenceDiagram
+  participant User as Visitor
+  participant Dash as Members or Ministers dashboard
+  participant Panel as drill-down panel (to build)
+  participant Prof as profile page (to build)
+  participant Acc as members/access.ts
+  participant CSV as /cia-data member and role CSVs
+  participant MF as GET /api/members-file voting-history id
+
+  User->>Dash: press a bar or a name
+  Dash->>Panel: open panel for that member or ministry
+  Panel-->>User: latest items and Full profile link
+  User->>Prof: open profile for person id
+  Prof->>CSV: load basics (name, party, roles, years)
+  Prof-->>User: breadcrumb, name, role line, committees and roles (free)
+  Prof->>Acc: readAccess
+  alt subscribed
+    Prof->>CSV: load figures (attendance, rebellions, motions, questions)
+    Prof->>MF: load the member's votes (server-checked)
+    MF-->>Prof: votes this term
+    Prof-->>User: In short, key figures with data date, finding, latest activity
+  else not subscribed
+    Prof-->>User: Stats and voting record are for subscribers, Subscribe, Sign in
+  end
+```
+
+Text fallback: this is the target flow drawn on the boards, mapped to the parts that exist. Pressing a bar or a name on the Members or Ministers dashboard opens a drill-down panel (to be built) with a link to the full profile (to be built). The profile loads the basics from the public member and role CSVs and shows them to everyone. It then reads the access result: subscribers also get the figures from public CSVs and the member's per-vote record from the server-checked members' file; other visitors get one panel saying the stats and voting record are for subscribers, with Subscribe and Sign in. The figures from public CSVs are hidden only in the interface; the voting record is protected on the server.

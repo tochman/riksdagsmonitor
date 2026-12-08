@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Minister profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Profile" p="{{p}}" locked="{{locked}}" theme="{{theme}}" hint-size="100%,2100px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 2100}, "theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "locked": {"editor": "boolean", "default": false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { p: {
+ "name": "Minister 3",
+ "initials": "M3",
+ "partyColor": "#1B49DD",
+ "partyInk": "#ffffff",
+ "parent": "Ministers",
+ "path": "profiles/ministers/[person id]",
+ "role": "Minister for Social Services, Ministry of Health and Social Affairs",
+ "facts": [
+  {
+   "k": "Party",
+   "v": "Moderates (M)"
+  },
+  {
+   "k": "Minister since",
+   "v": "9 September 2025"
+  },
+  {
+   "k": "Days in office",
+   "v": "355"
+  }
+ ],
+ "freeFigure": {
+  "title": "Free: bills since taking office",
+  "value": "17",
+  "label": "Government bills Minister 3 has put to the Riksdag from 9 September 2025 to 29 August 2026"
+ },
+ "summary": "Minister 3 has led social services for the Moderates since September 2025 and has put 17 bills to the Riksdag. The ministry sent 27 bills in 2025, the third most of any ministry.",
+ "figures": [
+  {
+   "value": "17",
+   "label": "Bills put to the Riksdag since taking office"
+  },
+  {
+   "value": "8",
+   "label": "Documents signed last year"
+  },
+  {
+   "value": "355",
+   "label": "Days in office"
+  },
+  {
+   "value": "27",
+   "label": "Bills from the ministry in 2025"
+  }
+ ],
+ "asOf": "29 August 2026",
+ "barsTitle": "The ministry sent the third most bills in 2025",
+ "chartAsOf": "the end of 2025",
+ "barsNote": "Government bills sent to the Riksdag in 2025, the five busiest ministries.",
+ "bars": [
+  {
+   "label": "Finance",
+   "value": 65,
+   "display": "65"
+  },
+  {
+   "label": "Justice",
+   "value": 45,
+   "display": "45"
+  },
+  {
+   "label": "Health and Social Affairs",
+   "value": 27,
+   "display": "27"
+  },
+  {
+   "label": "Rural Affairs and Infrastructure",
+   "value": 22,
+   "display": "22"
+  },
+  {
+   "label": "Climate and Enterprise",
+   "value": 17,
+   "display": "17"
+  }
+ ],
+ "rolesTitle": "Offices held",
+ "roles": [
+  {
+   "what": "Minister for Social Services",
+   "when": "Since 9 September 2025"
+  },
+  {
+   "what": "[Earlier office]",
+   "when": "[from] – [to]"
+  }
+ ],
+ "tabs": [
+  {
+   "label": "Bills",
+   "note": "",
+   "items": [
+    {
+     "title": "[Bill title] (prop. [number])",
+     "meta": "[date]",
+     "href": true
+    },
+    {
+     "title": "[Bill title] (prop. [number])",
+     "meta": "[date]",
+     "href": true
+    }
+   ]
+  }
+ ],
+ "related": [
+  "Ministers",
+  "Government alignment",
+  "Committees"
+ ],
+ "lockedList": [
+  "Key figures, ready to copy and cite",
+  "How the ministry compares with the others",
+  "Every bill they have put to the Riksdag"
+ ]
+}, locked: !!(this.props.locked ?? false), theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

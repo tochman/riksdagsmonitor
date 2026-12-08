@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seasonal patterns dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Seasonal patterns",
+ "slug": "seasonal-patterns",
+ "access": "Subscribers",
+ "lede": "When in the year the Riksdag votes, and when it writes.",
+ "summary": "Most votes fall in April to June, before the summer break, and 2025 had more than usual: 254 against an average of 208. Autumn is for writing: October to December brings most of the year’s motions. Pick a quarter for its figures.",
+ "figures": [
+  {
+   "value": "254",
+   "label": "Votes in April–June 2025"
+  },
+  {
+   "value": "208",
+   "label": "Votes in an average April–June since 2002"
+  },
+  {
+   "value": "3,451",
+   "label": "Documents in October–December 2025, the motion period"
+  },
+  {
+   "value": "2",
+   "label": "Votes in July–September 2025, the summer break"
+  }
+ ],
+ "asOf": "June 2026",
+ "chartAsOf": "the end of 2025, the newest full year (2026 holds January–June).",
+ "finding": "Votes peak before the summer break; 2025 had more than usual",
+ "chartNote": "Votes in the chamber per quarter. Wide column 2025, narrow column the average since 2002.",
+ "kind": "columns",
+ "series": {
+  "a": "2025",
+  "b": "Average 2002–2025"
+ },
+ "drill": true,
+ "drillWhat": "the quarter in figures",
+ "drillTitle": "the quarter in figures",
+ "drillLink": "Open every quarter since 2002",
+ "openIndex": 1,
+ "rows": [
+  {
+   "label": "Jan–Mar",
+   "value": 147,
+   "display": "147",
+   "cmp": 149,
+   "cmpDisplay": "avg 149",
+   "more": "Jan–Mar 2025 against the average since 2002.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "147 (average 149)"
+    },
+    {
+     "name": "Documents",
+     "detail": "246 (average 374)"
+    }
+   ]
+  },
+  {
+   "label": "Apr–Jun",
+   "value": 254,
+   "display": "254",
+   "cmp": 208,
+   "cmpDisplay": "avg 208",
+   "more": "Apr–Jun 2025 against the average since 2002.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "254 (average 208)"
+    },
+    {
+     "name": "Documents",
+     "detail": "196 (average 253)"
+    }
+   ]
+  },
+  {
+   "label": "Jul–Sep",
+   "value": 2,
+   "display": "2",
+   "cmp": 5,
+   "cmpDisplay": "avg 5",
+   "more": "Jul–Sep 2025 against the average since 2002.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "2 (average 5)"
+    },
+    {
+     "name": "Documents",
+     "detail": "724 (average 849)"
+    }
+   ]
+  },
+  {
+   "label": "Oct–Dec",
+   "value": 49,
+   "display": "49",
+   "cmp": 85,
+   "cmpDisplay": "avg 85",
+   "more": "Oct–Dec 2025 against the average since 2002.",
+   "items": [
+    {
+     "name": "Votes",
+     "detail": "49 (average 85)"
+    },
+    {
+     "name": "Documents",
+     "detail": "3,451 (average 2,967)"
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "Which weeks are busiest?",
+   "shows": "Votes per week; week-level data ends in February 2025."
+  }
+ ],
+ "related": [
+  "Election cycle",
+  "Anomaly detection",
+  "Pre-election"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

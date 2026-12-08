@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Committees dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2550px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2550}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Committees",
+ "slug": "committees",
+ "access": "Subscribers",
+ "lede": "What each committee handles, and how the chamber decides on its reports.",
+ "summary": "The Health and Welfare Committee handled the most documents in 2025, 557, though fewer than in 2021. Most committees handled less than four years ago; Foreign Affairs and Defence handled more. The chamber backed the committee in nearly every decision; one in six was settled by a vote.",
+ "figures": [
+  {
+   "value": "557",
+   "label": "Documents the Health and Welfare Committee handled in 2025, the most"
+  },
+  {
+   "value": "338",
+   "label": "Committee reports the chamber decided in 2025"
+  },
+  {
+   "value": "16 %",
+   "label": "Decisions in 2025 settled by a vote rather than acclamation"
+  },
+  {
+   "value": "−38 %",
+   "label": "Fall in the Social Insurance Committee’s documents since 2021, the largest"
+  }
+ ],
+ "asOf": "28 May 2026",
+ "chartAsOf": "the end of 2025, the newest full year (decisions run to 28 May 2026).",
+ "finding": "Health and Welfare handles the most documents; most committees handle fewer than four years ago",
+ "chartNote": "Documents each committee handled. Thick bar 2025, thin bar 2021. Top 10 of 16 committees.",
+ "kind": "bars",
+ "trend": {
+  "label": "Year",
+  "options": [
+   "2025",
+   "2024",
+   "2023"
+  ],
+  "picked": 0
+ },
+ "series": {
+  "a": "2025",
+  "b": "2021"
+ },
+ "drill": true,
+ "drillWhat": "the latest reports",
+ "drillTitle": "latest reports and how the chamber decided",
+ "drillLink": "Open every report from this committee",
+ "openIndex": 0,
+ "rows": [
+  {
+   "label": "Health and Welfare (SoU)",
+   "value": 557,
+   "display": "557",
+   "cmp": 617,
+   "cmpDisplay": "was 617",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "Subsidiaritetsprövning av förslag om genetiskt modifierade mikroorganismer (SoU37)",
+     "detail": "26 Mar 2026 · by acclamation, the committee’s proposal won",
+     "href": true
+    },
+    {
+     "name": "Barn och unga inom socialtjänsten (SoU19)",
+     "detail": "7 Oct 2025 · by acclamation, the committee’s proposal won",
+     "href": true
+    },
+    {
+     "name": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg (SoU1)",
+     "detail": "19 Sep 2025 · by acclamation, the committee’s proposal won",
+     "href": true
+    },
+    {
+     "name": "Skarpare verktyg till Inspektionen för vård och omsorg (SoU8)",
+     "detail": "19 Aug 2025 · by acclamation, the committee’s proposal won",
+     "href": true
+    },
+    {
+     "name": "Stärkt skydd för barn som riskerar att fara illa (SoU11)",
+     "detail": "19 Aug 2025 · by acclamation, the committee’s proposal won",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Transport (TU)",
+   "value": 498,
+   "display": "498",
+   "cmp": 538,
+   "cmpDisplay": "was 538",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Environment and Agriculture (MJU)",
+   "value": 429,
+   "display": "429",
+   "cmp": 533,
+   "cmpDisplay": "was 533",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Justice (JuU)",
+   "value": 378,
+   "display": "378",
+   "cmp": 464,
+   "cmpDisplay": "was 464",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Education (UbU)",
+   "value": 334,
+   "display": "334",
+   "cmp": 364,
+   "cmpDisplay": "was 364",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Constitution (KU)",
+   "value": 321,
+   "display": "321",
+   "cmp": 319,
+   "cmpDisplay": "was 319",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Civil Affairs (CU)",
+   "value": 316,
+   "display": "316",
+   "cmp": 327,
+   "cmpDisplay": "was 327",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Industry and Trade (NU)",
+   "value": 249,
+   "display": "249",
+   "cmp": 308,
+   "cmpDisplay": "was 308",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Taxation (SkU)",
+   "value": 248,
+   "display": "248",
+   "cmp": 345,
+   "cmpDisplay": "was 345",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "Foreign Affairs (UU)",
+   "value": 219,
+   "display": "219",
+   "cmp": 182,
+   "cmpDisplay": "was 182",
+   "more": "The 5 newest reports the chamber has decided.",
+   "items": [
+    {
+     "name": "[Report title] ([report])",
+     "detail": "[date] · [how it was decided]",
+     "href": true
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How much does each committee deliver, year by year?",
+   "shows": "Reports per committee since 2002."
+  },
+  {
+   "title": "When are committees busiest?",
+   "shows": "Reports per committee by quarter."
+  }
+ ],
+ "related": [
+  "Committee workload",
+  "Ministers",
+  "Close votes"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

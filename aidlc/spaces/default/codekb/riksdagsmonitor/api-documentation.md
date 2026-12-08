@@ -1,7 +1,7 @@
 # API Documentation: riksdagsmonitor
 
 The public site **exposes no server-side API of its own**; it is a static site. Its API surfaces are:
-(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call and (6) the page markup contracts the browser modules rely on. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06); sections 1 to 4 from the full scan at `7013442c`.
+(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call, (6) the page markup contracts the browser modules rely on and (7) the CIA data exports the dashboards read. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06), extended by the focused scan at `5e114186` (2026-12-08), which also wrote section 7; sections 1 to 4 come from the full scan at `7013442c`.
 
 ## 1. Consumed (outbound) APIs
 
@@ -43,10 +43,12 @@ The public site **exposes no server-side API of its own**; it is a static site. 
 
 Agents additionally use MCP servers declared in `.github/copilot-mcp.json` and gh-aw frontmatter: `riksdag-regering`, `scb` (`@jarib/pxweb-mcp@2.0.0`), `world-bank` (`worldbank-mcp@1.0.1`), `github`, `filesystem`, `memory`, `sequential-thinking`, and `playwright` (`@playwright/mcp@latest`, unpinned).
 
+*(2026-12-08)* `scripts/build-members-content/` (nightly, `nightly-members-content.yml`) also calls the Riksdag open-data votes API directly (`riksdag-votes.ts`) for every seated member's votes this term; its output is the members' voting-history files (section 5).
+
 ### 1.3 CIA data (browser and CI)
 
 - **CI**: `.github/workflows/update-cia-csv-data.yml` resolves a `Hack23/cia` ref to a SHA and refreshes the tracked `cia-data/**/*.csv` and `cia-data/production-stats.json`. Helper scripts: `cia-data/download-csv.sh`, `refresh-dashboard-data.sh`, `validate-csv.sh`, `scripts/update-stats-from-cia.ts`, `scripts/load-cia-stats.ts` (env `CIA_EXTRACTION_SUMMARY_URL`).
-- **Browser**: same-origin `GET /cia-data/<subsystem>/<file>.csv`. On failure it falls back to `https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/<file>.csv` (about 20 files; `src/browser/cia/sources.ts`, `src/browser/dashboards/*`). The CSV column contracts are declared in `src/browser/cia/csv-contracts.ts` and checked by `csv-validator.ts`. A fixture is built by `scripts/build-csv-contracts-fixture.ts`, with E2E coverage in `cypress/e2e/dashboards-per-chart/csv-contracts.cy.js`.
+- **Browser**: same-origin `GET /cia-data/<subsystem>/<file>.csv`. On failure it falls back to `https://raw.githubusercontent.com/Hack23/cia/master/service.data.impl/sample-data/<file>.csv` (about 20 files; `src/browser/cia/sources.ts`, `src/browser/dashboards/*`). The CSV column contracts are declared in `src/browser/cia/csv-contracts.ts` and checked by `csv-validator.ts`. A fixture is built by `scripts/build-csv-contracts-fixture.ts`, with E2E coverage in `cypress/e2e/dashboards-per-chart/csv-contracts.cy.js`. *(2026-12-08)* The framework views build the same pair with `ciaSource(path, repoFile)` (`dashboard-views/shared.ts`): `/cia-data/<path>` first, then `service.data.impl/sample-data/<file>` on GitHub; the summaries under `/cia-data/summaries/` have no GitHub fallback. The file inventory and fields are in section 7.
 - **Schema tooling**: `npm run sync-schemas`, `validate-data`, `check-updates`, `generate-types` (scripts `sync-cia-schemas.ts`, `validate-against-cia-schemas.ts`, `check-cia-schema-updates.ts`, `generate-types-from-cia-schemas.ts`). `schemas/cia/README.md` notes that upstream CIA provides only Markdown schema docs; the two local JSON schemas are hand-made.
 
 ## 2. Published library API (npm `riksdagsmonitor`)
@@ -65,11 +67,27 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 - Peer dependencies (optional): `chart.js 4.6.1`, `chartjs-plugin-annotation 3.1.0`, `d3 7.9.2`, `papaparse 5.7.0`.
 - `sideEffects` lists the global-registration modules.
 - Generated reference: TypeDoc at `docs/api/` (served at `/docs/api/`).
+- *(2026-12-08)* `./dashboards/*` now also exports `access-policy` and `gate`; a change to `DashboardView` or `DASHBOARD_ACCESS` is a change to the published surface (**hypothesis**: no external consumer is known).
 
 ### Data loader contract (`src/browser/shared/data-loader.ts`)
 
 - `loadText(source: DataSource, options?: LoadOptions)` tries `source.primary` and then `source.fallbacks[]` in order. Each URL gets `fetchWithRetry` (default 3 attempts, backoff 2000 ms times the attempt number). It caches in `localStorage` under `rdm_dl_<key>` with a default TTL of 7 days, evicts the oldest entries on `QuotaExceededError`, and throws once every source has failed.
 - `loadCSV` parses with PapaParse when it is present and otherwise uses a simple parser. `loadJSON<T>` parses JSON.
+- *(2026-12-08)* The dashboard framework calls `loadCSV(createDataSource(path, repoPath), { retries: 1, retryBackoff: 0 })` for every source in parallel and turns the first rejection into `{ ok: false, reason, file }` (`dashboard-framework/load.ts`); the page's Try again button repeats the load.
+
+### Dashboard view contract (`src/browser/dashboard-framework/types.ts`) *(2026-12-08)*
+
+| Member | Type | Meaning |
+|---|---|---|
+| `id` | `string` (kebab-case) | Texts under `dashboardViews.<camelCase id>` (`title`, `finding`, `explainer`, …) |
+| `sources` | `Record<string, CsvSource>` (`path`, optional `repoPath`) | CSV files by key; the first is the CSV download |
+| `fullSource` | `CsvSource`, optional | Full export behind a summary, linked under "What this shows" |
+| `prepare` | `(tables) => D`, optional | Shape the loaded rows |
+| `periods` | `(data, context) => PeriodOption[]` | Periods oldest first; ids such as `2024`, `session:2024/25`, `all` |
+| `defaultPeriod` | `(options) => string`, optional | Defaults to the newest |
+| `build` | `(data, periodId, context) => ViewResult \| EmptyResult` | `finding`, `figures[]` (`key`, `label`, `value`, `unit: count\|percent\|score`, `previous`), `chart` (`type: bar\|line`, `labels`, `series[]` with `null` gaps, `unit`, `horizontal`, `labelHeading`), `explainer`, optional `table` (`caption`, `columns`, `rows` of text, number or `{ text, href }`), optional `extra(host)` |
+
+`renderDashboard(view, container, options)` returns a `DashboardHandle` (`ok`, `periodId`, `setPeriod`, `destroy`). `mountDashboard(view)` finds the page's first `[data-rm-dashboard]`; `mountWithCharts(view, drawCharts)` mounts it and runs an older module's charts.
 
 ## 3. Static machine-readable outputs (public contracts)
 
@@ -82,6 +100,7 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 | `data/news-articles.json` | `scripts/extract-news-metadata.ts` | JSON index of articles |
 | `news/metadata/*.json` | newsroom workflows | quality metrics and workflow state (schemas `quality-metrics.schema.json`, `workflow-state.schema.json`) |
 | `manifest.json`, `public/site.webmanifest`, `public/robots.txt` | static | PWA manifest, robots |
+| *(2026-12-08)* `cia-data/**/*.csv`, `cia-data/summaries/*.csv` | CIA Data Sync, Dashboard Summaries Builder | CSV, public open data (section 7) |
 
 ## 4. Internal CLI contracts (pipeline steps)
 
@@ -94,6 +113,8 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 | `npm run generate-rss`, `generate-sitemap`, `generate-sitemap-html`, `generate-political-intelligence` | see section 3 | |
 | `npm run validate-article`, `validate-news`, `validate-translations`, `validate-exec-brief-translations`, `validate:mermaid`, `check:*` | validators | exit code gate |
 | Analysis gate | `scripts/agentic/index.ts` (`validateAnalysisGate(dir)`) | analysis folder to `GateValidationResult` (pass/fail with failures) |
+| *(2026-12-08)* prebuild step 13 | `npx tsx scripts/build-dashboard-summaries.ts` | five CIA exports to `cia-data/summaries/*.csv`; exit 0, or 1 naming the failing file with no file written |
+| *(2026-12-08)* nightly members' content | `scripts/build-members-content/cli.ts` (`nightly-members-content.yml`) | `view_riksdagen_politician_sample.csv`, `view_riksdagen_committee_decisions.csv` and the Riksdag votes API to `forecasts.json`, `voting-history/index.json`, `voting-history/<person id>.json` in the private bucket; non-zero exit on any failure |
 
 The article-type registry (`analysis/article-types.json`, schema `schemas/article-types.schema.json`) is the declared single source of truth for article types. Per its own description, only `horizon-context.ts` and `render-lib/aggregator/order.ts` consume it so far.
 
@@ -104,17 +125,19 @@ Served same-origin under `/api/*` by Supabase edge functions (`supabase/function
 | Path | Caller | Purpose (from the caller's header) |
 |---|---|---|
 | `GET /api/session` | `src/browser/frame/session-state.ts` | `{ signedIn }`; 3 s timeout; any failure leaves the signed-out frame; the email in the reply is never read |
-| `GET /api/subscription-status` | `src/browser/billing/`, `src/browser/home/save-search.ts` | Plan and status for the account page and the "Save this search" button |
+| `GET /api/subscription-status` | `src/browser/billing/`, `src/browser/home/save-search.ts`, *(2026-12-08)* `src/browser/members/access.ts` (the dashboard gate) | Plan and status for the account page and the "Save this search" button; *(2026-12-08)* mapped by `accessFromStatus` to `subscribed` (signed in and `active`), `no-subscription` (status `null`), `ended` (any other status), `signed-out`, or `unavailable` (network error, 503, unreadable) |
 | `POST /api/billing-checkout` | `src/browser/billing/subscribe.ts` | Start a Stripe Checkout session for the chosen plan |
 | `POST /api/billing-portal` | `src/browser/billing/account.ts` | Open the Stripe Customer Portal |
 | `POST /api/auth-sign-in` | `src/browser/sign-in/sign-in.ts`, `src/browser/billing/` | Email a sign-in link with a checked `returnTo` path |
 | `GET/POST /api/saved-searches` | `src/browser/home/save-search.ts`, `src/browser/members/` | Save a search (limit 25), list saved searches and new-match counts |
 | `GET /api/members-briefings` | `src/browser/members/` | Weekly briefings; also the members' access check |
-| `GET /api/members-file` | `src/browser/members/` | Members-only data files (voting histories, forecasts) |
+| `GET /api/members-file` | `src/browser/members/` | Members-only data files (voting histories, forecasts). *(2026-12-08)* `?path=` must be on the allow-list (`supabase/functions/_shared/members/paths.ts`): `forecasts.json`, `voting-history/index.json`, or `voting-history/<1-20 digit person id>.json`. Replies: 200 with JSON; 401 `{ error: "signed_out" \| "session_expired" }`; 403 `{ error: "subscription_ended" }`; 404; anything else is "unavailable" (`members/gate.ts` `requestMembers`) |
 | `GET /api/account-export` | `src/browser/billing/account.ts` | Download everything stored about the account |
 | `POST /api/account-delete` | `src/browser/billing/account.ts` | Cancel and delete the account after typed confirmation |
 
 Every call sends cookies (`credentials: 'include'`). Functions not called from these modules: `auth-callback`, `auth-sign-out`, `billing-return`, `stripe-webhook`, `ops-health`. The homepage search reads the static `/data/search-index.json` (built by `scripts/build-search-index.ts`, copied to `dist/data/` in `postbuild`).
+
+*(2026-12-08)* Members' file shapes read by `src/browser/members/voting-history.ts`: the index is `{ members: [{ id, name, party }] }` (ids digits only); a member file lists each vote this term with a choice of `yes`, `no`, `abstain` or `absent`, newest first, and the date the member took their seat when it falls inside the term.
 
 ## 6. Page markup contracts *(2026-12-06)*
 
@@ -133,3 +156,71 @@ Browser modules find their elements by these attributes and ids. A restyle that 
 | Container ids `billing-subscribe`, `billing-account`, `members-hub`, `members-voting-history`, `members-forecasts`, …, and the dashboard container ids | content-page generators, dashboard pages | `src/browser/main.ts` lazy registry |
 | `[data-rm-article-language-note]` | article renderer | `src/browser/news/article-language.ts` |
 | `html[data-theme="light|dark"]`, `localStorage` `riksdagsmonitor-theme`; `riksdagsmonitor-lang` | inline head scripts | `theme-switch.ts`, i18n runtime, CSS token overrides |
+| *(2026-12-08)* `section[data-rm-gate="<slug>"]` with `[data-rm-gate-heading]` (the `h1`, `tabindex="-1"`), `[data-rm-gate-status]`, `[data-rm-gate-notice]`, `[data-rm-gate-sign-in]`, `[data-rm-gate-dashboard]`, `[data-rm-gate-free]` (all but the heading `hidden`), `[data-rm-gate-offer]`; state written to `data-rm-gate-state` | the 10 subscriber dashboard pages (hand-kept) | `src/browser/dashboards/gate.ts` (throws naming any missing part), `main.ts` `startDashboards`, CSS |
+| *(2026-12-08)* `section.rm-dashboard[data-rm-dashboard="<view id>"]` with `h2[data-rm-part="heading"]` (`data-testid="dashboard-finding"`) and optional `p[data-rm-part="lead"]`; rendered parts `data-rm-part="status|period|figures|chart|explainer|table|extra|download"`; test ids `dashboard-period-select`, `dashboard-period-value`, `dashboard-figure-<key>`, `dashboard-download`, `dashboard-full-data`, `dashboard-retry` | dashboard pages; `dashboard-framework/render.ts` | `mountDashboard` (first `[data-rm-dashboard]` on the page), Cypress, CSS `styles/foundation/dashboard.css` |
+| *(2026-12-08)* Dashboard container ids `attendance-dashboard`, `close-votes-dashboard`, `government-alignment-dashboard`, `committee-workload-dashboard`, `party-dashboard`, `coalition-dashboard`, `committee-dashboard`, `ministry-dashboard`, `politician-dashboard`, `election-cycle-dashboard`, `pre-election-dashboard`, `seasonal-patterns-dashboard`, `anomaly-detection-dashboard`, `risk-dashboard` (and `coalition-status`) | dashboard pages | `access-policy.ts` (`containerId`), `main.ts` lazy registry |
+| *(2026-12-08)* `?period=<id>`, `?rm-gate=signed-in` | framework period control; sign-in return link | `periods.ts` `readPeriodParam`; `gate.ts` (read once, then removed) |
+| *(2026-12-08)* `[data-rm-access="free|subscribers"]`, `tr[data-rm-dashboard-slug]` in the hub table; `a[data-rm-dashboard-slug]` in related links | `dashboard/index.html`, dashboard pages | tests (`dashboard-access-policy.test.ts`, hub tests) |
+| *(2026-12-08)* `sessionStorage` `rm.access.v1` (`{ result, at }`, 5 min) | `members/access.ts` | dashboard gate |
+
+## 7. CIA data exports used by the dashboards *(2026-12-08)*
+
+All files are public CSV under `cia-data/` (comma-separated, header row, UTF-8). The CIA files come from `Hack23/cia` `service.data.impl/sample-data` (the `_sample` suffix is CIA's naming, not a reduced copy, but some files are small). Row counts exclude the header. Data dates: CIA extraction 2026-08-30 (`extraction_summary_report.csv`, `production-stats.json` `generated_at`); `data-manifest.json` says 2026-02-18 and is stale.
+
+### 7.1 Files by dashboard
+
+| Dashboard | Framework section reads | "More charts" also read |
+|---|---|---|
+| Attendance | `summaries/attendance.csv` (`session, party, present_share, party_votes, session_votes`; 154 rows), `summaries/attendance-members.csv` (`person_id, first_name, last_name, party, active`; 412), `politician/view_politician_behavioral_trends_sample.csv` (monthly per member, 26 rows, 26 members) | none |
+| Close votes | `summaries/close-votes.csv` (`session, rank, vote_id, ballot_id, committee_report, title, vote_date, yes, no, margin, session_votes, session_narrow`; 229) | none |
+| Government alignment | `summaries/government-alignment.csv` (`period_kind, period, latest, party, with_government, counted, ballots_counted`; 202) | none |
+| Committee workload | `summaries/committee-workload.csv` (`year, committee, received, reported`; 435) | none |
+| Parties | `party/distribution_annual_party_votes.csv` (`year, party, vote_count, yes_votes, no_votes, absent`; 210, to 2026) | `party/distribution_party_performance.csv`, `distribution_party_effectiveness_trends.csv`, `distribution_party_momentum.csv`, `distribution_coalition_alignment.csv`, `distribution_annual_party_members.csv` |
+| Coalitions | `party/distribution_coalition_alignment.csv` (`party1, party2, shared_votes, aligned_votes, opposed_votes, alignment_rate, coalition_likelihood, bloc_relationship`; 36, no period) | `parties/distribution_behavioral_patterns_by_party.csv`, `parties/distribution_decision_patterns_by_party.csv`, `anomaly/distribution_anomaly_by_party.csv`, `voting/distribution_annual_party_votes.csv`, `voting/distribution_decision_trends.csv`, `distribution_party_momentum.csv`; coalition status: `view_riksdagen_party_summary_sample.csv`, `view_riksdagen_party_role_member_sample.csv`, `view_riksdagen_politician_sample.csv`, `view_riksdagen_politician_experience_summary_sample.csv`, `view_riksdagen_goverment_role_member_sample.csv` |
+| Committees | `distribution_annual_committee_documents.csv` (`year, committee, doc_count`; 828) | `distribution_committee_productivity_matrix.csv`, `view_riksdagen_committee_decisions.csv`, `view_riksdagen_committee_ballot_decision_party_summary.csv`, `percentile_seasonal_activity_patterns.csv` |
+| Ministers | `distribution_ministry_effectiveness.csv` (`ministry_name, year, quarter, documents_produced, government_bills, active_members, effectiveness_assessment`; 12, Kulturdepartementet only) | `distribution_ministry_risk_levels.csv`, `distribution_ministry_productivity_matrix.csv`, `percentile_politician_influence_metrics.csv`, `distribution_ministry_decision_impact.csv`, `distribution_ministry_risk_quarterly.csv`, `ministry/view_ministry_productivity_matrix_sample.csv`, `ministry/view_ministry_risk_evolution_sample.csv` |
+| Members (politician) | `politician/view_politician_risk_summary_sample.csv` (`person_id, first_name, last_name, party, status, total_violations, latest_violation_date, absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, annual_absence_rate, annual_rebel_rate, annual_vote_count, documents_last_year, risk_score, risk_level, risk_assessment`; 410, 331 serving) | `politician/view_riksdagen_politician_influence_metrics_sample.csv`, `view_politician_behavioral_trends_sample.csv`, `distribution_experience_levels.csv`, `distribution_influence_buckets.csv`, `distribution_assignment_roles.csv` |
+| Election cycle | `election-cycle/view_election_cycle_comparative_analysis_sample.csv` (per year: ballots, attendance, documents, motions, z-scores, election proximity; 25) | `view_election_cycle_decision_intelligence_sample.csv` (party per semester, 420), `view_election_cycle_predictive_intelligence_sample.csv` (40), `view_election_cycle_temporal_trends_sample.csv` (74) |
+| Before the election | `pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv` (3 rows) | `pre-election/view_riksdagen_q4_election_year_comparison_sample.csv` (24 years) |
+| Seasonal patterns | `seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv` (per quarter, 87) | none |
+| Unusual activity | `seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv` (z-scores per quarter, `anomaly_type`, `anomaly_direction`, `anomaly_severity`; 25) | none |
+| Risk indicators | `distribution_risk_by_party.csv` (`party, risk_level, politician_count, avg_risk_score`; 20) | `politician/view_politician_risk_summary_sample.csv` |
+| Hub | `view_riksdagen_party_summary_sample.csv` (12) | `election/election_forecast.csv`, `election/coalition_scenarios.csv` and the CIA Data Library panels |
+
+### 7.2 Large row-level exports
+
+| File | Rows | Key fields | Date range seen |
+|---|---:|---|---|
+| `view_riksdagen_committee_ballot_decision_party_summary.csv` (14 MB) | 39,973 | `embedded_id_party`, `ballot_id`, `committee_report`, `rm`, `title`, `org`, `vote_date`, chamber and party yes/no/abstain/absent counts and shares, `winner`, `approved` | latest `vote_date` 2025-02-26; session 2024/25 holds one ballot |
+| `view_riksdagen_committee_decisions.csv` (11 MB) | 50,080 | `title`, `header`, `committee_report`, `rm`, `org`, `created_date`, `public_date`, `decision_type`, `ballot_id`, `against_proposal_parties`, `winner` | to 2026-05-28 |
+| `view_riksdagen_politician_sample.csv` (554 KB) | 2,086 | `person_id`, names, `party`, `born_year`, `gender`, first/last assignment dates, days served by kind, `active`, current committee/ministry/party assignments | current |
+| `view_riksdagen_politician_experience_summary_sample.csv` (6 MB) | 2,100 | days by kind, `knowledge_areas_json`, `roles_json`, `experience_level`, `career_phase`, `leadership_profile` | current |
+| `view_riksdagen_goverment_role_member_sample.csv` | 503 | `detail` (ministry), `role_code`, names, `from_date`, `to_date`, `person_id`, `party`, `active`, `total_documents`, `documents_last_year`, `total_propositions`, `total_government_bills` | 24 active |
+| `view_riksdagen_party_role_member_sample.csv` | 302 | party roles with `total_motions`, `total_interpellations`, `total_written_questions` per holder | current |
+| `voting/view_riksdagen_voting_anomaly_detection_sample.csv` | 1,065 | `person_id`, names, `party`, `total_rebellions`, strong and very strong consensus rebellions, `anomaly_classification` | snapshot |
+| `risk/view_risk_score_evolution_sample.csv` | 30 | per member and period: absence, rebel rate, ballots, documents, violations, `risk_score`, `prev_risk_score`, `risk_trend` | snapshot |
+| `committee/view_committee_productivity_sample.csv` | 32 | committee staffing, decisions all time, last year, last month, `avg_approval_rate`, `productivity_score` | snapshot |
+| `party/view_riksdagen_party_longitudinal_performance_sample.csv` | 210 | party per semester: participation, win rate, approval, members, rank and percentile fields, previous-semester values | per semester |
+
+### 7.3 Data support for the drawn boards
+
+| Board figure | Source | Verdict |
+|---|---|---|
+| Data date under every chart | latest `vote_date`, `year`, `public_date` or quarter in each source; nothing carries it to the views today | Needs a summary column or manifest; ballot-based boards will read early 2025 |
+| Parties: votes won by the government side; members voting against their party; shift against last term | `summaries/government-alignment.csv`; anomaly export `total_rebellions`; annual party votes and longitudinal performance | Supported |
+| Coalitions: pairs against last term; votes where two parties split | ballot export per party per ballot (prebuild) | Derivable, to Feb 2025 only |
+| Committees: how often the chamber follows; latest reports and decisions | committee decisions (`decision_type`, `winner`, titles, dates), committee productivity | Supported |
+| Ministers: bills per ministry against last term | `ministry/distribution_ministry_productivity_matrix.csv` (11 ministries, by year) | Supported |
+| Ministers: questions answered on time; latest bills from a ministry | none | Not supported |
+| Members: ten most active by motions and questions | party-role file | Partly (party-role holders only) |
+| Members: speeches; a member's latest motions | none | Not supported |
+| Election cycle and Before the election: per year and autumn before each election | comparative analysis (25 years), Q4 comparison (24 years) | Supported |
+| Before the election: closest votes of autumn 2025 | ballot export | Not supported (ends Feb 2025) |
+| Seasonal: per quarter; busiest weeks | seasonal patterns; ballot `vote_date` | Quarters yes; weeks to Feb 2025 |
+| Unusual activity: distance from normal | seasonal anomaly z-scores | Supported |
+| Risk: average per party; members with highest scores and their signs | risk by party; member risk summary violation categories | Supported (by category; no rule-level data for "45 rules") |
+| Member profile basics (party, years, roles over time) | politician export, experience summary `roles_json` | Supported; constituency and photo not in the exports |
+| Member profile figures (attendance, votes against party, motions, questions) | risk summary (`annual_absence_rate`, `annual_rebel_rate`, `annual_vote_count`), anomaly `total_rebellions`, party-role file | Supported (motions and questions only for party-role holders) |
+| Member profile voting record and votes by subject | members' `voting-history/<person id>.json` (server-checked) | Record supported; "by subject" needs a join to committee or ballot data |
+| Minister profile (ministry, time in office, bills) | minister roles export, ministry decision impact | Supported |
+| Minister profile: questions answered on time, interpellations answered | none | Not supported |

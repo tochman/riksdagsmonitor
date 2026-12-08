@@ -1,6 +1,6 @@
 # Technology Stack: riksdagsmonitor
 
-Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)*. The versions `README.md` states differ in several places; see the drift table at the end.
+Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)* and the dashboard checks from the focused scan at `5e114186` (2026-12-08) marked *(2026-12-08)*. The versions `README.md` states differ in several places; see the drift table at the end.
 
 ## Languages
 
@@ -10,17 +10,21 @@ Versions come from `package.json` (exact pins) at commit `7013442c`, with the fr
 | JavaScript (ESM/CJS) | `js/*.js`, `public/sw.js`, Vite plugins, configs, `cypress/`, 12 test files, 4 `.cjs` and 1 `.mjs` scripts | Minor |
 | Python 3 | `scripts/build-dashboard-pages.py`, `patch-dashboard-bootstrap.py`, `update-dashboard-i18n.py`, `update-news-indexes-and-sitemap.py` | 4 files (3 orphaned) |
 | Bash | `scripts/deploy-s3.sh`, `fix-s3-mimetypes.sh`, `gh-aw-pat-pr-fallback.sh`, `mcp-setup.sh`, `add-language-switchers.sh`, `cia-data/*.sh` | Deploy and CI glue |
-| HTML5 / CSS3 | *(2026-12-06)* one file per interface page (homepage, 14 dashboard pages, politician dashboard, news list, Learn, open data, 8 billing and members pages) plus EN/SV content pages; `styles.css` (14,262 lines), `styles/` (11 files, 3,827 lines), `dashboard/styles.css` (856) | Static shell |
+| HTML5 / CSS3 | *(2026-12-06)* one file per interface page (homepage, 14 dashboard pages, politician dashboard, news list, Learn, open data, 8 billing and members pages) plus EN/SV content pages; `styles.css` (14,262 lines), `styles/` (11 files, 3,827 lines), `dashboard/styles.css` (856; *(2026-12-08)* 405 at `5e114186`) | Static shell |
+| CSV | *(2026-12-08)* `cia-data/` (143 tracked files, about 31 MB, the two largest 14 MB and 11 MB) | Data contract (section 7 of `api-documentation.md`) |
 | Markdown | documentation, agent prompts, analysis artifacts | Very large |
+
+*(2026-12-08)* Dashboard code by area: `src/browser/dashboards/` 10,544 lines (14 files: 11 older chart modules, `stats-loader.ts`, `access-policy.ts`, `gate.ts`), `src/browser/dashboard-framework/` 1,347, `src/browser/dashboard-views/` 1,651, `src/browser/members/` 853, `scripts/build-dashboard-summaries*` 216.
 
 ## Runtime and Platform
 
 - **Node.js**: `>=26` (`engines`, `.nvmrc` = 26). CI uses `node-version: '26'` plus a Node nightly canary job.
-- **Browser target**: ES2025 (`tsconfig.browser.json`), DOM, ES modules, IntersectionObserver, `localStorage`, Service Worker.
+- **Browser target**: ES2025 (`tsconfig.browser.json`), DOM, ES modules, IntersectionObserver, `localStorage`, Service Worker. *(2026-12-08)* Also `sessionStorage` (access cache), `Intl.NumberFormat` (figures by interface language) and `Intl.ListFormat` (free-dashboard list in the gate, with a fallback).
 - **Hosting**: AWS S3 (us-east-1 bucket `riksdagsmonitor-frontend-us-east-1-172017021075`) with CloudFront (stack `riksdagsmonitor-frontend`), deployed through GitHub OIDC (`GithubWorkFlowRole`). GitHub Pages is the DR mirror. No IaC is in the repo.
 - **CI/CD**: GitHub Actions with SHA-pinned actions, `step-security/harden-runner`, runner `ubuntu-26.04`.
 - **AI**: GitHub Agentic Workflows (`gh-aw`, CLI v0.93.2 per commit history) with Claude `claude-opus-5.5` (13 workflows) and `claude-sonnet-4.6` (translate). GitHub Copilot coding agent with custom agents and skills.
 - **Dev container**: `mcr.microsoft.com/devcontainers/javascript-node:24-trixie` with the Node 26 feature.
+- *(2026-12-08)* **Account backend for the gates**: Supabase edge functions (Deno, `supabase/functions/deno.json`) behind `/api/*` with a private Storage bucket for the members' files; not analyzed beyond the members' path allow-list.
 
 ## Frameworks and Libraries
 
@@ -58,7 +62,7 @@ Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK 
 |---|---|---|
 | vitest / @vitest/coverage-v8 / @vitest/ui | 5.1.0 | Unit tests, v8 coverage, UI report |
 | happy-dom | 21.0.4 | DOM environment |
-| cypress (optionalDependency) | 16.2.1 | E2E |
+| cypress (optionalDependency) | 16.2.1 at `7013442c`; *(2026-12-08)* 16.5.0 at `5e114186` | E2E |
 | linkinator | 6 (installed in CI) | Link checking |
 | Lighthouse CI, OWASP ZAP | workflow-managed | Performance and DAST |
 
@@ -72,6 +76,8 @@ Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK 
 | d3 | 7.9.2 | 7.9.0 |
 | papaparse | 5.7.0 | none |
 | mermaid | 12.3.0 | copied from npm by `scripts/copy-vendor-mermaid.ts` |
+
+*(2026-12-08)* How the dashboards use them: the four free framework views load PapaParse and start Chart.js without waiting for it and never load D3 (`dashboard-framework/lazy-view.ts`, `shared/register-papa-global.js`, `register-chart-globals.js`); the older chart modules register Chart.js, D3 and PapaParse as globals (`shared/register-globals.ts`) and reach them through `globalThis` (one `eslint-disable` for the D3 global in `seasonal-patterns.ts`). The framework's chart adapter (`dashboard-framework/chart.ts`) adds dash patterns, point styles and value labels without a plugin package. `politician-dashboard.ts` parses CSV with its own code rather than PapaParse.
 
 ### Content pipeline (build-time)
 
@@ -107,9 +113,10 @@ Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK 
 | Chart.js | 4.5.1 | 4.6.1 (vendored 4.4.1) |
 | D3 | 7.9.0 | 7.9.2 (vendored 7.9.0) |
 | Vitest | 4.1.10 | 5.1.0 |
-| Cypress | 15.18.1 | 16.2.1 |
+| Cypress | 15.18.1 | 16.2.1 (*(2026-12-08)* 16.5.0) |
 | TypeScript | 6.0.2 plus 7.0.1-rc | 6.0.3 plus 7.0.2 |
 | AI model | Claude Opus 4.8 (Sonnet 4.6 for translation) | `claude-opus-5.5` (Sonnet 4.6 for translation) since 2026-10-02 |
 | SRI | "SRI via `vite-plugin-sri-gen`" | Plugin removed (`vite.config.js`) |
 | Fonts *(2026-12-06)* | `styles.css` header and `index.html` comment: "system-ui stack only" | Source Serif 4 and Public Sans self-hosted since U2 (`tokens.css`); body text still system-ui because the legacy `body` rule wins |
 | Unit tests | "2,890 tests, 70% line coverage" | about 3,810 static test cases; threshold 80% lines; last report 87.94% lines |
+| CIA data manifest *(2026-12-08)* | `cia-data/data-manifest.json`: 69 files, 510 KB, updated 2026-02-18 | 143 CSVs, about 31 MB, extraction 2026-08-30; several listed fields no longer exist |
