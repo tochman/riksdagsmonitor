@@ -2,9 +2,9 @@
 
 Interactive dashboards that show how Sweden's parties, members, committees and ministers act in the Riksdag. They are built from the Citizen Intelligence Agency (CIA) data exports in `cia-data/`, drawn in the browser by the code in `src/browser/`, and refreshed every night.
 
-**Stories:** US-0101 to US-0105
+**Stories:** US-0101 to US-0106
 
-**Status (2026-12-04):** ✅ Done (5 of 5 stories done)
+**Status (2026-12-08):** 📋 Planned (5 of 6 stories done; the subscriber dashboard review US-0106 is planned)
 
 ---
 
@@ -76,3 +76,18 @@ Interactive dashboards that show how Sweden's parties, members, committees and m
   - [x] Given the homepage, when it loads, then it shows the current coalition status and a hub section linking to all nine dashboards
 - **Notes:** The homepage is part of the planned redesign (US-0403).
 - **Dependencies:** US-0103.
+
+**US-0106: Subscriber value review of each dashboard** 📋 Planned
+
+- **As a** subscriber
+- **in order to** get clear value for my subscription from every dashboard
+- **I would like to** see each dashboard present more useful data and clearer interface elements than the free version
+- **Epic:** 01 Parliament dashboards
+- **Priority:** High
+- **Complexity:** L
+- **Acceptance Criteria:**
+  - [ ] Given each of the 14 dashboards, when the maintainer reviews it one at a time, then its findings (data shown, interface elements, subscriber value) are recorded and agreed before any change
+  - [ ] Given a reviewed subscriber dashboard, when a subscriber opens it, then it shows the agreed added data and interface changes that the free version does not
+  - [ ] Given a changed dashboard, when it loads, then it keeps the Direction A design, the 14 interface languages and WCAG 2.1 AA
+- **Notes:** Raised by the maintainer on 2026-12-08 after viewing the subscriber dashboards on the local subscriber preview. They want to go through every dashboard one at a time, review it, and update its interface elements and the data it presents, so each one adds more value for subscribers.
+- **Dependencies:** US-0405.

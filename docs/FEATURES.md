@@ -6,7 +6,7 @@ Status markers: 📋 Planned, 🚧 In progress, ✅ Done (merged; "Released in v
 
 | Epic | Topic | Status |
 |------|-------|--------|
-| [01 Parliament dashboards](features/epic-01-parliament-dashboards.md) | Dashboards built from CIA data, refreshed nightly | ✅ Done |
+| [01 Parliament dashboards](features/epic-01-parliament-dashboards.md) | Dashboards built from CIA data, refreshed nightly | 📋 Planned |
 | [02 Newsroom](features/epic-02-newsroom.md) | Automated analysis articles on parliament's work (paused) | ✅ Done |
 | [03 Political intelligence and methodology](features/epic-03-political-intelligence.md) | The published methods behind the analysis | ✅ Done |
 | [04 Site interface and design](features/epic-04-site-interface.md) | Header, footer, design, themes, accessibility and the redesign | 🚧 In progress |
