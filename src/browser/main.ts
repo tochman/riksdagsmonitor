@@ -69,8 +69,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadDashboard(() => import('./dashboards/coalition-loader.js')),
   },
   {
+    // US-0106 U13: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'election-cycle-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/election-cycle.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/election-cycle.js')),
   },
   {
     containerId: 'party-dashboard',

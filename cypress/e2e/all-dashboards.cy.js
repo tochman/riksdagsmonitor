@@ -38,14 +38,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       hasD3: true, // coalitionAlignmentChart is a div container, not a canvas
       d3Container: 'coalitionAlignmentChart'
     },
-    {
-      id: 'election-cycle-dashboard',
-      slug: 'election-cycle',
-      name: 'Election Cycle Dashboard',
-      charts: ['cycle-timeline-chart', 'risk-forecast-chart', 'temporal-trends-chart', 'party-tier-chart'],
-      hasD3: true,
-      d3Container: 'decision-heatmap'
-    },
+    // Election cycle (US-0106 U13) is on the framework now; its spec is
+    // dashboards-per-chart/election-cycle.cy.js.
     // Committees (US-0106 U10) is on the framework now; its spec is
     // dashboards-per-chart/committees.cy.js.
     {

@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data Citizen Intelligence Agency -alustalta</strong> | Päivitetty GitHubin esimerkkidatasta | 24 tunnin välimuisti",
       "more_dashboards": "🗳️ Lisää paneeleita",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Vaalikausitiedustelu (1994–2034) | Riksdagsmonitor"
+      "page_title": "Vaalikausi: äänestykset ja asiakirjat vaalikauden neljän vuoden aikana | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -1025,9 +1025,113 @@
       "explainer": "Kunkin puolueparin osuus äänestyksistä, joissa molemmat äänestivät samoin. Puolueettomia jäseniä ei lasketa. Verratut parit: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Äänestykset vuosittain vaalikausittain",
-      "finding": "{{period}}: eniten äänestyksiä oli vuonna {{year}} ({{count}})",
-      "explainer": "Äänestykset vaalikauden kunakin vuonna. Vuosi lasketaan siihen kauteen, jonka aikana se alkaa. Lasketut vuodet: {{years}}."
+      "title": "Vaalikausi",
+      "lede": "Miten valtiopäivien työ nousee ja laskee vaalien välisten neljän vuoden aikana.",
+      "termThis": "tällä vaalikaudella",
+      "termNamed": "vaalikaudella {{years}}",
+      "series": {
+        "this": "Tämä vaalikausi ({{years}})",
+        "last": "Edellinen vaalikausi ({{years}})",
+        "term": "Vaalikausi {{years}}",
+        "before": "Sitä edeltävä kausi ({{years}})"
+      },
+      "yearLabel": "Vuosi {{n}} ({{year}})",
+      "yearPart": "Vuosi {{n}} ({{year}}, vain tammikuu–{{month}})",
+      "periodPart": "{{year}} (tammikuu–{{month}})",
+      "findingRoseBelow": "Äänestysten määrä kasvoi joka täysi vuosi {{term}}, mutta jäi edellisen vaalikauden alle",
+      "findingRoseAbove": "Äänestysten määrä kasvoi joka täysi vuosi {{term}} ja ylitti edellisen vaalikauden",
+      "findingRose": "Äänestysten määrä kasvoi joka täysi vuosi {{term}}",
+      "findingBelow": "Äänestyksiä oli {{term}} vähemmän kuin edellisellä vaalikaudella",
+      "findingAbove": "Äänestyksiä oli {{term}} enemmän kuin edellisellä vaalikaudella",
+      "findingPlain": "Äänestykset vuosittain {{term}} edelliseen vaalikauteen verrattuna",
+      "summary": {
+        "roseBelow": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen, mutta vähemmän kuin edellisen vaalikauden samoina vuosina.",
+        "roseAbove": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen, ja enemmän kuin edellisen vaalikauden samoina vuosina.",
+        "rose": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen.",
+        "heldBelow": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}, vähemmän kuin edellisen vaalikauden samoina vuosina.",
+        "heldAbove": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}, enemmän kuin edellisen vaalikauden samoina vuosina.",
+        "held": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}.",
+        "single": "Täysistunto piti {{count}} äänestystä vuonna {{year}}.",
+        "singleCompare": "Täysistunto piti {{count}} äänestystä vuonna {{year}}, kun edellisen vaalikauden samana vuonna {{compareYear}} niitä oli {{compare}}.",
+        "documents": "Vuonna {{year}} asiakirjoja oli {{count}}.",
+        "documentsSince": "Vuonna {{year}} asiakirjoja oli {{count}}, eniten yksittäisenä vuonna sitten vuoden {{since}}.",
+        "documentsMost": "Vuonna {{year}} asiakirjoja oli {{count}}, eniten kaikista vuosista vuodesta {{first}} lähtien.",
+        "documentsPart": "Vuonna {{year}} asiakirjoja oli {{count}} {{month}}n loppuun mennessä.",
+        "pick": "Valitse vuosi verrataksesi sitä edelliseen vaalikauteen."
+      },
+      "ordinal": {
+        "1": "vaalikauden ensimmäinen vuosi",
+        "2": "vaalikauden toinen vuosi",
+        "3": "vaalikauden kolmas vuosi",
+        "4": "vaalikauden neljäs vuosi"
+      },
+      "figure": {
+        "votes": "Äänestykset vuonna {{year}}, {{ordinal}}",
+        "votesPart": "Äänestykset vuonna {{year}} {{month}}n loppuun, {{ordinal}}",
+        "documents": "Asiakirjat vuonna {{year}}",
+        "documentsSince": "Asiakirjat vuonna {{year}}, eniten sitten vuoden {{since}}",
+        "documentsMost": "Asiakirjat vuonna {{year}}, eniten vuodesta {{first}} lähtien",
+        "documentsPart": "Asiakirjat vuonna {{year}} {{month}}n loppuun",
+        "attendance": "Äänestyksissä läsnä olleet jäsenet vuonna {{year}}",
+        "lastTerm": "Äänestykset vuonna {{compareYear}}, edellisen vaalikauden vuosi {{n}}"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle vuodelle.",
+        "noCompare": "Tiedoissa ei ole äänestyksiä edellisen vaalikauden samalta vuodelta."
+      },
+      "explainer": "Täysistunnon äänestykset vaalikauden vuosittain. Leveä pylväs {{term}}, kapea pylväs edellisen vaalikauden sama vuosi.",
+      "explainerSpring": "Vuodesta {{year}} on mukana vain kevät; vaalien jälkeinen syksy ei ole vielä tiedoissa.",
+      "explainerPart": "Vuodesta {{year}} on mukana vain tammikuu–{{month}}; loppuvuosi ei ole vielä tiedoissa.",
+      "pandemic": "Läsnäolo oli vähäistä vuosina 2020 ja 2021: covid-19-pandemian aikana puolueet sopivat, että äänestyksiin osallistuu vähemmän jäseniä.",
+      "table": {
+        "caption": "Äänestykset vaalikauden vuosittain, {{years}} verrattuna {{compareYears}}",
+        "yearOfTerm": "Vaalikauden vuosi"
+      },
+      "drill": {
+        "title": "vuosi lukuina",
+        "what": "vuosi lukuina",
+        "link": "Avaa kaikki vuodet vuodesta {{first}}",
+        "more": "{{year}} verrattuna vuoteen {{compareYear}}, edellisen vaalikauden samaan vuoteen.",
+        "none": "Tiedoissa ei ole lukuja tälle vuodelle.",
+        "votes": "Äänestykset",
+        "votesWas": "{{count}} (oli {{compare}})",
+        "documents": "Asiakirjat",
+        "motions": "Aloitteet",
+        "bills": "Hallituksen esitykset",
+        "attendance": "Läsnäolo"
+      },
+      "youGet": {
+        "summary": "Miten äänestykset ovat kehittyneet vaalikauden aikana, ja vuosi, jona asiakirjoja oli eniten.",
+        "figures": "Vuoden äänestykset, asiakirjat ja läsnäolo päivämäärän ja lähteen kanssa.",
+        "comparison": "Vaalikauden jokainen vuosi verrattuna edellisen vaalikauden samaan vuoteen.",
+        "drill": "Vuosi lukuina: äänestykset, asiakirjat, aloitteet, esitykset ja läsnäolo."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Miten kukin puolue toimii vaalikauden aikana?",
+      "lead": "Voitettujen äänestysten osuus puolueittain, puolivuosittain.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (yksi neljännes)",
+      "halfHeading": "Puolivuotisjakso",
+      "firstHalf": "vuoden {{year}} alkupuolisko",
+      "secondHalf": "vuoden {{year}} loppupuolisko",
+      "explainer": "Voitettujen äänestysten osuus puolueittain, puolivuosittain, jaksosta {{first}} jaksoon {{last}}. Tiedot antavat osuuden vain neljännesvuosittain, joten kukin puolivuotisjakso on neljännestensä yksinkertainen keskiarvo; tiedot kattavat vain tämän vaalikauden. Epätavalliset arvot, kuten 0 %, näytetään sellaisinaan."
+    },
+    "electionCycleTerms": {
+      "title": "Onko tämä vaalikausi aiempien kaltainen?",
+      "lead": "Äänestykset ja asiakirjat vaalikauden vuosittain vuodesta 2002.",
+      "yearN": "Vuosi {{n}}",
+      "yearHeading": "Vaalikauden vuosi",
+      "termPartial": "{{term}} (vain {{years}})",
+      "termPartYear": "{{term}} ({{year}}: tammikuu–{{month}})",
+      "explainer": "Täysistunnon äänestykset vaalikauden vuosittain, yksi viiva vaalikautta kohden vuodesta {{first}}. Taulukossa ovat myös kunkin vuoden asiakirjat. Vuosi lasketaan siihen vaalikauteen, jonka aikana se alkaa.",
+      "explainerPartial": "Vaalikausi {{term}} alkaa ennen tietoja, joten sen viivassa ovat vain tiedoissa olevat vuodet.",
+      "table": {
+        "caption": "Äänestykset ja asiakirjat kunkin vaalikauden jokaisena vuonna",
+        "term": "Vaalikausi",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      }
     },
     "seasonalPatterns": {
       "title": "Äänestykset neljänneksittäin",

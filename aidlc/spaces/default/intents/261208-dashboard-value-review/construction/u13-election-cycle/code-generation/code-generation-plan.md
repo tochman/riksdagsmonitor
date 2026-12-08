@@ -157,11 +157,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US12.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US12.1.
 
 ### Data access: the election-cycle builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/election-cycle-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/election-cycle-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - The years file holds votes, documents, motions, government bills and attendance per year, sorted by year.
   - The party file holds the mean winning share of each half-year's quarters per party.
@@ -171,12 +171,12 @@ There is no server or endpoint layer.
   - `data-dates.json` gets the end of the newest quarter in the quarterly activity export for both files.
 
   Story: US12.1 (AC12.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/election-cycle.ts` with its summary builders in `src/browser/dashboard-views/summaries/election-cycle.ts`. Shared files are not edited. Story: US12.1.
-- [ ] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board: 390, 423, 452 and 455 votes against 461, 426, 557 and 684; 4,617 documents; 85 % attendance in 2025. Any difference is written down for the maintainer (FR2.3). Story: US12.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/election-cycle.ts` with its summary builders in `src/browser/dashboard-views/summaries/election-cycle.ts`. Shared files are not edited. Story: US12.1.
+- [x] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board: 390, 423, 452 and 455 votes against 461, 426, 557 and 684; 4,617 documents; 85 % attendance in 2025. Any difference is written down for the maintainer (FR2.3). Story: US12.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Write `tests/dashboard-views/election-cycle.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Write `tests/dashboard-views/election-cycle.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The periods are the years with data, newest first, and the default is the newest full year.
   - The chart has the 4 years of the picked year's term, labelled "Year 1 (2023)" and so on, with the newest part year marked.
   - The comparison series is the same year of the last term, as a gap when that year has no data.
@@ -191,19 +191,19 @@ There is no server or endpoint layer.
   - The data date comes from the dates file.
 
   Story: US12.1 (AC12.1.1).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/election-cycle-more-charts.test.ts` (6 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/election-cycle-more-charts.test.ts` (6 tests) and record the failing output:
   - **Parties through the term:** one series per party, half-years in order, with a missing half-year as a gap.
   - **Terms:** one series per term, year 1 to year 4, with the partial first term marked.
   - **Titles:** each view's title is the board's question.
   - **Empty data:** each view gives the empty result.
 
   Story: US12.1 (AC12.1.3).
-- [ ] **Step 7: Green.** Extend `src/browser/dashboard-views/existing/election-cycle.ts` into the main view, and add `election-cycle-parties.ts` and `election-cycle-terms.ts` beside it. Add every new text key under `dashboardViews.electionCycle.*` in all 14 locale files. Story: US12.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US12.1.
+- [x] **Step 7: Green.** Extend `src/browser/dashboard-views/existing/election-cycle.ts` into the main view, and add `election-cycle-parties.ts` and `election-cycle-terms.ts` beside it. Add every new text key under `dashboardViews.electionCycle.*` in all 14 locale files. Story: US12.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US12.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/election-cycle-page.test.ts` (6 tests) and `tests/dashboard-views/election-cycle-page-entry.test.ts` (3 tests), and record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/election-cycle-page.test.ts` (6 tests) and `tests/dashboard-views/election-cycle-page-entry.test.ts` (3 tests), and record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and 2 "More charts" sections with question titles.
   - None of the 5 dropped charts' elements or filters remain.
@@ -214,25 +214,25 @@ There is no server or endpoint layer.
   The page entry tests check that it mounts the main view and both chart views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason.
 
   Story: US12.1 (AC12.1.1–AC12.1.3).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/election-cycle.cy.js` for the new page:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/election-cycle.cy.js` for the new page:
   - The main chart and table, and the comparison column with its value.
   - Opening and closing a year's drill-down by keyboard, with the year in figures listed.
   - Both "More charts" views.
   - Axe in light and dark, and 360 px with the 4 columns and no sideways scrolling.
 
   It runs against the preview after a build, so its red run is recorded before Step 11 against the existing build. Story: US12.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/election-cycle.html` to the board: the description, the framework section, the 2 view sections, the related list and the locked-view list.
   - Add `src/browser/dashboard-views/pages/election-cycle.ts`, and point `src/browser/main.ts`'s Election cycle entry at it.
   - Delete `src/browser/dashboards/election-cycle.ts`, after checking nothing else imports it.
   - Update the tests and specs that named it or its charts (`tests/cache-eviction.test.ts`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-pages.test.js`, `tests/public-pages/dashboard-gate-offer.test.ts`, `cypress/e2e/dashboards-per-chart/_helpers.js`, `cypress/e2e/all-dashboards.cy.js`, `cypress/e2e/dashboard-framework.cy.js`, `cypress/e2e/dashboards-no-scroll.cy.js`), only where they referenced the deleted file or charts.
   - Story: US12.1 (AC12.1.3).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/election-cycle.html` and `npm run check:interface-text`, then tidy. Story: US12.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/election-cycle.html` and `npm run check:interface-text`, then tidy. Story: US12.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US12.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/election-cycle.cy.js` against the preview. Record the green run. Story: US12.1.
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US12.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/election-cycle.cy.js` against the preview. Record the green run. Story: US12.1.
 - [ ] **Step 15: Maintainer review (FR4.3, AC12.1.4).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US12.1.
 - [ ] **Step 16: Story records.**
   - Mark Election cycle approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved (AC1.6.2).

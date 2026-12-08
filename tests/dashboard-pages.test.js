@@ -44,9 +44,10 @@ const DASHBOARDS = [
   { slug: 'risk',               id: 'risk-dashboard' },
 ];
 
-/** Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees). */
+/** Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle). */
 const RELATED_ON_BOARD = {
   committees: ['committee-workload', 'ministers', 'close-votes'],
+  'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
 };
 
 // Each dashboard exists once, in English; the browser translates it into

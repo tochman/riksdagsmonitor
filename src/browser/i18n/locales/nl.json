@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data door Citizen Intelligence Agency Platform</strong> | Bijgewerkt vanuit GitHub-voorbeelddata | 24-uurs caching",
       "more_dashboards": "🗳️ Meer dashboards",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Verkiezingscyclus-intelligence (1994-2034) | Riksdagsmonitor"
+      "page_title": "Verkiezingscyclus: stemmingen en documenten over de vier jaar van de zittingsperiode | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1025,9 +1025,113 @@
       "explainer": "Voor elk partijpaar het deel van de stemmingen waarin beide hetzelfde stemden. Leden zonder partij tellen niet mee. Vergeleken paren: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Stemmingen per jaar in elke zittingsperiode",
-      "finding": "{{period}}: de meeste stemmingen waren in {{year}} ({{count}})",
-      "explainer": "De stemmingen in elk jaar van de zittingsperiode. Een jaar telt mee in de periode waarin het begint. Getelde jaren: {{years}}."
+      "title": "Verkiezingscyclus",
+      "lede": "Hoe het werk van de Riksdag stijgt en daalt in de vier jaar tussen verkiezingen.",
+      "termThis": "deze zittingsperiode",
+      "termNamed": "de zittingsperiode {{years}}",
+      "series": {
+        "this": "Deze zittingsperiode ({{years}})",
+        "last": "Vorige zittingsperiode ({{years}})",
+        "term": "Zittingsperiode {{years}}",
+        "before": "Periode daarvoor ({{years}})"
+      },
+      "yearLabel": "Jaar {{n}} ({{year}})",
+      "yearPart": "Jaar {{n}} ({{year}}, alleen januari–{{month}})",
+      "periodPart": "{{year}} (januari–{{month}})",
+      "findingRoseBelow": "Het aantal stemmingen steeg elk volledig jaar van {{term}}, maar bleef onder de vorige zittingsperiode",
+      "findingRoseAbove": "Het aantal stemmingen steeg elk volledig jaar van {{term}} en bleef boven de vorige zittingsperiode",
+      "findingRose": "Het aantal stemmingen steeg elk volledig jaar van {{term}}",
+      "findingBelow": "De stemmingen in {{term}} bleven onder de vorige zittingsperiode",
+      "findingAbove": "De stemmingen in {{term}} bleven boven de vorige zittingsperiode",
+      "findingPlain": "Stemmingen per jaar van {{term}}, tegenover de vorige zittingsperiode",
+      "summary": {
+        "roseBelow": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}, maar minder dan in dezelfde jaren van de vorige zittingsperiode.",
+        "roseAbove": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}, en meer dan in dezelfde jaren van de vorige zittingsperiode.",
+        "rose": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}.",
+        "heldBelow": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}, minder dan in dezelfde jaren van de vorige zittingsperiode.",
+        "heldAbove": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}, meer dan in dezelfde jaren van de vorige zittingsperiode.",
+        "held": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}.",
+        "single": "De Kamer hield {{count}} stemmingen in {{year}}.",
+        "singleCompare": "De Kamer hield {{count}} stemmingen in {{year}}, tegenover {{compare}} in {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+        "documents": "{{year}} bracht {{count}} documenten.",
+        "documentsSince": "{{year}} bracht {{count}} documenten, het meeste in één jaar sinds {{since}}.",
+        "documentsMost": "{{year}} bracht {{count}} documenten, het meeste van alle jaren sinds {{first}}.",
+        "documentsPart": "{{year}} bracht tot eind {{month}} {{count}} documenten.",
+        "pick": "Kies een jaar om het te vergelijken met de vorige zittingsperiode."
+      },
+      "ordinal": {
+        "1": "het eerste jaar van de zittingsperiode",
+        "2": "het tweede jaar van de zittingsperiode",
+        "3": "het derde jaar van de zittingsperiode",
+        "4": "het vierde jaar van de zittingsperiode"
+      },
+      "figure": {
+        "votes": "Stemmingen in {{year}}, {{ordinal}}",
+        "votesPart": "Stemmingen in {{year}} tot eind {{month}}, {{ordinal}}",
+        "documents": "Documenten in {{year}}",
+        "documentsSince": "Documenten in {{year}}, het meeste sinds {{since}}",
+        "documentsMost": "Documenten in {{year}}, het meeste van alle jaren sinds {{first}}",
+        "documentsPart": "Documenten in {{year}} tot eind {{month}}",
+        "attendance": "Leden aanwezig bij stemmingen in {{year}}",
+        "lastTerm": "Stemmingen in {{compareYear}}, jaar {{n}} van de vorige zittingsperiode"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit jaar.",
+        "noCompare": "De gegevens hebben geen stemmingen voor hetzelfde jaar van de vorige zittingsperiode."
+      },
+      "explainer": "Stemmingen in de Kamer per jaar van de zittingsperiode. Brede kolom {{term}}, smalle kolom hetzelfde jaar van de vorige zittingsperiode.",
+      "explainerSpring": "{{year}} omvat alleen het voorjaar; het najaar na de verkiezingen staat nog niet in de gegevens.",
+      "explainerPart": "{{year}} omvat alleen januari–{{month}}; de rest van het jaar staat nog niet in de gegevens.",
+      "pandemic": "De aanwezigheid was laag in 2020 en 2021: tijdens de COVID-19-pandemie spraken de partijen af dat minder leden aan de stemmingen deelnamen.",
+      "table": {
+        "caption": "Stemmingen per jaar van de zittingsperiode, {{years}} tegenover {{compareYears}}",
+        "yearOfTerm": "Jaar van de zittingsperiode"
+      },
+      "drill": {
+        "title": "het jaar in cijfers",
+        "what": "het jaar in cijfers",
+        "link": "Alle jaren sinds {{first}} openen",
+        "more": "{{year}} tegenover {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+        "none": "De gegevens hebben geen cijfers voor dit jaar.",
+        "votes": "Stemmingen",
+        "votesWas": "{{count}} (was {{compare}})",
+        "documents": "Documenten",
+        "motions": "Moties",
+        "bills": "Regeringsvoorstellen",
+        "attendance": "Aanwezigheid"
+      },
+      "youGet": {
+        "summary": "Hoe de stemmingen zich in de zittingsperiode ontwikkelden, en het jaar met de meeste documenten.",
+        "figures": "Stemmingen, documenten en aanwezigheid van het jaar, met datum en bron.",
+        "comparison": "Elk jaar van de zittingsperiode tegenover hetzelfde jaar van de vorige zittingsperiode.",
+        "drill": "Het jaar in cijfers: stemmingen, documenten, moties, voorstellen en aanwezigheid."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Hoe gedraagt elke partij zich in de loop van de zittingsperiode?",
+      "lead": "Aandeel gewonnen stemmingen per partij, halfjaar na halfjaar.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (één kwartaal)",
+      "halfHeading": "Halfjaar",
+      "firstHalf": "de eerste helft van {{year}}",
+      "secondHalf": "de tweede helft van {{year}}",
+      "explainer": "Aandeel gewonnen stemmingen per partij, halfjaar na halfjaar, van {{first}} tot {{last}}. De gegevens geven het aandeel alleen per kwartaal, dus elk halfjaar is het gewone gemiddelde van zijn kwartalen; de gegevens beslaan alleen deze zittingsperiode. Ongewone waarden, zoals 0%, worden getoond zoals de gegevens ze geven."
+    },
+    "electionCycleTerms": {
+      "title": "Lijkt deze zittingsperiode op de vorige?",
+      "lead": "Stemmingen en documenten per jaar van de zittingsperiode, sinds 2002.",
+      "yearN": "Jaar {{n}}",
+      "yearHeading": "Jaar van de zittingsperiode",
+      "termPartial": "{{term}} (alleen {{years}})",
+      "termPartYear": "{{term}} ({{year}}: januari–{{month}})",
+      "explainer": "Stemmingen in de Kamer per jaar van de zittingsperiode, één lijn per zittingsperiode sinds {{first}}. De tabel geeft ook de documenten van elk jaar. Een jaar telt mee in de zittingsperiode waarin het begint.",
+      "explainerPartial": "De zittingsperiode {{term}} begint vóór de gegevens, dus de lijn toont alleen de jaren die de gegevens hebben.",
+      "table": {
+        "caption": "Stemmingen en documenten in elk jaar van elke zittingsperiode",
+        "term": "Zittingsperiode",
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      }
     },
     "seasonalPatterns": {
       "title": "Stemmingen per kwartaal",

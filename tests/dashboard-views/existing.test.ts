@@ -15,7 +15,6 @@ import { describe, expect, it } from 'vitest';
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { anomalyDetectionView } from '../../src/browser/dashboard-views/existing/anomaly-detection.js';
 import { coalitionsView } from '../../src/browser/dashboard-views/existing/coalitions.js';
-import { electionCycleView } from '../../src/browser/dashboard-views/existing/election-cycle.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
 import { partiesView } from '../../src/browser/dashboard-views/existing/parties.js';
@@ -137,34 +136,7 @@ describe('coalitionsView — how often two parties vote alike', () => {
   });
 });
 
-describe('electionCycleView — votes per year in each term', () => {
-  const { build, periods, empty } = setUp(electionCycleView, 'election-cycle.csv');
-
-  it('loads the election-cycle comparison', () => {
-    expect(Object.values(electionCycleView.sources)[0]?.path)
-      .toBe('/cia-data/election-cycle/view_election_cycle_comparative_analysis_sample.csv');
-  });
-
-  it('offers the terms in the data', () => {
-    expect(periods()).toEqual(['term:2018–2022', 'term:2022–2026']);
-  });
-
-  it('finds the year of the term with the most votes', () => {
-    expect(build('term:2018–2022').finding).toBe(
-      'dashboardViews.electionCycle.finding year=2022 count=684 period=dashboardFramework.period.term term=2018–2022');
-  });
-
-  it('gives the term\'s votes and votes per year as figures, and charts each year', () => {
-    const result = build('term:2018–2022');
-    expect(figures(result)).toEqual([['votes', 2067], ['perYear', 517]]);
-    expect(result.chart.labels).toEqual(['2019', '2020', '2021', '2022']);
-    expect(result.chart.series[0]?.data).toEqual([400, 426, 557, 684]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Election cycle view moved to its own tests (US-0106 U13): tests/dashboard-views/election-cycle.test.ts.
 
 describe('seasonalPatternsView — votes per quarter', () => {
   const { build, periods, empty } = setUp(seasonalPatternsView, 'seasonal-activity.csv');

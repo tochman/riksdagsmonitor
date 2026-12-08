@@ -40,6 +40,16 @@
       "source": "view_riksdagen_committee_decisions.csv",
       "rule": "newest-full-year"
     },
+    "election-cycle-party-halves.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
+    "election-cycle-years.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
     "government-alignment.csv": {
       "asOf": "2025-02-26",
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",

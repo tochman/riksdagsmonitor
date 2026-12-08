@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>البيانات من منصة وكالة استخبارات المواطنين</strong> | تم التحديث من بيانات GitHub التجريبية | تخزين مؤقت لمدة 24 ساعة",
       "more_dashboards": "🗳️ مزيد من اللوحات",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ استخبارات الدورات الانتخابية (1994-2034) | Riksdagsmonitor"
+      "page_title": "الدورة الانتخابية: عمليات التصويت والوثائق خلال السنوات الأربع للدورة | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -1025,9 +1025,113 @@
       "explainer": "لكل زوج من الأحزاب، نسبة عمليات التصويت التي صوّت فيها الاثنان بالطريقة نفسها. لا يُحسب الأعضاء بلا حزب. الأزواج المقارنة: {{pairs}}."
     },
     "electionCycle": {
-      "title": "عمليات التصويت في كل سنة من الدورة البرلمانية",
-      "finding": "{{period}}: جرى أكبر عدد من عمليات التصويت في {{year}} ({{count}})",
-      "explainer": "عمليات التصويت في كل سنة من الدورة البرلمانية. تُحسب السنة في الدورة التي تبدأ فيها. السنوات المحسوبة: {{years}}."
+      "title": "الدورة الانتخابية",
+      "lede": "كيف يرتفع عمل الريكسداغ وينخفض خلال السنوات الأربع بين الانتخابات.",
+      "termThis": "هذه الدورة",
+      "termNamed": "دورة {{years}}",
+      "series": {
+        "this": "هذه الدورة ({{years}})",
+        "last": "الدورة السابقة ({{years}})",
+        "term": "دورة {{years}}",
+        "before": "الدورة التي قبلها ({{years}})"
+      },
+      "yearLabel": "السنة {{n}} ({{year}})",
+      "yearPart": "السنة {{n}} ({{year}}، من يناير إلى {{month}} فقط)",
+      "periodPart": "{{year}} (من يناير إلى {{month}})",
+      "findingRoseBelow": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}}، لكنه بقي دون الدورة السابقة",
+      "findingRoseAbove": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}} وبقي فوق الدورة السابقة",
+      "findingRose": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}}",
+      "findingBelow": "بقيت عمليات التصويت في {{term}} دون الدورة السابقة",
+      "findingAbove": "بقيت عمليات التصويت في {{term}} فوق الدورة السابقة",
+      "findingPlain": "عمليات التصويت في كل سنة من {{term}} مقارنة بالدورة السابقة",
+      "summary": {
+        "roseBelow": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}، لكن أقل من السنوات نفسها في الدورة السابقة.",
+        "roseAbove": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}، وأكثر من السنوات نفسها في الدورة السابقة.",
+        "rose": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}.",
+        "heldBelow": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}، أقل من السنوات نفسها في الدورة السابقة.",
+        "heldAbove": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}، أكثر من السنوات نفسها في الدورة السابقة.",
+        "held": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}.",
+        "single": "أجرى المجلس {{count}} عملية تصويت في {{year}}.",
+        "singleCompare": "أجرى المجلس {{count}} عملية تصويت في {{year}}، مقابل {{compare}} في {{compareYear}}، السنة نفسها من الدورة السابقة.",
+        "documents": "شهد عام {{year}} {{count}} وثيقة.",
+        "documentsSince": "شهد عام {{year}} {{count}} وثيقة، وهو الأكثر في سنة واحدة منذ {{since}}.",
+        "documentsMost": "شهد عام {{year}} {{count}} وثيقة، وهو الأكثر بين جميع السنوات منذ {{first}}.",
+        "documentsPart": "شهد عام {{year}} {{count}} وثيقة حتى نهاية {{month}}.",
+        "pick": "اختر سنة لمقارنتها بالدورة السابقة."
+      },
+      "ordinal": {
+        "1": "السنة الأولى من الدورة",
+        "2": "السنة الثانية من الدورة",
+        "3": "السنة الثالثة من الدورة",
+        "4": "السنة الرابعة من الدورة"
+      },
+      "figure": {
+        "votes": "عمليات التصويت في {{year}}، {{ordinal}}",
+        "votesPart": "عمليات التصويت في {{year}} حتى نهاية {{month}}، {{ordinal}}",
+        "documents": "الوثائق في {{year}}",
+        "documentsSince": "الوثائق في {{year}}، الأكثر منذ {{since}}",
+        "documentsMost": "الوثائق في {{year}}، الأكثر بين جميع السنوات منذ {{first}}",
+        "documentsPart": "الوثائق في {{year}} حتى نهاية {{month}}",
+        "attendance": "الأعضاء الحاضرون في عمليات التصويت في {{year}}",
+        "lastTerm": "عمليات التصويت في {{compareYear}}، السنة {{n}} من الدورة السابقة"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذه السنة.",
+        "noCompare": "لا تتضمن البيانات عمليات تصويت للسنة نفسها من الدورة السابقة."
+      },
+      "explainer": "عمليات التصويت في المجلس في كل سنة من الدورة. العمود العريض {{term}}، والعمود الضيق السنة نفسها من الدورة السابقة.",
+      "explainerSpring": "تشمل سنة {{year}} الربيع فقط؛ الخريف الذي يلي الانتخابات ليس في البيانات بعد.",
+      "explainerPart": "تشمل سنة {{year}} الفترة من يناير إلى {{month}} فقط؛ بقية السنة ليست في البيانات بعد.",
+      "pandemic": "كان الحضور منخفضًا في 2020 و2021: خلال جائحة كوفيد-19 اتفقت الأحزاب على أن يشارك عدد أقل من الأعضاء في عمليات التصويت.",
+      "table": {
+        "caption": "عمليات التصويت في كل سنة من الدورة، {{years}} مقابل {{compareYears}}",
+        "yearOfTerm": "سنة الدورة"
+      },
+      "drill": {
+        "title": "السنة بالأرقام",
+        "what": "السنة بالأرقام",
+        "link": "افتح كل السنوات منذ {{first}}",
+        "more": "{{year}} مقابل {{compareYear}}، السنة نفسها من الدورة السابقة.",
+        "none": "لا تتضمن البيانات أرقامًا لهذه السنة.",
+        "votes": "عمليات التصويت",
+        "votesWas": "{{count}} (كانت {{compare}})",
+        "documents": "الوثائق",
+        "motions": "المقترحات",
+        "bills": "مشروعات القوانين الحكومية",
+        "attendance": "الحضور"
+      },
+      "youGet": {
+        "summary": "كيف تطورت عمليات التصويت خلال الدورة، والسنة التي شهدت أكبر عدد من الوثائق.",
+        "figures": "عمليات التصويت والوثائق والحضور في السنة، مع التاريخ والمصدر.",
+        "comparison": "كل سنة من الدورة مقابل السنة نفسها من الدورة السابقة.",
+        "drill": "السنة بالأرقام: عمليات التصويت والوثائق والمقترحات ومشروعات القوانين والحضور."
+      }
+    },
+    "electionCycleParties": {
+      "title": "كيف يتصرف كل حزب خلال الدورة؟",
+      "lead": "نسبة عمليات التصويت التي فاز بها كل حزب، نصف سنة بعد نصف سنة.",
+      "half": "{{year}} النصف {{half}}",
+      "halfOneQuarter": "{{year}} النصف {{half}} (ربع واحد)",
+      "halfHeading": "نصف السنة",
+      "firstHalf": "النصف الأول من {{year}}",
+      "secondHalf": "النصف الثاني من {{year}}",
+      "explainer": "نسبة عمليات التصويت التي فاز بها كل حزب، نصف سنة بعد نصف سنة، من {{first}} إلى {{last}}. تقدم البيانات النسبة لكل ربع سنة فقط، لذا فإن كل نصف سنة هو المتوسط البسيط لأرباعه؛ وتغطي البيانات هذه الدورة فقط. تُعرض القيم غير المعتادة، مثل 0٪، كما تقدمها البيانات."
+    },
+    "electionCycleTerms": {
+      "title": "هل تشبه هذه الدورة الدورات السابقة؟",
+      "lead": "عمليات التصويت والوثائق في كل سنة من الدورة، منذ 2002.",
+      "yearN": "السنة {{n}}",
+      "yearHeading": "سنة الدورة",
+      "termPartial": "{{term}} ({{years}} فقط)",
+      "termPartYear": "{{term}} ({{year}}: من يناير إلى {{month}})",
+      "explainer": "عمليات التصويت في المجلس في كل سنة من الدورة، خط واحد لكل دورة منذ {{first}}. يذكر الجدول أيضًا وثائق كل سنة. تُحسب السنة في الدورة التي تبدأ فيها.",
+      "explainerPartial": "تبدأ دورة {{term}} قبل بداية البيانات، لذا لا يعرض خطها إلا السنوات الموجودة في البيانات.",
+      "table": {
+        "caption": "عمليات التصويت والوثائق في كل سنة من كل دورة",
+        "term": "الدورة",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      }
     },
     "seasonalPatterns": {
       "title": "عمليات التصويت لكل ربع",

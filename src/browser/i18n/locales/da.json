@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data fra Citizen Intelligence Agency-platformen</strong> | Opdateret fra GitHub-eksempeldata | 24-timers caching",
       "more_dashboards": "🗳️ Flere paneler",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Valgcyklusefterretning (1994-2034) | Riksdagsmonitor"
+      "page_title": "Valgcyklus: afstemninger og dokumenter gennem valgperiodens fire år | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -1025,9 +1025,113 @@
       "explainer": "For hvert partipar andelen af afstemninger, hvor begge stemte ens. Medlemmer uden parti tælles ikke. Sammenlignede par: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Afstemninger pr. år i hver valgperiode",
-      "finding": "{{period}}: flest afstemninger var i {{year}} ({{count}})",
-      "explainer": "Afstemningerne i hvert år af valgperioden. Et år tæller i den periode, det begynder i. Talte år: {{years}}."
+      "title": "Valgcyklus",
+      "lede": "Hvordan Riksdagens arbejde stiger og falder i de fire år mellem valgene.",
+      "termThis": "denne valgperiode",
+      "termNamed": "valgperioden {{years}}",
+      "series": {
+        "this": "Denne valgperiode ({{years}})",
+        "last": "Sidste valgperiode ({{years}})",
+        "term": "Valgperioden {{years}}",
+        "before": "Perioden før ({{years}})"
+      },
+      "yearLabel": "År {{n}} ({{year}})",
+      "yearPart": "År {{n}} ({{year}}, kun januar–{{month}})",
+      "periodPart": "{{year}} (januar–{{month}})",
+      "findingRoseBelow": "Antallet af afstemninger steg hvert helt år i {{term}}, men lå under sidste valgperiode",
+      "findingRoseAbove": "Antallet af afstemninger steg hvert helt år i {{term}} og lå over sidste valgperiode",
+      "findingRose": "Antallet af afstemninger steg hvert helt år i {{term}}",
+      "findingBelow": "Afstemningerne i {{term}} lå under sidste valgperiode",
+      "findingAbove": "Afstemningerne i {{term}} lå over sidste valgperiode",
+      "findingPlain": "Afstemninger pr. år i {{term}}, sammenlignet med sidste valgperiode",
+      "summary": {
+        "roseBelow": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}, men færre end i de samme år sidste valgperiode.",
+        "roseAbove": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}, og flere end i de samme år sidste valgperiode.",
+        "rose": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}.",
+        "heldBelow": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}, færre end i de samme år sidste valgperiode.",
+        "heldAbove": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}, flere end i de samme år sidste valgperiode.",
+        "held": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}.",
+        "single": "Kammeret holdt {{count}} afstemninger i {{year}}.",
+        "singleCompare": "Kammeret holdt {{count}} afstemninger i {{year}}, mod {{compare}} i {{compareYear}}, samme år sidste valgperiode.",
+        "documents": "{{year}} bragte {{count}} dokumenter.",
+        "documentsSince": "{{year}} bragte {{count}} dokumenter, flest i et enkelt år siden {{since}}.",
+        "documentsMost": "{{year}} bragte {{count}} dokumenter, flest af alle år siden {{first}}.",
+        "documentsPart": "{{year}} bragte {{count}} dokumenter til og med {{month}}.",
+        "pick": "Vælg et år for at sammenligne det med sidste valgperiode."
+      },
+      "ordinal": {
+        "1": "valgperiodens første år",
+        "2": "valgperiodens andet år",
+        "3": "valgperiodens tredje år",
+        "4": "valgperiodens fjerde år"
+      },
+      "figure": {
+        "votes": "Afstemninger i {{year}}, {{ordinal}}",
+        "votesPart": "Afstemninger i {{year}} til og med {{month}}, {{ordinal}}",
+        "documents": "Dokumenter i {{year}}",
+        "documentsSince": "Dokumenter i {{year}}, flest siden {{since}}",
+        "documentsMost": "Dokumenter i {{year}}, flest af alle år siden {{first}}",
+        "documentsPart": "Dokumenter i {{year}} til og med {{month}}",
+        "attendance": "Medlemmer til stede ved afstemninger i {{year}}",
+        "lastTerm": "Afstemninger i {{compareYear}}, år {{n}} af sidste valgperiode"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette år.",
+        "noCompare": "Dataene har ingen afstemninger for samme år sidste valgperiode."
+      },
+      "explainer": "Afstemninger i kammeret pr. år af valgperioden. Bred søjle {{term}}, smal søjle samme år sidste valgperiode.",
+      "explainerSpring": "{{year}} omfatter kun foråret; efteråret efter valget er endnu ikke i dataene.",
+      "explainerPart": "{{year}} omfatter kun januar–{{month}}; resten af året er endnu ikke i dataene.",
+      "pandemic": "Fremmødet var lavt i 2020 og 2021: under covid-19-pandemien aftalte partierne, at færre medlemmer skulle deltage i afstemningerne.",
+      "table": {
+        "caption": "Afstemninger pr. år af valgperioden, {{years}} mod {{compareYears}}",
+        "yearOfTerm": "År af valgperioden"
+      },
+      "drill": {
+        "title": "året i tal",
+        "what": "året i tal",
+        "link": "Åbn alle år siden {{first}}",
+        "more": "{{year}} mod {{compareYear}}, samme år sidste valgperiode.",
+        "none": "Dataene har ingen tal for dette år.",
+        "votes": "Afstemninger",
+        "votesWas": "{{count}} (var {{compare}})",
+        "documents": "Dokumenter",
+        "motions": "Motioner",
+        "bills": "Regeringsforslag",
+        "attendance": "Fremmøde"
+      },
+      "youGet": {
+        "summary": "Hvordan afstemningerne har udviklet sig i valgperioden, og året med flest dokumenter.",
+        "figures": "Afstemninger, dokumenter og fremmøde for året, med dato og kilde.",
+        "comparison": "Hvert år af valgperioden mod samme år sidste valgperiode.",
+        "drill": "Året i tal: afstemninger, dokumenter, motioner, regeringsforslag og fremmøde."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Hvordan agerer hvert parti gennem valgperioden?",
+      "lead": "Andel vundne afstemninger pr. parti, halvår for halvår.",
+      "half": "{{year}} halvår {{half}}",
+      "halfOneQuarter": "{{year}} halvår {{half}} (ét kvartal)",
+      "halfHeading": "Halvår",
+      "firstHalf": "første halvår {{year}}",
+      "secondHalf": "andet halvår {{year}}",
+      "explainer": "Andel vundne afstemninger pr. parti, halvår for halvår, fra {{first}} til {{last}}. Dataene angiver kun andelen pr. kvartal, så hvert halvår er et simpelt gennemsnit af dets kvartaler; dataene dækker kun denne valgperiode. Usædvanlige værdier, som 0 %, vises som dataene angiver dem."
+    },
+    "electionCycleTerms": {
+      "title": "Ligner denne valgperiode de tidligere?",
+      "lead": "Afstemninger og dokumenter pr. år af valgperioden, siden 2002.",
+      "yearN": "År {{n}}",
+      "yearHeading": "År af valgperioden",
+      "termPartial": "{{term}} (kun {{years}})",
+      "termPartYear": "{{term}} ({{year}}: januar–{{month}})",
+      "explainer": "Afstemninger i kammeret pr. år af valgperioden, én linje pr. valgperiode siden {{first}}. Tabellen viser også hvert års dokumenter. Et år tæller i den valgperiode, det begynder i.",
+      "explainerPartial": "Valgperioden {{term}} begynder før dataene, så dens linje viser kun de år, dataene har.",
+      "table": {
+        "caption": "Afstemninger og dokumenter i hvert år af hver valgperiode",
+        "term": "Valgperiode",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      }
     },
     "seasonalPatterns": {
       "title": "Afstemninger pr. kvartal",

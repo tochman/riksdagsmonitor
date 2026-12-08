@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Données fournies par la plateforme Citizen Intelligence Agency</strong> | Mises à jour depuis des données d’exemple GitHub | Cache 24 heures",
       "more_dashboards": "🗳️ Autres tableaux de bord",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Performance et efficacité des partis</span></a> <a href=\"committees_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Performance des commissions et analyse de réseau</span></a> <a href=\"coalitions_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Analyse des coalitions et des modèles de vote</span></a> <a href=\"seasonal-patterns_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Modèles d’activité saisonniers (2002-2025)</span></a> <a href=\"pre-election_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Tableau de bord de suivi préélectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Détection d’anomalies et système d’alerte précoce</span></a> <a href=\"ministers_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risque et influence des ministres du gouvernement</span></a> <a href=\"risk_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Évaluation des risques et détection d’anomalies</span></a>",
-      "page_title": "🗳️ Intelligence des cycles électoraux (1994-2034) | Riksdagsmonitor"
+      "page_title": "Cycle électoral : scrutins et documents au fil des quatre ans de la législature | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Aller au contenu principal",
@@ -1025,9 +1025,113 @@
       "explainer": "Pour chaque paire de partis, la part des scrutins où les deux ont voté de la même façon. Les députés sans parti ne sont pas comptés. Paires comparées : {{pairs}}."
     },
     "electionCycle": {
-      "title": "Scrutins par an dans chaque législature",
-      "finding": "{{period}} : le plus de scrutins a eu lieu en {{year}} ({{count}})",
-      "explainer": "Les scrutins tenus chaque année de la législature. Une année compte dans la législature où elle commence. Années comptées : {{years}}."
+      "title": "Cycle électoral",
+      "lede": "Comment le travail du Riksdag monte et descend au fil des quatre années entre deux élections.",
+      "termThis": "cette législature",
+      "termNamed": "la législature {{years}}",
+      "series": {
+        "this": "Cette législature ({{years}})",
+        "last": "Législature précédente ({{years}})",
+        "term": "Législature {{years}}",
+        "before": "Législature d’avant ({{years}})"
+      },
+      "yearLabel": "Année {{n}} ({{year}})",
+      "yearPart": "Année {{n}} ({{year}}, janvier–{{month}} seulement)",
+      "periodPart": "{{year}} (janvier–{{month}})",
+      "findingRoseBelow": "Les scrutins ont augmenté chaque année complète de {{term}}, mais sont restés sous la législature précédente",
+      "findingRoseAbove": "Les scrutins ont augmenté chaque année complète de {{term}} et sont restés au-dessus de la législature précédente",
+      "findingRose": "Les scrutins ont augmenté chaque année complète de {{term}}",
+      "findingBelow": "Les scrutins de {{term}} sont restés sous la législature précédente",
+      "findingAbove": "Les scrutins de {{term}} sont restés au-dessus de la législature précédente",
+      "findingPlain": "Scrutins par année de {{term}}, face à la législature précédente",
+      "summary": {
+        "roseBelow": "La Chambre a tenu plus de scrutins chaque année complète de {{term}}, de {{first}} en {{firstYear}} à {{last}} en {{lastYear}}, mais moins que les mêmes années de la législature précédente.",
+        "roseAbove": "La Chambre a tenu plus de scrutins chaque année complète de {{term}}, de {{first}} en {{firstYear}} à {{last}} en {{lastYear}}, et plus que les mêmes années de la législature précédente.",
+        "rose": "La Chambre a tenu plus de scrutins chaque année complète de {{term}}, de {{first}} en {{firstYear}} à {{last}} en {{lastYear}}.",
+        "heldBelow": "La Chambre a tenu {{first}} scrutins en {{firstYear}} et {{last}} en {{lastYear}}, moins que les mêmes années de la législature précédente.",
+        "heldAbove": "La Chambre a tenu {{first}} scrutins en {{firstYear}} et {{last}} en {{lastYear}}, plus que les mêmes années de la législature précédente.",
+        "held": "La Chambre a tenu {{first}} scrutins en {{firstYear}} et {{last}} en {{lastYear}}.",
+        "single": "La Chambre a tenu {{count}} scrutins en {{year}}.",
+        "singleCompare": "La Chambre a tenu {{count}} scrutins en {{year}}, contre {{compare}} en {{compareYear}}, la même année de la législature précédente.",
+        "documents": "{{year}} a apporté {{count}} documents.",
+        "documentsSince": "{{year}} a apporté {{count}} documents, le plus en une seule année depuis {{since}}.",
+        "documentsMost": "{{year}} a apporté {{count}} documents, le plus de toutes les années depuis {{first}}.",
+        "documentsPart": "{{year}} a apporté {{count}} documents jusqu’à fin {{month}}.",
+        "pick": "Choisissez une année pour la comparer à la législature précédente."
+      },
+      "ordinal": {
+        "1": "la première année de la législature",
+        "2": "la deuxième année de la législature",
+        "3": "la troisième année de la législature",
+        "4": "la quatrième année de la législature"
+      },
+      "figure": {
+        "votes": "Scrutins en {{year}}, {{ordinal}}",
+        "votesPart": "Scrutins en {{year}} jusqu’à fin {{month}}, {{ordinal}}",
+        "documents": "Documents en {{year}}",
+        "documentsSince": "Documents en {{year}}, le plus depuis {{since}}",
+        "documentsMost": "Documents en {{year}}, le plus de toutes les années depuis {{first}}",
+        "documentsPart": "Documents en {{year}} jusqu’à fin {{month}}",
+        "attendance": "Députés présents aux scrutins en {{year}}",
+        "lastTerm": "Scrutins en {{compareYear}}, année {{n}} de la législature précédente"
+      },
+      "na": {
+        "noValue": "Les données n’ont pas de valeur pour cette année.",
+        "noCompare": "Les données n’ont pas de scrutins pour la même année de la législature précédente."
+      },
+      "explainer": "Scrutins à la Chambre par année de la législature. Colonne large {{term}}, colonne étroite la même année de la législature précédente.",
+      "explainerSpring": "{{year}} ne couvre que le printemps ; l’automne après l’élection n’est pas encore dans les données.",
+      "explainerPart": "{{year}} ne couvre que janvier–{{month}} ; le reste de l’année n’est pas encore dans les données.",
+      "pandemic": "La présence était faible en 2020 et 2021 : pendant la pandémie de COVID-19, les partis ont convenu que moins de députés prendraient part aux scrutins.",
+      "table": {
+        "caption": "Scrutins par année de la législature, {{years}} face à {{compareYears}}",
+        "yearOfTerm": "Année de la législature"
+      },
+      "drill": {
+        "title": "l’année en chiffres",
+        "what": "l’année en chiffres",
+        "link": "Ouvrir toutes les années depuis {{first}}",
+        "more": "{{year}} face à {{compareYear}}, la même année de la législature précédente.",
+        "none": "Les données n’ont pas de chiffres pour cette année.",
+        "votes": "Scrutins",
+        "votesWas": "{{count}} (contre {{compare}})",
+        "documents": "Documents",
+        "motions": "Motions",
+        "bills": "Projets de loi du gouvernement",
+        "attendance": "Présence"
+      },
+      "youGet": {
+        "summary": "L’évolution des scrutins au fil de la législature, et l’année qui a compté le plus de documents.",
+        "figures": "Scrutins, documents et présence de l’année, avec date et source.",
+        "comparison": "Chaque année de la législature face à la même année de la législature précédente.",
+        "drill": "L’année en chiffres : scrutins, documents, motions, projets de loi et présence."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Comment chaque parti se comporte-t-il au fil de la législature ?",
+      "lead": "Part de scrutins gagnés par parti, semestre par semestre.",
+      "half": "{{year}} S{{half}}",
+      "halfOneQuarter": "{{year}} S{{half}} (un trimestre)",
+      "halfHeading": "Semestre",
+      "firstHalf": "le premier semestre {{year}}",
+      "secondHalf": "le second semestre {{year}}",
+      "explainer": "Part de scrutins gagnés par parti, semestre par semestre, du {{first}} au {{last}}. Les données ne donnent la part que par trimestre, donc chaque semestre est la simple moyenne de ses trimestres ; les données ne couvrent que cette législature. Les valeurs inhabituelles, comme 0 %, sont montrées telles que les données les donnent."
+    },
+    "electionCycleTerms": {
+      "title": "Cette législature ressemble-t-elle aux précédentes ?",
+      "lead": "Scrutins et documents par année de la législature, depuis 2002.",
+      "yearN": "Année {{n}}",
+      "yearHeading": "Année de la législature",
+      "termPartial": "{{term}} ({{years}} seulement)",
+      "termPartYear": "{{term}} ({{year}} : janvier–{{month}})",
+      "explainer": "Scrutins à la Chambre par année de la législature, une ligne par législature depuis {{first}}. Le tableau donne aussi les documents de chaque année. Une année compte dans la législature où elle commence.",
+      "explainerPartial": "La législature {{term}} commence avant les données, sa ligne ne montre donc que les années présentes.",
+      "table": {
+        "caption": "Scrutins et documents chaque année de chaque législature",
+        "term": "Législature",
+        "votes": "Scrutins",
+        "documents": "Documents"
+      }
     },
     "seasonalPatterns": {
       "title": "Scrutins par trimestre",

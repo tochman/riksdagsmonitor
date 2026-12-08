@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Daten von der Citizen Intelligence Agency Plattform</strong> | Aktualisiert aus GitHub-Beispieldaten | 24-Stunden-Caching",
       "more_dashboards": "🗳️ Weitere Dashboards",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🗳️ Wahlzyklus-Intelligence (1994-2034) | Riksdagsmonitor"
+      "page_title": "Wahlperiode: Abstimmungen und Dokumente über die vier Jahre der Wahlperiode | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1025,9 +1025,113 @@
       "explainer": "Für jedes Parteipaar der Anteil der Abstimmungen, in denen beide gleich stimmten. Abgeordnete ohne Partei zählen nicht. Verglichene Paare: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Abstimmungen pro Jahr der Wahlperiode",
-      "finding": "{{period}}: die meisten Abstimmungen gab es {{year}} ({{count}})",
-      "explainer": "Die Abstimmungen in jedem Jahr der Wahlperiode. Ein Jahr zählt zu der Periode, in der es beginnt. Gezählte Jahre: {{years}}."
+      "title": "Wahlperiode",
+      "lede": "Wie die Arbeit des Reichstags in den vier Jahren zwischen den Wahlen steigt und fällt.",
+      "termThis": "dieser Wahlperiode",
+      "termNamed": "der Wahlperiode {{years}}",
+      "series": {
+        "this": "Diese Wahlperiode ({{years}})",
+        "last": "Letzte Wahlperiode ({{years}})",
+        "term": "Wahlperiode {{years}}",
+        "before": "Periode davor ({{years}})"
+      },
+      "yearLabel": "Jahr {{n}} ({{year}})",
+      "yearPart": "Jahr {{n}} ({{year}}, nur Januar–{{month}})",
+      "periodPart": "{{year}} (Januar–{{month}})",
+      "findingRoseBelow": "Die Abstimmungen nahmen in jedem vollen Jahr {{term}} zu, blieben aber unter der letzten Wahlperiode",
+      "findingRoseAbove": "Die Abstimmungen nahmen in jedem vollen Jahr {{term}} zu und lagen über der letzten Wahlperiode",
+      "findingRose": "Die Abstimmungen nahmen in jedem vollen Jahr {{term}} zu",
+      "findingBelow": "Die Abstimmungen {{term}} blieben unter der letzten Wahlperiode",
+      "findingAbove": "Die Abstimmungen {{term}} lagen über der letzten Wahlperiode",
+      "findingPlain": "Abstimmungen pro Jahr {{term}}, verglichen mit der letzten Wahlperiode",
+      "summary": {
+        "roseBelow": "Die Kammer hielt in jedem vollen Jahr {{term}} mehr Abstimmungen ab, von {{first}} im Jahr {{firstYear}} auf {{last}} im Jahr {{lastYear}}, aber weniger als in denselben Jahren der letzten Wahlperiode.",
+        "roseAbove": "Die Kammer hielt in jedem vollen Jahr {{term}} mehr Abstimmungen ab, von {{first}} im Jahr {{firstYear}} auf {{last}} im Jahr {{lastYear}}, und mehr als in denselben Jahren der letzten Wahlperiode.",
+        "rose": "Die Kammer hielt in jedem vollen Jahr {{term}} mehr Abstimmungen ab, von {{first}} im Jahr {{firstYear}} auf {{last}} im Jahr {{lastYear}}.",
+        "heldBelow": "Die Kammer hielt {{first}} Abstimmungen im Jahr {{firstYear}} und {{last}} im Jahr {{lastYear}} ab, weniger als in denselben Jahren der letzten Wahlperiode.",
+        "heldAbove": "Die Kammer hielt {{first}} Abstimmungen im Jahr {{firstYear}} und {{last}} im Jahr {{lastYear}} ab, mehr als in denselben Jahren der letzten Wahlperiode.",
+        "held": "Die Kammer hielt {{first}} Abstimmungen im Jahr {{firstYear}} und {{last}} im Jahr {{lastYear}} ab.",
+        "single": "Die Kammer hielt im Jahr {{year}} {{count}} Abstimmungen ab.",
+        "singleCompare": "Die Kammer hielt im Jahr {{year}} {{count}} Abstimmungen ab, gegenüber {{compare}} im Jahr {{compareYear}}, dem gleichen Jahr der letzten Wahlperiode.",
+        "documents": "{{year}} brachte {{count}} Dokumente.",
+        "documentsSince": "{{year}} brachte {{count}} Dokumente, die meisten in einem Jahr seit {{since}}.",
+        "documentsMost": "{{year}} brachte {{count}} Dokumente, die meisten aller Jahre seit {{first}}.",
+        "documentsPart": "{{year}} brachte bis Ende {{month}} {{count}} Dokumente.",
+        "pick": "Wählen Sie ein Jahr, um es mit der letzten Wahlperiode zu vergleichen."
+      },
+      "ordinal": {
+        "1": "das erste Jahr der Wahlperiode",
+        "2": "das zweite Jahr der Wahlperiode",
+        "3": "das dritte Jahr der Wahlperiode",
+        "4": "das vierte Jahr der Wahlperiode"
+      },
+      "figure": {
+        "votes": "Abstimmungen {{year}}, {{ordinal}}",
+        "votesPart": "Abstimmungen {{year}} bis Ende {{month}}, {{ordinal}}",
+        "documents": "Dokumente {{year}}",
+        "documentsSince": "Dokumente {{year}}, die meisten seit {{since}}",
+        "documentsMost": "Dokumente {{year}}, die meisten aller Jahre seit {{first}}",
+        "documentsPart": "Dokumente {{year}} bis Ende {{month}}",
+        "attendance": "Bei Abstimmungen anwesende Abgeordnete {{year}}",
+        "lastTerm": "Abstimmungen {{compareYear}}, Jahr {{n}} der letzten Wahlperiode"
+      },
+      "na": {
+        "noValue": "Die Daten haben für dieses Jahr keinen Wert.",
+        "noCompare": "Die Daten haben keine Abstimmungen für das gleiche Jahr der letzten Wahlperiode."
+      },
+      "explainer": "Abstimmungen in der Kammer pro Jahr der Wahlperiode. Breite Säule {{term}}, schmale Säule das gleiche Jahr der letzten Wahlperiode.",
+      "explainerSpring": "{{year}} umfasst nur das Frühjahr; der Herbst nach der Wahl ist noch nicht in den Daten.",
+      "explainerPart": "{{year}} umfasst nur Januar–{{month}}; der Rest des Jahres ist noch nicht in den Daten.",
+      "pandemic": "Die Anwesenheit war 2020 und 2021 niedrig: Während der COVID-19-Pandemie vereinbarten die Parteien, dass weniger Abgeordnete an Abstimmungen teilnehmen.",
+      "table": {
+        "caption": "Abstimmungen pro Jahr der Wahlperiode, {{years}} gegenüber {{compareYears}}",
+        "yearOfTerm": "Jahr der Wahlperiode"
+      },
+      "drill": {
+        "title": "das Jahr in Zahlen",
+        "what": "das Jahr in Zahlen",
+        "link": "Alle Jahre seit {{first}} öffnen",
+        "more": "{{year}} gegenüber {{compareYear}}, dem gleichen Jahr der letzten Wahlperiode.",
+        "none": "Die Daten haben für dieses Jahr keine Zahlen.",
+        "votes": "Abstimmungen",
+        "votesWas": "{{count}} (vorher {{compare}})",
+        "documents": "Dokumente",
+        "motions": "Anträge",
+        "bills": "Regierungsvorlagen",
+        "attendance": "Anwesenheit"
+      },
+      "youGet": {
+        "summary": "Wie sich die Abstimmungen in der Wahlperiode entwickelt haben, und das Jahr mit den meisten Dokumenten.",
+        "figures": "Abstimmungen, Dokumente und Anwesenheit des Jahres, mit Datum und Quelle.",
+        "comparison": "Jedes Jahr der Wahlperiode gegenüber dem gleichen Jahr der letzten Wahlperiode.",
+        "drill": "Das Jahr in Zahlen: Abstimmungen, Dokumente, Anträge, Vorlagen und Anwesenheit."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Wie verhält sich jede Partei im Lauf der Wahlperiode?",
+      "lead": "Anteil gewonnener Abstimmungen pro Partei, Halbjahr für Halbjahr.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (ein Quartal)",
+      "halfHeading": "Halbjahr",
+      "firstHalf": "dem ersten Halbjahr {{year}}",
+      "secondHalf": "dem zweiten Halbjahr {{year}}",
+      "explainer": "Anteil gewonnener Abstimmungen pro Partei, Halbjahr für Halbjahr, von {{first}} bis {{last}}. Die Daten geben den Anteil nur pro Quartal an, daher ist jedes Halbjahr der einfache Mittelwert seiner Quartale; die Daten decken nur diese Wahlperiode ab. Ungewöhnliche Werte wie 0 % werden so gezeigt, wie die Daten sie angeben."
+    },
+    "electionCycleTerms": {
+      "title": "Ist diese Wahlperiode wie die früheren?",
+      "lead": "Abstimmungen und Dokumente pro Jahr der Wahlperiode, seit 2002.",
+      "yearN": "Jahr {{n}}",
+      "yearHeading": "Jahr der Wahlperiode",
+      "termPartial": "{{term}} (nur {{years}})",
+      "termPartYear": "{{term}} ({{year}}: Januar–{{month}})",
+      "explainer": "Abstimmungen in der Kammer pro Jahr der Wahlperiode, eine Linie pro Wahlperiode seit {{first}}. Die Tabelle nennt auch die Dokumente jedes Jahres. Ein Jahr zählt zu der Wahlperiode, in der es beginnt.",
+      "explainerPartial": "Die Wahlperiode {{term}} beginnt vor den Daten, daher zeigt ihre Linie nur die Jahre, die die Daten enthalten.",
+      "table": {
+        "caption": "Abstimmungen und Dokumente in jedem Jahr jeder Wahlperiode",
+        "term": "Wahlperiode",
+        "votes": "Abstimmungen",
+        "documents": "Dokumente"
+      }
     },
     "seasonalPatterns": {
       "title": "Abstimmungen pro Quartal",

@@ -21,6 +21,8 @@ import {
   main,
 } from '../../scripts/build-dashboard-summaries.js';
 import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
+import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/election-cycle.js';
+import { copyElectionCycleFixtures } from '../dashboard-framework/helpers.js';
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
 
@@ -44,6 +46,8 @@ beforeEach(() => {
   copyFileSync(join(FIXTURES, 'annual-committee-documents.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDocuments));
   copyFileSync(join(FIXTURES, 'committee-decisions.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDecisions));
   copyFileSync(join(FIXTURES, 'politicians.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
+  // US-0106 U13: the Election cycle module's exports.
+  copyElectionCycleFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -127,8 +131,9 @@ describe('build-dashboard-summaries', () => {
   it('logs to the console when no log is given', () => {
     const info = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     expect(main({ ciaDir, outDir })).toBe(0);
-    // One line per prepared file, the Committees module's four (U10) included.
-    expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length);
+    // One line per prepared file, the Committees module's four (U10) and the Election cycle module's two (U13) included.
+    expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length
+      + Object.values(ELECTION_CYCLE_OUTPUTS).length);
     info.mockRestore();
   });
 

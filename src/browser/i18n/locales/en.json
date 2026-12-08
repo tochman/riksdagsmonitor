@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data by Citizen Intelligence Agency Platform</strong> | Updated from GitHub sample data | 24-hour caching",
       "more_dashboards": "🗳️ More dashboards",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor"
+      "page_title": "Election cycle: votes and documents through the four-year term | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Skip to main content",
@@ -1025,9 +1025,113 @@
       "explainer": "For each pair of parties, the share of votes where both voted the same way. Members outside a party are left out. Pairs compared: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Votes per year in each term",
-      "finding": "{{period}}: most votes were held in {{year}} ({{count}})",
-      "explainer": "The votes held in each year of the term. A year counts in the term it starts in. Years counted: {{years}}."
+      "title": "Election cycle",
+      "lede": "How the Riksdag’s work rises and falls over the four years between elections.",
+      "termThis": "this term",
+      "termNamed": "the {{years}} term",
+      "series": {
+        "this": "This term ({{years}})",
+        "last": "Last term ({{years}})",
+        "term": "Term {{years}}",
+        "before": "Term before ({{years}})"
+      },
+      "yearLabel": "Year {{n}} ({{year}})",
+      "yearPart": "Year {{n}} ({{year}}, January–{{month}} only)",
+      "periodPart": "{{year}} (January–{{month}})",
+      "findingRoseBelow": "Votes rose each full year of {{term}}, but stayed below the last term",
+      "findingRoseAbove": "Votes rose each full year of {{term}}, and stayed above the last term",
+      "findingRose": "Votes rose each full year of {{term}}",
+      "findingBelow": "Votes in {{term}} stayed below the last term",
+      "findingAbove": "Votes in {{term}} stayed above the last term",
+      "findingPlain": "Votes per year of {{term}}, against the last term",
+      "summary": {
+        "roseBelow": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}, but fewer than in the same years of the last term.",
+        "roseAbove": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}, and more than in the same years of the last term.",
+        "rose": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}.",
+        "heldBelow": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}, fewer than in the same years of the last term.",
+        "heldAbove": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}, more than in the same years of the last term.",
+        "held": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}.",
+        "single": "The chamber held {{count}} votes in {{year}}.",
+        "singleCompare": "The chamber held {{count}} votes in {{year}}, against {{compare}} in {{compareYear}}, the same year of the last term.",
+        "documents": "{{year}} brought {{count}} documents.",
+        "documentsSince": "{{year}} brought {{count}} documents, the most in a single year since {{since}}.",
+        "documentsMost": "{{year}} brought {{count}} documents, the most of any year since {{first}}.",
+        "documentsPart": "{{year}} brought {{count}} documents up to the end of {{month}}.",
+        "pick": "Pick a year to compare it with last term."
+      },
+      "ordinal": {
+        "1": "the first year of the term",
+        "2": "the second year of the term",
+        "3": "the third year of the term",
+        "4": "the fourth year of the term"
+      },
+      "figure": {
+        "votes": "Votes in {{year}}, {{ordinal}}",
+        "votesPart": "Votes in {{year}} up to the end of {{month}}, {{ordinal}}",
+        "documents": "Documents in {{year}}",
+        "documentsSince": "Documents in {{year}}, the most since {{since}}",
+        "documentsMost": "Documents in {{year}}, the most of any year since {{first}}",
+        "documentsPart": "Documents in {{year}} up to the end of {{month}}",
+        "attendance": "Members present for votes in {{year}}",
+        "lastTerm": "Votes in {{compareYear}}, year {{n}} of the last term"
+      },
+      "na": {
+        "noValue": "The data has no value for this year.",
+        "noCompare": "The data has no votes for the same year of the last term."
+      },
+      "explainer": "Votes in the chamber per year of the term. Wide column {{term}}, narrow column the same year last term.",
+      "explainerSpring": "{{year}} holds the spring only; the autumn after the election is not in the data yet.",
+      "explainerPart": "{{year}} holds January–{{month}} only; the rest of the year is not in the data yet.",
+      "pandemic": "Attendance was low in 2020 and 2021: during the COVID-19 pandemic the parties agreed that fewer members would take part in votes.",
+      "table": {
+        "caption": "Votes per year of the term, {{years}} against {{compareYears}}",
+        "yearOfTerm": "Year of the term"
+      },
+      "drill": {
+        "title": "the year in figures",
+        "what": "the year in figures",
+        "link": "Open every year since {{first}}",
+        "more": "{{year}} against {{compareYear}}, the same year last term.",
+        "none": "The data has no figures for this year.",
+        "votes": "Votes",
+        "votesWas": "{{count}} (was {{compare}})",
+        "documents": "Documents",
+        "motions": "Motions",
+        "bills": "Government bills",
+        "attendance": "Attendance"
+      },
+      "youGet": {
+        "summary": "How the votes moved through the term, and the year with the most documents.",
+        "figures": "Votes, documents and attendance for the year, with date and source.",
+        "comparison": "Each year of the term against the same year last term.",
+        "drill": "The year in figures: votes, documents, motions, bills and attendance."
+      }
+    },
+    "electionCycleParties": {
+      "title": "How does each party behave through the term?",
+      "lead": "Winning share per party, half-year by half-year.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (one quarter)",
+      "halfHeading": "Half-year",
+      "firstHalf": "the first half of {{year}}",
+      "secondHalf": "the second half of {{year}}",
+      "explainer": "Winning share per party, half-year by half-year, from {{first}} to {{last}}. The data gives the share per quarter only, so each half-year is the plain mean of its quarters; the data covers this term only. Unusual values, such as 0%, are shown as the data gives them."
+    },
+    "electionCycleTerms": {
+      "title": "Is this term like the ones before?",
+      "lead": "Votes and documents per year of the term, since 2002.",
+      "yearN": "Year {{n}}",
+      "yearHeading": "Year of the term",
+      "termPartial": "{{term}} ({{years}} only)",
+      "termPartYear": "{{term}} ({{year}}: January–{{month}})",
+      "explainer": "Votes in the chamber per year of the term, one line per term since {{first}}. The table also lists each year’s documents. A year counts in the term it starts in.",
+      "explainerPartial": "The {{term}} term starts before the data, so its line holds only the years the data has.",
+      "table": {
+        "caption": "Votes and documents in each year of each term",
+        "term": "Term",
+        "votes": "Votes",
+        "documents": "Documents"
+      }
     },
     "seasonalPatterns": {
       "title": "Votes per quarter",

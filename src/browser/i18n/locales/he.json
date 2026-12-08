@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>נתונים מפלטפורמת Citizen Intelligence Agency</strong> | מעודכן מנתוני דוגמה ב-GitHub | קאשינג ל-24 שעות",
       "more_dashboards": "🗳️ לוחות מחוונים נוספים",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ מודיעין מחזורי בחירות (1994-2034) | Riksdagsmonitor"
+      "page_title": "מחזור הבחירות: הצבעות ומסמכים לאורך ארבע שנות הקדנציה | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -1025,9 +1025,113 @@
       "explainer": "לכל זוג מפלגות, שיעור ההצבעות שבהן שתיהן הצביעו באותו אופן. חברים ללא מפלגה אינם נספרים. זוגות שהושוו: {{pairs}}."
     },
     "electionCycle": {
-      "title": "הצבעות בכל שנה בקדנציה",
-      "finding": "{{period}}: הכי הרבה הצבעות התקיימו ב-{{year}} ({{count}})",
-      "explainer": "ההצבעות בכל שנה של הקדנציה. שנה נספרת בקדנציה שבה היא מתחילה. שנים שנספרו: {{years}}."
+      "title": "מחזור הבחירות",
+      "lede": "איך עבודת הריקסדאג עולה ויורדת בארבע השנים שבין הבחירות.",
+      "termThis": "הקדנציה הנוכחית",
+      "termNamed": "קדנציית {{years}}",
+      "series": {
+        "this": "הקדנציה הנוכחית ({{years}})",
+        "last": "הקדנציה הקודמת ({{years}})",
+        "term": "קדנציית {{years}}",
+        "before": "הקדנציה שלפניה ({{years}})"
+      },
+      "yearLabel": "שנה {{n}} ({{year}})",
+      "yearPart": "שנה {{n}} ({{year}}, ינואר–{{month}} בלבד)",
+      "periodPart": "{{year}} (ינואר–{{month}})",
+      "findingRoseBelow": "מספר ההצבעות עלה בכל שנה מלאה של {{term}}, אך נשאר מתחת לקדנציה הקודמת",
+      "findingRoseAbove": "מספר ההצבעות עלה בכל שנה מלאה של {{term}} ונשאר מעל הקדנציה הקודמת",
+      "findingRose": "מספר ההצבעות עלה בכל שנה מלאה של {{term}}",
+      "findingBelow": "ההצבעות ב{{term}} נשארו מתחת לקדנציה הקודמת",
+      "findingAbove": "ההצבעות ב{{term}} נשארו מעל הקדנציה הקודמת",
+      "findingPlain": "הצבעות בכל שנה של {{term}} לעומת הקדנציה הקודמת",
+      "summary": {
+        "roseBelow": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}, אך פחות מאשר באותן שנים בקדנציה הקודמת.",
+        "roseAbove": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}, ויותר מאשר באותן שנים בקדנציה הקודמת.",
+        "rose": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}.",
+        "heldBelow": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}, פחות מאשר באותן שנים בקדנציה הקודמת.",
+        "heldAbove": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}, יותר מאשר באותן שנים בקדנציה הקודמת.",
+        "held": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}.",
+        "single": "המליאה קיימה {{count}} הצבעות ב-{{year}}.",
+        "singleCompare": "המליאה קיימה {{count}} הצבעות ב-{{year}}, לעומת {{compare}} ב-{{compareYear}}, אותה שנה בקדנציה הקודמת.",
+        "documents": "ב-{{year}} היו {{count}} מסמכים.",
+        "documentsSince": "ב-{{year}} היו {{count}} מסמכים, הכי הרבה בשנה אחת מאז {{since}}.",
+        "documentsMost": "ב-{{year}} היו {{count}} מסמכים, הכי הרבה מכל השנים מאז {{first}}.",
+        "documentsPart": "ב-{{year}} היו {{count}} מסמכים עד סוף {{month}}.",
+        "pick": "בחרו שנה כדי להשוות אותה לקדנציה הקודמת."
+      },
+      "ordinal": {
+        "1": "השנה הראשונה של הקדנציה",
+        "2": "השנה השנייה של הקדנציה",
+        "3": "השנה השלישית של הקדנציה",
+        "4": "השנה הרביעית של הקדנציה"
+      },
+      "figure": {
+        "votes": "הצבעות ב-{{year}}, {{ordinal}}",
+        "votesPart": "הצבעות ב-{{year}} עד סוף {{month}}, {{ordinal}}",
+        "documents": "מסמכים ב-{{year}}",
+        "documentsSince": "מסמכים ב-{{year}}, הכי הרבה מאז {{since}}",
+        "documentsMost": "מסמכים ב-{{year}}, הכי הרבה מכל השנים מאז {{first}}",
+        "documentsPart": "מסמכים ב-{{year}} עד סוף {{month}}",
+        "attendance": "חברים שנכחו בהצבעות ב-{{year}}",
+        "lastTerm": "הצבעות ב-{{compareYear}}, שנה {{n}} של הקדנציה הקודמת"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לשנה זו.",
+        "noCompare": "בנתונים אין הצבעות לאותה שנה בקדנציה הקודמת."
+      },
+      "explainer": "הצבעות במליאה בכל שנה של הקדנציה. עמודה רחבה {{term}}, עמודה צרה אותה שנה בקדנציה הקודמת.",
+      "explainerSpring": "{{year}} כוללת את האביב בלבד; הסתיו שאחרי הבחירות עדיין אינו בנתונים.",
+      "explainerPart": "{{year}} כוללת רק את ינואר–{{month}}; שאר השנה עדיין אינה בנתונים.",
+      "pandemic": "הנוכחות הייתה נמוכה ב-2020 וב-2021: בזמן מגפת הקורונה הסכימו המפלגות שפחות חברים ישתתפו בהצבעות.",
+      "table": {
+        "caption": "הצבעות בכל שנה של הקדנציה, {{years}} לעומת {{compareYears}}",
+        "yearOfTerm": "שנת הקדנציה"
+      },
+      "drill": {
+        "title": "השנה במספרים",
+        "what": "השנה במספרים",
+        "link": "פתחו את כל השנים מאז {{first}}",
+        "more": "{{year}} לעומת {{compareYear}}, אותה שנה בקדנציה הקודמת.",
+        "none": "בנתונים אין מספרים לשנה זו.",
+        "votes": "הצבעות",
+        "votesWas": "{{count}} (היו {{compare}})",
+        "documents": "מסמכים",
+        "motions": "הצעות",
+        "bills": "הצעות חוק ממשלתיות",
+        "attendance": "נוכחות"
+      },
+      "youGet": {
+        "summary": "איך ההצבעות התפתחו במהלך הקדנציה, והשנה שבה היו הכי הרבה מסמכים.",
+        "figures": "הצבעות, מסמכים ונוכחות בשנה, עם תאריך ומקור.",
+        "comparison": "כל שנה של הקדנציה לעומת אותה שנה בקדנציה הקודמת.",
+        "drill": "השנה במספרים: הצבעות, מסמכים, הצעות, הצעות חוק ונוכחות."
+      }
+    },
+    "electionCycleParties": {
+      "title": "איך כל מפלגה מתנהגת לאורך הקדנציה?",
+      "lead": "שיעור ההצבעות שכל מפלגה ניצחה בהן, חצי שנה אחר חצי שנה.",
+      "half": "{{year}} מחצית {{half}}",
+      "halfOneQuarter": "{{year}} מחצית {{half}} (רבעון אחד)",
+      "halfHeading": "חצי שנה",
+      "firstHalf": "המחצית הראשונה של {{year}}",
+      "secondHalf": "המחצית השנייה של {{year}}",
+      "explainer": "שיעור ההצבעות שכל מפלגה ניצחה בהן, חצי שנה אחר חצי שנה, מ{{first}} עד {{last}}. הנתונים נותנים את השיעור לפי רבעון בלבד, ולכן כל חצי שנה הוא הממוצע הפשוט של הרבעונים שלו; הנתונים מכסים רק את הקדנציה הנוכחית. ערכים חריגים, כמו 0%, מוצגים כפי שהם בנתונים."
+    },
+    "electionCycleTerms": {
+      "title": "האם הקדנציה הנוכחית דומה לקודמות?",
+      "lead": "הצבעות ומסמכים בכל שנה של הקדנציה, מאז 2002.",
+      "yearN": "שנה {{n}}",
+      "yearHeading": "שנת הקדנציה",
+      "termPartial": "{{term}} ({{years}} בלבד)",
+      "termPartYear": "{{term}} ({{year}}: ינואר–{{month}})",
+      "explainer": "הצבעות במליאה בכל שנה של הקדנציה, קו אחד לכל קדנציה מאז {{first}}. הטבלה מציגה גם את המסמכים של כל שנה. שנה נספרת בקדנציה שבה היא מתחילה.",
+      "explainerPartial": "קדנציית {{term}} מתחילה לפני הנתונים, ולכן הקו שלה מציג רק את השנים שבנתונים.",
+      "table": {
+        "caption": "הצבעות ומסמכים בכל שנה של כל קדנציה",
+        "term": "קדנציה",
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      }
     },
     "seasonalPatterns": {
       "title": "הצבעות לפי רבעון",

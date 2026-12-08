@@ -10,7 +10,7 @@
  * @license Apache-2.0
  */
 
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -18,6 +18,7 @@ import Papa from 'papaparse';
 
 import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
 import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
+import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
 import {
   parseBallotPartyRows,
   parseGovernmentRoles,
@@ -73,6 +74,24 @@ export function ballotFixture(): { rows: BallotPartyRecord[]; roles: GovernmentR
     rows: parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records,
     roles: parseGovernmentRoles(fixtureRows('analytics', 'government-roles.csv')).records,
   };
+}
+
+/**
+ * Copy the Election cycle builder's three export fixtures (US-0106 U13) into
+ * `ciaDir`, in the subfolders the real exports live in, so a run of every
+ * builder module finds them.
+ */
+export function copyElectionCycleFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['election-cycle-years.csv', ELECTION_CYCLE_EXPORTS.years],
+    ['seasonal-quarterly-activity.csv', ELECTION_CYCLE_EXPORTS.quarters],
+    ['party-effectiveness-trends.csv', ELECTION_CYCLE_EXPORTS.parties],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
 }
 
 /** The same tables with every row removed (header-only files). */

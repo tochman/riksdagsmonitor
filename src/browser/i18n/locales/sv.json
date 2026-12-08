@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data från Citizen Intelligence Agency-plattformen</strong> | Uppdaterad från GitHub-exempeldata | 24-timmars cachning",
       "more_dashboards": "🗳️ Fler paneler",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "🗳️ Valcykelunderrättelser (1994-2034) | Riksdagsmonitor"
+      "page_title": "Valcykeln: voteringar och dokument under mandatperiodens fyra år | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -1025,9 +1025,113 @@
       "explainer": "För varje partipar: andelen omröstningar där båda röstade likadant. Ledamöter utan parti räknas inte. Jämförda par: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Omröstningar per år under mandatperioden",
-      "finding": "{{period}}: flest omröstningar hölls {{year}} ({{count}})",
-      "explainer": "Omröstningarna under varje år av mandatperioden. Ett år räknas till den period det börjar i. Räknade år: {{years}}."
+      "title": "Valcykeln",
+      "lede": "Hur riksdagens arbete stiger och sjunker under de fyra åren mellan valen.",
+      "termThis": "den här mandatperioden",
+      "termNamed": "mandatperioden {{years}}",
+      "series": {
+        "this": "Den här mandatperioden ({{years}})",
+        "last": "Förra mandatperioden ({{years}})",
+        "term": "Mandatperioden {{years}}",
+        "before": "Perioden före ({{years}})"
+      },
+      "yearLabel": "År {{n}} ({{year}})",
+      "yearPart": "År {{n}} ({{year}}, bara januari–{{month}})",
+      "periodPart": "{{year}} (januari–{{month}})",
+      "findingRoseBelow": "Antalet voteringar ökade varje helt år under {{term}}, men låg under förra mandatperioden",
+      "findingRoseAbove": "Antalet voteringar ökade varje helt år under {{term}} och låg över förra mandatperioden",
+      "findingRose": "Antalet voteringar ökade varje helt år under {{term}}",
+      "findingBelow": "Voteringarna under {{term}} låg under förra mandatperioden",
+      "findingAbove": "Voteringarna under {{term}} låg över förra mandatperioden",
+      "findingPlain": "Voteringar per år under {{term}}, jämfört med förra mandatperioden",
+      "summary": {
+        "roseBelow": "Kammaren höll fler voteringar för varje helt år under {{term}}, från {{first}} år {{firstYear}} till {{last}} år {{lastYear}}, men färre än under samma år förra mandatperioden.",
+        "roseAbove": "Kammaren höll fler voteringar för varje helt år under {{term}}, från {{first}} år {{firstYear}} till {{last}} år {{lastYear}}, och fler än under samma år förra mandatperioden.",
+        "rose": "Kammaren höll fler voteringar för varje helt år under {{term}}, från {{first}} år {{firstYear}} till {{last}} år {{lastYear}}.",
+        "heldBelow": "Kammaren höll {{first}} voteringar år {{firstYear}} och {{last}} år {{lastYear}}, färre än under samma år förra mandatperioden.",
+        "heldAbove": "Kammaren höll {{first}} voteringar år {{firstYear}} och {{last}} år {{lastYear}}, fler än under samma år förra mandatperioden.",
+        "held": "Kammaren höll {{first}} voteringar år {{firstYear}} och {{last}} år {{lastYear}}.",
+        "single": "Kammaren höll {{count}} voteringar år {{year}}.",
+        "singleCompare": "Kammaren höll {{count}} voteringar år {{year}}, mot {{compare}} år {{compareYear}}, samma år förra mandatperioden.",
+        "documents": "År {{year}} kom {{count}} dokument.",
+        "documentsSince": "År {{year}} kom {{count}} dokument, flest under ett enskilt år sedan {{since}}.",
+        "documentsMost": "År {{year}} kom {{count}} dokument, flest av alla år sedan {{first}}.",
+        "documentsPart": "År {{year}} kom {{count}} dokument till och med {{month}}.",
+        "pick": "Välj ett år för att jämföra det med förra mandatperioden."
+      },
+      "ordinal": {
+        "1": "mandatperiodens första år",
+        "2": "mandatperiodens andra år",
+        "3": "mandatperiodens tredje år",
+        "4": "mandatperiodens fjärde år"
+      },
+      "figure": {
+        "votes": "Voteringar {{year}}, {{ordinal}}",
+        "votesPart": "Voteringar {{year}} till och med {{month}}, {{ordinal}}",
+        "documents": "Dokument {{year}}",
+        "documentsSince": "Dokument {{year}}, flest sedan {{since}}",
+        "documentsMost": "Dokument {{year}}, flest av alla år sedan {{first}}",
+        "documentsPart": "Dokument {{year}} till och med {{month}}",
+        "attendance": "Ledamöter närvarande vid voteringar {{year}}",
+        "lastTerm": "Voteringar {{compareYear}}, år {{n}} förra mandatperioden"
+      },
+      "na": {
+        "noValue": "Uppgifterna saknar ett värde för det här året.",
+        "noCompare": "Uppgifterna saknar voteringar för samma år förra mandatperioden."
+      },
+      "explainer": "Voteringar i kammaren per år av mandatperioden. Bred stapel {{term}}, smal stapel samma år förra mandatperioden.",
+      "explainerSpring": "{{year}} omfattar bara våren; hösten efter valet finns inte i uppgifterna ännu.",
+      "explainerPart": "{{year}} omfattar bara januari–{{month}}; resten av året finns inte i uppgifterna ännu.",
+      "pandemic": "Närvaron var låg 2020 och 2021: under covid-19-pandemin kom partierna överens om att färre ledamöter skulle delta i voteringarna.",
+      "table": {
+        "caption": "Voteringar per år av mandatperioden, {{years}} mot {{compareYears}}",
+        "yearOfTerm": "År av mandatperioden"
+      },
+      "drill": {
+        "title": "året i siffror",
+        "what": "året i siffror",
+        "link": "Öppna alla år sedan {{first}}",
+        "more": "{{year}} mot {{compareYear}}, samma år förra mandatperioden.",
+        "none": "Uppgifterna saknar siffror för det här året.",
+        "votes": "Voteringar",
+        "votesWas": "{{count}} (var {{compare}})",
+        "documents": "Dokument",
+        "motions": "Motioner",
+        "bills": "Propositioner",
+        "attendance": "Närvaro"
+      },
+      "youGet": {
+        "summary": "Hur voteringarna har utvecklats under mandatperioden, och året med flest dokument.",
+        "figures": "Voteringar, dokument och närvaro för året, med datum och källa.",
+        "comparison": "Varje år av mandatperioden mot samma år förra mandatperioden.",
+        "drill": "Året i siffror: voteringar, dokument, motioner, propositioner och närvaro."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Hur agerar varje parti under mandatperioden?",
+      "lead": "Andel vunna voteringar per parti, halvår för halvår.",
+      "half": "{{year}} halvår {{half}}",
+      "halfOneQuarter": "{{year}} halvår {{half}} (ett kvartal)",
+      "halfHeading": "Halvår",
+      "firstHalf": "första halvåret {{year}}",
+      "secondHalf": "andra halvåret {{year}}",
+      "explainer": "Andel vunna voteringar per parti, halvår för halvår, från {{first}} till {{last}}. Uppgifterna anger andelen bara per kvartal, så varje halvår är ett enkelt medelvärde av sina kvartal; uppgifterna omfattar bara den här mandatperioden. Ovanliga värden, som 0 %, visas som uppgifterna anger dem."
+    },
+    "electionCycleTerms": {
+      "title": "Liknar den här mandatperioden de tidigare?",
+      "lead": "Voteringar och dokument per år av mandatperioden, sedan 2002.",
+      "yearN": "År {{n}}",
+      "yearHeading": "År av mandatperioden",
+      "termPartial": "{{term}} (bara {{years}})",
+      "termPartYear": "{{term}} ({{year}}: januari–{{month}})",
+      "explainer": "Voteringar i kammaren per år av mandatperioden, en linje per mandatperiod sedan {{first}}. Tabellen visar också varje års dokument. Ett år räknas till den mandatperiod det börjar i.",
+      "explainerPartial": "Mandatperioden {{term}} börjar före uppgifterna, så dess linje visar bara de år som finns.",
+      "table": {
+        "caption": "Voteringar och dokument varje år av varje mandatperiod",
+        "term": "Mandatperiod",
+        "votes": "Voteringar",
+        "documents": "Dokument"
+      }
     },
     "seasonalPatterns": {
       "title": "Omröstningar per kvartal",

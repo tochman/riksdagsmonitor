@@ -46,10 +46,13 @@ import {
   parsePoliticians,
 } from '../../src/browser/shared/analytics/records.js';
 import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
-import { fixtureRows } from '../dashboard-framework/helpers.js';
+import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/election-cycle.js';
+import { copyElectionCycleFixtures, fixtureRows } from '../dashboard-framework/helpers.js';
 
-/** Every file the repository's modules write; the Committees module (U10) keeps its own file list. */
-const ALL_OUTPUTS = [...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS)].sort();
+/** Every file the repository's modules write; the Committees (U10) and Election cycle (U13) modules keep their own file lists. */
+const ALL_OUTPUTS = [
+  ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
+].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
 const NOW = new Date('2026-12-08T12:00:00Z');
@@ -86,6 +89,7 @@ beforeEach(() => {
   copyFileSync(join(FIXTURES, 'annual-committee-documents.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDocuments));
   copyFileSync(join(FIXTURES, 'committee-decisions.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDecisions));
   copyFileSync(join(FIXTURES, 'politicians.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
+  copyElectionCycleFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -96,7 +100,8 @@ afterEach(() => {
 describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
-      'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees', 'government-alignment',
+      'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees', 'election-cycle',
+      'government-alignment',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);

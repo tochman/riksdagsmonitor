@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.election-cycle.page_title">🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor</title>
+<title data-i18n="dashboards.election-cycle.page_title">Election cycle: votes and documents through the four-year term | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/election-cycle.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/election-cycle.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.">
-<meta name="keywords" content="election cycle, Swedish elections, performance timeline, decision effectiveness, risk forecasting, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="How the Riksdag’s work rises and falls over the four years between elections: votes and documents in each year of the term against the same year of the last term, each party’s share of votes won through the term, and every term since 2002.">
+<meta name="keywords" content="election cycle, Swedish elections, four-year term, votes per year, documents per year, same year last term, party share of votes won, attendance at votes, Swedish Riksdag, riksdagsmonitor, riksdag monitoring, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, Swedish election 2026, valcykel, mandatperiod, voteringar per år, Sveriges riksdag, parlamentsanalys, svensk politik, demokratisk insyn, parliamentary transparency, Sweden democracy">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/election-cycle.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor">
-<meta property="og:description" content="Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.">
+<meta property="og:title" content="Election cycle: votes and documents through the four-year term | Riksdagsmonitor">
+<meta property="og:description" content="How the Riksdag’s work rises and falls over the four years between elections: votes and documents in each year of the term against the same year of the last term, each party’s share of votes won through the term, and every term since 2002.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor">
+<meta property="og:image:alt" content="Election cycle: votes and documents through the four-year term | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor">
-<meta name="twitter:description" content="Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.">
+<meta name="twitter:title" content="Election cycle: votes and documents through the four-year term | Riksdagsmonitor">
+<meta name="twitter:description" content="How the Riksdag’s work rises and falls over the four years between elections: votes and documents in each year of the term against the same year of the last term, each party’s share of votes won through the term, and every term since 2002.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Election cycle: votes and documents through the four-year term | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/election-cycle.html#webpage",
-      "name": "🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor",
-      "description": "Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.",
+      "name": "Election cycle: votes and documents through the four-year term | Riksdagsmonitor",
+      "description": "How the Riksdag’s work rises and falls over the four years between elections: votes and documents in each year of the term against the same year of the last term, each party’s share of votes won through the term, and every term since 2002.",
       "url": "https://riksdagsmonitor.com/dashboards/election-cycle.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -96,7 +96,7 @@
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
         { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "🗳️ Election Cycle Intelligence (1994-2034)" }
+        { "@type": "Thing", "name": "Election cycle" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +115,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "🗳️ Election Cycle Intelligence (1994-2034)", "item": "https://riksdagsmonitor.com/dashboards/election-cycle.html" }
+        { "@type": "ListItem", "position": 3, "name": "Election cycle", "item": "https://riksdagsmonitor.com/dashboards/election-cycle.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "🗳️ Election Cycle Intelligence (1994-2034)",
-      "description": "Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.",
+      "name": "Election cycle",
+      "description": "How the Riksdag’s work rises and falls over the four years between elections: votes and documents in each year of the term against the same year of the last term, each party’s share of votes won through the term, and every term since 2002.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "election cycle, Swedish elections, performance timeline, decision effectiveness, risk forecasting, Swedish Riksdag, OSINT, parliament"
+      "keywords": "election cycle, Swedish elections, four-year term, votes per year, documents per year, party share of votes won, Swedish Riksdag, parliament"
     }
   ]
 }
@@ -159,125 +159,39 @@
 
 <section class="rm-gate" data-rm-gate="election-cycle" aria-labelledby="election-cycle-name">
 <h1 id="election-cycle-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.electionCycle">Election cycle</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.electionCycle">How activity in the Riksdag rises and falls across each four-year term.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.electionCycle.lede">How the Riksdag’s work rises and falls over the four years between elections.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="election-cycle-framework" class="rm-dashboard" data-rm-dashboard="election-cycle" aria-labelledby="election-cycle-title" aria-busy="true">
-<h2 id="election-cycle-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.electionCycle.title">Votes per year in each term</h2>
+<h2 id="election-cycle-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.electionCycle.title">Election cycle</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="election-cycle-dashboard" class="dashboard-section" aria-labelledby="election-cycle-more-charts">
+<section id="election-cycle-dashboard" aria-labelledby="election-cycle-more-charts">
 <h2 id="election-cycle-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p data-i18n="dashboards.election-cycle.comprehensive_analysis_of_40_years">Comprehensive analysis of 40 years of Swedish Parliament election cycles with party performance evolution, decision-making effectiveness, predictive risk forecasting, and temporal voting patterns across 9+ election cycles.</p>
-
-<div class="dashboard-loader" data-i18n="dashboards.election-cycle.loading_data">
-Loading data...
-</div>
-
-<div class="dashboard-error" data-i18n="dashboards.election-cycle.failed_to_load_data">
-Failed to load data
-</div>
-
-<!-- Filters -->
-<div class="dashboard-filters">
-<div class="filter-group">
-<label for="election-cycle-filter" data-i18n="dashboards.election-cycle.election_cycle">Election Cycle:</label>
-<select id="election-cycle-filter">
-<option value="all">All Cycles</option>
-</select>
-</div>
-
-<div class="filter-group">
-<label for="election-party-filter" data-i18n="dashboards.election-cycle.party">Party:</label>
-<select id="election-party-filter">
-<option value="all">All Parties</option>
-</select>
-</div>
-
-<div class="filter-group">
-<label for="election-metric-filter" data-i18n="dashboards.election-cycle.metric">Metric:</label>
-<select id="election-metric-filter">
-<option value="performance">Performance</option>
-<option value="decisions">Decisions</option>
-<option value="risk">Risk</option>
-<option value="attendance">Attendance</option>
-</select>
-</div>
-</div>
-
-<!-- Visualizations Grid -->
-<div class="dashboard-grid">
-<!-- Chart 1: Election Cycle Timeline -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.election-cycle.election_cycle_performance_timeline">Election Cycle Performance Timeline</h3>
-<div class="chart-container">
-<canvas id="cycle-timeline-chart"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.election-cycle.party_performance_evolution_across_9">
-Party performance evolution across 9 election cycles (1994-2034)
-</p>
-</div>
-
-<!-- Chart 2: Decision Effectiveness Matrix -->
-<div class="chart-card">
-<h3 id="decision-heatmap-heading" data-i18n="dashboards.election-cycle.decision_effectiveness_heatmap">Decision Effectiveness Heatmap</h3>
-<div id="decision-heatmap" class="chart-container chart-container--scrollable" tabindex="0" role="region" aria-labelledby="decision-heatmap-heading"></div>
-<p class="chart-description" data-i18n="dashboards.election-cycle.legislative_approval_rates_by_party">
-Legislative approval rates by party and cycle
-</p>
-</div>
-
-<!-- Chart 3: Risk Forecasting -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.election-cycle.predictive_risk_forecasting">Predictive Risk Forecasting</h3>
-<div class="chart-container">
-<canvas id="risk-forecast-chart"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.election-cycle.risk_trajectory_and_confidence_levels">
-Risk trajectory and confidence levels (2022-2034)
-</p>
-</div>
-
-<!-- Chart 4: Temporal Trends -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.election-cycle.temporal_voting_patterns">Temporal Voting Patterns</h3>
-<div class="chart-container">
-<canvas id="temporal-trends-chart"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.election-cycle.attendance_ballots_and_volatility_trends">
-Attendance, ballots, and volatility trends
-</p>
-</div>
-
-<!-- Chart 5: Party Comparative Analysis -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.election-cycle.party_tier_distribution">Party Tier Distribution</h3>
-<div class="chart-container">
-<canvas id="party-tier-chart"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.election-cycle.performance_tiers_ntile_party_tier">
-Performance tiers (ntile_party_tier: 1-4)
-</p>
-</div>
-</div>
-
-<p class="note dashboard-attribution" data-i18n-html="dashboards.election-cycle.data_by_citizen_intelligence_agency">
-<strong>Data by Citizen Intelligence Agency Platform</strong> | Updated from GitHub sample data | 24-hour caching
-</p>
+<section id="election-cycle-parties" class="rm-dashboard" data-rm-dashboard-view="election-cycle-parties" aria-labelledby="election-cycle-parties-title" aria-busy="true">
+<h2 id="election-cycle-parties-title" data-rm-part="heading" data-i18n="dashboardViews.electionCycleParties.title">How does each party behave through the term?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.electionCycleParties.lead">Winning share per party, half-year by half-year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="election-cycle-terms" class="rm-dashboard" data-rm-dashboard-view="election-cycle-terms" aria-labelledby="election-cycle-terms-title" aria-busy="true">
+<h2 id="election-cycle-terms-title" data-rm-part="heading" data-i18n="dashboardViews.electionCycleTerms.title">Is this term like the ones before?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.electionCycleTerms.lead">Votes and documents per year of the term, since 2002.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.electionCycle">How activity in the Riksdag rises and falls across each four-year term.</p>
+<p data-i18n="dashboardViews.electionCycle.lede">How the Riksdag’s work rises and falls over the four years between elections.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.electionCycle.youGet.summary">How the votes moved through the term, and the year with the most documents.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.electionCycle.youGet.figures">Votes, documents and attendance for the year, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.electionCycle.youGet.comparison">Each year of the term against the same year last term.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.electionCycle.youGet.drill">The year in figures: votes, documents, motions, bills and attendance.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -286,14 +200,9 @@ Performance tiers (ntile_party_tier: 1-4)
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
-<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
 <li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
+<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
 <li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
 </ul>
 </aside>
 </main>

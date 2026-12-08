@@ -182,85 +182,9 @@ describe('Shared data-loader cache eviction (production paths)', () => {
   });
 });
 
-/* ================================================================== */
-/*  Election-cycle: exercises production setCache() on the real class */
-/* ================================================================== */
-
-describe('Election-cycle cache eviction', () => {
-  let storage: Map<string, string>;
-  let savedLocalStorage: Storage;
-
-  beforeEach(() => {
-    storage = new Map();
-    savedLocalStorage = globalThis.localStorage;
-  });
-
-  afterEach(() => {
-    globalThis.localStorage = savedLocalStorage;
-    vi.restoreAllMocks();
-  });
-
-  it('should evict only election-cycle entries on QuotaExceededError', async () => {
-    const cachePrefix = 'riksdag_election_cycle_';
-
-    storage.set(
-      `${cachePrefix}comparative`,
-      JSON.stringify({ data: [], timestamp: Date.now() - 100_000 }),
-    );
-    storage.set(
-      `${cachePrefix}decision`,
-      JSON.stringify({ data: [], timestamp: Date.now() - 90_000 }),
-    );
-    storage.set('theme', 'dark');
-    storage.set('other_app_data', 'important');
-
-    const mock = createMockLocalStorage(storage);
-    wrapSetItemWithQuotaError(mock, storage);
-    globalThis.localStorage = mock as unknown as Storage;
-
-    // Import and instantiate production class
-    const { ElectionCycleDataManager } = await import(
-      '../src/browser/dashboards/election-cycle.js'
-    );
-    const manager = new ElectionCycleDataManager();
-
-    // Call production setCache — should trigger eviction + retry.
-    // The shared safeSetItem helper evicts the OLDEST half of same-prefix
-    // entries (here: comparative is older than decision) then retries.
-    manager.setCache(`${cachePrefix}temporal`, [{ id: 1 }]);
-
-    expect(storage.has(`${cachePrefix}temporal`)).toBe(true);
-    // Oldest entry evicted
-    expect(storage.has(`${cachePrefix}comparative`)).toBe(false);
-    // Newer same-prefix entry preserved (retry succeeded after first eviction)
-    expect(storage.has(`${cachePrefix}decision`)).toBe(true);
-    // Unrelated entries must NEVER be touched
-    expect(storage.get('theme')).toBe('dark');
-    expect(storage.get('other_app_data')).toBe('important');
-  });
-
-  it('should NOT evict on SecurityError (storage disabled)', async () => {
-    const cachePrefix = 'riksdag_election_cycle_';
-
-    storage.set(
-      `${cachePrefix}comparative`,
-      JSON.stringify({ data: [], timestamp: Date.now() }),
-    );
-
-    const mock = createMockLocalStorage(storage, { storageDisabled: true });
-    globalThis.localStorage = mock as unknown as Storage;
-
-    const { ElectionCycleDataManager } = await import(
-      '../src/browser/dashboards/election-cycle.js'
-    );
-    const manager = new ElectionCycleDataManager();
-
-    // SecurityError — setCache should log and skip; no eviction
-    manager.setCache(`${cachePrefix}temporal`, [{ id: 1 }]);
-
-    expect(storage.has(`${cachePrefix}comparative`)).toBe(true);
-  });
-});
+// The Election-cycle module and its own cache were removed in US-0106 U13:
+// the page now runs on the dashboard framework, which loads its data
+// through the shared data-loader tested above and below.
 
 /* ================================================================== */
 /*  Shared data-loader eviction scoping strategy                      */

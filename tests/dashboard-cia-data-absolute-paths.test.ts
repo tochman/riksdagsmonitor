@@ -22,7 +22,6 @@ const ROOT = process.cwd();
 const DASHBOARD_MODULES = [
   'src/browser/dashboards/stats-loader.ts',
   'src/browser/dashboards/party-dashboard.ts',
-  'src/browser/dashboards/election-cycle.ts',
   'src/browser/dashboards/coalition-dashboard.ts',
   'src/browser/dashboards/seasonal-patterns.ts',
   'src/browser/dashboards/pre-election.ts',

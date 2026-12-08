@@ -9,7 +9,8 @@
  *   3. /dashboards/committees.html (on the framework since US-0106 U10;
  *      `committees.cy.js` tests it directly, not through this inventory)
  *   4. /dashboards/coalitions.html
- *   5. /dashboards/election-cycle.html
+ *   5. /dashboards/election-cycle.html (on the framework since US-0106 U13;
+ *      `election-cycle.cy.js` tests it directly, not through this inventory)
  *   6. /dashboards/seasonal-patterns.html
  *   7. /dashboards/pre-election.html
  *   8. /dashboards/anomaly-detection.html
@@ -95,21 +96,6 @@ export const DASHBOARDS = Object.freeze([
     ],
     d3Containers: [
       { id: 'coalitionNetwork', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Election Cycle Dashboard',
-    slug: 'election-cycle',
-    path: '/dashboards/election-cycle.html',
-    containerId: 'election-cycle-dashboard',
-    charts: [
-      { id: 'cycle-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'risk-forecast-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'temporal-trends-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'party-tier-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'decision-heatmap', minChildren: 1 },
     ],
   },
   {

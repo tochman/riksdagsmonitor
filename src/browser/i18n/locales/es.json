@@ -531,7 +531,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Datos de la plataforma Citizen Intelligence Agency</strong> | Actualizado desde datos de ejemplo de GitHub | Caché de 24 horas",
       "more_dashboards": "🗳️ Más paneles",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"coalitions_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Análisis de coaliciones y patrones de votación</span></a> <a href=\"seasonal-patterns_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Patrones estacionales de actividad (2002-2025)</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Detección de anomalías y sistema de alerta temprana</span></a> <a href=\"ministers_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Riesgo e influencia de ministros del gobierno</span></a> <a href=\"risk_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Evaluación de riesgo y detección de anomalías</span></a>",
-      "page_title": "🗳️ Inteligencia de ciclos electorales (1994-2034) | Riksdagsmonitor"
+      "page_title": "Ciclo electoral: votaciones y documentos a lo largo de los cuatro años de la legislatura | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Saltar al contenido principal",
@@ -1025,9 +1025,113 @@
       "explainer": "Para cada par de partidos, la parte de las votaciones en que ambos votaron igual. No se cuentan los diputados sin partido. Pares comparados: {{pairs}}."
     },
     "electionCycle": {
-      "title": "Votaciones por año en cada legislatura",
-      "finding": "{{period}}: hubo más votaciones en {{year}} ({{count}})",
-      "explainer": "Las votaciones de cada año de la legislatura. Un año cuenta en la legislatura en que empieza. Años contados: {{years}}."
+      "title": "Ciclo electoral",
+      "lede": "Cómo sube y baja el trabajo del Riksdag en los cuatro años entre elecciones.",
+      "termThis": "esta legislatura",
+      "termNamed": "la legislatura {{years}}",
+      "series": {
+        "this": "Esta legislatura ({{years}})",
+        "last": "Legislatura anterior ({{years}})",
+        "term": "Legislatura {{years}}",
+        "before": "Legislatura previa ({{years}})"
+      },
+      "yearLabel": "Año {{n}} ({{year}})",
+      "yearPart": "Año {{n}} ({{year}}, solo enero–{{month}})",
+      "periodPart": "{{year}} (enero–{{month}})",
+      "findingRoseBelow": "Las votaciones aumentaron cada año completo de {{term}}, pero quedaron por debajo de la legislatura anterior",
+      "findingRoseAbove": "Las votaciones aumentaron cada año completo de {{term}} y quedaron por encima de la legislatura anterior",
+      "findingRose": "Las votaciones aumentaron cada año completo de {{term}}",
+      "findingBelow": "Las votaciones de {{term}} quedaron por debajo de la legislatura anterior",
+      "findingAbove": "Las votaciones de {{term}} quedaron por encima de la legislatura anterior",
+      "findingPlain": "Votaciones por año de {{term}}, frente a la legislatura anterior",
+      "summary": {
+        "roseBelow": "La Cámara celebró más votaciones cada año completo de {{term}}, de {{first}} en {{firstYear}} a {{last}} en {{lastYear}}, pero menos que en los mismos años de la legislatura anterior.",
+        "roseAbove": "La Cámara celebró más votaciones cada año completo de {{term}}, de {{first}} en {{firstYear}} a {{last}} en {{lastYear}}, y más que en los mismos años de la legislatura anterior.",
+        "rose": "La Cámara celebró más votaciones cada año completo de {{term}}, de {{first}} en {{firstYear}} a {{last}} en {{lastYear}}.",
+        "heldBelow": "La Cámara celebró {{first}} votaciones en {{firstYear}} y {{last}} en {{lastYear}}, menos que en los mismos años de la legislatura anterior.",
+        "heldAbove": "La Cámara celebró {{first}} votaciones en {{firstYear}} y {{last}} en {{lastYear}}, más que en los mismos años de la legislatura anterior.",
+        "held": "La Cámara celebró {{first}} votaciones en {{firstYear}} y {{last}} en {{lastYear}}.",
+        "single": "La Cámara celebró {{count}} votaciones en {{year}}.",
+        "singleCompare": "La Cámara celebró {{count}} votaciones en {{year}}, frente a {{compare}} en {{compareYear}}, el mismo año de la legislatura anterior.",
+        "documents": "{{year}} trajo {{count}} documentos.",
+        "documentsSince": "{{year}} trajo {{count}} documentos, la mayor cifra en un solo año desde {{since}}.",
+        "documentsMost": "{{year}} trajo {{count}} documentos, la mayor cifra de todos los años desde {{first}}.",
+        "documentsPart": "{{year}} trajo {{count}} documentos hasta finales de {{month}}.",
+        "pick": "Elija un año para compararlo con la legislatura anterior."
+      },
+      "ordinal": {
+        "1": "el primer año de la legislatura",
+        "2": "el segundo año de la legislatura",
+        "3": "el tercer año de la legislatura",
+        "4": "el cuarto año de la legislatura"
+      },
+      "figure": {
+        "votes": "Votaciones en {{year}}, {{ordinal}}",
+        "votesPart": "Votaciones en {{year}} hasta finales de {{month}}, {{ordinal}}",
+        "documents": "Documentos en {{year}}",
+        "documentsSince": "Documentos en {{year}}, la mayor cifra desde {{since}}",
+        "documentsMost": "Documentos en {{year}}, la mayor cifra de todos los años desde {{first}}",
+        "documentsPart": "Documentos en {{year}} hasta finales de {{month}}",
+        "attendance": "Diputados presentes en las votaciones en {{year}}",
+        "lastTerm": "Votaciones en {{compareYear}}, año {{n}} de la legislatura anterior"
+      },
+      "na": {
+        "noValue": "Los datos no tienen valor para este año.",
+        "noCompare": "Los datos no tienen votaciones para el mismo año de la legislatura anterior."
+      },
+      "explainer": "Votaciones en la Cámara por año de la legislatura. Columna ancha {{term}}, columna estrecha el mismo año de la legislatura anterior.",
+      "explainerSpring": "{{year}} solo abarca la primavera; el otoño posterior a las elecciones aún no está en los datos.",
+      "explainerPart": "{{year}} solo abarca enero–{{month}}; el resto del año aún no está en los datos.",
+      "pandemic": "La asistencia fue baja en 2020 y 2021: durante la pandemia de COVID-19 los partidos acordaron que menos diputados participaran en las votaciones.",
+      "table": {
+        "caption": "Votaciones por año de la legislatura, {{years}} frente a {{compareYears}}",
+        "yearOfTerm": "Año de la legislatura"
+      },
+      "drill": {
+        "title": "el año en cifras",
+        "what": "el año en cifras",
+        "link": "Abrir todos los años desde {{first}}",
+        "more": "{{year}} frente a {{compareYear}}, el mismo año de la legislatura anterior.",
+        "none": "Los datos no tienen cifras para este año.",
+        "votes": "Votaciones",
+        "votesWas": "{{count}} (antes {{compare}})",
+        "documents": "Documentos",
+        "motions": "Mociones",
+        "bills": "Proyectos de ley del Gobierno",
+        "attendance": "Asistencia"
+      },
+      "youGet": {
+        "summary": "Cómo evolucionaron las votaciones a lo largo de la legislatura, y el año con más documentos.",
+        "figures": "Votaciones, documentos y asistencia del año, con fecha y fuente.",
+        "comparison": "Cada año de la legislatura frente al mismo año de la legislatura anterior.",
+        "drill": "El año en cifras: votaciones, documentos, mociones, proyectos de ley y asistencia."
+      }
+    },
+    "electionCycleParties": {
+      "title": "¿Cómo se comporta cada partido a lo largo de la legislatura?",
+      "lead": "Porcentaje de votaciones ganadas por partido, semestre a semestre.",
+      "half": "{{year}} S{{half}}",
+      "halfOneQuarter": "{{year}} S{{half}} (un trimestre)",
+      "halfHeading": "Semestre",
+      "firstHalf": "el primer semestre de {{year}}",
+      "secondHalf": "el segundo semestre de {{year}}",
+      "explainer": "Porcentaje de votaciones ganadas por partido, semestre a semestre, desde {{first}} hasta {{last}}. Los datos dan el porcentaje solo por trimestre, así que cada semestre es la media simple de sus trimestres; los datos cubren solo esta legislatura. Los valores inusuales, como 0 %, se muestran tal como los dan los datos."
+    },
+    "electionCycleTerms": {
+      "title": "¿Se parece esta legislatura a las anteriores?",
+      "lead": "Votaciones y documentos por año de la legislatura, desde 2002.",
+      "yearN": "Año {{n}}",
+      "yearHeading": "Año de la legislatura",
+      "termPartial": "{{term}} (solo {{years}})",
+      "termPartYear": "{{term}} ({{year}}: enero–{{month}})",
+      "explainer": "Votaciones en la Cámara por año de la legislatura, una línea por legislatura desde {{first}}. La tabla también da los documentos de cada año. Un año cuenta en la legislatura en que empieza.",
+      "explainerPartial": "La legislatura {{term}} empieza antes de los datos, así que su línea solo muestra los años que tienen los datos.",
+      "table": {
+        "caption": "Votaciones y documentos en cada año de cada legislatura",
+        "term": "Legislatura",
+        "votes": "Votaciones",
+        "documents": "Documentos"
+      }
     },
     "seasonalPatterns": {
       "title": "Votaciones por trimestre",
