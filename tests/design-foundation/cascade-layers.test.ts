@@ -82,7 +82,9 @@ describe('styles.css cascade layers (ADR-001)', () => {
 const BUILT_CSS = resolve(REPO_ROOT, 'dist', 'assets', 'styles.css');
 
 describe.skipIf(!existsSync(BUILT_CSS))('built styles.css keeps the cascade layers (Step 17)', () => {
-  const built = postcss.parse(readFileSync(BUILT_CSS, 'utf-8'));
+  // Vitest runs a skipped describe's body while collecting, so read lazily:
+  // without `dist/` (the unit job runs before any build) nothing is opened.
+  const built = existsSync(BUILT_CSS) ? postcss.parse(readFileSync(BUILT_CSS, 'utf-8')) : postcss.root();
 
   it('names the layers first in the fixed order', () => {
     const seen: string[] = [];
