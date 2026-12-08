@@ -874,7 +874,53 @@
     "retry": "Réessayer",
     "loading": "Chargement des données…",
     "moreCharts": "Autres graphiques",
-    "showValues": "Afficher les valeurs"
+    "showValues": "Afficher les valeurs",
+    "inShort": "En bref",
+    "keyFigures": "Chiffres clés",
+    "na": {
+      "value": "n.d.",
+      "reason": "Il n’y a rien à compter sur cette période.",
+      "noVotes": "Aucun vote n’a eu lieu sur cette période."
+    },
+    "asOf": {
+      "figures": "Données au {{date}}. Source : données ouvertes de la CIA, établies à partir des documents du Riksdag.",
+      "chart": "Données au {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, données au {{date}}. Source : données ouvertes de la CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. Source : données ouvertes de la CIA, {{url}}"
+    },
+    "cite": {
+      "line": "Pour citer cette page : Riksdagsmonitor, tableau de bord « {{name}} », données au {{date}}, {{url}}",
+      "noDate": "Pour citer cette page : Riksdagsmonitor, tableau de bord « {{name}} », {{url}}"
+    },
+    "copy": {
+      "button": "Copier",
+      "done": "Copié",
+      "citation": "Copier la citation",
+      "label": "Copier ce chiffre avec sa date et sa source : {{value}}, {{label}}",
+      "copiedFigure": "Copié : {{text}}",
+      "copiedCitation": "Citation copiée.",
+      "fallback": "La copie n’est pas possible ici. Le texte est sélectionné : copiez-le avec Ctrl+C ou Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}} : {{value}}"
+    },
+    "drill": {
+      "pick": "Choisissez une barre pour voir {{what}} derrière elle.",
+      "heading": "{{bar}} : {{title}}",
+      "close": "Fermer",
+      "loading": "Chargement : {{what}}…",
+      "failedTitle": "Ces détails n’ont pas pu être chargés.",
+      "failedBody": "Le graphique et le reste de la page fonctionnent toujours.",
+      "openData": "Données ouvertes",
+      "emptyTitle": "Rien derrière cette valeur.",
+      "emptyWhy": "Les données ne contiennent rien derrière cette valeur."
+    },
+    "failed": {
+      "hint": "Le reste de la page fonctionne toujours. Si l’échec persiste, le fichier CSV brut se trouve sur la page des données ouvertes.",
+      "openData": "Page des données ouvertes"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "S’abonner",
     "signIn": "Se connecter",
     "whatYouGet": "Ce que vous offre ce tableau de bord",
+    "youGet": {
+      "lead": "Les abonnés voient aussi :",
+      "summary": { "title": "En bref", "text": "Deux ou trois phrases sur ce que montrent les données et ce qui a changé." },
+      "figures": { "title": "Chiffres clés", "text": "Des chiffres à copier avec leur date et leur source, et une ligne de citation." },
+      "comparison": { "title": "La comparaison", "text": "Comment les chiffres se comparent à une période antérieure ou entre eux." },
+      "drill": { "title": "Ce qu’il y a derrière un chiffre", "text": "Choisissez une barre pour voir les détails derrière elle." }
+    },
     "freeLead": "Les tableaux de bord gratuits restent ouverts à tous :",
     "freeNames": {
       "attendance": "Présence",

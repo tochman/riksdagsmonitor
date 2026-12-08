@@ -1,0 +1,76 @@
+/**
+ * @module Scripts/BuildDashboardSummaries/Sources
+ * @description The CIA exports the dashboard data builder reads, and the
+ * shared reader its modules use (US-0106 U1). Each export is read and parsed
+ * at most once per build, however many modules need it. A missing,
+ * unreadable or empty export fails the build with the file named.
+ *
+ * @author Hack23 AB
+ * @license Apache-2.0
+ */
+
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { parseCSV } from '../../src/browser/cia/csv-utils.js';
+import type { ParseResult } from '../../src/browser/shared/analytics/records.js';
+import { DashboardSummaryBuildError, type ModuleContext, type SourceParser } from './module-api.js';
+
+/** The source files, relative to the CIA data directory. */
+export const DASHBOARD_SUMMARY_SOURCES = {
+  ballots: 'view_riksdagen_committee_ballot_decision_party_summary.csv',
+  roles: 'view_riksdagen_goverment_role_member_sample.csv',
+  // Step 17b: committee workload and the attendance member lookup.
+  committeeDocuments: 'distribution_annual_committee_documents.csv',
+  committeeDecisions: 'view_riksdagen_committee_decisions.csv',
+  members: 'view_riksdagen_politician_sample.csv',
+} as const;
+
+function readSource<T>(ciaDir: string, file: string, parse: SourceParser<T>): T[] {
+  const path = join(ciaDir, file);
+  if (!existsSync(path)) {
+    throw new DashboardSummaryBuildError(`${file}: source file not found at ${path}`);
+  }
+  let result: ParseResult<T>;
+  try {
+    result = parse(parseCSV(readFileSync(path, 'utf8')));
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new DashboardSummaryBuildError(`${file}: could not be read (${reason})`, { cause: error });
+  }
+  if (result.records.length === 0) {
+    throw new DashboardSummaryBuildError(`${file}: no valid rows (${result.skipped} skipped)`);
+  }
+  return result.records;
+}
+
+/**
+ * Check that an export has every column a figure names (AC1.4.4, FR2.4).
+ * Throws `DashboardSummaryBuildError` naming the file and the first missing
+ * column, so a module or a view test fails loudly instead of showing a gap.
+ */
+export function requireColumns(file: string, rows: readonly Readonly<Record<string, string>>[], columns: readonly string[]): void {
+  const first = rows[0];
+  if (!first) {
+    throw new DashboardSummaryBuildError(`${file}: no rows to check columns ${columns.map((c) => `"${c}"`).join(', ')}`);
+  }
+  const missing = columns.find((column) => !Object.hasOwn(first, column));
+  if (missing !== undefined) {
+    throw new DashboardSummaryBuildError(`${file}: missing column "${missing}"`);
+  }
+}
+
+/** A module context over `ciaDir` whose reader parses each export once. */
+export function createModuleContext(ciaDir: string, now: Date): ModuleContext {
+  const cache = new Map<string, unknown[]>();
+  return {
+    now,
+    read<T>(file: string, parse: SourceParser<T>): T[] {
+      const cached = cache.get(file);
+      if (cached) return cached as T[];
+      const records = readSource(ciaDir, file, parse);
+      cache.set(file, records);
+      return records;
+    },
+  };
+}

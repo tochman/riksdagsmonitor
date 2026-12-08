@@ -874,7 +874,53 @@
     "retry": "Opnieuw proberen",
     "loading": "Gegevens laden…",
     "moreCharts": "Meer grafieken",
-    "showValues": "De waarden tonen"
+    "showValues": "De waarden tonen",
+    "inShort": "In het kort",
+    "keyFigures": "Kerncijfers",
+    "na": {
+      "value": "n.v.t.",
+      "reason": "Er is in deze periode niets te tellen.",
+      "noVotes": "Er zijn in deze periode geen stemmingen gehouden."
+    },
+    "asOf": {
+      "figures": "Gegevens per {{date}}. Bron: open data van CIA, gebaseerd op de eigen gegevens van de Riksdag.",
+      "chart": "Gegevens per {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, gegevens per {{date}}. Bron: open data van CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. Bron: open data van CIA, {{url}}"
+    },
+    "cite": {
+      "line": "Zo verwijs je hiernaar: Riksdagsmonitor, overzicht ‘{{name}}’, gegevens per {{date}}, {{url}}",
+      "noDate": "Zo verwijs je hiernaar: Riksdagsmonitor, overzicht ‘{{name}}’, {{url}}"
+    },
+    "copy": {
+      "button": "Kopiëren",
+      "done": "Gekopieerd",
+      "citation": "Verwijzing kopiëren",
+      "label": "Dit cijfer kopiëren met datum en bron: {{value}}, {{label}}",
+      "copiedFigure": "Gekopieerd: {{text}}",
+      "copiedCitation": "Verwijzing gekopieerd.",
+      "fallback": "Kopiëren kan hier niet. De tekst is geselecteerd: kopieer hem met Ctrl+C of Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Kies een staaf om {{what}} erachter te zien.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Sluiten",
+      "loading": "{{what}} laden…",
+      "failedTitle": "Deze gegevens konden niet worden geladen.",
+      "failedBody": "De grafiek en de rest van de pagina werken nog steeds.",
+      "openData": "Open data",
+      "emptyTitle": "Er zit niets achter deze waarde.",
+      "emptyWhy": "In de gegevens zit niets achter deze waarde."
+    },
+    "failed": {
+      "hint": "De rest van de pagina werkt nog steeds. Blijft het mislukken, dan staat het ruwe CSV-bestand op de pagina over open data.",
+      "openData": "Pagina over open data"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Abonneren",
     "signIn": "Aanmelden",
     "whatYouGet": "Dit krijg je met dit overzicht",
+    "youGet": {
+      "lead": "Abonnees zien ook:",
+      "summary": { "title": "In het kort", "text": "Twee of drie zinnen over wat de gegevens laten zien en wat er is veranderd." },
+      "figures": { "title": "Kerncijfers", "text": "Cijfers die je kunt kopiëren met datum en bron, en een regel om naar te verwijzen." },
+      "comparison": { "title": "De vergelijking", "text": "Hoe de cijfers zich verhouden tot een eerdere periode of tot elkaar." },
+      "drill": { "title": "Wat er achter een cijfer zit", "text": "Kies een staaf om de gegevens erachter te zien." }
+    },
     "freeLead": "De gratis overzichten blijven voor iedereen open:",
     "freeNames": {
       "attendance": "Aanwezigheid",

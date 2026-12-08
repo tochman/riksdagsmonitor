@@ -874,7 +874,53 @@
     "retry": "重试",
     "loading": "正在加载数据…",
     "moreCharts": "更多图表",
-    "showValues": "显示数值"
+    "showValues": "显示数值",
+    "inShort": "简而言之",
+    "keyFigures": "关键数字",
+    "na": {
+      "value": "无数据",
+      "reason": "此期间没有可统计的内容。",
+      "noVotes": "此期间没有举行表决。"
+    },
+    "asOf": {
+      "figures": "数据截至{{date}}。来源：CIA 开放数据，基于瑞典议会的记录。",
+      "chart": "数据截至{{date}}。"
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}，数据截至{{date}}。来源：CIA 开放数据，{{url}}",
+      "noDate": "{{value}} {{label}}。来源：CIA 开放数据，{{url}}"
+    },
+    "cite": {
+      "line": "引用方式：Riksdagsmonitor，“{{name}}”仪表板，数据截至{{date}}，{{url}}",
+      "noDate": "引用方式：Riksdagsmonitor，“{{name}}”仪表板，{{url}}"
+    },
+    "copy": {
+      "button": "复制",
+      "done": "已复制",
+      "citation": "复制引用",
+      "label": "复制此数字及其日期和来源：{{value}}，{{label}}",
+      "copiedFigure": "已复制：{{text}}",
+      "copiedCitation": "引用已复制。",
+      "fallback": "此处无法复制。文本已选中：请用 Ctrl+C 或 Cmd+C 复制。"
+    },
+    "comparison": {
+      "value": "{{series}}：{{value}}"
+    },
+    "drill": {
+      "pick": "选择一个条形，查看其背后的{{what}}。",
+      "heading": "{{bar}}：{{title}}",
+      "close": "关闭",
+      "loading": "正在加载{{what}}…",
+      "failedTitle": "无法加载这些详细信息。",
+      "failedBody": "图表和页面的其余部分仍可使用。",
+      "openData": "开放数据",
+      "emptyTitle": "此数值背后没有内容。",
+      "emptyWhy": "数据中没有此数值背后的内容。"
+    },
+    "failed": {
+      "hint": "页面的其余部分仍可使用。如果持续失败，原始 CSV 文件在开放数据页面上。",
+      "openData": "开放数据页面"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "订阅",
     "signIn": "登录",
     "whatYouGet": "此仪表板能为你提供什么",
+    "youGet": {
+      "lead": "订阅者还能看到：",
+      "summary": { "title": "简而言之", "text": "用两三句话说明数据显示了什么、发生了哪些变化。" },
+      "figures": { "title": "关键数字", "text": "可连同日期和来源一起复制的数字，以及一行引用文字。" },
+      "comparison": { "title": "对比", "text": "这些数字与之前某一时期或彼此之间的比较。" },
+      "drill": { "title": "数字背后有什么", "text": "选择一个条形，查看其背后的详细信息。" }
+    },
     "freeLead": "免费仪表板对所有人开放：",
     "freeNames": {
       "attendance": "出席",

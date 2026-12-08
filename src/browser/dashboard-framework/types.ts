@@ -7,6 +7,10 @@
  * framework does the rest: layout, period control, charts, tables, the CSV
  * download, and the missing-data and load-failure states (US4.1–US4.4).
  *
+ * US-0106 U1 adds optional parts: the "In short" summary, a comparison
+ * series, a drill-down, figures with no value ("n/a" with a reason) and the
+ * page slug for the citation. A view that sets none renders as before.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -47,10 +51,63 @@ export type ValueUnit = 'count' | 'percent' | 'score';
 export interface Figure {
   readonly key: string;
   readonly label: string;
-  readonly value: number;
+  /**
+   * The value; `null` when it cannot be worked out (a zero or empty
+   * denominator), shown as "n/a" with {@link Figure.reason}, never as 0 (FR2.4).
+   */
+  readonly value: number | null;
   readonly unit: ValueUnit;
   /** The value to compare with. `undefined`: take it from the previous period; `null`: there is none. */
   readonly previous?: number | null;
+  /** Text key of why the figure has no value; a general reason when not given (US-0106). */
+  readonly reason?: string;
+}
+
+/**
+ * A comparison series for the main chart (US-0106, FR1.7): one value per
+ * chart label, drawn as a thin bar under each main bar and stated in words.
+ * `null` is a gap, never a zero.
+ */
+export interface ComparisonSeries {
+  /** What the series is (for example "2021" or "Last term"). */
+  readonly label: string;
+  readonly data: readonly (number | null)[];
+}
+
+/** One item behind a bar: a member, a vote, a document or a cause. */
+export interface DrillItem {
+  readonly name: string;
+  readonly detail: string;
+  /** Only when the destination page exists; otherwise the item is plain text (FR6.5). */
+  readonly href?: string;
+}
+
+/** The items behind one bar, from a file prepared at build time (NFR4). */
+export interface DrillItems {
+  readonly items: readonly DrillItem[];
+  /** The count or explanation line above the items. */
+  readonly more?: string;
+  /** Why nothing is behind the value, when there are no items. */
+  readonly why?: string;
+}
+
+/** The bar a reader picked. */
+export interface DrillBar {
+  /** Position in the chart's labels. */
+  readonly index: number;
+  readonly label: string;
+}
+
+/** A drill-down from the main chart (US-0106, FR1.5): every bar opens a panel of the items behind it. */
+export interface DrillSpec {
+  /** What the panel lists, after the bar's name: "<bar>: <title>". */
+  readonly title: string;
+  /** What is listed, for the hint and the loading line ("the members"). */
+  readonly what: string;
+  /** Loads the items behind a bar. A rejection shows the panel's failed state, never the chart's. */
+  readonly load: (bar: DrillBar) => Promise<DrillItems>;
+  /** The link to the full list under the items. */
+  readonly link?: { readonly text: string; readonly href: string };
 }
 
 /** One series of the main chart. `null` is a gap, never a zero. */
@@ -90,8 +147,18 @@ export interface ViewResult {
   readonly empty?: false;
   /** A sentence built from the numbers, shown as the page heading. */
   readonly finding: string;
+  /**
+   * The "In short" box (US-0106, FR1.2): two or three sentences on what the
+   * dashboard shows now. Subscriber views set it; with it the key figures get
+   * Copy, the data-date line and the citation line (FR1.3).
+   */
+  readonly summary?: string;
   readonly figures: readonly Figure[];
   readonly chart: ChartSpec;
+  /** A comparison series for the main chart, drawn as a thin bar under each bar (US-0106). */
+  readonly comparison?: ComparisonSeries;
+  /** A drill-down from the main chart's bars (US-0106, FR1.5). */
+  readonly drill?: DrillSpec;
   /** "What this shows": what the figures mean and how many votes or matters they rest on. */
   readonly explainer: string;
   /** The table under the chart; defaults to every value of the chart. */
@@ -116,6 +183,8 @@ export interface ViewContext {
 export interface DashboardView<D = LoadedTables> {
   /** The view id (kebab-case); its texts live under `dashboardViews.<camelCase id>`. */
   readonly id: string;
+  /** The dashboard page's slug, for the citation and copy URL; defaults to the id (US-0106). */
+  readonly slug?: string;
   /** The CSV files, by key. The first one is the download. */
   readonly sources: Readonly<Record<string, CsvSource>>;
   /**

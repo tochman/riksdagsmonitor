@@ -874,7 +874,53 @@
     "retry": "Intentar de nuevo",
     "loading": "Cargando los datos…",
     "moreCharts": "Más gráficos",
-    "showValues": "Mostrar los valores"
+    "showValues": "Mostrar los valores",
+    "inShort": "En pocas palabras",
+    "keyFigures": "Cifras clave",
+    "na": {
+      "value": "n. d.",
+      "reason": "No hay nada que contar en este periodo.",
+      "noVotes": "No hubo votaciones en este periodo."
+    },
+    "asOf": {
+      "figures": "Datos a {{date}}. Fuente: datos abiertos de la CIA, elaborados a partir de los registros del Riksdag.",
+      "chart": "Datos a {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, datos a {{date}}. Fuente: datos abiertos de la CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. Fuente: datos abiertos de la CIA, {{url}}"
+    },
+    "cite": {
+      "line": "Cómo citar esto: Riksdagsmonitor, panel «{{name}}», datos a {{date}}, {{url}}",
+      "noDate": "Cómo citar esto: Riksdagsmonitor, panel «{{name}}», {{url}}"
+    },
+    "copy": {
+      "button": "Copiar",
+      "done": "Copiado",
+      "citation": "Copiar la cita",
+      "label": "Copiar esta cifra con su fecha y fuente: {{value}}, {{label}}",
+      "copiedFigure": "Copiado: {{text}}",
+      "copiedCitation": "Cita copiada.",
+      "fallback": "Aquí no se puede copiar. El texto está seleccionado: cópialo con Ctrl+C o Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Elige una barra para ver {{what}} detrás de ella.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Cerrar",
+      "loading": "Cargando {{what}}…",
+      "failedTitle": "No se pudieron cargar estos detalles.",
+      "failedBody": "El gráfico y el resto de la página siguen funcionando.",
+      "openData": "Datos abiertos",
+      "emptyTitle": "No hay nada detrás de este valor.",
+      "emptyWhy": "En los datos no hay nada detrás de este valor."
+    },
+    "failed": {
+      "hint": "El resto de la página sigue funcionando. Si sigue fallando, el archivo CSV sin procesar está en la página de datos abiertos.",
+      "openData": "Página de datos abiertos"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Suscribirse",
     "signIn": "Iniciar sesión",
     "whatYouGet": "Lo que obtienes con este panel",
+    "youGet": {
+      "lead": "Los suscriptores también ven:",
+      "summary": { "title": "En pocas palabras", "text": "Dos o tres frases sobre lo que muestran los datos y lo que ha cambiado." },
+      "figures": { "title": "Cifras clave", "text": "Cifras que puedes copiar con su fecha y fuente, y una línea para citar." },
+      "comparison": { "title": "La comparación", "text": "Cómo se comparan las cifras con un periodo anterior o entre sí." },
+      "drill": { "title": "Qué hay detrás de una cifra", "text": "Elige una barra para ver los detalles que hay detrás." }
+    },
     "freeLead": "Los paneles gratuitos siguen abiertos para todos:",
     "freeNames": {
       "attendance": "Asistencia",

@@ -874,7 +874,53 @@
     "retry": "Erneut versuchen",
     "loading": "Daten werden geladen…",
     "moreCharts": "Weitere Diagramme",
-    "showValues": "Werte anzeigen"
+    "showValues": "Werte anzeigen",
+    "inShort": "Kurz gesagt",
+    "keyFigures": "Kennzahlen",
+    "na": {
+      "value": "k. A.",
+      "reason": "In diesem Zeitraum gibt es nichts zu zählen.",
+      "noVotes": "In diesem Zeitraum fanden keine Abstimmungen statt."
+    },
+    "asOf": {
+      "figures": "Datenstand {{date}}. Quelle: offene Daten der CIA, erstellt aus den Unterlagen des Reichstags.",
+      "chart": "Datenstand {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, Datenstand {{date}}. Quelle: offene Daten der CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. Quelle: offene Daten der CIA, {{url}}"
+    },
+    "cite": {
+      "line": "So zitieren Sie dies: Riksdagsmonitor, Übersicht „{{name}}“, Datenstand {{date}}, {{url}}",
+      "noDate": "So zitieren Sie dies: Riksdagsmonitor, Übersicht „{{name}}“, {{url}}"
+    },
+    "copy": {
+      "button": "Kopieren",
+      "done": "Kopiert",
+      "citation": "Zitat kopieren",
+      "label": "Diese Zahl mit Datum und Quelle kopieren: {{value}}, {{label}}",
+      "copiedFigure": "Kopiert: {{text}}",
+      "copiedCitation": "Zitat kopiert.",
+      "fallback": "Kopieren ist hier nicht möglich. Der Text ist markiert: Kopieren Sie ihn mit Strg+C oder Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Wählen Sie einen Balken, um {{what}} dahinter zu sehen.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Schließen",
+      "loading": "{{what}} werden geladen …",
+      "failedTitle": "Diese Angaben konnten nicht geladen werden.",
+      "failedBody": "Das Diagramm und der Rest der Seite funktionieren weiterhin.",
+      "openData": "Offene Daten",
+      "emptyTitle": "Hinter diesem Wert steht nichts.",
+      "emptyWhy": "In den Daten steht nichts hinter diesem Wert."
+    },
+    "failed": {
+      "hint": "Der Rest der Seite funktioniert weiterhin. Wenn es weiter fehlschlägt, finden Sie die CSV-Rohdatei auf der Seite zu offenen Daten.",
+      "openData": "Seite zu offenen Daten"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Abonnieren",
     "signIn": "Anmelden",
     "whatYouGet": "Das bietet Ihnen diese Übersicht",
+    "youGet": {
+      "lead": "Abonnenten sehen außerdem:",
+      "summary": { "title": "Kurz gesagt", "text": "Zwei oder drei Sätze dazu, was die Daten zeigen und was sich geändert hat." },
+      "figures": { "title": "Kennzahlen", "text": "Zahlen, die Sie mit Datum und Quelle kopieren können, und eine Zitierzeile." },
+      "comparison": { "title": "Der Vergleich", "text": "Wie sich die Zahlen zu einem früheren Zeitraum oder zueinander verhalten." },
+      "drill": { "title": "Was hinter einer Zahl steht", "text": "Wählen Sie einen Balken, um die Angaben dahinter zu sehen." }
+    },
     "freeLead": "Die kostenlosen Übersichten bleiben für alle offen:",
     "freeNames": {
       "attendance": "Anwesenheit",

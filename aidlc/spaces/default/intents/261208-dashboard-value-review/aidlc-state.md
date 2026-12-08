@@ -50,6 +50,10 @@
 
 
 
+- **Unit Ownership**: solo
+
+- **Skeleton Stance**: off
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
@@ -111,6 +115,8 @@
 - **Next Stage**: build-and-test
 - **Status**: Running
 - **Last Updated**: 2026-12-08T13:01:02Z
+
+- **Construction Autonomy Mode**: autonomous
 
 ## Session Resume Point
 - **Last Completed Stage**: units-generation

@@ -1,96 +1,48 @@
 /**
  * @module Scripts/BuildDashboardSummaries/Build
- * @description Reads the ballot export and the government roles from
- * `cia-data/`, builds the three dashboard summaries with the pure builders in
- * `src/browser/dashboard-views/summaries.ts` (U3's analytics underneath), and
- * writes them to `cia-data/summaries/` (U5, Step 17a, AC1.7.1). Step 17b adds
- * the committee workload summary (yearly committee documents and committee
- * decisions) and the attendance member list (member export).
+ * @description The dashboard data builder (DashboardDataBuilder; U5 Step
+ * 17a/17b, US-0106 U1). It runs every builder module (one per prepared file,
+ * found in `modules/` by file pattern), reading each CIA export once, then
+ * writes the prepared files and `data-dates.json`, the newest record date of
+ * every prepared file (FR1.4, ADR-003).
  *
- * Every summary is built before anything is written, and each file is written
- * to a temporary name and renamed, so a missing or unreadable source fails the
- * step with the file named and leaves the previous summaries as they were.
+ * All or nothing: every file is built and checked before anything is written.
+ * A missing, unreadable or empty source, a summary with no rows, or a
+ * prepared file over 1 MB (NFR4) fails the step with the file named and
+ * leaves the previous files, dates file included, as they were. The files are
+ * written to temporary names first and only then moved into place.
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { parseCSV } from '../../src/browser/cia/csv-utils.js';
-import {
-  SUMMARY_FILES,
-  alignmentSummary,
-  attendanceMembersSummary,
-  attendanceSummary,
-  closeVotesSummary,
-  summaryCsv,
-  workloadSummary,
-  type SummaryTable,
-} from '../../src/browser/dashboard-views/summaries.js';
-import {
-  parseAnnualCommitteeDocuments,
-  parseBallotPartyRows,
-  parseCommitteeDecisions,
-  parseGovernmentRoles,
-  parsePoliticians,
-  type CsvRow,
-  type ParseResult,
-} from '../../src/browser/shared/analytics/records.js';
+import { SUMMARY_MODULES } from './discover.js';
+import { DashboardSummaryBuildError, type DataDate, type PreparedFile, type SummaryModule } from './module-api.js';
+import { createModuleContext } from './sources.js';
 
-/** The source files, relative to the CIA data directory. */
-export const DASHBOARD_SUMMARY_SOURCES = {
-  ballots: 'view_riksdagen_committee_ballot_decision_party_summary.csv',
-  roles: 'view_riksdagen_goverment_role_member_sample.csv',
-  // Step 17b: committee workload and the attendance member lookup.
-  committeeDocuments: 'distribution_annual_committee_documents.csv',
-  committeeDecisions: 'view_riksdagen_committee_decisions.csv',
-  members: 'view_riksdagen_politician_sample.csv',
-} as const;
+/** The dates file, written beside the prepared files. */
+export const DATA_DATES_FILE = 'data-dates.json';
 
-const outputName = (file: string): string => file.replace(/^summaries\//, '');
+/** No prepared file a page fetches may be larger than this (NFR4). */
+export const MAX_PREPARED_BYTES = 1_048_576;
 
-/** The file each summary is written to, relative to the output directory. */
-export const SUMMARY_OUTPUTS = {
-  governmentAlignment: outputName(SUMMARY_FILES.governmentAlignment),
-  closeVotes: outputName(SUMMARY_FILES.closeVotes),
-  attendance: outputName(SUMMARY_FILES.attendance),
-  attendanceMembers: outputName(SUMMARY_FILES.attendanceMembers),
-  committeeWorkload: outputName(SUMMARY_FILES.committeeWorkload),
-} as const;
+/** The dates file's format: one entry per prepared file, by file name. */
+export interface DataDatesFile {
+  readonly files: Readonly<Record<string, DataDate>>;
+}
 
 /** Where the step reads from and writes to, and where it reports. */
 export interface BuildDashboardSummariesOptions {
   readonly ciaDir: string;
   readonly outDir: string;
   readonly log?: { info: (message: string) => void; error: (message: string) => void };
-}
-
-/** A fatal build problem: the build stops and writes nothing. */
-export class DashboardSummaryBuildError extends Error {
-  constructor(message: string, options?: { cause?: unknown }) {
-    super(message, options);
-    this.name = 'DashboardSummaryBuildError';
-  }
-}
-
-function readSource<T>(ciaDir: string, file: string, parse: (rows: readonly CsvRow[]) => ParseResult<T>): T[] {
-  const path = join(ciaDir, file);
-  if (!existsSync(path)) {
-    throw new DashboardSummaryBuildError(`${file}: source file not found at ${path}`);
-  }
-  let result: ParseResult<T>;
-  try {
-    result = parse(parseCSV(readFileSync(path, 'utf8')));
-  } catch (error) {
-    const reason = error instanceof Error ? error.message : String(error);
-    throw new DashboardSummaryBuildError(`${file}: could not be read (${reason})`, { cause: error });
-  }
-  if (result.records.length === 0) {
-    throw new DashboardSummaryBuildError(`${file}: no valid rows (${result.skipped} skipped)`);
-  }
-  return result.records;
+  /** The modules to run; defaults to the ones in `modules/`. */
+  readonly modules?: readonly SummaryModule[];
+  /** The build time, only to tell whether a year has ended; defaults to now. */
+  readonly now?: Date;
 }
 
 /** One written summary. */
@@ -100,35 +52,58 @@ export interface WrittenSummary {
   readonly bytes: number;
 }
 
-/** Build every summary from `options.ciaDir` and write them to `options.outDir`. Throws `DashboardSummaryBuildError`. */
-export function buildDashboardSummaries(options: BuildDashboardSummariesOptions): WrittenSummary[] {
-  const { ciaDir } = options;
-  const sources = DASHBOARD_SUMMARY_SOURCES;
-  const rows = readSource(ciaDir, sources.ballots, parseBallotPartyRows);
-  const roles = readSource(ciaDir, sources.roles, parseGovernmentRoles);
-  const documents = readSource(ciaDir, sources.committeeDocuments, parseAnnualCommitteeDocuments);
-  const decisions = readSource(ciaDir, sources.committeeDecisions, parseCommitteeDecisions);
-  const members = readSource(ciaDir, sources.members, parsePoliticians);
-  // Each summary with the source named when it comes out empty.
-  const tables: [string, SummaryTable, string][] = [
-    [SUMMARY_OUTPUTS.governmentAlignment, alignmentSummary(rows, roles), sources.ballots],
-    [SUMMARY_OUTPUTS.closeVotes, closeVotesSummary(rows), sources.ballots],
-    [SUMMARY_OUTPUTS.attendance, attendanceSummary(rows), sources.ballots],
-    [SUMMARY_OUTPUTS.attendanceMembers, attendanceMembersSummary(members), sources.members],
-    [SUMMARY_OUTPUTS.committeeWorkload, workloadSummary(documents, decisions), sources.committeeDocuments],
-  ];
-  for (const [file, table, source] of tables) {
-    if (table.rows.length === 0) {
-      throw new DashboardSummaryBuildError(`${file}: no rows from ${source}`);
+interface CheckedFile extends PreparedFile {
+  readonly bytes: number;
+}
+
+function checkPrepared(prepared: readonly PreparedFile[]): CheckedFile[] {
+  const seen = new Set<string>();
+  return prepared.map((file) => {
+    if (seen.has(file.file) || file.file === DATA_DATES_FILE) {
+      throw new DashboardSummaryBuildError(`${file.file}: written by more than one module`);
     }
-  }
-  mkdirSync(options.outDir, { recursive: true });
-  return tables.map(([file, table]) => {
-    // Written only after every summary was built, so a failure leaves the old files.
-    const csv = summaryCsv(table);
-    const target = join(options.outDir, file);
-    writeFileSync(`${target}.tmp`, csv, 'utf8');
-    renameSync(`${target}.tmp`, target);
-    return { file, rows: table.rows.length, bytes: Buffer.byteLength(csv, 'utf8') };
+    seen.add(file.file);
+    const bytes = Buffer.byteLength(file.content, 'utf8');
+    if (bytes > MAX_PREPARED_BYTES) {
+      throw new DashboardSummaryBuildError(
+        `${file.file}: ${bytes} bytes is over the ${MAX_PREPARED_BYTES} byte (1 MB) limit for a prepared file`);
+    }
+    return { ...file, bytes };
   });
+}
+
+/** The dates file's content, keys sorted so the same data always gives the same file. */
+export function dataDatesJson(files: readonly PreparedFile[]): string {
+  const entries = [...files].sort((a, b) => a.file.localeCompare(b.file)).map((f) => [f.file, f.date] as const);
+  const content: DataDatesFile = { files: Object.fromEntries(entries) };
+  return `${JSON.stringify(content, null, 2)}\n`;
+}
+
+/** Write every file to a temporary name, then move them all into place. */
+function writeAllOrNothing(outDir: string, files: readonly (readonly [string, string])[]): void {
+  mkdirSync(outDir, { recursive: true });
+  const temporary: string[] = [];
+  try {
+    for (const [name, content] of files) {
+      const tmp = join(outDir, `${name}.tmp`);
+      writeFileSync(tmp, content, 'utf8');
+      temporary.push(tmp);
+    }
+  } catch (error) {
+    for (const tmp of temporary) rmSync(tmp, { force: true });
+    throw error;
+  }
+  for (const [name] of files) renameSync(join(outDir, `${name}.tmp`), join(outDir, name));
+}
+
+/** Build every prepared file from `options.ciaDir` and write them to `options.outDir`. Throws `DashboardSummaryBuildError`. */
+export function buildDashboardSummaries(options: BuildDashboardSummariesOptions): WrittenSummary[] {
+  const modules = options.modules ?? SUMMARY_MODULES;
+  const context = createModuleContext(options.ciaDir, options.now ?? new Date());
+  const prepared = checkPrepared(modules.flatMap((module) => module.build(context)));
+  writeAllOrNothing(options.outDir, [
+    ...prepared.map((file) => [file.file, file.content] as const),
+    [DATA_DATES_FILE, dataDatesJson(prepared)] as const,
+  ]);
+  return prepared.map((file) => ({ file: file.file, rows: file.rows, bytes: file.bytes }));
 }

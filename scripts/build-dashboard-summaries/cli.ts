@@ -12,7 +12,8 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { DashboardSummaryBuildError, buildDashboardSummaries, type BuildDashboardSummariesOptions } from './build.js';
+import { buildDashboardSummaries, type BuildDashboardSummariesOptions } from './build.js';
+import { DashboardSummaryBuildError } from './module-api.js';
 
 const REPO_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 

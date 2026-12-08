@@ -1,0 +1,29 @@
+{
+  "files": {
+    "attendance-members.csv": {
+      "asOf": "2026-12-06",
+      "source": "view_riksdagen_politician_sample.csv",
+      "rule": "newest-record"
+    },
+    "attendance.csv": {
+      "asOf": "2025-02-26",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "close-votes.csv": {
+      "asOf": "2025-02-26",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "committee-workload.csv": {
+      "asOf": "2025-12-31",
+      "source": "distribution_annual_committee_documents.csv",
+      "rule": "newest-full-year"
+    },
+    "government-alignment.csv": {
+      "asOf": "2025-02-26",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    }
+  }
+}

@@ -874,7 +874,53 @@
     "retry": "Try again",
     "loading": "Loading the data…",
     "moreCharts": "More charts",
-    "showValues": "Show the values"
+    "showValues": "Show the values",
+    "inShort": "In short",
+    "keyFigures": "Key figures",
+    "na": {
+      "value": "n/a",
+      "reason": "Nothing to count in this period.",
+      "noVotes": "No votes were held in this period."
+    },
+    "asOf": {
+      "figures": "Data as of {{date}}. Source: CIA open data, built from the Riksdag’s records.",
+      "chart": "Data as of {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, data as of {{date}}. Source: CIA open data, {{url}}",
+      "noDate": "{{value}} {{label}}. Source: CIA open data, {{url}}"
+    },
+    "cite": {
+      "line": "How to cite this: Riksdagsmonitor, “{{name}}” dashboard, data as of {{date}}, {{url}}",
+      "noDate": "How to cite this: Riksdagsmonitor, “{{name}}” dashboard, {{url}}"
+    },
+    "copy": {
+      "button": "Copy",
+      "done": "Copied",
+      "citation": "Copy citation",
+      "label": "Copy this figure with its date and source: {{value}}, {{label}}",
+      "copiedFigure": "Copied: {{text}}",
+      "copiedCitation": "Citation copied.",
+      "fallback": "Copying is not available here. The text is selected: copy it with Ctrl+C or Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Pick a bar to see {{what}} behind it.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Close",
+      "loading": "Loading {{what}}…",
+      "failedTitle": "These details didn’t load.",
+      "failedBody": "The chart and the rest of the page still work.",
+      "openData": "Open data",
+      "emptyTitle": "Nothing behind this value.",
+      "emptyWhy": "There is nothing behind this value in the data."
+    },
+    "failed": {
+      "hint": "The rest of the page still works. If it keeps failing, the raw CSV is on the open data page.",
+      "openData": "Open data page"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Subscribe",
     "signIn": "Sign in",
     "whatYouGet": "What you get with this dashboard",
+    "youGet": {
+      "lead": "Subscribers also see:",
+      "summary": { "title": "In short", "text": "Two or three sentences on what the data shows and what has changed." },
+      "figures": { "title": "Key figures", "text": "Figures you can copy with their date and source, and a citation line." },
+      "comparison": { "title": "The comparison", "text": "How the figures compare with an earlier period or with each other." },
+      "drill": { "title": "What is behind a number", "text": "Pick a bar to see the details behind it." }
+    },
     "freeLead": "Free dashboards stay open to everyone:",
     "freeNames": {
       "attendance": "Attendance",

@@ -874,7 +874,53 @@
     "retry": "다시 시도",
     "loading": "데이터를 불러오는 중…",
     "moreCharts": "그래프 더 보기",
-    "showValues": "값 보기"
+    "showValues": "값 보기",
+    "inShort": "요약",
+    "keyFigures": "주요 수치",
+    "na": {
+      "value": "해당 없음",
+      "reason": "이 기간에는 셀 것이 없습니다.",
+      "noVotes": "이 기간에는 표결이 없었습니다."
+    },
+    "asOf": {
+      "figures": "{{date}} 기준 데이터. 출처: 스웨덴 의회 기록을 바탕으로 한 CIA 공개 데이터.",
+      "chart": "{{date}} 기준 데이터."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, {{date}} 기준 데이터. 출처: CIA 공개 데이터, {{url}}",
+      "noDate": "{{value}} {{label}}. 출처: CIA 공개 데이터, {{url}}"
+    },
+    "cite": {
+      "line": "인용 방법: Riksdagsmonitor, “{{name}}” 대시보드, {{date}} 기준 데이터, {{url}}",
+      "noDate": "인용 방법: Riksdagsmonitor, “{{name}}” 대시보드, {{url}}"
+    },
+    "copy": {
+      "button": "복사",
+      "done": "복사됨",
+      "citation": "인용 복사",
+      "label": "이 수치를 날짜와 출처와 함께 복사: {{value}}, {{label}}",
+      "copiedFigure": "복사됨: {{text}}",
+      "copiedCitation": "인용을 복사했습니다.",
+      "fallback": "여기서는 복사할 수 없습니다. 텍스트가 선택되었으니 Ctrl+C 또는 Cmd+C로 복사하세요."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "막대를 선택하면 그 뒤에 있는 {{what}}을(를) 볼 수 있습니다.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "닫기",
+      "loading": "{{what}} 불러오는 중…",
+      "failedTitle": "세부 정보를 불러오지 못했습니다.",
+      "failedBody": "차트와 페이지의 나머지 부분은 계속 작동합니다.",
+      "openData": "공개 데이터",
+      "emptyTitle": "이 값 뒤에는 아무것도 없습니다.",
+      "emptyWhy": "데이터에 이 값 뒤에 있는 항목이 없습니다."
+    },
+    "failed": {
+      "hint": "페이지의 나머지 부분은 계속 작동합니다. 계속 실패하면 원본 CSV 파일은 공개 데이터 페이지에 있습니다.",
+      "openData": "공개 데이터 페이지"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "구독하기",
     "signIn": "로그인",
     "whatYouGet": "이 대시보드로 할 수 있는 것",
+    "youGet": {
+      "lead": "구독자는 다음도 볼 수 있습니다:",
+      "summary": { "title": "요약", "text": "데이터가 보여 주는 것과 달라진 점을 두세 문장으로 설명합니다." },
+      "figures": { "title": "주요 수치", "text": "날짜와 출처와 함께 복사할 수 있는 수치와 인용 문구." },
+      "comparison": { "title": "비교", "text": "수치를 이전 기간 또는 서로와 비교한 결과." },
+      "drill": { "title": "숫자 뒤에 있는 것", "text": "막대를 선택하면 그 뒤의 세부 정보를 볼 수 있습니다." }
+    },
     "freeLead": "무료 대시보드는 누구나 이용할 수 있습니다:",
     "freeNames": {
       "attendance": "출석",

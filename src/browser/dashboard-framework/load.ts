@@ -6,12 +6,13 @@
  * GitHub when the view names one. The result is the tables or the file that
  * failed; the loader never throws into the page, and a failure is logged with
  * the file's name. The download link uses the same path the view loaded.
+ * US-0106 U1 adds {@link loadJsonFile}, used for the shared `data-dates.json`.
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { createDataSource, loadCSV } from '../shared/data-loader.js';
+import { createDataSource, loadCSV, loadJSON } from '../shared/data-loader.js';
 import { logger } from '../shared/logger.js';
 import type { CsvSource, LoadResult } from './types.js';
 
@@ -54,6 +55,15 @@ export async function loadTables(
     return [key, outcome.value];
   }));
   return { ok: true, tables };
+}
+
+/**
+ * Fetch a JSON file of this site, such as the dates file (US-0106 U1). It
+ * rejects when the file cannot be loaded or read; the caller decides what a
+ * failure means.
+ */
+export async function loadJsonFile(path: string, options: LoadOptions = {}): Promise<unknown> {
+  return loadJSON<unknown>(createDataSource(path), { retries: options.retries ?? 1, retryBackoff: 0 });
 }
 
 /** The CSV the download link offers: the first file the view loads. */

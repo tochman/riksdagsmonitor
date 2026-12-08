@@ -874,7 +874,53 @@
     "retry": "Försök igen",
     "loading": "Laddar data…",
     "moreCharts": "Fler diagram",
-    "showValues": "Visa värdena"
+    "showValues": "Visa värdena",
+    "inShort": "I korthet",
+    "keyFigures": "Nyckeltal",
+    "na": {
+      "value": "saknas",
+      "reason": "Det finns inget att räkna under den här perioden.",
+      "noVotes": "Inga omröstningar hölls under den här perioden."
+    },
+    "asOf": {
+      "figures": "Data per {{date}}. Källa: CIA:s öppna data, byggd på riksdagens egna uppgifter.",
+      "chart": "Data per {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, data per {{date}}. Källa: CIA:s öppna data, {{url}}",
+      "noDate": "{{value}} {{label}}. Källa: CIA:s öppna data, {{url}}"
+    },
+    "cite": {
+      "line": "Så hänvisar du hit: Riksdagsmonitor, instrumentpanelen ”{{name}}”, data per {{date}}, {{url}}",
+      "noDate": "Så hänvisar du hit: Riksdagsmonitor, instrumentpanelen ”{{name}}”, {{url}}"
+    },
+    "copy": {
+      "button": "Kopiera",
+      "done": "Kopierat",
+      "citation": "Kopiera hänvisningen",
+      "label": "Kopiera talet med datum och källa: {{value}}, {{label}}",
+      "copiedFigure": "Kopierat: {{text}}",
+      "copiedCitation": "Hänvisningen är kopierad.",
+      "fallback": "Det går inte att kopiera här. Texten är markerad: kopiera den med Ctrl+C eller Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Välj en stapel för att se {{what}} bakom den.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Stäng",
+      "loading": "Laddar {{what}}…",
+      "failedTitle": "Uppgifterna kunde inte laddas.",
+      "failedBody": "Diagrammet och resten av sidan fungerar fortfarande.",
+      "openData": "Öppna data",
+      "emptyTitle": "Det finns inget bakom det här värdet.",
+      "emptyWhy": "Det finns inget bakom det här värdet i data."
+    },
+    "failed": {
+      "hint": "Resten av sidan fungerar fortfarande. Om det fortsätter att misslyckas finns den råa CSV-filen på sidan om öppna data.",
+      "openData": "Sidan om öppna data"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Prenumerera",
     "signIn": "Logga in",
     "whatYouGet": "Det här får du med översikten",
+    "youGet": {
+      "lead": "Prenumeranter ser också:",
+      "summary": { "title": "I korthet", "text": "Två eller tre meningar om vad uppgifterna visar och vad som har ändrats." },
+      "figures": { "title": "Nyckeltal", "text": "Tal som du kan kopiera med datum och källa, och en rad för hänvisning." },
+      "comparison": { "title": "Jämförelsen", "text": "Hur talen står sig mot en tidigare period eller mot varandra." },
+      "drill": { "title": "Vad som ligger bakom ett tal", "text": "Välj en stapel för att se uppgifterna bakom den." }
+    },
     "freeLead": "De fria översikterna är öppna för alla:",
     "freeNames": {
       "attendance": "Närvaro",

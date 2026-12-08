@@ -874,7 +874,53 @@
     "retry": "Prøv igjen",
     "loading": "Laster dataene…",
     "moreCharts": "Flere diagrammer",
-    "showValues": "Vis verdiene"
+    "showValues": "Vis verdiene",
+    "inShort": "Kort fortalt",
+    "keyFigures": "Nøkkeltall",
+    "na": {
+      "value": "ikke oppgitt",
+      "reason": "Det er ingenting å telle i denne perioden.",
+      "noVotes": "Det ble ikke holdt noen voteringer i denne perioden."
+    },
+    "asOf": {
+      "figures": "Data per {{date}}. Kilde: CIAs åpne data, bygd på Riksdagens egne opplysninger.",
+      "chart": "Data per {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, data per {{date}}. Kilde: CIAs åpne data, {{url}}",
+      "noDate": "{{value}} {{label}}. Kilde: CIAs åpne data, {{url}}"
+    },
+    "cite": {
+      "line": "Slik viser du hit: Riksdagsmonitor, oversikten «{{name}}», data per {{date}}, {{url}}",
+      "noDate": "Slik viser du hit: Riksdagsmonitor, oversikten «{{name}}», {{url}}"
+    },
+    "copy": {
+      "button": "Kopier",
+      "done": "Kopiert",
+      "citation": "Kopier henvisningen",
+      "label": "Kopier tallet med dato og kilde: {{value}}, {{label}}",
+      "copiedFigure": "Kopiert: {{text}}",
+      "copiedCitation": "Henvisningen er kopiert.",
+      "fallback": "Kopiering er ikke mulig her. Teksten er markert: kopier den med Ctrl+C eller Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Velg en stolpe for å se {{what}} bak den.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Lukk",
+      "loading": "Henter {{what}}…",
+      "failedTitle": "Opplysningene kunne ikke hentes.",
+      "failedBody": "Diagrammet og resten av siden virker fortsatt.",
+      "openData": "Åpne data",
+      "emptyTitle": "Det er ingenting bak denne verdien.",
+      "emptyWhy": "Det er ingenting bak denne verdien i dataene."
+    },
+    "failed": {
+      "hint": "Resten av siden virker fortsatt. Hvis det fortsetter å feile, ligger den rå CSV-filen på siden om åpne data.",
+      "openData": "Siden om åpne data"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Abonner",
     "signIn": "Logg inn",
     "whatYouGet": "Dette får du med oversikten",
+    "youGet": {
+      "lead": "Abonnenter ser også:",
+      "summary": { "title": "Kort fortalt", "text": "To eller tre setninger om hva dataene viser og hva som har endret seg." },
+      "figures": { "title": "Nøkkeltall", "text": "Tall du kan kopiere med dato og kilde, og en linje for henvisning." },
+      "comparison": { "title": "Sammenligningen", "text": "Hvordan tallene står seg mot en tidligere periode eller mot hverandre." },
+      "drill": { "title": "Hva som ligger bak et tall", "text": "Velg en stolpe for å se opplysningene bak den." }
+    },
     "freeLead": "De gratis oversiktene er åpne for alle:",
     "freeNames": {
       "attendance": "Oppmøte",

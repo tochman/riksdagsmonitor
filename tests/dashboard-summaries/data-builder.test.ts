@@ -1,0 +1,210 @@
+/**
+ * @file tests/dashboard-summaries/data-builder.test.ts
+ * @description The dashboard data builder (US-0106 U1, DashboardDataBuilder,
+ * FR1.4, NFR4): one module per prepared file, found in `modules/` by file
+ * pattern, a dates file (`data-dates.json`) with the newest record date of
+ * every prepared file, a 1 MB limit per prepared file, and the all-or-nothing
+ * write that leaves the previous files, dates file included, when anything
+ * fails. The summaries stay byte-identical to the builders' own output, so
+ * nothing changes for the free views.
+ *
+ * @author Hack23 AB
+ * @license Apache-2.0
+ */
+
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+
+import {
+  DASHBOARD_SUMMARY_SOURCES,
+  DATA_DATES_FILE,
+  MAX_PREPARED_BYTES,
+  SUMMARY_MODULES,
+  SUMMARY_OUTPUTS,
+  buildDashboardSummaries,
+  loadSummaryModules,
+  main,
+  requireColumns,
+  type DataDatesFile,
+  type SummaryModule,
+} from '../../scripts/build-dashboard-summaries.js';
+import {
+  alignmentSummary,
+  attendanceMembersSummary,
+  attendanceSummary,
+  closeVotesSummary,
+  summaryCsv,
+  workloadSummary,
+} from '../../src/browser/dashboard-views/summaries.js';
+import {
+  parseAnnualCommitteeDocuments,
+  parseBallotPartyRows,
+  parseCommitteeDecisions,
+  parseGovernmentRoles,
+  parsePoliticians,
+} from '../../src/browser/shared/analytics/records.js';
+import { fixtureRows } from '../dashboard-framework/helpers.js';
+
+const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
+const NOW = new Date('2026-12-08T12:00:00Z');
+
+let ciaDir: string;
+let outDir: string;
+let modulesDir: string;
+const quiet = { info: (): void => undefined, error: (): void => undefined };
+
+function readDates(): DataDatesFile {
+  return JSON.parse(readFileSync(join(outDir, DATA_DATES_FILE), 'utf8')) as DataDatesFile;
+}
+
+/** A module that writes one file of `bytes` bytes. */
+function fixtureModule(file: string, bytes: number): SummaryModule {
+  return {
+    id: 'fixture',
+    build: () => [{
+      file,
+      content: 'x'.repeat(bytes),
+      rows: 1,
+      date: { asOf: '2024-05-01', source: 'fixture-export.csv', rule: 'newest-record' },
+    }],
+  };
+}
+
+beforeEach(() => {
+  ciaDir = mkdtempSync(join(tmpdir(), 'dashboard-data-builder-'));
+  outDir = join(ciaDir, 'summaries');
+  // Inside the project, where the test runner loads TypeScript modules from; removed after each test.
+  modulesDir = mkdtempSync(join(import.meta.dirname, '.tmp-modules-'));
+  copyFileSync(join(FIXTURES, 'ballots.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.ballots));
+  copyFileSync(join(FIXTURES, 'government-roles.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.roles));
+  copyFileSync(join(FIXTURES, 'annual-committee-documents.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDocuments));
+  copyFileSync(join(FIXTURES, 'committee-decisions.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDecisions));
+  copyFileSync(join(FIXTURES, 'politicians.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
+});
+
+afterEach(() => {
+  rmSync(ciaDir, { recursive: true, force: true });
+  rmSync(modulesDir, { recursive: true, force: true });
+});
+
+describe('dashboard data builder', () => {
+  it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
+    expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
+      'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'government-alignment',
+    ]);
+    const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
+    expect(written.map((w) => w.file).sort()).toEqual(Object.values(SUMMARY_OUTPUTS).sort());
+  });
+
+  it('adds a module found in a modules folder, and its file and date, without editing build.ts', async () => {
+    writeFileSync(join(modulesDir, 'fixture-module.ts'), [
+      'export const summaryModule = {',
+      "  id: 'fixture-module',",
+      "  build: () => [{ file: 'fixture.csv', content: 'a\\n1\\n', rows: 1,",
+      "    date: { asOf: '2024-05-01', source: 'fixture-export.csv', rule: 'newest-record' } }],",
+      '};',
+      '',
+    ].join('\n'), 'utf8');
+    writeFileSync(join(modulesDir, 'notes.txt'), 'not a module', 'utf8');
+    const found = await loadSummaryModules(modulesDir);
+    expect(found.map((m) => m.id)).toEqual(['fixture-module']);
+    buildDashboardSummaries({ ciaDir, outDir, now: NOW, modules: [...SUMMARY_MODULES, ...found] });
+    expect(readFileSync(join(outDir, 'fixture.csv'), 'utf8')).toBe('a\n1\n');
+    expect(readDates().files['fixture.csv']).toEqual({ asOf: '2024-05-01', source: 'fixture-export.csv', rule: 'newest-record' });
+  });
+
+  it('writes data-dates.json with the newest record date, the export and the rule of every prepared file', () => {
+    expect(main({ ciaDir, outDir, log: quiet, now: NOW })).toBe(0);
+    const dates = readDates();
+    expect(Object.keys(dates.files).sort()).toEqual(Object.values(SUMMARY_OUTPUTS).sort());
+    const ballots = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
+    const newestVote = ballots.map((r) => r.voteDate).sort().at(-1);
+    expect(dates.files[SUMMARY_OUTPUTS.attendance]).toEqual({
+      asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
+    });
+    expect(dates.files[SUMMARY_OUTPUTS.governmentAlignment]).toEqual({
+      asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
+    });
+    expect(dates.files[SUMMARY_OUTPUTS.attendanceMembers]?.source).toBe(DASHBOARD_SUMMARY_SOURCES.members);
+    expect(dates.files[SUMMARY_OUTPUTS.attendanceMembers]?.asOf).toBe('2026-09-28');
+  });
+
+  it('dates the close votes by the newest vote_date in that file\'s own rows', () => {
+    buildDashboardSummaries({ ciaDir, outDir, now: NOW });
+    const csv = readFileSync(join(outDir, SUMMARY_OUTPUTS.closeVotes), 'utf8').trim().split('\n');
+    const column = csv[0]!.split(',').indexOf('vote_date');
+    const newest = csv.slice(1).map((line) => line.split(',')[column]!).sort().at(-1);
+    expect(readDates().files[SUMMARY_OUTPUTS.closeVotes]).toEqual({
+      asOf: newest, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
+    });
+  });
+
+  it('dates a yearly export by its newest complete year, and uses the year before when the newest is not complete', () => {
+    buildDashboardSummaries({ ciaDir, outDir, now: new Date('2026-03-01T00:00:00Z') });
+    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]).toEqual({
+      asOf: '2025-12-31', source: DASHBOARD_SUMMARY_SOURCES.committeeDocuments, rule: 'newest-full-year',
+    });
+    buildDashboardSummaries({ ciaDir, outDir, now: new Date('2025-06-01T00:00:00Z') });
+    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]?.asOf).toBe('2024-12-31');
+  });
+
+  it('fails a prepared file over 1 MB, naming the file and its size, and writes nothing', () => {
+    const errors: string[] = [];
+    const log = { info: (): void => undefined, error: (message: string): void => { errors.push(message); } };
+    const modules = [...SUMMARY_MODULES, fixtureModule('too-big.csv', MAX_PREPARED_BYTES + 1)];
+    expect(MAX_PREPARED_BYTES).toBe(1_048_576);
+    expect(main({ ciaDir, outDir, log, now: NOW, modules })).toBe(1);
+    expect(errors.join('\n')).toContain('too-big.csv');
+    expect(errors.join('\n')).toContain('1048577 bytes');
+    expect(existsSync(outDir)).toBe(false);
+  });
+
+  it('leaves the previous summaries and data-dates.json when a source is missing (all or nothing)', () => {
+    buildDashboardSummaries({ ciaDir, outDir, now: NOW });
+    const before = [...Object.values(SUMMARY_OUTPUTS), DATA_DATES_FILE].map((file) => readFileSync(join(outDir, file), 'utf8'));
+    unlinkSync(join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
+    const errors: string[] = [];
+    const log = { info: (): void => undefined, error: (message: string): void => { errors.push(message); } };
+    expect(main({ ciaDir, outDir, log, now: new Date('2030-01-01T00:00:00Z') })).toBe(1);
+    expect(errors.join('\n')).toContain(DASHBOARD_SUMMARY_SOURCES.members);
+    const after = [...Object.values(SUMMARY_OUTPUTS), DATA_DATES_FILE].map((file) => readFileSync(join(outDir, file), 'utf8'));
+    expect(after).toEqual(before);
+  });
+
+  it('writes summaries byte-identical to the summary builders\' own output', () => {
+    buildDashboardSummaries({ ciaDir, outDir, now: NOW });
+    const rows = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
+    const roles = parseGovernmentRoles(fixtureRows('analytics', 'government-roles.csv')).records;
+    const documents = parseAnnualCommitteeDocuments(fixtureRows('analytics', 'annual-committee-documents.csv')).records;
+    const decisions = parseCommitteeDecisions(fixtureRows('analytics', 'committee-decisions.csv')).records;
+    const members = parsePoliticians(fixtureRows('analytics', 'politicians.csv')).records;
+    const expected = {
+      [SUMMARY_OUTPUTS.governmentAlignment]: summaryCsv(alignmentSummary(rows, roles)),
+      [SUMMARY_OUTPUTS.closeVotes]: summaryCsv(closeVotesSummary(rows)),
+      [SUMMARY_OUTPUTS.attendance]: summaryCsv(attendanceSummary(rows)),
+      [SUMMARY_OUTPUTS.attendanceMembers]: summaryCsv(attendanceMembersSummary(members)),
+      [SUMMARY_OUTPUTS.committeeWorkload]: summaryCsv(workloadSummary(documents, decisions)),
+    };
+    for (const [file, csv] of Object.entries(expected)) {
+      expect(readFileSync(join(outDir, file), 'utf8'), file).toBe(csv);
+    }
+  });
+});
+
+describe('requireColumns (AC1.4.4)', () => {
+  it('passes when every named column is in the export header', () => {
+    expect(() => requireColumns('export.csv', [{ party: 'S', votes: '3' }], ['party', 'votes'])).not.toThrow();
+  });
+
+  it('fails naming the file and the missing column', () => {
+    expect(() => requireColumns('export.csv', [{ party: 'S' }], ['party', 'votes'])).toThrow(
+      'export.csv: missing column "votes"',
+    );
+  });
+
+  it('fails on an export with no rows, naming the file', () => {
+    expect(() => requireColumns('export.csv', [], ['party'])).toThrow('export.csv: no rows to check columns "party"');
+  });
+});

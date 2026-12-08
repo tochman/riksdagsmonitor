@@ -874,7 +874,53 @@
     "retry": "Yritä uudelleen",
     "loading": "Ladataan tietoja…",
     "moreCharts": "Lisää kaavioita",
-    "showValues": "Näytä arvot"
+    "showValues": "Näytä arvot",
+    "inShort": "Lyhyesti",
+    "keyFigures": "Tunnusluvut",
+    "na": {
+      "value": "ei tietoa",
+      "reason": "Tällä jaksolla ei ole mitään laskettavaa.",
+      "noVotes": "Tällä jaksolla ei pidetty äänestyksiä."
+    },
+    "asOf": {
+      "figures": "Tiedot {{date}} mennessä. Lähde: CIA:n avoin data, joka perustuu valtiopäivien omiin tietoihin.",
+      "chart": "Tiedot {{date}} mennessä."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, tiedot {{date}} mennessä. Lähde: CIA:n avoin data, {{url}}",
+      "noDate": "{{value}} {{label}}. Lähde: CIA:n avoin data, {{url}}"
+    },
+    "cite": {
+      "line": "Näin viittaat tähän: Riksdagsmonitor, näkymä ”{{name}}”, tiedot {{date}} mennessä, {{url}}",
+      "noDate": "Näin viittaat tähän: Riksdagsmonitor, näkymä ”{{name}}”, {{url}}"
+    },
+    "copy": {
+      "button": "Kopioi",
+      "done": "Kopioitu",
+      "citation": "Kopioi viittaus",
+      "label": "Kopioi luku päivämäärineen ja lähteineen: {{value}}, {{label}}",
+      "copiedFigure": "Kopioitu: {{text}}",
+      "copiedCitation": "Viittaus on kopioitu.",
+      "fallback": "Kopiointi ei ole mahdollista tässä. Teksti on valittu: kopioi se näppäimillä Ctrl+C tai Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Valitse pylväs nähdäksesi sen taustalla olevat {{what}}.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Sulje",
+      "loading": "Ladataan: {{what}}…",
+      "failedTitle": "Tietoja ei voitu ladata.",
+      "failedBody": "Kaavio ja muu sivu toimivat edelleen.",
+      "openData": "Avoin data",
+      "emptyTitle": "Tämän arvon takana ei ole mitään.",
+      "emptyWhy": "Aineistossa ei ole mitään tämän arvon takana."
+    },
+    "failed": {
+      "hint": "Muu sivu toimii edelleen. Jos lataus epäonnistuu jatkuvasti, raaka CSV-tiedosto on avoimen datan sivulla.",
+      "openData": "Avoimen datan sivu"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "Tilaa",
     "signIn": "Kirjaudu sisään",
     "whatYouGet": "Mitä saat tästä näkymästä",
+    "youGet": {
+      "lead": "Tilaajat näkevät lisäksi:",
+      "summary": { "title": "Lyhyesti", "text": "Kaksi tai kolme virkettä siitä, mitä tiedot näyttävät ja mikä on muuttunut." },
+      "figures": { "title": "Tunnusluvut", "text": "Luvut, jotka voit kopioida päivämäärineen ja lähteineen, sekä viittausrivi." },
+      "comparison": { "title": "Vertailu", "text": "Miten luvut vertautuvat aiempaan jaksoon tai toisiinsa." },
+      "drill": { "title": "Mitä luvun takana on", "text": "Valitse pylväs nähdäksesi sen taustalla olevat tiedot." }
+    },
     "freeLead": "Ilmaiset näkymät ovat kaikkien käytössä:",
     "freeNames": {
       "attendance": "Läsnäolo",

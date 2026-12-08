@@ -874,7 +874,53 @@
     "retry": "もう一度試す",
     "loading": "データを読み込んでいます…",
     "moreCharts": "その他のグラフ",
-    "showValues": "値を表示"
+    "showValues": "値を表示",
+    "inShort": "要点",
+    "keyFigures": "主な数値",
+    "na": {
+      "value": "該当なし",
+      "reason": "この期間には数えるものがありません。",
+      "noVotes": "この期間には採決が行われませんでした。"
+    },
+    "asOf": {
+      "figures": "{{date}}時点のデータ。出典：CIAのオープンデータ（スウェーデン議会の記録に基づく）。",
+      "chart": "{{date}}時点のデータ。"
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}、{{date}}時点のデータ。出典：CIAのオープンデータ、{{url}}",
+      "noDate": "{{value}} {{label}}。出典：CIAのオープンデータ、{{url}}"
+    },
+    "cite": {
+      "line": "引用する場合：Riksdagsmonitor、ダッシュボード「{{name}}」、{{date}}時点のデータ、{{url}}",
+      "noDate": "引用する場合：Riksdagsmonitor、ダッシュボード「{{name}}」、{{url}}"
+    },
+    "copy": {
+      "button": "コピー",
+      "done": "コピーしました",
+      "citation": "引用をコピー",
+      "label": "この数値を日付と出典付きでコピー：{{value}}、{{label}}",
+      "copiedFigure": "コピーしました：{{text}}",
+      "copiedCitation": "引用をコピーしました。",
+      "fallback": "ここではコピーできません。テキストを選択しました。Ctrl+C または Cmd+C でコピーしてください。"
+    },
+    "comparison": {
+      "value": "{{series}}：{{value}}"
+    },
+    "drill": {
+      "pick": "棒を選ぶと、その背後にある{{what}}が表示されます。",
+      "heading": "{{bar}}：{{title}}",
+      "close": "閉じる",
+      "loading": "{{what}}を読み込んでいます…",
+      "failedTitle": "詳細を読み込めませんでした。",
+      "failedBody": "グラフとページのほかの部分は引き続き使えます。",
+      "openData": "オープンデータ",
+      "emptyTitle": "この値の背後には何もありません。",
+      "emptyWhy": "データには、この値の背後にあるものがありません。"
+    },
+    "failed": {
+      "hint": "ページのほかの部分は引き続き使えます。失敗が続く場合、元のCSVファイルはオープンデータのページにあります。",
+      "openData": "オープンデータのページ"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -1194,6 +1240,13 @@
     "subscribe": "購読する",
     "signIn": "ログイン",
     "whatYouGet": "このダッシュボードでできること",
+    "youGet": {
+      "lead": "購読者はさらに次の内容を見られます：",
+      "summary": { "title": "要点", "text": "データが示すことと変化したことを2〜3文で説明します。" },
+      "figures": { "title": "主な数値", "text": "日付と出典付きでコピーできる数値と、引用用の一文。" },
+      "comparison": { "title": "比較", "text": "数値を以前の期間や互いと比べた結果。" },
+      "drill": { "title": "数値の背後にあるもの", "text": "棒を選ぶと、その背後の詳細が表示されます。" }
+    },
     "freeLead": "無料のダッシュボードはどなたでも利用できます：",
     "freeNames": {
       "attendance": "出席",

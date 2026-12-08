@@ -12,13 +12,35 @@
  * load failure draws no chart and offers Try again (AC4.4.2). The loader never
  * throws into the page.
  *
+ * US-0106 U1 adds the board's parts, each only when the view gives it: on a
+ * view with a summary, the "In short" box and the key figures with Copy, the
+ * "Data as of" line and the citation, after the description and before the
+ * period control (FR1.2, FR1.3); the main chart as value bars with an optional
+ * comparison bar and, on a drill-down view, bar buttons and the drill-down
+ * panel under the chart (FR1.5, FR1.7); the data date under the chart, kept in
+ * place in the loading, failed and no-data states (FR1.4, FR1.6). The parts
+ * live in `parts.ts`, `copy.ts`, `drill.ts` and `chart.ts`.
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { chartTable, drawChart, toChartConfig, type DrawnChart } from './chart.js';
+import { chartTable, drawChart, renderValueBars, toChartConfig, usesValueBars, type DrawnChart } from './chart.js';
+import { dataDateFor, formatDataDate, loadDataDates, type DataDates } from './data-dates.js';
+import { adoptHeading, el, fileName, findLead, replaceAfterHeading } from './dom.js';
+import { createDrillPanel } from './drill.js';
 import { downloadPath, loadTables } from './load.js';
-import { formatChange, formatValue, headingFor, resolvePeriod, viewTextKey, type ResolvedFigure } from './model.js';
+import { formatValue, headingFor, resolvePeriod, viewTextKey } from './model.js';
+import {
+  dashboardUrl,
+  failedBox,
+  loadingBars,
+  renderExplainer,
+  renderFigures,
+  renderKeyFigures,
+  renderSummary,
+  type KeyFiguresBlock,
+} from './parts.js';
 import { choosePeriod, readPeriodParam, withPeriodParam } from './periods.js';
 import type {
   CsvSource,
@@ -40,6 +62,8 @@ export interface RenderOptions {
   readonly lang: string;
   /** Loads the view's CSVs; defaults to {@link loadTables}. */
   readonly load?: (sources: Readonly<Record<string, CsvSource>>) => Promise<LoadResult>;
+  /** Loads the dates file (US-0106 U1); defaults to the page's one shared load of `data-dates.json`. */
+  readonly loadDates?: () => Promise<DataDates | null>;
   /** Where `?period=` is read from; defaults to `window.location`. */
   readonly location?: { readonly href: string; readonly search: string };
   /** Where `?period=` is written; defaults to `window.history`. */
@@ -70,21 +94,6 @@ export interface DashboardHandle {
 }
 
 let instance = 0;
-
-function el<K extends keyof HTMLElementTagNameMap>(
-  tag: K,
-  attrs: Readonly<Record<string, string>> = {},
-  text?: string,
-): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function fileName(path: string): string {
-  return path.slice(path.lastIndexOf('/') + 1);
-}
 
 function cellNode(cell: TableCell, unit: ValueUnit | null | undefined, lang: string): Node {
   if (typeof cell === 'number') return document.createTextNode(unit ? formatValue(cell, unit, lang) : String(cell));
@@ -117,70 +126,6 @@ export function renderTable(spec: TableSpec, lang: string): HTMLElement {
   return box;
 }
 
-function renderFigures(figures: readonly ResolvedFigure[], context: ViewContext): HTMLElement {
-  const list = el('dl', { class: 'rm-dashboard-figures', 'data-rm-part': 'figures' });
-  for (const figure of figures) {
-    const item = el('div', { class: 'rm-dashboard-figure', 'data-testid': `dashboard-figure-${figure.key}` });
-    item.append(
-      el('dt', {}, figure.label),
-      el('dd', { class: 'rm-dashboard-figure-value' }, formatValue(figure.value, figure.unit, context.lang)),
-      el('dd', { class: 'rm-dashboard-figure-change' },
-        formatChange(figure.value, figure.previous, figure.unit, context.text, context.lang)),
-    );
-    list.append(item);
-  }
-  return list;
-}
-
-/**
- * The section's heading: the page's own static `h1` or `h2` when it has one
- * (Step 17b; an `h2` under the page's name on Direction A pages, US-0405 U5),
- * otherwise a new `h1`. The static heading paints with the page, before any
- * data, and the finding is later written into that same element, so the
- * browser never sees a second, later heading as the largest paint (NFR2).
- * Its `data-i18n` key is dropped, so the page translator cannot write the
- * title back over the finding; the framework translates its texts itself.
- */
-function adoptHeading(container: HTMLElement, fallbackId: string, title: string): HTMLElement {
-  const existing = container.querySelector<HTMLElement>(':scope > h1, :scope > h2[data-rm-part="heading"]');
-  const heading = existing ?? el('h1', { id: fallbackId }, title);
-  if (!heading.id) heading.id = fallbackId;
-  heading.setAttribute('data-rm-part', 'heading');
-  heading.setAttribute('data-testid', 'dashboard-finding');
-  heading.removeAttribute('data-i18n');
-  return heading;
-}
-
-/**
- * The page's static lead sentence (`p[data-rm-part="lead"]`) that follows the
- * heading, or `null` when the page has none. It paints with the page and
- * keeps its `data-i18n` key, so the page translator translates it.
- */
-function findLead(container: HTMLElement): HTMLElement | null {
-  return container.querySelector<HTMLElement>(':scope > p[data-rm-part="lead"]');
-}
-
-/**
- * Make `heading` the section's first element, then the static `lead` when
- * there is one, and `nodes` the rest, without taking the heading or the lead
- * out of the page when they are already there.
- */
-function replaceAfterHeading(
-  container: HTMLElement,
-  heading: HTMLElement,
-  lead: HTMLElement | null,
-  nodes: readonly Node[],
-): void {
-  if (heading.parentNode !== container) container.prepend(heading);
-  while (heading.previousSibling) heading.previousSibling.remove();
-  const last = lead && lead.parentNode === container ? lead : heading;
-  if (last === lead) {
-    while (heading.nextSibling && heading.nextSibling !== lead) heading.nextSibling.remove();
-  }
-  while (last.nextSibling) last.nextSibling.remove();
-  container.append(...nodes);
-}
-
 /** Draw the dashboard of `view` into `container`. */
 export async function renderDashboard<D>(
   view: DashboardView<D>,
@@ -195,6 +140,7 @@ export async function renderDashboard<D>(
   const title = text(viewTextKey(view.id, 'title'));
   const id = `rm-dashboard-${++instance}`;
   const download = downloadPath(view.sources);
+  const url = dashboardUrl(view.slug ?? view.id);
 
   let chart: DrawnChart | null = null;
   let ok = false;
@@ -202,6 +148,8 @@ export async function renderDashboard<D>(
   let periods: readonly PeriodOption[] = [];
   let periodId: string | undefined;
   let loaded = false;
+  let dataDate: string | null = null;
+  let keyFigures: KeyFiguresBlock | null = null;
 
   container.classList.add('rm-dashboard');
   const heading = adoptHeading(container, `${id}-heading`, title);
@@ -210,7 +158,22 @@ export async function renderDashboard<D>(
   /** Show `nodes` under the heading and the static lead, which stay where they are. */
   const showUnderHeading = (...nodes: Node[]): void => replaceAfterHeading(container, heading, lead, nodes);
   const status = el('p', { class: 'rm-dashboard-status', 'data-rm-part': 'status', 'aria-live': 'polite', role: 'status' });
+  // US-0106: the summary and key figures of a subscriber view, before the period control.
+  const top = el('div', { class: 'rm-dashboard-top' });
   const body = el('div', { class: 'rm-dashboard-body' });
+  // The data date under the chart (FR1.4); it stays in place in every state (FR1.6).
+  const dateLine = el('p', { class: 'rm-dashboard-date', 'data-rm-part': 'data-date' });
+  dateLine.hidden = true;
+
+  const showDate = (): void => {
+    dateLine.hidden = dataDate === null;
+    dateLine.textContent = dataDate === null ? '' : text('dashboardFramework.asOf.chart', { date: formatDataDate(dataDate, lang) });
+    keyFigures?.setDate(dataDate);
+  };
+  void (options.loadDates ?? (() => loadDataDates()))().then((dates) => {
+    dataDate = dataDateFor(dates, download);
+    showDate();
+  }, (error: unknown) => console.warn('Dashboard data dates not read:', error));
 
   // Step 17b: until Chart.js is ready, the chart of the period shown waits
   // for it. Each new draw (or clear) makes an earlier waiting draw stale.
@@ -251,7 +214,7 @@ export async function renderDashboard<D>(
     return box;
   };
 
-  const drawMain = (figure: HTMLElement, canvas: HTMLCanvasElement, result: ViewResult): void => {
+  const drawMain = (frame: HTMLElement, canvas: HTMLCanvasElement, result: ViewResult): void => {
     try {
       chart = drawChart(canvas, toChartConfig(result.chart, {
         lang,
@@ -261,16 +224,16 @@ export async function renderDashboard<D>(
     } catch (error) {
       // Without Chart.js the table still holds every value; never leave an empty chart.
       console.warn('Dashboard chart not drawn:', error);
-      figure.remove();
+      frame.remove();
     }
   };
 
   /** Draw the main chart now, or once Chart.js is ready if the period is still shown then. */
-  const drawWhenReady = (figure: HTMLElement, canvas: HTMLCanvasElement, result: ViewResult): void => {
+  const drawWhenReady = (frame: HTMLElement, canvas: HTMLCanvasElement, result: ViewResult): void => {
     const token = ++drawToken;
     const waiting = chartLibrary;
     if (!waiting) {
-      drawMain(figure, canvas, result);
+      drawMain(frame, canvas, result);
       return;
     }
     void waiting
@@ -278,56 +241,77 @@ export async function renderDashboard<D>(
       .then(() => {
         // Settled either way: later periods draw at once (or fail at once, keeping the table).
         if (chartLibrary === waiting) chartLibrary = null;
-        if (token === drawToken && canvas.isConnected) drawMain(figure, canvas, result);
+        if (token === drawToken && canvas.isConnected) drawMain(frame, canvas, result);
       });
+  };
+
+  /** The main chart with its data date, and the drill-down panel to put under it, if any. */
+  const mainChart = (result: ViewResult): { figure: HTMLElement; panel: HTMLElement | null } => {
+    const figure = el('figure', { class: 'rm-dashboard-chart', 'data-rm-part': 'chart' });
+    let panel: HTMLElement | null = null;
+    if (usesValueBars(result)) {
+      const drill = result.drill ? createDrillPanel(result.drill, context, `${id}-drill`) : null;
+      const bars = renderValueBars(result.chart, {
+        context,
+        comparison: result.comparison,
+        drill: drill && result.drill ? { what: result.drill.what, panelId: drill.element.id } : undefined,
+      });
+      for (const row of bars.rows) row.button?.addEventListener('click', () => drill?.toggle(row.button!, row.bar));
+      figure.append(bars.element);
+      panel = drill?.element ?? null;
+    } else {
+      const frame = el('div', { class: 'rm-dashboard-canvas' });
+      const canvas = el('canvas', { role: 'img', 'aria-label': heading.textContent ?? title });
+      frame.append(canvas);
+      figure.append(frame);
+      drawWhenReady(frame, canvas, result);
+    }
+    figure.append(dateLine);
+    return { figure, panel };
   };
 
   const showPeriod = (): void => {
     clearChart();
     body.replaceChildren();
+    top.replaceChildren();
+    keyFigures = null;
     status.textContent = '';
     const resolved = periodId === undefined || data === undefined
       ? { empty: true as const }
       : resolvePeriod(view, data, periodId, context);
     heading.textContent = headingFor(resolved, title);
     if (resolved.empty) {
+      top.hidden = true;
       status.textContent = text('dashboardFramework.noData');
-      body.append(downloadLink());
+      body.append(dateLine, downloadLink());
       return;
     }
     const { result, figures } = resolved;
-    const main = el('div', { class: 'rm-dashboard-main' });
-    const figure = el('figure', { class: 'rm-dashboard-chart', 'data-rm-part': 'chart' });
-    const frame = el('div', { class: 'rm-dashboard-canvas' });
-    const canvas = el('canvas', { role: 'img', 'aria-label': heading.textContent ?? title });
-    frame.append(canvas);
-    figure.append(frame);
-    const aside = el('aside', { class: 'rm-dashboard-explainer', 'data-rm-part': 'explainer' });
-    aside.append(el('h2', {}, text('dashboardFramework.explainerHeading')), el('p', {}, result.explainer));
-    if (view.fullSource) {
-      // The download below is the summary the view reads; this is every row it was built from.
-      const full = el('p', { class: 'rm-dashboard-full-data' });
-      full.append(el('a', {
-        href: view.fullSource.path,
-        download: fileName(view.fullSource.path),
-        'data-testid': 'dashboard-full-data',
-      }, text('dashboardFramework.fullData')));
-      aside.append(full);
+    if (result.summary) {
+      keyFigures = renderKeyFigures(figures, { context, id: `${id}-figures`, name: title, url, date: () => dataDate });
+      top.append(renderSummary(result.summary, context, `${id}-summary`), keyFigures.element);
     }
-    main.append(figure, aside);
+    top.hidden = top.childElementCount === 0;
+    const main = el('div', { class: 'rm-dashboard-main' });
+    const { figure, panel } = mainChart(result);
+    main.append(figure, renderExplainer(result.explainer, view.fullSource, context));
     const table = renderTable(result.table ?? chartTable(
       { type: result.chart.type, data: { labels: result.chart.labels, datasets: result.chart.series.map((s) => ({ ...s })) } },
       { caption: title, labelHeading: result.chart.labelHeading, unit: result.chart.unit },
     ), lang);
     table.setAttribute('data-rm-part', 'table');
-    body.append(renderFigures(figures, context), main, table);
+    const plainFigures = result.summary ? null : renderFigures(figures, context);
+    if (plainFigures) body.append(plainFigures);
+    body.append(main);
+    if (panel) body.append(panel);
+    body.append(table);
     if (result.extra) {
       const extra = el('div', { class: 'rm-dashboard-extra', 'data-rm-part': 'extra' });
       body.append(extra);
       result.extra(extra);
     }
     body.append(downloadLink());
-    drawWhenReady(figure, canvas, result);
+    showDate();
   };
 
   function setPeriod(next: string): void {
@@ -346,13 +330,13 @@ export async function renderDashboard<D>(
       retry.disabled = true;
       void start();
     });
-    showUnderHeading(status, retry);
+    showUnderHeading(status, failedBox(context, retry), dateLine);
   };
 
   async function start(): Promise<void> {
     container.setAttribute('aria-busy', 'true');
     status.textContent = text('dashboardFramework.loading');
-    showUnderHeading(status);
+    showUnderHeading(status, loadingBars(), dateLine);
     const outcome = await load(view.sources);
     container.removeAttribute('aria-busy');
     if (!outcome.ok) {
@@ -372,7 +356,7 @@ export async function renderDashboard<D>(
     periodId = choosePeriod(periods, readPeriodParam(location.search), view.defaultPeriod?.(periods));
     ok = true;
     loaded = true;
-    showUnderHeading(periodControl(), status, body);
+    showUnderHeading(top, periodControl(), status, body);
     showPeriod();
     options.onLoaded?.();
   }

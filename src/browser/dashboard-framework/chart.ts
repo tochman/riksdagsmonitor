@@ -7,6 +7,10 @@
  * table of every value, which the framework shows under the main chart and the
  * chart factory under every secondary chart (AC4.2.1).
  *
+ * US-0106 U1 adds {@link renderValueBars}: a bar chart drawn as text and
+ * boxes, with the exact value beside every bar, an optional comparison bar
+ * and, on a drill-down view, a button per bar.
+ *
  * Chart.js is reached through `globalThis.Chart`, which
  * `shared/register-globals.ts` sets before a dashboard loads.
  *
@@ -15,7 +19,18 @@
  */
 
 import { getActiveThemeColors, getChartPalette } from '../shared/theme.js';
-import type { ChartSpec, TableCell, TableSpec, ValueUnit } from './types.js';
+import { el } from './dom.js';
+import { formatValue } from './model.js';
+import type {
+  ChartSpec,
+  ComparisonSeries,
+  DrillBar,
+  TableCell,
+  TableSpec,
+  ValueUnit,
+  ViewContext,
+  ViewResult,
+} from './types.js';
 
 /** A data point as Chart.js accepts it: a number, a gap, or a point object. */
 export type DataPoint = number | null | undefined | { readonly x?: number | string; readonly y?: number | null; readonly r?: number };
@@ -246,6 +261,112 @@ export function specTable(spec: ChartSpec, caption: string): TableSpec {
     { type: spec.type, data: { labels: spec.labels, datasets: spec.series.map((s) => ({ label: s.label, data: s.data })) } },
     { caption, labelHeading: spec.labelHeading, unit: spec.unit },
   );
+}
+
+/** Whether a view's main chart is drawn as value bars: a bar chart with a comparison or a drill-down. */
+export function usesValueBars(result: Pick<ViewResult, 'chart' | 'comparison' | 'drill'>): boolean {
+  return result.chart.type === 'bar' && (result.comparison !== undefined || result.drill !== undefined);
+}
+
+/** What {@link renderValueBars} needs besides the chart. */
+export interface ValueBarsOptions {
+  readonly context: ViewContext;
+  readonly comparison?: ComparisonSeries;
+  /** When given, every bar is a button that opens the drill-down panel `panelId`. */
+  readonly drill?: { readonly what: string; readonly panelId: string };
+}
+
+/** One drawn bar row: its button (on a drill-down view) and the bar it stands for. */
+export interface ValueBarRow {
+  readonly button: HTMLButtonElement | null;
+  readonly bar: DrillBar;
+}
+
+/** The value bars of a chart. */
+export interface ValueBars {
+  readonly element: HTMLElement;
+  readonly rows: readonly ValueBarRow[];
+}
+
+/** A bar's length as a share of the longest value, for the `--rm-bar-size` custom property. */
+function barSize(value: number | null, longest: number): string {
+  if (value === null || longest <= 0) return '0%';
+  return `${Math.max(0, Math.round((value / longest) * 1000) / 10)}%`;
+}
+
+/** The key naming the main series and the comparison series, each with its swatch. */
+function valueBarsKey(main: string, comparison: string): HTMLElement {
+  const key = el('ul', { class: 'rm-value-bars-key' });
+  for (const [label, swatch] of [[main, 'rm-swatch-main'], [comparison, 'rm-swatch-compare']] as const) {
+    const item = el('li');
+    item.append(el('span', { class: `rm-swatch ${swatch}`, 'aria-hidden': 'true' }), label);
+    key.append(item);
+  }
+  return key;
+}
+
+/**
+ * The main bar chart as bars of text and boxes (US-0106 U1, FR1.5, FR1.7):
+ * the exact value printed beside every bar, an optional thin comparison bar
+ * under each one with its value in words, and, on a drill-down view, every
+ * row a button with `aria-pressed` and `aria-controls`, named by its visible
+ * text and described by the pick hint. Bar lengths are set
+ * through the `--rm-bar-size` custom property (CSSOM, no style markup); the
+ * value is always text, so nothing is told by length alone.
+ */
+export function renderValueBars(spec: ChartSpec, options: ValueBarsOptions): ValueBars {
+  const { context, comparison, drill } = options;
+  const main = spec.series[0] ?? { label: '', data: [] };
+  const known = [...main.data, ...(comparison?.data ?? [])].filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+  const longest = Math.max(0, ...known);
+  const format = (value: number | null): string =>
+    (value === null ? context.text('dashboardFramework.na.value') : formatValue(value, spec.unit, context.lang));
+  const element = el('div', { class: 'rm-value-bars-area' });
+  const hintId = drill ? `${drill.panelId}-hint` : '';
+  if (drill) {
+    element.append(el('p', { id: hintId, class: 'rm-value-bars-hint' }, context.text('dashboardFramework.drill.pick', { what: drill.what })));
+  }
+  if (comparison) element.append(valueBarsKey(main.label, comparison.label));
+  const list = el('ul', {
+    class: `rm-value-bars${spec.horizontal ? '' : ' rm-value-bars--columns'}`,
+    'data-testid': 'dashboard-value-bars',
+  });
+  const rows = spec.labels.map((label, index): ValueBarRow => {
+    const value = main.data[index] ?? null;
+    const earlier = comparison?.data[index] ?? null;
+    const words = earlier === null ? null : context.text('dashboardFramework.comparison.value', { series: comparison!.label, value: format(earlier) });
+    const row = drill
+      ? el('button', {
+        type: 'button',
+        class: 'rm-value-bar-row',
+        'aria-pressed': 'false',
+        'aria-controls': drill.panelId,
+        'data-testid': 'dashboard-bar',
+        // Named by its visible label, value and comparison, so the name
+        // matches what is on screen (WCAG 2.5.3); the pick hint says what it does.
+        'aria-describedby': hintId,
+      })
+      : el('div', { class: 'rm-value-bar-row' });
+    const track = el('span', { class: 'rm-value-bar-track', 'aria-hidden': 'true' });
+    const bar = el('span', { class: 'rm-value-bar' });
+    bar.style.setProperty('--rm-bar-size', barSize(value, longest));
+    track.append(bar);
+    const values = el('span', { class: 'rm-value-bar-values' });
+    values.append(el('span', { class: 'rm-value-bar-value' }, format(value)));
+    if (words !== null) {
+      const thin = el('span', { class: 'rm-value-bar-compare' });
+      thin.style.setProperty('--rm-bar-size', barSize(earlier, longest));
+      track.append(thin);
+      values.append(el('span', { class: 'rm-value-bar-compare-value' }, words));
+    }
+    row.append(el('span', { class: 'rm-value-bar-label' }, label), track, values);
+    const item = el('li', { class: 'rm-value-bar-item' });
+    item.append(row);
+    list.append(item);
+    return { button: row instanceof HTMLButtonElement ? row : null, bar: { index, label } };
+  });
+  element.append(list);
+  return { element, rows };
 }
 
 interface ChartConstructor {

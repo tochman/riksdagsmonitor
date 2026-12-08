@@ -47,6 +47,18 @@ const ALL_PAGES = [
 const ORDER = ['heading', 'period', 'figures', 'chart', 'explainer', 'table', 'download'];
 const LOAD_TIMEOUT = 60000;
 
+// US-0106 U1: the shared parts are checked on a test-only fixture page that
+// the Vite dev server compiles on request (it is not in the built site). Run
+// them with the dev server as baseUrl:
+//   npx vite --port 5174 --strictPort
+//   npx cypress run --spec cypress/e2e/dashboard-framework.cy.js \
+//     --config baseUrl=http://localhost:5174
+// Against the dev server only the parts run; against `vite preview` (port
+// 4173, the default) only the built-page tests run.
+const DEV_SERVER = !/:4173\/?$/.test(String(Cypress.config('baseUrl')));
+const describeBuilt = DEV_SERVER ? describe.skip : describe;
+const describeParts = DEV_SERVER ? describe : describe.skip;
+
 /** Wait for the framework section to finish loading. */
 function waitForDashboard() {
   cy.get('[data-rm-dashboard]', { timeout: LOAD_TIMEOUT }).scrollIntoView();
@@ -71,7 +83,7 @@ function expectOrder() {
   });
 }
 
-describe('Dashboard framework — the four new views', () => {
+describeBuilt('Dashboard framework — the four new views', () => {
   // sw.js caches every CSV response, including an intercepted failure's
   // neighbours and a header-only file, so each test starts without it.
   beforeEach(() => {
@@ -189,7 +201,7 @@ describe('Dashboard framework — the four new views', () => {
 
 // Step 17b (NFR2, AC1.7.1): the hub paints before D3 and its legacy charts
 // load; they arrive when the reader scrolls towards them.
-describe('Dashboard hub — loading order', () => {
+describeBuilt('Dashboard hub — loading order', () => {
   it('loads D3 and the legacy charts only when their section nears the viewport', () => {
     cy.viewport(360, 640);
     cy.visit('/dashboard/index.html');
@@ -201,7 +213,7 @@ describe('Dashboard hub — loading order', () => {
   });
 });
 
-describe('Dashboard framework — every dashboard page', () => {
+describeBuilt('Dashboard framework — every dashboard page', () => {
   // Most of these are subscriber dashboards (U5, ADR-002): an active
   // subscriber, so the gate hands the framework section to the loader.
   beforeEach(() => {
@@ -229,5 +241,113 @@ describe('Dashboard framework — every dashboard page', () => {
       });
       cy.checkPageA11y();
     });
+  });
+});
+
+describeParts('Dashboard framework — the shared parts (US-0106 U1)', () => {
+  const FIXTURE_PATH = '/__rm-test__/dashboard-parts.html';
+
+  /** Serve the fixture page and wait until the view has rendered. */
+  function visitParts(query = '') {
+    cy.intercept('GET', `${FIXTURE_PATH}*`, { fixture: 'dashboard-parts.html', headers: { 'content-type': 'text/html; charset=utf-8' } });
+    cy.visit(`${FIXTURE_PATH}${query}`);
+    cy.get('body[data-rm-fixture-ready="true"]', { timeout: LOAD_TIMEOUT });
+    cy.get('[data-rm-dashboard]').should('not.have.attr', 'aria-busy');
+  }
+
+  /** The tabbable elements of the section in tab order (no positive tabindex is used). */
+  function tabbables($section) {
+    return [...$section[0].querySelectorAll('a[href], button, select, input, textarea, [tabindex]')]
+      .filter((node) => node.tabIndex >= 0 && !node.disabled && !node.closest('[hidden]') && node.getClientRects().length > 0);
+  }
+
+  it('keeps the keyboard order of check A7: figures and Copy, citation, period, bars, then the rest', () => {
+    visitParts();
+    cy.get('[data-rm-dashboard]').then(($section) => {
+      const ids = tabbables($section).map((node) => node.getAttribute('data-testid'));
+      const first = (id) => ids.indexOf(id);
+      expect(ids.filter((id) => id === 'dashboard-figure-copy')).to.have.length(3);
+      expect(first('dashboard-figure-copy')).to.be.lessThan(first('dashboard-citation-copy'));
+      expect(first('dashboard-citation-copy')).to.be.lessThan(first('dashboard-period-select'));
+      expect(first('dashboard-period-select')).to.be.lessThan(first('dashboard-bar'));
+      expect(ids.filter((id) => id === 'dashboard-bar')).to.have.length(3);
+      expect(ids.lastIndexOf('dashboard-bar')).to.be.lessThan(first('dashboard-download'));
+    });
+  });
+
+  it('opens the panel by keyboard, moves focus to its heading, and Escape and Close return focus to the bar', () => {
+    visitParts();
+    cy.get('[data-testid="dashboard-bar"]').first().focus().type('{enter}');
+    cy.get('[data-testid="dashboard-bar"]').first().should('have.attr', 'aria-pressed', 'true');
+    cy.get('[data-rm-part="drill"]').should('be.visible').and('have.attr', 'aria-busy', 'false');
+    cy.focused().should('match', '[data-rm-part="drill"] h3');
+    cy.get('[data-testid="dashboard-drill-items"] li').should('have.length', 2);
+    cy.get('[data-testid="dashboard-drill-items"] li').first().find('a').should('exist');
+    cy.get('[data-testid="dashboard-drill-items"] li').last().find('a').should('not.exist');
+    cy.focused().type('{esc}');
+    cy.get('[data-rm-part="drill"]').should('not.be.visible');
+    cy.focused().should('have.attr', 'data-testid', 'dashboard-bar').and('have.attr', 'aria-pressed', 'false');
+
+    // Another bar: nothing behind it, said with the reason; Close returns focus.
+    cy.get('[data-testid="dashboard-bar"]').eq(1).focus().type('{enter}');
+    cy.get('[data-rm-part="drill"]').should('contain.text', 'No member of Party B voted against the party line.');
+    cy.get('[data-testid="dashboard-drill-close"]').focus().type('{enter}');
+    cy.focused().should('have.attr', 'data-testid', 'dashboard-bar');
+    cy.get('[data-testid="dashboard-bar"]').eq(1).should('have.attr', 'aria-pressed', 'false');
+
+    // A failed load: an alert with Try again; the chart stays.
+    cy.window().then((win) => {
+      win.__rmDrillFail = true;
+    });
+    cy.get('[data-testid="dashboard-bar"]').eq(2).focus().type('{enter}');
+    cy.get('[data-rm-part="drill"] [role="alert"]').should('be.visible');
+    cy.get('[data-testid="dashboard-value-bars"]').should('be.visible');
+    cy.get('[data-testid="dashboard-drill-retry"]').focus().type('{enter}');
+    cy.get('[data-rm-part="drill"] [role="alert"]').should('not.exist');
+  });
+
+  ['light', 'dark'].forEach((theme) => {
+    it(`has no WCAG 2.1 AA violations in the ${theme} theme, with the panel open`, () => {
+      visitParts(`?theme=${theme}`);
+      cy.get('html').should('have.attr', 'data-theme', theme);
+      cy.get('[data-testid="dashboard-bar"]').first().click();
+      cy.get('[data-testid="dashboard-drill-items"]').should('be.visible');
+      cy.checkPageA11y();
+    });
+  });
+
+  it('at 360 px stacks the key figures one per row and puts the panel full width under the chart, with no page scroll', () => {
+    cy.viewport(360, 740);
+    visitParts();
+    cy.get('[data-rm-part="key-figures"] .rm-dashboard-figure').then(($figures) => {
+      const lefts = [...$figures].map((node) => Math.round(node.getBoundingClientRect().left));
+      expect(new Set(lefts).size, 'every figure starts at the same edge').to.equal(1);
+    });
+    cy.get('[data-testid="dashboard-bar"]').first().click();
+    cy.get('[data-rm-part="drill"]').should('be.visible').then(($panel) => {
+      const panel = $panel[0].getBoundingClientRect();
+      const section = $panel[0].closest('[data-rm-dashboard]').getBoundingClientRect();
+      const chart = $panel[0].closest('[data-rm-dashboard]').querySelector('[data-rm-part="chart"]').getBoundingClientRect();
+      expect(Math.round(panel.width)).to.equal(Math.round(section.width));
+      expect(panel.top).to.be.at.least(chart.bottom - 1);
+    });
+    cy.document().then((doc) => {
+      expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth);
+    });
+  });
+
+  it('with ?lang=ar the section mirrors: right to left, bars and values from the right', () => {
+    visitParts('?lang=ar');
+    cy.get('html').should('have.attr', 'dir', 'rtl');
+    cy.get('[data-rm-part="summary"] h2').should('have.text', 'باختصار');
+    cy.get('[data-rm-dashboard]').should('have.css', 'direction', 'rtl');
+    cy.get('.rm-value-bar-row').first().then(($row) => {
+      const row = $row[0].getBoundingClientRect();
+      const label = $row[0].querySelector('.rm-value-bar-label').getBoundingClientRect();
+      const bar = $row[0].querySelector('.rm-value-bar').getBoundingClientRect();
+      expect(label.right, 'the label starts at the right').to.be.closeTo(row.right, 16);
+      expect(bar.right, 'the bar grows from its start on the right').to.be.at.most(label.left + 1);
+    });
+    cy.checkPageA11y();
   });
 });
