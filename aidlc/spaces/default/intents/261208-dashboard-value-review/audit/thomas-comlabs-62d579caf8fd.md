@@ -2539,3 +2539,407 @@
 **Answer Mode**: guide (reused from intent-capture)
 
 ---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:39:10Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: typed
+**Message Id**: 0087902e
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/rough-mockups/rough-mockups-questions.md","entries":{"Sources":"396f26777c41d611","Q1":"0a6c82b2c861391d","Q2":"934388be003b8ae4","Q3":"1b798475cc691090","Q4":"db74165e5265032a","Q5":"0fe2ad7ca7788418","Q6":"1ced621af5dbd9d7","Q7":"23fe077645d59ade"}}
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:39:41Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md
+**Context**: ideation > approval-handoff > approval-handoff-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-08T11:39:44Z
+**Event**: DECISION_RECORDED
+**Stage**: approval-handoff
+**Decision**: Q1, Q2, Q3
+**Options**: Q1: A,B,C,D; Q2: A,B,C,D; Q3: A,B,C,D
+**Question Id**: 64a2d57a
+**Question Type**: stage-question
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:9d9b134e44fe8a963fbf7e17723e4ba49866d7c17530966c72baf1118ef23c7e
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:40:22Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["First, exactly as drawn (Recommended)","With Politician and Ministers","Decide in Risk review"]
+**Message Id**: 61d4040f
+**Open Questions**: 64a2d57a
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Question 1":"ca340beaacd225bb","Question 2":"6edf52913123ed4d","Question 3":"dc73166da1f03d9c"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:40:23Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Delivery] The shared building blocks appear on almost every board: summary box, key-figure row with data date and citation, drill-down panel, chart states and profile layout. When should they be built?
+**Reply**: First, exactly as drawn (Recommended)
+**Options**: ["First, exactly as drawn (Recommended)","At first need","Summary + figures first","Decide at Parties"]
+**Recommended**: ["First, exactly as drawn"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:40:23Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Delivery] The member and minister profiles (subscriber and free views) were added at the mockups stage. Where do they go in the order?
+**Reply**: With Politician and Ministers
+**Options**: ["With Politician and Ministers","After all 14 dashboards","Right after shared parts","Separate story"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:40:23Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: [Product] The Risk board drills down to named members with their risk scores and the signs behind them. May the build show member-level risk scores?
+**Reply**: Decide in Risk review
+**Options**: ["Yes, as a prompt","Party level only","Signs only, no score","Decide in Risk review"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-08T11:40:28Z
+**Event**: QUESTION_ANSWERED
+**Stage**: approval-handoff
+**Details**: Q1: A (shared parts first, exactly as drawn); Q2: A (profiles with Politician and Ministers); Q3: C (decide in Risk review)
+**Person Reply**: looks great, make sure you follow these mock closely. we want to avoid rework\nFirst, exactly as drawn (Recommended)\nWith Politician and Ministers\nDecide in Risk review
+**Message Id**: 61d4040f
+**Message Ids**: 0087902e,61d4040f
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:40:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+**Context**: ideation > approval-handoff > initiative-brief.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-08T11:40:56Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md
+**Context**: ideation > approval-handoff > decision-log.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-08T11:41:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/verification/phase-check-ideation.md
+**Context**: verification > phase-check-ideation.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:13Z
+**Event**: SENSOR_FIRED
+**Fire id**: c4246c72
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:13Z
+**Event**: SENSOR_PASSED
+**Fire id**: c4246c72
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+**Duration ms**: 198
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:13Z
+**Event**: SENSOR_FIRED
+**Fire id**: fecc7be2
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:14Z
+**Event**: SENSOR_PASSED
+**Fire id**: fecc7be2
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md
+**Duration ms**: 214
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:14Z
+**Event**: SENSOR_FIRED
+**Fire id**: d1ae705a
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:14Z
+**Event**: SENSOR_PASSED
+**Fire id**: d1ae705a
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md
+**Duration ms**: 195
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:14Z
+**Event**: SENSOR_FIRED
+**Fire id**: 39018b1f
+**Sensor ID**: upstream-coverage
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:14Z
+**Event**: SENSOR_PASSED
+**Fire id**: 39018b1f
+**Sensor ID**: upstream-coverage
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+**Duration ms**: 211
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:15Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8beb653e
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:15Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8beb653e
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+**Duration ms**: 194
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:15Z
+**Event**: SENSOR_FIRED
+**Fire id**: 8470d39a
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 8470d39a
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md
+**Duration ms**: 241
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: 68663e99
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 68663e99
+**Sensor ID**: required-sections
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md
+**Duration ms**: 183
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: 84196888
+**Sensor ID**: upstream-coverage
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 84196888
+**Sensor ID**: upstream-coverage
+**Stage slug**: approval-handoff
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md
+**Duration ms**: 194
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-08T11:41:16Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: approval-handoff
+**Next Stage**: reverse-engineering
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/decision-log.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md=passed; upstream-coverage@aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/initiative-brief.md=passed
+**Open Decisions**: 0
+**Question Id**: 4f40c063
+**Question Type**: gate
+**Question Chat**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question Shows**: sha256:17892f2215af76708129244fbaa58698a43bb556ab31f81ddff00feeab559c88
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:41:23Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: typed
+**Message Id**: 73e132c8
+**Open Questions**: 64a2d57a, 4f40c063
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Question 1":"ca340beaacd225bb","Question 2":"6edf52913123ed4d","Question 3":"dc73166da1f03d9c"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-08T11:41:29Z
+**Event**: HUMAN_TURN
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 5752ce67
+**Open Questions**: 64a2d57a, 4f40c063
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Question 1":"ca340beaacd225bb","Question 2":"6edf52913123ed4d","Question 3":"dc73166da1f03d9c"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-08T11:41:29Z
+**Event**: QUESTION_REPLIED
+**Session**: 9a438352-4b42-4b59-a745-e926e01d47e1
+**Question**: Approval & Handoff complete: the build follows the approved boards, starting with the shared parts. How would you like to proceed?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: GATE_APPROVED
+**Stage**: approval-handoff
+**User Input**: Approve
+**Person Reply**: THADEUS: the person asked for a fresh session. At your next safe point, run `aidlc engine orchestrate park --person-asked` and end your turn.\nApprove
+**Message Id**: 5752ce67
+**Message Ids**: 73e132c8,5752ce67
+**Brief Digest**: none
+**Git Name**: github-actions[bot]
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: STAGE_COMPLETED
+**Stage**: approval-handoff
+**Validation Basis**: {"graphContract":"sha256:8f1543e205d2a9a223a57a0bc133871309218f55c508c2b942f2398926f9a31e","inputs":[{"artifact":"intent-backlog","contentHash":"sha256:d606ef6dad56395dbe5fd1fad0faef5243c62a7dfbc2302ca5f4d16ca80bea9e","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:a5c4e227d2a80f67cd34d3882f5bd91cdc465e05ca76be0959aea007037fb7b8"},{"artifact":"intent-statement","contentHash":"sha256:405e5a22f87c6c84b717155d4a772648b664b0eace5f91e7bd05ceffd4aad4bd","instanceCount":1,"presentCount":1,"producer":"intent-capture","required":true,"structureHash":"sha256:af47403c1afe84c49485ac7ac90c0586388be318d470b68cfff0036ed79c058b"},{"artifact":"scope-document","contentHash":"sha256:255faf54b0c152c50b90980a725502ea52fe393ad07108bb18f2ead30617fe29","instanceCount":1,"presentCount":1,"producer":"scope-definition","required":true,"structureHash":"sha256:6f31111edbb29f902ee7dbbb65ae8137dbee33c451e88bd8046b49dfd2f94542"},{"artifact":"stakeholder-map","contentHash":"sha256:661947e5cb321c32bf464b3f5d2f18cbe8c3e42382b4d8445334e1b754817ab0","instanceCount":1,"presentCount":1,"producer":"intent-capture","required":true,"structureHash":"sha256:73f08871c094fff3d664d40e77f382491f5e8ca1c1a71520dc9aa7c41d08e40b"},{"artifact":"wireframes","contentHash":"sha256:2b0fa73a618ff2b2ed7945c7b037073411f268458090284be418d78cdec038b6","instanceCount":1,"presentCount":1,"producer":"rough-mockups","required":false,"structureHash":"sha256:076a7b68a13e26802554ffd2f18eb69c5d5d93637572a875fc2c4cdff393879d"}],"outputs":[{"artifact":"approval-handoff-questions","contentHash":"sha256:b515a528e83161b4f374bde5b6df6e59187ea99c92db51d54d6a69d4380e91df","instanceCount":1,"presentCount":1,"producer":"approval-handoff","required":true,"structureHash":"sha256:692c47ec86738d7fbe511e81c966ce921da672289a629cb3d10b9b92882201c9"},{"artifact":"decision-log","contentHash":"sha256:adbfe7bb79c27f85d5fd270d41208d0bea3913c129e8dff982143fcba7b53682","instanceCount":1,"presentCount":1,"producer":"approval-handoff","required":true,"structureHash":"sha256:b7766b8bee8ecc2f3b0916fbd4175adc869c97c81ff04334614b583321701fb0"},{"artifact":"initiative-brief","contentHash":"sha256:09011778f348b35976cb2f66f7e666d200cb88663d90dbc4acd2cfcc200ff447","instanceCount":1,"presentCount":1,"producer":"approval-handoff","required":true,"structureHash":"sha256:69bd041034f101727991696ea8b3c6bf89505b5178e800728795562949cc3290"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Approval & Handoff approved by gate
+**Tokens In**: 32
+**Tokens Out**: 10046
+**Cache Read**: 3161647
+**Cache Write**: 142437
+**Cost USD**: 1.97
+**By Model**: opus-5-5=1.97
+**By Agent**: main=1.97
+**Tokens By Model**: opus-5-5=32/10k/3.2M/142.4k
+**Tokens By Agent**: main=32/10k/3.2M/142.4k
+
+---
+
+## Phase Completion
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: PHASE_COMPLETED
+**From phase**: ideation
+**To phase**: inception
+**Stages completed**: 7
+
+---
+
+## Phase Verification
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: PHASE_VERIFIED
+**Phase boundary**: ideation → inception
+
+---
+
+## Phase Start
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: PHASE_STARTED
+**Phase**: inception
+**Scope**: ui-redesign
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-08T11:41:33Z
+**Event**: STAGE_STARTED
+**Stage**: reverse-engineering
+**Agent**: aidlc-developer-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Memory Empty
+**Timestamp**: 2026-12-08T11:41:34Z
+**Event**: MEMORY_EMPTY
+**Stage**: approval-handoff
+
+---
