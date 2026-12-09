@@ -87,8 +87,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadDashboard(() => import('./dashboards/coalition-dashboard.js')),
   },
   {
+    // US-0106 U15: the main view on the framework; the page has no "More charts".
     containerId: 'seasonal-patterns-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/seasonal-patterns.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/seasonal-patterns.js')),
   },
   {
     // US-0106 U14: the main view and its "More charts" view, all on the framework.

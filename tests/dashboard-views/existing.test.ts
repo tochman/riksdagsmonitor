@@ -20,7 +20,6 @@ import { ministersView } from '../../src/browser/dashboard-views/existing/minist
 import { partiesView } from '../../src/browser/dashboard-views/existing/parties.js';
 import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
 import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
-import { seasonalPatternsView } from '../../src/browser/dashboard-views/existing/seasonal-patterns.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
@@ -137,33 +136,7 @@ describe('coalitionsView — how often two parties vote alike', () => {
 
 // The Election cycle view moved to its own tests (US-0106 U13): tests/dashboard-views/election-cycle.test.ts.
 
-describe('seasonalPatternsView — votes per quarter', () => {
-  const { build, periods, empty } = setUp(seasonalPatternsView, 'seasonal-activity.csv');
-
-  it('loads the seasonal activity', () => {
-    expect(Object.values(seasonalPatternsView.sources)[0]?.path)
-      .toBe('/cia-data/seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv');
-  });
-
-  it('offers the years in the data', () => {
-    expect(periods()).toEqual(['2024', '2025']);
-  });
-
-  it('finds the busiest quarter of the year, adding up rows for the same quarter', () => {
-    expect(build('2025').finding).toBe(
-      'dashboardViews.seasonalPatterns.finding quarter=dashboardFramework.labels.quarter quarter=2 count=264 period=2025');
-  });
-
-  it('gives the year\'s votes and the busiest quarter as figures, and charts the quarters with data', () => {
-    const result = build('2025');
-    expect(figures(result)).toEqual([['votes', 413], ['busiest', 264]]);
-    expect(result.chart.series[0]?.data).toEqual([147, 264, 2]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Seasonal patterns view moved to its own tests (US-0106 U15): tests/dashboard-views/seasonal-patterns.test.ts.
 
 // The Pre-election view moved to its own tests (US-0106 U14): tests/dashboard-views/pre-election.test.ts.
 

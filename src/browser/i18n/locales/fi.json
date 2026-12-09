@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Data CIA Platformilta | Päivitetään päivittäin",
       "more_dashboards": "📅 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "📅 Kausittaiset aktiivisuusmallit (2002–2025) | Riksdagsmonitor"
+      "page_title": "Kausivaihtelu: äänestykset ja asiakirjat neljänneksittäin verrattuna keskiarvoon vuodesta 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Äänestykset neljänneksittäin",
-      "finding": "{{period}}: vilkkain neljännes oli {{quarter}} ({{count}} äänestystä)",
-      "explainer": "Äänestykset vuoden kunakin neljänneksenä. Lasketut äänestykset: {{total}}."
+      "lede": "Milloin vuodesta valtiopäivät äänestävät ja milloin ne kirjoittavat.",
+      "quarters": {
+        "short": { "1": "Tammi–maalis", "2": "Huhti–kesä", "3": "Heinä–syys", "4": "Loka–joulu" },
+        "long": { "1": "tammi–maaliskuu", "2": "huhti–kesäkuu", "3": "heinä–syyskuu", "4": "loka–joulukuu" },
+        "words": { "1": "tammikuusta maaliskuuhun", "2": "huhtikuusta kesäkuuhun", "3": "heinäkuusta syyskuuhun", "4": "lokakuusta joulukuuhun" },
+        "from": { "1": "tammikuu", "2": "huhtikuu", "3": "heinäkuu", "4": "lokakuu" },
+        "to": { "1": "maaliskuu", "2": "kesäkuu", "3": "syyskuu", "4": "joulukuu" },
+        "note": { "3": "kesätauko", "4": "aloitekausi" },
+        "peak": { "1": "tammi–maaliskuussa", "2": "ennen kesätaukoa", "3": "heinä–syyskuussa", "4": "loka–joulukuussa" },
+        "peakWords": { "1": "tammi–maaliskuuhun", "2": "huhti–kesäkuuhun, ennen kesätaukoa", "3": "heinä–syyskuuhun", "4": "loka–joulukuuhun" }
+      },
+      "series": {
+        "average": "Keskiarvo {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallista enemmän",
+        "fewer": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallista vähemmän",
+        "same": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallinen määrä",
+        "plain": "Äänestyksiä on eniten {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallista enemmän: {{count}}, kun keskiarvo on {{average}}.",
+          "fewer": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallista vähemmän: {{count}}, kun keskiarvo on {{average}}.",
+          "same": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallinen määrä: {{count}}.",
+          "plain": "Useimmat äänestykset osuvat {{quarter}}: keskimäärin {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Tammi–maaliskuu tuo suurimman osan vuoden asiakirjoista.",
+            "2": "Huhti–kesäkuu tuo suurimman osan vuoden asiakirjoista.",
+            "3": "Heinä–syyskuu tuo suurimman osan vuoden asiakirjoista.",
+            "4": "Syksy on kirjoittamisen aikaa: loka–joulukuu tuo suurimman osan vuoden asiakirjoista."
+          },
+          "top": "Vuonna {{year}} {{quarter}} toi enemmän asiakirjoja kuin mikään muu neljännes."
+        },
+        "pick": "Valitse neljännes nähdäksesi sen luvut."
+      },
+      "figure": {
+        "votes": "Äänestykset {{quarter}} {{year}}",
+        "votesNoted": "Äänestykset {{quarter}} {{year}}, {{note}}",
+        "average": "Äänestykset keskimääräisenä {{quarter}} vuodesta {{first}}",
+        "documents": "Asiakirjat {{quarter}} {{year}}",
+        "documentsNoted": "Asiakirjat {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Asiakirjat vuoden {{year}} vilkkaimpana neljänneksenä"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle neljännekselle."
+      },
+      "explainer": {
+        "main": "Täysistunnon äänestykset neljänneksittäin. Leveä pylväs {{year}}, kapea pylväs keskiarvo vuodesta {{first}}.",
+        "fullYear": "Luvut ulottuvat vuoden {{year}} loppuun, viimeisimpään kokonaiseen vuoteen.",
+        "fullYearPartial": "Luvut ulottuvat vuoden {{year}} loppuun, viimeisimpään kokonaiseen vuoteen (vuodesta {{partial}} on mukana {{months}}).",
+        "average": "Kukin keskiarvo koskee vuosia, joilla on rivi kyseiselle neljännekselle; neljänneksellä {{quarter}} on rivi {{count}} vuodelle vuosista {{from}}–{{to}}.",
+        "averageAll": "Kukin keskiarvo koskee vuosia {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Äänestykset neljänneksittäin vuonna {{year}} ja keskimäärin vuodesta {{first}}",
+        "quarter": "Neljännes"
+      },
+      "drill": {
+        "title": "neljännes lukuina",
+        "what": "neljännes lukuina",
+        "link": "Avaa kaikki neljännekset vuodesta {{first}}",
+        "more": "{{quarter}} {{year}} verrattuna keskiarvoon vuodesta {{first}}.",
+        "none": "Tiedoissa ei ole lukuja tälle neljännekselle.",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "withAverage": "{{count}} (keskiarvo {{average}})"
+      },
+      "youGet": {
+        "summary": "Milloin vuodesta äänestykset ja asiakirjat tulevat ja miten viimeisin vuosi vertautuu.",
+        "figures": "Äänestykset vilkkaimpana ja hiljaisimpana neljänneksenä, keskiarvo ja asiakirjat aloitekaudella, päivämäärän ja lähteen kanssa.",
+        "comparison": "Viimeisimmän vuoden kukin neljännes verrattuna keskiarvoon vuodesta 2002.",
+        "drill": "Neljännes lukuina: äänestykset ja asiakirjat verrattuna keskiarvoon."
+      }
     },
     "preElection": {
       "title": "Ennen vaaleja",

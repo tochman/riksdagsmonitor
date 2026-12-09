@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 データ: CIA プラットフォーム | 毎日更新",
       "more_dashboards": "📅 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "📅 季節別活動パターン（2002-2025） | Riksdagsmonitor"
+      "page_title": "季節のパターン：四半期ごとの採決と文書を2002年以降の平均と比較 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "四半期ごとの採決",
-      "finding": "{{period}}：最も忙しかったのは{{quarter}}（採決{{count}}件）",
-      "explainer": "年の各四半期に実施された採決。数えた採決：{{total}}。"
+      "lede": "国会が1年のうちいつ採決し、いつ書くのか。",
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月から3月", "2": "4月から6月", "3": "7月から9月", "4": "10月から12月" },
+        "from": { "1": "1月", "2": "4月", "3": "7月", "4": "10月" },
+        "to": { "1": "3月", "2": "6月", "3": "9月", "4": "12月" },
+        "note": { "3": "夏季休会", "4": "動議の時期" },
+        "peak": { "1": "1月から3月", "2": "夏季休会の前", "3": "7月から9月", "4": "10月から12月" },
+        "peakWords": { "1": "1月から3月", "2": "夏季休会前の4月から6月", "3": "7月から9月", "4": "10月から12月" }
+      },
+      "series": {
+        "average": "平均 {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "採決は{{when}}にピークを迎える。{{year}}年は例年より多かった",
+        "fewer": "採決は{{when}}にピークを迎える。{{year}}年は例年より少なかった",
+        "same": "採決は{{when}}にピークを迎える。{{year}}年は例年並みだった",
+        "plain": "採決は{{when}}にピークを迎える"
+      },
+      "summary": {
+        "peak": {
+          "more": "採決の多くは{{quarter}}に行われ、{{year}}年は例年より多く、平均{{average}}件に対し{{count}}件でした。",
+          "fewer": "採決の多くは{{quarter}}に行われ、{{year}}年は例年より少なく、平均{{average}}件に対し{{count}}件でした。",
+          "same": "採決の多くは{{quarter}}に行われ、{{year}}年は例年並みの{{count}}件でした。",
+          "plain": "採決の多くは{{quarter}}に行われ、平均{{average}}件です。"
+        },
+        "documents": {
+          "most": {
+            "1": "1月から3月に1年の文書の大半が出されます。",
+            "2": "4月から6月に1年の文書の大半が出されます。",
+            "3": "7月から9月に1年の文書の大半が出されます。",
+            "4": "秋は書く季節です。10月から12月に1年の文書の大半が出されます。"
+          },
+          "top": "{{year}}年は{{quarter}}に、ほかのどの四半期よりも多くの文書が出されました。"
+        },
+        "pick": "四半期を選ぶと、その数値を表示します。"
+      },
+      "figure": {
+        "votes": "{{year}}年{{quarter}}の採決",
+        "votesNoted": "{{year}}年{{quarter}}（{{note}}）の採決",
+        "average": "{{first}}年以降の平均的な{{quarter}}の採決",
+        "documents": "{{year}}年{{quarter}}の文書",
+        "documentsNoted": "{{year}}年{{quarter}}（{{note}}）の文書",
+        "documentsNone": "{{year}}年で最も多忙な四半期の文書"
+      },
+      "na": {
+        "noValue": "この四半期の値はデータにありません。"
+      },
+      "explainer": {
+        "main": "本会議の四半期ごとの採決。太い柱は{{year}}年、細い柱は{{first}}年以降の平均。",
+        "fullYear": "数値は最新の通年である{{year}}年末までです。",
+        "fullYearPartial": "数値は最新の通年である{{year}}年末までです（{{partial}}年は{{months}}のみ）。",
+        "average": "各平均は、その四半期の行がある年を対象とします。{{quarter}}に行があるのは{{from}}–{{to}}年のうち{{count}}年です。",
+        "averageAll": "各平均は{{from}}–{{to}}年を対象とします。"
+      },
+      "table": {
+        "caption": "{{year}}年の四半期ごとの採決と{{first}}年以降の平均",
+        "quarter": "四半期"
+      },
+      "drill": {
+        "title": "四半期の数値",
+        "what": "四半期の数値",
+        "link": "{{first}}年以降のすべての四半期を開く",
+        "more": "{{year}}年{{quarter}}と{{first}}年以降の平均との比較。",
+        "none": "この四半期の数値はデータにありません。",
+        "votes": "採決",
+        "documents": "文書",
+        "withAverage": "{{count}}（平均{{average}}）"
+      },
+      "youGet": {
+        "summary": "1年のうちいつ採決と文書が多いか、そして最新の年がどう比べられるか。",
+        "figures": "最も多忙な四半期と最も静かな四半期の採決、平均、動議の時期の文書を、日付と出典つきで。",
+        "comparison": "最新の年の各四半期と2002年以降の平均との比較。",
+        "drill": "四半期の数値：採決と文書を平均と比較。"
+      }
     },
     "preElection": {
       "title": "選挙前",

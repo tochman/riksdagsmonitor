@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Data från CIA-plattformen | Uppdateras dagligen",
       "more_dashboards": "📅 Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "📅 Säsongsbetonade aktivitetsmönster (2002-2025) | Riksdagsmonitor"
+      "page_title": "Säsongsmönster: omröstningar och dokument per kvartal jämfört med genomsnittet sedan 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Omröstningar per kvartal",
-      "finding": "{{period}}: det mest aktiva kvartalet var {{quarter}} (hållna omröstningar: {{count}})",
-      "explainer": "Omröstningarna under varje kvartal av året. Räknade omröstningar: {{total}}."
+      "lede": "När på året riksdagen röstar, och när den skriver.",
+      "quarters": {
+        "short": { "1": "Jan–mar", "2": "Apr–jun", "3": "Jul–sep", "4": "Okt–dec" },
+        "long": { "1": "januari–mars", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari till mars", "2": "april till juni", "3": "juli till september", "4": "oktober till december" },
+        "from": { "1": "januari", "2": "april", "3": "juli", "4": "oktober" },
+        "to": { "1": "mars", "2": "juni", "3": "september", "4": "december" },
+        "note": { "3": "sommaruppehållet", "4": "motionstiden" },
+        "peak": { "1": "i januari till mars", "2": "före sommaruppehållet", "3": "i juli till september", "4": "i oktober till december" },
+        "peakWords": { "1": "januari till mars", "2": "april till juni, före sommaruppehållet", "3": "juli till september", "4": "oktober till december" }
+      },
+      "series": {
+        "average": "Genomsnitt {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Omröstningarna toppar {{when}}; {{year}} hade fler än vanligt",
+        "fewer": "Omröstningarna toppar {{when}}; {{year}} hade färre än vanligt",
+        "same": "Omröstningarna toppar {{when}}; {{year}} hade lika många som vanligt",
+        "plain": "Omröstningarna toppar {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Flest omröstningar hålls i {{quarter}}, och {{year}} hade fler än vanligt: {{count}} mot ett genomsnitt på {{average}}.",
+          "fewer": "Flest omröstningar hålls i {{quarter}}, och {{year}} hade färre än vanligt: {{count}} mot ett genomsnitt på {{average}}.",
+          "same": "Flest omröstningar hålls i {{quarter}}, och {{year}} hade lika många som vanligt: {{count}}.",
+          "plain": "Flest omröstningar hålls i {{quarter}}: i genomsnitt {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Januari till mars ger merparten av årets dokument.",
+            "2": "April till juni ger merparten av årets dokument.",
+            "3": "Juli till september ger merparten av årets dokument.",
+            "4": "Hösten är skrivtid: oktober till december ger merparten av årets dokument."
+          },
+          "top": "År {{year}} gav {{quarter}} fler dokument än något annat kvartal."
+        },
+        "pick": "Välj ett kvartal för att se dess siffror."
+      },
+      "figure": {
+        "votes": "Omröstningar i {{quarter}} {{year}}",
+        "votesNoted": "Omröstningar i {{quarter}} {{year}}, {{note}}",
+        "average": "Omröstningar en genomsnittlig {{quarter}} sedan {{first}}",
+        "documents": "Dokument i {{quarter}} {{year}}",
+        "documentsNoted": "Dokument i {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Dokument under det mest aktiva kvartalet {{year}}"
+      },
+      "na": {
+        "noValue": "Uppgifterna saknar ett värde för det här kvartalet."
+      },
+      "explainer": {
+        "main": "Omröstningar i kammaren per kvartal. Bred stapel {{year}}, smal stapel genomsnittet sedan {{first}}.",
+        "fullYear": "Siffrorna sträcker sig till slutet av {{year}}, det senaste hela året.",
+        "fullYearPartial": "Siffrorna sträcker sig till slutet av {{year}}, det senaste hela året ({{partial}} omfattar {{months}}).",
+        "average": "Varje genomsnitt gäller de år som har en rad för kvartalet; {{quarter}} har en rad för {{count}} av åren {{from}}–{{to}}.",
+        "averageAll": "Varje genomsnitt gäller åren {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Omröstningar per kvartal {{year}} och i genomsnitt sedan {{first}}",
+        "quarter": "Kvartal"
+      },
+      "drill": {
+        "title": "kvartalet i siffror",
+        "what": "kvartalet i siffror",
+        "link": "Öppna alla kvartal sedan {{first}}",
+        "more": "{{quarter}} {{year}} jämfört med genomsnittet sedan {{first}}.",
+        "none": "Uppgifterna saknar siffror för det här kvartalet.",
+        "votes": "Omröstningar",
+        "documents": "Dokument",
+        "withAverage": "{{count}} (genomsnitt {{average}})"
+      },
+      "youGet": {
+        "summary": "När på året omröstningarna och dokumenten kommer, och hur det senaste året står sig.",
+        "figures": "Omröstningar under det mest aktiva och det lugnaste kvartalet, genomsnittet och dokument under motionstiden, med datum och källa.",
+        "comparison": "Varje kvartal det senaste året jämfört med genomsnittet sedan 2002.",
+        "drill": "Kvartalet i siffror: omröstningar och dokument jämfört med genomsnittet."
+      }
     },
     "preElection": {
       "title": "Inför valet",

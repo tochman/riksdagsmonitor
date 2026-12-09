@@ -50,14 +50,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       hasD3: true,
       d3Container: 'coalitionNetwork'
     },
-    {
-      id: 'seasonal-patterns-dashboard',
-      slug: 'seasonal-patterns',
-      name: 'Seasonal Patterns Dashboard',
-      charts: ['zscore-timeline-chart', 'quarter-comparison-chart', 'classification-chart', 'qoq-change-chart'],
-      hasD3: true,
-      d3Container: 'seasonal-heatmap'
-    },
+    // Seasonal patterns (US-0106 U15) is on the framework now; its spec is
+    // dashboards-per-chart/seasonal-patterns.cy.js.
     // Pre-election (US-0106 U14) is on the framework now; its spec is
     // dashboards-per-chart/pre-election.cy.js.
     {

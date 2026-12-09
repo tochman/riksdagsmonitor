@@ -66,13 +66,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'seasonal-patterns': {
-    module: 'src/browser/dashboards/seasonal-patterns.ts',
-    csvFiles: [
-      'seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv'
-    ]
-  },
-
   'anomaly-detection': {
     module: 'src/browser/dashboards/anomaly-detection.ts',
     csvFiles: [
@@ -324,10 +317,6 @@ describe('Dashboard-CSV Data Integrity', () => {
       'coalition-dashboard': {
         columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',
           'anomaly_classification', 'avg_rebellions', 'politician_count', 'vote_count', 'year'],
-      },
-      'seasonal-patterns': {
-        columns: ['quarter', 'total_ballots', 'attendance_rate', 'documents_produced',
-          'ballot_z_score', 'doc_z_score', 'year', 'is_election_year', 'seasonal_pattern_classification'],
       },
       'anomaly-detection': {
         columns: ['quarter', 'year', 'anomaly_severity', 'anomaly_type', 'max_z_score'],

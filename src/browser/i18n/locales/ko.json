@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 데이터: CIA 플랫폼 | 매일 업데이트",
       "more_dashboards": "📅 더 많은 대시보드",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span></a> <a href=\"parties_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 정당 성과 및 효과성</span></a> <a href=\"committees_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span></a> <a href=\"coalitions_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 연정 및 투표 패턴 분석</span></a> <a href=\"pre-election_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span></a> <a href=\"ministers_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span></a> <a href=\"risk_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 위험 평가 및 이상 탐지</span></a>",
-      "page_title": "📅 계절별 활동 패턴(2002-2025) | Riksdagsmonitor"
+      "page_title": "계절별 패턴: 분기별 표결과 문서를 2002년 이후 평균과 비교 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "분기별 표결",
-      "finding": "{{period}}: 가장 바빴던 분기는 {{quarter}} (표결 {{count}}건)",
-      "explainer": "한 해의 각 분기에 실시된 표결입니다. 집계된 표결: {{total}}."
+      "lede": "의회가 한 해 중 언제 표결하고, 언제 문서를 쓰는지.",
+      "quarters": {
+        "short": { "1": "1–3월", "2": "4–6월", "3": "7–9월", "4": "10–12월" },
+        "long": { "1": "1월–3월", "2": "4월–6월", "3": "7월–9월", "4": "10월–12월" },
+        "words": { "1": "1월부터 3월", "2": "4월부터 6월", "3": "7월부터 9월", "4": "10월부터 12월" },
+        "from": { "1": "1월", "2": "4월", "3": "7월", "4": "10월" },
+        "to": { "1": "3월", "2": "6월", "3": "9월", "4": "12월" },
+        "note": { "3": "여름 휴회", "4": "발의 기간" },
+        "peak": { "1": "1월부터 3월에", "2": "여름 휴회 전에", "3": "7월부터 9월에", "4": "10월부터 12월에" },
+        "peakWords": { "1": "1월부터 3월", "2": "여름 휴회 전인 4월부터 6월", "3": "7월부터 9월", "4": "10월부터 12월" }
+      },
+      "series": {
+        "average": "평균 {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "표결은 {{when}} 가장 많고, {{year}}년은 평소보다 많았습니다",
+        "fewer": "표결은 {{when}} 가장 많고, {{year}}년은 평소보다 적었습니다",
+        "same": "표결은 {{when}} 가장 많고, {{year}}년은 평소와 같았습니다",
+        "plain": "표결은 {{when}} 가장 많습니다"
+      },
+      "summary": {
+        "peak": {
+          "more": "표결은 대부분 {{quarter}}에 열리며, {{year}}년은 평소보다 많았습니다: 평균 {{average}}건에 비해 {{count}}건.",
+          "fewer": "표결은 대부분 {{quarter}}에 열리며, {{year}}년은 평소보다 적었습니다: 평균 {{average}}건에 비해 {{count}}건.",
+          "same": "표결은 대부분 {{quarter}}에 열리며, {{year}}년은 평소와 같은 {{count}}건이었습니다.",
+          "plain": "표결은 대부분 {{quarter}}에 열리며, 평균 {{average}}건입니다."
+        },
+        "documents": {
+          "most": {
+            "1": "1월부터 3월에 한 해 문서의 대부분이 나옵니다.",
+            "2": "4월부터 6월에 한 해 문서의 대부분이 나옵니다.",
+            "3": "7월부터 9월에 한 해 문서의 대부분이 나옵니다.",
+            "4": "가을은 쓰는 계절입니다: 10월부터 12월에 한 해 문서의 대부분이 나옵니다."
+          },
+          "top": "{{year}}년에는 {{quarter}}에 다른 어느 분기보다 많은 문서가 나왔습니다."
+        },
+        "pick": "분기를 선택하면 그 수치를 볼 수 있습니다."
+      },
+      "figure": {
+        "votes": "{{year}}년 {{quarter}} 표결",
+        "votesNoted": "{{year}}년 {{quarter}}({{note}}) 표결",
+        "average": "{{first}}년 이후 평균적인 {{quarter}} 표결",
+        "documents": "{{year}}년 {{quarter}} 문서",
+        "documentsNoted": "{{year}}년 {{quarter}}({{note}}) 문서",
+        "documentsNone": "{{year}}년 가장 바쁜 분기의 문서"
+      },
+      "na": {
+        "noValue": "데이터에 이 분기의 값이 없습니다."
+      },
+      "explainer": {
+        "main": "본회의 분기별 표결입니다. 넓은 막대는 {{year}}년, 좁은 막대는 {{first}}년 이후 평균입니다.",
+        "fullYear": "수치는 가장 최근의 온전한 해인 {{year}}년 말까지입니다.",
+        "fullYearPartial": "수치는 가장 최근의 온전한 해인 {{year}}년 말까지입니다({{partial}}년은 {{months}}만 포함).",
+        "average": "각 평균은 해당 분기의 행이 있는 해를 대상으로 합니다. {{quarter}}의 행은 {{from}}–{{to}}년 중 {{count}}개 해에 있습니다.",
+        "averageAll": "각 평균은 {{from}}–{{to}}년을 대상으로 합니다."
+      },
+      "table": {
+        "caption": "{{year}}년 분기별 표결과 {{first}}년 이후 평균",
+        "quarter": "분기"
+      },
+      "drill": {
+        "title": "분기의 수치",
+        "what": "분기의 수치",
+        "link": "{{first}}년 이후 모든 분기 열기",
+        "more": "{{year}}년 {{quarter}}과 {{first}}년 이후 평균 비교.",
+        "none": "데이터에 이 분기의 수치가 없습니다.",
+        "votes": "표결",
+        "documents": "문서",
+        "withAverage": "{{count}}(평균 {{average}})"
+      },
+      "youGet": {
+        "summary": "한 해 중 언제 표결과 문서가 나오는지, 그리고 최근 해가 어떻게 비교되는지.",
+        "figures": "가장 바쁜 분기와 가장 조용한 분기의 표결, 평균, 발의 기간의 문서를 날짜와 출처와 함께.",
+        "comparison": "최근 해의 각 분기와 2002년 이후 평균 비교.",
+        "drill": "분기의 수치: 표결과 문서를 평균과 비교."
+      }
     },
     "preElection": {
       "title": "선거 전",

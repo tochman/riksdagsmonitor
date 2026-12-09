@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Daten von der CIA-Plattform | Täglich aktualisiert",
       "more_dashboards": "📅 Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "📅 Saisonale Aktivitätsmuster (2002-2025) | Riksdagsmonitor"
+      "page_title": "Jahreszeitliche Muster: Abstimmungen und Dokumente pro Quartal gegenüber dem Durchschnitt seit 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Abstimmungen pro Quartal",
-      "finding": "{{period}}: das aktivste Quartal war {{quarter}} ({{count}} Abstimmungen)",
-      "explainer": "Die Abstimmungen in jedem Quartal des Jahres. Gezählte Abstimmungen: {{total}}."
+      "lede": "Wann im Jahr der Reichstag abstimmt und wann er schreibt.",
+      "quarters": {
+        "short": { "1": "Jan–Mär", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Okt–Dez" },
+        "long": { "1": "Januar–März", "2": "April–Juni", "3": "Juli–September", "4": "Oktober–Dezember" },
+        "words": { "1": "Januar bis März", "2": "April bis Juni", "3": "Juli bis September", "4": "Oktober bis Dezember" },
+        "from": { "1": "Januar", "2": "April", "3": "Juli", "4": "Oktober" },
+        "to": { "1": "März", "2": "Juni", "3": "September", "4": "Dezember" },
+        "note": { "3": "die Sommerpause", "4": "die Antragszeit" },
+        "peak": { "1": "von Januar bis März", "2": "vor der Sommerpause", "3": "von Juli bis September", "4": "von Oktober bis Dezember" },
+        "peakWords": { "1": "Januar bis März", "2": "April bis Juni, vor der Sommerpause", "3": "Juli bis September", "4": "Oktober bis Dezember" }
+      },
+      "series": {
+        "average": "Durchschnitt {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Die meisten Abstimmungen gibt es {{when}}; {{year}} gab es mehr als üblich",
+        "fewer": "Die meisten Abstimmungen gibt es {{when}}; {{year}} gab es weniger als üblich",
+        "same": "Die meisten Abstimmungen gibt es {{when}}; {{year}} gab es so viele wie üblich",
+        "plain": "Die meisten Abstimmungen gibt es {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Die meisten Abstimmungen fallen in {{quarter}}, und {{year}} gab es mehr als üblich: {{count}} gegenüber einem Durchschnitt von {{average}}.",
+          "fewer": "Die meisten Abstimmungen fallen in {{quarter}}, und {{year}} gab es weniger als üblich: {{count}} gegenüber einem Durchschnitt von {{average}}.",
+          "same": "Die meisten Abstimmungen fallen in {{quarter}}, und {{year}} gab es so viele wie üblich: {{count}}.",
+          "plain": "Die meisten Abstimmungen fallen in {{quarter}}: im Durchschnitt {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Januar bis März bringt den Großteil der Dokumente des Jahres.",
+            "2": "April bis Juni bringt den Großteil der Dokumente des Jahres.",
+            "3": "Juli bis September bringt den Großteil der Dokumente des Jahres.",
+            "4": "Der Herbst ist Schreibzeit: Oktober bis Dezember bringt den Großteil der Dokumente des Jahres."
+          },
+          "top": "{{year}} brachte {{quarter}} mehr Dokumente als jedes andere Quartal."
+        },
+        "pick": "Wählen Sie ein Quartal für seine Zahlen."
+      },
+      "figure": {
+        "votes": "Abstimmungen {{quarter}} {{year}}",
+        "votesNoted": "Abstimmungen {{quarter}} {{year}}, {{note}}",
+        "average": "Abstimmungen in einem durchschnittlichen Quartal {{quarter}} seit {{first}}",
+        "documents": "Dokumente {{quarter}} {{year}}",
+        "documentsNoted": "Dokumente {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Dokumente im aktivsten Quartal {{year}}"
+      },
+      "na": {
+        "noValue": "Die Daten haben für dieses Quartal keinen Wert."
+      },
+      "explainer": {
+        "main": "Abstimmungen im Plenum pro Quartal. Breite Säule {{year}}, schmale Säule der Durchschnitt seit {{first}}.",
+        "fullYear": "Die Zahlen reichen bis Ende {{year}}, dem neuesten vollständigen Jahr.",
+        "fullYearPartial": "Die Zahlen reichen bis Ende {{year}}, dem neuesten vollständigen Jahr ({{partial}} umfasst {{months}}).",
+        "average": "Jeder Durchschnitt gilt für die Jahre mit einer Zeile für das Quartal; {{quarter}} hat eine Zeile für {{count}} der Jahre {{from}}–{{to}}.",
+        "averageAll": "Jeder Durchschnitt gilt für die Jahre {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Abstimmungen pro Quartal {{year}} und im Durchschnitt seit {{first}}",
+        "quarter": "Quartal"
+      },
+      "drill": {
+        "title": "das Quartal in Zahlen",
+        "what": "das Quartal in Zahlen",
+        "link": "Alle Quartale seit {{first}} öffnen",
+        "more": "{{quarter}} {{year}} gegenüber dem Durchschnitt seit {{first}}.",
+        "none": "Die Daten haben keine Zahlen für dieses Quartal.",
+        "votes": "Abstimmungen",
+        "documents": "Dokumente",
+        "withAverage": "{{count}} (Durchschnitt {{average}})"
+      },
+      "youGet": {
+        "summary": "Wann im Jahr die Abstimmungen und die Dokumente kommen und wie das neueste Jahr abschneidet.",
+        "figures": "Abstimmungen im aktivsten und im ruhigsten Quartal, der Durchschnitt und Dokumente in der Antragszeit, mit Datum und Quelle.",
+        "comparison": "Jedes Quartal des neuesten Jahres gegenüber dem Durchschnitt seit 2002.",
+        "drill": "Das Quartal in Zahlen: Abstimmungen und Dokumente gegenüber dem Durchschnitt."
+      }
     },
     "preElection": {
       "title": "Vor der Wahl",

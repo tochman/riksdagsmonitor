@@ -123,12 +123,12 @@ describe('Dashboard Functionality', () => {
       cy.get('#seasonal-patterns-dashboard').should('exist');
     });
     
-    it('should have year filter', () => {
-      cy.get('#seasonal-year-filter').should('exist');
-    });
-    
-    it('should have quarter filter', () => {
-      cy.get('#seasonal-quarter-filter').should('exist');
+    // US-0106 U15: the filters and the old charts are gone; the page is on the
+    // framework, tested in dashboards-per-chart/seasonal-patterns.cy.js.
+    it('should have the framework section and no "More charts" or filters', () => {
+      cy.get('[data-rm-dashboard="seasonal-patterns"]').should('exist');
+      cy.get('[data-rm-dashboard-view]').should('not.exist');
+      cy.get('#seasonal-year-filter, #seasonal-quarter-filter').should('not.exist');
     });
   });
   

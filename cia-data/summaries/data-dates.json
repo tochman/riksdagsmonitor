@@ -64,6 +64,11 @@
       "asOf": "2026-06-30",
       "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
       "rule": "newest-record"
+    },
+    "seasonal-quarters.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
     }
   }
 }

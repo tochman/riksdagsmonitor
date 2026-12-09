@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 נתונים על ידי פלטפורמת CIA | מתעדכן מדי יום",
       "more_dashboards": "📅 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "📅 דפוסי פעילות עונתיים (2002-2025) | Riksdagsmonitor"
+      "page_title": "דפוסים עונתיים: הצבעות ומסמכים לפי רבעון לעומת הממוצע מאז 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "הצבעות לפי רבעון",
-      "finding": "{{period}}: הרבעון העמוס ביותר היה {{quarter}} ({{count}} הצבעות)",
-      "explainer": "ההצבעות בכל רבעון של השנה. הצבעות שנספרו: {{total}}."
+      "lede": "מתי בשנה הריקסדאג מצביע, ומתי הוא כותב.",
+      "quarters": {
+        "short": { "1": "ינו׳–מרץ", "2": "אפר׳–יוני", "3": "יולי–ספט׳", "4": "אוק׳–דצמ׳" },
+        "long": { "1": "ינואר–מרץ", "2": "אפריל–יוני", "3": "יולי–ספטמבר", "4": "אוקטובר–דצמבר" },
+        "words": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" },
+        "from": { "1": "ינואר", "2": "אפריל", "3": "יולי", "4": "אוקטובר" },
+        "to": { "1": "מרץ", "2": "יוני", "3": "ספטמבר", "4": "דצמבר" },
+        "note": { "3": "פגרת הקיץ", "4": "תקופת ההצעות" },
+        "peak": { "1": "בינואר עד מרץ", "2": "לפני פגרת הקיץ", "3": "ביולי עד ספטמבר", "4": "באוקטובר עד דצמבר" },
+        "peakWords": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני, לפני פגרת הקיץ", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" }
+      },
+      "series": {
+        "average": "ממוצע {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו יותר מהרגיל",
+        "fewer": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו פחות מהרגיל",
+        "same": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו כרגיל",
+        "plain": "ההצבעות מגיעות לשיאן {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו יותר מהרגיל: {{count}} לעומת ממוצע של {{average}}.",
+          "fewer": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו פחות מהרגיל: {{count}} לעומת ממוצע של {{average}}.",
+          "same": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו כרגיל: {{count}}.",
+          "plain": "רוב ההצבעות נערכות ב{{quarter}}: בממוצע {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "ינואר עד מרץ מביאים את רוב המסמכים של השנה.",
+            "2": "אפריל עד יוני מביאים את רוב המסמכים של השנה.",
+            "3": "יולי עד ספטמבר מביאים את רוב המסמכים של השנה.",
+            "4": "הסתיו הוא זמן הכתיבה: אוקטובר עד דצמבר מביאים את רוב המסמכים של השנה."
+          },
+          "top": "ב־{{year}}, {{quarter}} הביאו יותר מסמכים מכל רבעון אחר."
+        },
+        "pick": "בחרו רבעון כדי לראות את נתוניו."
+      },
+      "figure": {
+        "votes": "הצבעות ב{{quarter}} {{year}}",
+        "votesNoted": "הצבעות ב{{quarter}} {{year}}, {{note}}",
+        "average": "הצבעות ב{{quarter}} ממוצע מאז {{first}}",
+        "documents": "מסמכים ב{{quarter}} {{year}}",
+        "documentsNoted": "מסמכים ב{{quarter}} {{year}}, {{note}}",
+        "documentsNone": "מסמכים ברבעון העמוס ביותר של {{year}}"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לרבעון הזה."
+      },
+      "explainer": {
+        "main": "הצבעות במליאה לפי רבעון. עמודה רחבה {{year}}, עמודה צרה הממוצע מאז {{first}}.",
+        "fullYear": "הנתונים מגיעים עד סוף {{year}}, השנה המלאה האחרונה.",
+        "fullYearPartial": "הנתונים מגיעים עד סוף {{year}}, השנה המלאה האחרונה ({{partial}} כוללת {{months}}).",
+        "average": "כל ממוצע מתייחס לשנים שיש להן שורה לרבעון; ל{{quarter}} יש שורה ב־{{count}} מהשנים {{from}}–{{to}}.",
+        "averageAll": "כל ממוצע מתייחס לשנים {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "הצבעות לפי רבעון ב־{{year}} ובממוצע מאז {{first}}",
+        "quarter": "רבעון"
+      },
+      "drill": {
+        "title": "הרבעון במספרים",
+        "what": "הרבעון במספרים",
+        "link": "פתחו את כל הרבעונים מאז {{first}}",
+        "more": "{{quarter}} {{year}} לעומת הממוצע מאז {{first}}.",
+        "none": "בנתונים אין מספרים לרבעון הזה.",
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "withAverage": "{{count}} (ממוצע {{average}})"
+      },
+      "youGet": {
+        "summary": "מתי בשנה מגיעות ההצבעות והמסמכים, ואיך השנה האחרונה משתווה.",
+        "figures": "הצבעות ברבעון העמוס ביותר וברגוע ביותר, הממוצע ומסמכים בתקופת ההצעות, עם תאריך ומקור.",
+        "comparison": "כל רבעון בשנה האחרונה לעומת הממוצע מאז 2002.",
+        "drill": "הרבעון במספרים: הצבעות ומסמכים לעומת הממוצע."
+      }
     },
     "preElection": {
       "title": "לפני הבחירות",

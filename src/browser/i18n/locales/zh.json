@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 每日更新",
       "more_dashboards": "📅 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "📅 季节性活动模式（2002-2025） | Riksdagsmonitor"
+      "page_title": "季节性模式：每季度的表决和文件与2002年以来的平均值比较 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "每季度的表决",
-      "finding": "{{period}}：最忙的季度是{{quarter}}（{{count}}次表决）",
-      "explainer": "一年中每个季度举行的表决。统计的表决：{{total}}。"
+      "lede": "议会在一年中何时表决，何时撰写文件。",
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月至3月", "2": "4月至6月", "3": "7月至9月", "4": "10月至12月" },
+        "from": { "1": "1月", "2": "4月", "3": "7月", "4": "10月" },
+        "to": { "1": "3月", "2": "6月", "3": "9月", "4": "12月" },
+        "note": { "3": "夏季休会期", "4": "动议期" },
+        "peak": { "1": "1月至3月", "2": "夏季休会之前", "3": "7月至9月", "4": "10月至12月" },
+        "peakWords": { "1": "1月至3月", "2": "夏季休会前的4月至6月", "3": "7月至9月", "4": "10月至12月" }
+      },
+      "series": {
+        "average": "平均 {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "表决在{{when}}达到高峰；{{year}}年比往常多",
+        "fewer": "表决在{{when}}达到高峰；{{year}}年比往常少",
+        "same": "表决在{{when}}达到高峰；{{year}}年与往常持平",
+        "plain": "表决在{{when}}达到高峰"
+      },
+      "summary": {
+        "peak": {
+          "more": "大多数表决在{{quarter}}举行，{{year}}年比往常多：{{count}}次，平均为{{average}}次。",
+          "fewer": "大多数表决在{{quarter}}举行，{{year}}年比往常少：{{count}}次，平均为{{average}}次。",
+          "same": "大多数表决在{{quarter}}举行，{{year}}年与往常持平：{{count}}次。",
+          "plain": "大多数表决在{{quarter}}举行：平均{{average}}次。"
+        },
+        "documents": {
+          "most": {
+            "1": "1月至3月产生全年大部分文件。",
+            "2": "4月至6月产生全年大部分文件。",
+            "3": "7月至9月产生全年大部分文件。",
+            "4": "秋季是写作的季节：10月至12月产生全年大部分文件。"
+          },
+          "top": "{{year}}年，{{quarter}}产生的文件多于其他任何季度。"
+        },
+        "pick": "选择一个季度查看其数据。"
+      },
+      "figure": {
+        "votes": "{{year}}年{{quarter}}的表决",
+        "votesNoted": "{{year}}年{{quarter}}（{{note}}）的表决",
+        "average": "{{first}}年以来平均{{quarter}}的表决",
+        "documents": "{{year}}年{{quarter}}的文件",
+        "documentsNoted": "{{year}}年{{quarter}}（{{note}}）的文件",
+        "documentsNone": "{{year}}年最忙季度的文件"
+      },
+      "na": {
+        "noValue": "数据中没有该季度的数值。"
+      },
+      "explainer": {
+        "main": "全体会议每季度的表决。宽柱为{{year}}年，窄柱为{{first}}年以来的平均值。",
+        "fullYear": "数据截至最近完整年份{{year}}年年底。",
+        "fullYearPartial": "数据截至最近完整年份{{year}}年年底（{{partial}}年仅含{{months}}）。",
+        "average": "每个平均值只计算该季度有记录的年份；{{quarter}}在{{from}}–{{to}}年中有{{count}}年有记录。",
+        "averageAll": "每个平均值计算{{from}}–{{to}}年。"
+      },
+      "table": {
+        "caption": "{{year}}年每季度的表决及{{first}}年以来的平均值",
+        "quarter": "季度"
+      },
+      "drill": {
+        "title": "该季度的数据",
+        "what": "该季度的数据",
+        "link": "打开{{first}}年以来的所有季度",
+        "more": "{{year}}年{{quarter}}与{{first}}年以来的平均值比较。",
+        "none": "数据中没有该季度的数字。",
+        "votes": "表决",
+        "documents": "文件",
+        "withAverage": "{{count}}（平均{{average}}）"
+      },
+      "youGet": {
+        "summary": "一年中表决和文件何时出现，以及最近一年的比较情况。",
+        "figures": "最忙和最安静季度的表决、平均值以及动议期的文件，附日期和来源。",
+        "comparison": "最近一年的每个季度与2002年以来的平均值比较。",
+        "drill": "该季度的数据：表决和文件与平均值比较。"
+      }
     },
     "preElection": {
       "title": "选举之前",

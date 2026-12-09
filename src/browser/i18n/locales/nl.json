@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Data door CIA Platform | Dagelijks bijgewerkt",
       "more_dashboards": "📅 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "📅 Seizoensgebonden activiteitspatronen (2002-2025) | Riksdagsmonitor"
+      "page_title": "Seizoenspatronen: stemmingen en documenten per kwartaal tegenover het gemiddelde sinds 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Stemmingen per kwartaal",
-      "finding": "{{period}}: het drukste kwartaal was {{quarter}} ({{count}} stemmingen)",
-      "explainer": "De stemmingen in elk kwartaal van het jaar. Getelde stemmingen: {{total}}."
+      "lede": "Wanneer in het jaar de Riksdag stemt, en wanneer hij schrijft.",
+      "quarters": {
+        "short": { "1": "Jan–mrt", "2": "Apr–jun", "3": "Jul–sep", "4": "Okt–dec" },
+        "long": { "1": "januari–maart", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari tot en met maart", "2": "april tot en met juni", "3": "juli tot en met september", "4": "oktober tot en met december" },
+        "from": { "1": "januari", "2": "april", "3": "juli", "4": "oktober" },
+        "to": { "1": "maart", "2": "juni", "3": "september", "4": "december" },
+        "note": { "3": "het zomerreces", "4": "de motieperiode" },
+        "peak": { "1": "in januari tot en met maart", "2": "vóór het zomerreces", "3": "in juli tot en met september", "4": "in oktober tot en met december" },
+        "peakWords": { "1": "januari tot en met maart", "2": "april tot en met juni, vóór het zomerreces", "3": "juli tot en met september", "4": "oktober tot en met december" }
+      },
+      "series": {
+        "average": "Gemiddelde {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "De meeste stemmingen vallen {{when}}; {{year}} had er meer dan gewoonlijk",
+        "fewer": "De meeste stemmingen vallen {{when}}; {{year}} had er minder dan gewoonlijk",
+        "same": "De meeste stemmingen vallen {{when}}; {{year}} had er evenveel als gewoonlijk",
+        "plain": "De meeste stemmingen vallen {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er meer dan gewoonlijk: {{count}} tegenover een gemiddelde van {{average}}.",
+          "fewer": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er minder dan gewoonlijk: {{count}} tegenover een gemiddelde van {{average}}.",
+          "same": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er evenveel als gewoonlijk: {{count}}.",
+          "plain": "De meeste stemmingen vallen in {{quarter}}: gemiddeld {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Januari tot en met maart brengt het grootste deel van de documenten van het jaar.",
+            "2": "April tot en met juni brengt het grootste deel van de documenten van het jaar.",
+            "3": "Juli tot en met september brengt het grootste deel van de documenten van het jaar.",
+            "4": "De herfst is om te schrijven: oktober tot en met december brengt het grootste deel van de documenten van het jaar."
+          },
+          "top": "In {{year}} bracht {{quarter}} meer documenten dan elk ander kwartaal."
+        },
+        "pick": "Kies een kwartaal voor de cijfers."
+      },
+      "figure": {
+        "votes": "Stemmingen in {{quarter}} {{year}}",
+        "votesNoted": "Stemmingen in {{quarter}} {{year}}, {{note}}",
+        "average": "Stemmingen in een gemiddelde {{quarter}} sinds {{first}}",
+        "documents": "Documenten in {{quarter}} {{year}}",
+        "documentsNoted": "Documenten in {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Documenten in het drukste kwartaal van {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit kwartaal."
+      },
+      "explainer": {
+        "main": "Stemmingen in de plenaire zaal per kwartaal. Brede kolom {{year}}, smalle kolom het gemiddelde sinds {{first}}.",
+        "fullYear": "De cijfers lopen tot eind {{year}}, het nieuwste volledige jaar.",
+        "fullYearPartial": "De cijfers lopen tot eind {{year}}, het nieuwste volledige jaar ({{partial}} omvat {{months}}).",
+        "average": "Elk gemiddelde geldt voor de jaren met een rij voor het kwartaal; {{quarter}} heeft een rij voor {{count}} van de jaren {{from}}–{{to}}.",
+        "averageAll": "Elk gemiddelde geldt voor de jaren {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Stemmingen per kwartaal in {{year}} en gemiddeld sinds {{first}}",
+        "quarter": "Kwartaal"
+      },
+      "drill": {
+        "title": "het kwartaal in cijfers",
+        "what": "het kwartaal in cijfers",
+        "link": "Open alle kwartalen sinds {{first}}",
+        "more": "{{quarter}} {{year}} tegenover het gemiddelde sinds {{first}}.",
+        "none": "De gegevens hebben geen cijfers voor dit kwartaal.",
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "withAverage": "{{count}} (gemiddeld {{average}})"
+      },
+      "youGet": {
+        "summary": "Wanneer in het jaar de stemmingen en de documenten komen, en hoe het nieuwste jaar zich verhoudt.",
+        "figures": "Stemmingen in het drukste en het rustigste kwartaal, het gemiddelde en documenten in de motieperiode, met datum en bron.",
+        "comparison": "Elk kwartaal van het nieuwste jaar tegenover het gemiddelde sinds 2002.",
+        "drill": "Het kwartaal in cijfers: stemmingen en documenten tegenover het gemiddelde."
+      }
     },
     "preElection": {
       "title": "Voor de verkiezingen",

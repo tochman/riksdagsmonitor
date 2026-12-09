@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 البيانات من منصة CIA | تحديث يومي",
       "more_dashboards": "📅 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "📅 أنماط النشاط الموسمية (2002-2025) | Riksdagsmonitor"
+      "page_title": "الأنماط الموسمية: عمليات التصويت والوثائق لكل ربع مقارنة بالمتوسط منذ 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "عمليات التصويت لكل ربع",
-      "finding": "{{period}}: كان الربع الأكثر نشاطًا {{quarter}} ({{count}} عملية تصويت)",
-      "explainer": "عمليات التصويت في كل ربع من السنة. عمليات التصويت المحسوبة: {{total}}."
+      "lede": "متى يصوّت البرلمان السويدي خلال العام، ومتى يكتب.",
+      "quarters": {
+        "short": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "long": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "words": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" },
+        "from": { "1": "يناير", "2": "أبريل", "3": "يوليو", "4": "أكتوبر" },
+        "to": { "1": "مارس", "2": "يونيو", "3": "سبتمبر", "4": "ديسمبر" },
+        "note": { "3": "العطلة الصيفية", "4": "فترة المقترحات" },
+        "peak": { "1": "من يناير إلى مارس", "2": "قبل العطلة الصيفية", "3": "من يوليو إلى سبتمبر", "4": "من أكتوبر إلى ديسمبر" },
+        "peakWords": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو، قبل العطلة الصيفية", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" }
+      },
+      "series": {
+        "average": "المتوسط {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} أكثر من المعتاد",
+        "fewer": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} أقل من المعتاد",
+        "same": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} القدر المعتاد",
+        "plain": "تبلغ عمليات التصويت ذروتها {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} أكثر من المعتاد: {{count}} مقابل متوسط {{average}}.",
+          "fewer": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} أقل من المعتاد: {{count}} مقابل متوسط {{average}}.",
+          "same": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} القدر المعتاد: {{count}}.",
+          "plain": "تقع معظم عمليات التصويت في الفترة من {{quarter}}: بمتوسط {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "تأتي الفترة من يناير إلى مارس بمعظم وثائق العام.",
+            "2": "تأتي الفترة من أبريل إلى يونيو بمعظم وثائق العام.",
+            "3": "تأتي الفترة من يوليو إلى سبتمبر بمعظم وثائق العام.",
+            "4": "الخريف وقت الكتابة: تأتي الفترة من أكتوبر إلى ديسمبر بمعظم وثائق العام."
+          },
+          "top": "في عام {{year}}، جاءت الفترة من {{quarter}} بوثائق أكثر من أي ربع آخر."
+        },
+        "pick": "اختر ربعًا لترى أرقامه."
+      },
+      "figure": {
+        "votes": "عمليات التصويت في {{quarter}} {{year}}",
+        "votesNoted": "عمليات التصويت في {{quarter}} {{year}}، {{note}}",
+        "average": "عمليات التصويت في {{quarter}} متوسط منذ {{first}}",
+        "documents": "الوثائق في {{quarter}} {{year}}",
+        "documentsNoted": "الوثائق في {{quarter}} {{year}}، {{note}}",
+        "documentsNone": "الوثائق في أكثر أرباع عام {{year}} نشاطًا"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الربع."
+      },
+      "explainer": {
+        "main": "عمليات التصويت في القاعة لكل ربع. العمود العريض {{year}}، والعمود الضيق المتوسط منذ {{first}}.",
+        "fullYear": "تمتد الأرقام حتى نهاية {{year}}، أحدث عام كامل.",
+        "fullYearPartial": "تمتد الأرقام حتى نهاية {{year}}، أحدث عام كامل (يشمل {{partial}} الفترة {{months}}).",
+        "average": "يشمل كل متوسط السنوات التي لها صف لهذا الربع؛ للفترة {{quarter}} صف في {{count}} من السنوات {{from}}–{{to}}.",
+        "averageAll": "يشمل كل متوسط السنوات {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "عمليات التصويت لكل ربع في {{year}} وفي المتوسط منذ {{first}}",
+        "quarter": "الربع"
+      },
+      "drill": {
+        "title": "الربع بالأرقام",
+        "what": "الربع بالأرقام",
+        "link": "افتح كل الأرباع منذ {{first}}",
+        "more": "{{quarter}} {{year}} مقارنة بالمتوسط منذ {{first}}.",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الربع.",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "withAverage": "{{count}} (المتوسط {{average}})"
+      },
+      "youGet": {
+        "summary": "متى تأتي عمليات التصويت والوثائق خلال العام، وكيف يقارن أحدث عام.",
+        "figures": "عمليات التصويت في أكثر الأرباع نشاطًا وأهدئها، والمتوسط، والوثائق في فترة المقترحات، مع التاريخ والمصدر.",
+        "comparison": "كل ربع من أحدث عام مقارنة بالمتوسط منذ 2002.",
+        "drill": "الربع بالأرقام: عمليات التصويت والوثائق مقارنة بالمتوسط."
+      }
     },
     "preElection": {
       "title": "قبل الانتخابات",

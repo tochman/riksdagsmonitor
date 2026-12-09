@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Datos de la plataforma CIA | Actualizado diariamente",
       "more_dashboards": "📅 Más paneles",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Inteligencia de ciclos electorales (1994-2034)</span></a> <a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"coalitions_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Análisis de coaliciones y patrones de votación</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Detección de anomalías y sistema de alerta temprana</span></a> <a href=\"ministers_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Riesgo e influencia de ministros del gobierno</span></a> <a href=\"risk_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Evaluación de riesgo y detección de anomalías</span></a>",
-      "page_title": "📅 Patrones estacionales de actividad (2002-2025) | Riksdagsmonitor"
+      "page_title": "Patrones estacionales: votaciones y documentos por trimestre frente a la media desde 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Votaciones por trimestre",
-      "finding": "{{period}}: el trimestre más activo fue {{quarter}} ({{count}} votaciones)",
-      "explainer": "Las votaciones de cada trimestre del año. Votaciones contadas: {{total}}."
+      "lede": "En qué momento del año vota el Riksdag, y cuándo escribe.",
+      "quarters": {
+        "short": { "1": "Ene–mar", "2": "Abr–jun", "3": "Jul–sep", "4": "Oct–dic" },
+        "long": { "1": "enero–marzo", "2": "abril–junio", "3": "julio–septiembre", "4": "octubre–diciembre" },
+        "words": { "1": "enero a marzo", "2": "abril a junio", "3": "julio a septiembre", "4": "octubre a diciembre" },
+        "from": { "1": "enero", "2": "abril", "3": "julio", "4": "octubre" },
+        "to": { "1": "marzo", "2": "junio", "3": "septiembre", "4": "diciembre" },
+        "note": { "3": "la pausa de verano", "4": "el periodo de mociones" },
+        "peak": { "1": "de enero a marzo", "2": "antes de la pausa de verano", "3": "de julio a septiembre", "4": "de octubre a diciembre" },
+        "peakWords": { "1": "de enero a marzo", "2": "de abril a junio, antes de la pausa de verano", "3": "de julio a septiembre", "4": "de octubre a diciembre" }
+      },
+      "series": {
+        "average": "Media {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Las votaciones alcanzan su máximo {{when}}; {{year}} tuvo más de lo habitual",
+        "fewer": "Las votaciones alcanzan su máximo {{when}}; {{year}} tuvo menos de lo habitual",
+        "same": "Las votaciones alcanzan su máximo {{when}}; {{year}} tuvo tantas como de costumbre",
+        "plain": "Las votaciones alcanzan su máximo {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "La mayoría de las votaciones se celebran {{quarter}}, y {{year}} tuvo más de lo habitual: {{count}} frente a una media de {{average}}.",
+          "fewer": "La mayoría de las votaciones se celebran {{quarter}}, y {{year}} tuvo menos de lo habitual: {{count}} frente a una media de {{average}}.",
+          "same": "La mayoría de las votaciones se celebran {{quarter}}, y {{year}} tuvo tantas como de costumbre: {{count}}.",
+          "plain": "La mayoría de las votaciones se celebran {{quarter}}: una media de {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "De enero a marzo llega la mayor parte de los documentos del año.",
+            "2": "De abril a junio llega la mayor parte de los documentos del año.",
+            "3": "De julio a septiembre llega la mayor parte de los documentos del año.",
+            "4": "El otoño es para escribir: de octubre a diciembre llega la mayor parte de los documentos del año."
+          },
+          "top": "En {{year}}, {{quarter}} trajo más documentos que cualquier otro trimestre."
+        },
+        "pick": "Elija un trimestre para ver sus cifras."
+      },
+      "figure": {
+        "votes": "Votaciones en {{quarter}} {{year}}",
+        "votesNoted": "Votaciones en {{quarter}} {{year}}, {{note}}",
+        "average": "Votaciones en un {{quarter}} medio desde {{first}}",
+        "documents": "Documentos en {{quarter}} {{year}}",
+        "documentsNoted": "Documentos en {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Documentos en el trimestre más activo de {{year}}"
+      },
+      "na": {
+        "noValue": "Los datos no tienen un valor para este trimestre."
+      },
+      "explainer": {
+        "main": "Votaciones en el pleno por trimestre. Columna ancha {{year}}, columna estrecha la media desde {{first}}.",
+        "fullYear": "Las cifras llegan hasta finales de {{year}}, el último año completo.",
+        "fullYearPartial": "Las cifras llegan hasta finales de {{year}}, el último año completo ({{partial}} abarca {{months}}).",
+        "average": "Cada media corresponde a los años que tienen una fila para el trimestre; {{quarter}} tiene una fila para {{count}} de los años {{from}}–{{to}}.",
+        "averageAll": "Cada media corresponde a los años {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Votaciones por trimestre en {{year}} y de media desde {{first}}",
+        "quarter": "Trimestre"
+      },
+      "drill": {
+        "title": "el trimestre en cifras",
+        "what": "el trimestre en cifras",
+        "link": "Abrir todos los trimestres desde {{first}}",
+        "more": "{{quarter}} {{year}} frente a la media desde {{first}}.",
+        "none": "Los datos no tienen cifras para este trimestre.",
+        "votes": "Votaciones",
+        "documents": "Documentos",
+        "withAverage": "{{count}} (media {{average}})"
+      },
+      "youGet": {
+        "summary": "En qué momento del año llegan las votaciones y los documentos, y cómo se compara el último año.",
+        "figures": "Votaciones en el trimestre más activo y en el más tranquilo, la media y los documentos del periodo de mociones, con fecha y fuente.",
+        "comparison": "Cada trimestre del último año frente a la media desde 2002.",
+        "drill": "El trimestre en cifras: votaciones y documentos frente a la media."
+      }
     },
     "preElection": {
       "title": "Antes de las elecciones",

@@ -726,7 +726,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | Updated Daily",
       "more_dashboards": "📅 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "📅 Seasonal Activity Patterns (2002-2025) | Riksdagsmonitor"
+      "page_title": "Seasonal patterns: votes and documents per quarter against the average since 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -1135,8 +1135,82 @@
     },
     "seasonalPatterns": {
       "title": "Votes per quarter",
-      "finding": "{{period}}: the busiest quarter was {{quarter}} (votes held: {{count}})",
-      "explainer": "The votes held in each quarter of the year. Votes counted: {{total}}."
+      "lede": "When in the year the Riksdag votes, and when it writes.",
+      "quarters": {
+        "short": { "1": "Jan–Mar", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Oct–Dec" },
+        "long": { "1": "January–March", "2": "April–June", "3": "July–September", "4": "October–December" },
+        "words": { "1": "January to March", "2": "April to June", "3": "July to September", "4": "October to December" },
+        "from": { "1": "January", "2": "April", "3": "July", "4": "October" },
+        "to": { "1": "March", "2": "June", "3": "September", "4": "December" },
+        "note": { "3": "the summer break", "4": "the motion period" },
+        "peak": { "1": "in January to March", "2": "before the summer break", "3": "in July to September", "4": "in October to December" },
+        "peakWords": { "1": "January to March", "2": "April to June, before the summer break", "3": "July to September", "4": "October to December" }
+      },
+      "series": {
+        "average": "Average {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Votes peak {{when}}; {{year}} had more than usual",
+        "fewer": "Votes peak {{when}}; {{year}} had fewer than usual",
+        "same": "Votes peak {{when}}; {{year}} had as many as usual",
+        "plain": "Votes peak {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Most votes fall in {{quarter}}, and {{year}} had more than usual: {{count}} against an average of {{average}}.",
+          "fewer": "Most votes fall in {{quarter}}, and {{year}} had fewer than usual: {{count}} against an average of {{average}}.",
+          "same": "Most votes fall in {{quarter}}, and {{year}} had as many as usual: {{count}}.",
+          "plain": "Most votes fall in {{quarter}}: an average of {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "January to March brings most of the year’s documents.",
+            "2": "April to June brings most of the year’s documents.",
+            "3": "July to September brings most of the year’s documents.",
+            "4": "Autumn is for writing: October to December brings most of the year’s documents."
+          },
+          "top": "In {{year}}, {{quarter}} brought more documents than any other quarter."
+        },
+        "pick": "Pick a quarter for its figures."
+      },
+      "figure": {
+        "votes": "Votes in {{quarter}} {{year}}",
+        "votesNoted": "Votes in {{quarter}} {{year}}, {{note}}",
+        "average": "Votes in an average {{quarter}} since {{first}}",
+        "documents": "Documents in {{quarter}} {{year}}",
+        "documentsNoted": "Documents in {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Documents in the busiest quarter of {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this quarter."
+      },
+      "explainer": {
+        "main": "Votes in the chamber per quarter. Wide column {{year}}, narrow column the average since {{first}}.",
+        "fullYear": "The figures run to the end of {{year}}, the newest full year.",
+        "fullYearPartial": "The figures run to the end of {{year}}, the newest full year ({{partial}} holds {{months}}).",
+        "average": "Each average is of the years with a row for that quarter; {{quarter}} has a row for {{count}} of the years {{from}}–{{to}}.",
+        "averageAll": "Each average is of the years {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Votes per quarter in {{year}} and on average since {{first}}",
+        "quarter": "Quarter"
+      },
+      "drill": {
+        "title": "the quarter in figures",
+        "what": "the quarter in figures",
+        "link": "Open every quarter since {{first}}",
+        "more": "{{quarter}} {{year}} against the average since {{first}}.",
+        "none": "The data has no figures for this quarter.",
+        "votes": "Votes",
+        "documents": "Documents",
+        "withAverage": "{{count}} (average {{average}})"
+      },
+      "youGet": {
+        "summary": "When in the year the votes and the documents come, and how the newest year compares.",
+        "figures": "Votes in the busiest and the quietest quarter, the average, and documents in the motion period, with date and source.",
+        "comparison": "Each quarter of the newest year against the average since 2002.",
+        "drill": "The quarter in figures: votes and documents against the average."
+      }
     },
     "preElection": {
       "title": "Pre-election",
