@@ -31,6 +31,7 @@
     { "path": "tests/dashboard-views/seasonal-patterns-page-entry.test.ts" },
     { "path": "tests/public-pages/seasonal-patterns-page.test.ts" },
     { "path": "tests/dashboard-summaries/data-builder.test.ts" },
+    { "path": "tests/dashboard-summaries/build-script.test.ts" },
     { "path": "tests/dashboard-views/existing.test.ts" },
     { "path": "tests/dashboard-csv-integrity.test.js" },
     { "path": "tests/dashboard-cia-data-absolute-paths.test.ts" },
