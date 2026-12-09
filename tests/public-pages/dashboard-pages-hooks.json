@@ -24,13 +24,20 @@
     {
       "file": "dashboards/close-votes.html",
       "slug": "close-votes",
-      "frameworkId": "close-votes-dashboard",
+      "frameworkId": "close-votes-framework",
       "containerId": "close-votes-dashboard",
+      "note": "Re-recorded 2026-12-09 for US-0106 U5 (US4.1, AC4.1.4): the page was rebuilt on its refined board. The framework section is now #close-votes-framework with no lead under the finding, and the container holds the 1 \"More charts\" view: the close votes of each session.",
       "canvasIds": [],
       "csvLinks": [],
-      "i18nKeys": ["dashboardFramework.loading", "dashboardViews.closeVotes.lead", "dashboardViews.closeVotes.title"],
+      "i18nKeys": [
+        "dashboardFramework.loading",
+        "dashboardFramework.moreCharts",
+        "dashboardViews.closeVotes.title",
+        "dashboardViews.closeVotesSessions.lead",
+        "dashboardViews.closeVotesSessions.title"
+      ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "c7188a738d6927293be5108371534119570916290c2920d930f1ef87d5f2be37"
+      "containerHash": "7e2dd5f59f0d068b949f089ee0b18f3cadc9c7fe2f1392f58e0117fce0e90f10"
     },
     {
       "file": "dashboards/government-alignment.html",

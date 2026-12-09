@@ -6,7 +6,8 @@
  * analytics over the full rows: the same shares for votes with the
  * government (AC5.1.2), the same closest votes and counts. On the real data
  * each summary stays under 200 KB. US-0106 U4: attendance reads the yearly
- * party votes export and the member risk summary instead.
+ * party votes export and the member risk summary instead. US-0106 U5: the
+ * closest votes are those of one session, with every session's counts.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -18,15 +19,19 @@ import Papa from 'papaparse';
 import { describe, expect, it } from 'vitest';
 
 import {
-  CLOSE_VOTES_LIMIT,
-  NARROW_MARGIN,
+  CLOSE_MARGIN,
+  CLOSE_VOTES_SHOWN,
+  FULL_RECORDS_VOTES,
   alignmentSummary,
+  analyseCloseVotes,
   attendanceMembersSummary,
   attendanceSummary,
+  closeVotesSessionsSummary,
   closeVotesSummary,
   parseAlignmentSummary,
   parseAttendanceMembersSummary,
   parseAttendanceSummary,
+  parseCloseVotesSessions,
   parseCloseVotesSummary,
   parsePartyVoteRows,
   parseRiskMemberRows,
@@ -95,49 +100,51 @@ describe('alignmentSummary (votes with the government)', () => {
   });
 });
 
-describe('closeVotesSummary (closest votes)', () => {
-  const table = closeVotesSummary(rows);
-  const summary = parseCloseVotesSummary(reparse(table));
+// US-0106 U5: the closest votes of one session, and every session's counts.
+describe('closeVotesSummary and closeVotesSessionsSummary (closest votes)', () => {
+  const analysis = analyseCloseVotes(rows);
+  const summary = parseCloseVotesSummary(reparse(closeVotesSummary(analysis)));
+  const perSession = parseCloseVotesSessions(reparse(closeVotesSessionsSummary(analysis)));
 
-  it('holds only the columns the view needs', () => {
-    expect(table.columns).toEqual([
-      'session', 'rank', 'vote_id', 'ballot_id', 'committee_report', 'title', 'vote_date',
-      'yes', 'no', 'margin', 'session_votes', 'session_narrow',
+  it('hold only the columns the views need', () => {
+    expect(closeVotesSummary(analysis).columns).toEqual([
+      'session', 'rank', 'vote_id', 'ballot_id', 'committee_report', 'title', 'vote_date', 'yes', 'no', 'margin',
     ]);
+    expect(closeVotesSessionsSummary(analysis).columns).toEqual(['session', 'votes', 'close_votes', 'full_records',
+      'left_out', 'left_out_report', 'left_out_yes', 'left_out_no', 'left_out_abstain']);
   });
 
-  it('keeps each session\'s closest votes in order, with the session\'s vote and narrow-vote counts', () => {
-    for (const session of sessions) {
-      const range = sessionRange(session)!;
-      const full = closestVotes(rows, { from: range.start, to: range.end });
-      const mine = summary.filter((row) => row.session === session);
-      expect(mine.map((row) => [row.voteId, row.ballotId, row.committeeReport, row.title, row.voteDate, row.yes, row.no, row.margin]))
-        .toEqual(full.slice(0, CLOSE_VOTES_LIMIT)
-          .map((v) => [v.voteId, v.ballotId, v.committeeReport, v.title, v.voteDate, v.yes, v.no, v.margin]));
-      expect(mine.map((row) => row.rank)).toEqual(mine.map((_row, i) => i + 1));
-      for (const row of mine) {
-        expect(row.sessionVotes).toBe(full.length);
-        expect(row.sessionNarrow).toBe(full.filter((v) => v.margin <= NARROW_MARGIN).length);
-      }
-    }
-  });
-
-  it('keeps no more than the votes the view lists per session', () => {
-    const many: BallotPartyRecord[] = Array.from({ length: CLOSE_VOTES_LIMIT + 5 }, (_v, i) => ({
-      ...rows[0]!,
-      voteId: `X-${i}`,
-      ballotId: `X-${i}`,
-      yesVotes: 150 + i,
-      noVotes: 150,
+  it('keep the chosen session\'s closest votes as closestVotes orders them, at most the votes the chart shows', () => {
+    // No fixture session has full records, so the one with the most votes is chosen.
+    expect(FULL_RECORDS_VOTES).toBe(200);
+    expect(analysis.chosen?.session).toBe('2024/25');
+    const range = sessionRange('2024/25')!;
+    const full = closestVotes(rows, { from: range.start, to: range.end });
+    expect(summary.map((row) => [row.session, row.voteId, row.ballotId, row.committeeReport, row.title, row.voteDate, row.yes, row.no, row.margin]))
+      .toEqual(full.slice(0, CLOSE_VOTES_SHOWN)
+        .map((v) => ['2024/25', v.voteId, v.ballotId, v.committeeReport, v.title, v.voteDate, v.yes, v.no, v.margin]));
+    expect(summary.map((row) => row.rank)).toEqual(summary.map((_row, i) => i + 1));
+    const many: BallotPartyRecord[] = Array.from({ length: CLOSE_VOTES_SHOWN + 5 }, (_v, i) => ({
+      ...rows[0]!, voteId: `X-${i}`, ballotId: `X-${i}`, yesVotes: 150 + i, noVotes: 150, partyTotalVotes: 349,
     }));
-    const kept = parseCloseVotesSummary(reparse(closeVotesSummary(many)));
-    expect(kept).toHaveLength(CLOSE_VOTES_LIMIT);
-    expect(kept[0]?.sessionVotes).toBe(CLOSE_VOTES_LIMIT + 5);
+    expect(parseCloseVotesSummary(reparse(closeVotesSummary(analyseCloseVotes(many))))).toHaveLength(CLOSE_VOTES_SHOWN);
+  });
+
+  it('count every session\'s votes and its close votes, under a margin of 10', () => {
+    expect(CLOSE_MARGIN).toBe(10);
+    expect(perSession.map((s) => s.session)).toEqual(sessions);
+    for (const row of perSession) {
+      const range = sessionRange(row.session)!;
+      const full = closestVotes(rows, { from: range.start, to: range.end });
+      expect(row.votes, row.session).toBe(full.length);
+      expect(row.closeVotes, row.session).toBe(full.filter((v) => v.margin < CLOSE_MARGIN).length);
+      expect(row.fullRecords, row.session).toBe(false);
+    }
   });
 
   it('survives titles with commas, quotes and line breaks', () => {
     const odd = { ...rows[0]!, voteId: 'Q-1', ballotId: 'Q-1', title: 'Skatt, "avdrag"\noch mer' };
-    const [row] = parseCloseVotesSummary(reparse(closeVotesSummary([odd])));
+    const [row] = parseCloseVotesSummary(reparse(closeVotesSummary(analyseCloseVotes([odd]))));
     expect(row?.title).toBe('Skatt, "avdrag"\noch mer');
   });
 });
@@ -218,6 +225,18 @@ describe('parsers', () => {
     expect(parseAlignmentSummary([{ period_kind: 'year', period: '2024', latest: '0', party: 'S',
       with_government: '1', counted: '1', ballots_counted: '1' }])).toEqual([]);
     expect(parseCloseVotesSummary([{ session: '2024/25', rank: '', vote_id: 'A' }])).toEqual([]);
+    expect(parseCloseVotesSessions([{ session: '2013/14', votes: 'x', close_votes: '6', full_records: '1' }])).toEqual([]);
+  });
+
+  it('read the left-out votes of a session, and no left-out vote from a row without them', () => {
+    expect(parseCloseVotesSessions([{ session: '2013/14', votes: '488', close_votes: '6', full_records: '1', left_out: '12',
+      left_out_report: 'FiU18', left_out_yes: '21', left_out_no: '18', left_out_abstain: '268' }])).toEqual([{
+      session: '2013/14', votes: 488, closeVotes: 6, fullRecords: true, leftOut: 12,
+      leftOutClosest: { report: 'FiU18', yes: 21, no: 18, abstain: 268 },
+    }]);
+    expect(parseCloseVotesSessions([{ session: '2002/03', votes: '435', close_votes: '10', full_records: '1' }])).toEqual([{
+      session: '2002/03', votes: 435, closeVotes: 10, fullRecords: true, leftOut: 0, leftOutClosest: null,
+    }]);
   });
 });
 
@@ -231,7 +250,8 @@ describe.runIf(existsSync(REAL_BALLOTS) && existsSync(REAL_ROLES))('on the real 
 
   it.each([
     ['government-alignment', () => alignmentSummary(realRows, realRoles)],
-    ['close-votes', () => closeVotesSummary(realRows)],
+    ['close-votes', () => closeVotesSummary(analyseCloseVotes(realRows))],
+    ['close-votes-sessions', () => closeVotesSessionsSummary(analyseCloseVotes(realRows))],
   ] as const)('%s stays under 200 KB', (_name, make) => {
     const csv = summaryCsv(make());
     expect(csv.split('\n').length).toBeGreaterThan(2);

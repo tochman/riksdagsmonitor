@@ -20,8 +20,13 @@
       "source": "party/distribution_annual_party_votes.csv",
       "rule": "newest-full-year"
     },
+    "close-votes-sessions.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
     "close-votes.csv": {
-      "asOf": "2025-02-26",
+      "asOf": "2014-06-25",
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
     },

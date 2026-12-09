@@ -1482,12 +1482,37 @@
       "explainer": "El porcentaje de votaciones en que cada partido votó igual que los partidos del Gobierno. Votaciones contadas: {{votes}}. Con pocas votaciones, una sola puede cambiar mucho un porcentaje."
     },
     "closeVotes": {
-      "title": "Votaciones más ajustadas",
-      "pageTitle": "Votaciones más ajustadas | Riksdagsmonitor",
-      "lead": "Las votaciones del Riksdag con la menor diferencia entre sí y no.",
-      "finding": "{{period}}: la votación más ajustada fue sobre {{matter}}, con un margen de {{margin}}",
-      "narrow": "Margen de {{margin}} o menos",
-      "explainer": "La diferencia entre sí y no en el pleno en cada votación, la menor primero. Votaciones en el periodo: {{votes}}. Cada asunto enlaza al artículo que trata de él o a la votación en data.riksdagen.se."
+      "title": "Votaciones ajustadas",
+      "pageTitle": "Votaciones ajustadas | Riksdagsmonitor",
+      "lede": "Las votaciones del pleno decididas por los márgenes más pequeños.",
+      "finding": {
+        "one": "En {{session}}, una votación se decidió por un solo voto",
+        "many": "En {{session}}, {{count}} votaciones se decidieron por un solo voto",
+        "closest": "En {{session}}, la votación más ajustada se decidió por {{margin}} votos"
+      },
+      "countWords": { "2": "dos", "3": "tres", "4": "cuatro", "5": "cinco", "6": "seis", "7": "siete", "8": "ocho", "9": "nueve", "10": "diez" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "sí {{yes}}, no {{no}}",
+      "note": "Las votaciones más ajustadas del periodo de sesiones {{session}}, el más reciente con datos completos de cada votación, el menor margen primero. Cada barra es el margen; sí frente a no figura al lado. Con márgenes iguales, la más reciente va primero.",
+      "leftOut": "Se omiten las votaciones en las que menos de la mitad de los diputados votó sí o no ({{count}} en esta sesión); la más ajustada, {{report}} ({{yes}}–{{no}}), tuvo {{abstain}} abstenciones.",
+      "dataNote": "La fecha de los datos es la última votación del periodo de sesiones {{session}}. Los periodos posteriores tienen demasiado pocas votaciones registradas para ordenarlas.",
+      "table": {
+        "caption": "Las votaciones más ajustadas del periodo de sesiones {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "¿Cuántas votaciones fueron ajustadas en cada periodo de sesiones?",
+      "lead": "Votaciones ganadas por menos de 10 votos, periodo por periodo desde 2002/03.",
+      "series": "Votaciones ajustadas",
+      "explainer": "El número de votaciones ganadas por menos de {{margin}} votos en cada periodo de sesiones de {{first}} a {{last}}, los periodos con datos completos de cada votación ({{min}} votaciones registradas o más). Una votación en la que menos de la mitad de los escaños votó sí o no no se cuenta como ajustada.",
+      "table": {
+        "caption": "Votaciones y votaciones ajustadas por periodo de sesiones, de {{first}} a {{last}}",
+        "session": "Periodo de sesiones",
+        "votes": "Votaciones",
+        "close": "Votaciones ajustadas",
+        "share": "Proporción ajustadas"
+      }
     },
     "attendance": {
       "title": "Asistencia",

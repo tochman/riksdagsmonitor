@@ -9,7 +9,8 @@
  *    the page edges, and no banner image;
  *  - the hub table ruled at 1600 px and stacked with labels at 360 px, the
  *    lock marking subscriber rows, and nothing scrolling sideways;
- *  - the free dashboard draws its charts with no status request;
+ *  - the free dashboard draws its charts with no status request, and so
+ *    does Close votes, with its seven bars and no axe issue (US-0106 U5);
  *  - signed out, parties shows "For subscribers" with Subscribe, Sign in and
  *    the free links; subscribed, it draws its charts and its CSV download
  *    answers;
@@ -38,6 +39,9 @@ const PAGES = {
   politician: '/politician-dashboard.html',
 };
 
+// US-0106 U5: the free Close votes board, checked on its own (not one of the four page kinds).
+const CLOSE_VOTES = '/dashboards/close-votes.html';
+
 const ACTIVE = { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2027-01-05T12:00:00.000Z', cancelAtPeriodEnd: false, message: null };
 const SIGNED_OUT = { available: true, signedIn: false, active: false };
 
@@ -56,6 +60,8 @@ function emulateScheme(value) {
 const CIA_FILES = [
   'summaries/attendance.csv',
   'summaries/attendance-members.csv',
+  'summaries/close-votes.csv',
+  'summaries/close-votes-sessions.csv',
   'view_riksdagen_party_summary_sample.csv',
   'party/distribution_party_performance.csv',
   'party/distribution_party_effectiveness_trends.csv',
@@ -241,6 +247,25 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           cy.get('[data-testid="attendance-member-input"]').should('be.visible');
           cy.get('@status.all').should('have.length', 0);
           cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+        });
+
+        it('draws Close votes free: 7 bars with the margin and yes and no beside them, no period picker, the sessions chart, no sideways scroll and no axe issue (US-0106 U5)', () => {
+          stubAccount(false);
+          visit(CLOSE_VOTES, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 7)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-value').text(), 'margin beside the bar').to.match(/^\d+$/);
+              expect($row.find('.rm-value-bar-detail').text(), 'yes and no beside the margin').to.match(/^yes \d+, no \d+$/);
+            });
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="close-votes-sessions"] [data-testid="dashboard-value-bars"] .rm-value-bar-row')
+            .should('have.length', 12);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
         });
 
         it('signed out, shows "For subscribers" on parties; subscribed, draws its charts and its CSV download answers (ADR-002)', () => {

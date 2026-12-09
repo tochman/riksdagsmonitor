@@ -1482,12 +1482,37 @@
       "explainer": "Osuus äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet. Lasketut äänestykset: {{votes}}. Kun äänestyksiä on vähän, yksi äänestys voi muuttaa osuutta paljon."
     },
     "closeVotes": {
-      "title": "Tiukimmat äänestykset",
-      "pageTitle": "Tiukimmat äänestykset | Riksdagsmonitor",
-      "lead": "Riksdagin äänestykset, joissa jaa- ja ei-äänten ero oli pienin.",
-      "finding": "{{period}}: tiukin äänestys koski asiaa {{matter}}, ero {{margin}}",
-      "narrow": "Ero enintään {{margin}}",
-      "explainer": "Jaa- ja ei-äänten ero täysistunnossa kussakin äänestyksessä, pienin ensin. Äänestykset jaksolla: {{votes}}. Jokainen asia linkittää sitä käsittelevään artikkeliin tai äänestykseen sivustolla data.riksdagen.se."
+      "title": "Tiukat äänestykset",
+      "pageTitle": "Tiukat äänestykset | Riksdagsmonitor",
+      "lede": "Täysistunnon äänestykset, jotka ratkesivat pienimmällä erolla.",
+      "finding": {
+        "one": "Valtiopäivillä {{session}} yksi äänestys ratkesi yhdellä äänellä",
+        "many": "Valtiopäivillä {{session}} {{count}} äänestystä ratkesi yhdellä äänellä",
+        "closest": "Valtiopäivillä {{session}} tiukin äänestys ratkesi {{margin}} äänellä"
+      },
+      "countWords": { "2": "kaksi", "3": "kolme", "4": "neljä", "5": "viisi", "6": "kuusi", "7": "seitsemän", "8": "kahdeksan", "9": "yhdeksän", "10": "kymmenen" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "jaa {{yes}}, ei {{no}}",
+      "note": "Valtiopäivien {{session}} tiukimmat äänestykset; ne ovat uusimmat valtiopäivät, joilta on täydet tiedot jokaisesta äänestyksestä. Pienin ero ensin. Kukin palkki on ero; jaa- ja ei-äänet ovat sen vieressä. Yhtä suurista eroista uusin näytetään ensin.",
+      "leftOut": "Äänestykset, joissa alle puolet jäsenistä äänesti jaa tai ei, on jätetty pois ({{count}} tällä istuntokaudella); niistä tiukin, {{report}} ({{yes}}–{{no}}), jossa {{abstain}} jäsentä pidättäytyi.",
+      "dataNote": "Tietojen päivämäärä on valtiopäivien {{session}} viimeinen äänestys. Myöhemmiltä valtiopäiviltä on liian vähän kirjattuja äänestyksiä järjestykseen asettamiseen.",
+      "table": {
+        "caption": "Valtiopäivien {{session}} tiukimmat äänestykset"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Kuinka moni äänestys oli tiukka kullakin valtiopäivillä?",
+      "lead": "Alle 10 äänen erolla ratkenneet äänestykset valtiopäivittäin vuodesta 2002/03.",
+      "series": "Tiukat äänestykset",
+      "explainer": "Alle {{margin}} äänen erolla ratkenneiden äänestysten määrä kullakin valtiopäivillä {{first}}–{{last}}; näiltä valtiopäiviltä on täydet tiedot jokaisesta äänestyksestä ({{min}} kirjattua äänestystä tai enemmän). Äänestystä, jossa alle puolet paikoista äänesti jaa tai ei, ei lasketa tiukaksi.",
+      "table": {
+        "caption": "Äänestykset ja tiukat äänestykset valtiopäivittäin, {{first}}–{{last}}",
+        "session": "Valtiopäivät",
+        "votes": "Äänestykset",
+        "close": "Tiukat äänestykset",
+        "share": "Tiukkojen osuus"
+      }
     },
     "attendance": {
       "title": "Läsnäolo",

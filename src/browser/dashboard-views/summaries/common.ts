@@ -19,6 +19,7 @@ import { cellNumber } from '../shared.js';
 export const SUMMARY_FILES = {
   governmentAlignment: 'summaries/government-alignment.csv',
   closeVotes: 'summaries/close-votes.csv',
+  closeVotesSessions: 'summaries/close-votes-sessions.csv',
   attendance: 'summaries/attendance.csv',
   attendanceMembers: 'summaries/attendance-members.csv',
   committeeWorkload: 'summaries/committee-workload.csv',
@@ -31,6 +32,7 @@ export const SUMMARY_FILES = {
 export const SUMMARY_SOURCES = {
   governmentAlignment: { path: `/cia-data/${SUMMARY_FILES.governmentAlignment}` },
   closeVotes: { path: `/cia-data/${SUMMARY_FILES.closeVotes}` },
+  closeVotesSessions: { path: `/cia-data/${SUMMARY_FILES.closeVotesSessions}` },
   attendance: { path: `/cia-data/${SUMMARY_FILES.attendance}` },
   attendanceMembers: { path: `/cia-data/${SUMMARY_FILES.attendanceMembers}` },
   committeeWorkload: { path: `/cia-data/${SUMMARY_FILES.committeeWorkload}` },

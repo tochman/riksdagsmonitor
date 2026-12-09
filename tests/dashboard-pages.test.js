@@ -323,7 +323,9 @@ describe('dashboard/index.html hub — specialised dashboards section', () => {
 // AC8.9.1). The hub and the site lists link every one of them.
 const NEW_VIEWS = [
   { slug: 'government-alignment', id: 'government-alignment-dashboard' },
-  { slug: 'close-votes', id: 'close-votes-dashboard' },
+  // US-0106 U5: Close votes was rebuilt on its board the same way; its framework
+  // section is #close-votes-framework and #close-votes-dashboard holds the "More charts".
+  { slug: 'close-votes', id: 'close-votes-dashboard', frameworkId: 'close-votes-framework' },
   // US-0106 U4: Attendance was rebuilt on its board; its framework section is
   // #attendance-framework and #attendance-dashboard holds the "More charts".
   { slug: 'attendance', id: 'attendance-dashboard', frameworkId: 'attendance-framework' },
@@ -498,15 +500,16 @@ describe('U5 static finding headings (Step 17b)', () => {
   const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
   // US-0106 U4: the Attendance board gives its description under the page's
   // name (dashboardViews.attendance.lede) and the finding straight after it,
-  // so its section has no lead.
-  const WITH_LEAD = NEW_VIEWS.filter(({ slug }) => slug !== 'attendance');
+  // so its section has no lead. US-0106 U5: Close votes likewise.
+  const ON_BOARD = ['attendance', 'close-votes'];
+  const WITH_LEAD = NEW_VIEWS.filter(({ slug }) => !ON_BOARD.includes(slug));
 
-  it('every locale has a non-empty description under the name for attendance (US-0106 U4)', () => {
+  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5)', (slug) => {
     for (const lang of LOCALES) {
       const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
-      const lede = locale.dashboardViews?.attendance?.lede;
-      expect(typeof lede === 'string' && lede.trim().length > 0, `${lang}: dashboardViews.attendance.lede`).toBe(true);
-      expect(locale.dashboardViews?.attendance?.lead, `${lang}: no lead left`).toBeUndefined();
+      const lede = locale.dashboardViews?.[camel(slug)]?.lede;
+      expect(typeof lede === 'string' && lede.trim().length > 0, `${lang}: dashboardViews.${camel(slug)}.lede`).toBe(true);
+      expect(locale.dashboardViews?.[camel(slug)]?.lead, `${lang}: no lead left`).toBeUndefined();
     }
   });
 

@@ -1482,12 +1482,37 @@
       "explainer": "The share of votes where each party voted the same way as the government parties. Votes counted: {{votes}}. With few votes, a single vote can move a share a lot."
     },
     "closeVotes": {
-      "title": "Closest votes",
-      "pageTitle": "Closest votes | Riksdagsmonitor",
-      "lead": "The Riksdag votes with the smallest gap between yes and no.",
-      "finding": "{{period}}: the closest vote was on {{matter}}, with a margin of {{margin}}",
-      "narrow": "Margin of {{margin}} or less",
-      "explainer": "The gap between yes and no in the chamber for each vote, smallest first. Votes in the period: {{votes}}. Each matter links to the article about it, or to the vote on data.riksdagen.se."
+      "title": "Close votes",
+      "pageTitle": "Close votes | Riksdagsmonitor",
+      "lede": "The votes in the chamber decided by the smallest margins.",
+      "finding": {
+        "one": "In {{session}}, one vote was decided by a single vote",
+        "many": "In {{session}}, {{count}} votes were decided by a single vote",
+        "closest": "In {{session}}, the closest vote was decided by {{margin}} votes"
+      },
+      "countWords": { "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "yes {{yes}}, no {{no}}",
+      "note": "The closest votes of session {{session}}, the newest session with full vote-by-vote records, smallest margin first. Each bar is the margin; yes against no beside it. Equal margins are listed newest first.",
+      "leftOut": "Votes where fewer than half the members voted yes or no are left out ({{count}} this session); the closest, {{report}} ({{yes}}–{{no}}), had {{abstain}} members abstaining.",
+      "dataNote": "The data date is the last vote of session {{session}}. Later sessions hold too few recorded votes to rank.",
+      "table": {
+        "caption": "The closest votes of session {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "How many votes were close in each session?",
+      "lead": "Votes won by fewer than 10 votes, session by session since 2002/03.",
+      "series": "Close votes",
+      "explainer": "The number of votes won by fewer than {{margin}} votes in each session from {{first}} to {{last}}, the sessions with full vote-by-vote records ({{min}} recorded votes or more). A vote where fewer than half the seats voted yes or no is not counted as close.",
+      "table": {
+        "caption": "Votes and close votes per session, {{first}} to {{last}}",
+        "session": "Session",
+        "votes": "Votes",
+        "close": "Close votes",
+        "share": "Share close"
+      }
     },
     "attendance": {
       "title": "Attendance",

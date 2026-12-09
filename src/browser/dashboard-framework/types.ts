@@ -130,6 +130,13 @@ export interface ChartSpec {
    * U4, FR1.7). A chart that does not set it draws as before.
    */
   readonly valuesBesideBars?: boolean;
+  /**
+   * A short text beside each value bar's value, one per label ("yes 141,
+   * no 140" on Close votes; US-0106 U5, FR1.7). Part of the row's text, so it
+   * is read out with the value; a missing or empty one is left out. Only
+   * value bars draw it.
+   */
+  readonly details?: readonly string[];
   /** Heading of the label column in the table (for example "Party"). */
   readonly labelHeading: string;
 }

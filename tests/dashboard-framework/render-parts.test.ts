@@ -190,6 +190,50 @@ describe('values beside the bars on a free bar chart (US-0106 U4, FR1.7)', () =>
   });
 });
 
+/** A free bar chart with the values beside the bars and, when given, a detail per bar (US-0106 U5). */
+function detailBars(details?: readonly string[]): ReturnType<typeof partsView> {
+  const view = freeBars(true);
+  return {
+    ...view,
+    build: (data, period, context) => {
+      const result = view.build(data, period, context);
+      if (result.empty || details === undefined) return result;
+      return { ...result, chart: { ...result.chart, details } };
+    },
+  };
+}
+
+describe('a detail beside each value on a free bar chart (US-0106 U5, FR1.7)', () => {
+  it('shows each bar\'s detail beside its value', async () => {
+    await renderDashboard(detailBars(['yes 141, no 140', 'yes 153, no 154']), container, partsOptions());
+    const rows = [...container.querySelectorAll('[data-rm-part="chart"] .rm-value-bar-row')];
+    expect(rows.map((row) => row.querySelector('.rm-value-bar-values .rm-value-bar-value')?.textContent)).toEqual(['120', '90']);
+    expect(rows.map((row) => row.querySelector('.rm-value-bar-values .rm-value-bar-detail')?.textContent))
+      .toEqual(['yes 141, no 140', 'yes 153, no 154']);
+    const values = rows[0]!.querySelector('.rm-value-bar-values')!;
+    expect([...values.children].map((child) => child.className)).toEqual(['rm-value-bar-value', 'rm-value-bar-detail']);
+  });
+
+  it('draws a chart without details as before, and leaves out a missing or empty detail', async () => {
+    await renderDashboard(detailBars(), container, partsOptions());
+    expect(container.querySelector('.rm-value-bar-detail')).toBeNull();
+    const before = [...container.querySelectorAll('.rm-value-bar-row')].map((row) => row.innerHTML);
+    document.body.replaceChildren();
+    container = document.createElement('section');
+    document.body.append(container);
+    // An empty detail for the first bar and none for the second.
+    await renderDashboard(detailBars(['']), container, partsOptions());
+    expect([...container.querySelectorAll('.rm-value-bar-row')].map((row) => row.innerHTML)).toEqual(before);
+  });
+
+  it('makes the detail part of the row\'s text, so it is read out with the value', async () => {
+    await renderDashboard(detailBars(['yes 141, no 140', 'yes 153, no 154']), container, partsOptions());
+    const rows = [...container.querySelectorAll('ul[data-testid="dashboard-value-bars"] .rm-value-bar-row')];
+    expect(rows.map((row) => row.textContent)).toEqual(['Party A120yes 141, no 140', 'Party B90yes 153, no 154']);
+    expect(container.querySelector('.rm-value-bar-detail')?.closest('[aria-hidden="true"]')).toBeNull();
+  });
+});
+
 describe('a free view', () => {
   it('renders no summary, key figures, comparison or drill-down, and keeps the chart with its date', async () => {
     vi.stubGlobal('Chart', class { destroy(): void { /* stub */ } });

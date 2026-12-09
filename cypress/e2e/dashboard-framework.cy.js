@@ -5,7 +5,8 @@
  * Per new view (US5.1–US5.4, US4.1–US4.4, US1.7): the section order (finding,
  * period, figures, chart with "What this shows", table, download), a period
  * change that redraws the heading and table, the attendance member lookup
- * and year-by-year chart (US-0106 U4), the close-vote link, the CSV download
+ * and year-by-year chart (US-0106 U4), the close votes' seven bars, links
+ * and session-by-session chart (US-0106 U5), the CSV download
  * answering 200, the load-failure state with the CSV answering 500 (local and
  * GitHub fallback), the missing-data state with a header-only CSV, no page
  * scroll at 360 px, and no axe WCAG 2.1 AA violations.
@@ -27,7 +28,8 @@ const FULL_DECISIONS = '/cia-data/view_riksdagen_committee_decisions.csv';
 const FULL_PARTY_VOTES = '/cia-data/party/distribution_annual_party_votes.csv';
 const NEW_VIEWS = [
   { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS },
-  { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS },
+  // US-0106 U5: Close votes is a free bar chart too, with yes and no beside each margin.
+  { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS, valueBars: true },
   { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_PARTY_VOTES, valueBars: true },
   { path: '/dashboards/committee-workload.html', csv: 'summaries/committee-workload', full: FULL_DECISIONS },
 ];
@@ -213,12 +215,45 @@ describeBuilt('Dashboard framework — the four new views', () => {
     cy.get(`${section} [data-rm-part="table"] tbody tr`).last().find('th, td').first().should('have.text', '2025');
   });
 
-  it('close votes: every vote links to its article or to data.riksdagen.se', () => {
+  it('close votes: seven bars with the margin and yes and no beside each, and no period picker (US-0106 U5, AC4.1.1)', () => {
     cy.visit('/dashboards/close-votes.html');
     waitForDashboard();
-    cy.get('[data-rm-part="table"] tbody tr th a').should('have.length.at.least', 1).each(($a) => {
+    cy.get('[data-rm-dashboard] [data-rm-part="heading"]').should('have.text', 'In 2013/14, two votes were decided by a single vote');
+    cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 7)
+      .each(($row) => {
+        expect($row.find('.rm-value-bar-label').text(), 'title (report), date').to.match(/ \([A-Za-zÅÄÖåäö]+\d+\), \w{3} \d{1,2}, 20\d\d$/);
+        expect($row.find('.rm-value-bar-value').text(), 'margin beside the bar').to.match(/^\d+$/);
+        expect($row.find('.rm-value-bar-detail').text(), 'yes and no beside the margin').to.match(/^yes \d+, no \d+$/);
+      });
+    cy.get('[data-rm-dashboard] .rm-value-bar-value').then(($values) => {
+      expect([...$values].map((v) => v.textContent)).to.deep.equal(['1', '1', '3', '3', '3', '4', '14']);
+    });
+    cy.get('[data-rm-dashboard] select').should('not.exist');
+    cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+    cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of June 25, 2014.');
+  });
+
+  it('close votes: every table row links to its vote or its article', () => {
+    cy.visit('/dashboards/close-votes.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard] [data-rm-part="table"] tbody tr').should('have.length', 7).each(($tr) => {
+      const $a = $tr.find('th a, td a').first();
+      expect($a.length, 'a link in the row').to.equal(1);
       expect($a.attr('href')).to.match(/^(\/news\/|https:\/\/data\.riksdagen\.se\/)/);
     });
+  });
+
+  it('close votes: draws the close votes of each full-records session, 2002/03 to 2013/14, in the "More charts" section (US-0106 U5)', () => {
+    const section = '[data-rm-dashboard-view="close-votes-sessions"]';
+    cy.visit('/dashboards/close-votes.html');
+    cy.get(section, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+    cy.get(section, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    cy.get(`${section} [data-rm-part="heading"]`).should('have.text', 'How many votes were close in each session?');
+    cy.get(`${section} [data-testid="dashboard-value-bars"] .rm-value-bar-row`).should('have.length', 12);
+    cy.get(`${section} .rm-value-bar-label`).first().should('have.text', '2002/03');
+    cy.get(`${section} .rm-value-bar-label`).last().should('have.text', '2013/14');
+    cy.get(`${section} [data-rm-part="table"] thead th`).should('have.length', 4);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).should('have.length', 12);
   });
 });
 

@@ -68,6 +68,7 @@ const outputName = (file: string): string => file.replace(/^summaries\//, '');
 export const SUMMARY_OUTPUTS = {
   governmentAlignment: outputName(SUMMARY_FILES.governmentAlignment),
   closeVotes: outputName(SUMMARY_FILES.closeVotes),
+  closeVotesSessions: outputName(SUMMARY_FILES.closeVotesSessions),
   attendance: outputName(SUMMARY_FILES.attendance),
   attendanceMembers: outputName(SUMMARY_FILES.attendanceMembers),
   committeeWorkload: outputName(SUMMARY_FILES.committeeWorkload),

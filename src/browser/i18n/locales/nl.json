@@ -1482,12 +1482,37 @@
       "explainer": "Het aandeel stemmingen waarin elke partij hetzelfde stemde als de regeringspartijen. Getelde stemmingen: {{votes}}. Bij weinig stemmingen kan één stemming een aandeel sterk veranderen."
     },
     "closeVotes": {
-      "title": "Spannendste stemmingen",
-      "pageTitle": "Spannendste stemmingen | Riksdagsmonitor",
-      "lead": "De stemmingen in de Riksdag met het kleinste verschil tussen voor en tegen.",
-      "finding": "{{period}}: de spannendste stemming ging over {{matter}}, met een verschil van {{margin}}",
-      "narrow": "Verschil van {{margin}} of minder",
-      "explainer": "Het verschil tussen voor en tegen in de vergadering bij elke stemming, kleinste eerst. Stemmingen in de periode: {{votes}}. Elk onderwerp linkt naar het artikel erover of naar de stemming op data.riksdagen.se."
+      "title": "Spannende stemmingen",
+      "pageTitle": "Spannende stemmingen | Riksdagsmonitor",
+      "lede": "De stemmingen in de kamer die met het kleinste verschil werden beslist.",
+      "finding": {
+        "one": "In {{session}} werd één stemming met één stem beslist",
+        "many": "In {{session}} werden {{count}} stemmingen met één stem beslist",
+        "closest": "In {{session}} werd de spannendste stemming met {{margin}} stemmen beslist"
+      },
+      "countWords": { "2": "twee", "3": "drie", "4": "vier", "5": "vijf", "6": "zes", "7": "zeven", "8": "acht", "9": "negen", "10": "tien" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "voor {{yes}}, tegen {{no}}",
+      "note": "De spannendste stemmingen van zitting {{session}}, de nieuwste zitting met volledige gegevens over elke stemming, kleinste verschil eerst. Elke balk is het verschil; voor tegen tegen staat ernaast. Bij gelijk verschil staat de nieuwste eerst.",
+      "leftOut": "Stemmingen waarbij minder dan de helft van de leden voor of tegen stemde, zijn weggelaten ({{count}} deze zitting); de nipste, {{report}} ({{yes}}–{{no}}), had {{abstain}} onthoudingen.",
+      "dataNote": "De datum van de gegevens is de laatste stemming van zitting {{session}}. Latere zittingen hebben te weinig vastgelegde stemmingen om te rangschikken.",
+      "table": {
+        "caption": "De spannendste stemmingen van zitting {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hoeveel stemmingen waren spannend in elke zitting?",
+      "lead": "Stemmingen gewonnen met minder dan 10 stemmen, zitting voor zitting sinds 2002/03.",
+      "series": "Spannende stemmingen",
+      "explainer": "Het aantal stemmingen gewonnen met minder dan {{margin}} stemmen in elke zitting van {{first}} tot {{last}}, de zittingen met volledige gegevens over elke stemming ({{min}} vastgelegde stemmingen of meer). Een stemming waarbij minder dan de helft van de zetels voor of tegen stemde, telt niet als spannend.",
+      "table": {
+        "caption": "Stemmingen en spannende stemmingen per zitting, {{first}} tot {{last}}",
+        "session": "Zitting",
+        "votes": "Stemmingen",
+        "close": "Spannende stemmingen",
+        "share": "Aandeel spannend"
+      }
     },
     "attendance": {
       "title": "Aanwezigheid",

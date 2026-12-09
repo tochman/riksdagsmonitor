@@ -76,7 +76,8 @@ describe('build-dashboard-summaries', () => {
   it('writes one summary per view, each with a header and rows, and reports their sizes', () => {
     expect(main({ ciaDir, outDir, log })).toBe(0);
     expect(Object.values(SUMMARY_OUTPUTS).sort()).toEqual([
-      'attendance-members.csv', 'attendance.csv', 'close-votes.csv', 'committee-workload.csv', 'government-alignment.csv',
+      'attendance-members.csv', 'attendance.csv', 'close-votes-sessions.csv', 'close-votes.csv', 'committee-workload.csv',
+      'government-alignment.csv',
     ]);
     for (const file of Object.values(SUMMARY_OUTPUTS)) {
       const csv = readFileSync(join(outDir, file), 'utf8');

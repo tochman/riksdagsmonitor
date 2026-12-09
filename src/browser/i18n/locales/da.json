@@ -1482,12 +1482,37 @@
       "explainer": "Andelen af afstemninger, hvor hvert parti stemte som regeringspartierne. Talte afstemninger: {{votes}}. Med få afstemninger kan en enkelt afstemning flytte en andel meget."
     },
     "closeVotes": {
-      "title": "De tætteste afstemninger",
-      "pageTitle": "De tætteste afstemninger | Riksdagsmonitor",
-      "lead": "Riksdagens afstemninger med den mindste forskel mellem ja og nej.",
-      "finding": "{{period}}: den tætteste afstemning gjaldt {{matter}}, med en margin på {{margin}}",
-      "narrow": "Margin på {{margin}} eller mindre",
-      "explainer": "Forskellen mellem ja og nej i salen for hver afstemning, mindste først. Afstemninger i perioden: {{votes}}. Hver sag linker til artiklen om den eller til afstemningen på data.riksdagen.se."
+      "title": "Tætte afstemninger",
+      "pageTitle": "Tætte afstemninger | Riksdagsmonitor",
+      "lede": "Afstemningerne i salen, der blev afgjort med de mindste marginer.",
+      "finding": {
+        "one": "I {{session}} blev én afstemning afgjort med en enkelt stemme",
+        "many": "I {{session}} blev {{count}} afstemninger afgjort med en enkelt stemme",
+        "closest": "I {{session}} blev den tætteste afstemning afgjort med {{margin}} stemmer"
+      },
+      "countWords": { "2": "to", "3": "tre", "4": "fire", "5": "fem", "6": "seks", "7": "syv", "8": "otte", "9": "ni", "10": "ti" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "ja {{yes}}, nej {{no}}",
+      "note": "De tætteste afstemninger i samlingen {{session}}, den nyeste samling med fuldstændige oplysninger om hver afstemning, mindste margin først. Hver søjle er marginen; ja mod nej står ved siden af. Lige marginer vises med den nyeste først.",
+      "leftOut": "Afstemninger, hvor færre end halvdelen af medlemmerne stemte ja eller nej, er udeladt ({{count}} i denne samling); den tætteste, {{report}} ({{yes}}–{{no}}), havde {{abstain}} medlemmer, der undlod at stemme.",
+      "dataNote": "Datoen for dataene er den sidste afstemning i samlingen {{session}}. Senere samlinger har for få registrerede afstemninger til at blive rangordnet.",
+      "table": {
+        "caption": "De tætteste afstemninger i samlingen {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hvor mange afstemninger var tætte i hver samling?",
+      "lead": "Afstemninger vundet med færre end 10 stemmer, samling for samling siden 2002/03.",
+      "series": "Tætte afstemninger",
+      "explainer": "Antallet af afstemninger vundet med færre end {{margin}} stemmer i hver samling fra {{first}} til {{last}}, de samlinger der har fuldstændige oplysninger om hver afstemning ({{min}} registrerede afstemninger eller flere). En afstemning, hvor færre end halvdelen af pladserne stemte ja eller nej, tælles ikke som tæt.",
+      "table": {
+        "caption": "Afstemninger og tætte afstemninger pr. samling, {{first}} til {{last}}",
+        "session": "Samling",
+        "votes": "Afstemninger",
+        "close": "Tætte afstemninger",
+        "share": "Andel tætte"
+      }
     },
     "attendance": {
       "title": "Fremmøde",

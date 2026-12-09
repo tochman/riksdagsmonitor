@@ -1482,12 +1482,37 @@
       "explainer": "Der Anteil der Abstimmungen, in denen jede Partei wie die Regierungsparteien stimmte. Gezählte Abstimmungen: {{votes}}. Bei wenigen Abstimmungen kann eine einzige den Anteil stark verändern."
     },
     "closeVotes": {
-      "title": "Knappste Abstimmungen",
-      "pageTitle": "Knappste Abstimmungen | Riksdagsmonitor",
-      "lead": "Die Abstimmungen im Riksdag mit dem kleinsten Abstand zwischen Ja und Nein.",
-      "finding": "{{period}}: Die knappste Abstimmung betraf {{matter}}, mit einem Abstand von {{margin}}",
-      "narrow": "Abstand von {{margin}} oder weniger",
-      "explainer": "Der Abstand zwischen Ja und Nein im Plenum für jede Abstimmung, der kleinste zuerst. Abstimmungen im Zeitraum: {{votes}}. Jede Angelegenheit verlinkt auf den Artikel dazu oder auf die Abstimmung bei data.riksdagen.se."
+      "title": "Knappe Abstimmungen",
+      "pageTitle": "Knappe Abstimmungen | Riksdagsmonitor",
+      "lede": "Die Abstimmungen im Plenum, die mit dem kleinsten Abstand entschieden wurden.",
+      "finding": {
+        "one": "In der Sitzungsperiode {{session}} wurde eine Abstimmung mit einer einzigen Stimme entschieden",
+        "many": "In der Sitzungsperiode {{session}} wurden {{count}} Abstimmungen mit einer einzigen Stimme entschieden",
+        "closest": "In der Sitzungsperiode {{session}} wurde die knappste Abstimmung mit {{margin}} Stimmen entschieden"
+      },
+      "countWords": { "2": "zwei", "3": "drei", "4": "vier", "5": "fünf", "6": "sechs", "7": "sieben", "8": "acht", "9": "neun", "10": "zehn" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "Ja {{yes}}, Nein {{no}}",
+      "note": "Die knappsten Abstimmungen der Sitzungsperiode {{session}}, der neuesten Sitzungsperiode mit vollständigen Angaben zu jeder Abstimmung, kleinster Abstand zuerst. Jeder Balken ist der Abstand; Ja gegen Nein steht daneben. Gleiche Abstände werden mit der neuesten zuerst aufgeführt.",
+      "leftOut": "Abstimmungen, bei denen weniger als die Hälfte der Abgeordneten mit Ja oder Nein stimmte, sind ausgelassen ({{count}} in dieser Sitzungsperiode); die knappste, {{report}} ({{yes}}–{{no}}), hatte {{abstain}} Enthaltungen.",
+      "dataNote": "Das Datum der Daten ist die letzte Abstimmung der Sitzungsperiode {{session}}. Spätere Sitzungsperioden enthalten zu wenige erfasste Abstimmungen für eine Rangfolge.",
+      "table": {
+        "caption": "Die knappsten Abstimmungen der Sitzungsperiode {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Wie viele Abstimmungen waren in jeder Sitzungsperiode knapp?",
+      "lead": "Abstimmungen, die mit weniger als 10 Stimmen gewonnen wurden, Sitzungsperiode für Sitzungsperiode seit 2002/03.",
+      "series": "Knappe Abstimmungen",
+      "explainer": "Die Zahl der Abstimmungen, die mit weniger als {{margin}} Stimmen gewonnen wurden, in jeder Sitzungsperiode von {{first}} bis {{last}}, den Sitzungsperioden mit vollständigen Angaben zu jeder Abstimmung ({{min}} erfasste Abstimmungen oder mehr). Eine Abstimmung, bei der weniger als die Hälfte der Sitze mit Ja oder Nein stimmte, zählt nicht als knapp.",
+      "table": {
+        "caption": "Abstimmungen und knappe Abstimmungen je Sitzungsperiode, {{first}} bis {{last}}",
+        "session": "Sitzungsperiode",
+        "votes": "Abstimmungen",
+        "close": "Knappe Abstimmungen",
+        "share": "Anteil knapp"
+      }
     },
     "attendance": {
       "title": "Anwesenheit",

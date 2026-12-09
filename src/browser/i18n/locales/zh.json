@@ -1482,12 +1482,37 @@
       "explainer": "各政党与执政党投票一致的表决比例。计入的表决：{{votes}}。表决较少时，一次表决就可能使比例大幅变化。"
     },
     "closeVotes": {
-      "title": "最接近的表决",
-      "pageTitle": "最接近的表决 | Riksdagsmonitor",
-      "lead": "议会中赞成与反对差距最小的表决。",
-      "finding": "{{period}}：最接近的表决是关于 {{matter}}，差距为 {{margin}}",
-      "narrow": "差距不超过 {{margin}}",
-      "explainer": "每次表决中议会全体会议赞成与反对的差距，从小到大排列。期间内的表决：{{votes}}。每个事项都链接到相关文章，或 data.riksdagen.se 上的表决。"
+      "title": "接近的表决",
+      "pageTitle": "接近的表决 | Riksdagsmonitor",
+      "lede": "全体会议上以最小差距决定的表决。",
+      "finding": {
+        "one": "在 {{session}} 会期，有 1 次表决仅以一票之差决定",
+        "many": "在 {{session}} 会期，有 {{count}} 次表决仅以一票之差决定",
+        "closest": "在 {{session}} 会期，最接近的表决以 {{margin}} 票之差决定"
+      },
+      "countWords": { "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10" },
+      "matter": "{{title}}（{{report}}）",
+      "label": "{{matter}}，{{date}}",
+      "detail": "赞成 {{yes}}，反对 {{no}}",
+      "note": "{{session}} 会期最接近的表决。这是拥有每次表决完整记录的最新会期，按差距从小到大排列。每个条形代表差距；赞成与反对数显示在旁边。差距相同时，较新的排在前面。",
+      "leftOut": "赞成或反对票不足半数议员的表决未列入（本届会期 {{count}} 次）；其中最接近的 {{report}}（{{yes}}–{{no}}）有 {{abstain}} 名议员弃权。",
+      "dataNote": "数据日期是 {{session}} 会期的最后一次表决。之后的会期记录的表决太少，无法排名。",
+      "table": {
+        "caption": "{{session}} 会期最接近的表决"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "每个会期有多少次接近的表决？",
+      "lead": "以不到 10 票之差获胜的表决，自 2002/03 会期起逐个会期显示。",
+      "series": "接近的表决",
+      "explainer": "从 {{first}} 到 {{last}} 每个会期中以不到 {{margin}} 票之差获胜的表决数量；这些会期拥有每次表决的完整记录（记录的表决不少于 {{min}} 次）。投赞成或反对票的议员不到席位一半的表决，不计为接近的表决。",
+      "table": {
+        "caption": "每个会期的表决与接近的表决，{{first}} 至 {{last}}",
+        "session": "会期",
+        "votes": "表决",
+        "close": "接近的表决",
+        "share": "接近的比例"
+      }
     },
     "attendance": {
       "title": "出席",

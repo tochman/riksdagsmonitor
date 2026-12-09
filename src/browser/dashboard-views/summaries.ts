@@ -10,6 +10,8 @@
  * in the browser, the figures are unchanged. Step 17b added *committee
  * workload* and the *attendance* member list. US-0106 U4: *attendance* reads
  * the yearly party votes export and its member list the member risk summary.
+ * US-0106 U5: *closest votes* holds one session's closest votes, with every
+ * session's counts in a second file.
  *
  * US-0106 U1: one file per summary under `summaries/`, the project's
  * shim-to-folder pattern; this shim only re-exports them. The builders are
@@ -23,11 +25,20 @@
 export { SUMMARY_FILES, SUMMARY_SOURCES, summaryCsv, type SummaryTable } from './summaries/common.js';
 export { alignmentSummary, parseAlignmentSummary, type AlignmentSummaryRow } from './summaries/government-alignment.js';
 export {
-  CLOSE_VOTES_LIMIT,
-  NARROW_MARGIN,
+  CLOSE_MARGIN,
+  CLOSE_VOTES_EXPORT_COLUMNS,
+  CLOSE_VOTES_SHOWN,
+  FULL_RECORDS_VOTES,
+  analyseCloseVotes,
+  closeVotesSessionsSummary,
   closeVotesSummary,
+  isCounted,
+  parseCloseVotesSessions,
   parseCloseVotesSummary,
   type CloseVoteSummaryRow,
+  type CloseVotesAnalysis,
+  type SessionCounts,
+  type SessionVotes,
 } from './summaries/close-votes.js';
 export {
   ATTENDANCE_EXPORTS,

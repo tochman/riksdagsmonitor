@@ -32,8 +32,10 @@ import {
 } from '../../scripts/build-dashboard-summaries.js';
 import {
   alignmentSummary,
+  analyseCloseVotes,
   attendanceMembersSummary,
   attendanceSummary,
+  closeVotesSessionsSummary,
   closeVotesSummary,
   parsePartyVoteRows,
   parseRiskMemberRows,
@@ -166,14 +168,17 @@ describe('dashboard data builder', () => {
     });
   });
 
-  it('dates the close votes by the newest vote_date in that file\'s own rows', () => {
+  it('dates both close-votes files by the newest vote of the session they show (US-0106 U5)', () => {
     buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     const csv = readFileSync(join(outDir, SUMMARY_OUTPUTS.closeVotes), 'utf8').trim().split('\n');
-    const column = csv[0]!.split(',').indexOf('vote_date');
-    const newest = csv.slice(1).map((line) => line.split(',')[column]!).sort().at(-1);
-    expect(readDates().files[SUMMARY_OUTPUTS.closeVotes]).toEqual({
-      asOf: newest, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
-    });
+    const session = csv[1]!.split(',')[0]!;
+    const ballots = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
+    const newest = ballots.filter((r) => r.rm === session).map((r) => r.voteDate).sort().at(-1);
+    for (const file of [SUMMARY_OUTPUTS.closeVotes, SUMMARY_OUTPUTS.closeVotesSessions]) {
+      expect(readDates().files[file], file).toEqual({
+        asOf: newest, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
+      });
+    }
   });
 
   it('dates a yearly export by its newest complete year, and uses the year before when the newest is not complete', () => {
@@ -218,7 +223,8 @@ describe('dashboard data builder', () => {
     const members = parseRiskMemberRows(fixtureRows('analytics', 'politician-risk-summary.csv')).records;
     const expected = {
       [SUMMARY_OUTPUTS.governmentAlignment]: summaryCsv(alignmentSummary(rows, roles)),
-      [SUMMARY_OUTPUTS.closeVotes]: summaryCsv(closeVotesSummary(rows)),
+      [SUMMARY_OUTPUTS.closeVotes]: summaryCsv(closeVotesSummary(analyseCloseVotes(rows))),
+      [SUMMARY_OUTPUTS.closeVotesSessions]: summaryCsv(closeVotesSessionsSummary(analyseCloseVotes(rows))),
       [SUMMARY_OUTPUTS.attendance]: summaryCsv(attendanceSummary(partyYears, NOW.getUTCFullYear() - 1)),
       [SUMMARY_OUTPUTS.attendanceMembers]: summaryCsv(attendanceMembersSummary(members)),
       [SUMMARY_OUTPUTS.committeeWorkload]: summaryCsv(workloadSummary(documents, decisions)),

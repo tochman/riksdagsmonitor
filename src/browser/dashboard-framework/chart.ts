@@ -10,7 +10,8 @@
  * US-0106 U1 adds {@link renderValueBars}: a bar chart drawn as text and
  * boxes, with the exact value beside every bar, an optional comparison bar
  * and, on a drill-down view, a button per bar. US-0106 U4: a free bar chart
- * gets them too when its spec sets `valuesBesideBars`.
+ * gets them too when its spec sets `valuesBesideBars`. US-0106 U5: a short
+ * detail beside each value when the spec gives `details`.
  *
  * Chart.js is reached through `globalThis.Chart`, which
  * `shared/register-globals.ts` sets before a dashboard loads.
@@ -359,6 +360,8 @@ export function renderValueBars(spec: ChartSpec, options: ValueBarsOptions): Val
     track.append(bar);
     const values = el('span', { class: 'rm-value-bar-values' });
     values.append(el('span', { class: 'rm-value-bar-value' }, format(value)));
+    const detail = spec.details?.[index];
+    if (detail) values.append(el('span', { class: 'rm-value-bar-detail' }, detail));
     if (words !== null) {
       const thin = el('span', { class: 'rm-value-bar-compare' });
       thin.style.setProperty('--rm-bar-size', barSize(earlier, longest));

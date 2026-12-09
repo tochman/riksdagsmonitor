@@ -1482,12 +1482,37 @@
       "explainer": "Andelen voteringer der hvert parti stemte som regjeringspartiene. Talte voteringer: {{votes}}. Med få voteringer kan én votering flytte en andel mye."
     },
     "closeVotes": {
-      "title": "De jevneste voteringene",
-      "pageTitle": "De jevneste voteringene | Riksdagsmonitor",
-      "lead": "Riksdagens voteringer med minst forskjell mellom ja og nei.",
-      "finding": "{{period}}: den jevneste voteringen gjaldt {{matter}}, med en margin på {{margin}}",
-      "narrow": "Margin på {{margin}} eller mindre",
-      "explainer": "Forskjellen mellom ja og nei i salen for hver votering, minste først. Voteringer i perioden: {{votes}}. Hver sak lenker til artikkelen om den eller til voteringen på data.riksdagen.se."
+      "title": "Jevne voteringer",
+      "pageTitle": "Jevne voteringer | Riksdagsmonitor",
+      "lede": "Voteringene i salen som ble avgjort med minst margin.",
+      "finding": {
+        "one": "I {{session}} ble én votering avgjort med én enkelt stemme",
+        "many": "I {{session}} ble {{count}} voteringer avgjort med én enkelt stemme",
+        "closest": "I {{session}} ble den jevneste voteringen avgjort med {{margin}} stemmer"
+      },
+      "countWords": { "2": "to", "3": "tre", "4": "fire", "5": "fem", "6": "seks", "7": "sju", "8": "åtte", "9": "ni", "10": "ti" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "ja {{yes}}, nei {{no}}",
+      "note": "De jevneste voteringene i sesjonen {{session}}, den nyeste sesjonen med fullstendige opplysninger om hver votering, minst margin først. Hver stolpe er marginen; ja mot nei står ved siden av. Like marginer vises med den nyeste først.",
+      "leftOut": "Voteringer der færre enn halvparten av medlemmene stemte ja eller nei, er utelatt ({{count}} denne sesjonen); den jevneste, {{report}} ({{yes}}–{{no}}), hadde {{abstain}} medlemmer som avsto.",
+      "dataNote": "Datoen for dataene er den siste voteringen i sesjonen {{session}}. Senere sesjoner har for få registrerte voteringer til å rangeres.",
+      "table": {
+        "caption": "De jevneste voteringene i sesjonen {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hvor mange voteringer var jevne i hver sesjon?",
+      "lead": "Voteringer vunnet med færre enn 10 stemmer, sesjon for sesjon siden 2002/03.",
+      "series": "Jevne voteringer",
+      "explainer": "Antall voteringer vunnet med færre enn {{margin}} stemmer i hver sesjon fra {{first}} til {{last}}, sesjonene med fullstendige opplysninger om hver votering ({{min}} registrerte voteringer eller flere). En votering der færre enn halvparten av plassene stemte ja eller nei, telles ikke som jevn.",
+      "table": {
+        "caption": "Voteringer og jevne voteringer per sesjon, {{first}} til {{last}}",
+        "session": "Sesjon",
+        "votes": "Voteringer",
+        "close": "Jevne voteringer",
+        "share": "Andel jevne"
+      }
     },
     "attendance": {
       "title": "Oppmøte",

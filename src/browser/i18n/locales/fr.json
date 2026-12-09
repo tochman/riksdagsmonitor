@@ -1482,12 +1482,37 @@
       "explainer": "La part des votes où chaque parti a voté comme les partis du gouvernement. Votes comptés : {{votes}}. Avec peu de votes, un seul vote peut beaucoup changer une part."
     },
     "closeVotes": {
-      "title": "Votes les plus serrés",
-      "pageTitle": "Votes les plus serrés | Riksdagsmonitor",
-      "lead": "Les votes du Riksdag avec le plus petit écart entre oui et non.",
-      "finding": "{{period}} : le vote le plus serré portait sur {{matter}}, avec un écart de {{margin}}",
-      "narrow": "Écart de {{margin}} ou moins",
-      "explainer": "L'écart entre oui et non en séance pour chaque vote, le plus petit d'abord. Votes sur la période : {{votes}}. Chaque objet renvoie à l'article qui en parle, ou au vote sur data.riksdagen.se."
+      "title": "Votes serrés",
+      "pageTitle": "Votes serrés | Riksdagsmonitor",
+      "lede": "Les votes en séance décidés avec les plus petits écarts.",
+      "finding": {
+        "one": "En {{session}}, un vote a été décidé à une seule voix",
+        "many": "En {{session}}, {{count}} votes ont été décidés à une seule voix",
+        "closest": "En {{session}}, le vote le plus serré a été décidé à {{margin}} voix"
+      },
+      "countWords": { "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "8": "huit", "9": "neuf", "10": "dix" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "oui {{yes}}, non {{no}}",
+      "note": "Les votes les plus serrés de la session {{session}}, la session la plus récente dont chaque vote est entièrement enregistré, le plus petit écart d’abord. Chaque barre est l’écart ; oui contre non figure à côté. À écart égal, le plus récent vient d’abord.",
+      "leftOut": "Les votes où moins de la moitié des députés ont voté oui ou non sont écartés ({{count}} cette session) ; le plus serré, {{report}} ({{yes}}–{{no}}), comptait {{abstain}} abstentions.",
+      "dataNote": "La date des données est le dernier vote de la session {{session}}. Les sessions suivantes comptent trop peu de votes enregistrés pour être classées.",
+      "table": {
+        "caption": "Les votes les plus serrés de la session {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Combien de votes ont été serrés à chaque session ?",
+      "lead": "Les votes gagnés par moins de 10 voix, session par session depuis 2002/03.",
+      "series": "Votes serrés",
+      "explainer": "Le nombre de votes gagnés par moins de {{margin}} voix à chaque session de {{first}} à {{last}}, les sessions dont chaque vote est entièrement enregistré ({{min}} votes enregistrés ou plus). Un vote où moins de la moitié des sièges ont voté oui ou non n’est pas compté comme serré.",
+      "table": {
+        "caption": "Votes et votes serrés par session, de {{first}} à {{last}}",
+        "session": "Session",
+        "votes": "Votes",
+        "close": "Votes serrés",
+        "share": "Part de votes serrés"
+      }
     },
     "attendance": {
       "title": "Présence",

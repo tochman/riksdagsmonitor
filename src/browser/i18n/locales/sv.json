@@ -1482,12 +1482,37 @@
       "explainer": "Andelen omröstningar där varje parti röstade som regeringspartierna. Räknade omröstningar: {{votes}}. Med få omröstningar kan en enda omröstning ändra en andel mycket."
     },
     "closeVotes": {
-      "title": "Jämnaste omröstningarna",
-      "pageTitle": "Jämnaste omröstningarna | Riksdagsmonitor",
-      "lead": "Riksdagens omröstningar med minst skillnad mellan ja och nej.",
-      "finding": "{{period}}: den jämnaste omröstningen gällde {{matter}}, med en marginal på {{margin}}",
-      "narrow": "Marginal på {{margin}} eller mindre",
-      "explainer": "Skillnaden mellan ja och nej i kammaren för varje omröstning, minst först. Omröstningar under perioden: {{votes}}. Varje ärende länkar till artikeln om det, eller till omröstningen på data.riksdagen.se."
+      "title": "Jämna omröstningar",
+      "pageTitle": "Jämna omröstningar | Riksdagsmonitor",
+      "lede": "Omröstningarna i kammaren som avgjordes med minst marginal.",
+      "finding": {
+        "one": "Under {{session}} avgjordes en omröstning med en enda röst",
+        "many": "Under {{session}} avgjordes {{count}} omröstningar med en enda röst",
+        "closest": "Under {{session}} avgjordes den jämnaste omröstningen med {{margin}} röster"
+      },
+      "countWords": { "2": "två", "3": "tre", "4": "fyra", "5": "fem", "6": "sex", "7": "sju", "8": "åtta", "9": "nio", "10": "tio" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "ja {{yes}}, nej {{no}}",
+      "note": "De jämnaste omröstningarna under riksmötet {{session}}, det senaste riksmötet med fullständiga uppgifter om varje omröstning, minst marginal först. Varje stapel är marginalen; ja mot nej står bredvid. Lika marginaler visas med den senaste först.",
+      "leftOut": "Omröstningar där färre än hälften av ledamöterna röstade ja eller nej är utelämnade ({{count}} denna session); den jämnaste, {{report}} ({{yes}}–{{no}}), hade {{abstain}} ledamöter som avstod.",
+      "dataNote": "Datumet för uppgifterna är den sista omröstningen under riksmötet {{session}}. Senare riksmöten har för få registrerade omröstningar för att rangordnas.",
+      "table": {
+        "caption": "De jämnaste omröstningarna under riksmötet {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hur många omröstningar var jämna under varje riksmöte?",
+      "lead": "Omröstningar som avgjordes med färre än 10 röster, riksmöte för riksmöte sedan 2002/03.",
+      "series": "Jämna omröstningar",
+      "explainer": "Antalet omröstningar som avgjordes med färre än {{margin}} röster under varje riksmöte från {{first}} till {{last}}, de riksmöten som har fullständiga uppgifter om varje omröstning ({{min}} registrerade omröstningar eller fler). En omröstning där färre än hälften av platserna röstade ja eller nej räknas inte som jämn.",
+      "table": {
+        "caption": "Omröstningar och jämna omröstningar per riksmöte, {{first}} till {{last}}",
+        "session": "Riksmöte",
+        "votes": "Omröstningar",
+        "close": "Jämna omröstningar",
+        "share": "Andel jämna"
+      }
     },
     "attendance": {
       "title": "Närvaro",
