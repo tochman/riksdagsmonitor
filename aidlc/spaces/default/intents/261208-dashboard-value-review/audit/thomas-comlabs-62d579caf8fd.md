@@ -14669,3 +14669,722 @@
 **Git Name**: github-actions[bot]
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T15:48:15Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:48:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u5-close-votes
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: b0cce1e8cda04721a647a27e8b044feeaa3ac5e5ec68d6c3bc604004c6bc8a17
+**Current**: fe9714993787ce3838cb4520ab72f591e33d4c239fbb08d0990e4e314a553c32
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u5-close-votes now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-09T15:48:39Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T15:48:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0eb8e6a01244e6bc
+**Message**: is the developer done yet?
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:50:08Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:56:18Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:57:36Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:58:15Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:59:18Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:59:40Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:00:11Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:05:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:05:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:06:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T16:07:10Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:07:53Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: acc9fc67360def302
+**Message**: <analysis>\nI am a delegated developer agent building unit U5 Close votes (intent 261208-dashboard-value-review, stage code-generation). Steps 1–10 are done and ticked in the plan. I was about to start
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:11:13Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a1db2fd1b164dd5a2
+**Message**: The red run is still going. When it finishes I'll record the result, then start Step 12.
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T16:11:19Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T16:15:05Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:15:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:15:50Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: afb94eadfb7deee70
+**Message**: <analysis>\nI'm a subagent (developer agent) building unit U5 Close votes, delegated by the orchestrator. I've worked through Steps 1–11. The red Cypress run (Step 11) just finished in the background (
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:17:08Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:17:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:18:19Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:21:31Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a1db2fd1b164dd5a2
+**Message**: The build is still running. When it finishes I'll start the preview and run the two Cypress specs.
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T16:25:15Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:25:55Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a8a971f78e9c21e9e
+**Message**: <analysis>\nI am a delegated developer subagent building U5 Close votes, Steps 1–15. Steps 1–14 are done and ticked. Step 15 is under way. The `npm run build` just finished with exit code 0, according 
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T16:28:04Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T16:28:17Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:28:27Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a1db2fd1b164dd5a2
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T16:28:36Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T16:28:36Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:29:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a67418b435e8253ab
+**Message**: <analysis>\nI was dispatched as a subagent to build unit U5 Close votes (intent 261208-dashboard-value-review, stage code-generation), Steps 1–15, stopping before Step 16. All 15 steps are done and tic
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T16:29:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a1db2fd1b164dd5a2
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T19:43:35Z
+**Event**: HUMAN_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve","Reword it (Recommended)"]
+**Message Id**: 2858ff1b
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-questions.md","entries":{"Plan Approval":"06f074cb0beae983"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T19:43:35Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: U5 Close votes is ready at http://127.0.0.1:4173/dashboards/close-votes.html. All seven bars match the board (FiU14 and FiU15 by 1, down to UU20 by 14), as does the finding "In 2013/14, two votes were decided by a single vote". Differences from the board: (1) each bar shows its margin with "yes 141, no 140" under it, where the board shows only the yes/no text; (2) dates read "Apr 10, 2014", not "10 Apr 2014" (the site's English date style); (3) the session chart shows 6 close votes for 2013/14, not 7, because FiU18 is left out there too. Approve U5 as shown?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T19:43:35Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: The approved note says "One vote (FiU18, 21–18) is left out". In fact the rule leaves out 12 votes in 2013/14 where most members abstained. FiU18 is the only one close enough to have made the seven; the next lowest margin among them is 50. Should the note say that?
+**Reply**: Reword it (Recommended)
+**Options**: ["Reword it (Recommended)","Keep as approved"]
+**Recommended**: ["Reword it"]
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T19:43:36Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T19:44:22Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T19:45:22Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a441ac56472ef5ffb
+**Message**: <analysis>\nChronological recap of this session segment (after earlier compaction):\n\n1. Resumed U2 Profile foundation finish: ran continue receipts, checkpoint verify (11 files/107 tests passed), appro
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T19:47:30Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/source-manifest.json
+**Context**: construction > u5-close-votes > code-generation > source-manifest.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T19:47:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-summary.md
+**Context**: construction > u5-close-votes > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T19:48:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T19:48:06Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Context**: construction > u5-close-votes > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T19:48:20Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/traceability.json
+**Context**: construction > u5-close-votes > code-generation > traceability.json
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-09T19:48:33Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u5-close-votes
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T19:48:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: c184807a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T19:48:43Z
+**Event**: SENSOR_PASSED
+**Fire id**: c184807a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md
+**Duration ms**: 217
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T19:48:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0c84ee75
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T19:48:43Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0c84ee75
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/unit-test-instructions.md
+**Duration ms**: 183
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T19:48:43Z
+**Event**: SENSOR_FIRED
+**Fire id**: 21e49e56
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T19:48:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: 21e49e56
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-summary.md
+**Duration ms**: 225
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T19:48:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: 93305d57
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T19:48:44Z
+**Event**: SENSOR_PASSED
+**Fire id**: 93305d57
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/traceability.json
+**Duration ms**: 213
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T19:48:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: ac70027b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T19:48:45Z
+**Event**: SENSOR_PASSED
+**Fire id**: ac70027b
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u5-close-votes
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/traceability.json
+**Duration ms**: 206
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T19:48:50Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/dashboard-framework.cy.js, cypress/e2e/dashboards-direction-a.cy.js, i18n/text-rules.json, src/browser/dashboard-framework/chart.ts, src/browser/dashboard-framework/types.ts, src/browser/dashboard-views/summaries.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json (and 18 more)
+**Recorded**: sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d
+**Current**: sha256:35ee6f0959b6d5a32275d323745acaf4398c9dfbf641bedc5b558222fe374847
+**Details**: cia-data/summaries/data-dates.json, cypress/e2e/dashboard-framework.cy.js, cypress/e2e/dashboards-direction-a.cy.js, i18n/text-rules.json, src/browser/dashboard-framework/chart.ts, src/browser/dashboard-framework/types.ts, src/browser/dashboard-views/summaries.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json (and 18 more) changed after the attendance Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T19:48:50Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html, profiles/members/0112333043027.html, profiles/members/011548866929.html (and 384 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:c771ea80996abf3fc8220187814516793fd27718822170c2201eae78aceb510b
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T19:48:50Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:08a4b2e1d23a291fff1de5076094a7470e7a8b4fa20578c2ffd0133fc6a44a18
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T19:48:50Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, src/browser/dashboards/anomaly-detection.ts, tests/anomaly-detection.test.ts, tests/public-pages/dashboard-pages-hooks.json
+**Recorded**: sha256:b4bc9eecaf7cbfa88d599b4c2bfde4788a98c720e65c6ce74fe7e6adc958c323
+**Current**: sha256:066ae34a90806431e6eabd006d30ba5298e0d5832a4b860f0159c765ed51afe3
+**Details**: The honest data Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T19:48:50Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: scripts/build-dashboard-summaries/module-api.ts, scripts/build-dashboard-summaries/modules/close-votes.ts, src/browser/dashboard-views/summaries/close-votes.ts, src/browser/dashboard-views/summaries/common.ts
+**Recorded**: sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8
+**Current**: sha256:49ff5009fc255538e075a1d907409ae71c1c73048ee2f89845a2c02848fc452d
+**Details**: scripts/build-dashboard-summaries/module-api.ts, scripts/build-dashboard-summaries/modules/close-votes.ts, src/browser/dashboard-views/summaries/close-votes.ts, src/browser/dashboard-views/summaries/common.ts changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-09T19:48:53Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-close-votes
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:31c7380bb3ba97793b6a0f45cdf2bf8686c937d7d494a0de566c4c1e3be5aee0
+**Request Id**: review:d77bd598fb1934ce348c34e194394893
+**Source Fingerprint**: 6ecd10a28a27af1ef07506a04afb3b7498c679dc17c02adced689737fd5713ab
+**Unit Source Fingerprint**: sha256:39893ff724b57985a35a7bf67b41145059c332c8faad9a5dd79760f3c614bd00
+**Review File**: .aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.d77bd598fb1934ce348c34e194394893.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T19:49:05Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T19:49:40Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.d77bd598fb1934ce348c34e194394893.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u5-close-votes > 858c4a0a7942071d > 1.d77bd598fb1934ce348c34e194394893.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T19:49:45Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a9a6c98c761e83ac1
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.d77bd598fb1934ce348c34e194394893.review.md=a631169bf64a46dce866157a7774bef252e98f55e761ca05aabe677e42f3755f
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T19:49:46Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-09T19:49:56Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u5-close-votes
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:31c7380bb3ba97793b6a0f45cdf2bf8686c937d7d494a0de566c4c1e3be5aee0
+**Artifact Fingerprint**: sha256:31c7380bb3ba97793b6a0f45cdf2bf8686c937d7d494a0de566c4c1e3be5aee0
+**Request Id**: review:d77bd598fb1934ce348c34e194394893
+**Request Source Fingerprint**: 6ecd10a28a27af1ef07506a04afb3b7498c679dc17c02adced689737fd5713ab
+**Source Fingerprint**: 6ecd10a28a27af1ef07506a04afb3b7498c679dc17c02adced689737fd5713ab
+**Unit Source Fingerprint**: sha256:39893ff724b57985a35a7bf67b41145059c332c8faad9a5dd79760f3c614bd00
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.json
+**Review Record Digest**: sha256:f39c5fc55b5a7f9fe28406860aaa31ccd8fddf7438e1937fb881b98138ddfd51
+**Testing Contract**: sha256:f31f6343e5c0639cfb8301f1398c71abc9ae4a094f6f1a171b970088bb0cba77
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-09T19:50:03Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u5-close-votes
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-09T19:50:35Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u5-close-votes
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: 9228b7cb-9e24-4cfb-bfeb-50030619e757
+**Fingerprint**: sha256:26d02931ea761b3ff1e2211c05714b45e7990e94e5afd122b807e364c13e110c
+**Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-09T19:51:07Z
+**Event**: GATE_APPROVED
+**Unit**: u5-close-votes
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:26d02931ea761b3ff1e2211c05714b45e7990e94e5afd122b807e364c13e110c
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Verification Id**: 9228b7cb-9e24-4cfb-bfeb-50030619e757
+**Approved Evidence**: {"code-generation":["sha256:31c7380bb3ba97793b6a0f45cdf2bf8686c937d7d494a0de566c4c1e3be5aee0","sha256:39893ff724b57985a35a7bf67b41145059c332c8faad9a5dd79760f3c614bd00",{"\u0000cia-data/summaries/close-votes-sessions.csv":"100644 bb761efac230f2d9868b3c8d1a7b0166f662e2efc407f6a8549bc8cfa541162a","\u0000cia-data/summaries/close-votes.csv":"100644 cbcbc5f3c2e312c358f318dbf6515d9428918a8944aafa1640d6dcaf4a1794a2","\u0000cia-data/summaries/data-dates.json":"100644 51956d14f11b96bcf7c137451a677ac68104f128176d7468202839647504dd15","\u0000cypress/e2e/dashboard-framework.cy.js":"100644 253ec192dc81f5c814726b7397aca7f2a0cc79d36ba9f83d596e9a178a84bd20","\u0000cypress/e2e/dashboards-direction-a.cy.js":"100644 7bcf6eed53633e679d6aee75b6575990b5dadcff44527a96a872c19401c31c66","\u0000dashboards/close-votes.html":"100644 4bf07448d9bccc68902c9d77624c8f3d26f3fa33a704ac315e4c2da84af50c0f","\u0000i18n/text-rules.json":"100644 764d83523b2fe80a2a53f48e5efcc3f9bb5776a2b15eb673ce95f5ef2f6373a9","\u0000scripts/build-dashboard-summaries/module-api.ts":"100644 1d8070898e2016e33ac7d5efa8ecd2d842e81d4a815d15662bbe888f1b345eb4","\u0000scripts/build-dashboard-summaries/modules/close-votes.ts":"100644 c503d74369d01e140cce558da15183429980bd132f4ea4ac8b5761a1fc10d81d","\u0000src/browser/dashboard-framework/chart.ts":"100644 4e6065ce30422c931b6beac32bdb7a92b911651739770b38738c980708082e07","\u0000src/browser/dashboard-framework/types.ts":"100644 30ca3970a0f4b1d6b813d5803bfae94f6cf02b6ff2df7cbe70643abf5e58142c","\u0000src/browser/dashboard-views/close-votes-sessions.ts":"100644 c59bee4432f3e6157f324ec0526fe0d04d757607a1b3ea0c8742cab0c4549d50","\u0000src/browser/dashboard-views/close-votes.ts":"100644 7216c8308d98ba0f25678743d526bdc2e02be385147ac4187c42e3e642da8dad","\u0000src/browser/dashboard-views/pages/close-votes.ts":"100644 85c69f579cbfc09f3160d76e417bc6b6b2eb6ed011d0c7e64553fe8c4391e431","\u0000src/browser/dashboard-views/summaries/close-votes.ts":"100644 0c005d35bd9f1027541bba3dda07c3ceed0f5dbf644ea0a92096099754447615","\u0000src/browser/dashboard-views/summaries/common.ts":"100644 83a05466bf2f30c2414e80ea0a43eb982afec9c9ee77945eaf56e28d1776e8bc","\u0000src/browser/dashboard-views/summaries.ts":"100644 064dc36deacddcc80e6c8457c0b8aa9d22f914e326e58938f8a95ec8c4a8daaa","\u0000src/browser/i18n/locales/ar.json":"100644 d1b6ecc8072ec0cfb5f7a3c8edb502e2c467721b90133195a3aa6ebb03724e75","\u0000src/browser/i18n/locales/da.json":"100644 13b0179ef5cd2090f920fb49833341e2f3a34f009e9fcbb3f9254e5c9ee80fa7","\u0000src/browser/i18n/locales/de.json":"100644 5c1c8469beb405c6ca4ea76684962a8b87888c2f82d258d31dd389d54adc7801","\u0000src/browser/i18n/locales/en.json":"100644 92e802be8e11dab3c00f0c456f63e9f07f77c20a1177455bb146c81c3aace2e6","\u0000src/browser/i18n/locales/es.json":"100644 244d32348b6fc8dd2b83852f8ce1dedbe0c342c929ac9c0fccb6646be012168b","\u0000src/browser/i18n/locales/fi.json":"100644 914afe48ca5324135e73482843d606e3534a9e4fe7a0b73a9374d0750077958f","\u0000src/browser/i18n/locales/fr.json":"100644 89d1258ffa704ad0fa9c7844bc0d8bd6fce7a1cddcd31a31db1d8f021b72e7a8","\u0000src/browser/i18n/locales/he.json":"100644 03b09dccc0dd52ac2a3b718d8236d9095a71ccae820ec03189346a3e9b07fca8","\u0000src/browser/i18n/locales/ja.json":"100644 d00ba4ac17980e5a40c8bd69f70177fdbc49a3227390f93891d3b5d5b3fc4080","\u0000src/browser/i18n/locales/ko.json":"100644 db0fe1d30a3ed231b8b1b156db6e13ee72e0494ecd1cc164438b2f9a52c00978","\u0000src/browser/i18n/locales/nl.json":"100644 bc1c1636c8a76ac3d4e0ca99165dc7ae5c7d27f7822a9592a5ab61394df4fb67","\u0000src/browser/i18n/locales/no.json":"100644 16cffb4502776a7904bc4afc0b57e9f5f444ad357edd1e9c54bd0e25522e496f","\u0000src/browser/i18n/locales/sv.json":"100644 3f9296a1fd05a95782484af489728f8630a95bcf428a88a22d3d0000b85a41b7","\u0000src/browser/i18n/locales/zh.json":"100644 867c3ea2d52455644f649b982b593fa56977e43e7e52f4e88d5c552d6749a6de","\u0000tests/dashboard-framework/render-parts.test.ts":"100644 56d05db63aa166ea2ead9958318065161ce1dbc5388d5ac43b7abb91d4397a1a","\u0000tests/dashboard-pages.test.js":"100644 54390ea9e3e90c1d92dd81e02c77ca5da8f02c3b5231da5cc509dd013e13bb43","\u0000tests/dashboard-summaries/build-script.test.ts":"100644 af9ab11b6d39930e66fc9533895059a8d0f3fbe8790f30967e4194ffd3359a55","\u0000tests/dashboard-summaries/close-votes-module.test.ts":"100644 3831a41dee644fc0a2f0d2500238c23dc272c2239b6aeba8d7a9ec31a82a68c7","\u0000tests/dashboard-summaries/data-builder.test.ts":"100644 62b424623c07d3bbcee56a4f1a73f31203b6376b2c772e635cfc59c7ee6d3f68","\u0000tests/dashboard-summaries/summaries.test.ts":"100644 da7793c796ed4d6e4a14d61ab4421472b2eb92effebb01c855414f6331a421f7","\u0000tests/dashboard-views/close-votes-sessions.test.ts":"100644 e2c43e7662e93d41f41190157f36d994162a9a70aaa8d318e80660f145e60b19","\u0000tests/dashboard-views/close-votes.test.ts":"100644 053bae7db3ac6970737545e8fd7200faf0021e0afea120c0c14a86a641538959","\u0000tests/dashboard-views/pages.test.ts":"100644 630076f806e398b59e11e272bca372d3f886ec3371937fd26aec125aac1cc2ae","\u0000tests/public-pages/close-votes-page.test.ts":"100644 ce026903570019e6f6c91aa3916455a7a8a38366a505f73b28945c427f892b6d","\u0000tests/public-pages/dashboard-pages-hooks.json":"100644 63c793df1eec039af54de9dbf6702e14eb39543bee0e3ddf5321ca75ac54f09d"}]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:09cd9953ea08916ab8d78f2d7a4e5c96644eeb76717117a0bde4c0c3d5edf755","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.json","digest":"sha256:f39c5fc55b5a7f9fe28406860aaa31ccd8fddf7438e1937fb881b98138ddfd51"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:b43de807256a02e18dde120199deaf34ab9f2167b2aaaa36f6a29dc9f394a6c3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.json","digest":"sha256:f39c5fc55b5a7f9fe28406860aaa31ccd8fddf7438e1937fb881b98138ddfd51"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u5-close-votes/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:e564815bf1f5e2879751c2effc58ddf1bfe6745199a9ec8e83ad4239a63edf7f","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u5-close-votes/858c4a0a7942071d/1.json","digest":"sha256:f39c5fc55b5a7f9fe28406860aaa31ccd8fddf7438e1937fb881b98138ddfd51"}}]}
+
+---

@@ -181,11 +181,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/close-votes.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-framework/render-parts.test.ts` and record the baseline. Story: US4.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/close-votes.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-framework/render-parts.test.ts` and record the baseline. Story: US4.1.
 
 ### Data access: the close-votes builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/close-votes-module.test.ts` (8 tests) against small fixtures with the export's real header, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/close-votes-module.test.ts` (8 tests) against small fixtures with the export's real header, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - The chosen session is the newest with at least 200 recorded votes, and a later thin session is passed over.
   - `close-votes.csv` holds the 7 closest votes of that session, smallest margin first, with equal margins newest first.
@@ -196,12 +196,12 @@ There is no server or endpoint layer.
   - `data-dates.json` gets the chosen session's newest vote date.
 
   Update the Close votes cases in `tests/dashboard-summaries/summaries.test.ts`, `data-builder.test.ts` and `build-script.test.ts` (one more prepared file). Story: US4.1 (AC4.1.1–AC4.1.4).
-- [ ] **Step 3: Green.** Rewrite `scripts/build-dashboard-summaries/modules/close-votes.ts` and the summary builder `src/browser/dashboard-views/summaries/close-votes.ts`. Story: US4.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the seven votes, the finding and the session counts with the board. Any difference is written down for the maintainer (FR2.3). Story: US4.1.
+- [x] **Step 3: Green.** Rewrite `scripts/build-dashboard-summaries/modules/close-votes.ts` and the summary builder `src/browser/dashboard-views/summaries/close-votes.ts`. Story: US4.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the seven votes, the finding and the session counts with the board. Any difference is written down for the maintainer (FR2.3). Story: US4.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Rewrite `tests/dashboard-views/close-votes.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Rewrite `tests/dashboard-views/close-votes.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - There is no period picker: the view offers no periods.
   - The chart has one bar per vote in order, labelled "{title} ({report}), {date}", with the margin beside it and "yes N, no N" as its detail.
   - The finding counts the single-vote margins with plural forms, and falls back to the closest margin when there are none.
@@ -213,30 +213,30 @@ There is no server or endpoint layer.
   - The sources are the prepared files only.
 
   Story: US4.1 (AC4.1.1, AC4.1.2, AC4.1.4).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/close-votes-sessions.test.ts` (4 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/close-votes-sessions.test.ts` (4 tests) and record the failing output:
   - One bar per full-records session, oldest first, valued at its close votes, with the value beside it.
   - The table lists votes, close votes and their share.
   - The title and line are the board's.
   - Empty data gives the empty result.
 
   Story: US4.1 (AC4.1.4).
-- [ ] **Step 7: Red.** In `tests/dashboard-framework/render-parts.test.ts`, add 3 tests:
+- [x] **Step 7: Red.** In `tests/dashboard-framework/render-parts.test.ts`, add 3 tests:
   - A value-bar chart with a detail per bar shows it beside the value.
   - A chart without details draws as before.
   - The detail is part of the row's text, so it is read out with the value.
 
   Record the failing output. Story: US4.1 (FR1.7).
-- [ ] **Step 8: Green.**
+- [x] **Step 8: Green.**
   - Add the optional per-bar `details` to the chart spec and the value bars.
   - Rewrite `src/browser/dashboard-views/close-votes.ts`, and add `close-votes-sessions.ts` beside it.
   - Add every new text key under `dashboardViews.closeVotes.*` and `dashboardViews.closeVotesSessions.*` in all 14 locale files, and remove the keys only the old view used. Update `i18n/text-rules.json`.
 
   Story: US4.1.
-- [ ] **Step 9: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US4.1.
+- [x] **Step 9: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US4.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 10: Red.** Write `tests/public-pages/close-votes-page.test.ts` (6 tests) and update the Close votes case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
+- [x] **Step 10: Red.** Write `tests/public-pages/close-votes-page.test.ts` (6 tests) and update the Close votes case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and 1 "More charts" section with a question title.
   - It shows no summary box, key figures or subscriber-only parts.
@@ -245,27 +245,27 @@ There is no server or endpoint layer.
   - The page stays free in the access policy.
 
   The page entry test checks that it mounts the main view and the section view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US4.1 (AC4.1.1, AC4.1.4).
-- [ ] **Step 11: Red.** Update the Close votes tests in `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
+- [x] **Step 11: Red.** Update the Close votes tests in `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
   - The seven bars with margins and yes/no beside them, and no period picker.
   - Every table row links to its vote or article.
   - The sessions chart.
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 12 against the existing build. Story: US4.1.
-- [ ] **Step 12: Green.**
+- [x] **Step 12: Green.**
   - Update `dashboards/close-votes.html` to the board: title, meta description, keywords and JSON-LD; the description; the framework section; the "More charts" section; and the related list.
   - Point `src/browser/dashboard-views/pages/close-votes.ts` at both views.
   - Update `tests/dashboard-pages.test.js` and any fixture that named the old layout, only where it referenced Close votes.
 
   Story: US4.1 (AC4.1.1, AC4.1.4).
-- [ ] **Step 13: Refactor.** Run HTMLHint on `dashboards/close-votes.html` and `npm run check:interface-text`, then tidy. Story: US4.1.
+- [x] **Step 13: Refactor.** Run HTMLHint on `dashboards/close-votes.html` and `npm run check:interface-text`, then tidy. Story: US4.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US4.1.
-- [ ] **Step 15: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US4.1.
-- [ ] **Step 16: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US4.1 (AC4.1.5).
-- [ ] **Step 17: Story records.**
+- [x] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US4.1.
+- [x] **Step 15: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US4.1.
+- [x] **Step 16: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US4.1 (AC4.1.5).
+- [x] **Step 17: Story records.**
   - Mark Close votes approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new and rewritten files.
 

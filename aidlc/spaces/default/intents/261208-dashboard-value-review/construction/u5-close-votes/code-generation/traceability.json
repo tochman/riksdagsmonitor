@@ -1,0 +1,36 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-close-votes",
+  "upstream_ids": [
+    "AC4.1.1",
+    "AC4.1.2",
+    "AC4.1.3",
+    "AC4.1.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC4.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/close-votes.ts",
+      "evidence": "tests/dashboard-views/close-votes.test.ts, tests/public-pages/close-votes-page.test.ts, cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "id": "AC4.1.2",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/summaries/close-votes.ts",
+      "evidence": "session 2013/14 per refined-mockups [Q8] (answer A), chosen by rule; tests/dashboard-summaries/close-votes-module.test.ts"
+    },
+    {
+      "id": "AC4.1.3",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/summaries/close-votes.ts",
+      "evidence": "smallest margin first, equal margins newest first, stated in the chart note; tests/dashboard-summaries/close-votes-module.test.ts"
+    },
+    {
+      "id": "AC4.1.4",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md",
+      "evidence": "approved by the maintainer on the local preview on 2026-12-09"
+    }
+  ]
+}
