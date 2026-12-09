@@ -66,13 +66,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'anomaly-detection': {
-    module: 'src/browser/dashboards/anomaly-detection.ts',
-    csvFiles: [
-      'seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv'
-    ]
-  },
-
   'ministry-dashboard': {
     module: 'src/browser/dashboards/ministry-dashboard.ts',
     csvFiles: [
@@ -317,9 +310,6 @@ describe('Dashboard-CSV Data Integrity', () => {
       'coalition-dashboard': {
         columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',
           'anomaly_classification', 'avg_rebellions', 'politician_count', 'vote_count', 'year'],
-      },
-      'anomaly-detection': {
-        columns: ['quarter', 'year', 'anomaly_severity', 'anomaly_type', 'max_z_score'],
       },
       'ministry-dashboard': {
         columns: ['ministry_name', 'documents_produced', 'risk_level', 'year',

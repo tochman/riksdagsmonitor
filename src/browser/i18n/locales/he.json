@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "האנומליות העדכניות ביותר עם פרטים",
       "more_dashboards": "🚨 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🚨 זיהוי אנומליות ומערכת התרעה מוקדמת | Riksdagsmonitor"
+      "page_title": "פעילות חריגה: הרבעונים שהתרחקו מהדפוס הרגיל של הריקסדאג מאז 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -817,8 +817,6 @@
       "pairs": "זוגות מפלגות שהושוו",
       "votesHeld": "הצבעות שהתקיימו",
       "perYear": "הצבעות בשנה",
-      "unusualQuarters": "רבעונים חריגים",
-      "criticalQuarters": "רבעונים חריגים מאוד",
       "bills": "הצעות חוק של הממשלה",
       "members": "חברים שנספרו",
       "highest": "הגבוה ביותר: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "הצבעות שהתקיימו",
       "quarter": "רבעון {{quarter}}",
       "quarterHeading": "רבעון",
-      "kind": "סוג",
       "bills": "הצעות חוק של הממשלה",
       "riskScore": "ציון סיכון ממוצע",
       "riskLevel": "רמת סיכון",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "רבעונים חריגים",
-      "finding": "הנפוץ ביותר: {{type}} ({{count}} מתוך {{total}} רבעונים חריגים)",
-      "explainer": "רבעונים שבהם ההצבעות, הנוכחות או המסמכים היו רחוקים מהרגיל לאותה עונה. רבעונים חריגים: {{total}}.",
-      "types": {
-        "attendance": "נוכחות חריגה",
-        "votes": "מספר הצבעות חריג",
-        "document": "מספר מסמכים חריג",
-        "votesAndAttendance": "הצבעות ונוכחות חריגות"
+      "lede": "רבעונים שבהם פעילות הריקסדאג התרחקה מאוד מהדפוס הרגיל שלה.",
+      "periods": {
+        "since": "מאז {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "ינו׳–מרץ", "2": "אפר׳–יוני", "3": "יולי–ספט׳", "4": "אוק׳–דצמ׳" },
+        "long": { "1": "ינואר–מרץ", "2": "אפריל–יוני", "3": "יולי–ספטמבר", "4": "אוקטובר–דצמבר" },
+        "words": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" }
+      },
+      "countWords": {
+        "1": "אחד", "2": "שניים", "3": "שלושה", "4": "ארבעה", "5": "חמישה", "6": "שישה", "7": "שבעה", "8": "שמונה", "9": "תשעה", "10": "עשרה",
+        "11": "אחד עשר", "12": "שנים עשר", "13": "שלושה עשר", "14": "ארבעה עשר", "15": "חמישה עשר", "16": "שישה עשר", "17": "שבעה עשר", "18": "שמונה עשר", "19": "תשעה עשר", "20": "עשרים"
+      },
+      "measure": {
+        "votes": "ההצבעות",
+        "documents": "המסמכים",
+        "attendance": "הנוכחות"
+      },
+      "when": {
+        "1": "תחילת {{year}}",
+        "2": "אביב {{year}}",
+        "3": "קיץ {{year}}",
+        "4": "סוף {{year}}"
+      },
+      "what": {
+        "votes": { "high": "ההצבעות הרבות", "low": "ההצבעות המעטות" },
+        "documents": { "high": "המסמכים הרבים", "low": "המסמכים המעטים" },
+        "attendance": { "high": "הנוכחות הגבוהה", "low": "הנוכחות הנמוכה" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "רוב הרבעונים החריגים מאז {{year}} נבעו מהמגפה",
+        "most": "רוב הרבעונים החריגים מאז {{year}} נבעו מ{{measure}}",
+        "often": "הרבעונים החריגים מאז {{year}} נבעו לרוב מ{{measure}}",
+        "newest": "{{when}} בלט בזכות {{what}}"
+      },
+      "summary": {
+        "countOne": "רבעון {{count}} מאז {{year}} בלט.",
+        "countMany": "{{count}} רבעונים מאז {{year}} בלטו.",
+        "pandemic": "{{count}} מהם נבעו מהמגפה, כשהנוכחות ירדה ל־{{attendance}}.",
+        "attendanceOne": "{{count}} מהם נבע מהנוכחות.",
+        "attendanceMany": "{{count}} מהם נבעו מהנוכחות.",
+        "attendanceMoreOne": "{{count}} נוסף נבע מהנוכחות.",
+        "attendanceMoreMany": "{{count}} נוספים נבעו מהנוכחות.",
+        "newest": {
+          "votes": "האחרון, {{quarter}} {{year}}, היו בו {{count}} הצבעות לעומת {{usual}} בדרך כלל.",
+          "votesPlain": "האחרון, {{quarter}} {{year}}, היו בו {{count}} הצבעות.",
+          "documents": {
+            "high": "האחרון, {{quarter}} {{year}}, היו בו {{value}} מסמכים, {{distance}} סטיות תקן מעל הרגיל.",
+            "low": "האחרון, {{quarter}} {{year}}, היו בו {{value}} מסמכים, {{distance}} סטיות תקן מתחת לרגיל."
+          },
+          "attendance": {
+            "high": "האחרון, {{quarter}} {{year}}, הנוכחות בו הייתה {{value}}, {{distance}} סטיות תקן מעל הרגיל.",
+            "low": "האחרון, {{quarter}} {{year}}, הנוכחות בו הייתה {{value}}, {{distance}} סטיות תקן מתחת לרגיל."
+          }
+        },
+        "pick": "בחרו רבעון כדי לראות מה עמד מאחוריו."
+      },
+      "figure": {
+        "unusual": "רבעונים חריגים מאז {{year}}",
+        "attendancePandemic": "נוכחות ברבעוני המגפה, לעומת {{usual}} בדרך כלל",
+        "attendanceDriven": "נוכחות ברבעונים שנבעו מהנוכחות, לעומת {{usual}} בדרך כלל",
+        "newest": {
+          "votes": "הצבעות ב{{quarter}} {{year}}, לעומת {{usual}} בדרך כלל",
+          "votesPlain": "הצבעות ב{{quarter}} {{year}}",
+          "documents": "מסמכים ב{{quarter}} {{year}}",
+          "attendance": "נוכחות ב{{quarter}} {{year}}"
+        },
+        "largest": "המרחק הגדול ביותר מהרגיל, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "אין בנתונים ערך לרבעון זה.",
+        "noAttendance": "אף רבעון בתקופה זו לא נבע מהנוכחות."
+      },
+      "series": {
+        "largest": "המרחק הגדול ביותר מהרגיל"
+      },
+      "explainer": {
+        "main": "כמה רחוק מהרגיל היה כל רבעון חריג, בסטיות תקן (2 ומעלה נחשב חריג).",
+        "usual": "הנוכחות הרגילה, {{usual}}, היא הממוצע של הרבעונים מאז {{first}} שלא נבעו מהנוכחות.",
+        "pandemic": "רבעוני המגפה הם הרבעונים מאפריל 2020 עד יוני 2021 שנבעו מהנוכחות.",
+        "newest": "הרבעון האחרון בייצוא הוא {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "רבעון"
+      },
+      "drill": {
+        "title": "מה עמד מאחוריו",
+        "what": "מה עמד מאחוריו",
+        "link": "פתחו את כל הרבעונים מאז {{first}}",
+        "none": "אין בנתונים מספרים לרבעון זה.",
+        "driven": {
+          "votes": "נבע מההצבעות. כל מדד לעומת הרגיל לאותו רבעון:",
+          "documents": "נבע מהמסמכים. כל מדד לעומת הרגיל לאותו רבעון:",
+          "attendance": "נבע מהנוכחות. כל מדד לעומת הרגיל לאותו רבעון:",
+          "votesAttendance": "נבע מההצבעות ומהנוכחות. כל מדד לעומת הרגיל לאותו רבעון:"
+        },
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "attendance": "נוכחות",
+        "votesUsual": "{{count}} לעומת {{usual}} בדרך כלל",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "אילו רבעונים בלטו, ומה עמד מאחורי האחרון שבהם.",
+        "figures": "הרבעונים החריגים, הנוכחות ברבעוני המגפה, הרבעון החריג האחרון והמרחק הגדול ביותר מהרגיל, עם תאריך ומקור.",
+        "comparison": "כל רבעון חריג מאז 2002 וכמה רחוק היה מהרגיל.",
+        "drill": "מה עמד מאחוריו: הצבעות, מסמכים ונוכחות לעומת הרגיל לאותו רבעון."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "אילו רבעונים היו חריגים מאז 2002?",
+      "lead": "המרחק של כל רבעון מהרגיל, כציר זמן.",
+      "series": {
+        "largest": "המרחק הגדול ביותר מהרגיל",
+        "line": "חריג החל מ־{{from}}"
+      },
+      "explainer": "המרחק הגדול ביותר של כל רבעון מהרגיל מאז {{first}}, ללא קשר לכיוון, בסטיות תקן. הקו ב־2.0 מסמן מתי רבעון נחשב חריג. הטבלה מציגה את שלושת המרחקים של כל רבעון; מרחק שלילי הוא מתחת לרגיל.",
+      "table": {
+        "caption": "שלושת המרחקים של כל רבעון מהרגיל מאז {{first}}",
+        "quarter": "רבעון",
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "attendance": "נוכחות"
       }
     },
     "ministers": {

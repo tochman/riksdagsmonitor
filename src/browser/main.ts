@@ -97,8 +97,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadFrameworkView(() => import('./dashboard-views/pages/pre-election.js')),
   },
   {
+    // US-0106 U16: the main view and its "More charts" view, all on the framework.
     containerId: 'anomaly-detection-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/anomaly-detection.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/anomaly-detection.js')),
   },
   {
     containerId: 'ministry-dashboard',

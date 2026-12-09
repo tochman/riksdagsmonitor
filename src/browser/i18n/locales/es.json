@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Anomalías más recientes con detalles",
       "more_dashboards": "🚨 Más paneles",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Inteligencia de ciclos electorales (1994-2034)</span></a> <a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"coalitions_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Análisis de coaliciones y patrones de votación</span></a> <a href=\"seasonal-patterns_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Patrones estacionales de actividad (2002-2025)</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"ministers_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Riesgo e influencia de ministros del gobierno</span></a> <a href=\"risk_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Evaluación de riesgo y detección de anomalías</span></a>",
-      "page_title": "🚨 Detección de anomalías y sistema de alerta temprana | Riksdagsmonitor"
+      "page_title": "Actividad inusual: los trimestres que se alejaron del patrón habitual del Riksdag desde 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Saltar al contenido principal",
@@ -817,8 +817,6 @@
       "pairs": "Pares de partidos comparados",
       "votesHeld": "Votaciones celebradas",
       "perYear": "Votaciones por año",
-      "unusualQuarters": "Trimestres inusuales",
-      "criticalQuarters": "Trimestres muy inusuales",
       "bills": "Proyectos de ley del gobierno",
       "members": "Diputados contados",
       "highest": "Más alto: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Votaciones celebradas",
       "quarter": "Trimestre {{quarter}}",
       "quarterHeading": "Trimestre",
-      "kind": "Tipo",
       "bills": "Proyectos de ley del gobierno",
       "riskScore": "Puntuación de riesgo media",
       "riskLevel": "Nivel de riesgo",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Trimestres inusuales",
-      "finding": "Lo más común: {{type}} ({{count}} de {{total}} trimestres inusuales)",
-      "explainer": "Trimestres cuyas votaciones, asistencia o documentos se alejaron mucho de lo normal para la época del año. Trimestres inusuales: {{total}}.",
-      "types": {
-        "attendance": "Asistencia inusual",
-        "votes": "Número de votaciones inusual",
-        "document": "Número de documentos inusual",
-        "votesAndAttendance": "Votaciones y asistencia inusuales"
+      "lede": "Trimestres en los que la actividad del Riksdag se alejó mucho de su patrón habitual.",
+      "periods": {
+        "since": "Desde {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "ene–mar", "2": "abr–jun", "3": "jul–sep", "4": "oct–dic" },
+        "long": { "1": "enero–marzo", "2": "abril–junio", "3": "julio–septiembre", "4": "octubre–diciembre" },
+        "words": { "1": "enero a marzo", "2": "abril a junio", "3": "julio a septiembre", "4": "octubre a diciembre" }
+      },
+      "countWords": {
+        "1": "Uno", "2": "Dos", "3": "Tres", "4": "Cuatro", "5": "Cinco", "6": "Seis", "7": "Siete", "8": "Ocho", "9": "Nueve", "10": "Diez",
+        "11": "Once", "12": "Doce", "13": "Trece", "14": "Catorce", "15": "Quince", "16": "Dieciséis", "17": "Diecisiete", "18": "Dieciocho", "19": "Diecinueve", "20": "Veinte"
+      },
+      "measure": {
+        "votes": "las votaciones",
+        "documents": "los documentos",
+        "attendance": "la asistencia"
+      },
+      "when": {
+        "1": "el inicio de {{year}}",
+        "2": "la primavera de {{year}}",
+        "3": "el verano de {{year}}",
+        "4": "el final de {{year}}"
+      },
+      "what": {
+        "votes": { "high": "sus muchas votaciones", "low": "sus pocas votaciones" },
+        "documents": { "high": "sus muchos documentos", "low": "sus pocos documentos" },
+        "attendance": { "high": "su alta asistencia", "low": "su baja asistencia" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "La mayoría de los trimestres inusuales desde {{year}} se debieron a la pandemia",
+        "most": "La mayoría de los trimestres inusuales desde {{year}} se debieron a {{measure}}",
+        "often": "Los trimestres inusuales desde {{year}} se debieron sobre todo a {{measure}}",
+        "newest": "{{when}} destacó por {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} trimestre desde {{year}} destacó.",
+        "countMany": "{{count}} trimestres desde {{year}} destacaron.",
+        "pandemic": "{{count}} se debieron a la pandemia, cuando la asistencia cayó al {{attendance}}.",
+        "attendanceOne": "{{count}} se debió a la asistencia.",
+        "attendanceMany": "{{count}} se debieron a la asistencia.",
+        "attendanceMoreOne": "{{count}} más se debió a la asistencia.",
+        "attendanceMoreMany": "{{count}} más se debieron a la asistencia.",
+        "newest": {
+          "votes": "El más reciente, {{quarter}} de {{year}}, tuvo {{count}} votaciones frente a las {{usual}} habituales.",
+          "votesPlain": "El más reciente, {{quarter}} de {{year}}, tuvo {{count}} votaciones.",
+          "documents": {
+            "high": "El más reciente, {{quarter}} de {{year}}, tuvo {{value}} documentos, {{distance}} desviaciones típicas por encima de lo normal.",
+            "low": "El más reciente, {{quarter}} de {{year}}, tuvo {{value}} documentos, {{distance}} desviaciones típicas por debajo de lo normal."
+          },
+          "attendance": {
+            "high": "El más reciente, {{quarter}} de {{year}}, tuvo una asistencia del {{value}}, {{distance}} desviaciones típicas por encima de lo normal.",
+            "low": "El más reciente, {{quarter}} de {{year}}, tuvo una asistencia del {{value}}, {{distance}} desviaciones típicas por debajo de lo normal."
+          }
+        },
+        "pick": "Elija un trimestre para ver qué lo provocó."
+      },
+      "figure": {
+        "unusual": "Trimestres inusuales desde {{year}}",
+        "attendancePandemic": "Asistencia en los trimestres de la pandemia, frente al {{usual}} habitual",
+        "attendanceDriven": "Asistencia en los trimestres debidos a la asistencia, frente al {{usual}} habitual",
+        "newest": {
+          "votes": "Votaciones en {{quarter}} de {{year}}, frente a las {{usual}} habituales",
+          "votesPlain": "Votaciones en {{quarter}} de {{year}}",
+          "documents": "Documentos en {{quarter}} de {{year}}",
+          "attendance": "Asistencia en {{quarter}} de {{year}}"
+        },
+        "largest": "Mayor distancia de lo normal, {{quarter}} de {{year}}"
+      },
+      "na": {
+        "noValue": "Los datos no tienen valor para este trimestre.",
+        "noAttendance": "Ningún trimestre del período se debió a la asistencia."
+      },
+      "series": {
+        "largest": "Mayor distancia de lo normal"
+      },
+      "explainer": {
+        "main": "Cuánto se alejó de lo normal cada trimestre inusual, en desviaciones típicas (2 o más se considera inusual).",
+        "usual": "La asistencia habitual, {{usual}}, es la media de los trimestres desde {{first}} que no se debieron a la asistencia.",
+        "pandemic": "Los trimestres de la pandemia son los trimestres de abril de 2020 a junio de 2021 debidos a la asistencia.",
+        "newest": "El trimestre más reciente de la exportación es {{quarter}} de {{year}}."
+      },
+      "table": {
+        "quarter": "Trimestre"
+      },
+      "drill": {
+        "title": "qué lo provocó",
+        "what": "qué lo provocó",
+        "link": "Abrir todos los trimestres desde {{first}}",
+        "none": "Los datos no tienen cifras para este trimestre.",
+        "driven": {
+          "votes": "Debido a las votaciones. Cada medida frente a lo habitual para ese trimestre:",
+          "documents": "Debido a los documentos. Cada medida frente a lo habitual para ese trimestre:",
+          "attendance": "Debido a la asistencia. Cada medida frente a lo habitual para ese trimestre:",
+          "votesAttendance": "Debido a las votaciones y la asistencia. Cada medida frente a lo habitual para ese trimestre:"
+        },
+        "votes": "Votaciones",
+        "documents": "Documentos",
+        "attendance": "Asistencia",
+        "votesUsual": "{{count}} frente a {{usual}} habituales",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Qué trimestres destacaron y qué provocó el más reciente.",
+        "figures": "Los trimestres inusuales, la asistencia en los trimestres de la pandemia, el trimestre inusual más reciente y la mayor distancia de lo normal, con fecha y fuente.",
+        "comparison": "Cada trimestre inusual desde 2002 y cuánto se alejó de lo normal.",
+        "drill": "Qué lo provocó: votaciones, documentos y asistencia frente a lo habitual para ese trimestre."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "¿Qué trimestres fueron inusuales desde 2002?",
+      "lead": "La distancia de cada trimestre a lo normal, como línea de tiempo.",
+      "series": {
+        "largest": "Mayor distancia de lo normal",
+        "line": "Inusual desde {{from}}"
+      },
+      "explainer": "La mayor distancia de cada trimestre a lo normal desde {{first}}, sin importar el sentido, en desviaciones típicas. La línea en 2,0 marca dónde un trimestre se considera inusual. La tabla da las tres distancias de cada trimestre; una distancia negativa está por debajo de lo normal.",
+      "table": {
+        "caption": "Las tres distancias de cada trimestre a lo normal desde {{first}}",
+        "quarter": "Trimestre",
+        "votes": "Votaciones",
+        "documents": "Documentos",
+        "attendance": "Asistencia"
       }
     },
     "ministers": {

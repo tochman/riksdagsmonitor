@@ -24,7 +24,8 @@ import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modu
 import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/election-cycle.js';
 import { PRE_ELECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/pre-election.js';
 import { SEASONAL_PATTERNS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/seasonal-patterns.js';
-import { copyElectionCycleFixtures, copyPreElectionFixtures } from '../dashboard-framework/helpers.js';
+import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/anomaly-detection.js';
+import { copyAnomalyDetectionFixtures, copyElectionCycleFixtures, copyPreElectionFixtures } from '../dashboard-framework/helpers.js';
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
 
@@ -52,6 +53,8 @@ beforeEach(() => {
   copyElectionCycleFixtures(ciaDir);
   // US-0106 U14: the Pre-election module's exports.
   copyPreElectionFixtures(ciaDir);
+  // US-0106 U16: the Anomaly detection module's anomaly export (its quarterly export is placed above).
+  copyAnomalyDetectionFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -136,11 +139,12 @@ describe('build-dashboard-summaries', () => {
     const info = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     expect(main({ ciaDir, outDir })).toBe(0);
     // One line per prepared file, the Committees module's four (U10), the Election cycle module's two (U13)
-    // the Pre-election module's two (U14) and the Seasonal patterns module's one (U15) included. The Seasonal
-    // patterns module reads the same quarterly export the Pre-election fixtures already copy.
+    // the Pre-election module's two (U14), the Seasonal patterns module's one (U15) and the Anomaly detection
+    // module's two (U16) included. The Seasonal patterns module reads the same quarterly export the Pre-election
+    // fixtures already copy.
     expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length
       + Object.values(ELECTION_CYCLE_OUTPUTS).length + Object.values(PRE_ELECTION_OUTPUTS).length
-      + Object.values(SEASONAL_PATTERNS_OUTPUTS).length);
+      + Object.values(SEASONAL_PATTERNS_OUTPUTS).length + Object.values(ANOMALY_DETECTION_OUTPUTS).length);
     info.mockRestore();
   });
 

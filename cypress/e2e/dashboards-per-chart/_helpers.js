@@ -15,7 +15,8 @@
  *      `seasonal-patterns.cy.js` tests it directly, not through this inventory)
  *   7. /dashboards/pre-election.html (on the framework since US-0106 U14;
  *      `pre-election.cy.js` tests it directly, not through this inventory)
- *   8. /dashboards/anomaly-detection.html
+ *   8. /dashboards/anomaly-detection.html (on the framework since US-0106 U16;
+ *      `anomaly-detection.cy.js` tests it directly, not through this inventory)
  *   9. /dashboards/ministers.html
  *  10. /dashboards/risk.html
  *
@@ -98,25 +99,6 @@ export const DASHBOARDS = Object.freeze([
     ],
     d3Containers: [
       { id: 'coalitionNetwork', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Anomaly Detection Dashboard',
-    slug: 'anomaly-detection',
-    path: '/dashboards/anomaly-detection.html',
-    containerId: 'anomaly-detection-dashboard',
-    charts: [
-      { id: 'anomaly-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'zscore-distribution-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'anomaly-type-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'quarterly-frequency-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'severity-heatmap', minChildren: 1 },
-    ],
-    filters: [
-      { id: 'anomaly-severity-filter', minOptions: 2 },
-      { id: 'anomaly-type-filter', minOptions: 2 },
     ],
   },
   {

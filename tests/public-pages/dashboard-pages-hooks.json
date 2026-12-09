@@ -198,30 +198,18 @@
       "slug": "anomaly-detection",
       "frameworkId": "anomaly-detection-framework",
       "containerId": "anomaly-detection-dashboard",
-      "canvasIds": ["anomaly-timeline-chart", "zscore-distribution-chart", "anomaly-type-chart", "quarterly-frequency-chart"],
+      "note": "Re-recorded 2026-12-09 for US-0106 U16 (US15.1, AC15.1.4): the page was rebuilt on its refined board. The alert banner, the 4 filters, the 4 dropped charts, the heat map and the recent-anomalies feed are gone, and the container now holds the 1 \"More charts\" view as a framework view.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.anomalyDetection.title",
-        "dashboards.anomaly-detection.anomaly_frequency_by_quarter",
-        "dashboards.anomaly-detection.anomaly_timeline_2002_2026",
-        "dashboards.anomaly-detection.anomaly_type_distribution",
-        "dashboards.anomaly-detection.ballot_vs_document_anomaly_distribution",
-        "dashboards.anomaly-detection.chronological_view_of_detected_anomalies",
-        "dashboards.anomaly-detection.critical_anomaly_detected",
-        "dashboards.anomaly-detection.dismiss",
-        "dashboards.anomaly-detection.grid_showing_anomaly_severity_by",
-        "dashboards.anomaly-detection.most_recent_anomalies_with_details",
-        "dashboards.anomaly-detection.normal_curve_with_outlier_markers",
-        "dashboards.anomaly-detection.q1_q4_anomaly_counts_across",
-        "dashboards.anomaly-detection.recent_anomalies_last_5",
-        "dashboards.anomaly-detection.severity_heat_map_year_quarter",
-        "dashboards.anomaly-detection.statistical_outlier_identification_in_swedish",
-        "dashboards.anomaly-detection.z_score_distribution"
+        "dashboardViews.anomalyDetectionTimeline.lead",
+        "dashboardViews.anomalyDetectionTimeline.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "42b14790dec0d17fafdd53affcb77bb260382d7d5a49844e4245d697d719d742"
+      "containerHash": "151ae2a41ee7684e395d199877925ac865a117a6fb9a93021d6b8446aca44b0d"
     },
     {
       "file": "dashboards/risk.html",

@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "أحدث الشذوذات مع التفاصيل",
       "more_dashboards": "🚨 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🚨 كشف الشذوذ ونظام الإنذار المبكر | Riksdagsmonitor"
+      "page_title": "نشاط غير معتاد: الأرباع التي ابتعدت عن النمط المعتاد للبرلمان السويدي منذ 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -817,8 +817,6 @@
       "pairs": "أزواج الأحزاب المقارنة",
       "votesHeld": "عمليات التصويت",
       "perYear": "عمليات التصويت في السنة",
-      "unusualQuarters": "أرباع غير عادية",
-      "criticalQuarters": "أرباع غير عادية جدًا",
       "bills": "مشاريع قوانين الحكومة",
       "members": "الأعضاء المحسوبون",
       "highest": "الأعلى: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "عمليات التصويت",
       "quarter": "الربع {{quarter}}",
       "quarterHeading": "الربع",
-      "kind": "النوع",
       "bills": "مشاريع قوانين الحكومة",
       "riskScore": "متوسط درجة المخاطر",
       "riskLevel": "مستوى المخاطر",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "أرباع غير عادية",
-      "finding": "الأكثر شيوعًا: {{type}} ({{count}} من {{total}} أرباع غير عادية)",
-      "explainer": "أرباع كانت فيها عمليات التصويت أو الحضور أو الوثائق بعيدة عن المعتاد في ذلك الوقت من السنة. الأرباع غير العادية: {{total}}.",
-      "types": {
-        "attendance": "حضور غير عادي",
-        "votes": "عدد غير عادي من عمليات التصويت",
-        "document": "عدد غير عادي من الوثائق",
-        "votesAndAttendance": "تصويت وحضور غير عاديين"
+      "lede": "أرباع ابتعد فيها نشاط البرلمان السويدي كثيرًا عن نمطه المعتاد.",
+      "periods": {
+        "since": "منذ {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "long": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "words": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" }
+      },
+      "countWords": {
+        "1": "واحد", "2": "اثنان", "3": "ثلاثة", "4": "أربعة", "5": "خمسة", "6": "ستة", "7": "سبعة", "8": "ثمانية", "9": "تسعة", "10": "عشرة",
+        "11": "أحد عشر", "12": "اثنا عشر", "13": "ثلاثة عشر", "14": "أربعة عشر", "15": "خمسة عشر", "16": "ستة عشر", "17": "سبعة عشر", "18": "ثمانية عشر", "19": "تسعة عشر", "20": "عشرون"
+      },
+      "measure": {
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور"
+      },
+      "when": {
+        "1": "بداية {{year}}",
+        "2": "ربيع {{year}}",
+        "3": "صيف {{year}}",
+        "4": "نهاية {{year}}"
+      },
+      "what": {
+        "votes": { "high": "كثرة عمليات التصويت فيه", "low": "قلة عمليات التصويت فيه" },
+        "documents": { "high": "كثرة الوثائق فيه", "low": "قلة الوثائق فيه" },
+        "attendance": { "high": "ارتفاع الحضور فيه", "low": "انخفاض الحضور فيه" }
+      },
+      "finding": {
+        "join": "{{first}}؛ {{then}}",
+        "pandemic": "معظم الأرباع غير العادية منذ {{year}} جاءت من الجائحة",
+        "most": "معظم الأرباع غير العادية منذ {{year}} كان وراءها {{measure}}",
+        "often": "كان وراء الأرباع غير العادية منذ {{year}} في الغالب {{measure}}",
+        "newest": "تميّز {{when}} بـ{{what}}"
+      },
+      "summary": {
+        "countOne": "تميّز ربع {{count}} منذ {{year}}.",
+        "countMany": "تميّز {{count}} أرباع منذ {{year}}.",
+        "pandemic": "{{count}} منها جاءت من الجائحة، حين انخفض الحضور إلى {{attendance}}.",
+        "attendanceOne": "{{count}} منها كان وراءه الحضور.",
+        "attendanceMany": "{{count}} منها كان وراءها الحضور.",
+        "attendanceMoreOne": "{{count}} آخر كان وراءه الحضور.",
+        "attendanceMoreMany": "{{count}} أخرى كان وراءها الحضور.",
+        "newest": {
+          "votes": "الأحدث، {{quarter}} {{year}}، شهد {{count}} عملية تصويت مقابل {{usual}} في العادة.",
+          "votesPlain": "الأحدث، {{quarter}} {{year}}، شهد {{count}} عملية تصويت.",
+          "documents": {
+            "high": "الأحدث، {{quarter}} {{year}}، شهد {{value}} وثيقة، أي {{distance}} انحرافات معيارية فوق المعتاد.",
+            "low": "الأحدث، {{quarter}} {{year}}، شهد {{value}} وثيقة، أي {{distance}} انحرافات معيارية دون المعتاد."
+          },
+          "attendance": {
+            "high": "الأحدث، {{quarter}} {{year}}، شهد حضورًا بنسبة {{value}}، أي {{distance}} انحرافات معيارية فوق المعتاد.",
+            "low": "الأحدث، {{quarter}} {{year}}، شهد حضورًا بنسبة {{value}}، أي {{distance}} انحرافات معيارية دون المعتاد."
+          }
+        },
+        "pick": "اختر ربعًا لترى ما الذي كان وراءه."
+      },
+      "figure": {
+        "unusual": "الأرباع غير العادية منذ {{year}}",
+        "attendancePandemic": "الحضور في أرباع الجائحة، مقابل {{usual}} في العادة",
+        "attendanceDriven": "الحضور في الأرباع التي كان وراءها الحضور، مقابل {{usual}} في العادة",
+        "newest": {
+          "votes": "عمليات التصويت في {{quarter}} {{year}}، مقابل {{usual}} في العادة",
+          "votesPlain": "عمليات التصويت في {{quarter}} {{year}}",
+          "documents": "الوثائق في {{quarter}} {{year}}",
+          "attendance": "الحضور في {{quarter}} {{year}}"
+        },
+        "largest": "أكبر بُعد عن المعتاد، {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الربع.",
+        "noAttendance": "لم يكن الحضور وراء أي ربع في هذه الفترة."
+      },
+      "series": {
+        "largest": "أكبر بُعد عن المعتاد"
+      },
+      "explainer": {
+        "main": "مدى بُعد كل ربع غير عادي عن المعتاد، بالانحرافات المعيارية (2 فأكثر يُعد غير عادي).",
+        "usual": "الحضور المعتاد، {{usual}}، هو متوسط الأرباع منذ {{first}} التي لم يكن وراءها الحضور.",
+        "pandemic": "أرباع الجائحة هي الأرباع من أبريل 2020 إلى يونيو 2021 التي كان وراءها الحضور.",
+        "newest": "أحدث ربع في البيانات المصدّرة هو {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "الربع"
+      },
+      "drill": {
+        "title": "ما الذي كان وراءه",
+        "what": "ما الذي كان وراءه",
+        "link": "افتح كل الأرباع منذ {{first}}",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الربع.",
+        "driven": {
+          "votes": "وراءه عمليات التصويت. كل مقياس مقابل المعتاد لذلك الربع:",
+          "documents": "وراءه الوثائق. كل مقياس مقابل المعتاد لذلك الربع:",
+          "attendance": "وراءه الحضور. كل مقياس مقابل المعتاد لذلك الربع:",
+          "votesAttendance": "وراءه عمليات التصويت والحضور. كل مقياس مقابل المعتاد لذلك الربع:"
+        },
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور",
+        "votesUsual": "{{count}} مقابل {{usual}} في العادة",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "الأرباع التي تميّزت، وما الذي كان وراء أحدثها.",
+        "figures": "الأرباع غير العادية، والحضور في أرباع الجائحة، وأحدث ربع غير عادي، وأكبر بُعد عن المعتاد، مع التاريخ والمصدر.",
+        "comparison": "كل ربع غير عادي منذ 2002 ومدى بُعده عن المعتاد.",
+        "drill": "ما الذي كان وراءه: عمليات التصويت والوثائق والحضور مقابل المعتاد لذلك الربع."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "أي الأرباع كانت غير عادية منذ 2002؟",
+      "lead": "بُعد كل ربع عن المعتاد، على خط زمني.",
+      "series": {
+        "largest": "أكبر بُعد عن المعتاد",
+        "line": "غير عادي ابتداءً من {{from}}"
+      },
+      "explainer": "أكبر بُعد لكل ربع عن المعتاد منذ {{first}}، بصرف النظر عن الاتجاه، بالانحرافات المعيارية. يحدد الخط عند 2.0 متى يُعد الربع غير عادي. يعرض الجدول الأبعاد الثلاثة لكل ربع؛ البُعد السالب دون المعتاد.",
+      "table": {
+        "caption": "الأبعاد الثلاثة لكل ربع عن المعتاد منذ {{first}}",
+        "quarter": "الربع",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور"
       }
     },
     "ministers": {

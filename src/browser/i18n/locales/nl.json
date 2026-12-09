@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Meest recente anomalieën met details",
       "more_dashboards": "🚨 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem | Riksdagsmonitor"
+      "page_title": "Ongewone activiteit: de kwartalen die sinds 2002 ver van het gebruikelijke patroon van de Riksdag lagen | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -817,8 +817,6 @@
       "pairs": "Vergeleken partijparen",
       "votesHeld": "Gehouden stemmingen",
       "perYear": "Stemmingen per jaar",
-      "unusualQuarters": "Ongewone kwartalen",
-      "criticalQuarters": "Zeer ongewone kwartalen",
       "bills": "Wetsvoorstellen van de regering",
       "members": "Getelde leden",
       "highest": "Hoogste: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Gehouden stemmingen",
       "quarter": "Kwartaal {{quarter}}",
       "quarterHeading": "Kwartaal",
-      "kind": "Soort",
       "bills": "Wetsvoorstellen van de regering",
       "riskScore": "Gemiddelde risicoscore",
       "riskLevel": "Risiconiveau",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Ongewone kwartalen",
-      "finding": "Meest voorkomend: {{type}} ({{count}} van {{total}} ongewone kwartalen)",
-      "explainer": "Kwartalen waarin stemmingen, aanwezigheid of documenten ver van normaal lagen voor die tijd van het jaar. Ongewone kwartalen: {{total}}.",
-      "types": {
-        "attendance": "Ongewone aanwezigheid",
-        "votes": "Ongewoon aantal stemmingen",
-        "document": "Ongewoon aantal documenten",
-        "votesAndAttendance": "Ongewone stemmingen en aanwezigheid"
+      "lede": "Kwartalen waarin het werk van de Riksdag ver van het gebruikelijke patroon lag.",
+      "periods": {
+        "since": "Sinds {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "jan–mrt", "2": "apr–jun", "3": "jul–sep", "4": "okt–dec" },
+        "long": { "1": "januari–maart", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari tot maart", "2": "april tot juni", "3": "juli tot september", "4": "oktober tot december" }
+      },
+      "countWords": {
+        "1": "Eén", "2": "Twee", "3": "Drie", "4": "Vier", "5": "Vijf", "6": "Zes", "7": "Zeven", "8": "Acht", "9": "Negen", "10": "Tien",
+        "11": "Elf", "12": "Twaalf", "13": "Dertien", "14": "Veertien", "15": "Vijftien", "16": "Zestien", "17": "Zeventien", "18": "Achttien", "19": "Negentien", "20": "Twintig"
+      },
+      "measure": {
+        "votes": "de stemmingen",
+        "documents": "de documenten",
+        "attendance": "de aanwezigheid"
+      },
+      "when": {
+        "1": "begin {{year}}",
+        "2": "het voorjaar van {{year}}",
+        "3": "de zomer van {{year}}",
+        "4": "eind {{year}}"
+      },
+      "what": {
+        "votes": { "high": "zijn vele stemmingen", "low": "zijn weinige stemmingen" },
+        "documents": { "high": "zijn vele documenten", "low": "zijn weinige documenten" },
+        "attendance": { "high": "zijn hoge aanwezigheid", "low": "zijn lage aanwezigheid" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "De meeste ongewone kwartalen sinds {{year}} kwamen door de pandemie",
+        "most": "De meeste ongewone kwartalen sinds {{year}} kwamen door {{measure}}",
+        "often": "Ongewone kwartalen sinds {{year}} kwamen meestal door {{measure}}",
+        "newest": "{{when}} viel op door {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} kwartaal sinds {{year}} viel op.",
+        "countMany": "{{count}} kwartalen sinds {{year}} vielen op.",
+        "pandemic": "{{count}} kwamen door de pandemie, toen de aanwezigheid daalde tot {{attendance}}.",
+        "attendanceOne": "{{count}} kwam door de aanwezigheid.",
+        "attendanceMany": "{{count}} kwamen door de aanwezigheid.",
+        "attendanceMoreOne": "{{count}} ander kwam door de aanwezigheid.",
+        "attendanceMoreMany": "{{count}} andere kwamen door de aanwezigheid.",
+        "newest": {
+          "votes": "Het nieuwste, {{quarter}} {{year}}, had {{count}} stemmingen tegen gewoonlijk {{usual}}.",
+          "votesPlain": "Het nieuwste, {{quarter}} {{year}}, had {{count}} stemmingen.",
+          "documents": {
+            "high": "Het nieuwste, {{quarter}} {{year}}, had {{value}} documenten, {{distance}} standaarddeviaties boven normaal.",
+            "low": "Het nieuwste, {{quarter}} {{year}}, had {{value}} documenten, {{distance}} standaarddeviaties onder normaal."
+          },
+          "attendance": {
+            "high": "Het nieuwste, {{quarter}} {{year}}, had een aanwezigheid van {{value}}, {{distance}} standaarddeviaties boven normaal.",
+            "low": "Het nieuwste, {{quarter}} {{year}}, had een aanwezigheid van {{value}}, {{distance}} standaarddeviaties onder normaal."
+          }
+        },
+        "pick": "Kies een kwartaal om te zien waardoor het kwam."
+      },
+      "figure": {
+        "unusual": "Ongewone kwartalen sinds {{year}}",
+        "attendancePandemic": "Aanwezigheid in de pandemiekwartalen, tegen gewoonlijk {{usual}}",
+        "attendanceDriven": "Aanwezigheid in de kwartalen die door de aanwezigheid kwamen, tegen gewoonlijk {{usual}}",
+        "newest": {
+          "votes": "Stemmingen in {{quarter}} {{year}}, tegen gewoonlijk {{usual}}",
+          "votesPlain": "Stemmingen in {{quarter}} {{year}}",
+          "documents": "Documenten in {{quarter}} {{year}}",
+          "attendance": "Aanwezigheid in {{quarter}} {{year}}"
+        },
+        "largest": "Grootste afstand tot normaal, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit kwartaal.",
+        "noAttendance": "Geen kwartaal in deze periode kwam door de aanwezigheid."
+      },
+      "series": {
+        "largest": "Grootste afstand tot normaal"
+      },
+      "explainer": {
+        "main": "Hoe ver elk ongewoon kwartaal van normaal lag, in standaarddeviaties (2 of meer telt als ongewoon).",
+        "usual": "De gebruikelijke aanwezigheid, {{usual}}, is het gemiddelde van de kwartalen sinds {{first}} die niet door de aanwezigheid kwamen.",
+        "pandemic": "De pandemiekwartalen zijn de kwartalen van april 2020 tot juni 2021 die door de aanwezigheid kwamen.",
+        "newest": "Het nieuwste kwartaal in de export is {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Kwartaal"
+      },
+      "drill": {
+        "title": "waardoor het kwam",
+        "what": "waardoor het kwam",
+        "link": "Alle kwartalen sinds {{first}} openen",
+        "none": "De gegevens hebben geen cijfers voor dit kwartaal.",
+        "driven": {
+          "votes": "Door de stemmingen. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "documents": "Door de documenten. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "attendance": "Door de aanwezigheid. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "votesAttendance": "Door de stemmingen en de aanwezigheid. Elke maat tegen het gebruikelijke voor dat kwartaal:"
+        },
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid",
+        "votesUsual": "{{count}} tegen gewoonlijk {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Welke kwartalen opvielen en waardoor het nieuwste kwam.",
+        "figures": "De ongewone kwartalen, de aanwezigheid in de pandemiekwartalen, het nieuwste ongewone kwartaal en de grootste afstand tot normaal, met datum en bron.",
+        "comparison": "Elk ongewoon kwartaal sinds 2002 en hoe ver het van normaal lag.",
+        "drill": "Waardoor het kwam: stemmingen, documenten en aanwezigheid tegen het gebruikelijke voor dat kwartaal."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Welke kwartalen waren ongewoon sinds 2002?",
+      "lead": "De afstand van elk kwartaal tot normaal, als tijdlijn.",
+      "series": {
+        "largest": "Grootste afstand tot normaal",
+        "line": "Ongewoon vanaf {{from}}"
+      },
+      "explainer": "De grootste afstand van elk kwartaal tot normaal sinds {{first}}, ongeacht de richting, in standaarddeviaties. De lijn bij 2,0 geeft aan waar een kwartaal als ongewoon telt. De tabel geeft de drie afstanden van elk kwartaal; een negatieve afstand ligt onder normaal.",
+      "table": {
+        "caption": "De drie afstanden van elk kwartaal tot normaal sinds {{first}}",
+        "quarter": "Kwartaal",
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid"
       }
     },
     "ministers": {

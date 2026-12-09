@@ -1,5 +1,15 @@
 {
   "files": {
+    "anomaly-quarters.csv": {
+      "asOf": "2026-03-31",
+      "source": "seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv",
+      "rule": "newest-record"
+    },
+    "anomaly-timeline.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
     "attendance-members.csv": {
       "asOf": "2026-12-06",
       "source": "view_riksdagen_politician_sample.csv",

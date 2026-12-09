@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Seneste anomalier med detaljer",
       "more_dashboards": "🚨 Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🚨 Anomalidetektion og system for tidlige advarsler | Riksdagsmonitor"
+      "page_title": "Usædvanlig aktivitet: kvartalerne, der lå langt fra Riksdagens sædvanlige mønster siden 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -817,8 +817,6 @@
       "pairs": "Sammenlignede partipar",
       "votesHeld": "Afstemninger",
       "perYear": "Afstemninger pr. år",
-      "unusualQuarters": "Usædvanlige kvartaler",
-      "criticalQuarters": "Meget usædvanlige kvartaler",
       "bills": "Regeringsforslag",
       "members": "Talte medlemmer",
       "highest": "Højest: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Afstemninger",
       "quarter": "Kvartal {{quarter}}",
       "quarterHeading": "Kvartal",
-      "kind": "Type",
       "bills": "Regeringsforslag",
       "riskScore": "Gennemsnitlig risikoscore",
       "riskLevel": "Risikoniveau",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Usædvanlige kvartaler",
-      "finding": "Mest almindeligt: {{type}} ({{count}} af {{total}} usædvanlige kvartaler)",
-      "explainer": "Kvartaler, hvor afstemninger, fremmøde eller dokumenter lå langt fra det normale for årstiden. Usædvanlige kvartaler: {{total}}.",
-      "types": {
-        "attendance": "Usædvanligt fremmøde",
-        "votes": "Usædvanligt antal afstemninger",
-        "document": "Usædvanligt antal dokumenter",
-        "votesAndAttendance": "Usædvanlige afstemninger og fremmøde"
+      "lede": "Kvartaler, hvor Riksdagens arbejde lå langt fra det sædvanlige mønster.",
+      "periods": {
+        "since": "Siden {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "jan–mar", "2": "apr–jun", "3": "jul–sep", "4": "okt–dec" },
+        "long": { "1": "januar–marts", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januar til marts", "2": "april til juni", "3": "juli til september", "4": "oktober til december" }
+      },
+      "countWords": {
+        "1": "Et", "2": "To", "3": "Tre", "4": "Fire", "5": "Fem", "6": "Seks", "7": "Syv", "8": "Otte", "9": "Ni", "10": "Ti",
+        "11": "Elleve", "12": "Tolv", "13": "Tretten", "14": "Fjorten", "15": "Femten", "16": "Seksten", "17": "Sytten", "18": "Atten", "19": "Nitten", "20": "Tyve"
+      },
+      "measure": {
+        "votes": "afstemningerne",
+        "documents": "dokumenterne",
+        "attendance": "fremmødet"
+      },
+      "when": {
+        "1": "begyndelsen af {{year}}",
+        "2": "foråret {{year}}",
+        "3": "sommeren {{year}}",
+        "4": "slutningen af {{year}}"
+      },
+      "what": {
+        "votes": { "high": "sine mange afstemninger", "low": "sine få afstemninger" },
+        "documents": { "high": "sine mange dokumenter", "low": "sine få dokumenter" },
+        "attendance": { "high": "sit høje fremmøde", "low": "sit lave fremmøde" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "De fleste usædvanlige kvartaler siden {{year}} kom fra pandemien",
+        "most": "De fleste usædvanlige kvartaler siden {{year}} var drevet af {{measure}}",
+        "often": "Usædvanlige kvartaler siden {{year}} var oftest drevet af {{measure}}",
+        "newest": "{{when}} skilte sig ud med {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} kvartal siden {{year}} skilte sig ud.",
+        "countMany": "{{count}} kvartaler siden {{year}} skilte sig ud.",
+        "pandemic": "{{count}} kom fra pandemien, da fremmødet faldt til {{attendance}}.",
+        "attendanceOne": "{{count}} var drevet af fremmødet.",
+        "attendanceMany": "{{count}} var drevet af fremmødet.",
+        "attendanceMoreOne": "{{count}} mere var drevet af fremmødet.",
+        "attendanceMoreMany": "{{count}} mere var drevet af fremmødet.",
+        "newest": {
+          "votes": "Det seneste, {{quarter}} {{year}}, havde {{count}} afstemninger mod sædvanligvis {{usual}}.",
+          "votesPlain": "Det seneste, {{quarter}} {{year}}, havde {{count}} afstemninger.",
+          "documents": {
+            "high": "Det seneste, {{quarter}} {{year}}, havde {{value}} dokumenter, {{distance}} standardafvigelser over det normale.",
+            "low": "Det seneste, {{quarter}} {{year}}, havde {{value}} dokumenter, {{distance}} standardafvigelser under det normale."
+          },
+          "attendance": {
+            "high": "Det seneste, {{quarter}} {{year}}, havde et fremmøde på {{value}}, {{distance}} standardafvigelser over det normale.",
+            "low": "Det seneste, {{quarter}} {{year}}, havde et fremmøde på {{value}}, {{distance}} standardafvigelser under det normale."
+          }
+        },
+        "pick": "Vælg et kvartal for at se, hvad der drev det."
+      },
+      "figure": {
+        "unusual": "Usædvanlige kvartaler siden {{year}}",
+        "attendancePandemic": "Fremmøde i pandemikvartalerne, mod sædvanligvis {{usual}}",
+        "attendanceDriven": "Fremmøde i kvartalerne drevet af fremmødet, mod sædvanligvis {{usual}}",
+        "newest": {
+          "votes": "Afstemninger {{quarter}} {{year}}, mod sædvanligvis {{usual}}",
+          "votesPlain": "Afstemninger {{quarter}} {{year}}",
+          "documents": "Dokumenter {{quarter}} {{year}}",
+          "attendance": "Fremmøde {{quarter}} {{year}}"
+        },
+        "largest": "Største afstand fra det normale, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette kvartal.",
+        "noAttendance": "Intet kvartal i perioden var drevet af fremmødet."
+      },
+      "series": {
+        "largest": "Største afstand fra det normale"
+      },
+      "explainer": {
+        "main": "Hvor langt hvert usædvanligt kvartal lå fra det normale, i standardafvigelser (2 eller mere tæller som usædvanligt).",
+        "usual": "Det sædvanlige fremmøde, {{usual}}, er gennemsnittet af kvartalerne siden {{first}}, der ikke var drevet af fremmødet.",
+        "pandemic": "Pandemikvartalerne er kvartalerne fra april 2020 til juni 2021, der var drevet af fremmødet.",
+        "newest": "Det seneste kvartal i eksporten er {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Kvartal"
+      },
+      "drill": {
+        "title": "hvad der drev det",
+        "what": "hvad der drev det",
+        "link": "Åbn alle kvartaler siden {{first}}",
+        "none": "Dataene har ingen tal for dette kvartal.",
+        "driven": {
+          "votes": "Drevet af afstemningerne. Hvert mål mod det sædvanlige for kvartalet:",
+          "documents": "Drevet af dokumenterne. Hvert mål mod det sædvanlige for kvartalet:",
+          "attendance": "Drevet af fremmødet. Hvert mål mod det sædvanlige for kvartalet:",
+          "votesAttendance": "Drevet af afstemningerne og fremmødet. Hvert mål mod det sædvanlige for kvartalet:"
+        },
+        "votes": "Afstemninger",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde",
+        "votesUsual": "{{count}} mod sædvanligvis {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Hvilke kvartaler der skilte sig ud, og hvad der drev det seneste.",
+        "figures": "De usædvanlige kvartaler, fremmødet i pandemikvartalerne, det seneste usædvanlige kvartal og den største afstand fra det normale, med dato og kilde.",
+        "comparison": "Hvert usædvanligt kvartal siden 2002, og hvor langt det lå fra det normale.",
+        "drill": "Hvad der drev det: afstemninger, dokumenter og fremmøde mod det sædvanlige for kvartalet."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Hvilke kvartaler var usædvanlige siden 2002?",
+      "lead": "Hvert kvartals afstand fra det normale som en tidslinje.",
+      "series": {
+        "largest": "Største afstand fra det normale",
+        "line": "Usædvanligt fra {{from}}"
+      },
+      "explainer": "Hvert kvartals største afstand fra det normale siden {{first}}, uanset retning, i standardafvigelser. Linjen ved 2,0 viser, hvor et kvartal tæller som usædvanligt. Tabellen giver kvartalets tre afstande; en negativ afstand ligger under det normale.",
+      "table": {
+        "caption": "Hvert kvartals tre afstande fra det normale siden {{first}}",
+        "quarter": "Kvartal",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde"
       }
     },
     "ministers": {

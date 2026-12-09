@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Viimeisimmät anomaliat yksityiskohtineen",
       "more_dashboards": "🚨 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä | Riksdagsmonitor"
+      "page_title": "Poikkeava toiminta: neljännekset, jotka poikkesivat valtiopäivien tavallisesta vuodesta 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -817,8 +817,6 @@
       "pairs": "Verratut puolueparit",
       "votesHeld": "Äänestykset",
       "perYear": "Äänestyksiä vuodessa",
-      "unusualQuarters": "Poikkeukselliset neljännekset",
-      "criticalQuarters": "Erittäin poikkeukselliset neljännekset",
       "bills": "Hallituksen esitykset",
       "members": "Lasketut jäsenet",
       "highest": "Korkein: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Äänestykset",
       "quarter": "Neljännes {{quarter}}",
       "quarterHeading": "Neljännes",
-      "kind": "Laji",
       "bills": "Hallituksen esitykset",
       "riskScore": "Keskimääräinen riskipistemäärä",
       "riskLevel": "Riskitaso",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Poikkeukselliset neljännekset",
-      "finding": "Yleisin: {{type}} ({{count}}/{{total}} poikkeuksellisesta neljänneksestä)",
-      "explainer": "Neljännekset, joiden äänestykset, läsnäolo tai asiakirjat poikkesivat paljon vuodenajan tavallisesta. Poikkeukselliset neljännekset: {{total}}.",
-      "types": {
-        "attendance": "Poikkeuksellinen läsnäolo",
-        "votes": "Poikkeuksellinen määrä äänestyksiä",
-        "document": "Poikkeuksellinen määrä asiakirjoja",
-        "votesAndAttendance": "Poikkeukselliset äänestykset ja läsnäolo"
+      "lede": "Neljännekset, joina valtiopäivien toiminta poikkesi selvästi tavallisesta.",
+      "periods": {
+        "since": "Vuodesta {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "tammi–maalis", "2": "huhti–kesä", "3": "heinä–syys", "4": "loka–joulu" },
+        "long": { "1": "tammi–maaliskuu", "2": "huhti–kesäkuu", "3": "heinä–syyskuu", "4": "loka–joulukuu" },
+        "words": { "1": "tammikuusta maaliskuuhun", "2": "huhtikuusta kesäkuuhun", "3": "heinäkuusta syyskuuhun", "4": "lokakuusta joulukuuhun" }
+      },
+      "countWords": {
+        "1": "Yksi", "2": "Kaksi", "3": "Kolme", "4": "Neljä", "5": "Viisi", "6": "Kuusi", "7": "Seitsemän", "8": "Kahdeksan", "9": "Yhdeksän", "10": "Kymmenen",
+        "11": "Yksitoista", "12": "Kaksitoista", "13": "Kolmetoista", "14": "Neljätoista", "15": "Viisitoista", "16": "Kuusitoista", "17": "Seitsemäntoista", "18": "Kahdeksantoista", "19": "Yhdeksäntoista", "20": "Kaksikymmentä"
+      },
+      "measure": {
+        "votes": "äänestykset",
+        "documents": "asiakirjat",
+        "attendance": "läsnäolo"
+      },
+      "when": {
+        "1": "alkuvuosi {{year}}",
+        "2": "kevät {{year}}",
+        "3": "kesä {{year}}",
+        "4": "loppuvuosi {{year}}"
+      },
+      "what": {
+        "votes": { "high": "monien äänestystensä vuoksi", "low": "vähäisten äänestystensä vuoksi" },
+        "documents": { "high": "monien asiakirjojensa vuoksi", "low": "vähäisten asiakirjojensa vuoksi" },
+        "attendance": { "high": "korkean läsnäolonsa vuoksi", "low": "matalan läsnäolonsa vuoksi" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "Useimmat poikkeukselliset neljännekset vuodesta {{year}} johtuivat pandemiasta",
+        "most": "Useimpien poikkeuksellisten neljännesten taustalla vuodesta {{year}} olivat {{measure}}",
+        "often": "Poikkeuksellisten neljännesten taustalla vuodesta {{year}} olivat useimmin {{measure}}",
+        "newest": "{{when}} erottui {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} neljännes vuodesta {{year}} erottui.",
+        "countMany": "{{count}} neljännestä vuodesta {{year}} erottui.",
+        "pandemic": "{{count}} johtui pandemiasta, jolloin läsnäolo oli vain {{attendance}}.",
+        "attendanceOne": "{{count}} johtui läsnäolosta.",
+        "attendanceMany": "{{count}} johtui läsnäolosta.",
+        "attendanceMoreOne": "{{count}} muu johtui läsnäolosta.",
+        "attendanceMoreMany": "{{count}} muuta johtui läsnäolosta.",
+        "newest": {
+          "votes": "Uusimmassa, {{quarter}} {{year}}, oli {{count}} äänestystä, kun tavallisesti {{usual}}.",
+          "votesPlain": "Uusimmassa, {{quarter}} {{year}}, oli {{count}} äänestystä.",
+          "documents": {
+            "high": "Uusimmassa, {{quarter}} {{year}}, oli {{value}} asiakirjaa, {{distance}} keskihajontaa tavallista enemmän.",
+            "low": "Uusimmassa, {{quarter}} {{year}}, oli {{value}} asiakirjaa, {{distance}} keskihajontaa tavallista vähemmän."
+          },
+          "attendance": {
+            "high": "Uusimmassa, {{quarter}} {{year}}, läsnäolo oli {{value}}, {{distance}} keskihajontaa tavallista korkeampi.",
+            "low": "Uusimmassa, {{quarter}} {{year}}, läsnäolo oli {{value}}, {{distance}} keskihajontaa tavallista matalampi."
+          }
+        },
+        "pick": "Valitse neljännes nähdäksesi, mikä sen aiheutti."
+      },
+      "figure": {
+        "unusual": "Poikkeukselliset neljännekset vuodesta {{year}}",
+        "attendancePandemic": "Läsnäolo pandemianeljänneksillä, tavallisesti {{usual}}",
+        "attendanceDriven": "Läsnäolo neljänneksillä, jotka johtuivat läsnäolosta, tavallisesti {{usual}}",
+        "newest": {
+          "votes": "Äänestykset {{quarter}} {{year}}, tavallisesti {{usual}}",
+          "votesPlain": "Äänestykset {{quarter}} {{year}}",
+          "documents": "Asiakirjat {{quarter}} {{year}}",
+          "attendance": "Läsnäolo {{quarter}} {{year}}"
+        },
+        "largest": "Suurin etäisyys tavallisesta, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Aineistossa ei ole arvoa tälle neljännekselle.",
+        "noAttendance": "Mikään jakson neljännes ei johtunut läsnäolosta."
+      },
+      "series": {
+        "largest": "Suurin etäisyys tavallisesta"
+      },
+      "explainer": {
+        "main": "Kuinka kaukana kukin poikkeuksellinen neljännes oli tavallisesta, keskihajontoina (2 tai enemmän on poikkeuksellinen).",
+        "usual": "Tavallinen läsnäolo, {{usual}}, on niiden neljännesten keskiarvo vuodesta {{first}}, jotka eivät johtuneet läsnäolosta.",
+        "pandemic": "Pandemianeljännekset ovat huhtikuun 2020 ja kesäkuun 2021 väliset neljännekset, jotka johtuivat läsnäolosta.",
+        "newest": "Viennin uusin neljännes on {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Neljännes"
+      },
+      "drill": {
+        "title": "mikä sen aiheutti",
+        "what": "mikä sen aiheutti",
+        "link": "Avaa kaikki neljännekset vuodesta {{first}}",
+        "none": "Aineistossa ei ole lukuja tälle neljännekselle.",
+        "driven": {
+          "votes": "Taustalla äänestykset. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "documents": "Taustalla asiakirjat. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "attendance": "Taustalla läsnäolo. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "votesAttendance": "Taustalla äänestykset ja läsnäolo. Kukin mittari suhteessa neljänneksen tavalliseen:"
+        },
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo",
+        "votesUsual": "{{count}}, tavallisesti {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Mitkä neljännekset erottuivat ja mikä aiheutti uusimman.",
+        "figures": "Poikkeukselliset neljännekset, läsnäolo pandemianeljänneksillä, uusin poikkeuksellinen neljännes ja suurin etäisyys tavallisesta, päiväyksen ja lähteen kanssa.",
+        "comparison": "Jokainen poikkeuksellinen neljännes vuodesta 2002 ja kuinka kaukana se oli tavallisesta.",
+        "drill": "Mikä sen aiheutti: äänestykset, asiakirjat ja läsnäolo suhteessa neljänneksen tavalliseen."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Mitkä neljännekset olivat poikkeuksellisia vuodesta 2002?",
+      "lead": "Jokaisen neljänneksen etäisyys tavallisesta aikajanana.",
+      "series": {
+        "largest": "Suurin etäisyys tavallisesta",
+        "line": "Poikkeuksellinen alkaen {{from}}"
+      },
+      "explainer": "Jokaisen neljänneksen suurin etäisyys tavallisesta vuodesta {{first}}, suunnasta riippumatta, keskihajontoina. Viiva kohdassa 2,0 näyttää, mistä neljännes on poikkeuksellinen. Taulukko antaa neljänneksen kolme etäisyyttä; negatiivinen etäisyys on tavallista alempana.",
+      "table": {
+        "caption": "Jokaisen neljänneksen kolme etäisyyttä tavallisesta vuodesta {{first}}",
+        "quarter": "Neljännes",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo"
       }
     },
     "ministers": {

@@ -18,6 +18,7 @@ import Papa from 'papaparse';
 
 import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
 import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
+import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/anomaly-detection.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
 import {
@@ -111,6 +112,17 @@ export function copyPreElectionFixtures(ciaDir: string): void {
     mkdirSync(dirname(path), { recursive: true });
     copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
   }
+}
+
+/**
+ * Copy the Anomaly detection builder's anomaly export fixture (US-0106 U16)
+ * into `ciaDir`. Its other export, the quarterly one, is the one the
+ * Pre-election fixtures already place.
+ */
+export function copyAnomalyDetectionFixtures(ciaDir: string): void {
+  const path = join(ciaDir, ANOMALY_DETECTION_EXPORTS.quarters);
+  mkdirSync(dirname(path), { recursive: true });
+  copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', 'seasonal-anomaly-detection.csv'), path);
 }
 
 /** The same tables with every row removed (header-only files). */

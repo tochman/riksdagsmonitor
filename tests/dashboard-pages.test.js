@@ -46,13 +46,14 @@ const DASHBOARDS = [
 
 /**
  * Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle,
- * U14: Pre-election, U15: Seasonal patterns).
+ * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection).
  */
 const RELATED_ON_BOARD = {
   committees: ['committee-workload', 'ministers', 'close-votes'],
   'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
   'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
   'seasonal-patterns': ['election-cycle', 'anomaly-detection', 'pre-election'],
+  'anomaly-detection': ['seasonal-patterns', 'election-cycle', 'attendance'],
 };
 
 // Each dashboard exists once, in English; the browser translates it into
@@ -254,8 +255,8 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['pre-election', 'votes in election years'],
   // anomaly-detection
   ['anomaly-detection', 'anomaly detection'],
-  ['anomaly-detection', 'severity heatmap'],
-  ['anomaly-detection', 'behavioral anomalies'],
+  ['anomaly-detection', 'unusual quarters'],
+  ['anomaly-detection', 'distance from normal'],
   // ministers
   ['ministers', 'government ministers'],
   ['ministers', 'minister risk'],

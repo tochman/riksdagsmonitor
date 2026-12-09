@@ -13,7 +13,6 @@
 import { describe, expect, it } from 'vitest';
 
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { anomalyDetectionView } from '../../src/browser/dashboard-views/existing/anomaly-detection.js';
 import { coalitionsView } from '../../src/browser/dashboard-views/existing/coalitions.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
@@ -140,33 +139,7 @@ describe('coalitionsView — how often two parties vote alike', () => {
 
 // The Pre-election view moved to its own tests (US-0106 U14): tests/dashboard-views/pre-election.test.ts.
 
-describe('anomalyDetectionView — unusual quarters', () => {
-  const { build, periods, empty } = setUp(anomalyDetectionView, 'seasonal-anomalies.csv');
-
-  it('loads the seasonal anomalies', () => {
-    expect(Object.values(anomalyDetectionView.sources)[0]?.path)
-      .toBe('/cia-data/seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv');
-  });
-
-  it('has one period', () => {
-    expect(periods()).toEqual(['all']);
-  });
-
-  it('finds the most common kind of unusual quarter, leaving out normal ones', () => {
-    expect(build('all').finding).toBe(
-      'dashboardViews.anomalyDetection.finding type=dashboardViews.anomalyDetection.types.document count=2 total=4');
-  });
-
-  it('gives the unusual and critical quarters as figures, and charts each kind', () => {
-    const result = build('all');
-    expect(figures(result)).toEqual([['unusual', 4], ['critical', 3]]);
-    expect(result.chart.series[0]?.data).toEqual([2, 1, 1]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Anomaly detection view moved to its own tests (US-0106 U16): tests/dashboard-views/anomaly-detection.test.ts.
 
 describe('ministersView — ministry output', () => {
   const { build, periods, empty } = setUp(ministersView, 'ministry-effectiveness.csv');

@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Neueste Anomalien mit Details",
       "more_dashboards": "🚨 Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🚨 Anomalieerkennung & Frühwarnsystem | Riksdagsmonitor"
+      "page_title": "Ungewöhnliche Aktivität: die Quartale, die seit 2002 weit vom üblichen Muster des Reichstags abwichen | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -817,8 +817,6 @@
       "pairs": "Verglichene Parteipaare",
       "votesHeld": "Abstimmungen",
       "perYear": "Abstimmungen pro Jahr",
-      "unusualQuarters": "Ungewöhnliche Quartale",
-      "criticalQuarters": "Sehr ungewöhnliche Quartale",
       "bills": "Regierungsvorlagen",
       "members": "Gezählte Abgeordnete",
       "highest": "Höchster Wert: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Abstimmungen",
       "quarter": "Quartal {{quarter}}",
       "quarterHeading": "Quartal",
-      "kind": "Art",
       "bills": "Regierungsvorlagen",
       "riskScore": "Durchschnittlicher Risikowert",
       "riskLevel": "Risikostufe",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Ungewöhnliche Quartale",
-      "finding": "Am häufigsten: {{type}} ({{count}} von {{total}} ungewöhnlichen Quartalen)",
-      "explainer": "Quartale, in denen Abstimmungen, Anwesenheit oder Dokumente weit vom Üblichen für die Jahreszeit abwichen. Ungewöhnliche Quartale: {{total}}.",
-      "types": {
-        "attendance": "Ungewöhnliche Anwesenheit",
-        "votes": "Ungewöhnlich viele oder wenige Abstimmungen",
-        "document": "Ungewöhnlich viele oder wenige Dokumente",
-        "votesAndAttendance": "Ungewöhnliche Abstimmungen und Anwesenheit"
+      "lede": "Quartale, in denen die Arbeit des Reichstags weit von ihrem üblichen Muster abwich.",
+      "periods": {
+        "since": "Seit {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "Jan–Mär", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Okt–Dez" },
+        "long": { "1": "Januar–März", "2": "April–Juni", "3": "Juli–September", "4": "Oktober–Dezember" },
+        "words": { "1": "Januar bis März", "2": "April bis Juni", "3": "Juli bis September", "4": "Oktober bis Dezember" }
+      },
+      "countWords": {
+        "1": "Eines", "2": "Zwei", "3": "Drei", "4": "Vier", "5": "Fünf", "6": "Sechs", "7": "Sieben", "8": "Acht", "9": "Neun", "10": "Zehn",
+        "11": "Elf", "12": "Zwölf", "13": "Dreizehn", "14": "Vierzehn", "15": "Fünfzehn", "16": "Sechzehn", "17": "Siebzehn", "18": "Achtzehn", "19": "Neunzehn", "20": "Zwanzig"
+      },
+      "measure": {
+        "votes": "die Abstimmungen",
+        "documents": "die Dokumente",
+        "attendance": "die Anwesenheit"
+      },
+      "when": {
+        "1": "Anfang {{year}}",
+        "2": "das Frühjahr {{year}}",
+        "3": "der Sommer {{year}}",
+        "4": "Ende {{year}}"
+      },
+      "what": {
+        "votes": { "high": "seine vielen Abstimmungen", "low": "seine wenigen Abstimmungen" },
+        "documents": { "high": "seine vielen Dokumente", "low": "seine wenigen Dokumente" },
+        "attendance": { "high": "seine hohe Anwesenheit", "low": "seine niedrige Anwesenheit" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "Die meisten ungewöhnlichen Quartale seit {{year}} gingen auf die Pandemie zurück",
+        "most": "Die meisten ungewöhnlichen Quartale seit {{year}} wurden durch {{measure}} bestimmt",
+        "often": "Ungewöhnliche Quartale seit {{year}} wurden am häufigsten durch {{measure}} bestimmt",
+        "newest": "{{when}} fiel durch {{what}} auf"
+      },
+      "summary": {
+        "countOne": "{{count}} Quartal seit {{year}} fiel auf.",
+        "countMany": "{{count}} Quartale seit {{year}} fielen auf.",
+        "pandemic": "{{count}} gingen auf die Pandemie zurück, als die Anwesenheit auf {{attendance}} fiel.",
+        "attendanceOne": "{{count}} wurde durch die Anwesenheit bestimmt.",
+        "attendanceMany": "{{count}} wurden durch die Anwesenheit bestimmt.",
+        "attendanceMoreOne": "{{count}} weiteres wurde durch die Anwesenheit bestimmt.",
+        "attendanceMoreMany": "{{count}} weitere wurden durch die Anwesenheit bestimmt.",
+        "newest": {
+          "votes": "Das neueste, {{quarter}} {{year}}, hatte {{count}} Abstimmungen gegenüber üblichen {{usual}}.",
+          "votesPlain": "Das neueste, {{quarter}} {{year}}, hatte {{count}} Abstimmungen.",
+          "documents": {
+            "high": "Das neueste, {{quarter}} {{year}}, hatte {{value}} Dokumente, {{distance}} Standardabweichungen über dem Normalen.",
+            "low": "Das neueste, {{quarter}} {{year}}, hatte {{value}} Dokumente, {{distance}} Standardabweichungen unter dem Normalen."
+          },
+          "attendance": {
+            "high": "Das neueste, {{quarter}} {{year}}, hatte eine Anwesenheit von {{value}}, {{distance}} Standardabweichungen über dem Normalen.",
+            "low": "Das neueste, {{quarter}} {{year}}, hatte eine Anwesenheit von {{value}}, {{distance}} Standardabweichungen unter dem Normalen."
+          }
+        },
+        "pick": "Wählen Sie ein Quartal, um zu sehen, was dahinterstand."
+      },
+      "figure": {
+        "unusual": "Ungewöhnliche Quartale seit {{year}}",
+        "attendancePandemic": "Anwesenheit in den Pandemiequartalen, gegenüber üblichen {{usual}}",
+        "attendanceDriven": "Anwesenheit in den durch die Anwesenheit bestimmten Quartalen, gegenüber üblichen {{usual}}",
+        "newest": {
+          "votes": "Abstimmungen {{quarter}} {{year}}, gegenüber üblichen {{usual}}",
+          "votesPlain": "Abstimmungen {{quarter}} {{year}}",
+          "documents": "Dokumente {{quarter}} {{year}}",
+          "attendance": "Anwesenheit {{quarter}} {{year}}"
+        },
+        "largest": "Größter Abstand vom Normalen, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Die Daten haben für dieses Quartal keinen Wert.",
+        "noAttendance": "Kein Quartal in diesem Zeitraum wurde durch die Anwesenheit bestimmt."
+      },
+      "series": {
+        "largest": "Größter Abstand vom Normalen"
+      },
+      "explainer": {
+        "main": "Wie weit jedes ungewöhnliche Quartal vom Normalen entfernt lag, in Standardabweichungen (ab 2 gilt es als ungewöhnlich).",
+        "usual": "Die übliche Anwesenheit, {{usual}}, ist der Durchschnitt der Quartale seit {{first}}, die nicht durch die Anwesenheit bestimmt wurden.",
+        "pandemic": "Die Pandemiequartale sind die durch die Anwesenheit bestimmten Quartale von April 2020 bis Juni 2021.",
+        "newest": "Das neueste Quartal im Export ist {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Quartal"
+      },
+      "drill": {
+        "title": "was dahinterstand",
+        "what": "was dahinterstand",
+        "link": "Alle Quartale seit {{first}} öffnen",
+        "none": "Die Daten haben keine Zahlen für dieses Quartal.",
+        "driven": {
+          "votes": "Bestimmt durch die Abstimmungen. Jede Größe gegenüber dem Üblichen für dieses Quartal:",
+          "documents": "Bestimmt durch die Dokumente. Jede Größe gegenüber dem Üblichen für dieses Quartal:",
+          "attendance": "Bestimmt durch die Anwesenheit. Jede Größe gegenüber dem Üblichen für dieses Quartal:",
+          "votesAttendance": "Bestimmt durch die Abstimmungen und die Anwesenheit. Jede Größe gegenüber dem Üblichen für dieses Quartal:"
+        },
+        "votes": "Abstimmungen",
+        "documents": "Dokumente",
+        "attendance": "Anwesenheit",
+        "votesUsual": "{{count}} gegenüber üblichen {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Welche Quartale auffielen und was hinter dem neuesten stand.",
+        "figures": "Die ungewöhnlichen Quartale, die Anwesenheit in den Pandemiequartalen, das neueste ungewöhnliche Quartal und der größte Abstand vom Normalen, mit Datum und Quelle.",
+        "comparison": "Jedes ungewöhnliche Quartal seit 2002 und wie weit es vom Normalen entfernt lag.",
+        "drill": "Was dahinterstand: Abstimmungen, Dokumente und Anwesenheit gegenüber dem Üblichen für dieses Quartal."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Welche Quartale waren seit 2002 ungewöhnlich?",
+      "lead": "Der Abstand jedes Quartals vom Normalen als Zeitleiste.",
+      "series": {
+        "largest": "Größter Abstand vom Normalen",
+        "line": "Ungewöhnlich ab {{from}}"
+      },
+      "explainer": "Der größte Abstand jedes Quartals vom Normalen seit {{first}}, unabhängig von der Richtung, in Standardabweichungen. Die Linie bei 2,0 zeigt, ab wann ein Quartal als ungewöhnlich gilt. Die Tabelle gibt die drei Abstände jedes Quartals an; ein negativer Abstand liegt unter dem Normalen.",
+      "table": {
+        "caption": "Die drei Abstände jedes Quartals vom Normalen seit {{first}}",
+        "quarter": "Quartal",
+        "votes": "Abstimmungen",
+        "documents": "Dokumente",
+        "attendance": "Anwesenheit"
       }
     },
     "ministers": {

@@ -54,14 +54,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
     // dashboards-per-chart/seasonal-patterns.cy.js.
     // Pre-election (US-0106 U14) is on the framework now; its spec is
     // dashboards-per-chart/pre-election.cy.js.
-    {
-      id: 'anomaly-detection-dashboard',
-      slug: 'anomaly-detection',
-      name: 'Anomaly Detection Dashboard',
-      charts: ['anomaly-timeline-chart', 'zscore-distribution-chart', 'anomaly-type-chart', 'quarterly-frequency-chart'],
-      hasD3: true,
-      d3Container: 'severity-heatmap'
-    },
+    // Anomaly detection (US-0106 U16) is on the framework now; its spec is
+    // dashboards-per-chart/anomaly-detection.cy.js.
     {
       id: 'ministry-dashboard',
       slug: 'ministers',

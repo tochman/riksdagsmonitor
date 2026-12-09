@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Most recent anomalies with details",
       "more_dashboards": "🚨 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🚨 Anomaly Detection & Early Warning System | Riksdagsmonitor"
+      "page_title": "Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Skip to main content",
@@ -817,8 +817,6 @@
       "pairs": "Pairs of parties compared",
       "votesHeld": "Votes held",
       "perYear": "Votes per year",
-      "unusualQuarters": "Unusual quarters",
-      "criticalQuarters": "Very unusual quarters",
       "bills": "Government bills",
       "members": "Members counted",
       "highest": "Highest: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Votes held",
       "quarter": "Quarter {{quarter}}",
       "quarterHeading": "Quarter",
-      "kind": "Kind",
       "bills": "Government bills",
       "riskScore": "Average risk score",
       "riskLevel": "Risk level",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Unusual quarters",
-      "finding": "Most common: {{type}} ({{count}} of {{total}} unusual quarters)",
-      "explainer": "Quarters whose votes, attendance or documents were far from normal for that time of year. Unusual quarters: {{total}}.",
-      "types": {
-        "attendance": "Unusual attendance",
-        "votes": "Unusual number of votes",
-        "document": "Unusual number of documents",
-        "votesAndAttendance": "Unusual votes and attendance"
+      "lede": "Quarters when the Riksdag’s activity moved far from its usual pattern.",
+      "periods": {
+        "since": "Since {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "Jan–Mar", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Oct–Dec" },
+        "long": { "1": "January–March", "2": "April–June", "3": "July–September", "4": "October–December" },
+        "words": { "1": "January to March", "2": "April to June", "3": "July to September", "4": "October to December" }
+      },
+      "countWords": {
+        "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine", "10": "Ten",
+        "11": "Eleven", "12": "Twelve", "13": "Thirteen", "14": "Fourteen", "15": "Fifteen", "16": "Sixteen", "17": "Seventeen", "18": "Eighteen", "19": "Nineteen", "20": "Twenty"
+      },
+      "measure": {
+        "votes": "votes",
+        "documents": "documents",
+        "attendance": "attendance"
+      },
+      "when": {
+        "1": "early {{year}}",
+        "2": "the spring of {{year}}",
+        "3": "the summer of {{year}}",
+        "4": "late {{year}}"
+      },
+      "what": {
+        "votes": { "high": "its many votes", "low": "its few votes" },
+        "documents": { "high": "its many documents", "low": "its few documents" },
+        "attendance": { "high": "its high attendance", "low": "its low attendance" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "Most unusual quarters since {{year}} came from the pandemic",
+        "most": "Most unusual quarters since {{year}} were driven by {{measure}}",
+        "often": "Unusual quarters since {{year}} were most often driven by {{measure}}",
+        "newest": "{{when}} stood out for {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} quarter since {{year}} stood out.",
+        "countMany": "{{count}} quarters since {{year}} stood out.",
+        "pandemic": "{{count}} came from the pandemic, when attendance fell to {{attendance}}.",
+        "attendanceOne": "{{count}} was driven by attendance.",
+        "attendanceMany": "{{count}} were driven by attendance.",
+        "attendanceMoreOne": "{{count}} more was driven by attendance.",
+        "attendanceMoreMany": "{{count}} more were driven by attendance.",
+        "newest": {
+          "votes": "The newest, {{quarter}} {{year}}, had {{count}} votes against a usual {{usual}}.",
+          "votesPlain": "The newest, {{quarter}} {{year}}, had {{count}} votes.",
+          "documents": {
+            "high": "The newest, {{quarter}} {{year}}, had {{value}} documents, {{distance}} standard deviations above normal.",
+            "low": "The newest, {{quarter}} {{year}}, had {{value}} documents, {{distance}} standard deviations below normal."
+          },
+          "attendance": {
+            "high": "The newest, {{quarter}} {{year}}, had an attendance of {{value}}, {{distance}} standard deviations above normal.",
+            "low": "The newest, {{quarter}} {{year}}, had an attendance of {{value}}, {{distance}} standard deviations below normal."
+          }
+        },
+        "pick": "Pick a quarter to see what drove it."
+      },
+      "figure": {
+        "unusual": "Unusual quarters since {{year}}",
+        "attendancePandemic": "Attendance in the pandemic quarters, against a usual {{usual}}",
+        "attendanceDriven": "Attendance in the quarters driven by attendance, against a usual {{usual}}",
+        "newest": {
+          "votes": "Votes in {{quarter}} {{year}}, against a usual {{usual}}",
+          "votesPlain": "Votes in {{quarter}} {{year}}",
+          "documents": "Documents in {{quarter}} {{year}}",
+          "attendance": "Attendance in {{quarter}} {{year}}"
+        },
+        "largest": "Largest distance from normal, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this quarter.",
+        "noAttendance": "No quarter in this period was driven by attendance."
+      },
+      "series": {
+        "largest": "Largest distance from normal"
+      },
+      "explainer": {
+        "main": "How far each unusual quarter stood from normal, in standard deviations (2 or more counts as unusual).",
+        "usual": "The usual attendance, {{usual}}, is the average of the quarters since {{first}} not driven by attendance.",
+        "pandemic": "The pandemic quarters are the quarters from April 2020 to June 2021 driven by attendance.",
+        "newest": "{{quarter}} {{year}} is the newest quarter in the export."
+      },
+      "table": {
+        "quarter": "Quarter"
+      },
+      "drill": {
+        "title": "what drove it",
+        "what": "what drove it",
+        "link": "Open every quarter since {{first}}",
+        "none": "The data has no figures for this quarter.",
+        "driven": {
+          "votes": "Driven by votes. Each measure against the usual for that quarter:",
+          "documents": "Driven by documents. Each measure against the usual for that quarter:",
+          "attendance": "Driven by attendance. Each measure against the usual for that quarter:",
+          "votesAttendance": "Driven by votes and attendance. Each measure against the usual for that quarter:"
+        },
+        "votes": "Votes",
+        "documents": "Documents",
+        "attendance": "Attendance",
+        "votesUsual": "{{count}} against a usual {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Which quarters stood out, and what drove the newest one.",
+        "figures": "The unusual quarters, attendance in the pandemic quarters, the newest unusual quarter and the largest distance from normal, with date and source.",
+        "comparison": "Each unusual quarter since 2002 and how far it stood from normal.",
+        "drill": "What drove it: votes, documents and attendance against the usual for that quarter."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Which quarters were unusual since 2002?",
+      "lead": "Every quarter’s distance from normal, as a timeline.",
+      "series": {
+        "largest": "Largest distance from normal",
+        "line": "Unusual from {{from}}"
+      },
+      "explainer": "Every quarter’s largest distance from normal since {{first}}, by size, in standard deviations. The line at 2.0 marks where a quarter counts as unusual. The table gives each quarter’s three distances; a negative distance is below normal.",
+      "table": {
+        "caption": "Each quarter’s three distances from normal since {{first}}",
+        "quarter": "Quarter",
+        "votes": "Votes",
+        "documents": "Documents",
+        "attendance": "Attendance"
       }
     },
     "ministers": {

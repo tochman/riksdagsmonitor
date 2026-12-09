@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.anomaly-detection.page_title">🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor</title>
+<title data-i18n="dashboards.anomaly-detection.page_title">Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis">
-<meta name="keywords" content="anomaly detection, early warning system, z-score, severity heatmap, behavioral anomalies, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="Quarters when the Riksdag’s activity moved far from its usual pattern: every unusual quarter since 2002 at its distance from normal, attendance in the pandemic quarters, what drove each quarter, and every quarter as a timeline.">
+<meta name="keywords" content="anomaly detection, unusual quarters, distance from normal, unusual activity, attendance in the pandemic, votes per quarter, documents per quarter, Swedish election 2026, Swedish Riksdag, riksdagsmonitor, riksdag monitoring, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, ovanlig aktivitet, ovanliga kvartal, riksdagsval 2026, Sveriges riksdag, parlamentsanalys, svensk politik, demokratisk insyn, parliamentary transparency, Sweden democracy">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/anomaly-detection.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor">
-<meta property="og:description" content="Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis">
+<meta property="og:title" content="Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor">
+<meta property="og:description" content="Quarters when the Riksdag’s activity moved far from its usual pattern: every unusual quarter since 2002 at its distance from normal, attendance in the pandemic quarters, what drove each quarter, and every quarter as a timeline.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor">
+<meta property="og:image:alt" content="Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor">
-<meta name="twitter:description" content="Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis">
+<meta name="twitter:title" content="Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor">
+<meta name="twitter:description" content="Quarters when the Riksdag’s activity moved far from its usual pattern: every unusual quarter since 2002 at its distance from normal, attendance in the pandemic quarters, what drove each quarter, and every quarter as a timeline.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="🚨 Anomaly Detection &amp; Early Warning System | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/anomaly-detection.html#webpage",
-      "name": "🚨 Anomaly Detection & Early Warning System | Riksdagsmonitor",
-      "description": "Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis",
+      "name": "Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor",
+      "description": "Quarters when the Riksdag’s activity moved far from its usual pattern: every unusual quarter since 2002 at its distance from normal, attendance in the pandemic quarters, what drove each quarter, and every quarter as a timeline.",
       "url": "https://riksdagsmonitor.com/dashboards/anomaly-detection.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -96,7 +96,7 @@
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
         { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "🚨 Anomaly Detection & Early Warning System" }
+        { "@type": "Thing", "name": "Unusual activity" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +115,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "🚨 Anomaly Detection & Early Warning System", "item": "https://riksdagsmonitor.com/dashboards/anomaly-detection.html" }
+        { "@type": "ListItem", "position": 3, "name": "Unusual activity", "item": "https://riksdagsmonitor.com/dashboards/anomaly-detection.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "🚨 Anomaly Detection & Early Warning System",
-      "description": "Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis",
+      "name": "Unusual activity",
+      "description": "Quarters when the Riksdag’s activity moved far from its usual pattern: every unusual quarter since 2002 at its distance from normal, attendance in the pandemic quarters, what drove each quarter, and every quarter as a timeline.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "anomaly detection, early warning system, z-score, severity heatmap, behavioral anomalies, Swedish Riksdag, OSINT, parliament"
+      "keywords": "anomaly detection, unusual quarters, distance from normal, attendance in the pandemic, Swedish election 2026, Swedish Riksdag, parliament"
     }
   ]
 }
@@ -159,7 +159,7 @@
 
 <section class="rm-gate" data-rm-gate="anomaly-detection" aria-labelledby="anomaly-detection-name">
 <h1 id="anomaly-detection-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.anomalyDetection">Votes and patterns that stand far from the usual, and why they stand out.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.anomalyDetection.lede">Quarters when the Riksdag’s activity moved far from its usual pattern.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
@@ -171,97 +171,22 @@
 
 <section id="anomaly-detection-dashboard" aria-labelledby="anomaly-detection-more-charts">
 <h2 id="anomaly-detection-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p data-i18n="dashboards.anomaly-detection.statistical_outlier_identification_in_swedish">Statistical outlier identification in Swedish Parliament activity (2002-2026) using Z-score analysis</p>
-
-<!-- Alert Banner (for active anomalies) -->
-<div id="anomaly-alert-banner" class="alert-banner critical hidden">
-<span class="alert-icon">🔴</span>
-<p><strong id="alert-prefix" data-i18n="dashboards.anomaly-detection.critical_anomaly_detected">CRITICAL ANOMALY DETECTED:</strong> <span id="alert-message"></span></p>
-<button class="dismiss-alert" data-i18n="dashboards.anomaly-detection.dismiss">Dismiss</button>
-</div>
-
-<!-- Filters -->
-<div class="dashboard-filters">
-<select id="anomaly-severity-filter" aria-label="Filter by severity">
-<option value="all">All Severities</option>
-<option value="CRITICAL">🔴 Critical</option>
-<option value="HIGH">🟠 High</option>
-<option value="MODERATE">🟡 Moderate</option>
-<option value="LOW">🟢 Low</option>
-</select>
-<select id="anomaly-type-filter" aria-label="Filter by anomaly type">
-<option value="all">All Types</option>
-<option value="BALLOT_ANOMALY">Ballot Anomaly</option>
-<option value="DOCUMENT_ANOMALY">Document Anomaly</option>
-<option value="ATTENDANCE_ANOMALY">Attendance Anomaly</option>
-<option value="NO_ANOMALY">No Anomaly</option>
-</select>
-<select id="anomaly-direction-filter" aria-label="Filter by direction">
-<option value="all">All Directions</option>
-<option value="UNUSUALLY_HIGH">Unusually High</option>
-<option value="UNUSUALLY_LOW">Unusually Low</option>
-<option value="WITHIN_NORMAL_RANGE">Within Normal Range</option>
-</select>
-<select id="anomaly-year-filter" aria-label="Filter by year">
-<option value="all">All Years</option>
-</select>
-</div>
-
-<!-- Visualizations -->
-<div class="dashboard-grid">
-<!-- Chart 1: Anomaly Timeline -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.anomaly-detection.anomaly_timeline_2002_2026">Anomaly Timeline (2002-2026)</h3>
-<canvas id="anomaly-timeline-chart" role="img" aria-label="Scatter plot showing anomalies over time"></canvas>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.chronological_view_of_detected_anomalies">Chronological view of detected anomalies with severity coding</p>
-</div>
-
-<!-- Chart 2: Z-Score Distribution -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.anomaly-detection.z_score_distribution">Z-Score Distribution</h3>
-<canvas id="zscore-distribution-chart" role="img" aria-label="Histogram of Z-score distribution"></canvas>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.normal_curve_with_outlier_markers">Normal curve with outlier markers (|Z| ≥ 2.0)</p>
-</div>
-
-<!-- Chart 3: Anomaly Type Breakdown -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.anomaly-detection.anomaly_type_distribution">Anomaly Type Distribution</h3>
-<canvas id="anomaly-type-chart" role="img" aria-label="Doughnut chart showing anomaly types"></canvas>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.ballot_vs_document_anomaly_distribution">Ballot vs. Document anomaly distribution</p>
-</div>
-
-<!-- Chart 4: Severity Heat Map -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.anomaly-detection.severity_heat_map_year_quarter">Severity Heat Map (Year × Quarter)</h3>
-<div id="severity-heatmap" role="img" aria-label="Heat map showing severity by year and quarter" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_heat_map_showing"></div>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.grid_showing_anomaly_severity_by">Grid showing anomaly severity by year and quarter</p>
-</div>
-
-<!-- Chart 5: Quarterly Anomaly Frequency -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.anomaly-detection.anomaly_frequency_by_quarter">Anomaly Frequency by Quarter</h3>
-<canvas id="quarterly-frequency-chart" role="img" aria-label="Bar chart showing anomaly frequency by quarter"></canvas>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.q1_q4_anomaly_counts_across">Q1-Q4 anomaly counts across all years</p>
-</div>
-
-<!-- Chart 6: Recent Anomalies Feed -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.anomaly-detection.recent_anomalies_last_5">Recent Anomalies (Last 5)</h3>
-<div id="recent-anomalies-feed" role="region" aria-label="Feed of recent anomalies" data-i18n-attr="aria-label:dashboards.anomaly-detection.attr.aria_label_feed_of_recent"></div>
-<p class="chart-description" data-i18n="dashboards.anomaly-detection.most_recent_anomalies_with_details">Most recent anomalies with details</p>
-</div>
-</div>
+<section id="anomaly-detection-timeline" class="rm-dashboard" data-rm-dashboard-view="anomaly-detection-timeline" aria-labelledby="anomaly-detection-timeline-title" aria-busy="true">
+<h2 id="anomaly-detection-timeline-title" data-rm-part="heading" data-i18n="dashboardViews.anomalyDetectionTimeline.title">Which quarters were unusual since 2002?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.anomalyDetectionTimeline.lead">Every quarter’s distance from normal, as a timeline.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.anomalyDetection">Votes and patterns that stand far from the usual, and why they stand out.</p>
+<p data-i18n="dashboardViews.anomalyDetection.lede">Quarters when the Riksdag’s activity moved far from its usual pattern.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.anomalyDetection.youGet.summary">Which quarters stood out, and what drove the newest one.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.anomalyDetection.youGet.figures">The unusual quarters, attendance in the pandemic quarters, the newest unusual quarter and the largest distance from normal, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.anomalyDetection.youGet.comparison">Each unusual quarter since 2002 and how far it stood from normal.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.anomalyDetection.youGet.drill">What drove it: votes, documents and attendance against the usual for that quarter.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -270,14 +195,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
-<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
 <li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
+<li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
 </ul>
 </aside>
 </main>

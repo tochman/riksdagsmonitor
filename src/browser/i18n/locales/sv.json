@@ -419,7 +419,7 @@
       "most_recent_anomalies_with_details": "Senaste avvikelserna med detaljer",
       "more_dashboards": "🚨 Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "🚨 Avvikelsedetektering och system för tidiga varningar | Riksdagsmonitor"
+      "page_title": "Ovanlig aktivitet: kvartalen som låg långt från riksdagens vanliga mönster sedan 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -817,8 +817,6 @@
       "pairs": "Jämförda partipar",
       "votesHeld": "Hållna omröstningar",
       "perYear": "Omröstningar per år",
-      "unusualQuarters": "Ovanliga kvartal",
-      "criticalQuarters": "Mycket ovanliga kvartal",
       "bills": "Propositioner",
       "members": "Räknade ledamöter",
       "highest": "Högst: {{name}}",
@@ -844,7 +842,6 @@
       "votesHeld": "Hållna omröstningar",
       "quarter": "Kvartal {{quarter}}",
       "quarterHeading": "Kvartal",
-      "kind": "Slag",
       "bills": "Propositioner",
       "riskScore": "Genomsnittlig riskpoäng",
       "riskLevel": "Risknivå",
@@ -1327,13 +1324,130 @@
     },
     "anomalyDetection": {
       "title": "Ovanliga kvartal",
-      "finding": "Vanligast: {{type}} ({{count}} av {{total}} ovanliga kvartal)",
-      "explainer": "Kvartal där omröstningar, närvaro eller dokument låg långt från det normala för årstiden. Ovanliga kvartal: {{total}}.",
-      "types": {
-        "attendance": "Ovanlig närvaro",
-        "votes": "Ovanligt antal omröstningar",
-        "document": "Ovanligt antal dokument",
-        "votesAndAttendance": "Ovanliga omröstningar och närvaro"
+      "lede": "Kvartal då riksdagens arbete låg långt från det vanliga mönstret.",
+      "periods": {
+        "since": "Sedan {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "jan–mar", "2": "apr–jun", "3": "jul–sep", "4": "okt–dec" },
+        "long": { "1": "januari–mars", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari till mars", "2": "april till juni", "3": "juli till september", "4": "oktober till december" }
+      },
+      "countWords": {
+        "1": "Ett", "2": "Två", "3": "Tre", "4": "Fyra", "5": "Fem", "6": "Sex", "7": "Sju", "8": "Åtta", "9": "Nio", "10": "Tio",
+        "11": "Elva", "12": "Tolv", "13": "Tretton", "14": "Fjorton", "15": "Femton", "16": "Sexton", "17": "Sjutton", "18": "Arton", "19": "Nitton", "20": "Tjugo"
+      },
+      "measure": {
+        "votes": "omröstningarna",
+        "documents": "dokumenten",
+        "attendance": "närvaron"
+      },
+      "when": {
+        "1": "början av {{year}}",
+        "2": "våren {{year}}",
+        "3": "sommaren {{year}}",
+        "4": "slutet av {{year}}"
+      },
+      "what": {
+        "votes": { "high": "sina många omröstningar", "low": "sina få omröstningar" },
+        "documents": { "high": "sina många dokument", "low": "sina få dokument" },
+        "attendance": { "high": "sin höga närvaro", "low": "sin låga närvaro" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "De flesta ovanliga kvartal sedan {{year}} kom från pandemin",
+        "most": "De flesta ovanliga kvartal sedan {{year}} drevs av {{measure}}",
+        "often": "Ovanliga kvartal sedan {{year}} drevs oftast av {{measure}}",
+        "newest": "{{when}} stack ut med {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} kvartal sedan {{year}} stack ut.",
+        "countMany": "{{count}} kvartal sedan {{year}} stack ut.",
+        "pandemic": "{{count}} kom från pandemin, då närvaron föll till {{attendance}}.",
+        "attendanceOne": "{{count}} drevs av närvaron.",
+        "attendanceMany": "{{count}} drevs av närvaron.",
+        "attendanceMoreOne": "{{count}} till drevs av närvaron.",
+        "attendanceMoreMany": "{{count}} till drevs av närvaron.",
+        "newest": {
+          "votes": "Det senaste, {{quarter}} {{year}}, hade {{count}} omröstningar mot vanligen {{usual}}.",
+          "votesPlain": "Det senaste, {{quarter}} {{year}}, hade {{count}} omröstningar.",
+          "documents": {
+            "high": "Det senaste, {{quarter}} {{year}}, hade {{value}} dokument, {{distance}} standardavvikelser över det normala.",
+            "low": "Det senaste, {{quarter}} {{year}}, hade {{value}} dokument, {{distance}} standardavvikelser under det normala."
+          },
+          "attendance": {
+            "high": "Det senaste, {{quarter}} {{year}}, hade en närvaro på {{value}}, {{distance}} standardavvikelser över det normala.",
+            "low": "Det senaste, {{quarter}} {{year}}, hade en närvaro på {{value}}, {{distance}} standardavvikelser under det normala."
+          }
+        },
+        "pick": "Välj ett kvartal för att se vad som drev det."
+      },
+      "figure": {
+        "unusual": "Ovanliga kvartal sedan {{year}}",
+        "attendancePandemic": "Närvaro under pandemikvartalen, mot vanligen {{usual}}",
+        "attendanceDriven": "Närvaro under kvartalen som drevs av närvaron, mot vanligen {{usual}}",
+        "newest": {
+          "votes": "Omröstningar {{quarter}} {{year}}, mot vanligen {{usual}}",
+          "votesPlain": "Omröstningar {{quarter}} {{year}}",
+          "documents": "Dokument {{quarter}} {{year}}",
+          "attendance": "Närvaro {{quarter}} {{year}}"
+        },
+        "largest": "Största avstånd från det normala, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Uppgifterna saknar värde för det här kvartalet.",
+        "noAttendance": "Inget kvartal under perioden drevs av närvaron."
+      },
+      "series": {
+        "largest": "Största avstånd från det normala"
+      },
+      "explainer": {
+        "main": "Hur långt varje ovanligt kvartal låg från det normala, i standardavvikelser (2 eller mer räknas som ovanligt).",
+        "usual": "Den vanliga närvaron, {{usual}}, är genomsnittet för kvartalen sedan {{first}} som inte drevs av närvaron.",
+        "pandemic": "Pandemikvartalen är kvartalen från april 2020 till juni 2021 som drevs av närvaron.",
+        "newest": "Det senaste kvartalet i exporten är {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Kvartal"
+      },
+      "drill": {
+        "title": "vad som drev det",
+        "what": "vad som drev det",
+        "link": "Öppna alla kvartal sedan {{first}}",
+        "none": "Uppgifterna har inga siffror för det här kvartalet.",
+        "driven": {
+          "votes": "Drevs av omröstningarna. Varje mått mot det vanliga för det kvartalet:",
+          "documents": "Drevs av dokumenten. Varje mått mot det vanliga för det kvartalet:",
+          "attendance": "Drevs av närvaron. Varje mått mot det vanliga för det kvartalet:",
+          "votesAttendance": "Drevs av omröstningarna och närvaron. Varje mått mot det vanliga för det kvartalet:"
+        },
+        "votes": "Omröstningar",
+        "documents": "Dokument",
+        "attendance": "Närvaro",
+        "votesUsual": "{{count}} mot vanligen {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Vilka kvartal som stack ut och vad som drev det senaste.",
+        "figures": "De ovanliga kvartalen, närvaron under pandemikvartalen, det senaste ovanliga kvartalet och det största avståndet från det normala, med datum och källa.",
+        "comparison": "Varje ovanligt kvartal sedan 2002 och hur långt det låg från det normala.",
+        "drill": "Vad som drev det: omröstningar, dokument och närvaro mot det vanliga för det kvartalet."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Vilka kvartal var ovanliga sedan 2002?",
+      "lead": "Varje kvartals avstånd från det normala, som en tidslinje.",
+      "series": {
+        "largest": "Största avstånd från det normala",
+        "line": "Ovanligt från {{from}}"
+      },
+      "explainer": "Varje kvartals största avstånd från det normala sedan {{first}}, oavsett riktning, i standardavvikelser. Linjen vid 2,0 visar var ett kvartal räknas som ovanligt. Tabellen ger kvartalets tre avstånd; ett negativt avstånd ligger under det normala.",
+      "table": {
+        "caption": "Varje kvartals tre avstånd från det normala sedan {{first}}",
+        "quarter": "Kvartal",
+        "votes": "Omröstningar",
+        "documents": "Dokument",
+        "attendance": "Närvaro"
       }
     },
     "ministers": {
