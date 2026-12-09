@@ -1,0 +1,32 @@
+{
+  "stage": "code-generation",
+  "unit": "u15-seasonal-patterns",
+  "upstream_ids": [
+    "AC14.1.1",
+    "AC14.1.2",
+    "AC14.1.3",
+    "AC14.1.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC14.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/seasonal-patterns.ts"
+    },
+    {
+      "id": "AC14.1.2",
+      "status": "OK",
+      "target": "tests/public-pages/seasonal-patterns-page.test.ts"
+    },
+    {
+      "id": "AC14.1.3",
+      "status": "OK",
+      "target": "dashboards/seasonal-patterns.html"
+    },
+    {
+      "id": "AC14.1.4",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md"
+    }
+  ]
+}

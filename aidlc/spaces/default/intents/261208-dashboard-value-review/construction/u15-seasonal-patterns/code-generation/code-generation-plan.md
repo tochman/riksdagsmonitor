@@ -157,11 +157,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US14.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US14.1.
 
 ### Data access: the seasonal-patterns builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/seasonal-patterns-module.test.ts` (6 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/seasonal-patterns-module.test.ts` (6 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its file.
   - The quarters file holds every year's quarters with votes, documents and the election-year mark, sorted by year and quarter.
   - A missing column fails the build, naming the file and the column.
@@ -170,12 +170,12 @@ There is no server or endpoint layer.
   - A quarter with no row in the export (a July–September with no votes) is not invented.
 
   Story: US14.1 (AC14.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/seasonal-patterns.ts` with its summary builder in `src/browser/dashboard-views/summaries/seasonal-patterns.ts`. Shared builder files are not edited. Story: US14.1.
-- [ ] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare the real figures with the board (2025's votes and documents per quarter, and the averages 149, 208, 5, 85 and 374, 253, 849, 2,967). Any difference is written down for the maintainer (FR2.3). Story: US14.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/seasonal-patterns.ts` with its summary builder in `src/browser/dashboard-views/summaries/seasonal-patterns.ts`. Shared builder files are not edited. Story: US14.1.
+- [x] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare the real figures with the board (2025's votes and documents per quarter, and the averages 149, 208, 5, 85 and 374, 253, 849, 2,967). Any difference is written down for the maintainer (FR2.3). Story: US14.1.
 
 ### Business logic: the view
 
-- [ ] **Step 5: Red.** Write `tests/dashboard-views/seasonal-patterns.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Write `tests/dashboard-views/seasonal-patterns.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The view has one period, so no picker is shown.
   - The chart has one column per quarter, January–March first, for the newest year with an October–December row.
   - The comparison series is the average per quarter over the years before that year's end that have a row, with its value in words; the partial newest year (2026) is left out.
@@ -190,12 +190,12 @@ There is no server or endpoint layer.
   - The data date comes from the dates file.
 
   Story: US14.1 (AC14.1.1).
-- [ ] **Step 6: Green.** Rewrite `src/browser/dashboard-views/existing/seasonal-patterns.ts` as the main view, reading the prepared quarters file. Update its entry in `tests/dashboard-views/existing.test.ts` to the new view (or move it to the new test file), only for Seasonal patterns. Add every new text key under `dashboardViews.seasonalPatterns.*` in all 14 locale files, and remove the keys only the old view used. Story: US14.1.
-- [ ] **Step 7: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US14.1.
+- [x] **Step 6: Green.** Rewrite `src/browser/dashboard-views/existing/seasonal-patterns.ts` as the main view, reading the prepared quarters file. Update its entry in `tests/dashboard-views/existing.test.ts` to the new view (or move it to the new test file), only for Seasonal patterns. Add every new text key under `dashboardViews.seasonalPatterns.*` in all 14 locale files, and remove the keys only the old view used. Story: US14.1.
+- [x] **Step 7: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US14.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 8: Red.** Write `tests/public-pages/seasonal-patterns-page.test.ts` (5 tests) and `tests/dashboard-views/seasonal-patterns-page-entry.test.ts` (1 test), and record the failing output. The page tests check:
+- [x] **Step 8: Red.** Write `tests/public-pages/seasonal-patterns-page.test.ts` (5 tests) and `tests/dashboard-views/seasonal-patterns-page-entry.test.ts` (1 test), and record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and no "More charts" section.
   - None of the dropped charts' elements or the filters remain.
@@ -205,27 +205,27 @@ There is no server or endpoint layer.
   The page entry test checks that it mounts the main view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason.
 
   Story: US14.1 (AC14.1.1, AC14.1.2, AC14.1.3).
-- [ ] **Step 9: Red.** Rewrite `cypress/e2e/dashboards-per-chart/seasonal-patterns.cy.js` for the new page:
+- [x] **Step 9: Red.** Rewrite `cypress/e2e/dashboards-per-chart/seasonal-patterns.cy.js` for the new page:
   - The main chart and table, and the average column with its value.
   - Opening and closing a quarter's drill-down by keyboard.
   - No "More charts" section.
   - Axe in light and dark, and 360 px with the 4 columns and no sideways scrolling.
 
   It runs against the preview after a build, so its red run is recorded before Step 10 against the existing build. Story: US14.1.
-- [ ] **Step 10: Green.**
+- [x] **Step 10: Green.**
   - Update `dashboards/seasonal-patterns.html` to the board: title, meta description, keywords and JSON-LD; the description; the framework section; the related list and the locked-view list. The "More charts" section, its filters and its chart containers are removed.
   - Add `src/browser/dashboard-views/pages/seasonal-patterns.ts`, and point `src/browser/main.ts`'s Seasonal patterns entry at it.
   - Delete `src/browser/dashboards/seasonal-patterns.ts`, after checking nothing else imports it.
   - Update the tests, specs and contract entries that named it or its charts (`tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-pages.test.js`, `tests/dashboard-bundle-integrity.test.ts`, `cypress/e2e/dashboards-per-chart/_helpers.js`, `cypress/e2e/dashboards-per-chart/csv-contracts.cy.js`, `cypress/e2e/all-dashboards.cy.js`, `cypress/e2e/dashboards.cy.js`, `cypress/e2e/dashboards-no-scroll.cy.js`, `cypress/e2e/dashboard-framework.cy.js`, `src/browser/cia/csv-contracts.ts`, `cypress/fixtures/csv-contracts.json`), only where they referenced the deleted file, its data or its charts.
   - Story: US14.1 (AC14.1.3).
-- [ ] **Step 11: Refactor.** Run HTMLHint on `dashboards/seasonal-patterns.html` and `npm run check:interface-text`, then tidy. Story: US14.1.
+- [x] **Step 11: Refactor.** Run HTMLHint on `dashboards/seasonal-patterns.html` and `npm run check:interface-text`, then tidy. Story: US14.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 12: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US14.1.
-- [ ] **Step 13: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/seasonal-patterns.cy.js` against the preview. Record the green run. Story: US14.1.
-- [ ] **Step 14: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US14.1 (AC14.1.4).
-- [ ] **Step 15: Story records.**
+- [x] **Step 12: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US14.1.
+- [x] **Step 13: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/seasonal-patterns.cy.js` against the preview. Record the green run. Story: US14.1.
+- [x] **Step 14: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US14.1 (AC14.1.4).
+- [x] **Step 15: Story records.**
   - Mark Seasonal patterns approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new files.
 
