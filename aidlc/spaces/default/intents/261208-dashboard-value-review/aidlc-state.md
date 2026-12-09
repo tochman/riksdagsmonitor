@@ -57,7 +57,10 @@
 
 
 
-- **Construction Verification Command**: npx vitest run --changed main
+- **Construction Verification Command**: files=$(git ls-files --modified --others --exclude-standard -- 'tests/*.test.ts' 'tests/*.test.js'); test -n "$files" && npx vitest run $files
+
+
+
 
 
 
@@ -143,7 +146,7 @@
 - **Current Stage**: code-generation
 - **Next Stage**: build-and-test
 - **Status**: Running
-- **Last Updated**: 2026-12-09T09:44:33Z
+- **Last Updated**: 2026-12-09T13:02:24Z
 
 - **Construction Autonomy Mode**: autonomous
 

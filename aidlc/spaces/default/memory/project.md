@@ -88,6 +88,8 @@
 
 - ALWAYS keep the feature docs current: put a new story the person describes into the right `docs/features/epic-XX-<slug>.md` file right away; when work on a story starts, set it to 🚧 In progress in its status marker, its epic's **Status (…)** line and its row in `docs/FEATURES.md`; when it is built and approved, set it to ✅ Done in those three places and tick its met acceptance criteria; when it is deployed, set it to 🚀 Deployed in the same three places; a delivered story never stays in progress. (story-lifecycle: continuous v1) (learned 2026-12-04) <!-- cid:261204-legacy-discovery:build-and-test:14eca2bef84ec70bc7b18d4294ffada8c6cb0935909ff25ce6206bf60a13438d -->
 
+- ALWAYS run only new or edited tests while work is in progress (unit test commands, named Cypress specs, unit checkpoint verification and reviews included); run the full test suite only once, at the end of the intent. This is a hard rule. (learned 2026-12-09) <!-- cid:261208-dashboard-value-review:code-generation:a8afb76a65038e32c970f54303ab3ef0c2ab21192694f673d77452235920300a -->
+
 ## Corrections
 
 <!-- Project-specific corrections from human feedback. -->

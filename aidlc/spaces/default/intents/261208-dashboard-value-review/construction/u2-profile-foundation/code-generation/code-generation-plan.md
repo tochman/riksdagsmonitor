@@ -191,11 +191,11 @@ Layers that apply here:
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/public-pages/dashboard-access-policy.test.ts tests/public-pages/dashboard-gate-offer.test.ts` and record the baseline. Story: US1.5.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/public-pages/dashboard-access-policy.test.ts tests/public-pages/dashboard-gate-offer.test.ts` and record the baseline. Story: US1.5.
 
 ### Data access: the profiles builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/profiles-module.test.ts` (8 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/profiles-module.test.ts` (8 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - Members are the `active_parliament = t` rows, and ministers the `active = t` rows, including a ministry title with a quoted comma.
   - Person ids keep their leading zeros and length in every column and path (FR6.7).
@@ -206,8 +206,8 @@ Layers that apply here:
   - `data-dates.json` gets each file's date.
 
   Update `tests/dashboard-summaries/data-builder.test.ts` (module list) and `tests/dashboard-summaries/build-script.test.ts` (the log count gains this module's 2 outputs). Story: US1.5 (AC1.5.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/profiles.ts`, with the file names, the row types and a `profilePath(kind, personId)` helper in `src/browser/dashboard-views/summaries/profiles.ts`, for the later units' links. Shared builder files are not edited. Story: US1.5.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data, and record:
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/profiles.ts`, with the file names, the row types and a `profilePath(kind, personId)` helper in `src/browser/dashboard-views/summaries/profiles.ts`, for the later units' links. Shared builder files are not edited. Story: US1.5.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data, and record:
   - the counts (349 members, 24 ministers) and both files' sizes;
   - three sample rows checked against the source exports;
   - the minister bills figure checked against the board's example (open point 4).
@@ -216,7 +216,7 @@ Layers that apply here:
 
 ### Business logic: the page generator
 
-- [ ] **Step 5: Red.** Write `tests/generate-content-pages/profiles.test.ts` (9 tests) on fixture index and roles rows, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Write `tests/generate-content-pages/profiles.test.ts` (9 tests) on fixture index and roles rows, and record the failing output. The tests check:
   - One page is written per index row, at `profiles/members/<id>.html` or `profiles/ministers/<id>.html`, and no other page.
   - The free basics are in the HTML: the breadcrumb with its parent link, the name as the `h1`, the initials on the party token, the role line, the facts and the roles or offices list (AC1.5.1).
   - The free figure has its sentence and data date, and an empty value shows "n/a" with its reason.
@@ -228,17 +228,17 @@ Layers that apply here:
   - A record it cannot render fails, naming the person id.
 
   Story: US1.5 (AC1.5.1, AC1.5.2).
-- [ ] **Step 6: Green.**
+- [x] **Step 6: Green.**
   - Write `scripts/generate-content-pages/profiles.ts`, and call it from `runGenerateContentPages` in `scripts/generate-content-pages/cli.ts`; export it from `index.ts`.
   - Add `{ path: 'profiles', recurse: true }` to the page sets in `vite.config.js`.
   - Add the profile pages to the sitemap's public page entries, with a test in the sitemap's existing test file.
 
   Story: US1.5.
-- [ ] **Step 7: Refactor.** Tidy with the tests green. ESLint and `tsc` must be clean. Story: US1.5.
+- [x] **Step 7: Refactor.** Tidy with the tests green. ESLint and `tsc` must be clean. Story: US1.5.
 
 ### API boundary and frontend behaviour: the gate and ProfileView
 
-- [ ] **Step 8: Red.** Write `tests/profiles/profile-view.test.ts` (10 tests) on a fixture profile, and record the failing output. The tests check:
+- [x] **Step 8: Red.** Write `tests/profiles/profile-view.test.ts` (10 tests) on a fixture profile, and record the failing output. The tests check:
   - With a fixture person figure file, ProfileView renders "In short", the key figures with Copy, the data date, the citation line with Copy citation, the comparison bars and Latest activity (AC1.5.3).
   - With no figure file (a 404), those sections are not rendered, and nothing is shown empty.
   - The Votes tab requests `/api/members-file?path=voting-history%2F<id>.json` with credentials, keeping the id's leading zeros (FR6.4, FR6.7).
@@ -250,7 +250,7 @@ Layers that apply here:
   - Nothing is rendered through `innerHTML` with data.
 
   Story: US1.5 (AC1.5.3).
-- [ ] **Step 9: Red.** Write `tests/profiles/profile-gate.test.ts` (6 tests) and record the failing output. The tests check:
+- [x] **Step 9: Red.** Write `tests/profiles/profile-gate.test.ts` (6 tests) and record the failing output. The tests check:
   - The access policy lists the kinds `profile-member` and `profile-minister`, both for subscribers, with their container id.
   - In `checking` and `unavailable`, only the basics show (AC1.5.4).
   - In `subscribed`, the container is handed to ProfileView once, through a dynamic import, and the locked panel is hidden (AC1.5.3).
@@ -259,34 +259,34 @@ Layers that apply here:
   - The existing dashboard access contract still holds for the 14 dashboards.
 
   Story: US1.5 (AC1.5.2, AC1.5.4).
-- [ ] **Step 10: Green.**
+- [x] **Step 10: Green.**
   - Write `src/browser/profiles/profile-view.ts`, `src/browser/profiles/votes-tab.ts` and the page entry `src/browser/profiles/page.ts`, using the dashboard framework's parts.
   - Add the two profile kinds to `src/browser/dashboards/access-policy.ts`, and a lazy entry to `src/browser/main.ts`. The contract test is updated so profile kinds sit beside the dashboard slugs, not inside them.
   - Add every new text key under `profiles.*` in all 14 locale files: the labels, the locked lists, the notices, the titles and ministries (open point 5) and the reasons. English and Swedish are written; the other 12 are drafted and marked for review.
 
   Story: US1.5.
-- [ ] **Step 11: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US1.5.
+- [x] **Step 11: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US1.5.
 
 ### Frontend behaviour: the pages in the browser
 
-- [ ] **Step 12: Red.** Write `cypress/e2e/profiles.cy.js` and record its failing run against the existing build. It checks one member page and one minister page:
+- [x] **Step 12: Red.** Write `cypress/e2e/profiles.cy.js` and record its failing run against the existing build. It checks one member page and one minister page:
   - Free: the basics and the locked panel, with no subscriber section in the page.
   - Subscribed, with `/api/subscription-status` and `/api/members-file` stubbed: the locked panel is gone and the Votes tab lists the stubbed votes.
   - Axe in light and dark, Arabic right to left, and 360 px with no sideways scrolling.
 
   Story: US1.5 (AC1.5.1–AC1.5.4).
-- [ ] **Step 13: Green.** Fix what the spec finds, and run HTMLHint on two generated pages and `npm run check:interface-text`. Story: US1.5.
+- [x] **Step 13: Green.** Fix what the spec finds, and run HTMLHint on two generated pages and `npm run check:interface-text`. Story: US1.5.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US1.5.
-- [ ] **Step 15: Preview build.** Run `npm run build`. Record:
+- [x] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US1.5.
+- [x] **Step 15: Preview build.** Run `npm run build`. Record:
   - the generator's page count and the time its step takes;
   - the total build time against the 90-minute timeout (NFR6).
 
   Then run `npx cypress run --spec cypress/e2e/profiles.cy.js` against the preview and record the green run. Story: US1.5.
-- [ ] **Step 16: Maintainer review.** Show the maintainer one member page and one minister page on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed. Any value that differs from the board is listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. Story: US1.5.
-- [ ] **Step 17: Story records.**
+- [x] **Step 16: Maintainer review.** Show the maintainer one member page and one minister page on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed. Any value that differs from the board is listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. Story: US1.5.
+- [x] **Step 17: Story records.**
   - Mark the profile foundation approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 stays 🚧 In progress.
   - Update the `@module` headers of the new files.
 
