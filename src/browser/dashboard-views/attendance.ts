@@ -1,153 +1,136 @@
 /**
  * @module DashboardViews/Attendance
- * @description "Attendance" (Dashboards, U5, US5.3): each party's attendance
- * in the session as a percentage, from U3's `partyAttendance` over the ballot
- * export, and a lookup for any member, from U3's `memberAttendance` over the
- * members' monthly voting records (AC5.3.1). The party figures come from
- * `cia-data/summaries/attendance.csv`, which the prebuild computes from the
- * export (Step 17a); the lookup's member list from
- * `cia-data/summaries/attendance-members.csv`, the serving members with only
- * the columns it reads (Step 17b). A member with no recorded votes in the period is told
- * so, never shown as 0% (AC5.3.2).
+ * @description The free Attendance dashboard's main view (US-0106 U4, US3.1,
+ * AC3.1.1, AC3.1.2, AC3.1.4), as its refined board draws it: one bar per
+ * party for the newest full year in the data (2025), highest first, with the
+ * whole percent beside each bar (the chart's `valuesBesideBars`), and a
+ * finding computed from the year: "Every party was present for at least 81 %
+ * of the chamber's votes in 2025", the lowest party's share rounded to a
+ * whole percent. The table under the chart keeps one decimal.
+ *
+ * It reads the prepared `attendance.csv` (the yearly party votes export,
+ * full years only, dated by the end of the newest full year). The present
+ * share is worked out here from the votes and the votes missed, (votes −
+ * absent) / votes, so it is never rounded twice; a party with no votes shows
+ * "n/a" (FR2.4). The board shows only the newest full year, so there is no
+ * period to pick. A free board: no key figures, summary, comparison or
+ * drill-down (FR3.1). The member lookup and the year-by-year chart are their
+ * own "More charts" views (`attendance-member.ts`, `attendance-years.ts`).
+ * Earlier (U5) this view showed attendance per session from the ballot
+ * export, with three key figures and the lookup under its table.
  *
  * @author Hack23 AB
  * @license Apache-2.0
  */
 
-import { memberAttendance } from '../shared/analytics/attendance.js';
+import type {
+  DashboardView,
+  EmptyResult,
+  LoadedTables,
+  PeriodOption,
+  Translate,
+  ViewContext,
+  ViewResult,
+} from '../dashboard-framework/types.js';
+import { NO_PARTY, partyLabel } from './existing/common.js';
+import { ciaSource, show, viewKey } from './shared.js';
 import {
-  parseMemberBehaviour,
-  parsePoliticians,
-  type MemberBehaviour,
-  type Politician,
-} from '../shared/analytics/records.js';
-import { periodLabel, sessionOf, sessionOptions, sessionRange } from '../dashboard-framework/periods.js';
-import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../dashboard-framework/types.js';
-import { SOURCES, rankDescending, show, toPercent, viewKey } from './shared.js';
-import { SUMMARY_SOURCES, parseAttendanceSummary, type AttendanceSummaryRow } from './summaries.js';
+  ATTENDANCE_EXPORTS,
+  SUMMARY_SOURCES,
+  parseAttendanceSummary,
+  presentShare,
+  type PartyVoteYear,
+} from './summaries.js';
 
 const ID = 'attendance';
+const key = (name: string): string => viewKey(ID, name);
 
-interface AttendanceData {
-  readonly rows: readonly AttendanceSummaryRow[];
-  readonly behaviour: readonly MemberBehaviour[];
-  /** Serving members, by last name. */
-  readonly members: readonly Politician[];
+/** The full export behind `attendance.csv`: the download under "What this shows". */
+export const FULL_PARTIES_SOURCE = ciaSource(ATTENDANCE_EXPORTS.parties);
+
+/** What the Attendance views read: every party's votes and votes missed per full year. */
+export interface AttendanceData {
+  readonly years: readonly PartyVoteYear[];
+  /** The newest full year in the file; `null` without data. */
+  readonly newestYear: number | null;
 }
 
-function fullName(member: Politician): string {
-  return `${member.firstName} ${member.lastName}`.trim();
+/** One party's share of votes present in a year, 0–100; `null` without votes. */
+export interface PartyShare {
+  readonly party: string;
+  readonly share: number | null;
 }
 
-/** How a member is listed: `First Last (Party)`. */
-export function memberLabel(member: Politician): string {
-  return member.party ? `${fullName(member)} (${member.party})` : fullName(member);
+/** A value to one decimal. */
+export const tenth = (value: number): number => Math.round(value * 10) / 10;
+
+/** A party as the charts label it: "Social Democrats (S)"; the code alone when its name is unknown. */
+export function partyName(code: string, text: Translate): string {
+  if (code === NO_PARTY) return partyLabel(code, text);
+  const nameKey = `home.parties.${code}`;
+  const name = text(nameKey);
+  return name === nameKey || name === '' ? code : `${name} (${code})`;
 }
 
-function normalise(value: string): string {
-  return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('sv');
+/** The parties' shares in `year`, highest first; a party with no share comes last; equal shares by code. */
+export function sharesIn(data: AttendanceData, year: number): PartyShare[] {
+  return data.years
+    .filter((y) => y.year === year && y.party !== NO_PARTY)
+    .map((y) => ({ party: y.party, share: presentShare(y.votes, y.absent) }))
+    .sort((a, b) => (b.share ?? -1) - (a.share ?? -1) || a.party.localeCompare(b.party, 'sv'));
 }
 
-/** What the lookup says for a member's name in a period. */
-export function lookUpMember(data: AttendanceData, periodId: string, query: string, context: ViewContext): string {
-  const { text } = context;
-  const wanted = normalise(query);
-  const member = wanted === '' ? undefined
-    : data.members.find((m) => normalise(memberLabel(m)) === wanted || normalise(fullName(m)) === wanted);
-  if (!member) return text(viewKey(ID, 'memberUnknown'));
-  const session = sessionOf(periodId);
-  const range = session === null ? null : sessionRange(session);
-  const share = range ? memberAttendance(data.behaviour, member.personId, range) : null;
-  if (share === null) return text(viewKey(ID, 'memberNone'), { name: fullName(member) });
-  return text(viewKey(ID, 'member'), { name: fullName(member), share: show(context, share, 'percent') });
+/** The prepared party file as the views read it. */
+export function prepareAttendance(tables: LoadedTables): AttendanceData {
+  const years = parseAttendanceSummary(tables.parties ?? []);
+  return { years, newestYear: years.length === 0 ? null : Math.max(...years.map((y) => y.year)) };
 }
 
-function memberLookup(data: AttendanceData, periodId: string, context: ViewContext) {
-  return (host: HTMLElement): void => {
-    const { text } = context;
-    const form = document.createElement('form');
-    form.className = 'rm-dashboard-lookup';
-    form.setAttribute('data-testid', 'attendance-member-form');
-    const label = document.createElement('label');
-    label.htmlFor = 'rm-attendance-member';
-    label.textContent = text(viewKey(ID, 'lookupLabel'));
-    const input = document.createElement('input');
-    Object.assign(input, { id: 'rm-attendance-member', type: 'text', autocomplete: 'off' });
-    input.setAttribute('list', 'rm-attendance-members');
-    input.setAttribute('data-testid', 'attendance-member-input');
-    const button = document.createElement('button');
-    button.type = 'submit';
-    button.textContent = text(viewKey(ID, 'lookupButton'));
-    button.setAttribute('data-testid', 'attendance-member-submit');
-    const list = document.createElement('datalist');
-    list.id = 'rm-attendance-members';
-    for (const member of data.members) {
-      const option = document.createElement('option');
-      option.value = memberLabel(member);
-      list.append(option);
-    }
-    const output = document.createElement('p');
-    output.className = 'rm-dashboard-lookup-result';
-    output.setAttribute('aria-live', 'polite');
-    output.setAttribute('data-testid', 'attendance-member-result');
-    const row = document.createElement('div');
-    row.className = 'rm-dashboard-lookup-row';
-    row.append(input, button);
-    form.append(label, row, list, output);
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      output.textContent = lookUpMember(data, periodId, input.value, context);
-    });
-    host.append(form);
-  };
+function periods(data: AttendanceData): PeriodOption[] {
+  return data.newestYear === null ? [] : [{ id: String(data.newestYear), label: String(data.newestYear) }];
+}
+
+function explainerOf(year: number, text: Translate): string {
+  return [text(key('note'), { year }), text(key('fullYear'), { year, next: year + 1 })].join(' ');
 }
 
 function build(data: AttendanceData, periodId: string, context: ViewContext): ViewResult | EmptyResult {
-  const session = sessionOf(periodId);
-  const rows = data.rows.filter((row) => row.session === session);
-  const parties = rankDescending(rows, (p) => p.presentShare, (p) => p.party);
-  if (parties.length === 0) return { empty: true };
+  const year = Number(periodId);
+  if (data.newestYear === null || year !== data.newestYear) return { empty: true };
+  const parties = sharesIn(data, year);
+  const known = parties.map((p) => p.share).filter((s): s is number => s !== null);
+  if (known.length === 0) return { empty: true };
   const { text } = context;
-  const votes = parties[0]!.sessionVotes;
-  const highest = parties[0]!;
-  const lowest = parties.at(-1)!;
+  const labels = parties.map((p) => partyName(p.party, text));
+  const na = text('dashboardFramework.na.value');
   return {
-    finding: text(viewKey(ID, 'finding'), {
-      party: highest.party,
-      share: show(context, toPercent(highest.presentShare), 'percent'),
-      period: periodLabel(periodId, text),
-    }),
-    figures: [
-      { key: 'highest', label: text('dashboardFramework.figure.highest', { name: highest.party }),
-        value: toPercent(highest.presentShare), unit: 'percent' },
-      { key: 'lowest', label: text('dashboardFramework.figure.lowest', { name: lowest.party }),
-        value: toPercent(lowest.presentShare), unit: 'percent' },
-      { key: 'votes', label: text('dashboardFramework.figure.votesCounted'), value: votes, unit: 'count' },
-    ],
+    finding: text(key('finding'), { share: show(context, Math.round(Math.min(...known)), 'percent'), year }),
+    figures: [],
     chart: {
       type: 'bar',
-      labels: parties.map((p) => p.party),
-      series: [{ label: text('dashboardFramework.labels.attendance'), data: parties.map((p) => toPercent(p.presentShare)) }],
+      labels,
+      series: [{ label: text(key('series'), { year }), data: parties.map((p) => (p.share === null ? null : Math.round(p.share))) }],
       unit: 'percent',
+      horizontal: true,
+      valuesBesideBars: true,
       labelHeading: text('dashboardFramework.labels.party'),
     },
-    explainer: text(viewKey(ID, 'explainer'), { votes }),
-    extra: memberLookup(data, periodId, context),
+    explainer: explainerOf(year, text),
+    table: {
+      caption: text(key('table.caption'), { year }),
+      columns: [text('dashboardFramework.labels.party'), text(key('table.present'))],
+      rows: parties.map((p, i) => [labels[i]!, p.share === null ? na : tenth(p.share)]),
+      columnUnits: [null, 'percent'],
+    },
   };
 }
 
-/** The "Attendance" view. */
+/** The free Attendance dashboard's main view. */
 export const attendanceView: DashboardView<AttendanceData> = {
   id: ID,
-  sources: { summary: SUMMARY_SOURCES.attendance, behaviour: SOURCES.memberBehaviour, members: SUMMARY_SOURCES.attendanceMembers },
-  fullSource: SOURCES.ballots,
-  prepare: (tables) => ({
-    rows: parseAttendanceSummary(tables.summary ?? []),
-    behaviour: parseMemberBehaviour(tables.behaviour ?? []).records,
-    members: parsePoliticians(tables.members ?? []).records
-      .filter((m) => m.active)
-      .sort((a, b) => a.lastName.localeCompare(b.lastName, 'sv') || a.firstName.localeCompare(b.firstName, 'sv')),
-  }),
-  periods: (data, { text }) => sessionOptions(data.rows.map((row) => row.session), text),
+  sources: { parties: SUMMARY_SOURCES.attendance },
+  fullSource: FULL_PARTIES_SOURCE,
+  prepare: prepareAttendance,
+  periods,
   build,
 };

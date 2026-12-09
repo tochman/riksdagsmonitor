@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Anwesenheit",
       "pageTitle": "Anwesenheit | Riksdagsmonitor",
-      "lead": "Wie oft die Abgeordneten jeder Partei bei Abstimmungen im Riksdag anwesend waren.",
-      "finding": "{{period}}: {{party}} hatte die beste Anwesenheit, anwesend bei {{share}} der Abstimmungen",
-      "explainer": "Der Anteil der Stimmen jeder Partei, bei denen ihre Abgeordneten anwesend waren. Gezählte Abstimmungen: {{votes}}. Unten können Sie ein Mitglied suchen.",
+      "lede": "Wie oft die Abgeordneten jeder Partei anwesend waren, wenn das Plenum abstimmte.",
+      "finding": "Jede Partei war {{year}} bei mindestens {{share}} der Abstimmungen im Plenum anwesend",
+      "series": "Anwesend {{year}}",
+      "note": "Anteil der Stimmen der Abgeordneten, die abgegeben statt versäumt wurden, je Partei, {{year}}. Aus dem CIA-Export der jährlichen Parteistimmen.",
+      "fullYear": "{{year}} ist das neueste vollständige Jahr in den Daten ({{next}} ist noch nicht abgeschlossen).",
+      "table": {
+        "caption": "Anteil der Abstimmungen mit Anwesenheit je Partei {{year}}",
+        "present": "Anwesend"
+      }
+    },
+    "attendanceMember": {
+      "title": "Wie oft war ein Abgeordneter anwesend?",
+      "lead": "Suchen Sie ein Mitglied nach Namen und sehen Sie seine Anwesenheit im letzten Jahr.",
       "lookupLabel": "Mitglied suchen",
       "lookupButton": "Anwesenheit anzeigen",
-      "member": "{{name}} war bei {{share}} der Abstimmungen in diesem Zeitraum anwesend.",
-      "memberNone": "Keine erfassten Abstimmungen für {{name}} in diesem Zeitraum.",
+      "member": "{{name}} ({{party}}) war im letzten Jahr bei {{share}} der Abstimmungen anwesend.",
+      "memberNone": "Keine erfassten Abstimmungen für {{name}} im letzten Jahr.",
       "memberUnknown": "Kein Mitglied mit diesem Namen. Wählen Sie einen Namen aus der Liste."
+    },
+    "attendanceYears": {
+      "title": "Wie hat sich die Anwesenheit jeder Partei seit 2002 verändert?",
+      "lead": "Eine Linie je Partei, Jahr für Jahr; Rückgang 2020–21 während der Pairing-Vereinbarung in der Pandemie.",
+      "explainer": "Anteil der Abstimmungen mit Anwesenheit je Partei, Jahr für Jahr von {{first}} bis {{last}}, auf eine Dezimalstelle. Aus dem CIA-Export der jährlichen Parteistimmen. Eine Lücke bedeutet, dass die Partei in dem Jahr keine Stimmen hatte.",
+      "table": {
+        "caption": "Anwesenheit je Partei und Jahr, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Arbeitslast der Ausschüsse",

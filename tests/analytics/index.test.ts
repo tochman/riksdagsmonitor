@@ -15,8 +15,6 @@ describe('analytics public surface', () => {
     const expected = [
       'governmentAlignment',
       'closestVotes',
-      'partyAttendance',
-      'memberAttendance',
       'committeeWorkload',
       'forecastReportWeek',
       'buildSearchIndex',

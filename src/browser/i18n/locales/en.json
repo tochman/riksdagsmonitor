@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Attendance",
       "pageTitle": "Attendance | Riksdagsmonitor",
-      "lead": "How often each party's members were present for Riksdag votes.",
-      "finding": "{{period}}: {{party}} had the best attendance, present for {{share}} of votes",
-      "explainer": "The share of each party's votes where its members were present. Votes counted: {{votes}}. Look up a member below.",
+      "lede": "How often each party’s members were present when the chamber voted.",
+      "finding": "Every party was present for at least {{share}} of the chamber’s votes in {{year}}",
+      "series": "Present in {{year}}",
+      "note": "Share of members’ votes cast rather than missed, per party, in {{year}}. From the CIA annual party votes export.",
+      "fullYear": "{{year}} is the newest full year in the data ({{next}} is not complete yet).",
+      "table": {
+        "caption": "Each party’s share of votes present in {{year}}",
+        "present": "Present"
+      }
+    },
+    "attendanceMember": {
+      "title": "How often was one member present?",
+      "lead": "Look up any member by name and see their attendance in the last year.",
       "lookupLabel": "Look up a member",
       "lookupButton": "Show attendance",
-      "member": "{{name}} was present for {{share}} of votes in this period.",
-      "memberNone": "No recorded votes for {{name}} in this period.",
+      "member": "{{name}} ({{party}}) was present for {{share}} of votes in the last year.",
+      "memberNone": "No recorded votes for {{name}} in the last year.",
       "memberUnknown": "No member by that name. Pick a name from the list."
+    },
+    "attendanceYears": {
+      "title": "How has each party’s attendance changed since 2002?",
+      "lead": "One line per party, year by year; 2020–21 dip during the pandemic pairing agreement.",
+      "explainer": "Each party’s share of votes present, year by year from {{first}} to {{last}}, to one decimal. From the CIA annual party votes export. A gap means the party had no votes that year.",
+      "table": {
+        "caption": "Each party’s share of votes present per year, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Committee workload",

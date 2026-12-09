@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Fremmøde",
       "pageTitle": "Fremmøde | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert partis medlemmer var til stede ved Riksdagens afstemninger.",
-      "finding": "{{period}}: {{party}} havde det bedste fremmøde, til stede ved {{share}} af afstemningerne",
-      "explainer": "Andelen af hvert partis stemmer, hvor medlemmerne var til stede. Talte afstemninger: {{votes}}. Slå et medlem op nedenfor.",
+      "lede": "Hvor ofte hvert partis medlemmer var til stede, når salen stemte.",
+      "finding": "Alle partier var til stede ved mindst {{share}} af salens afstemninger i {{year}}",
+      "series": "Til stede i {{year}}",
+      "note": "Andel af medlemmernes stemmer, der blev afgivet i stedet for at blive misset, pr. parti, i {{year}}. Fra CIA’s eksport af partiernes stemmer pr. år.",
+      "fullYear": "{{year}} er det nyeste hele år i dataene ({{next}} er ikke afsluttet endnu).",
+      "table": {
+        "caption": "Hvert partis andel af afstemninger med fremmøde i {{year}}",
+        "present": "Til stede"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hvor ofte var et medlem til stede?",
+      "lead": "Slå et medlem op efter navn, og se medlemmets fremmøde det seneste år.",
       "lookupLabel": "Slå et medlem op",
       "lookupButton": "Vis fremmøde",
-      "member": "{{name}} var til stede ved {{share}} af afstemningerne i perioden.",
-      "memberNone": "Ingen registrerede afstemninger for {{name}} i perioden.",
+      "member": "{{name}} ({{party}}) var til stede ved {{share}} af afstemningerne det seneste år.",
+      "memberNone": "Ingen registrerede afstemninger for {{name}} det seneste år.",
       "memberUnknown": "Intet medlem med det navn. Vælg et navn på listen."
+    },
+    "attendanceYears": {
+      "title": "Hvordan har hvert partis fremmøde ændret sig siden 2002?",
+      "lead": "Én linje pr. parti, år for år; fald i 2020–21 under pandemiens parringsaftale.",
+      "explainer": "Hvert partis andel af afstemninger med fremmøde, år for år fra {{first}} til {{last}}, med én decimal. Fra CIA’s eksport af partiernes stemmer pr. år. Et hul betyder, at partiet ikke havde nogen stemmer det år.",
+      "table": {
+        "caption": "Hvert partis fremmøde pr. år, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Udvalgenes arbejdsbyrde",

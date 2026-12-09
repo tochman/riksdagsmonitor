@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Oppmøte",
       "pageTitle": "Oppmøte | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert partis medlemmer var til stede ved Riksdagens voteringer.",
-      "finding": "{{period}}: {{party}} hadde best oppmøte, til stede ved {{share}} av voteringene",
-      "explainer": "Andelen av hvert partis stemmer der medlemmene var til stede. Talte voteringer: {{votes}}. Slå opp et medlem nedenfor.",
+      "lede": "Hvor ofte hvert partis medlemmer var til stede når salen voterte.",
+      "finding": "Alle partier var til stede ved minst {{share}} av salens voteringer i {{year}}",
+      "series": "Til stede i {{year}}",
+      "note": "Andel av medlemmenes stemmer som ble avgitt i stedet for å gå tapt, per parti, i {{year}}. Fra CIAs eksport av partienes stemmer per år.",
+      "fullYear": "{{year}} er det nyeste hele året i dataene ({{next}} er ikke avsluttet ennå).",
+      "table": {
+        "caption": "Hvert partis andel av voteringer med oppmøte i {{year}}",
+        "present": "Til stede"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hvor ofte var ett medlem til stede?",
+      "lead": "Slå opp et medlem etter navn og se medlemmets oppmøte det siste året.",
       "lookupLabel": "Slå opp et medlem",
       "lookupButton": "Vis oppmøte",
-      "member": "{{name}} var til stede ved {{share}} av voteringene i perioden.",
-      "memberNone": "Ingen registrerte voteringer for {{name}} i perioden.",
+      "member": "{{name}} ({{party}}) var til stede ved {{share}} av voteringene det siste året.",
+      "memberNone": "Ingen registrerte voteringer for {{name}} det siste året.",
       "memberUnknown": "Ingen medlemmer med det navnet. Velg et navn i listen."
+    },
+    "attendanceYears": {
+      "title": "Hvordan har hvert partis oppmøte endret seg siden 2002?",
+      "lead": "Én linje per parti, år for år; fall i 2020–21 under pandemiens paringsavtale.",
+      "explainer": "Hvert partis andel av voteringer med oppmøte, år for år fra {{first}} til {{last}}, med én desimal. Fra CIAs eksport av partienes stemmer per år. Et hull betyr at partiet ikke hadde noen stemmer det året.",
+      "table": {
+        "caption": "Hvert partis oppmøte per år, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Komiteenes arbeidsmengde",

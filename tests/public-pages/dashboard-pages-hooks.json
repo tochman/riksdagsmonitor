@@ -4,13 +4,22 @@
     {
       "file": "dashboards/attendance.html",
       "slug": "attendance",
-      "frameworkId": "attendance-dashboard",
+      "frameworkId": "attendance-framework",
       "containerId": "attendance-dashboard",
+      "note": "Re-recorded 2026-12-09 for US-0106 U4 (US3.1, AC3.1.4): the page was rebuilt on its refined board. The framework section is now #attendance-framework with no lead under the finding, and the container holds the 2 \"More charts\" views: the member lookup (moved out of the main view) and the year-by-year chart.",
       "canvasIds": [],
       "csvLinks": [],
-      "i18nKeys": ["dashboardFramework.loading", "dashboardViews.attendance.lead", "dashboardViews.attendance.title"],
+      "i18nKeys": [
+        "dashboardFramework.loading",
+        "dashboardFramework.moreCharts",
+        "dashboardViews.attendance.title",
+        "dashboardViews.attendanceMember.lead",
+        "dashboardViews.attendanceMember.title",
+        "dashboardViews.attendanceYears.lead",
+        "dashboardViews.attendanceYears.title"
+      ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "70673e8c2b49ce39052daf7d9a6898dfacc3f820154746f2234808ab22452ceb"
+      "containerHash": "68a5307a16b921d167ea3f7c60c48d6beafe5971093989f2a21eacde2bf9d78e"
     },
     {
       "file": "dashboards/close-votes.html",

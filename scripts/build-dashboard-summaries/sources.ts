@@ -13,6 +13,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { parseCSV } from '../../src/browser/cia/csv-utils.js';
+import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
 import type { ParseResult } from '../../src/browser/shared/analytics/records.js';
 import { DashboardSummaryBuildError, type ModuleContext, type SourceParser } from './module-api.js';
 
@@ -20,10 +21,13 @@ import { DashboardSummaryBuildError, type ModuleContext, type SourceParser } fro
 export const DASHBOARD_SUMMARY_SOURCES = {
   ballots: 'view_riksdagen_committee_ballot_decision_party_summary.csv',
   roles: 'view_riksdagen_goverment_role_member_sample.csv',
-  // Step 17b: committee workload and the attendance member lookup.
+  // Step 17b: committee workload; the member export, which the profiles module reads (US-0106 U2).
   committeeDocuments: 'distribution_annual_committee_documents.csv',
   committeeDecisions: 'view_riksdagen_committee_decisions.csv',
   members: 'view_riksdagen_politician_sample.csv',
+  // US-0106 U4: Attendance's yearly party votes and member risk summary.
+  partyVotes: ATTENDANCE_EXPORTS.parties,
+  riskSummary: ATTENDANCE_EXPORTS.members,
 } as const;
 
 function readSource<T>(ciaDir: string, file: string, parse: SourceParser<T>): T[] {
@@ -58,6 +62,20 @@ export function requireColumns(file: string, rows: readonly Readonly<Record<stri
   if (missing !== undefined) {
     throw new DashboardSummaryBuildError(`${file}: missing column "${missing}"`);
   }
+}
+
+/**
+ * A parser that first checks the export's header has every column in
+ * `columns`, so a renamed column fails the build naming the file and the
+ * column (US-0106 U4; the pattern of the U2 and U16 modules).
+ */
+export function checkedParser<T>(file: string, columns: readonly string[], parse: SourceParser<T>): SourceParser<T> {
+  return (rows) => {
+    const first = rows[0];
+    const header = first ? [Object.fromEntries(Object.keys(first).map((column) => [column, '']))] : [];
+    requireColumns(file, header, columns);
+    return parse(rows);
+  };
 }
 
 /**

@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Närvaro",
       "pageTitle": "Närvaro | Riksdagsmonitor",
-      "lead": "Hur ofta varje partis ledamöter var närvarande vid riksdagens omröstningar.",
-      "finding": "{{period}}: {{party}} hade bäst närvaro, närvarande i {{share}} av omröstningarna",
-      "explainer": "Andelen av varje partis röster där ledamöterna var närvarande. Räknade omröstningar: {{votes}}. Sök upp en ledamot nedan.",
+      "lede": "Hur ofta varje partis ledamöter var närvarande när kammaren röstade.",
+      "finding": "Alla partier var närvarande vid minst {{share}} av kammarens omröstningar {{year}}",
+      "series": "Närvarande {{year}}",
+      "note": "Andel av ledamöternas röster som lades i stället för att missas, per parti, {{year}}. Från CIA:s export av partiernas röster per år.",
+      "fullYear": "{{year}} är det senaste hela året i datan ({{next}} är inte avslutat än).",
+      "table": {
+        "caption": "Varje partis andel närvaro vid omröstningar {{year}}",
+        "present": "Närvarande"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hur ofta var en ledamot närvarande?",
+      "lead": "Sök upp en ledamot med namn och se ledamotens närvaro det senaste året.",
       "lookupLabel": "Sök upp en ledamot",
       "lookupButton": "Visa närvaro",
-      "member": "{{name}} var närvarande i {{share}} av omröstningarna under perioden.",
-      "memberNone": "Inga registrerade omröstningar för {{name}} under perioden.",
+      "member": "{{name}} ({{party}}) var närvarande vid {{share}} av omröstningarna det senaste året.",
+      "memberNone": "Inga registrerade omröstningar för {{name}} det senaste året.",
       "memberUnknown": "Ingen ledamot med det namnet. Välj ett namn i listan."
+    },
+    "attendanceYears": {
+      "title": "Hur har varje partis närvaro förändrats sedan 2002?",
+      "lead": "En linje per parti, år för år; närvaron sjönk 2020–21 under pandemins kvittningsöverenskommelse.",
+      "explainer": "Varje partis andel närvaro vid omröstningar, år för år från {{first}} till {{last}}, med en decimal. Från CIA:s export av partiernas röster per år. Ett glapp betyder att partiet inte hade några röster det året.",
+      "table": {
+        "caption": "Varje partis andel närvaro per år, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Utskottens arbetsbörda",

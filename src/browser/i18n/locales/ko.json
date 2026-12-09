@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "출석",
       "pageTitle": "출석 | Riksdagsmonitor",
-      "lead": "각 정당 의원들이 의회 표결에 출석한 빈도입니다.",
-      "finding": "{{period}}: {{party}}의 출석률이 가장 높았으며, 표결의 {{share}}에 출석했습니다",
-      "explainer": "각 정당의 표 가운데 의원이 출석한 비율입니다. 집계한 표결: {{votes}}. 아래에서 의원을 찾아보세요.",
+      "lede": "본회의 표결에 각 정당 의원들이 출석한 빈도입니다.",
+      "finding": "{{year}}년 모든 정당이 본회의 표결의 {{share}} 이상에 출석했습니다",
+      "series": "{{year}}년 출석",
+      "note": "{{year}}년 정당별로 의원들이 놓치지 않고 행사한 표의 비율입니다. CIA 정당별 연간 표결 데이터 기준.",
+      "fullYear": "{{year}}년은 데이터에서 가장 최근의 완전한 연도입니다({{next}}년은 아직 끝나지 않았습니다).",
+      "table": {
+        "caption": "{{year}}년 정당별 표결 출석률",
+        "present": "출석"
+      }
+    },
+    "attendanceMember": {
+      "title": "의원 한 명은 얼마나 자주 출석했나요?",
+      "lead": "의원 이름으로 찾아 지난 1년간의 출석을 확인하세요.",
       "lookupLabel": "의원 찾기",
       "lookupButton": "출석 보기",
-      "member": "{{name}}은(는) 이 기간 표결의 {{share}}에 출석했습니다.",
-      "memberNone": "이 기간에 {{name}}의 표결 기록이 없습니다.",
+      "member": "{{name}}({{party}})은(는) 지난 1년간 표결의 {{share}}에 출석했습니다.",
+      "memberNone": "지난 1년간 {{name}}의 표결 기록이 없습니다.",
       "memberUnknown": "그 이름의 의원이 없습니다. 목록에서 이름을 고르세요."
+    },
+    "attendanceYears": {
+      "title": "2002년 이후 각 정당의 출석은 어떻게 변했나요?",
+      "lead": "정당별 선 하나로 연도별 표시. 2020–21년에는 팬데믹 중 페어링 합의로 감소했습니다.",
+      "explainer": "{{first}}년부터 {{last}}년까지 정당별 표결 출석률을 연도별로 소수점 한 자리까지 보여 줍니다. CIA 정당별 연간 표결 데이터 기준. 빈칸은 그해 정당의 표가 없었다는 뜻입니다.",
+      "table": {
+        "caption": "정당별 연도별 출석률, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "위원회 업무량",

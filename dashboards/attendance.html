@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/attendance.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/attendance.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="How often each party's members were present for Riksdag votes, and a lookup for any member. Free to use, with the data as a CSV.">
-<meta name="keywords" content="attendance, Riksdag votes, members present, Swedish parties, riksdagsmonitor">
+<meta name="description" content="How often each party’s members were present when the Riksdag chamber voted in 2025, the newest full year. Look up any member, and see each party’s attendance year by year since 2002. Free to use, with the data as a CSV.">
+<meta name="keywords" content="attendance, Riksdag votes, members present, Swedish parties, member attendance, attendance since 2002, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -35,7 +35,7 @@
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/attendance.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
 <meta property="og:title" content="Attendance | Riksdagsmonitor">
-<meta property="og:description" content="How often each party's members were present for Riksdag votes.">
+<meta property="og:description" content="How often each party’s members were present when the chamber voted.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Attendance | Riksdagsmonitor">
-<meta name="twitter:description" content="How often each party's members were present for Riksdag votes.">
+<meta name="twitter:description" content="How often each party’s members were present when the chamber voted.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta name="twitter:image:alt" content="Attendance | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
@@ -59,7 +59,7 @@
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/attendance.html#webpage",
       "name": "Attendance | Riksdagsmonitor",
-      "description": "How often each party's members were present for Riksdag votes.",
+      "description": "How often each party’s members were present when the chamber voted.",
       "url": "https://riksdagsmonitor.com/dashboards/attendance.html",
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Riksdagsmonitor", "url": "https://riksdagsmonitor.com" },
@@ -78,7 +78,7 @@
     {
       "@type": "Dataset",
       "name": "Attendance",
-      "description": "Each party's share of Riksdag votes where its members were present.",
+      "description": "Each party’s votes, votes missed and share of votes present in the Riksdag chamber, each year since 2002.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -114,20 +114,33 @@
 </nav>
 
 <h1 id="attendance-name" class="rm-dashboard-name" data-i18n="dashboardHub.names.attendance">Attendance</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.attendance">How often each party's members were present for votes, with a lookup for any member.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.attendance.lede">How often each party’s members were present when the chamber voted.</p>
 
-<section id="attendance-dashboard" class="rm-dashboard" data-rm-dashboard="attendance" aria-labelledby="attendance-title" aria-busy="true">
+<section id="attendance-framework" class="rm-dashboard" data-rm-dashboard="attendance" aria-labelledby="attendance-title" aria-busy="true">
 <h2 id="attendance-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.attendance.title">Attendance</h2>
-<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.attendance.lead">How often each party's members were present for Riksdag votes.</p>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+
+<section id="attendance-dashboard" aria-labelledby="attendance-more-charts">
+<h2 id="attendance-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
+<section id="attendance-member" class="rm-dashboard" data-rm-dashboard-view="attendance-member" aria-labelledby="attendance-member-title" aria-busy="true">
+<h2 id="attendance-member-title" data-rm-part="heading" data-i18n="dashboardViews.attendanceMember.title">How often was one member present?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.attendanceMember.lead">Look up any member by name and see their attendance in the last year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="attendance-years" class="rm-dashboard" data-rm-dashboard-view="attendance-years" aria-labelledby="attendance-years-title" aria-busy="true">
+<h2 id="attendance-years-title" data-rm-part="heading" data-i18n="dashboardViews.attendanceYears.title">How has each party’s attendance changed since 2002?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.attendanceYears.lead">One line per party, year by year; 2020–21 dip during the pandemic pairing agreement.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 
 <nav class="rm-dashboard-related" aria-labelledby="attendance-related">
 <h2 id="attendance-related" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
 <li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
-<li><a href="committee-workload.html" data-rm-dashboard-slug="committee-workload" data-testid="dashboard-related-link-committee-workload" data-i18n="dashboardHub.names.committeeWorkload">Committee workload</a></li>
+<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
+<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
 <li><a href="../dashboard/index.html" data-testid="dashboard-related-link-all" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
 </ul>
 </nav>

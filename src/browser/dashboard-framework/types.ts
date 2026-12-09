@@ -124,6 +124,12 @@ export interface ChartSpec {
   readonly unit: ValueUnit;
   /** Bars drawn sideways, for long category names. */
   readonly horizontal?: boolean;
+  /**
+   * Draw a bar chart as value bars, with the exact value beside every bar,
+   * even without a comparison or drill-down: for a free bar chart (US-0106
+   * U4, FR1.7). A chart that does not set it draws as before.
+   */
+  readonly valuesBesideBars?: boolean;
   /** Heading of the label column in the table (for example "Party"). */
   readonly labelHeading: string;
 }

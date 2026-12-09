@@ -4,8 +4,8 @@
  *
  * Per new view (US5.1–US5.4, US4.1–US4.4, US1.7): the section order (finding,
  * period, figures, chart with "What this shows", table, download), a period
- * change that redraws the heading and table, the attendance lookup for a
- * member with no recorded votes, the close-vote link, the CSV download
+ * change that redraws the heading and table, the attendance member lookup
+ * and year-by-year chart (US-0106 U4), the close-vote link, the CSV download
  * answering 200, the load-failure state with the CSV answering 500 (local and
  * GitHub fallback), the missing-data state with a header-only CSV, no page
  * scroll at 360 px, and no axe WCAG 2.1 AA violations.
@@ -22,10 +22,13 @@
 // Step 17b) and links the export itself under "What this shows".
 const FULL_BALLOTS = '/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv';
 const FULL_DECISIONS = '/cia-data/view_riksdagen_committee_decisions.csv';
+// US-0106 U4: Attendance reads the yearly party votes export, and its board is
+// a free bar chart with the values beside the bars: no key figures, no canvas.
+const FULL_PARTY_VOTES = '/cia-data/party/distribution_annual_party_votes.csv';
 const NEW_VIEWS = [
   { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS },
   { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS },
-  { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_BALLOTS },
+  { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_PARTY_VOTES, valueBars: true },
   { path: '/dashboards/committee-workload.html', csv: 'summaries/committee-workload', full: FULL_DECISIONS },
 ];
 
@@ -71,14 +74,14 @@ function interceptCsv(name, reply) {
   cy.intercept('GET', `https://raw.githubusercontent.com/**/${name}*.csv`, reply);
 }
 
-function expectOrder() {
+function expectOrder(order = ORDER) {
   cy.get('[data-rm-dashboard]').then(($section) => {
-    const nodes = ORDER.map((part) => $section[0].querySelector(`[data-rm-part="${part}"]`));
-    nodes.forEach((node, i) => expect(node, `part ${ORDER[i]}`).to.exist);
+    const nodes = order.map((part) => $section[0].querySelector(`[data-rm-part="${part}"]`));
+    nodes.forEach((node, i) => expect(node, `part ${order[i]}`).to.exist);
     for (let i = 1; i < nodes.length; i++) {
       // eslint-disable-next-line no-bitwise
       expect(nodes[i - 1].compareDocumentPosition(nodes[i]) & Node.DOCUMENT_POSITION_FOLLOWING,
-        `${ORDER[i - 1]} before ${ORDER[i]}`).to.be.greaterThan(0);
+        `${order[i - 1]} before ${order[i]}`).to.be.greaterThan(0);
     }
   });
 }
@@ -90,7 +93,7 @@ describeBuilt('Dashboard framework — the four new views', () => {
     cy.clearOfflineCache();
   });
 
-  NEW_VIEWS.forEach(({ path, csv, full }) => {
+  NEW_VIEWS.forEach(({ path, csv, full, valueBars }) => {
     describe(path, () => {
       it(full ? 'downloads the small CSV it uses, and links the full export under "What this shows"'
         : 'downloads the CSV it uses, with no separate full export', () => {
@@ -105,13 +108,19 @@ describeBuilt('Dashboard framework — the four new views', () => {
         }
       });
 
-      it('shows the finding, period, figures, chart, "What this shows", table and download in order', () => {
+      it(valueBars ? 'shows the finding, period, chart with values beside the bars, "What this shows", table and download in order'
+        : 'shows the finding, period, figures, chart, "What this shows", table and download in order', () => {
         cy.visit(path);
         waitForDashboard();
-        expectOrder();
+        expectOrder(valueBars ? ORDER.filter((part) => part !== 'figures') : ORDER);
         cy.get('[data-rm-dashboard] [data-rm-part="heading"]').invoke('text').should('not.be.empty');
+        cy.get('[data-rm-dashboard] [data-rm-part="table"] tbody tr').should('have.length.at.least', 1);
+        if (valueBars) {
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-value').should('have.length.at.least', 1);
+          return;
+        }
         cy.get('[data-rm-part="figures"] .rm-dashboard-figure').should('have.length.at.least', 1);
-        cy.get('[data-rm-part="table"] tbody tr').should('have.length.at.least', 1);
         cy.get('[data-rm-part="chart"] canvas[role="img"]').should('have.attr', 'aria-label');
       });
 
@@ -175,19 +184,33 @@ describeBuilt('Dashboard framework — the four new views', () => {
     });
   });
 
-  it('attendance: a member with no recorded votes in the period is told so, not 0%', () => {
+  it('attendance: the member lookup in its own section answers a name typed and sent with the keyboard (US-0106 U4, AC3.1.3)', () => {
+    const section = '[data-rm-dashboard-view="attendance-member"]';
     cy.visit('/dashboards/attendance.html');
-    waitForDashboard();
-    cy.get('[data-testid="attendance-member-input"]').should('exist');
-    cy.get('datalist#rm-attendance-members option').first().invoke('attr', 'value').then((name) => {
-      cy.get('[data-testid="attendance-member-input"]').type(name);
-      cy.get('[data-testid="attendance-member-submit"]').click();
-      cy.get('[data-testid="attendance-member-result"]').should('have.attr', 'aria-live', 'polite')
-        .invoke('text').should('not.be.empty').and('not.match', /^0\s?%/);
-    });
-    cy.get('[data-testid="attendance-member-input"]').clear().type('Nobody Of That Name');
-    cy.get('[data-testid="attendance-member-submit"]').click();
-    cy.get('[data-testid="attendance-member-result"]').should('contain.text', 'No member');
+    cy.get(section, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+    cy.get(section, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    cy.get(`${section} [data-rm-part="heading"]`).should('have.text', 'How often was one member present?');
+    cy.get(`${section} [data-rm-part="data-date"]`).invoke('text').should('match', /^Data as of /);
+    cy.get('datalist#rm-attendance-members option').should('have.length.at.least', 300);
+    // A member with votes in the last year: the whole percent, never 0 % or 100 % for no votes.
+    cy.get('[data-testid="attendance-member-input"]').focus().type('Helén Pettersson (S){enter}');
+    cy.get('[data-testid="attendance-member-result"]').should('have.attr', 'aria-live', 'polite')
+      .invoke('text').should('match', /^Helén Pettersson \(S\) was present for \d{1,3}\s?% of votes in the last year\.$/);
+    cy.get('[data-testid="attendance-member-input"]').clear().type('Nobody Of That Name{enter}');
+    cy.get('[data-testid="attendance-member-result"]').should('have.text', 'No member by that name. Pick a name from the list.');
+  });
+
+  it('attendance: draws one line per party from 2002 to 2025 in the year-by-year section (US-0106 U4, AC3.1.4)', () => {
+    const section = '[data-rm-dashboard-view="attendance-years"]';
+    cy.visit('/dashboards/attendance.html');
+    cy.get(section, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+    cy.get(section, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    cy.get(`${section} [data-rm-part="heading"]`).should('have.text', 'How has each party’s attendance changed since 2002?');
+    cy.get(`${section} [data-rm-part="chart"] canvas[role="img"]`).should('have.attr', 'aria-label');
+    cy.get(`${section} [data-rm-part="table"] thead th`).should('have.length', 9);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).should('have.length', 24);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).first().find('th, td').first().should('have.text', '2002');
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).last().find('th, td').first().should('have.text', '2025');
   });
 
   it('close votes: every vote links to its article or to data.riksdagen.se', () => {
@@ -224,7 +247,16 @@ describeBuilt('Dashboard framework — every dashboard page', () => {
     it(`${path}: framework section in order, CSV link, a values table for every chart, and axe`, () => {
       cy.visit(path);
       waitForDashboard();
-      expectOrder();
+      // A free board with values beside its bars has no key figures (US-0106 U4).
+      // A subscriber board with an "In short" summary puts the summary and key
+      // figures above the period picker, as on its approved board (US-0106).
+      const freeBars = NEW_VIEWS.some((view) => view.path === path && view.valueBars);
+      cy.get('[data-rm-dashboard]').then(($section) => {
+        if (freeBars) expectOrder(ORDER.filter((part) => part !== 'figures'));
+        else if ($section.find('[data-rm-part="summary"]').length > 0) {
+          expectOrder(['heading', 'summary', 'figures', 'period', 'chart', 'explainer', 'table', 'download']);
+        } else expectOrder();
+      });
       cy.get('a[data-testid="dashboard-download"]').should('have.attr', 'href').and('match', /\.csv$/);
       // The hub's legacy charts load only when their section nears the
       // viewport (Step 17b), as a reader scrolling down would bring it.
@@ -233,11 +265,16 @@ describeBuilt('Dashboard framework — every dashboard page', () => {
       });
       // Give the secondary charts time to draw, then every chart needs its values.
       cy.wait(2000);
-      cy.get('main canvas, main svg[role="img"]').each(($chart) => {
-        const inFramework = $chart.closest('[data-rm-dashboard]').length > 0;
-        const holder = $chart.closest('.chart-card, .rm-dashboard, section, figure');
-        const tables = holder.find('table');
-        expect(inFramework || tables.length > 0, `values table for ${$chart.attr('id') || $chart.attr('aria-label')}`).to.equal(true);
+      // Charts drawn as value bars (HTML, US-0106) have no canvas, so a page
+      // may have none: each canvas or chart image that is there needs a table.
+      cy.get('main').then(($main) => {
+        $main.find('canvas, svg[role="img"]').each((_, chart) => {
+          const $chart = Cypress.$(chart);
+          const inFramework = $chart.closest('[data-rm-dashboard]').length > 0;
+          const holder = $chart.closest('.chart-card, .rm-dashboard, section, figure');
+          const tables = holder.find('table');
+          expect(inFramework || tables.length > 0, `values table for ${$chart.attr('id') || $chart.attr('aria-label')}`).to.equal(true);
+        });
       });
       cy.checkPageA11y();
     });

@@ -35,6 +35,8 @@ import {
   attendanceMembersSummary,
   attendanceSummary,
   closeVotesSummary,
+  parsePartyVoteRows,
+  parseRiskMemberRows,
   summaryCsv,
   workloadSummary,
 } from '../../src/browser/dashboard-views/summaries.js';
@@ -43,7 +45,6 @@ import {
   parseBallotPartyRows,
   parseCommitteeDecisions,
   parseGovernmentRoles,
-  parsePoliticians,
 } from '../../src/browser/shared/analytics/records.js';
 import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
 import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/election-cycle.js';
@@ -53,6 +54,7 @@ import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summari
 import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
 import {
   copyAnomalyDetectionFixtures,
+  copyAttendanceFixtures,
   copyElectionCycleFixtures,
   copyPreElectionFixtures,
   copyProfilesFixtures,
@@ -110,6 +112,8 @@ beforeEach(() => {
   copyPreElectionFixtures(ciaDir);
   copyAnomalyDetectionFixtures(ciaDir);
   copyProfilesFixtures(ciaDir);
+  // US-0106 U4: the yearly party votes; the member risk summary is the profiles fixture above.
+  copyAttendanceFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -150,14 +154,16 @@ describe('dashboard data builder', () => {
     expect(Object.keys(dates.files).sort()).toEqual(ALL_OUTPUTS);
     const ballots = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
     const newestVote = ballots.map((r) => r.voteDate).sort().at(-1);
-    expect(dates.files[SUMMARY_OUTPUTS.attendance]).toEqual({
-      asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
-    });
     expect(dates.files[SUMMARY_OUTPUTS.governmentAlignment]).toEqual({
       asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
     });
-    expect(dates.files[SUMMARY_OUTPUTS.attendanceMembers]?.source).toBe(DASHBOARD_SUMMARY_SOURCES.members);
-    expect(dates.files[SUMMARY_OUTPUTS.attendanceMembers]?.asOf).toBe('2026-09-28');
+    // US-0106 U4: the yearly party votes up to the newest full year, and the member risk summary.
+    expect(dates.files[SUMMARY_OUTPUTS.attendance]).toEqual({
+      asOf: '2025-12-31', source: DASHBOARD_SUMMARY_SOURCES.partyVotes, rule: 'newest-full-year',
+    });
+    expect(dates.files[SUMMARY_OUTPUTS.attendanceMembers]).toEqual({
+      asOf: '2026-08-29', source: DASHBOARD_SUMMARY_SOURCES.riskSummary, rule: 'newest-record',
+    });
   });
 
   it('dates the close votes by the newest vote_date in that file\'s own rows', () => {
@@ -193,11 +199,11 @@ describe('dashboard data builder', () => {
   it('leaves the previous summaries and data-dates.json when a source is missing (all or nothing)', () => {
     buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     const before = [...Object.values(SUMMARY_OUTPUTS), DATA_DATES_FILE].map((file) => readFileSync(join(outDir, file), 'utf8'));
-    unlinkSync(join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
+    unlinkSync(join(ciaDir, DASHBOARD_SUMMARY_SOURCES.partyVotes));
     const errors: string[] = [];
     const log = { info: (): void => undefined, error: (message: string): void => { errors.push(message); } };
     expect(main({ ciaDir, outDir, log, now: new Date('2030-01-01T00:00:00Z') })).toBe(1);
-    expect(errors.join('\n')).toContain(DASHBOARD_SUMMARY_SOURCES.members);
+    expect(errors.join('\n')).toContain(DASHBOARD_SUMMARY_SOURCES.partyVotes);
     const after = [...Object.values(SUMMARY_OUTPUTS), DATA_DATES_FILE].map((file) => readFileSync(join(outDir, file), 'utf8'));
     expect(after).toEqual(before);
   });
@@ -208,11 +214,12 @@ describe('dashboard data builder', () => {
     const roles = parseGovernmentRoles(fixtureRows('analytics', 'government-roles.csv')).records;
     const documents = parseAnnualCommitteeDocuments(fixtureRows('analytics', 'annual-committee-documents.csv')).records;
     const decisions = parseCommitteeDecisions(fixtureRows('analytics', 'committee-decisions.csv')).records;
-    const members = parsePoliticians(fixtureRows('analytics', 'politicians.csv')).records;
+    const partyYears = parsePartyVoteRows(fixtureRows('analytics', 'annual-party-votes.csv')).records;
+    const members = parseRiskMemberRows(fixtureRows('analytics', 'politician-risk-summary.csv')).records;
     const expected = {
       [SUMMARY_OUTPUTS.governmentAlignment]: summaryCsv(alignmentSummary(rows, roles)),
       [SUMMARY_OUTPUTS.closeVotes]: summaryCsv(closeVotesSummary(rows)),
-      [SUMMARY_OUTPUTS.attendance]: summaryCsv(attendanceSummary(rows)),
+      [SUMMARY_OUTPUTS.attendance]: summaryCsv(attendanceSummary(partyYears, NOW.getUTCFullYear() - 1)),
       [SUMMARY_OUTPUTS.attendanceMembers]: summaryCsv(attendanceMembersSummary(members)),
       [SUMMARY_OUTPUTS.committeeWorkload]: summaryCsv(workloadSummary(documents, decisions)),
     };

@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Asistencia",
       "pageTitle": "Asistencia | Riksdagsmonitor",
-      "lead": "Con qué frecuencia los diputados de cada partido estuvieron presentes en las votaciones del Riksdag.",
-      "finding": "{{period}}: {{party}} tuvo la mejor asistencia, presente en el {{share}} de las votaciones",
-      "explainer": "El porcentaje de los votos de cada partido en que sus diputados estuvieron presentes. Votaciones contadas: {{votes}}. Busque un diputado abajo.",
+      "lede": "Con qué frecuencia los diputados de cada partido estuvieron presentes cuando votó la cámara.",
+      "finding": "Todos los partidos estuvieron presentes en al menos el {{share}} de las votaciones de la cámara en {{year}}",
+      "series": "Presente en {{year}}",
+      "note": "Porcentaje de los votos de los diputados emitidos en lugar de perdidos, por partido, en {{year}}. De la exportación de CIA de votos anuales por partido.",
+      "fullYear": "{{year}} es el año completo más reciente de los datos ({{next}} aún no ha terminado).",
+      "table": {
+        "caption": "Porcentaje de votaciones con presencia de cada partido en {{year}}",
+        "present": "Presente"
+      }
+    },
+    "attendanceMember": {
+      "title": "¿Con qué frecuencia estuvo presente un diputado?",
+      "lead": "Busque a cualquier diputado por su nombre y vea su asistencia en el último año.",
       "lookupLabel": "Buscar un diputado",
       "lookupButton": "Mostrar asistencia",
-      "member": "{{name}} estuvo presente en el {{share}} de las votaciones de este periodo.",
-      "memberNone": "No hay votaciones registradas de {{name}} en este periodo.",
+      "member": "{{name}} ({{party}}) estuvo presente en el {{share}} de las votaciones del último año.",
+      "memberNone": "No hay votaciones registradas de {{name}} en el último año.",
       "memberUnknown": "No hay ningún diputado con ese nombre. Elija un nombre de la lista."
+    },
+    "attendanceYears": {
+      "title": "¿Cómo ha cambiado la asistencia de cada partido desde 2002?",
+      "lead": "Una línea por partido, año a año; caída en 2020–21 durante el acuerdo de emparejamiento de la pandemia.",
+      "explainer": "Porcentaje de votaciones con presencia de cada partido, año a año de {{first}} a {{last}}, con un decimal. De la exportación de CIA de votos anuales por partido. Un hueco significa que el partido no tuvo votos ese año.",
+      "table": {
+        "caption": "Asistencia de cada partido por año, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Carga de trabajo de las comisiones",

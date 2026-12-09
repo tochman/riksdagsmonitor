@@ -9,7 +9,8 @@
  *
  * US-0106 U1 adds {@link renderValueBars}: a bar chart drawn as text and
  * boxes, with the exact value beside every bar, an optional comparison bar
- * and, on a drill-down view, a button per bar.
+ * and, on a drill-down view, a button per bar. US-0106 U4: a free bar chart
+ * gets them too when its spec sets `valuesBesideBars`.
  *
  * Chart.js is reached through `globalThis.Chart`, which
  * `shared/register-globals.ts` sets before a dashboard loads.
@@ -263,9 +264,14 @@ export function specTable(spec: ChartSpec, caption: string): TableSpec {
   );
 }
 
-/** Whether a view's main chart is drawn as value bars: a bar chart with a comparison or a drill-down. */
+/**
+ * Whether a view's main chart is drawn as value bars: a bar chart with a
+ * comparison or a drill-down, or one that asks for its values beside the
+ * bars (US-0106 U4, a free bar chart).
+ */
 export function usesValueBars(result: Pick<ViewResult, 'chart' | 'comparison' | 'drill'>): boolean {
-  return result.chart.type === 'bar' && (result.comparison !== undefined || result.drill !== undefined);
+  if (result.chart.type !== 'bar') return false;
+  return result.chart.valuesBesideBars === true || result.comparison !== undefined || result.drill !== undefined;
 }
 
 /** What {@link renderValueBars} needs besides the chart. */

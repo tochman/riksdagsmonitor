@@ -324,12 +324,14 @@ describe('dashboard/index.html hub — specialised dashboards section', () => {
 const NEW_VIEWS = [
   { slug: 'government-alignment', id: 'government-alignment-dashboard' },
   { slug: 'close-votes', id: 'close-votes-dashboard' },
-  { slug: 'attendance', id: 'attendance-dashboard' },
+  // US-0106 U4: Attendance was rebuilt on its board; its framework section is
+  // #attendance-framework and #attendance-dashboard holds the "More charts".
+  { slug: 'attendance', id: 'attendance-dashboard', frameworkId: 'attendance-framework' },
   { slug: 'committee-workload', id: 'committee-workload-dashboard' },
 ];
 
 describe('U5 new view pages', () => {
-  describe.each(NEW_VIEWS)('$slug', ({ slug, id }) => {
+  describe.each(NEW_VIEWS)('$slug', ({ slug, id, frameworkId = id }) => {
     const filename = `dashboards/${slug}.html`;
     const read = () => readPage(filename);
 
@@ -357,7 +359,8 @@ describe('U5 new view pages', () => {
     it('has a dashboard main column holding the framework section the view renders into', () => {
       const html = read();
       expect(html).toMatch(/<main id="main-content" class="rm-page rm-page--dashboard"/);
-      expect(html).toMatch(new RegExp(`<section id="${id}" class="rm-dashboard" data-rm-dashboard="${slug}"`));
+      expect(html).toMatch(new RegExp(`<section id="${frameworkId}" class="rm-dashboard" data-rm-dashboard="${slug}"`));
+      expect(html).toContain(`id="${id}"`);
       expect(html).toContain(`data-i18n="dashboardViews.${slug.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())}.title"`);
       expect(html).toContain('<script type="module" src="/src/browser/main.ts"></script>');
     });
@@ -493,8 +496,21 @@ describe('U5 static finding headings (Step 17b)', () => {
   // dashboardViews.<id>.lead in all 14 locales; the English page text is the
   // English lead.
   const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
+  // US-0106 U4: the Attendance board gives its description under the page's
+  // name (dashboardViews.attendance.lede) and the finding straight after it,
+  // so its section has no lead.
+  const WITH_LEAD = NEW_VIEWS.filter(({ slug }) => slug !== 'attendance');
 
-  it.each(NEW_VIEWS)('the $slug page has the static lead under its heading', ({ slug }) => {
+  it('every locale has a non-empty description under the name for attendance (US-0106 U4)', () => {
+    for (const lang of LOCALES) {
+      const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
+      const lede = locale.dashboardViews?.attendance?.lede;
+      expect(typeof lede === 'string' && lede.trim().length > 0, `${lang}: dashboardViews.attendance.lede`).toBe(true);
+      expect(locale.dashboardViews?.attendance?.lead, `${lang}: no lead left`).toBeUndefined();
+    }
+  });
+
+  it.each(WITH_LEAD)('the $slug page has the static lead under its heading', ({ slug }) => {
     const html = readPage(`dashboards/${slug}.html`);
     const key = `dashboardViews.${camel(slug)}.lead`;
     const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h2\\b[^>]*>[^<]*</h2>\\s*<p\\b([^>]*)>([^<]*)</p>`));
@@ -506,7 +522,7 @@ describe('U5 static finding headings (Step 17b)', () => {
     expect(text.trim()).toBe(en.dashboardViews[camel(slug)].lead);
   });
 
-  it.each(NEW_VIEWS)('every locale has a non-empty lead for $slug', ({ slug }) => {
+  it.each(WITH_LEAD)('every locale has a non-empty lead for $slug', ({ slug }) => {
     for (const lang of LOCALES) {
       const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
       const lead = locale.dashboardViews?.[camel(slug)]?.lead;

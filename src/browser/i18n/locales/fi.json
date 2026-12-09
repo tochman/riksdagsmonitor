@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Läsnäolo",
       "pageTitle": "Läsnäolo | Riksdagsmonitor",
-      "lead": "Kuinka usein kunkin puolueen jäsenet olivat läsnä Riksdagin äänestyksissä.",
-      "finding": "{{period}}: {{party}} oli parhaiten läsnä, {{share}} äänestyksistä",
-      "explainer": "Osuus kunkin puolueen äänistä, joissa sen jäsenet olivat läsnä. Lasketut äänestykset: {{votes}}. Hae jäsentä alta.",
+      "lede": "Kuinka usein kunkin puolueen jäsenet olivat läsnä, kun täysistunto äänesti.",
+      "finding": "Jokainen puolue oli läsnä vähintään {{share}} täysistunnon äänestyksistä vuonna {{year}}",
+      "series": "Läsnä vuonna {{year}}",
+      "note": "Osuus jäsenten äänistä, jotka annettiin eikä jätetty väliin, puolueittain vuonna {{year}}. CIA:n puolueiden vuosittaisten äänten viennistä.",
+      "fullYear": "{{year}} on aineiston uusin kokonainen vuosi ({{next}} ei ole vielä päättynyt).",
+      "table": {
+        "caption": "Kunkin puolueen läsnäolo-osuus äänestyksissä vuonna {{year}}",
+        "present": "Läsnä"
+      }
+    },
+    "attendanceMember": {
+      "title": "Kuinka usein yksi jäsen oli läsnä?",
+      "lead": "Hae kuka tahansa jäsen nimellä ja näe hänen läsnäolonsa viime vuonna.",
       "lookupLabel": "Hae jäsentä",
       "lookupButton": "Näytä läsnäolo",
-      "member": "{{name}} oli läsnä {{share}} äänestyksistä tällä jaksolla.",
-      "memberNone": "Ei kirjattuja äänestyksiä jäsenelle {{name}} tällä jaksolla.",
+      "member": "{{name}} ({{party}}) oli läsnä {{share}} äänestyksistä viime vuonna.",
+      "memberNone": "Ei kirjattuja äänestyksiä jäsenelle {{name}} viime vuonna.",
       "memberUnknown": "Tällä nimellä ei löydy jäsentä. Valitse nimi luettelosta."
+    },
+    "attendanceYears": {
+      "title": "Miten kunkin puolueen läsnäolo on muuttunut vuodesta 2002?",
+      "lead": "Yksi viiva puoluetta kohden, vuosi vuodelta; notkahdus 2020–21 pandemian parisopimuksen aikana.",
+      "explainer": "Kunkin puolueen läsnäolo-osuus äänestyksissä vuosi vuodelta vuodesta {{first}} vuoteen {{last}}, yhden desimaalin tarkkuudella. CIA:n puolueiden vuosittaisten äänten viennistä. Aukko tarkoittaa, ettei puolueella ollut ääniä sinä vuonna.",
+      "table": {
+        "caption": "Kunkin puolueen läsnäolo vuosittain, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Valiokuntien työmäärä",

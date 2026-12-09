@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Aanwezigheid",
       "pageTitle": "Aanwezigheid | Riksdagsmonitor",
-      "lead": "Hoe vaak de leden van elke partij aanwezig waren bij stemmingen in de Riksdag.",
-      "finding": "{{period}}: {{party}} had de beste aanwezigheid, aanwezig bij {{share}} van de stemmingen",
-      "explainer": "Het aandeel van de stemmen van elke partij waarbij haar leden aanwezig waren. Getelde stemmingen: {{votes}}. Zoek hieronder een lid op.",
+      "lede": "Hoe vaak de leden van elke partij aanwezig waren wanneer de kamer stemde.",
+      "finding": "Elke partij was in {{year}} aanwezig bij minstens {{share}} van de stemmingen in de kamer",
+      "series": "Aanwezig in {{year}}",
+      "note": "Aandeel van de stemmen van leden dat werd uitgebracht in plaats van gemist, per partij, in {{year}}. Uit de CIA-export van jaarlijkse partijstemmen.",
+      "fullYear": "{{year}} is het nieuwste volledige jaar in de gegevens ({{next}} is nog niet compleet).",
+      "table": {
+        "caption": "Aandeel stemmingen met aanwezigheid per partij in {{year}}",
+        "present": "Aanwezig"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hoe vaak was één lid aanwezig?",
+      "lead": "Zoek een lid op naam en zie de aanwezigheid in het afgelopen jaar.",
       "lookupLabel": "Een lid opzoeken",
       "lookupButton": "Aanwezigheid tonen",
-      "member": "{{name}} was aanwezig bij {{share}} van de stemmingen in deze periode.",
-      "memberNone": "Geen geregistreerde stemmingen voor {{name}} in deze periode.",
+      "member": "{{name}} ({{party}}) was in het afgelopen jaar aanwezig bij {{share}} van de stemmingen.",
+      "memberNone": "Geen geregistreerde stemmingen voor {{name}} in het afgelopen jaar.",
       "memberUnknown": "Geen lid met die naam. Kies een naam uit de lijst."
+    },
+    "attendanceYears": {
+      "title": "Hoe is de aanwezigheid van elke partij sinds 2002 veranderd?",
+      "lead": "Eén lijn per partij, jaar voor jaar; daling in 2020–21 tijdens de pairingafspraak in de pandemie.",
+      "explainer": "Aandeel stemmingen met aanwezigheid per partij, jaar voor jaar van {{first}} tot {{last}}, op één decimaal. Uit de CIA-export van jaarlijkse partijstemmen. Een gat betekent dat de partij dat jaar geen stemmen had.",
+      "table": {
+        "caption": "Aanwezigheid per partij per jaar, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Werklast van de commissies",

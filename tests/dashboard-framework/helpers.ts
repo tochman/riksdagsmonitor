@@ -19,6 +19,7 @@ import Papa from 'papaparse';
 import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
 import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
 import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/anomaly-detection.js';
+import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
 import { PROFILE_EXPORTS } from '../../src/browser/dashboard-views/summaries/profiles.js';
@@ -142,6 +143,17 @@ export function copyProfilesFixtures(ciaDir: string): void {
     mkdirSync(dirname(path), { recursive: true });
     copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
   }
+}
+
+/**
+ * Copy the Attendance builder's yearly party votes fixture (US-0106 U4) into
+ * `ciaDir`. Its other export, the member risk summary, is the one the
+ * profiles fixtures already place.
+ */
+export function copyAttendanceFixtures(ciaDir: string): void {
+  const path = join(ciaDir, ATTENDANCE_EXPORTS.parties);
+  mkdirSync(dirname(path), { recursive: true });
+  copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', 'annual-party-votes.csv'), path);
 }
 
 /** The same tables with every row removed (header-only files). */

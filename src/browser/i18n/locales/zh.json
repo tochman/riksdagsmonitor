@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "出席",
       "pageTitle": "出席 | Riksdagsmonitor",
-      "lead": "各政党议员出席议会表决的频率。",
-      "finding": "{{period}}：{{party}} 出席率最高，出席了 {{share}} 的表决",
-      "explainer": "各政党投票中议员出席的比例。计入的表决：{{votes}}。可在下方查找议员。",
+      "lede": "各政党议员在全体会议表决时出席的频率。",
+      "finding": "{{year}}年，每个政党都出席了全体会议至少 {{share}} 的表决",
+      "series": "{{year}}年出席",
+      "note": "{{year}}年各政党议员实际投出而非缺席的票数比例。来自 CIA 政党年度投票导出数据。",
+      "fullYear": "{{year}}年是数据中最新的完整年份（{{next}}年尚未结束）。",
+      "table": {
+        "caption": "{{year}}年各政党的表决出席率",
+        "present": "出席"
+      }
+    },
+    "attendanceMember": {
+      "title": "一位议员的出席频率如何？",
+      "lead": "按姓名查找任意议员，查看其过去一年的出席情况。",
       "lookupLabel": "查找议员",
       "lookupButton": "显示出席情况",
-      "member": "{{name}} 在此期间出席了 {{share}} 的表决。",
-      "memberNone": "此期间没有 {{name}} 的表决记录。",
+      "member": "{{name}}（{{party}}）在过去一年出席了 {{share}} 的表决。",
+      "memberNone": "过去一年没有 {{name}} 的表决记录。",
       "memberUnknown": "没有该姓名的议员。请从列表中选择姓名。"
+    },
+    "attendanceYears": {
+      "title": "自2002年以来，各政党的出席情况有何变化？",
+      "lead": "每个政党一条线，逐年显示；2020–21年因疫情期间的配对协议而下降。",
+      "explainer": "{{first}}年至{{last}}年各政党逐年的表决出席率，保留一位小数。来自 CIA 政党年度投票导出数据。空白表示该政党当年没有投票。",
+      "table": {
+        "caption": "各政党逐年出席率，{{first}}–{{last}}年"
+      }
     },
     "committeeWorkload": {
       "title": "委员会工作量",

@@ -28,6 +28,7 @@ import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summari
 import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
 import {
   copyAnomalyDetectionFixtures,
+  copyAttendanceFixtures,
   copyElectionCycleFixtures,
   copyPreElectionFixtures,
   copyProfilesFixtures,
@@ -63,6 +64,8 @@ beforeEach(() => {
   copyAnomalyDetectionFixtures(ciaDir);
   // US-0106 U2: the profiles module's experience and risk exports (its members and government role exports are above).
   copyProfilesFixtures(ciaDir);
+  // US-0106 U4: the Attendance module's yearly party votes (its member risk summary is the profiles fixture above).
+  copyAttendanceFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -107,9 +110,9 @@ describe('build-dashboard-summaries', () => {
     expect(csv.split('\n')[0]).toBe('year,committee,received,reported');
     expect(csv).toContain('2025,FIU,100,1\n');
     const members = readFileSync(join(outDir, SUMMARY_OUTPUTS.attendanceMembers), 'utf8');
-    expect(members.split('\n')[0]).toBe('person_id,first_name,last_name,party,active');
-    expect(members).toContain('0100000000001,Anna,Andersson,S,t\n');
-    expect(members).not.toContain('Lindqvist');
+    // US-0106 U4: the member lookup reads the member risk summary.
+    expect(members.split('\n')[0]).toBe('person_id,first_name,last_name,party,votes,present_share');
+    expect(members).toContain('0100000000001,Anna,Andersson,S,80,87.5\n');
   });
 
   it('fails with the file named when a source has no readable rows', () => {

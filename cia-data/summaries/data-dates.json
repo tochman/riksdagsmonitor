@@ -11,14 +11,14 @@
       "rule": "newest-record"
     },
     "attendance-members.csv": {
-      "asOf": "2026-12-06",
-      "source": "view_riksdagen_politician_sample.csv",
+      "asOf": "2026-08-29",
+      "source": "risk/view_politician_risk_summary_sample.csv",
       "rule": "newest-record"
     },
     "attendance.csv": {
-      "asOf": "2025-02-26",
-      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
-      "rule": "newest-record"
+      "asOf": "2025-12-31",
+      "source": "party/distribution_annual_party_votes.csv",
+      "rule": "newest-full-year"
     },
     "close-votes.csv": {
       "asOf": "2025-02-26",

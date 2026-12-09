@@ -135,6 +135,61 @@ describe('chart states', () => {
   });
 });
 
+/** A free bar chart (US-0106 U4, FR1.7): no summary, figures, comparison or drill-down; `beside` asks for the values beside the bars. */
+function freeBars(beside?: boolean): ReturnType<typeof partsView> {
+  const view = partsView({ summary: undefined, figures: [], comparison: undefined, drill: undefined });
+  return {
+    ...view,
+    build: (data, period, context) => {
+      const result = view.build(data, period, context);
+      if (result.empty || beside === undefined) return result;
+      return { ...result, chart: { ...result.chart, valuesBesideBars: beside } };
+    },
+  };
+}
+
+describe('values beside the bars on a free bar chart (US-0106 U4, FR1.7)', () => {
+  it('prints the exact values beside the bars when the chart asks, with no comparison or drill-down', async () => {
+    await renderDashboard(freeBars(true), container, partsOptions());
+    const rows = [...container.querySelectorAll('[data-rm-part="chart"] .rm-value-bar-row')];
+    expect(rows.map((row) => row.querySelector('.rm-value-bar-label')?.textContent)).toEqual(['Party A', 'Party B']);
+    expect(rows.map((row) => row.querySelector('.rm-value-bar-value')?.textContent)).toEqual(['120', '90']);
+    expect(part('chart')?.querySelector('canvas')).toBeNull();
+    expect(container.querySelector('.rm-value-bar-compare, button[aria-pressed], .rm-value-bars-hint, [data-rm-part="drill"]')).toBeNull();
+  });
+
+  it('keeps today\'s chart when the chart does not ask', async () => {
+    vi.stubGlobal('Chart', class { destroy(): void { /* stub */ } });
+    for (const beside of [undefined, false]) {
+      document.body.replaceChildren();
+      container = document.createElement('section');
+      document.body.append(container);
+      await renderDashboard(freeBars(beside), container, partsOptions());
+      expect(part('chart')?.querySelector('canvas'), String(beside)).not.toBeNull();
+      expect(container.querySelector('[data-testid="dashboard-value-bars"]'), String(beside)).toBeNull();
+    }
+  });
+
+  it('reads the values out as on the subscriber dashboards: plain rows of label, value and a hidden bar', async () => {
+    const shape = (list: Element): string[] => [...list.querySelectorAll('li.rm-value-bar-item > .rm-value-bar-row')]
+      .map((row) => [...row.children].map((child) => `${child.className}${child.getAttribute('aria-hidden') === 'true' ? ':hidden' : ''}`).join('|'));
+    await renderDashboard(freeBars(true), container, partsOptions());
+    const free = container.querySelector('ul[data-testid="dashboard-value-bars"]')!;
+    const freeText = [...free.querySelectorAll('.rm-value-bar-row')].map((row) => row.textContent);
+    document.body.replaceChildren();
+    container = document.createElement('section');
+    document.body.append(container);
+    // A subscriber chart with a comparison; Party B has no earlier value, so its row has only label, bar and value.
+    await renderDashboard(partsView({ drill: undefined }), container, partsOptions());
+    const subscriber = container.querySelector('ul[data-testid="dashboard-value-bars"]')!;
+    expect(shape(free)).toEqual(Array(2).fill('rm-value-bar-label|rm-value-bar-track:hidden|rm-value-bar-values'));
+    expect(shape(subscriber)[1]).toBe(shape(free)[1]);
+    expect(free.className).toBe(subscriber.className);
+    // Read as label then value; the bar itself is hidden from assistive technology.
+    expect(freeText).toEqual(['Party A120', 'Party B90']);
+  });
+});
+
 describe('a free view', () => {
   it('renders no summary, key figures, comparison or drill-down, and keeps the chart with its date', async () => {
     vi.stubGlobal('Chart', class { destroy(): void { /* stub */ } });

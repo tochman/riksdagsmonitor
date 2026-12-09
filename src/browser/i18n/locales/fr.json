@@ -1492,14 +1492,32 @@
     "attendance": {
       "title": "Présence",
       "pageTitle": "Présence | Riksdagsmonitor",
-      "lead": "À quelle fréquence les députés de chaque parti étaient présents aux votes du Riksdag.",
-      "finding": "{{period}} : {{party}} a la meilleure présence, présent pour {{share}} des votes",
-      "explainer": "La part des votes de chaque parti où ses députés étaient présents. Votes comptés : {{votes}}. Recherchez un député ci-dessous.",
+      "lede": "À quelle fréquence les députés de chaque parti étaient présents lors des votes de la chambre.",
+      "finding": "Chaque parti était présent pour au moins {{share}} des votes de la chambre en {{year}}",
+      "series": "Présent en {{year}}",
+      "note": "Part des voix des députés exprimées plutôt que manquées, par parti, en {{year}}. D’après l’export CIA des voix annuelles des partis.",
+      "fullYear": "{{year}} est l’année complète la plus récente des données ({{next}} n’est pas encore terminée).",
+      "table": {
+        "caption": "Part des votes avec présence de chaque parti en {{year}}",
+        "present": "Présent"
+      }
+    },
+    "attendanceMember": {
+      "title": "À quelle fréquence un député était-il présent ?",
+      "lead": "Recherchez un député par son nom et voyez sa présence sur la dernière année.",
       "lookupLabel": "Rechercher un député",
       "lookupButton": "Afficher la présence",
-      "member": "{{name}} était présent pour {{share}} des votes sur cette période.",
-      "memberNone": "Aucun vote enregistré pour {{name}} sur cette période.",
+      "member": "{{name}} ({{party}}) était présent pour {{share}} des votes sur la dernière année.",
+      "memberNone": "Aucun vote enregistré pour {{name}} sur la dernière année.",
       "memberUnknown": "Aucun député de ce nom. Choisissez un nom dans la liste."
+    },
+    "attendanceYears": {
+      "title": "Comment la présence de chaque parti a-t-elle évolué depuis 2002 ?",
+      "lead": "Une ligne par parti, année par année ; baisse en 2020–21 pendant l’accord d’appariement lié à la pandémie.",
+      "explainer": "Part des votes avec présence de chaque parti, année par année de {{first}} à {{last}}, à une décimale. D’après l’export CIA des voix annuelles des partis. Un vide signifie que le parti n’a eu aucune voix cette année-là.",
+      "table": {
+        "caption": "Présence de chaque parti par année, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Charge de travail des commissions",

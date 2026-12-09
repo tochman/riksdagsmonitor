@@ -120,6 +120,12 @@ function waitForDashboard() {
   cy.get('[data-rm-dashboard]', { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
 }
 
+/** Wait until every "More charts" section has finished loading (US-0106 U4: Attendance has 2). */
+function waitForMoreCharts() {
+  cy.get('[data-rm-dashboard-view]', { timeout: LOAD_TIMEOUT }).should('have.length.at.least', 1)
+    .each(($view) => cy.wrap($view).should('not.have.attr', 'aria-busy'));
+}
+
 /** The framework's chart has drawn: its canvas carries a description and has a size. */
 function expectChartDrawn() {
   cy.get('[data-rm-dashboard] [data-rm-part="chart"] canvas[role="img"]', { timeout: LOAD_TIMEOUT })
@@ -218,11 +224,21 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           });
         });
 
-        it('draws the free dashboard with no status request (ADR-002)', () => {
+        it('draws the free dashboard with no status request: 8 bars with values beside them, no period picker, and the year-by-year chart (ADR-002, US-0106 U4)', () => {
           stubAccount(false);
           visit(PAGES.attendance, theme);
           waitForDashboard();
-          expectChartDrawn();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 8)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'party').to.match(/\([A-Z]{1,2}\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'value beside the bar').to.match(/^\d{2}\s?%$/);
+            });
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="attendance-years"] [data-rm-part="chart"] canvas[role="img"]')
+            .should(($canvas) => expect($canvas[0].width, 'year-by-year canvas width').to.be.greaterThan(0));
+          cy.get('[data-testid="attendance-member-input"]').should('be.visible');
           cy.get('@status.all').should('have.length', 0);
           cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
         });
@@ -267,6 +283,7 @@ describe('Direction A dashboards (US-0405 U5)', () => {
         it('has no WCAG 2.1 AA issue for axe, contrast, tables and landmarks included (NFR2)', () => {
           eachPage(theme, (_doc, name) => {
             if (name !== 'hub') waitForDashboard();
+            if (name === 'attendance') waitForMoreCharts();
             cy.checkPageA11y();
           });
         });

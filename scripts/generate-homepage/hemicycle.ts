@@ -47,8 +47,11 @@ const ROW_GAP = 26;
 const CENTRE_X = 410;
 const CENTRE_Y = 360;
 const SEAT_RADIUS = 7.2;
-/** Room under the arc for the total and its label, as on the board. */
-const VIEW_BOX = '0 0 820 430';
+/**
+ * Room under the arc for the total and its label, as on the board, and 10
+ * above it, so the outer row's top seats (centre 2, radius 7.2) are not cut off.
+ */
+const VIEW_BOX = '0 -10 820 440';
 const TOTAL_Y = 400;
 const UNIT_Y = 424;
 

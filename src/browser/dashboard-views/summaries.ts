@@ -8,7 +8,8 @@
  * `cia-data/summaries/<view>.csv`; the views read those files with the
  * parsers. Because the builders call the same analytics the views used to call
  * in the browser, the figures are unchanged. Step 17b added *committee
- * workload* and the *attendance* member list.
+ * workload* and the *attendance* member list. US-0106 U4: *attendance* reads
+ * the yearly party votes export and its member list the member risk summary.
  *
  * US-0106 U1: one file per summary under `summaries/`, the project's
  * shim-to-folder pattern; this shim only re-exports them. The builders are
@@ -28,6 +29,21 @@ export {
   parseCloseVotesSummary,
   type CloseVoteSummaryRow,
 } from './summaries/close-votes.js';
-export { attendanceSummary, parseAttendanceSummary, type AttendanceSummaryRow } from './summaries/attendance.js';
-export { attendanceMembersSummary } from './summaries/attendance-members.js';
+export {
+  ATTENDANCE_EXPORTS,
+  ATTENDANCE_EXPORT_COLUMNS,
+  attendanceSummary,
+  parseAttendanceSummary,
+  parsePartyVoteRows,
+  presentShare,
+  type PartyVoteYear,
+} from './summaries/attendance.js';
+export {
+  attendanceMembersSummary,
+  memberPresentShare,
+  parseAttendanceMembersSummary,
+  parseRiskMemberRows,
+  type AttendanceMember,
+  type RiskMember,
+} from './summaries/attendance-members.js';
 export { parseWorkloadSummary, workloadSummary } from './summaries/committee-workload.js';
