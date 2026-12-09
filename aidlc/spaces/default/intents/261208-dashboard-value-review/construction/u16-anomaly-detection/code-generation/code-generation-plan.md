@@ -169,11 +169,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US15.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US15.1.
 
 ### Data access: the anomaly-detection builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/anomaly-detection-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/anomaly-detection-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - The quarters file holds every row of the anomaly export with its kind, values, usual votes and the three distances and the largest, sorted by year and quarter.
   - The timeline file holds every quarter of the quarterly export with the largest distance by size, sorted by year and quarter.
@@ -183,12 +183,12 @@ There is no server or endpoint layer.
   - A quarter missing from the export is not invented.
 
   Update `tests/dashboard-summaries/data-builder.test.ts` (module list) and `tests/dashboard-summaries/build-script.test.ts` (the log count gains this module's outputs). Story: US15.1 (AC15.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/anomaly-detection.ts` with its summary builders in `src/browser/dashboard-views/summaries/anomaly-detection.ts`. Shared builder files are not edited. Story: US15.1.
-- [ ] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board (the 8 bars, 16 %, 85 %, 218 against 141, 3.9, and the drill items). Any difference is written down for the maintainer (FR2.3). Story: US15.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/anomaly-detection.ts` with its summary builders in `src/browser/dashboard-views/summaries/anomaly-detection.ts`. Shared builder files are not edited. Story: US15.1.
+- [x] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board (the 8 bars, 16 %, 85 %, 218 against 141, 3.9, and the drill items). Any difference is written down for the maintainer (FR2.3). Story: US15.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Write `tests/dashboard-views/anomaly-detection.test.ts` (13 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Write `tests/dashboard-views/anomaly-detection.test.ts` (13 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The periods are "Since 2020" and "Since 2002", with "Since 2020" by default.
   - The chart has one bar per unusual quarter in the period, oldest first, labelled with year and quarter, valued at the largest distance with one decimal.
   - A quarter marked `NO_ANOMALY` is left out.
@@ -204,24 +204,24 @@ There is no server or endpoint layer.
   - The data date comes from the dates file.
 
   Story: US15.1 (AC15.1.1, AC15.1.2).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/anomaly-detection-timeline.test.ts` (4 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/anomaly-detection-timeline.test.ts` (4 tests) and record the failing output:
   - One point per quarter, oldest first, valued at the largest distance by size.
   - The 2.0 line is marked.
   - The table lists the three signed distances per quarter.
   - The title is the board's question, and empty data gives the empty result.
 
   Story: US15.1 (AC15.1.4).
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Rewrite `src/browser/dashboard-views/existing/anomaly-detection.ts` as the main view, reading both prepared files, and add `anomaly-detection-timeline.ts` beside it.
   - Update the Anomaly detection entry in `tests/dashboard-views/existing.test.ts` to the new view (or move it to the new test file).
   - Add every new text key under `dashboardViews.anomalyDetection.*` and `dashboardViews.anomalyDetectionTimeline.*` in all 14 locale files, and remove the keys only the old view used.
 
   Story: US15.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US15.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US15.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/anomaly-detection-page.test.ts` (6 tests) and `tests/dashboard-views/anomaly-detection-page-entry.test.ts` (2 tests), and record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/anomaly-detection-page.test.ts` (6 tests) and `tests/dashboard-views/anomaly-detection-page-entry.test.ts` (2 tests), and record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and 1 "More charts" section with a question title.
   - None of the dropped charts' elements, the filters or the alert banner remain.
@@ -232,27 +232,27 @@ There is no server or endpoint layer.
   The page entry tests check that it mounts the main view and the timeline view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason.
 
   Story: US15.1 (AC15.1.1, AC15.1.3, AC15.1.4).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/anomaly-detection.cy.js` for the new page:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/anomaly-detection.cy.js` for the new page:
   - The main chart and table, and the period picker switching between 8 and 14 bars.
   - Opening and closing a quarter's drill-down by keyboard.
   - The timeline view.
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   It runs against the preview after a build, so its red run is recorded before Step 11 against the existing build. Story: US15.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/anomaly-detection.html` to the board: title, meta description, keywords and JSON-LD; the description; the framework section; the view section; the related list and the locked-view list. The alert banner, filters and old chart containers are removed.
   - Add `src/browser/dashboard-views/pages/anomaly-detection.ts`, and point `src/browser/main.ts`'s Anomaly detection entry at it.
   - Delete `src/browser/dashboards/anomaly-detection.ts`, after checking nothing else imports it.
   - Update the tests, specs and contract entries that named it or its charts (`tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-pages.test.js`, `tests/dashboard-bundle-integrity.test.ts`, `tests/dashboards/no-invented-values.test.ts`, `cypress/e2e/dashboards-per-chart/_helpers.js`, `cypress/e2e/all-dashboards.cy.js`, `cypress/e2e/dashboards.cy.js`, `src/browser/cia/csv-contracts.ts`, `cypress/fixtures/csv-contracts.json`), only where they referenced the deleted file, its data or its charts.
   - Story: US15.1 (AC15.1.4).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/anomaly-detection.html` and `npm run check:interface-text`, then tidy. Story: US15.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/anomaly-detection.html` and `npm run check:interface-text`, then tidy. Story: US15.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US15.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/anomaly-detection.cy.js` against the preview. Record the green run. Story: US15.1.
-- [ ] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US15.1.
-- [ ] **Step 16: Story records.**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US15.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/anomaly-detection.cy.js` against the preview. Record the green run. Story: US15.1.
+- [x] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US15.1.
+- [x] **Step 16: Story records.**
   - Mark Anomaly detection approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new files.
 

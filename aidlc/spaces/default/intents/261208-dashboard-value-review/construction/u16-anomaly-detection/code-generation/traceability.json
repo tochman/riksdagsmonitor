@@ -1,0 +1,32 @@
+{
+  "stage": "code-generation",
+  "unit": "u16-anomaly-detection",
+  "upstream_ids": [
+    "AC15.1.1",
+    "AC15.1.2",
+    "AC15.1.3",
+    "AC15.1.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC15.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/anomaly-detection.ts"
+    },
+    {
+      "id": "AC15.1.2",
+      "status": "OK",
+      "target": "tests/dashboard-views/anomaly-detection.test.ts"
+    },
+    {
+      "id": "AC15.1.3",
+      "status": "OK",
+      "target": "tests/public-pages/anomaly-detection-page.test.ts"
+    },
+    {
+      "id": "AC15.1.4",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/anomaly-detection-timeline.ts"
+    }
+  ]
+}
