@@ -13794,3 +13794,753 @@
 **Git Name**: github-actions[bot]
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T13:23:19Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T13:23:40Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: 55cc37a5d37c9a72ca902fb18202a88300fd0769f50423272550568a144fe3eb
+**Current**: 3b0e14dea9b799844fd744bea1f6d317b44990988dcff3952b50ccb3bf4a14bf
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u4-attendance now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-09T13:23:43Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T13:23:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aad0cd52402967a52
+**Message**: stop the preview on port 4174 too
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T13:24:03Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a7eb80f95ea5daf39
+**Message**: stop the preview on 4174 too
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:24:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:34:27Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:34:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:34:55Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-09T13:35:56Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T13:36:26Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aa38a5ffa0d48582d
+**Message**: <analysis>\nThe caller (an orchestrator agent, not the user) dispatched me as the developer subagent to build unit U4 Attendance. I loaded the knowledge files, read the brief, ran the baseline, then di
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:37:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:37:45Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:39:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:39:43Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:40:25Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:46:54Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:47:34Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T13:49:23Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T14:02:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T14:02:37Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T14:02:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:06:06Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a8cd67f5ae20724ff
+**Message**: Waiting for the red run of the direction-a spec to finish.
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:06:12Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a605454eac9f24370
+**Message**: go ahead
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T14:06:29Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:06:33Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a51c27709ec00a8dc
+**Message**: stop the old preview on port 4174 too
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:07:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: afc341b6e1d434274
+**Message**: ok
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T14:07:33Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T14:07:42Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:07:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a8cd67f5ae20724ff
+**Message**: The build is running. I'll wait for it to finish.
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:08:07Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a81305c4412991318
+**Message**: is it done yet
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T14:08:53Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T14:08:53Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a8cd67f5ae20724ff
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T14:15:20Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T14:20:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-09T14:56:56Z
+**Event**: HUMAN_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve","Fix the order check now","Remove them"]
+**Message Id**: d12a49c7
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-questions.md","entries":{"Plan Approval":"93c482306724653c"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T14:56:56Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: U4 is ready on the local preview: the Attendance dashboard at http://127.0.0.1:4173/dashboards/attendance.html and the homepage seat diagram at http://127.0.0.1:4173/. All eight bars match the board (S 87 % down to L 81 %). Three small differences from the board: (1) English shows "87%" where the board shows "87 %" (the site's usual English number format); (2) a static "Period 2025" line sits above the chart, which the board doesn't have; (3) the date line says "Data as of December 31, 2025." and the board's longer wording (newest full year, 2026 not complete) moved into "What this shows". Approve U4 as shown?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T14:56:56Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: The every-page Cypress check now fails on 6 pages from earlier units. Committees, Election cycle, Seasonal patterns, Pre-election and Anomaly detection fail because the check expects the period picker above the key figures, and those approved boards put the figures first. Risk fails because its old charts have no values table; Risk is rebuilt in U17. Update that check to match the approved boards in this unit?
+**Reply**: Fix the order check now
+**Options**: ["Fix the order check now","Leave for later"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-09T14:56:56Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: Attendance no longer uses the old helpers partyAttendance and memberAttendance. They're still exported in the published npm package, so removing them would break anyone who imports them. Keep them or remove them?
+**Reply**: Remove them
+**Options**: ["Keep them","Remove them"]
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:01:51Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/source-manifest.json
+**Context**: construction > u4-attendance > code-generation > source-manifest.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:02:11Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-summary.md
+**Context**: construction > u4-attendance > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:02:22Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-09T15:02:28Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Context**: construction > u4-attendance > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:02:55Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/traceability.json
+**Context**: construction > u4-attendance > code-generation > traceability.json
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-09T15:02:55Z
+**Event**: ERROR_LOGGED
+**Tool**: aidlc-state
+**Command**: aidlc-state engine state unit complete --stage code-generation --unit u4-attendance
+**Error**: Refusing to complete unit "u4-attendance" for "code-generation": it is not the active unit (no unit is active; start it first with `aidlc engine state unit start --stage code-generation --unit u4-attendance`).
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-09T15:03:13Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:03:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: e4523292
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:03:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: e4523292
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md
+**Duration ms**: 198
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:03:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: 52d8bcb3
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:03:27Z
+**Event**: SENSOR_PASSED
+**Fire id**: 52d8bcb3
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/unit-test-instructions.md
+**Duration ms**: 203
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:03:27Z
+**Event**: SENSOR_FIRED
+**Fire id**: fe4a4402
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:03:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: fe4a4402
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-summary.md
+**Duration ms**: 224
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:03:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: bcf2f6b2
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:03:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: bcf2f6b2
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/traceability.json
+**Duration ms**: 187
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-09T15:03:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9c0a6b6f
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-09T15:03:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9c0a6b6f
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u4-attendance
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/traceability.json
+**Duration ms**: 205
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html, profiles/members/0112333043027.html, profiles/members/011548866929.html (and 384 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:f7f2bf60b4ca2f89b89feefd683fa3251e909b844383f7b2dff3e92e595b88fe
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u16-anomaly-detection
+**Checkpoint**: review-receipt
+**Changed**: tests/dashboard-pages.test.js, tests/public-pages/dashboard-pages-hooks.json
+**Recorded**: sha256:064657ce0190e031785d80022aa0715c7291507ee57aba2a4095ec7fdc9b9501
+**Current**: sha256:96c49d4b28055848423bd2677f5b1b918270e8b88a9a11a3e8d27466d25048dc
+**Details**: tests/dashboard-pages.test.js, tests/public-pages/dashboard-pages-hooks.json changed after the anomaly detection Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:113962ae92247da6470f0654aea3d228795c701bb5fce43f016b6712ef836627
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u14-pre-election
+**Checkpoint**: review-receipt
+**Changed**: src/browser/dashboard-framework/types.ts
+**Recorded**: sha256:c01d5e9e49f37858693914fa47dcc8e60ff885a4ee69580cac05b7fd040edd75
+**Current**: sha256:935bba2a2aa7c546aa98ee3cf7b7387ecd09a19ca2aa48b3c7f5f5402393909e
+**Details**: src/browser/dashboard-framework/types.ts changed after the pre election Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-committees
+**Checkpoint**: review-receipt
+**Changed**: scripts/build-dashboard-summaries/sources.ts
+**Recorded**: sha256:e7ba230538b632e340b585525f855d2f85044e40a58b0773a9018840002ce4b8
+**Current**: sha256:eec270e232a01cfbff5cd2ecb2195b199207a4008ce5c409a826437d8db552d4
+**Details**: scripts/build-dashboard-summaries/sources.ts changed after the committees Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, src/browser/dashboards/anomaly-detection.ts, tests/anomaly-detection.test.ts, tests/public-pages/dashboard-pages-hooks.json
+**Recorded**: sha256:b4bc9eecaf7cbfa88d599b4c2bfde4788a98c720e65c6ce74fe7e6adc958c323
+**Current**: sha256:80f5a0ffe1b96c2db3cca086e62bf0a88ca7ca6f7ae3b27126f202d0932369fc
+**Details**: The honest data Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-09T15:03:34Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/dashboard-framework.cy.js, i18n/text-rules.json, scripts/build-dashboard-summaries/modules/attendance-members.ts, scripts/build-dashboard-summaries/modules/attendance.ts, src/browser/dashboard-framework/chart.ts, src/browser/dashboard-views/summaries.ts, src/browser/dashboard-views/summaries/attendance-members.ts, src/browser/dashboard-views/summaries/attendance.ts, tests/dashboard-framework/render-parts.test.ts
+**Recorded**: sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8
+**Current**: sha256:ac2cebac8c75e7d1822e4dcd86d4a3c9aa7764b2f8b5f6a19ba1e40e5f6281dd
+**Details**: cypress/e2e/dashboard-framework.cy.js, i18n/text-rules.json, scripts/build-dashboard-summaries/modules/attendance-members.ts, scripts/build-dashboard-summaries/modules/attendance.ts, src/browser/dashboard-framework/chart.ts, src/browser/dashboard-views/summaries.ts, src/browser/dashboard-views/summaries/attendance-members.ts, src/browser/dashboard-views/summaries/attendance.ts, tests/dashboard-framework/render-parts.test.ts changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-09T15:03:37Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-attendance
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:069b3a9041a3529f5dc2e460160171a20a60a910f0dc40a2eedbda43572542c2
+**Request Id**: review:d2d22b89a04451cc6b3223326de494ff
+**Source Fingerprint**: 89a25c7191fcd62a075e3e7a42722606b4ffbadf5d4586fc70e9b61791471ebd
+**Unit Source Fingerprint**: sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d
+**Review File**: .aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.d2d22b89a04451cc6b3223326de494ff.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-09T15:03:51Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-09T15:04:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.d2d22b89a04451cc6b3223326de494ff.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u4-attendance > 858c4a0a7942071d > 1.d2d22b89a04451cc6b3223326de494ff.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-09T15:04:38Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a46a82b95e94abb19
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.d2d22b89a04451cc6b3223326de494ff.review.md=7ad6cd421780f29b441fdcb4cfad73a4fe332e349202d168df9797fab161d1f5
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-09T15:04:39Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-09T15:04:46Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u4-attendance
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:069b3a9041a3529f5dc2e460160171a20a60a910f0dc40a2eedbda43572542c2
+**Artifact Fingerprint**: sha256:069b3a9041a3529f5dc2e460160171a20a60a910f0dc40a2eedbda43572542c2
+**Request Id**: review:d2d22b89a04451cc6b3223326de494ff
+**Request Source Fingerprint**: 89a25c7191fcd62a075e3e7a42722606b4ffbadf5d4586fc70e9b61791471ebd
+**Source Fingerprint**: 89a25c7191fcd62a075e3e7a42722606b4ffbadf5d4586fc70e9b61791471ebd
+**Unit Source Fingerprint**: sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.json
+**Review Record Digest**: sha256:086a5699da859ebd5b0ef73f9f957f5aa016412af68454563266aa519efa942c
+**Testing Contract**: sha256:f31f6343e5c0639cfb8301f1398c71abc9ae4a094f6f1a171b970088bb0cba77
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-09T15:04:53Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-09T15:05:29Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u4-attendance
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: fffc3aab-5b02-45e1-8be5-4692d75431b8
+**Fingerprint**: sha256:7055eb9240729d0cef40b23b17b943028716e00e2debae480891d552c6dbe7a5
+**Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-09T15:05:56Z
+**Event**: GATE_APPROVED
+**Unit**: u4-attendance
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:7055eb9240729d0cef40b23b17b943028716e00e2debae480891d552c6dbe7a5
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Verification Id**: fffc3aab-5b02-45e1-8be5-4692d75431b8
+**Approved Evidence**: {"code-generation":["sha256:069b3a9041a3529f5dc2e460160171a20a60a910f0dc40a2eedbda43572542c2","sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:2c7240dcecc4c3a4734f2b06ec639760e62e5ec6a91e3443340a4c8c7757984e","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.json","digest":"sha256:086a5699da859ebd5b0ef73f9f957f5aa016412af68454563266aa519efa942c"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:2c2bae03e432939fc4a0b4fcc1aac6bf8f6ab4948b4920dcd8f355324b060d47","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.json","digest":"sha256:086a5699da859ebd5b0ef73f9f957f5aa016412af68454563266aa519efa942c"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:1a8f8f8c609c7ec5fec9dac9cc7d5c25e22b7e58be649c87902dffbee9388e96","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.json","digest":"sha256:086a5699da859ebd5b0ef73f9f957f5aa016412af68454563266aa519efa942c"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u4-attendance/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:81490d4b3884dbc4a0221eaf8e98722d65ac75e9a5e6331d0cc0a7ee920c85d3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u4-attendance/858c4a0a7942071d/1.json","digest":"sha256:086a5699da859ebd5b0ef73f9f957f5aa016412af68454563266aa519efa942c"}}]}
+
+---

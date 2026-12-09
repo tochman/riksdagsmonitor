@@ -185,16 +185,16 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/public-pages/hemicycle.test.ts tests/dashboard-views/attendance.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts` and record the baseline. Story: US3.1 and the seat fix.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/public-pages/hemicycle.test.ts tests/dashboard-views/attendance.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts` and record the baseline. Story: US3.1 and the seat fix.
 
 ### The homepage seat diagram (the maintainer's request)
 
-- [ ] **Step 2: Red.** In `tests/public-pages/hemicycle.test.ts`, add a test that every one of the 349 seats lies fully inside the drawing area: each seat's centre plus or minus its radius stays within the `viewBox` on all four sides. Record the failing run; the top row fails.
-- [ ] **Step 3: Green.** In `scripts/generate-homepage/hemicycle.ts`, change `VIEW_BOX` to `0 -10 820 440`. Run the hemicycle test file, then `npx tsx scripts/generate-homepage.ts` to regenerate `index.html`. Check that the page's `<svg class="rm-hemicycle">` has the new drawing area.
+- [x] **Step 2: Red.** In `tests/public-pages/hemicycle.test.ts`, add a test that every one of the 349 seats lies fully inside the drawing area: each seat's centre plus or minus its radius stays within the `viewBox` on all four sides. Record the failing run; the top row fails.
+- [x] **Step 3: Green.** In `scripts/generate-homepage/hemicycle.ts`, change `VIEW_BOX` to `0 -10 820 440`. Run the hemicycle test file, then `npx tsx scripts/generate-homepage.ts` to regenerate `index.html`. Check that the page's `<svg class="rm-hemicycle">` has the new drawing area.
 
 ### Data access: the attendance builder modules
 
-- [ ] **Step 4: Red.** Write `tests/dashboard-summaries/attendance-module.test.ts` (7 tests) against small fixtures with the exports' real headers, and record the failing output. The tests check:
+- [x] **Step 4: Red.** Write `tests/dashboard-summaries/attendance-module.test.ts` (7 tests) against small fixtures with the exports' real headers, and record the failing output. The tests check:
   - The two modules are found by file pattern and each writes its file.
   - `attendance.csv` holds one row per party per full year, with the present share as (votes − absent) / votes, sorted by year and party.
   - The no-party row and the incomplete current year are left out.
@@ -204,12 +204,12 @@ There is no server or endpoint layer.
   - `data-dates.json` gets 2025-12-31 (`newest-full-year`) and the newest `latest_violation_date` (`newest-record`).
 
   Update the Attendance cases in `tests/dashboard-summaries/summaries.test.ts` and `data-builder.test.ts` to the new outputs and sources. Story: US3.1 (AC3.1.3, AC3.1.4).
-- [ ] **Step 5: Green.** Rewrite `scripts/build-dashboard-summaries/modules/attendance.ts` and `attendance-members.ts`, with their summary builders in `src/browser/dashboard-views/summaries/attendance.ts` and `attendance-members.ts`. Add the two exports to `scripts/build-dashboard-summaries/sources.ts`. Story: US3.1.
-- [ ] **Step 6: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the 2025 values with the board's eight values. Any difference is written down for the maintainer (FR2.3). Story: US3.1.
+- [x] **Step 5: Green.** Rewrite `scripts/build-dashboard-summaries/modules/attendance.ts` and `attendance-members.ts`, with their summary builders in `src/browser/dashboard-views/summaries/attendance.ts` and `attendance-members.ts`. Add the two exports to `scripts/build-dashboard-summaries/sources.ts`. Story: US3.1.
+- [x] **Step 6: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the 2025 values with the board's eight values. Any difference is written down for the maintainer (FR2.3). Story: US3.1.
 
 ### Business logic: the views
 
-- [ ] **Step 7: Red.** Rewrite `tests/dashboard-views/attendance.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 7: Red.** Rewrite `tests/dashboard-views/attendance.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - There is no period picker: the view offers no periods.
   - The chart has one bar per party for the newest full year, highest first, with whole-percent values and values beside the bars.
   - The finding names the year and the lowest party's whole percent ("at least 81 %").
@@ -221,7 +221,7 @@ There is no server or endpoint layer.
   - The sources are the two prepared files only.
 
   Story: US3.1 (AC3.1.1, AC3.1.2, AC3.1.4).
-- [ ] **Step 8: Red.** Write `tests/dashboard-views/attendance-member.test.ts` (6 tests) and `tests/dashboard-views/attendance-years.test.ts` (4 tests), and record the failing output.
+- [x] **Step 8: Red.** Write `tests/dashboard-views/attendance-member.test.ts` (6 tests) and `tests/dashboard-views/attendance-years.test.ts` (4 tests), and record the failing output.
   - Member lookup:
     - suggestions list all members in the file, sorted by last name;
     - the result line for a known member with their share and party;
@@ -236,24 +236,24 @@ There is no server or endpoint layer.
     - empty data gives the empty result.
 
   Story: US3.1 (AC3.1.3, AC3.1.4).
-- [ ] **Step 9: Red.** In the shared chart part's test file, add 3 tests:
+- [x] **Step 9: Red.** In the shared chart part's test file, add 3 tests:
   - A bar chart that asks for values beside its bars gets them with no comparison or drill-down.
   - A bar chart that doesn't ask keeps today's behaviour.
   - The values are read out the same way as on the subscriber dashboards.
 
   Record the failing output. Story: US3.1 (AC3.1.4, FR1.7).
-- [ ] **Step 10: Green.**
+- [x] **Step 10: Green.**
   - Add the option to the shared chart part.
   - Rewrite `src/browser/dashboard-views/attendance.ts`, and add `attendance-member.ts` and `attendance-years.ts` beside it.
   - Add every new text key under `dashboardViews.attendance.*`, `dashboardViews.attendanceMember.*` and `dashboardViews.attendanceYears.*` in all 14 locale files, and remove the keys only the old view used.
   - Remove `partyAttendance` and `memberAttendance` with their tests only if nothing else uses them.
 
   Story: US3.1.
-- [ ] **Step 11: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US3.1.
+- [x] **Step 11: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US3.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 12: Red.** Write `tests/public-pages/attendance-page.test.ts` (6 tests) and update the Attendance case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
+- [x] **Step 12: Red.** Write `tests/public-pages/attendance-page.test.ts` (6 tests) and update the Attendance case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and 2 "More charts" sections with question titles.
   - It shows no summary box, key figures or Subscribe-only parts.
@@ -262,27 +262,27 @@ There is no server or endpoint layer.
   - The page stays free in the access policy.
 
   The page entry test checks that it mounts the main view and the two section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US3.1 (AC3.1.1, AC3.1.4).
-- [ ] **Step 13: Red.** Update the Attendance tests in `cypress/e2e/dashboard-framework.cy.js` (the lookup) and `cypress/e2e/dashboards-direction-a.cy.js` (the free board). They check:
+- [x] **Step 13: Red.** Update the Attendance tests in `cypress/e2e/dashboard-framework.cy.js` (the lookup) and `cypress/e2e/dashboards-direction-a.cy.js` (the free board). They check:
   - The eight bars with values beside them, and no period picker.
   - The lookup's result for a member, typed with the keyboard.
   - The year-by-year chart.
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 14 against the existing build. Story: US3.1.
-- [ ] **Step 14: Green.**
+- [x] **Step 14: Green.**
   - Update `dashboards/attendance.html` to the board: title, meta description, keywords and JSON-LD; the description; the framework section; the two "More charts" sections; and the related list.
   - Point `src/browser/dashboard-views/pages/attendance.ts` at the three views.
   - Update the tests, fixtures and contract entries that named the old sources: `tests/fixtures/conformance/built-site/dashboards/attendance.html`, `src/browser/cia/csv-contracts.ts` and `cypress/fixtures/csv-contracts.json`. Change only where they referenced Attendance's old sources.
 
   Story: US3.1 (AC3.1.1, AC3.1.4).
-- [ ] **Step 15: Refactor.** Run HTMLHint on `dashboards/attendance.html` and `npm run check:interface-text`, then tidy. Story: US3.1.
+- [x] **Step 15: Refactor.** Run HTMLHint on `dashboards/attendance.html` and `npm run check:interface-text`, then tidy. Story: US3.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 16: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US3.1.
-- [ ] **Step 17: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. Stop the preview when done. Story: US3.1.
-- [ ] **Step 18: Maintainer review (FR3.2).** Show the maintainer the dashboard and the homepage seat diagram on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US3.1 (AC3.1.5).
-- [ ] **Step 19: Story records.**
+- [x] **Step 16: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US3.1.
+- [x] **Step 17: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. Stop the preview when done. Story: US3.1.
+- [x] **Step 18: Maintainer review (FR3.2).** Show the maintainer the dashboard and the homepage seat diagram on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US3.1 (AC3.1.5).
+- [x] **Step 19: Story records.**
   - Mark Attendance approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new and rewritten files.
 
