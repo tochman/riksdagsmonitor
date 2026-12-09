@@ -50,16 +50,25 @@ import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/
 import { PRE_ELECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/pre-election.js';
 import { SEASONAL_PATTERNS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/seasonal-patterns.js';
 import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/anomaly-detection.js';
-import { copyAnomalyDetectionFixtures, copyElectionCycleFixtures, copyPreElectionFixtures, fixtureRows } from '../dashboard-framework/helpers.js';
+import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
+import {
+  copyAnomalyDetectionFixtures,
+  copyElectionCycleFixtures,
+  copyPreElectionFixtures,
+  copyProfilesFixtures,
+  fixtureRows,
+} from '../dashboard-framework/helpers.js';
 
 /**
  * Every file the repository's modules write; the Committees (U10), Election cycle (U13), Pre-election (U14),
- * Seasonal patterns (U15) and Anomaly detection (U16) modules keep their own file lists. Seasonal patterns and
- * Anomaly detection read the quarterly export that the Pre-election fixtures already copy.
+ * Seasonal patterns (U15), Anomaly detection (U16) and profiles (U2) modules keep their own file lists. Seasonal
+ * patterns and Anomaly detection read the quarterly export that the Pre-election fixtures already copy; the
+ * profiles module reads the members and government role exports copied below.
  */
 const ALL_OUTPUTS = [
   ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
   ...Object.values(PRE_ELECTION_OUTPUTS), ...Object.values(SEASONAL_PATTERNS_OUTPUTS), ...Object.values(ANOMALY_DETECTION_OUTPUTS),
+  ...Object.values(PROFILES_OUTPUTS),
 ].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
@@ -100,6 +109,7 @@ beforeEach(() => {
   copyElectionCycleFixtures(ciaDir);
   copyPreElectionFixtures(ciaDir);
   copyAnomalyDetectionFixtures(ciaDir);
+  copyProfilesFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -111,7 +121,7 @@ describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
       'anomaly-detection', 'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees',
-      'election-cycle', 'government-alignment', 'pre-election', 'seasonal-patterns',
+      'election-cycle', 'government-alignment', 'pre-election', 'profiles', 'seasonal-patterns',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);

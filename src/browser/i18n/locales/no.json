@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Voteringer og mønstre som skiller seg sterkt fra det vanlige, og hvorfor de skiller seg ut.",
       "risk": "Tegn som langt fravær eller hyppige avvikende stemmer, forklart ett om gangen."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Brødsmuler",
+    "member": { "role": "Medlem av Riksdagen" },
+    "facts": { "party": "Parti", "daysInRiksdag": "Dager i Riksdagen", "ministerSince": "Statsråd siden", "daysInOffice": "Dager i embetet" },
+    "parties": { "independent": "Uavhengig" },
+    "free": {
+      "member": { "title": "Gratis: oppmøte det siste året", "label": "Andel av kammerets voteringer medlemmet var til stede ved i de 12 månedene fram til datadatoen" },
+      "minister": { "title": "Gratis: proposisjoner siden tiltredelsen", "label": "Regjeringens proposisjoner statsrådet har lagt fram for Riksdagen siden tiltredelsen, fram til datadatoen" }
+    },
+    "asOf": "Data per",
+    "source": "Kilde: CIAs åpne data, bygget på Riksdagens opplysninger.",
+    "reasons": {
+      "notInRiskSummary": "Ikke tilgjengelig: medlemmet er ikke med i oversikten som har oppmøtet for det siste året.",
+      "noAbsenceRate": "Ikke tilgjengelig: oversikten har ikke noe oppmøtetall for medlemmet.",
+      "billsUnverified": "Ikke tilgjengelig ennå: antallet proposisjoner i dataene er ikke kontrollert mot Riksdagens opplysninger."
+    },
+    "roles": { "memberTitle": "Komiteer og verv", "ministerTitle": "Embeter", "noDates": "Datoer finnes ikke i dataene, så hvert verv viser sitt samlede antall dager, tidligere og nåværende sammen.", "daysInTotal": "dager totalt", "since": "Siden" },
+    "roleNames": {
+      "ledamot": "Medlem", "suppleant": "Varamedlem", "extraSuppleant": "Ekstra varamedlem", "deputerad": "Deputert", "ordforande": "Leder",
+      "viceOrdforande": "Nestleder", "forsteViceOrdforande": "Første nestleder", "andreViceOrdforande": "Andre nestleder", "tredjeViceOrdforande": "Tredje nestleder",
+      "ersattare": "Stedfortreder", "personligSuppleant": "Personlig varamedlem", "personligErsattare": "Personlig stedfortreder", "revisor": "Revisor", "revisorssuppleant": "Vararevisor",
+      "kvittningsperson": "Parkontakt", "gruppledare": "Gruppeleder", "forsteViceGruppledare": "Første nestleder i gruppen", "andreViceGruppledare": "Andre nestleder i gruppen",
+      "partiledare": "Partileder", "partisekreterare": "Partisekretær", "tillforordnadPartisekreterare": "Fungerende partisekretær", "sprakror": "Talsperson"
+    },
+    "titles": {
+      "statsminister": "Statsminister", "statsrad": "Statsråd", "arbetsmarknadsminister": "Arbeidsminister",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Arbeidsminister og fungerende klima- og miljøminister",
+      "bistandsOchUtrikeshandelsminister": "Bistands- og utenrikshandelsminister", "civilminister": "Forvaltningsminister",
+      "energiOchNaringsminister": "Energi- og næringsminister", "euMinister": "EU-minister", "finansmarknadsminister": "Finansmarkedsminister",
+      "finansminister": "Finansminister", "forsvarsminister": "Forsvarsminister", "gymnasieHogskoleOchForskningsminister": "Minister for videregående skole, høyere utdanning og forskning",
+      "infrastrukturOchBostadsminister": "Infrastruktur- og boligminister", "jamstalldhetsminister": "Likestillingsminister", "justitieminister": "Justisminister",
+      "klimatOchMiljominister": "Klima- og miljøminister", "kulturminister": "Kulturminister", "landsbygdsminister": "Distriktsminister",
+      "migrationsminister": "Migrasjonsminister", "ministerForCiviltForsvar": "Minister for sivilforsvar", "sjukvardsminister": "Helseminister",
+      "socialminister": "Sosialminister", "socialtjanstminister": "Minister for sosiale tjenester", "utbildningsOchIntegrationsminister": "Utdannings- og integreringsminister",
+      "utrikesminister": "Utenriksminister", "aldreOchSocialforsakringsminister": "Eldre- og trygdeminister"
+    },
+    "ministries": {
+      "statsradsberedningen": "Statsministerens kontor", "arbetsmarknadsdepartementet": "Arbeidsdepartementet", "finansdepartementet": "Finansdepartementet",
+      "forsvarsdepartementet": "Forsvarsdepartementet", "infrastrukturdepartementet": "Infrastrukturdepartementet", "justitiedepartementet": "Justisdepartementet",
+      "klimatOchNaringslivsdepartementet": "Klima- og næringsdepartementet", "kulturdepartementet": "Kulturdepartementet",
+      "landsbygdsOchInfrastrukturdepartementet": "Distrikts- og infrastrukturdepartementet", "miljodepartementet": "Miljødepartementet",
+      "naringsdepartementet": "Næringsdepartementet", "socialdepartementet": "Helse- og sosialdepartementet", "utbildningsdepartementet": "Utdannings- og forskningsdepartementet",
+      "utrikesdepartementet": "Utenriksdepartementet"
+    },
+    "locked": {
+      "title": "Tall og voteringshistorikk er for abonnenter",
+      "leadMember": "Alt ovenfor er gratis. Abonnenter ser også, for dette medlemmet:",
+      "leadMinister": "Alt ovenfor er gratis. Abonnenter ser også, for dette statsrådet:",
+      "member": { "figures": "Nøkkeltall, klare til å kopiere og sitere", "comparison": "Hvordan oppmøtet står seg mot partiet og kammeret", "votes": "Voteringshistorikken, votering for votering", "against": "Hver stemme mot partilinjen" },
+      "minister": { "figures": "Nøkkeltall, klare til å kopiere og sitere", "comparison": "Hvordan departementet står seg mot de andre", "bills": "Hver proposisjon statsrådet har lagt fram for Riksdagen" },
+      "subscribe": "Abonner for å se hele profilen",
+      "signIn": "Allerede abonnent? Logg inn"
+    },
+    "related": "På andre oversikter",
+    "gate": {
+      "ended": "Abonnementet ditt er avsluttet. Forny det for å se hele profilen igjen.",
+      "unavailable": "Vi kan ikke sjekke abonnementet ditt akkurat nå, så bare den gratis delen av profilen vises. Prøv igjen senere."
+    },
+    "view": {
+      "cite": "Slik siterer du: Riksdagsmonitor, profil av {{name}}, data per {{date}}, {{url}}",
+      "citeNoDate": "Slik siterer du: Riksdagsmonitor, profil av {{name}}, {{url}}",
+      "activity": "Siste aktivitet",
+      "show": "Vis",
+      "tabs": { "votes": "Voteringer" },
+      "votes": {
+        "note": "Hver votering i valgperioden, nyeste først.",
+        "loading": "Henter voteringshistorikken…",
+        "failed": "Voteringshistorikken kunne ikke hentes.",
+        "retry": "Prøv igjen",
+        "empty": "Det er ingen registrerte voteringer for dette medlemmet i valgperioden.",
+        "missing": "Det finnes ingen voteringshistorikk for dette medlemmet ennå. Den legges til etter neste nattlige oppdatering.",
+        "yes": "stemte ja", "no": "stemte nei", "abstain": "avsto", "absent": "fraværende"
+      }
+    }
   }
 }

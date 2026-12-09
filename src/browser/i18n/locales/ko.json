@@ -1782,5 +1782,80 @@
       "anomalyDetection": "평소와 크게 다른 표결과 패턴, 그리고 눈에 띄는 이유.",
       "risk": "장기 결석이나 잦은 이탈 투표 같은 신호를 하나씩 설명."
     }
+  },
+  "profiles": {
+    "crumbLabel": "이동 경로",
+    "member": { "role": "의회 의원" },
+    "facts": { "party": "정당", "daysInRiksdag": "의회 재임 일수", "ministerSince": "장관 취임일", "daysInOffice": "재임 일수" },
+    "parties": { "independent": "무소속" },
+    "free": {
+      "member": { "title": "무료: 지난 1년 출석", "label": "데이터 날짜까지 12개월 동안 이 의원이 출석한 본회의 표결의 비율" },
+      "minister": { "title": "무료: 취임 이후 법안", "label": "이 장관이 취임 이후 데이터 날짜까지 의회에 제출한 정부 법안" }
+    },
+    "asOf": "데이터 기준",
+    "source": "출처: 의회 기록을 바탕으로 한 CIA 오픈 데이터.",
+    "reasons": {
+      "notInRiskSummary": "해당 없음: 이 의원은 지난 1년 출석이 담긴 요약에 없습니다.",
+      "noAbsenceRate": "해당 없음: 요약에 이 의원의 출석 수치가 없습니다.",
+      "billsUnverified": "아직 해당 없음: 데이터의 법안 수가 의회 기록과 대조되지 않았습니다."
+    },
+    "roles": { "memberTitle": "위원회와 직책", "ministerTitle": "맡은 직책", "noDates": "데이터에 날짜가 없어 각 직책은 과거와 현재를 합한 총 일수를 보여 줍니다.", "daysInTotal": "일(총)", "since": "시작" },
+    "roleNames": {
+      "ledamot": "위원", "suppleant": "대리위원", "extraSuppleant": "추가 대리위원", "deputerad": "파견위원", "ordforande": "위원장",
+      "viceOrdforande": "부위원장", "forsteViceOrdforande": "제1부위원장", "andreViceOrdforande": "제2부위원장", "tredjeViceOrdforande": "제3부위원장",
+      "ersattare": "보궐위원", "personligSuppleant": "개인 대리위원", "personligErsattare": "개인 보궐위원", "revisor": "감사", "revisorssuppleant": "대리 감사",
+      "kvittningsperson": "페어링 담당", "gruppledare": "교섭단체 대표", "forsteViceGruppledare": "교섭단체 제1부대표", "andreViceGruppledare": "교섭단체 제2부대표",
+      "partiledare": "당대표", "partisekreterare": "당 사무총장", "tillforordnadPartisekreterare": "당 사무총장 권한대행", "sprakror": "당 대변인"
+    },
+    "titles": {
+      "statsminister": "총리", "statsrad": "장관", "arbetsmarknadsminister": "노동부 장관",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "노동부 장관 겸 기후환경부 장관 직무대행",
+      "bistandsOchUtrikeshandelsminister": "국제개발협력·대외무역부 장관", "civilminister": "행정부 장관",
+      "energiOchNaringsminister": "에너지·산업부 장관", "euMinister": "EU 담당 장관", "finansmarknadsminister": "금융시장부 장관",
+      "finansminister": "재무부 장관", "forsvarsminister": "국방부 장관", "gymnasieHogskoleOchForskningsminister": "고등학교·고등교육·연구부 장관",
+      "infrastrukturOchBostadsminister": "인프라·주택부 장관", "jamstalldhetsminister": "성평등 담당 장관", "justitieminister": "법무부 장관",
+      "klimatOchMiljominister": "기후환경부 장관", "kulturminister": "문화부 장관", "landsbygdsminister": "농촌부 장관",
+      "migrationsminister": "이민부 장관", "ministerForCiviltForsvar": "민방위 담당 장관", "sjukvardsminister": "보건의료부 장관",
+      "socialminister": "사회부 장관", "socialtjanstminister": "사회서비스부 장관", "utbildningsOchIntegrationsminister": "교육·통합부 장관",
+      "utrikesminister": "외무부 장관", "aldreOchSocialforsakringsminister": "노인·사회보험부 장관"
+    },
+    "ministries": {
+      "statsradsberedningen": "총리실", "arbetsmarknadsdepartementet": "노동부", "finansdepartementet": "재무부",
+      "forsvarsdepartementet": "국방부", "infrastrukturdepartementet": "인프라부", "justitiedepartementet": "법무부",
+      "klimatOchNaringslivsdepartementet": "기후·산업부", "kulturdepartementet": "문화부",
+      "landsbygdsOchInfrastrukturdepartementet": "농촌·인프라부", "miljodepartementet": "환경부",
+      "naringsdepartementet": "산업부", "socialdepartementet": "보건사회부", "utbildningsdepartementet": "교육연구부",
+      "utrikesdepartementet": "외무부"
+    },
+    "locked": {
+      "title": "수치와 투표 기록은 구독자용입니다",
+      "leadMember": "위의 내용은 모두 무료입니다. 구독자는 이 의원에 대해 다음도 볼 수 있습니다:",
+      "leadMinister": "위의 내용은 모두 무료입니다. 구독자는 이 장관에 대해 다음도 볼 수 있습니다:",
+      "member": { "figures": "복사하고 인용할 수 있는 주요 수치", "comparison": "출석이 정당 및 본회의와 비교해 어떤지", "votes": "표결별 투표 기록", "against": "당 노선에 반한 모든 투표" },
+      "minister": { "figures": "복사하고 인용할 수 있는 주요 수치", "comparison": "부처가 다른 부처와 비교해 어떤지", "bills": "의회에 제출한 모든 법안" },
+      "subscribe": "구독하고 전체 프로필 보기",
+      "signIn": "이미 구독 중이신가요? 로그인"
+    },
+    "related": "다른 대시보드",
+    "gate": {
+      "ended": "구독이 종료되었습니다. 갱신하면 전체 프로필을 다시 볼 수 있습니다.",
+      "unavailable": "지금은 구독을 확인할 수 없어 이 프로필의 무료 부분만 표시합니다. 나중에 다시 시도해 주세요."
+    },
+    "view": {
+      "cite": "인용 방법: Riksdagsmonitor, {{name}} 프로필, {{date}} 기준 데이터, {{url}}",
+      "citeNoDate": "인용 방법: Riksdagsmonitor, {{name}} 프로필, {{url}}",
+      "activity": "최근 활동",
+      "show": "보기",
+      "tabs": { "votes": "표결" },
+      "votes": {
+        "note": "회기 중 모든 표결, 최신순.",
+        "loading": "투표 기록을 불러오는 중…",
+        "failed": "투표 기록을 불러올 수 없습니다.",
+        "retry": "다시 시도",
+        "empty": "회기 중 이 의원의 표결 기록이 없습니다.",
+        "missing": "이 의원의 투표 기록이 아직 없습니다. 다음 야간 업데이트 후 추가됩니다.",
+        "yes": "찬성", "no": "반대", "abstain": "기권", "absent": "불참"
+      }
+    }
   }
 }

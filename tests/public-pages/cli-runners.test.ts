@@ -28,9 +28,9 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe('runGenerateContentPages', () => {
-  it('writes the privacy, open-data, Subscribe, account, sign-in and members pages and returns 0', () => {
+  it('writes the privacy, open-data, Subscribe, account, sign-in, members and profile pages and returns 0', () => {
     const outDir = tempDir('cli-content');
-    expect(runGenerateContentPages({ outDir, dataDir: fixturePath('cia-data') })).toBe(0);
+    expect(runGenerateContentPages({ outDir, dataDir: fixturePath('cia-data'), profilesDir: fixturePath('profiles') })).toBe(0);
     expect(existsSync(join(outDir, 'privacy_sv.html'))).toBe(true);
     expect(existsSync(join(outDir, 'open-data', 'index.html'))).toBe(true);
     expect(existsSync(join(outDir, 'subscribe', 'index.html'))).toBe(true);
@@ -39,7 +39,16 @@ describe('runGenerateContentPages', () => {
     for (const page of ['', 'voting-history', 'forecasts', 'briefings', 'saved-searches']) {
       expect(existsSync(join(outDir, 'members', page, 'index.html'))).toBe(true);
     }
-    expect(String(log.mock.calls[0]?.[0])).toContain('wrote 11 pages');
+    // US-0106 U2: the 3 fixture profile pages (2 members, 1 minister) join the 11.
+    expect(existsSync(join(outDir, 'profiles', 'members', '0100000000801.html'))).toBe(true);
+    expect(existsSync(join(outDir, 'profiles', 'ministers', '0100000000301.html'))).toBe(true);
+    expect(log.mock.calls.map((call: readonly unknown[]) => String(call[0]))).toContain('Wrote 3 profile pages (2 members, 1 ministers)');
+    expect(String(log.mock.calls.at(-1)?.[0])).toContain('wrote 14 pages');
+  });
+
+  it('returns 1 and names the file when the profile index is missing', () => {
+    expect(runGenerateContentPages({ outDir: tempDir('cli-content'), dataDir: fixturePath('cia-data'), profilesDir: fixturePath('no-such-profiles') })).toBe(1);
+    expect(String(error.mock.calls[0]?.[0])).toContain('profile-index.csv');
   });
 
   it('returns 1 and names the folder when the data folder is missing', () => {

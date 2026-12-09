@@ -1782,5 +1782,80 @@
       "anomalyDetection": "明显偏离常态的表决和模式，以及它们为何突出。",
       "risk": "长期缺席或频繁投反对票等迹象，逐一解释。"
     }
+  },
+  "profiles": {
+    "crumbLabel": "面包屑导航",
+    "member": { "role": "议会议员" },
+    "facts": { "party": "政党", "daysInRiksdag": "在议会天数", "ministerSince": "任大臣自", "daysInOffice": "任职天数" },
+    "parties": { "independent": "无党派" },
+    "free": {
+      "member": { "title": "免费：过去一年的出席", "label": "截至数据日期的12个月内，该议员出席的议会表决所占比例" },
+      "minister": { "title": "免费：上任以来的法案", "label": "该大臣上任以来至数据日期向议会提交的政府法案" }
+    },
+    "asOf": "数据截至",
+    "source": "来源：CIA开放数据，基于议会记录编制。",
+    "reasons": {
+      "notInRiskSummary": "暂无：该议员不在包含过去一年出席情况的汇总中。",
+      "noAbsenceRate": "暂无：汇总中没有该议员的出席数据。",
+      "billsUnverified": "暂无：数据中的法案数量尚未与议会记录核对。"
+    },
+    "roles": { "memberTitle": "委员会与职务", "ministerTitle": "担任职务", "noDates": "数据中没有日期，因此每项职务显示其总天数，过去和现在的合计。", "daysInTotal": "天（合计）", "since": "自" },
+    "roleNames": {
+      "ledamot": "委员", "suppleant": "候补委员", "extraSuppleant": "额外候补委员", "deputerad": "代表", "ordforande": "主席",
+      "viceOrdforande": "副主席", "forsteViceOrdforande": "第一副主席", "andreViceOrdforande": "第二副主席", "tredjeViceOrdforande": "第三副主席",
+      "ersattare": "替补", "personligSuppleant": "个人候补委员", "personligErsattare": "个人替补", "revisor": "审计员", "revisorssuppleant": "候补审计员",
+      "kvittningsperson": "配对联络人", "gruppledare": "党团领袖", "forsteViceGruppledare": "党团第一副领袖", "andreViceGruppledare": "党团第二副领袖",
+      "partiledare": "党魁", "partisekreterare": "党秘书长", "tillforordnadPartisekreterare": "代理党秘书长", "sprakror": "党发言人"
+    },
+    "titles": {
+      "statsminister": "首相", "statsrad": "大臣", "arbetsmarknadsminister": "劳工大臣",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "劳工大臣兼代理气候与环境大臣",
+      "bistandsOchUtrikeshandelsminister": "国际发展合作与对外贸易大臣", "civilminister": "公共行政大臣",
+      "energiOchNaringsminister": "能源与工商大臣", "euMinister": "欧盟事务大臣", "finansmarknadsminister": "金融市场大臣",
+      "finansminister": "财政大臣", "forsvarsminister": "国防大臣", "gymnasieHogskoleOchForskningsminister": "高中、高等教育与科研大臣",
+      "infrastrukturOchBostadsminister": "基础设施与住房大臣", "jamstalldhetsminister": "性别平等大臣", "justitieminister": "司法大臣",
+      "klimatOchMiljominister": "气候与环境大臣", "kulturminister": "文化大臣", "landsbygdsminister": "农村事务大臣",
+      "migrationsminister": "移民大臣", "ministerForCiviltForsvar": "民防大臣", "sjukvardsminister": "医疗大臣",
+      "socialminister": "社会事务大臣", "socialtjanstminister": "社会服务大臣", "utbildningsOchIntegrationsminister": "教育与融合大臣",
+      "utrikesminister": "外交大臣", "aldreOchSocialforsakringsminister": "老年人与社会保险大臣"
+    },
+    "ministries": {
+      "statsradsberedningen": "首相办公室", "arbetsmarknadsdepartementet": "劳工部", "finansdepartementet": "财政部",
+      "forsvarsdepartementet": "国防部", "infrastrukturdepartementet": "基础设施部", "justitiedepartementet": "司法部",
+      "klimatOchNaringslivsdepartementet": "气候与工商部", "kulturdepartementet": "文化部",
+      "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施部", "miljodepartementet": "环境部",
+      "naringsdepartementet": "工商部", "socialdepartementet": "卫生与社会事务部", "utbildningsdepartementet": "教育与科研部",
+      "utrikesdepartementet": "外交部"
+    },
+    "locked": {
+      "title": "数据和投票记录仅供订阅者查看",
+      "leadMember": "以上内容全部免费。订阅者还能看到该议员的：",
+      "leadMinister": "以上内容全部免费。订阅者还能看到该大臣的：",
+      "member": { "figures": "可直接复制和引用的关键数据", "comparison": "出席情况与政党和议会相比如何", "votes": "逐次表决的投票记录", "against": "每一次违背党的路线的投票" },
+      "minister": { "figures": "可直接复制和引用的关键数据", "comparison": "该部与其他部相比如何", "bills": "向议会提交的每一项法案" },
+      "subscribe": "订阅以查看完整资料",
+      "signIn": "已经订阅？登录"
+    },
+    "related": "其他数据看板",
+    "gate": {
+      "ended": "你的订阅已结束。续订后即可再次查看完整资料。",
+      "unavailable": "目前无法核实你的订阅，因此只显示此资料的免费部分。请稍后再试。"
+    },
+    "view": {
+      "cite": "引用方式：Riksdagsmonitor，{{name}}的资料，数据截至{{date}}，{{url}}",
+      "citeNoDate": "引用方式：Riksdagsmonitor，{{name}}的资料，{{url}}",
+      "activity": "最新动态",
+      "show": "显示",
+      "tabs": { "votes": "表决" },
+      "votes": {
+        "note": "本届任期内的每一次表决，最新的在前。",
+        "loading": "正在加载投票记录…",
+        "failed": "无法加载投票记录。",
+        "retry": "重试",
+        "empty": "本届任期内没有该议员的表决记录。",
+        "missing": "该议员暂无投票记录。将在下一次夜间更新后添加。",
+        "yes": "投赞成票", "no": "投反对票", "abstain": "弃权", "absent": "缺席"
+      }
+    }
   }
 }

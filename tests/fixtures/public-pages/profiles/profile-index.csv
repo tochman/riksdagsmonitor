@@ -1,0 +1,4 @@
+kind,person_id,path,name,party,role_code,ministry_code,since,days,free_value,free_reason,free_as_of
+member,0100000000801,profiles/members/0100000000801.html,Member Eight,S,,,,1434,94.2,,2026-08-29
+member,0100000000802,profiles/members/0100000000802.html,Member Nine,-,,,,4353,,not-in-risk-summary,2026-08-29
+minister,0100000000301,profiles/ministers/0100000000301.html,Minister Three,M,Socialtjänstminister,Socialdepartementet,2025-09-09,355,,bills-unverified,2026-10-02

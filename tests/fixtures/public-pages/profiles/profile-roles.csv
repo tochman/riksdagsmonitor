@@ -1,0 +1,7 @@
+kind,person_id,role_type,role,org_code,from,to,days
+member,0100000000801,uppdrag,Ledamot,FiU,,,1455
+member,0100000000801,uppdrag,Suppleant,SkU,,,1447
+member,0100000000801,Riksdagsorgan,Suppleant,NR,,,1481
+member,0100000000801,partiuppdrag,Gruppledare,S,,,300
+minister,0100000000301,government,Socialtjänstminister,Socialdepartementet,2025-09-09,,355
+minister,0100000000301,government,Statsråd,Socialdepartementet,2022-10-18,2024-09-10,693

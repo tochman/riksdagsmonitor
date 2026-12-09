@@ -1782,5 +1782,80 @@
       "anomalyDetection": "הצבעות ודפוסים שרחוקים מאוד מהרגיל, ולמה הם בולטים.",
       "risk": "סימנים כמו היעדרויות ארוכות או הצבעות מורדות תכופות, מוסברים אחד אחד."
     }
+  },
+  "profiles": {
+    "crumbLabel": "פירורי לחם",
+    "member": { "role": "חבר הריקסדאג" },
+    "facts": { "party": "מפלגה", "daysInRiksdag": "ימים בריקסדאג", "ministerSince": "שר מאז", "daysInOffice": "ימים בתפקיד" },
+    "parties": { "independent": "עצמאי" },
+    "free": {
+      "member": { "title": "חינם: נוכחות בשנה האחרונה", "label": "שיעור ההצבעות במליאה שבהן חבר זה נכח ב-12 החודשים עד תאריך הנתונים" },
+      "minister": { "title": "חינם: הצעות חוק מאז כניסה לתפקיד", "label": "הצעות חוק ממשלתיות שהשר הגיש לריקסדאג מאז כניסתו לתפקיד, עד תאריך הנתונים" }
+    },
+    "asOf": "נתונים נכון ל-",
+    "source": "מקור: הנתונים הפתוחים של CIA, המבוססים על רשומות הריקסדאג.",
+    "reasons": {
+      "notInRiskSummary": "לא זמין: חבר זה אינו בסיכום שמכיל את הנוכחות לשנה האחרונה.",
+      "noAbsenceRate": "לא זמין: בסיכום אין נתון נוכחות לחבר זה.",
+      "billsUnverified": "עדיין לא זמין: מספר הצעות החוק בנתונים לא נבדק מול רשומות הריקסדאג."
+    },
+    "roles": { "memberTitle": "ועדות ותפקידים", "ministerTitle": "תפקידים", "noDates": "התאריכים אינם בנתונים, ולכן כל תפקיד מציג את סך הימים שלו, קודמים ונוכחיים יחד.", "daysInTotal": "ימים בסך הכול", "since": "מאז" },
+    "roleNames": {
+      "ledamot": "חבר", "suppleant": "ממלא מקום", "extraSuppleant": "ממלא מקום נוסף", "deputerad": "נציג", "ordforande": "יושב ראש",
+      "viceOrdforande": "סגן יושב ראש", "forsteViceOrdforande": "סגן ראשון ליושב ראש", "andreViceOrdforande": "סגן שני ליושב ראש", "tredjeViceOrdforande": "סגן שלישי ליושב ראש",
+      "ersattare": "מחליף", "personligSuppleant": "ממלא מקום אישי", "personligErsattare": "מחליף אישי", "revisor": "מבקר חשבונות", "revisorssuppleant": "מבקר חשבונות מחליף",
+      "kvittningsperson": "איש קשר לקיזוז", "gruppledare": "יושב ראש הסיעה", "forsteViceGruppledare": "סגן ראשון ליושב ראש הסיעה", "andreViceGruppledare": "סגן שני ליושב ראש הסיעה",
+      "partiledare": "יושב ראש המפלגה", "partisekreterare": "מזכיר המפלגה", "tillforordnadPartisekreterare": "מזכיר המפלגה בפועל", "sprakror": "דובר המפלגה"
+    },
+    "titles": {
+      "statsminister": "ראש הממשלה", "statsrad": "שר", "arbetsmarknadsminister": "שר העבודה",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "שר העבודה ומ\"מ שר האקלים והסביבה",
+      "bistandsOchUtrikeshandelsminister": "שר לשיתוף פעולה בינלאומי לפיתוח ולסחר חוץ", "civilminister": "שר המינהל הציבורי",
+      "energiOchNaringsminister": "שר האנרגיה, העסקים והתעשייה", "euMinister": "השר לענייני האיחוד האירופי", "finansmarknadsminister": "שר השווקים הפיננסיים",
+      "finansminister": "שר האוצר", "forsvarsminister": "שר הביטחון", "gymnasieHogskoleOchForskningsminister": "שר החינוך העל-יסודי, ההשכלה הגבוהה והמחקר",
+      "infrastrukturOchBostadsminister": "שר התשתיות והשיכון", "jamstalldhetsminister": "שר השוויון המגדרי", "justitieminister": "שר המשפטים",
+      "klimatOchMiljominister": "שר האקלים והסביבה", "kulturminister": "שר התרבות", "landsbygdsminister": "שר הפריפריה הכפרית",
+      "migrationsminister": "שר ההגירה", "ministerForCiviltForsvar": "השר להגנה אזרחית", "sjukvardsminister": "שר הבריאות",
+      "socialminister": "שר הרווחה", "socialtjanstminister": "שר השירותים החברתיים", "utbildningsOchIntegrationsminister": "שר החינוך והשילוב",
+      "utrikesminister": "שר החוץ", "aldreOchSocialforsakringsminister": "השר לאזרחים ותיקים ולביטוח לאומי"
+    },
+    "ministries": {
+      "statsradsberedningen": "משרד ראש הממשלה", "arbetsmarknadsdepartementet": "משרד העבודה", "finansdepartementet": "משרד האוצר",
+      "forsvarsdepartementet": "משרד הביטחון", "infrastrukturdepartementet": "משרד התשתיות", "justitiedepartementet": "משרד המשפטים",
+      "klimatOchNaringslivsdepartementet": "משרד האקלים והעסקים", "kulturdepartementet": "משרד התרבות",
+      "landsbygdsOchInfrastrukturdepartementet": "משרד הפריפריה הכפרית והתשתיות", "miljodepartementet": "משרד הסביבה",
+      "naringsdepartementet": "משרד הכלכלה", "socialdepartementet": "משרד הבריאות והרווחה", "utbildningsdepartementet": "משרד החינוך והמחקר",
+      "utrikesdepartementet": "משרד החוץ"
+    },
+    "locked": {
+      "title": "הנתונים והיסטוריית ההצבעות מיועדים למנויים",
+      "leadMember": "כל מה שלמעלה חינם. מנויים רואים גם, על חבר זה:",
+      "leadMinister": "כל מה שלמעלה חינם. מנויים רואים גם, על שר זה:",
+      "member": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך הנוכחות משתווה למפלגה ולמליאה", "votes": "היסטוריית ההצבעות, הצבעה אחר הצבעה", "against": "כל הצבעה נגד קו המפלגה" },
+      "minister": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך המשרד משתווה לאחרים", "bills": "כל הצעת חוק שהוגשה לריקסדאג" },
+      "subscribe": "הירשמו כמנויים כדי לראות את הפרופיל המלא",
+      "signIn": "כבר מנויים? התחברו"
+    },
+    "related": "בלוחות נתונים אחרים",
+    "gate": {
+      "ended": "המנוי שלך הסתיים. חדש אותו כדי לראות שוב את הפרופיל המלא.",
+      "unavailable": "איננו יכולים לבדוק את המנוי שלך כרגע, ולכן מוצג רק החלק החינמי של הפרופיל. נסו שוב מאוחר יותר."
+    },
+    "view": {
+      "cite": "כך מצטטים: Riksdagsmonitor, פרופיל של {{name}}, נתונים נכון ל-{{date}}, {{url}}",
+      "citeNoDate": "כך מצטטים: Riksdagsmonitor, פרופיל של {{name}}, {{url}}",
+      "activity": "פעילות אחרונה",
+      "show": "הצג",
+      "tabs": { "votes": "הצבעות" },
+      "votes": {
+        "note": "כל הצבעה בקדנציה, החדשה ביותר ראשונה.",
+        "loading": "טוען את היסטוריית ההצבעות…",
+        "failed": "לא ניתן היה לטעון את היסטוריית ההצבעות.",
+        "retry": "נסו שוב",
+        "empty": "לא נרשמו הצבעות לחבר זה בקדנציה.",
+        "missing": "עדיין אין היסטוריית הצבעות לחבר זה. היא תתווסף אחרי העדכון הלילי הבא.",
+        "yes": "הצביע בעד", "no": "הצביע נגד", "abstain": "נמנע", "absent": "נעדר"
+      }
+    }
   }
 }

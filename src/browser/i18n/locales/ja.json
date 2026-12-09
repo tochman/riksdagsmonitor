@@ -1782,5 +1782,80 @@
       "anomalyDetection": "通常から大きく外れた採決やパターンと、それが目立つ理由。",
       "risk": "長期の欠席や頻繁な造反投票などの兆候を、一つずつ説明します。"
     }
+  },
+  "profiles": {
+    "crumbLabel": "パンくずリスト",
+    "member": { "role": "国会議員" },
+    "facts": { "party": "政党", "daysInRiksdag": "国会在任日数", "ministerSince": "大臣就任日", "daysInOffice": "在任日数" },
+    "parties": { "independent": "無所属" },
+    "free": {
+      "member": { "title": "無料：過去1年の出席", "label": "データ日付までの12か月間に、この議員が出席した本会議採決の割合" },
+      "minister": { "title": "無料：就任以来の法案", "label": "この大臣が就任以来、データ日付までに国会に提出した政府法案" }
+    },
+    "asOf": "データ時点",
+    "source": "出典：国会の記録に基づくCIAのオープンデータ。",
+    "reasons": {
+      "notInRiskSummary": "該当なし：この議員は過去1年の出席を含む集計に含まれていません。",
+      "noAbsenceRate": "該当なし：集計にこの議員の出席の数値がありません。",
+      "billsUnverified": "まだ該当なし：データ内の法案数は国会の記録と照合されていません。"
+    },
+    "roles": { "memberTitle": "委員会と役職", "ministerTitle": "就任した職", "noDates": "データに日付がないため、各役職は過去と現在を合わせた合計日数を表示します。", "daysInTotal": "日（合計）", "since": "就任" },
+    "roleNames": {
+      "ledamot": "委員", "suppleant": "代理委員", "extraSuppleant": "追加代理委員", "deputerad": "派遣委員", "ordforande": "委員長",
+      "viceOrdforande": "副委員長", "forsteViceOrdforande": "第一副委員長", "andreViceOrdforande": "第二副委員長", "tredjeViceOrdforande": "第三副委員長",
+      "ersattare": "補欠", "personligSuppleant": "個人代理委員", "personligErsattare": "個人補欠", "revisor": "監査役", "revisorssuppleant": "代理監査役",
+      "kvittningsperson": "ペアリング担当", "gruppledare": "会派代表", "forsteViceGruppledare": "会派第一副代表", "andreViceGruppledare": "会派第二副代表",
+      "partiledare": "党首", "partisekreterare": "党幹事長", "tillforordnadPartisekreterare": "党幹事長代行", "sprakror": "党スポークスパーソン"
+    },
+    "titles": {
+      "statsminister": "首相", "statsrad": "大臣", "arbetsmarknadsminister": "労働大臣",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "労働大臣兼気候・環境大臣代行",
+      "bistandsOchUtrikeshandelsminister": "国際開発協力・対外貿易大臣", "civilminister": "行政大臣",
+      "energiOchNaringsminister": "エネルギー・産業大臣", "euMinister": "EU担当大臣", "finansmarknadsminister": "金融市場大臣",
+      "finansminister": "財務大臣", "forsvarsminister": "国防大臣", "gymnasieHogskoleOchForskningsminister": "高校・高等教育・研究大臣",
+      "infrastrukturOchBostadsminister": "インフラ・住宅大臣", "jamstalldhetsminister": "男女平等担当大臣", "justitieminister": "法務大臣",
+      "klimatOchMiljominister": "気候・環境大臣", "kulturminister": "文化大臣", "landsbygdsminister": "地方農村大臣",
+      "migrationsminister": "移民大臣", "ministerForCiviltForsvar": "民間防衛大臣", "sjukvardsminister": "医療大臣",
+      "socialminister": "社会大臣", "socialtjanstminister": "社会サービス大臣", "utbildningsOchIntegrationsminister": "教育・統合大臣",
+      "utrikesminister": "外務大臣", "aldreOchSocialforsakringsminister": "高齢者・社会保険大臣"
+    },
+    "ministries": {
+      "statsradsberedningen": "首相府", "arbetsmarknadsdepartementet": "労働省", "finansdepartementet": "財務省",
+      "forsvarsdepartementet": "国防省", "infrastrukturdepartementet": "インフラ省", "justitiedepartementet": "法務省",
+      "klimatOchNaringslivsdepartementet": "気候・産業省", "kulturdepartementet": "文化省",
+      "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ省", "miljodepartementet": "環境省",
+      "naringsdepartementet": "産業省", "socialdepartementet": "保健・社会省", "utbildningsdepartementet": "教育・研究省",
+      "utrikesdepartementet": "外務省"
+    },
+    "locked": {
+      "title": "数値と投票履歴は購読者向けです",
+      "leadMember": "ここまではすべて無料です。購読者はこの議員について、さらに次の情報も見られます：",
+      "leadMinister": "ここまではすべて無料です。購読者はこの大臣について、さらに次の情報も見られます：",
+      "member": { "figures": "コピーと引用ができる主要な数値", "comparison": "出席が政党や本会議と比べてどうか", "votes": "採決ごとの投票履歴", "against": "党の方針に反したすべての投票" },
+      "minister": { "figures": "コピーと引用ができる主要な数値", "comparison": "省が他の省と比べてどうか", "bills": "国会に提出したすべての法案" },
+      "subscribe": "購読してプロフィール全体を見る",
+      "signIn": "すでに購読中ですか？ログイン"
+    },
+    "related": "他のダッシュボード",
+    "gate": {
+      "ended": "購読が終了しました。更新すると、プロフィール全体を再び見られます。",
+      "unavailable": "現在、購読を確認できないため、このプロフィールの無料部分のみを表示しています。後でもう一度お試しください。"
+    },
+    "view": {
+      "cite": "引用方法：Riksdagsmonitor、{{name}}のプロフィール、{{date}}時点のデータ、{{url}}",
+      "citeNoDate": "引用方法：Riksdagsmonitor、{{name}}のプロフィール、{{url}}",
+      "activity": "最近の活動",
+      "show": "表示",
+      "tabs": { "votes": "採決" },
+      "votes": {
+        "note": "会期中のすべての採決、新しい順。",
+        "loading": "投票履歴を読み込んでいます…",
+        "failed": "投票履歴を読み込めませんでした。",
+        "retry": "再試行",
+        "empty": "会期中、この議員の採決は記録されていません。",
+        "missing": "この議員の投票履歴はまだありません。次回の夜間更新後に追加されます。",
+        "yes": "賛成", "no": "反対", "abstain": "棄権", "absent": "欠席"
+      }
+    }
   }
 }

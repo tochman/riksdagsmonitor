@@ -1782,5 +1782,156 @@
       "anomalyDetection": "Omröstningar och mönster som avviker mycket från det vanliga, och varför de sticker ut.",
       "risk": "Tecken som lång frånvaro eller ofta avvikande röster, förklarade ett i taget."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Brödsmulor",
+    "member": {
+      "role": "Riksdagsledamot"
+    },
+    "facts": {
+      "party": "Parti",
+      "daysInRiksdag": "Dagar i riksdagen",
+      "ministerSince": "Statsråd sedan",
+      "daysInOffice": "Dagar på posten"
+    },
+    "parties": {
+      "independent": "Politisk vilde"
+    },
+    "free": {
+      "member": {
+        "title": "Gratis: närvaro det senaste året",
+        "label": "Andel av kammarens omröstningar som ledamoten var närvarande vid under de 12 månaderna fram till datadatumet"
+      },
+      "minister": {
+        "title": "Gratis: propositioner sedan tillträdet",
+        "label": "Propositioner som statsrådet har lämnat till riksdagen sedan tillträdet, fram till datadatumet"
+      }
+    },
+    "asOf": "Data per",
+    "source": "Källa: CIA:s öppna data, byggd på riksdagens uppgifter.",
+    "reasons": {
+      "notInRiskSummary": "Saknas: ledamoten finns inte i sammanställningen som håller närvaron för det senaste året.",
+      "noAbsenceRate": "Saknas: sammanställningen har ingen närvarosiffra för ledamoten.",
+      "billsUnverified": "Saknas än så länge: antalet propositioner i datan är inte kontrollerat mot riksdagens uppgifter."
+    },
+    "roles": {
+      "memberTitle": "Utskott och uppdrag",
+      "ministerTitle": "Poster",
+      "noDates": "Datum finns inte i datan, så varje uppdrag visar sitt totala antal dagar, tidigare och nuvarande tillsammans.",
+      "daysInTotal": "dagar totalt",
+      "since": "Sedan"
+    },
+    "roleNames": {
+      "ledamot": "Ledamot",
+      "suppleant": "Suppleant",
+      "extraSuppleant": "Extra suppleant",
+      "deputerad": "Deputerad",
+      "ordforande": "Ordförande",
+      "viceOrdforande": "Vice ordförande",
+      "forsteViceOrdforande": "Förste vice ordförande",
+      "andreViceOrdforande": "Andre vice ordförande",
+      "tredjeViceOrdforande": "Tredje vice ordförande",
+      "ersattare": "Ersättare",
+      "personligSuppleant": "Personlig suppleant",
+      "personligErsattare": "Personlig ersättare",
+      "revisor": "Revisor",
+      "revisorssuppleant": "Revisorssuppleant",
+      "kvittningsperson": "Kvittningsperson",
+      "gruppledare": "Gruppledare",
+      "forsteViceGruppledare": "Förste vice gruppledare",
+      "andreViceGruppledare": "Andre vice gruppledare",
+      "partiledare": "Partiledare",
+      "partisekreterare": "Partisekreterare",
+      "tillforordnadPartisekreterare": "Tillförordnad partisekreterare",
+      "sprakror": "Språkrör"
+    },
+    "titles": {
+      "statsminister": "Statsminister",
+      "statsrad": "Statsråd",
+      "arbetsmarknadsminister": "Arbetsmarknadsminister",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Arbetsmarknadsminister och vikarierande klimat- och miljöminister",
+      "bistandsOchUtrikeshandelsminister": "Bistånds- och utrikeshandelsminister",
+      "civilminister": "Civilminister",
+      "energiOchNaringsminister": "Energi- och näringsminister",
+      "euMinister": "EU-minister",
+      "finansmarknadsminister": "Finansmarknadsminister",
+      "finansminister": "Finansminister",
+      "forsvarsminister": "Försvarsminister",
+      "gymnasieHogskoleOchForskningsminister": "Gymnasie-, högskole- och forskningsminister",
+      "infrastrukturOchBostadsminister": "Infrastruktur- och bostadsminister",
+      "jamstalldhetsminister": "Jämställdhetsminister",
+      "justitieminister": "Justitieminister",
+      "klimatOchMiljominister": "Klimat- och miljöminister",
+      "kulturminister": "Kulturminister",
+      "landsbygdsminister": "Landsbygdsminister",
+      "migrationsminister": "Migrationsminister",
+      "ministerForCiviltForsvar": "Minister för civilt försvar",
+      "sjukvardsminister": "Sjukvårdsminister",
+      "socialminister": "Socialminister",
+      "socialtjanstminister": "Socialtjänstminister",
+      "utbildningsOchIntegrationsminister": "Utbildnings- och integrationsminister",
+      "utrikesminister": "Utrikesminister",
+      "aldreOchSocialforsakringsminister": "Äldre- och socialförsäkringsminister"
+    },
+    "ministries": {
+      "statsradsberedningen": "Statsrådsberedningen",
+      "arbetsmarknadsdepartementet": "Arbetsmarknadsdepartementet",
+      "finansdepartementet": "Finansdepartementet",
+      "forsvarsdepartementet": "Försvarsdepartementet",
+      "infrastrukturdepartementet": "Infrastrukturdepartementet",
+      "justitiedepartementet": "Justitiedepartementet",
+      "klimatOchNaringslivsdepartementet": "Klimat- och näringslivsdepartementet",
+      "kulturdepartementet": "Kulturdepartementet",
+      "landsbygdsOchInfrastrukturdepartementet": "Landsbygds- och infrastrukturdepartementet",
+      "miljodepartementet": "Miljödepartementet",
+      "naringsdepartementet": "Näringsdepartementet",
+      "socialdepartementet": "Socialdepartementet",
+      "utbildningsdepartementet": "Utbildningsdepartementet",
+      "utrikesdepartementet": "Utrikesdepartementet"
+    },
+    "locked": {
+      "title": "Statistik och röstningshistorik är för prenumeranter",
+      "leadMember": "Allt ovan är gratis. Prenumeranter ser också, för den här ledamoten:",
+      "leadMinister": "Allt ovan är gratis. Prenumeranter ser också, för det här statsrådet:",
+      "member": {
+        "figures": "Nyckeltal, klara att kopiera och citera",
+        "comparison": "Hur närvaron står sig mot partiet och kammaren",
+        "votes": "Röstningshistoriken, omröstning för omröstning",
+        "against": "Varje röst mot partilinjen"
+      },
+      "minister": {
+        "figures": "Nyckeltal, klara att kopiera och citera",
+        "comparison": "Hur departementet står sig mot de andra",
+        "bills": "Varje proposition statsrådet har lämnat till riksdagen"
+      },
+      "subscribe": "Prenumerera för att se hela profilen",
+      "signIn": "Redan prenumerant? Logga in"
+    },
+    "related": "På andra översikter",
+    "gate": {
+      "ended": "Din prenumeration har upphört. Förnya den för att se hela profilen igen.",
+      "unavailable": "Vi kan inte kontrollera din prenumeration just nu, så bara den kostnadsfria delen av profilen visas. Försök igen senare."
+    },
+    "view": {
+      "cite": "Så citerar du: Riksdagsmonitor, profil för {{name}}, data per {{date}}, {{url}}",
+      "citeNoDate": "Så citerar du: Riksdagsmonitor, profil för {{name}}, {{url}}",
+      "activity": "Senaste aktivitet",
+      "show": "Visa",
+      "tabs": {
+        "votes": "Omröstningar"
+      },
+      "votes": {
+        "note": "Varje omröstning under mandatperioden, den senaste först.",
+        "loading": "Hämtar röstningshistoriken…",
+        "failed": "Röstningshistoriken kunde inte hämtas.",
+        "retry": "Försök igen",
+        "empty": "Inga omröstningar finns registrerade för ledamoten under mandatperioden.",
+        "missing": "Det finns ingen röstningshistorik för ledamoten än. Den läggs till efter nästa nattliga uppdatering.",
+        "yes": "röstade ja",
+        "no": "röstade nej",
+        "abstain": "avstod",
+        "absent": "frånvarande"
+      }
+    }
   }
 }

@@ -16,7 +16,7 @@ import { describe, expect, it } from 'vitest';
 const ROOT = path.resolve(__dirname, '../..');
 
 /** The folders of static pages (each walked for `.html`), besides the root pages. */
-const STATIC_FOLDERS = ['account', 'dashboard', 'dashboards', 'learn', 'members', 'open-data', 'sign-in', 'subscribe'] as const;
+const STATIC_FOLDERS = ['account', 'dashboard', 'dashboards', 'learn', 'members', 'open-data', 'profiles', 'sign-in', 'subscribe'] as const;
 
 function walk(dir: string): string[] {
   if (!existsSync(dir)) return [];

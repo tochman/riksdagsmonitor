@@ -1,0 +1,3 @@
+person_id,first_name,last_name,total_days,roles_json
+0100000000001,Anna,Andersson,1800,"[{""type"" : ""uppdrag"", ""role"" : ""Ledamot"", ""org"" : ""FiU"", ""days"" : 1448, ""weightedExp"" : 1.0, ""substituteDays"" : 0, ""leadershipDays"" : 0}, {""type"" : ""kammaruppdrag"", ""role"" : ""Riksdagsledamot"", ""org"" : ""kam"", ""days"" : 1434, ""weightedExp"" : 1.0, ""substituteDays"" : 0, ""leadershipDays"" : 0}]"
+0100000000002,Bo,Ågren,600,"[{""type"" : ""Riksdagsorgan"", ""role"" : ""Suppleant"", ""org"" : ""RB"", ""days"" : 120, ""weightedExp"" : 1.0, ""substituteDays"" : 120, ""leadershipDays"" : 0}]"

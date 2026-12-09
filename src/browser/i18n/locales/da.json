@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Afstemninger og mønstre, der ligger langt fra det sædvanlige, og hvorfor de skiller sig ud.",
       "risk": "Tegn som langt fravær eller hyppige afvigende stemmer, forklaret ét ad gangen."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Brødkrummer",
+    "member": { "role": "Medlem af Riksdagen" },
+    "facts": { "party": "Parti", "daysInRiksdag": "Dage i Riksdagen", "ministerSince": "Minister siden", "daysInOffice": "Dage i embedet" },
+    "parties": { "independent": "Løsgænger" },
+    "free": {
+      "member": { "title": "Gratis: fremmøde det seneste år", "label": "Andel af kammerets afstemninger, som medlemmet var til stede ved i de 12 måneder op til datadatoen" },
+      "minister": { "title": "Gratis: lovforslag siden tiltrædelsen", "label": "Regeringens lovforslag, som ministeren har fremsat for Riksdagen siden tiltrædelsen, op til datadatoen" }
+    },
+    "asOf": "Data pr.",
+    "source": "Kilde: CIA's åbne data, bygget på Riksdagens oplysninger.",
+    "reasons": {
+      "notInRiskSummary": "Ikke tilgængelig: medlemmet indgår ikke i oversigten med fremmøde for det seneste år.",
+      "noAbsenceRate": "Ikke tilgængelig: oversigten har intet fremmødetal for medlemmet.",
+      "billsUnverified": "Endnu ikke tilgængelig: antallet af lovforslag i dataene er ikke kontrolleret mod Riksdagens oplysninger."
+    },
+    "roles": { "memberTitle": "Udvalg og hverv", "ministerTitle": "Poster", "noDates": "Datoer findes ikke i dataene, så hvert hverv viser sit samlede antal dage, tidligere og nuværende sammen.", "daysInTotal": "dage i alt", "since": "Siden" },
+    "roleNames": {
+      "ledamot": "Medlem", "suppleant": "Suppleant", "extraSuppleant": "Ekstra suppleant", "deputerad": "Deputeret", "ordforande": "Formand",
+      "viceOrdforande": "Næstformand", "forsteViceOrdforande": "Første næstformand", "andreViceOrdforande": "Anden næstformand", "tredjeViceOrdforande": "Tredje næstformand",
+      "ersattare": "Stedfortræder", "personligSuppleant": "Personlig suppleant", "personligErsattare": "Personlig stedfortræder", "revisor": "Revisor", "revisorssuppleant": "Revisorsuppleant",
+      "kvittningsperson": "Parringskontakt", "gruppledare": "Gruppeformand", "forsteViceGruppledare": "Første næstformand for gruppen", "andreViceGruppledare": "Anden næstformand for gruppen",
+      "partiledare": "Partileder", "partisekreterare": "Partisekretær", "tillforordnadPartisekreterare": "Fungerende partisekretær", "sprakror": "Talsperson"
+    },
+    "titles": {
+      "statsminister": "Statsminister", "statsrad": "Minister", "arbetsmarknadsminister": "Beskæftigelsesminister",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Beskæftigelsesminister og fungerende klima- og miljøminister",
+      "bistandsOchUtrikeshandelsminister": "Minister for udviklingssamarbejde og udenrigshandel", "civilminister": "Minister for offentlig forvaltning",
+      "energiOchNaringsminister": "Energi- og erhvervsminister", "euMinister": "EU-minister", "finansmarknadsminister": "Minister for finansielle markeder",
+      "finansminister": "Finansminister", "forsvarsminister": "Forsvarsminister", "gymnasieHogskoleOchForskningsminister": "Minister for gymnasier, videregående uddannelse og forskning",
+      "infrastrukturOchBostadsminister": "Infrastruktur- og boligminister", "jamstalldhetsminister": "Ligestillingsminister", "justitieminister": "Justitsminister",
+      "klimatOchMiljominister": "Klima- og miljøminister", "kulturminister": "Kulturminister", "landsbygdsminister": "Minister for landdistrikter",
+      "migrationsminister": "Migrationsminister", "ministerForCiviltForsvar": "Minister for civilt beredskab", "sjukvardsminister": "Sundhedsminister",
+      "socialminister": "Socialminister", "socialtjanstminister": "Minister for sociale tjenester", "utbildningsOchIntegrationsminister": "Uddannelses- og integrationsminister",
+      "utrikesminister": "Udenrigsminister", "aldreOchSocialforsakringsminister": "Ældre- og socialforsikringsminister"
+    },
+    "ministries": {
+      "statsradsberedningen": "Statsministeriet", "arbetsmarknadsdepartementet": "Beskæftigelsesministeriet", "finansdepartementet": "Finansministeriet",
+      "forsvarsdepartementet": "Forsvarsministeriet", "infrastrukturdepartementet": "Infrastrukturministeriet", "justitiedepartementet": "Justitsministeriet",
+      "klimatOchNaringslivsdepartementet": "Klima- og Erhvervsministeriet", "kulturdepartementet": "Kulturministeriet",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministeriet for Landdistrikter og Infrastruktur", "miljodepartementet": "Miljøministeriet",
+      "naringsdepartementet": "Erhvervsministeriet", "socialdepartementet": "Social- og Sundhedsministeriet", "utbildningsdepartementet": "Undervisnings- og Forskningsministeriet",
+      "utrikesdepartementet": "Udenrigsministeriet"
+    },
+    "locked": {
+      "title": "Tal og afstemningshistorik er for abonnenter",
+      "leadMember": "Alt ovenfor er gratis. Abonnenter ser også, for dette medlem:",
+      "leadMinister": "Alt ovenfor er gratis. Abonnenter ser også, for denne minister:",
+      "member": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan fremmødet ligger i forhold til partiet og kammeret", "votes": "Afstemningshistorikken, afstemning for afstemning", "against": "Hver stemme imod partilinjen" },
+      "minister": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan ministeriet ligger i forhold til de andre", "bills": "Hvert lovforslag, ministeren har fremsat for Riksdagen" },
+      "subscribe": "Abonnér for at se hele profilen",
+      "signIn": "Allerede abonnent? Log ind"
+    },
+    "related": "På andre oversigter",
+    "gate": {
+      "ended": "Dit abonnement er udløbet. Forny det for at se hele profilen igen.",
+      "unavailable": "Vi kan ikke tjekke dit abonnement lige nu, så kun den gratis del af profilen vises. Prøv igen senere."
+    },
+    "view": {
+      "cite": "Sådan citerer du: Riksdagsmonitor, profil af {{name}}, data pr. {{date}}, {{url}}",
+      "citeNoDate": "Sådan citerer du: Riksdagsmonitor, profil af {{name}}, {{url}}",
+      "activity": "Seneste aktivitet",
+      "show": "Vis",
+      "tabs": { "votes": "Afstemninger" },
+      "votes": {
+        "note": "Hver afstemning i valgperioden, nyeste først.",
+        "loading": "Henter afstemningshistorikken…",
+        "failed": "Afstemningshistorikken kunne ikke hentes.",
+        "retry": "Prøv igen",
+        "empty": "Der er ingen registrerede afstemninger for dette medlem i valgperioden.",
+        "missing": "Der er endnu ingen afstemningshistorik for dette medlem. Den tilføjes efter næste natlige opdatering.",
+        "yes": "stemte ja", "no": "stemte nej", "abstain": "undlod at stemme", "absent": "fraværende"
+      }
+    }
   }
 }

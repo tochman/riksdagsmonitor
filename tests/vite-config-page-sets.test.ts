@@ -126,4 +126,10 @@ describe('vite.config.js — staticPagesPlugin pageSets', () => {
       expect(fs.existsSync(path.join(process.cwd(), page)), `Missing ${page}; run the content-page generator`).toBe(true);
     }
   });
+
+  it('registers the profile pages (US-0106 U2) in the public-pages set, folders and all', () => {
+    expect(VITE_CONFIG).toMatch(
+      /label:\s*['"]public-pages['"][\s\S]{0,800}path:\s*['"]sign-in['"],\s*recurse:\s*true[\s\S]{0,80}path:\s*['"]profiles['"],\s*recurse:\s*true/,
+    );
+  });
 });

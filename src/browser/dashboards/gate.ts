@@ -32,6 +32,14 @@
  * `[data-rm-gate-sign-in]`, `[data-rm-gate-dashboard]` and
  * `[data-rm-gate-free]`, all but the heading `hidden` in the HTML.
  *
+ * A profile page (US-0106 U2) also has the locked panel
+ * `[data-rm-gate-locked]`, hidden in the HTML: the gate shows it in
+ * `for-subscribers` (instead of the notice, the sign-in line and the free
+ * links, and with its Sign in link pointing back to the page) and in
+ * `ended`, and hides it otherwise. The section may name its own text keys
+ * for the ended and unavailable notices (`data-rm-gate-text-ended`,
+ * `data-rm-gate-text-unavailable`).
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -94,6 +102,13 @@ interface GateElements {
   readonly signIn: HTMLElement;
   readonly dashboard: HTMLElement;
   readonly free: HTMLElement;
+  /**
+   * The optional locked panel of a profile page (US-0106 U2): what
+   * subscribers also see, with Subscribe and Sign in. Shown only in
+   * `for-subscribers` and `ended`; in its place the dashboard notice, sign-in
+   * line and free links are left out.
+   */
+  readonly locked: HTMLElement | null;
 }
 
 const PARTS = {
@@ -115,7 +130,19 @@ function findElements(section: HTMLElement): GateElements {
     else missing.push(selector);
   }
   if (missing.length > 0) throw new Error(`Dashboard gate: the page has no ${missing.join(', ')}`);
-  return { section, ...(found as Record<keyof typeof PARTS, HTMLElement>) };
+  return { section, ...(found as Record<keyof typeof PARTS, HTMLElement>), locked: section.querySelector<HTMLElement>('[data-rm-gate-locked]') };
+}
+
+/**
+ * The text key of a gate message: the page's own (`data-rm-gate-text-<name>`
+ * on the section, as a profile page words it) or the dashboard's.
+ */
+function textKey(els: GateElements, name: 'ended' | 'unavailable'): string {
+  return els.section.getAttribute(`data-rm-gate-text-${name}`) || `dashboardGate.${name}`;
+}
+
+function showLocked(els: GateElements, shown: boolean): void {
+  if (els.locked) els.locked.hidden = !shown;
 }
 
 function link(href: string, text: string, testId: string): HTMLAnchorElement {
@@ -192,11 +219,18 @@ function showChecking(els: GateElements): void {
   clearGateNotice(els);
   els.signIn.hidden = true;
   els.free.hidden = true;
+  showLocked(els, false);
   els.status.textContent = t('dashboardGate.checking');
   els.status.hidden = false;
 }
 
 function showForSubscribers(els: GateElements, returnTo: string, language: UiLanguage): void {
+  if (els.locked) {
+    // A profile page: its locked panel carries Subscribe and Sign in.
+    els.locked.querySelector<HTMLAnchorElement>('[data-rm-gate-locked-sign-in]')?.setAttribute('href', signInHref(returnTo));
+    showLocked(els, true);
+    return;
+  }
   showGateNotice(els, 'info', t('dashboardGate.sentence'), { href: SUBSCRIBE_PATH, labelKey: 'dashboardGate.subscribe', testId: 'dashboard-gate-subscribe-link' });
   els.notice.querySelector('a')?.classList.add('rm-button');
   const title = document.createElement('p');
@@ -231,11 +265,12 @@ async function showResult(els: GateElements, result: AccessResult, options: Gate
       return 'for-subscribers';
     case 'ended':
       setState(els, 'ended');
-      showGateNotice(els, 'info', t('dashboardGate.ended'), { href: SUBSCRIBE_PATH, labelKey: 'dashboardGate.renew', testId: 'dashboard-gate-renew-link' });
+      showGateNotice(els, 'info', t(textKey(els, 'ended')), { href: SUBSCRIBE_PATH, labelKey: 'dashboardGate.renew', testId: 'dashboard-gate-renew-link' });
+      showLocked(els, true);
       return 'ended';
     default:
       setState(els, 'unavailable');
-      showGateNotice(els, 'error', t('dashboardGate.unavailable'));
+      showGateNotice(els, 'error', t(textKey(els, 'unavailable')));
       return 'unavailable';
   }
 }

@@ -75,6 +75,16 @@
       "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
       "rule": "newest-record"
     },
+    "profile-index.csv": {
+      "asOf": "2026-10-02",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "newest-record"
+    },
+    "profile-roles.csv": {
+      "asOf": "2026-10-02",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "newest-record"
+    },
     "seasonal-quarters.csv": {
       "asOf": "2026-06-30",
       "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",

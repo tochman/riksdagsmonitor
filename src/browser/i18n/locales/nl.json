@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Stemmingen en patronen die ver van het gewone afwijken, en waarom ze opvallen.",
       "risk": "Signalen zoals lange afwezigheid of vaak afwijkend stemmen, één voor één uitgelegd."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Kruimelpad",
+    "member": { "role": "Lid van de Riksdag" },
+    "facts": { "party": "Partij", "daysInRiksdag": "Dagen in de Riksdag", "ministerSince": "Minister sinds", "daysInOffice": "Dagen in functie" },
+    "parties": { "independent": "Onafhankelijk" },
+    "free": {
+      "member": { "title": "Gratis: aanwezigheid in het afgelopen jaar", "label": "Aandeel van de stemmingen in de kamer waarbij dit lid aanwezig was in de 12 maanden tot de gegevensdatum" },
+      "minister": { "title": "Gratis: wetsvoorstellen sinds het aantreden", "label": "Regeringswetsvoorstellen die deze minister sinds het aantreden bij de Riksdag heeft ingediend, tot de gegevensdatum" }
+    },
+    "asOf": "Gegevens per",
+    "source": "Bron: open data van CIA, opgebouwd uit de gegevens van de Riksdag.",
+    "reasons": {
+      "notInRiskSummary": "Niet beschikbaar: dit lid staat niet in het overzicht met de aanwezigheid van het afgelopen jaar.",
+      "noAbsenceRate": "Niet beschikbaar: het overzicht heeft geen aanwezigheidscijfer voor dit lid.",
+      "billsUnverified": "Nog niet beschikbaar: het aantal wetsvoorstellen in de gegevens is nog niet gecontroleerd met de gegevens van de Riksdag."
+    },
+    "roles": { "memberTitle": "Commissies en functies", "ministerTitle": "Bekleed ambten", "noDates": "Data staan niet in de gegevens, dus elke functie toont het totaal aantal dagen, vroegere en huidige samen.", "daysInTotal": "dagen in totaal", "since": "Sinds" },
+    "roleNames": {
+      "ledamot": "Lid", "suppleant": "Plaatsvervanger", "extraSuppleant": "Extra plaatsvervanger", "deputerad": "Gedeputeerde", "ordforande": "Voorzitter",
+      "viceOrdforande": "Vicevoorzitter", "forsteViceOrdforande": "Eerste vicevoorzitter", "andreViceOrdforande": "Tweede vicevoorzitter", "tredjeViceOrdforande": "Derde vicevoorzitter",
+      "ersattare": "Vervanger", "personligSuppleant": "Persoonlijk plaatsvervanger", "personligErsattare": "Persoonlijk vervanger", "revisor": "Controleur", "revisorssuppleant": "Plaatsvervangend controleur",
+      "kvittningsperson": "Contactpersoon voor pairing", "gruppledare": "Fractievoorzitter", "forsteViceGruppledare": "Eerste vicefractievoorzitter", "andreViceGruppledare": "Tweede vicefractievoorzitter",
+      "partiledare": "Partijleider", "partisekreterare": "Partijsecretaris", "tillforordnadPartisekreterare": "Waarnemend partijsecretaris", "sprakror": "Woordvoerder"
+    },
+    "titles": {
+      "statsminister": "Minister-president", "statsrad": "Minister", "arbetsmarknadsminister": "Minister van Werkgelegenheid",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Minister van Werkgelegenheid en waarnemend minister van Klimaat en Milieu",
+      "bistandsOchUtrikeshandelsminister": "Minister voor Ontwikkelingssamenwerking en Buitenlandse Handel", "civilminister": "Minister van Openbaar Bestuur",
+      "energiOchNaringsminister": "Minister van Energie, Bedrijfsleven en Industrie", "euMinister": "Minister voor EU-zaken", "finansmarknadsminister": "Minister voor Financiële Markten",
+      "finansminister": "Minister van Financiën", "forsvarsminister": "Minister van Defensie", "gymnasieHogskoleOchForskningsminister": "Minister voor Voortgezet Onderwijs, Hoger Onderwijs en Onderzoek",
+      "infrastrukturOchBostadsminister": "Minister van Infrastructuur en Wonen", "jamstalldhetsminister": "Minister voor Gelijke Behandeling", "justitieminister": "Minister van Justitie",
+      "klimatOchMiljominister": "Minister van Klimaat en Milieu", "kulturminister": "Minister van Cultuur", "landsbygdsminister": "Minister van Plattelandszaken",
+      "migrationsminister": "Minister voor Migratie", "ministerForCiviltForsvar": "Minister voor Civiele Verdediging", "sjukvardsminister": "Minister van Gezondheidszorg",
+      "socialminister": "Minister van Sociale Zaken", "socialtjanstminister": "Minister voor Sociale Diensten", "utbildningsOchIntegrationsminister": "Minister van Onderwijs en Integratie",
+      "utrikesminister": "Minister van Buitenlandse Zaken", "aldreOchSocialforsakringsminister": "Minister voor Ouderen en Sociale Verzekeringen"
+    },
+    "ministries": {
+      "statsradsberedningen": "Kabinet van de minister-president", "arbetsmarknadsdepartementet": "Ministerie van Werkgelegenheid", "finansdepartementet": "Ministerie van Financiën",
+      "forsvarsdepartementet": "Ministerie van Defensie", "infrastrukturdepartementet": "Ministerie van Infrastructuur", "justitiedepartementet": "Ministerie van Justitie",
+      "klimatOchNaringslivsdepartementet": "Ministerie van Klimaat en Bedrijfsleven", "kulturdepartementet": "Ministerie van Cultuur",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerie van Plattelandszaken en Infrastructuur", "miljodepartementet": "Ministerie van Milieu",
+      "naringsdepartementet": "Ministerie van Economische Zaken", "socialdepartementet": "Ministerie van Volksgezondheid en Sociale Zaken", "utbildningsdepartementet": "Ministerie van Onderwijs en Onderzoek",
+      "utrikesdepartementet": "Ministerie van Buitenlandse Zaken"
+    },
+    "locked": {
+      "title": "Cijfers en stemgedrag zijn voor abonnees",
+      "leadMember": "Alles hierboven is gratis. Abonnees zien voor dit lid ook:",
+      "leadMinister": "Alles hierboven is gratis. Abonnees zien voor deze minister ook:",
+      "member": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe de aanwezigheid zich verhoudt tot de partij en de kamer", "votes": "Het stemgedrag, stemming voor stemming", "against": "Elke stem tegen de partijlijn" },
+      "minister": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe het ministerie zich verhoudt tot de andere", "bills": "Elk wetsvoorstel dat bij de Riksdag is ingediend" },
+      "subscribe": "Abonneer je om het hele profiel te zien",
+      "signIn": "Al abonnee? Log in"
+    },
+    "related": "Op andere overzichten",
+    "gate": {
+      "ended": "Je abonnement is afgelopen. Verleng het om het hele profiel weer te zien.",
+      "unavailable": "We kunnen je abonnement nu niet controleren, dus alleen het gratis deel van dit profiel wordt getoond. Probeer het later opnieuw."
+    },
+    "view": {
+      "cite": "Zo citeer je: Riksdagsmonitor, profiel van {{name}}, gegevens per {{date}}, {{url}}",
+      "citeNoDate": "Zo citeer je: Riksdagsmonitor, profiel van {{name}}, {{url}}",
+      "activity": "Recente activiteit",
+      "show": "Toon",
+      "tabs": { "votes": "Stemmingen" },
+      "votes": {
+        "note": "Elke stemming in deze zittingsperiode, de nieuwste eerst.",
+        "loading": "Het stemgedrag wordt geladen…",
+        "failed": "Het stemgedrag kon niet worden geladen.",
+        "retry": "Opnieuw proberen",
+        "empty": "Er zijn geen stemmingen geregistreerd voor dit lid in deze zittingsperiode.",
+        "missing": "Er is nog geen stemgedrag voor dit lid. Het wordt toegevoegd na de volgende nachtelijke update.",
+        "yes": "stemde voor", "no": "stemde tegen", "abstain": "onthield zich", "absent": "afwezig"
+      }
+    }
   }
 }

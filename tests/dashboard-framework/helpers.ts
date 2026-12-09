@@ -21,6 +21,7 @@ import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views
 import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/anomaly-detection.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
+import { PROFILE_EXPORTS } from '../../src/browser/dashboard-views/summaries/profiles.js';
 import {
   parseBallotPartyRows,
   parseGovernmentRoles,
@@ -123,6 +124,24 @@ export function copyAnomalyDetectionFixtures(ciaDir: string): void {
   const path = join(ciaDir, ANOMALY_DETECTION_EXPORTS.quarters);
   mkdirSync(dirname(path), { recursive: true });
   copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', 'seasonal-anomaly-detection.csv'), path);
+}
+
+/**
+ * Copy the profiles builder's experience and risk export fixtures (US-0106
+ * U2) into `ciaDir`, in the folders the real exports live in. Its members and
+ * government role exports are the ones `politicians.csv` and
+ * `government-roles.csv` already place.
+ */
+export function copyProfilesFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['politician-experience-summary.csv', PROFILE_EXPORTS.experience],
+    ['politician-risk-summary.csv', PROFILE_EXPORTS.risk],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
 }
 
 /** The same tables with every row removed (header-only files). */

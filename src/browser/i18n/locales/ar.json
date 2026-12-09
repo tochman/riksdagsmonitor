@@ -1782,5 +1782,80 @@
       "anomalyDetection": "عمليات تصويت وأنماط تبتعد كثيرًا عن المعتاد، وسبب تميّزها.",
       "risk": "علامات مثل الغياب الطويل أو التصويت المخالف المتكرر، مشروحة واحدة تلو الأخرى."
     }
+  },
+  "profiles": {
+    "crumbLabel": "مسار التنقل",
+    "member": { "role": "عضو في الريكسداغ" },
+    "facts": { "party": "الحزب", "daysInRiksdag": "أيام في الريكسداغ", "ministerSince": "وزير منذ", "daysInOffice": "أيام في المنصب" },
+    "parties": { "independent": "مستقل" },
+    "free": {
+      "member": { "title": "مجاني: الحضور خلال العام الماضي", "label": "نسبة تصويتات المجلس التي حضرها هذا العضو خلال الأشهر الاثني عشر حتى تاريخ البيانات" },
+      "minister": { "title": "مجاني: مشاريع القوانين منذ تولي المنصب", "label": "مشاريع القوانين الحكومية التي قدمها هذا الوزير إلى الريكسداغ منذ توليه المنصب حتى تاريخ البيانات" }
+    },
+    "asOf": "البيانات حتى",
+    "source": "المصدر: البيانات المفتوحة لمشروع CIA، المبنية على سجلات الريكسداغ.",
+    "reasons": {
+      "notInRiskSummary": "غير متاح: هذا العضو ليس في الملخص الذي يتضمن الحضور للعام الماضي.",
+      "noAbsenceRate": "غير متاح: لا يتضمن الملخص رقم حضور لهذا العضو.",
+      "billsUnverified": "غير متاح بعد: لم يُتحقق من عدد مشاريع القوانين في البيانات مقابل سجلات الريكسداغ."
+    },
+    "roles": { "memberTitle": "اللجان والمهام", "ministerTitle": "المناصب", "noDates": "التواريخ غير موجودة في البيانات، لذا تعرض كل مهمة مجموع أيامها، السابقة والحالية معًا.", "daysInTotal": "يومًا إجمالًا", "since": "منذ" },
+    "roleNames": {
+      "ledamot": "عضو", "suppleant": "عضو مناوب", "extraSuppleant": "عضو مناوب إضافي", "deputerad": "مندوب", "ordforande": "رئيس",
+      "viceOrdforande": "نائب الرئيس", "forsteViceOrdforande": "النائب الأول للرئيس", "andreViceOrdforande": "النائب الثاني للرئيس", "tredjeViceOrdforande": "النائب الثالث للرئيس",
+      "ersattare": "بديل", "personligSuppleant": "عضو مناوب شخصي", "personligErsattare": "بديل شخصي", "revisor": "مدقق حسابات", "revisorssuppleant": "مدقق حسابات مناوب",
+      "kvittningsperson": "مسؤول الاقتران", "gruppledare": "رئيس الكتلة", "forsteViceGruppledare": "النائب الأول لرئيس الكتلة", "andreViceGruppledare": "النائب الثاني لرئيس الكتلة",
+      "partiledare": "زعيم الحزب", "partisekreterare": "أمين عام الحزب", "tillforordnadPartisekreterare": "أمين عام الحزب بالنيابة", "sprakror": "متحدث باسم الحزب"
+    },
+    "titles": {
+      "statsminister": "رئيس الوزراء", "statsrad": "وزير", "arbetsmarknadsminister": "وزير العمل",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "وزير العمل ووزير المناخ والبيئة بالنيابة",
+      "bistandsOchUtrikeshandelsminister": "وزير التعاون الإنمائي الدولي والتجارة الخارجية", "civilminister": "وزير الإدارة العامة",
+      "energiOchNaringsminister": "وزير الطاقة والأعمال والصناعة", "euMinister": "وزير شؤون الاتحاد الأوروبي", "finansmarknadsminister": "وزير الأسواق المالية",
+      "finansminister": "وزير المالية", "forsvarsminister": "وزير الدفاع", "gymnasieHogskoleOchForskningsminister": "وزير التعليم الثانوي والتعليم العالي والبحث العلمي",
+      "infrastrukturOchBostadsminister": "وزير البنية التحتية والإسكان", "jamstalldhetsminister": "وزير المساواة بين الجنسين", "justitieminister": "وزير العدل",
+      "klimatOchMiljominister": "وزير المناخ والبيئة", "kulturminister": "وزير الثقافة", "landsbygdsminister": "وزير الشؤون الريفية",
+      "migrationsminister": "وزير الهجرة", "ministerForCiviltForsvar": "وزير الدفاع المدني", "sjukvardsminister": "وزير الرعاية الصحية",
+      "socialminister": "وزير الشؤون الاجتماعية", "socialtjanstminister": "وزير الخدمات الاجتماعية", "utbildningsOchIntegrationsminister": "وزير التعليم والاندماج",
+      "utrikesminister": "وزير الخارجية", "aldreOchSocialforsakringsminister": "وزير شؤون كبار السن والتأمين الاجتماعي"
+    },
+    "ministries": {
+      "statsradsberedningen": "مكتب رئيس الوزراء", "arbetsmarknadsdepartementet": "وزارة العمل", "finansdepartementet": "وزارة المالية",
+      "forsvarsdepartementet": "وزارة الدفاع", "infrastrukturdepartementet": "وزارة البنية التحتية", "justitiedepartementet": "وزارة العدل",
+      "klimatOchNaringslivsdepartementet": "وزارة المناخ والأعمال", "kulturdepartementet": "وزارة الثقافة",
+      "landsbygdsOchInfrastrukturdepartementet": "وزارة الشؤون الريفية والبنية التحتية", "miljodepartementet": "وزارة البيئة",
+      "naringsdepartementet": "وزارة الأعمال", "socialdepartementet": "وزارة الصحة والشؤون الاجتماعية", "utbildningsdepartementet": "وزارة التعليم والبحث العلمي",
+      "utrikesdepartementet": "وزارة الخارجية"
+    },
+    "locked": {
+      "title": "الأرقام وسجل التصويت للمشتركين",
+      "leadMember": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا العضو:",
+      "leadMinister": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا الوزير:",
+      "member": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف يقارن الحضور بالحزب والمجلس", "votes": "سجل التصويت، تصويتًا تلو الآخر", "against": "كل صوت ضد خط الحزب" },
+      "minister": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف تقارن الوزارة بالوزارات الأخرى", "bills": "كل مشروع قانون قدمه إلى الريكسداغ" },
+      "subscribe": "اشترك لرؤية الملف الكامل",
+      "signIn": "مشترك بالفعل؟ سجّل الدخول"
+    },
+    "related": "في لوحات بيانات أخرى",
+    "gate": {
+      "ended": "انتهى اشتراكك. جدّده لرؤية الملف الكامل مرة أخرى.",
+      "unavailable": "لا يمكننا التحقق من اشتراكك الآن، لذا يُعرض الجزء المجاني فقط من هذا الملف. حاول مرة أخرى لاحقًا."
+    },
+    "view": {
+      "cite": "طريقة الاقتباس: Riksdagsmonitor، ملف {{name}}، البيانات حتى {{date}}، {{url}}",
+      "citeNoDate": "طريقة الاقتباس: Riksdagsmonitor، ملف {{name}}، {{url}}",
+      "activity": "آخر نشاط",
+      "show": "عرض",
+      "tabs": { "votes": "التصويتات" },
+      "votes": {
+        "note": "كل تصويت في الدورة البرلمانية، الأحدث أولًا.",
+        "loading": "جارٍ تحميل سجل التصويت…",
+        "failed": "تعذّر تحميل سجل التصويت.",
+        "retry": "حاول مرة أخرى",
+        "empty": "لا توجد تصويتات مسجلة لهذا العضو في الدورة البرلمانية.",
+        "missing": "لا يوجد سجل تصويت لهذا العضو بعد. سيُضاف بعد التحديث الليلي القادم.",
+        "yes": "صوّت بنعم", "no": "صوّت بلا", "abstain": "امتنع", "absent": "غائب"
+      }
+    }
   }
 }

@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Votaciones y patrones muy alejados de lo habitual, y por qué destacan.",
       "risk": "Señales como ausencias largas o votos disidentes frecuentes, explicadas una a una."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Ruta de navegación",
+    "member": { "role": "Miembro del Riksdag" },
+    "facts": { "party": "Partido", "daysInRiksdag": "Días en el Riksdag", "ministerSince": "Ministro desde", "daysInOffice": "Días en el cargo" },
+    "parties": { "independent": "Independiente" },
+    "free": {
+      "member": { "title": "Gratis: asistencia en el último año", "label": "Proporción de las votaciones de la cámara en las que este miembro estuvo presente en los 12 meses hasta la fecha de los datos" },
+      "minister": { "title": "Gratis: proyectos de ley desde que asumió el cargo", "label": "Proyectos de ley del Gobierno que este ministro ha presentado al Riksdag desde que asumió el cargo, hasta la fecha de los datos" }
+    },
+    "asOf": "Datos a",
+    "source": "Fuente: datos abiertos del CIA, elaborados a partir de los registros del Riksdag.",
+    "reasons": {
+      "notInRiskSummary": "No disponible: este miembro no figura en el resumen que contiene la asistencia del último año.",
+      "noAbsenceRate": "No disponible: el resumen no tiene cifra de asistencia para este miembro.",
+      "billsUnverified": "Aún no disponible: el número de proyectos de ley en los datos no se ha comprobado con los registros del Riksdag."
+    },
+    "roles": { "memberTitle": "Comisiones y cargos", "ministerTitle": "Cargos ocupados", "noDates": "Las fechas no están en los datos, así que cada cargo muestra su total de días, pasados y actuales juntos.", "daysInTotal": "días en total", "since": "Desde" },
+    "roleNames": {
+      "ledamot": "Miembro", "suppleant": "Suplente", "extraSuppleant": "Suplente adicional", "deputerad": "Delegado", "ordforande": "Presidencia",
+      "viceOrdforande": "Vicepresidencia", "forsteViceOrdforande": "Vicepresidencia primera", "andreViceOrdforande": "Vicepresidencia segunda", "tredjeViceOrdforande": "Vicepresidencia tercera",
+      "ersattare": "Sustituto", "personligSuppleant": "Suplente personal", "personligErsattare": "Sustituto personal", "revisor": "Auditor", "revisorssuppleant": "Auditor suplente",
+      "kvittningsperson": "Contacto de emparejamiento", "gruppledare": "Portavoz del grupo", "forsteViceGruppledare": "Portavoz adjunto primero del grupo", "andreViceGruppledare": "Portavoz adjunto segundo del grupo",
+      "partiledare": "Líder del partido", "partisekreterare": "Secretario del partido", "tillforordnadPartisekreterare": "Secretario del partido en funciones", "sprakror": "Portavoz"
+    },
+    "titles": {
+      "statsminister": "Primer ministro", "statsrad": "Ministro", "arbetsmarknadsminister": "Ministro de Empleo",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Ministro de Empleo y ministro en funciones de Clima y Medio Ambiente",
+      "bistandsOchUtrikeshandelsminister": "Ministro de Cooperación Internacional para el Desarrollo y Comercio Exterior", "civilminister": "Ministro de Administración Pública",
+      "energiOchNaringsminister": "Ministro de Energía, Empresa e Industria", "euMinister": "Ministro de Asuntos de la UE", "finansmarknadsminister": "Ministro de Mercados Financieros",
+      "finansminister": "Ministro de Hacienda", "forsvarsminister": "Ministro de Defensa", "gymnasieHogskoleOchForskningsminister": "Ministro de Bachillerato, Educación Superior e Investigación",
+      "infrastrukturOchBostadsminister": "Ministro de Infraestructuras y Vivienda", "jamstalldhetsminister": "Ministro de Igualdad", "justitieminister": "Ministro de Justicia",
+      "klimatOchMiljominister": "Ministro de Clima y Medio Ambiente", "kulturminister": "Ministro de Cultura", "landsbygdsminister": "Ministro de Asuntos Rurales",
+      "migrationsminister": "Ministro de Migración", "ministerForCiviltForsvar": "Ministro de Defensa Civil", "sjukvardsminister": "Ministro de Sanidad",
+      "socialminister": "Ministro de Asuntos Sociales", "socialtjanstminister": "Ministro de Servicios Sociales", "utbildningsOchIntegrationsminister": "Ministro de Educación e Integración",
+      "utrikesminister": "Ministro de Asuntos Exteriores", "aldreOchSocialforsakringsminister": "Ministro de Personas Mayores y Seguridad Social"
+    },
+    "ministries": {
+      "statsradsberedningen": "Oficina del Primer Ministro", "arbetsmarknadsdepartementet": "Ministerio de Empleo", "finansdepartementet": "Ministerio de Hacienda",
+      "forsvarsdepartementet": "Ministerio de Defensa", "infrastrukturdepartementet": "Ministerio de Infraestructuras", "justitiedepartementet": "Ministerio de Justicia",
+      "klimatOchNaringslivsdepartementet": "Ministerio de Clima y Empresa", "kulturdepartementet": "Ministerio de Cultura",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerio de Asuntos Rurales e Infraestructuras", "miljodepartementet": "Ministerio de Medio Ambiente",
+      "naringsdepartementet": "Ministerio de Empresa", "socialdepartementet": "Ministerio de Sanidad y Asuntos Sociales", "utbildningsdepartementet": "Ministerio de Educación e Investigación",
+      "utrikesdepartementet": "Ministerio de Asuntos Exteriores"
+    },
+    "locked": {
+      "title": "Las cifras y el historial de votaciones son para suscriptores",
+      "leadMember": "Todo lo anterior es gratis. Los suscriptores también ven, para este miembro:",
+      "leadMinister": "Todo lo anterior es gratis. Los suscriptores también ven, para este ministro:",
+      "member": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara su asistencia con la del partido y la cámara", "votes": "Su historial de votaciones, votación a votación", "against": "Cada voto en contra de la línea del partido" },
+      "minister": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara el ministerio con los demás", "bills": "Cada proyecto de ley que ha presentado al Riksdag" },
+      "subscribe": "Suscríbete para ver el perfil completo",
+      "signIn": "¿Ya eres suscriptor? Inicia sesión"
+    },
+    "related": "En otros paneles",
+    "gate": {
+      "ended": "Tu suscripción ha terminado. Renuévala para volver a ver el perfil completo.",
+      "unavailable": "Ahora no podemos comprobar tu suscripción, así que solo se muestra la parte gratuita de este perfil. Inténtalo de nuevo más tarde."
+    },
+    "view": {
+      "cite": "Cómo citar: Riksdagsmonitor, perfil de {{name}}, datos a {{date}}, {{url}}",
+      "citeNoDate": "Cómo citar: Riksdagsmonitor, perfil de {{name}}, {{url}}",
+      "activity": "Actividad reciente",
+      "show": "Mostrar",
+      "tabs": { "votes": "Votaciones" },
+      "votes": {
+        "note": "Cada votación de la legislatura, la más reciente primero.",
+        "loading": "Cargando el historial de votaciones…",
+        "failed": "No se pudo cargar el historial de votaciones.",
+        "retry": "Reintentar",
+        "empty": "No hay votaciones registradas para este miembro en la legislatura.",
+        "missing": "Todavía no hay historial de votaciones para este miembro. Se añade tras la próxima actualización nocturna.",
+        "yes": "votó sí", "no": "votó no", "abstain": "se abstuvo", "absent": "ausente"
+      }
+    }
   }
 }

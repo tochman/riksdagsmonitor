@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Äänestykset ja mallit, jotka poikkeavat selvästi tavallisesta, ja miksi ne erottuvat.",
       "risk": "Merkit kuten pitkät poissaolot tai toistuvat poikkeavat äänet, selitettynä yksi kerrallaan."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Murupolku",
+    "member": { "role": "Valtiopäivien jäsen" },
+    "facts": { "party": "Puolue", "daysInRiksdag": "Päiviä valtiopäivillä", "ministerSince": "Ministerinä alkaen", "daysInOffice": "Päiviä tehtävässä" },
+    "parties": { "independent": "Sitoutumaton" },
+    "free": {
+      "member": { "title": "Ilmainen: läsnäolo viimeisen vuoden aikana", "label": "Osuus kamarin äänestyksistä, joissa jäsen oli läsnä tietojen päivämäärää edeltäneiden 12 kuukauden aikana" },
+      "minister": { "title": "Ilmainen: esitykset tehtävään astumisen jälkeen", "label": "Hallituksen esitykset, jotka ministeri on antanut valtiopäiville tehtävään astumisensa jälkeen tietojen päivämäärään asti" }
+    },
+    "asOf": "Tiedot",
+    "source": "Lähde: CIA:n avoin data, joka perustuu valtiopäivien tietoihin.",
+    "reasons": {
+      "notInRiskSummary": "Ei saatavilla: jäsen ei ole yhteenvedossa, jossa on viimeisen vuoden läsnäolo.",
+      "noAbsenceRate": "Ei saatavilla: yhteenvedossa ei ole läsnäolotietoa tälle jäsenelle.",
+      "billsUnverified": "Ei vielä saatavilla: datan esitysten määrää ei ole tarkistettu valtiopäivien tiedoista."
+    },
+    "roles": { "memberTitle": "Valiokunnat ja tehtävät", "ministerTitle": "Hoidetut tehtävät", "noDates": "Päivämääriä ei ole datassa, joten jokaisesta tehtävästä näytetään päivien kokonaismäärä, aiemmat ja nykyiset yhdessä.", "daysInTotal": "päivää yhteensä", "since": "Alkaen" },
+    "roleNames": {
+      "ledamot": "Jäsen", "suppleant": "Varajäsen", "extraSuppleant": "Ylimääräinen varajäsen", "deputerad": "Edustaja", "ordforande": "Puheenjohtaja",
+      "viceOrdforande": "Varapuheenjohtaja", "forsteViceOrdforande": "Ensimmäinen varapuheenjohtaja", "andreViceOrdforande": "Toinen varapuheenjohtaja", "tredjeViceOrdforande": "Kolmas varapuheenjohtaja",
+      "ersattare": "Varahenkilö", "personligSuppleant": "Henkilökohtainen varajäsen", "personligErsattare": "Henkilökohtainen varahenkilö", "revisor": "Tilintarkastaja", "revisorssuppleant": "Varatilintarkastaja",
+      "kvittningsperson": "Pariutusyhteyshenkilö", "gruppledare": "Ryhmän puheenjohtaja", "forsteViceGruppledare": "Ryhmän ensimmäinen varapuheenjohtaja", "andreViceGruppledare": "Ryhmän toinen varapuheenjohtaja",
+      "partiledare": "Puoluejohtaja", "partisekreterare": "Puoluesihteeri", "tillforordnadPartisekreterare": "Vt. puoluesihteeri", "sprakror": "Puhemies"
+    },
+    "titles": {
+      "statsminister": "Pääministeri", "statsrad": "Ministeri", "arbetsmarknadsminister": "Työministeri",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Työministeri ja sijaistava ilmasto- ja ympäristöministeri",
+      "bistandsOchUtrikeshandelsminister": "Kehitysyhteistyö- ja ulkomaankauppaministeri", "civilminister": "Hallintoministeri",
+      "energiOchNaringsminister": "Energia- ja elinkeinoministeri", "euMinister": "EU-ministeri", "finansmarknadsminister": "Rahoitusmarkkinaministeri",
+      "finansminister": "Valtiovarainministeri", "forsvarsminister": "Puolustusministeri", "gymnasieHogskoleOchForskningsminister": "Lukio-, korkeakoulu- ja tiedeministeri",
+      "infrastrukturOchBostadsminister": "Infrastruktuuri- ja asuntoministeri", "jamstalldhetsminister": "Tasa-arvoministeri", "justitieminister": "Oikeusministeri",
+      "klimatOchMiljominister": "Ilmasto- ja ympäristöministeri", "kulturminister": "Kulttuuriministeri", "landsbygdsminister": "Maaseutuministeri",
+      "migrationsminister": "Maahanmuuttoministeri", "ministerForCiviltForsvar": "Siviilipuolustusministeri", "sjukvardsminister": "Terveydenhuoltoministeri",
+      "socialminister": "Sosiaaliministeri", "socialtjanstminister": "Sosiaalipalveluministeri", "utbildningsOchIntegrationsminister": "Opetus- ja kotouttamisministeri",
+      "utrikesminister": "Ulkoministeri", "aldreOchSocialforsakringsminister": "Vanhus- ja sosiaalivakuutusministeri"
+    },
+    "ministries": {
+      "statsradsberedningen": "Pääministerin kanslia", "arbetsmarknadsdepartementet": "Työministeriö", "finansdepartementet": "Valtiovarainministeriö",
+      "forsvarsdepartementet": "Puolustusministeriö", "infrastrukturdepartementet": "Infrastruktuuriministeriö", "justitiedepartementet": "Oikeusministeriö",
+      "klimatOchNaringslivsdepartementet": "Ilmasto- ja elinkeinoministeriö", "kulturdepartementet": "Kulttuuriministeriö",
+      "landsbygdsOchInfrastrukturdepartementet": "Maaseutu- ja infrastruktuuriministeriö", "miljodepartementet": "Ympäristöministeriö",
+      "naringsdepartementet": "Elinkeinoministeriö", "socialdepartementet": "Sosiaali- ja terveysministeriö", "utbildningsdepartementet": "Opetus- ja tutkimusministeriö",
+      "utrikesdepartementet": "Ulkoministeriö"
+    },
+    "locked": {
+      "title": "Luvut ja äänestyshistoria ovat tilaajille",
+      "leadMember": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä jäsenestä myös:",
+      "leadMinister": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä ministeristä myös:",
+      "member": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten läsnäolo vertautuu puolueeseen ja kamariin", "votes": "Äänestyshistoria äänestys kerrallaan", "against": "Jokainen ääni puoluelinjaa vastaan" },
+      "minister": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten ministeriö vertautuu muihin", "bills": "Jokainen ministerin valtiopäiville antama esitys" },
+      "subscribe": "Tilaa nähdäksesi koko profiilin",
+      "signIn": "Oletko jo tilaaja? Kirjaudu sisään"
+    },
+    "related": "Muissa koontinäkymissä",
+    "gate": {
+      "ended": "Tilauksesi on päättynyt. Uusi se nähdäksesi koko profiilin taas.",
+      "unavailable": "Emme voi tarkistaa tilaustasi juuri nyt, joten vain profiilin ilmainen osa näytetään. Yritä myöhemmin uudelleen."
+    },
+    "view": {
+      "cite": "Näin lainaat: Riksdagsmonitor, profiili: {{name}}, tiedot {{date}}, {{url}}",
+      "citeNoDate": "Näin lainaat: Riksdagsmonitor, profiili: {{name}}, {{url}}",
+      "activity": "Viimeisin toiminta",
+      "show": "Näytä",
+      "tabs": { "votes": "Äänestykset" },
+      "votes": {
+        "note": "Jokainen äänestys vaalikaudella, uusin ensin.",
+        "loading": "Haetaan äänestyshistoriaa…",
+        "failed": "Äänestyshistoriaa ei voitu hakea.",
+        "retry": "Yritä uudelleen",
+        "empty": "Tälle jäsenelle ei ole kirjattu äänestyksiä tällä vaalikaudella.",
+        "missing": "Tälle jäsenelle ei ole vielä äänestyshistoriaa. Se lisätään seuraavan yöllisen päivityksen jälkeen.",
+        "yes": "äänesti jaa", "no": "äänesti ei", "abstain": "äänesti tyhjää", "absent": "poissa"
+      }
+    }
   }
 }

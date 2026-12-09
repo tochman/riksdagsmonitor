@@ -1,0 +1,372 @@
+/*
+ * Profile pages (US-0106 U2, US1.5): the shared Profile board, for a
+ * member's and a minister's page. Tokens only, logical properties so right
+ * to left mirrors the layout, square corners, and the framework's own parts
+ * (In short, key figures, value bars) reused inside the subscriber view.
+ */
+
+.rm-profile {
+  display: grid;
+  gap: var(--rm-space-5);
+  min-inline-size: 0;
+}
+
+.rm-profile-crumbs {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-label);
+}
+
+.rm-profile-crumbs a {
+  color: var(--rm-color-link);
+}
+
+/* Head: initials on the party colour, then the name, role and facts. */
+.rm-profile-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--rm-space-5) var(--rm-space-6);
+}
+
+.rm-profile-initials {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 7rem;
+  block-size: 8.5rem;
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-2xl);
+  font-weight: 600;
+}
+
+.rm-profile-initials--s { background: var(--rm-party-s); color: var(--rm-party-s-ink); }
+.rm-profile-initials--m { background: var(--rm-party-m); color: var(--rm-party-m-ink); }
+.rm-profile-initials--sd { background: var(--rm-party-sd); color: var(--rm-party-sd-ink); }
+.rm-profile-initials--c { background: var(--rm-party-c); color: var(--rm-party-c-ink); }
+.rm-profile-initials--v { background: var(--rm-party-v); color: var(--rm-party-v-ink); }
+.rm-profile-initials--kd { background: var(--rm-party-kd); color: var(--rm-party-kd-ink); }
+.rm-profile-initials--l { background: var(--rm-party-l); color: var(--rm-party-l-ink); }
+.rm-profile-initials--mp { background: var(--rm-party-mp); color: var(--rm-party-mp-ink); }
+
+/* A member who sits for no party has no party colour. */
+.rm-profile-initials--independent {
+  background: var(--rm-color-band);
+  color: var(--rm-color-ink);
+  border: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-profile-id {
+  flex: 1 1 26rem;
+  min-inline-size: 0;
+}
+
+.rm-profile-id h1 {
+  margin: 0;
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-3xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  overflow-wrap: anywhere;
+}
+
+.rm-profile-role {
+  margin: var(--rm-space-2) 0 0;
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-profile-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-1) var(--rm-space-6);
+  margin: var(--rm-space-3) 0 0;
+  font-size: var(--rm-font-size-sm);
+}
+
+.rm-profile-facts div {
+  display: flex;
+  gap: var(--rm-space-1);
+}
+
+.rm-profile-facts dt {
+  color: var(--rm-color-label);
+}
+
+.rm-profile-facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The one free figure. */
+.rm-profile-free {
+  max-inline-size: 51rem;
+  padding-block-start: var(--rm-space-3);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-ink);
+}
+
+.rm-profile-free h2 {
+  margin: 0;
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-sm);
+  font-weight: 600;
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-free-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--rm-space-1) var(--rm-space-4);
+  margin-block-start: var(--rm-space-1);
+}
+
+.rm-profile-free-value {
+  font-family: var(--rm-font-heading);
+  font-size: var(--rm-font-size-2xl);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.rm-profile-free-label {
+  max-inline-size: 46ch;
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-free-reason,
+.rm-profile-date,
+.rm-profile-chart-date,
+.rm-profile-roles-note,
+.rm-profile-bars-note,
+.rm-profile-activity-note {
+  margin: var(--rm-space-2) 0 0;
+  font-size: var(--rm-font-size-xs);
+  color: var(--rm-color-label);
+}
+
+/* The subscriber view: In short and the key figures, as on the dashboards. */
+.rm-profile-view {
+  display: grid;
+  gap: var(--rm-space-6);
+  min-inline-size: 0;
+}
+
+.rm-profile-view:empty {
+  display: none;
+}
+
+.rm-profile-view .rm-dashboard-in-short {
+  max-inline-size: 51rem;
+}
+
+.rm-profile-view .rm-dashboard-in-short h2 {
+  margin: 0 0 var(--rm-space-1);
+  font-family: var(--rm-font-text);
+  font-size: var(--rm-font-size-sm);
+  font-weight: 600;
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-view .rm-dashboard-key-figures h2,
+.rm-profile h2 {
+  font-family: var(--rm-font-heading);
+  font-weight: 600;
+  line-height: var(--rm-line-height-heading);
+}
+
+.rm-profile-view .rm-dashboard-key-figures h2 {
+  margin: 0 0 var(--rm-space-3);
+  font-size: var(--rm-font-size-xl);
+}
+
+/* The comparison bars beside the roles, then the roles. */
+.rm-profile-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-7) var(--rm-space-8);
+  margin-block-start: var(--rm-space-5);
+}
+
+.rm-profile-bars {
+  flex: 999 1 32rem;
+  min-inline-size: 0;
+}
+
+.rm-profile-bars h2 {
+  margin: 0;
+  font-size: var(--rm-font-size-xl);
+}
+
+.rm-profile-bars .rm-value-bars-area {
+  margin-block-start: var(--rm-space-3);
+  padding-block-start: var(--rm-space-1);
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-ink);
+}
+
+.rm-profile-roles {
+  flex: 1 1 18rem;
+  min-inline-size: 0;
+  max-inline-size: 45rem;
+}
+
+.rm-profile-roles h2,
+.rm-profile-related h2 {
+  margin: 0;
+  font-size: var(--rm-font-size-lg);
+}
+
+.rm-profile-role-list,
+.rm-profile-activity-list {
+  margin: var(--rm-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: var(--rm-rule-width) solid var(--rm-color-ink);
+}
+
+.rm-profile-role-list li {
+  padding-block: var(--rm-space-2);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-profile-role-what {
+  display: block;
+  font-weight: 600;
+}
+
+.rm-profile-role-when {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+/* The locked panel: what subscribers also see, Subscribe and Sign in. */
+.rm-profile-locked {
+  max-inline-size: 51rem;
+  margin-block-start: var(--rm-space-6);
+  padding: var(--rm-space-5);
+  background: var(--rm-color-info-ground);
+  border-block-start: 4px solid var(--rm-color-accent);
+}
+
+.rm-profile-locked h2 {
+  margin: 0;
+  font-size: var(--rm-font-size-xl);
+}
+
+.rm-profile-locked p {
+  margin: var(--rm-space-2) 0 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-locked-list {
+  display: grid;
+  gap: var(--rm-space-1);
+  margin: var(--rm-space-3) 0 0;
+  padding-inline-start: var(--rm-space-5);
+}
+
+.rm-profile-locked-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-3) var(--rm-space-5);
+  margin-block-start: var(--rm-space-5);
+}
+
+/* Latest activity: the tabs and the list. */
+.rm-profile-activity {
+  margin-block-start: var(--rm-space-6);
+}
+
+.rm-profile-activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--rm-space-2) var(--rm-space-5);
+}
+
+.rm-profile-activity-head h2 {
+  margin: 0;
+  font-size: var(--rm-font-size-xl);
+}
+
+.rm-profile-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border: var(--rm-rule-width) solid var(--rm-color-ink);
+}
+
+.rm-profile-tab {
+  min-block-size: var(--rm-touch);
+  padding: var(--rm-space-2) var(--rm-space-4);
+  border: 0;
+  border-inline-end: var(--rm-rule-width) solid var(--rm-color-ink);
+  background: var(--rm-color-ground);
+  color: var(--rm-color-ink);
+  font: inherit;
+  font-size: var(--rm-font-size-sm);
+  cursor: pointer;
+}
+
+.rm-profile-tab:last-child {
+  border-inline-end: 0;
+}
+
+.rm-profile-tab[aria-pressed="true"] {
+  background: var(--rm-color-ink);
+  color: var(--rm-color-ground);
+}
+
+.rm-profile-activity-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--rm-space-1) var(--rm-space-5);
+  padding-block: var(--rm-space-3);
+  border-block-end: var(--rm-rule-width) solid var(--rm-color-rule);
+}
+
+.rm-profile-activity-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.rm-profile-activity-meta {
+  font-size: var(--rm-font-size-sm);
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-activity-status,
+.rm-profile-activity-empty {
+  margin: var(--rm-space-3) 0 0;
+  color: var(--rm-color-secondary);
+}
+
+.rm-profile-activity-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rm-space-2) var(--rm-space-4);
+  margin-block-start: var(--rm-space-3);
+  padding: var(--rm-space-3) var(--rm-space-4);
+  background: var(--rm-color-error-ground);
+  border-inline-start: 4px solid var(--rm-color-error);
+}
+
+.rm-profile-activity-failed p {
+  margin: 0;
+}
+
+.rm-profile-votes-notice {
+  margin-block-start: var(--rm-space-3);
+}
+
+/* On other dashboards. */
+.rm-profile-related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rm-space-2) var(--rm-space-6);
+  margin: var(--rm-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}

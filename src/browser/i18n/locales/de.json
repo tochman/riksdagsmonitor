@@ -1782,5 +1782,80 @@
       "anomalyDetection": "Abstimmungen und Muster, die weit vom Üblichen abweichen, und warum sie auffallen.",
       "risk": "Anzeichen wie lange Abwesenheit oder häufige abweichende Stimmen, einzeln erklärt."
     }
+  },
+  "profiles": {
+    "crumbLabel": "Brotkrumen",
+    "member": { "role": "Mitglied des Reichstags" },
+    "facts": { "party": "Partei", "daysInRiksdag": "Tage im Reichstag", "ministerSince": "Minister seit", "daysInOffice": "Tage im Amt" },
+    "parties": { "independent": "Fraktionslos" },
+    "free": {
+      "member": { "title": "Kostenlos: Anwesenheit im letzten Jahr", "label": "Anteil der Abstimmungen der Kammer, bei denen dieses Mitglied in den 12 Monaten bis zum Datenstand anwesend war" },
+      "minister": { "title": "Kostenlos: Gesetzesvorlagen seit Amtsantritt", "label": "Regierungsvorlagen, die dieses Regierungsmitglied seit Amtsantritt bis zum Datenstand dem Reichstag vorgelegt hat" }
+    },
+    "asOf": "Datenstand",
+    "source": "Quelle: offene Daten des CIA-Projekts, erstellt aus den Unterlagen des Reichstags.",
+    "reasons": {
+      "notInRiskSummary": "Nicht verfügbar: Dieses Mitglied ist nicht in der Übersicht mit der Anwesenheit des letzten Jahres.",
+      "noAbsenceRate": "Nicht verfügbar: Die Übersicht enthält keinen Anwesenheitswert für dieses Mitglied.",
+      "billsUnverified": "Noch nicht verfügbar: Die Zahl der Vorlagen in den Daten ist noch nicht mit den Unterlagen des Reichstags abgeglichen."
+    },
+    "roles": { "memberTitle": "Ausschüsse und Ämter", "ministerTitle": "Ämter", "noDates": "Die Daten enthalten keine Daten, daher zeigt jedes Amt seine Tage insgesamt, frühere und heutige zusammen.", "daysInTotal": "Tage insgesamt", "since": "Seit" },
+    "roleNames": {
+      "ledamot": "Mitglied", "suppleant": "Stellvertretung", "extraSuppleant": "Zusätzliche Stellvertretung", "deputerad": "Deputierte(r)", "ordforande": "Vorsitz",
+      "viceOrdforande": "Stellvertretender Vorsitz", "forsteViceOrdforande": "Erster stellvertretender Vorsitz", "andreViceOrdforande": "Zweiter stellvertretender Vorsitz", "tredjeViceOrdforande": "Dritter stellvertretender Vorsitz",
+      "ersattare": "Ersatzmitglied", "personligSuppleant": "Persönliche Stellvertretung", "personligErsattare": "Persönliches Ersatzmitglied", "revisor": "Rechnungsprüfer(in)", "revisorssuppleant": "Stellvertretende Rechnungsprüfung",
+      "kvittningsperson": "Pairing-Kontakt", "gruppledare": "Fraktionsvorsitz", "forsteViceGruppledare": "Erster stellvertretender Fraktionsvorsitz", "andreViceGruppledare": "Zweiter stellvertretender Fraktionsvorsitz",
+      "partiledare": "Parteivorsitz", "partisekreterare": "Parteisekretär(in)", "tillforordnadPartisekreterare": "Kommissarische(r) Parteisekretär(in)", "sprakror": "Sprecher(in)"
+    },
+    "titles": {
+      "statsminister": "Ministerpräsident(in)", "statsrad": "Minister(in)", "arbetsmarknadsminister": "Arbeitsminister(in)",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Arbeitsminister(in) und vertretende(r) Klima- und Umweltminister(in)",
+      "bistandsOchUtrikeshandelsminister": "Minister(in) für Entwicklungszusammenarbeit und Außenhandel", "civilminister": "Minister(in) für öffentliche Verwaltung",
+      "energiOchNaringsminister": "Minister(in) für Energie, Wirtschaft und Industrie", "euMinister": "EU-Minister(in)", "finansmarknadsminister": "Minister(in) für Finanzmärkte",
+      "finansminister": "Finanzminister(in)", "forsvarsminister": "Verteidigungsminister(in)", "gymnasieHogskoleOchForskningsminister": "Minister(in) für Gymnasien, Hochschulen und Forschung",
+      "infrastrukturOchBostadsminister": "Minister(in) für Infrastruktur und Wohnen", "jamstalldhetsminister": "Gleichstellungsminister(in)", "justitieminister": "Justizminister(in)",
+      "klimatOchMiljominister": "Klima- und Umweltminister(in)", "kulturminister": "Kulturminister(in)", "landsbygdsminister": "Minister(in) für den ländlichen Raum",
+      "migrationsminister": "Migrationsminister(in)", "ministerForCiviltForsvar": "Minister(in) für Zivilschutz", "sjukvardsminister": "Gesundheitsminister(in)",
+      "socialminister": "Sozialminister(in)", "socialtjanstminister": "Minister(in) für soziale Dienste", "utbildningsOchIntegrationsminister": "Minister(in) für Bildung und Integration",
+      "utrikesminister": "Außenminister(in)", "aldreOchSocialforsakringsminister": "Minister(in) für Seniorinnen, Senioren und Sozialversicherung"
+    },
+    "ministries": {
+      "statsradsberedningen": "Amt des Ministerpräsidenten", "arbetsmarknadsdepartementet": "Arbeitsministerium", "finansdepartementet": "Finanzministerium",
+      "forsvarsdepartementet": "Verteidigungsministerium", "infrastrukturdepartementet": "Infrastrukturministerium", "justitiedepartementet": "Justizministerium",
+      "klimatOchNaringslivsdepartementet": "Ministerium für Klima und Wirtschaft", "kulturdepartementet": "Kulturministerium",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerium für ländlichen Raum und Infrastruktur", "miljodepartementet": "Umweltministerium",
+      "naringsdepartementet": "Wirtschaftsministerium", "socialdepartementet": "Ministerium für Gesundheit und Soziales", "utbildningsdepartementet": "Ministerium für Bildung und Forschung",
+      "utrikesdepartementet": "Außenministerium"
+    },
+    "locked": {
+      "title": "Zahlen und Abstimmungsverhalten sind für Abonnenten",
+      "leadMember": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Mitglied außerdem:",
+      "leadMinister": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Regierungsmitglied außerdem:",
+      "member": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie die Anwesenheit im Vergleich zu Partei und Kammer abschneidet", "votes": "Das Abstimmungsverhalten, Abstimmung für Abstimmung", "against": "Jede Stimme gegen die Parteilinie" },
+      "minister": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie das Ministerium im Vergleich zu den anderen abschneidet", "bills": "Jede Vorlage, die dem Reichstag vorgelegt wurde" },
+      "subscribe": "Abonnieren, um das ganze Profil zu sehen",
+      "signIn": "Schon Abonnent? Anmelden"
+    },
+    "related": "In anderen Datenübersichten",
+    "gate": {
+      "ended": "Ihr Abonnement ist abgelaufen. Verlängern Sie es, um das ganze Profil wieder zu sehen.",
+      "unavailable": "Wir können Ihr Abonnement gerade nicht prüfen, daher wird nur der kostenlose Teil dieses Profils gezeigt. Bitte versuchen Sie es später erneut."
+    },
+    "view": {
+      "cite": "So zitieren Sie: Riksdagsmonitor, Profil von {{name}}, Datenstand {{date}}, {{url}}",
+      "citeNoDate": "So zitieren Sie: Riksdagsmonitor, Profil von {{name}}, {{url}}",
+      "activity": "Letzte Aktivität",
+      "show": "Anzeigen",
+      "tabs": { "votes": "Abstimmungen" },
+      "votes": {
+        "note": "Jede Abstimmung dieser Wahlperiode, die neueste zuerst.",
+        "loading": "Das Abstimmungsverhalten wird geladen…",
+        "failed": "Das Abstimmungsverhalten konnte nicht geladen werden.",
+        "retry": "Erneut versuchen",
+        "empty": "Für dieses Mitglied sind in dieser Wahlperiode keine Abstimmungen erfasst.",
+        "missing": "Für dieses Mitglied gibt es noch kein Abstimmungsverhalten. Es wird nach der nächsten nächtlichen Aktualisierung ergänzt.",
+        "yes": "stimmte mit Ja", "no": "stimmte mit Nein", "abstain": "enthielt sich", "absent": "abwesend"
+      }
+    }
   }
 }

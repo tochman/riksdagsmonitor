@@ -295,7 +295,9 @@ export default defineConfig({
           // hashed i18n-entry chunk. The billing pages (U6), Subscribe and
           // the account page, load `/src/browser/main.ts` instead, which
           // lazy-loads their modules; it is rewritten the same way. The
-          // members' area and the sign-in page (U8) do the same.
+          // members' area and the sign-in page (U8) do the same, and so do
+          // the profile pages (US-0106 U2), one per current member and
+          // minister under profiles/{members,ministers}/<person id>.html.
           label: 'public-pages',
           sources: [
             { path: 'learn', recurse: true },
@@ -306,6 +308,7 @@ export default defineConfig({
             { path: 'account', recurse: true },
             { path: 'members', recurse: true },
             { path: 'sign-in', recurse: true },
+            { path: 'profiles', recurse: true },
           ],
         },
       ],

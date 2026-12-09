@@ -85,15 +85,53 @@ function findElements(root: ParentNode): Elements | null {
   return { input, list, count, status, seat, table, body, caption };
 }
 
-function voteRow(vote: Record<string, unknown>): HTMLTableRowElement {
+/** One vote in a member's voting history file. */
+export interface VoteRecord {
+  readonly date: string;
+  readonly matter: string;
+  readonly point: string;
+  readonly subject: string;
+  /** `yes`, `no`, `abstain`, `absent`, or another value as written in the file. */
+  readonly vote: string;
+}
+
+/** A member's voting history file: the votes, newest first, and the day they took their seat (empty when they sat all term). */
+export interface VotingHistory {
+  readonly votes: readonly VoteRecord[];
+  readonly tookSeatOn: string;
+}
+
+/** Whether `choice` is one of the four vote choices with a text key. */
+export function isVoteChoice(choice: string): choice is 'yes' | 'no' | 'abstain' | 'absent' {
+  return VOTE_CHOICES.has(choice);
+}
+
+/**
+ * Read a voting history file (`voting-history/<id>.json`): `null` when it
+ * has no vote list. The profile page's Votes tab (US-0106 U2) reads the same
+ * file through the same parser.
+ */
+export function parseVotingHistory(body: unknown): VotingHistory | null {
+  if (!isRecord(body) || !Array.isArray(body.votes)) return null;
+  const votes = body.votes.filter(isRecord)
+    .map((vote) => ({ date: asText(vote.date), matter: asText(vote.matter), point: asText(vote.point), subject: asText(vote.subject), vote: asText(vote.vote) }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+  return { votes, tookSeatOn: asText(body.tookSeatOn) };
+}
+
+/** The matter and point of a vote, `FiU18:3`. */
+export function matterOf(vote: VoteRecord): string {
+  return [vote.matter, vote.point].filter(Boolean).join(':');
+}
+
+function voteRow(vote: VoteRecord): HTMLTableRowElement {
   const row = document.createElement('tr');
-  const choice = asText(vote.vote);
-  const matter = [asText(vote.matter), asText(vote.point)].filter(Boolean).join(':');
+  const choice = vote.vote;
   const cells: Array<readonly [string, string]> = [
-    ['date', asText(vote.date)],
-    ['matter', matter],
-    ['subject', asText(vote.subject)],
-    ['vote', VOTE_CHOICES.has(choice) ? t(`members.history.votes.${choice}`) : choice],
+    ['date', vote.date],
+    ['matter', matterOf(vote)],
+    ['subject', vote.subject],
+    ['vote', isVoteChoice(choice) ? t(`members.history.votes.${choice}`) : choice],
   ];
   // data-label repeats the column header, shown beside the value when the
   // ruled .rm-table stacks its rows on phones.
@@ -195,13 +233,13 @@ async function showHistory(els: Elements, fetchFn: BillingFetch, member: IndexMe
   els.seat.hidden = true;
   els.status.textContent = t('members.history.loading');
   const reply = await requestMembers(fetchFn, membersFileUrl(`voting-history/${member.id}.json`));
-  const history = reply.kind === 'ok' && isRecord(reply.body) ? reply.body : null;
-  if (!history || !Array.isArray(history.votes)) {
+  const history = reply.kind === 'ok' ? parseVotingHistory(reply.body) : null;
+  if (!history) {
     els.status.textContent = t(reply.kind === 'not_found' ? 'members.history.missing' : 'members.history.failed');
     return;
   }
-  const votes = history.votes.filter(isRecord).sort((a, b) => asText(b.date).localeCompare(asText(a.date)));
-  const seat = asText(history.tookSeatOn);
+  const { votes } = history;
+  const seat = history.tookSeatOn;
   if (seat) {
     els.seat.textContent = t('members.history.tookSeat', { date: formatDate(seat, language), interpolation: { escapeValue: false } });
     els.seat.hidden = false;

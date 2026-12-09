@@ -164,6 +164,17 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     containerId: 'sign-in',
     loader: () => import('./sign-in/sign-in.js').then(({ init }) => init()),
   },
+  // The profile pages (US-0106 U2): the dates in the free basics follow the
+  // interface language; ProfileView sits inside the gate, so it loads only
+  // for subscribers.
+  {
+    containerId: 'profile-basics',
+    loader: () => import('./profiles/page.js').then(({ initBasics }) => initBasics()),
+  },
+  {
+    containerId: 'profile-view',
+    loader: () => import('./profiles/page.js').then(({ init }) => init()),
+  },
 ];
 
 // ─── Dashboard start-up behind the gate (U5, ADR-002) ───────────────────────

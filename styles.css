@@ -34,6 +34,7 @@
 /* Components and article themes. */
 @import './styles/components/swot.css' layer(components);
 @import './styles/components/dashboard.css' layer(components);
+@import './styles/components/profile.css' layer(components);
 @import './styles/components/mindmap.css' layer(components);
 @import './styles/components/article-scannability.css' layer(components);
 @import './styles/themes/article-types.css' layer(components);
