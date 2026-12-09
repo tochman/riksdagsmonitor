@@ -198,6 +198,11 @@ export interface DashboardView<D = LoadedTables> {
   readonly periods: (data: D, context: ViewContext) => readonly PeriodOption[];
   /** The period shown first; defaults to the newest. */
   readonly defaultPeriod?: (options: readonly PeriodOption[]) => string | undefined;
+  /**
+   * Text key of the period control's visible name, for a view whose choices
+   * are not periods ("Measure" on Pre-election, US-0106 U14); "Period" when not set.
+   */
+  readonly periodLabel?: string;
   /** Everything the page shows for one period. */
   readonly build: (data: D, periodId: string, context: ViewContext) => ViewResult | EmptyResult;
 }

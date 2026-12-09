@@ -160,11 +160,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US13.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/public-pages/dashboard-pages-direction-a.test.ts` and record the baseline. Story: US13.1.
 
 ### Data access: the pre-election builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/pre-election-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/pre-election-module.test.ts` (7 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - The autumns file holds every year's votes, documents, attendance, usual values, changes and how unusual, sorted by year, with the election years marked.
   - The quarters file holds election years only, sorted by year and quarter.
@@ -174,12 +174,12 @@ There is no server or endpoint layer.
   - An election year with no October–December row (2026) is not invented in the autumns file.
 
   Story: US13.1 (AC13.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/pre-election.ts` with its summary builders in `src/browser/dashboard-views/summaries/pre-election.ts`. Shared builder files are not edited. Story: US13.1.
-- [ ] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board (the six autumns' votes, documents, attendance and labels; usual 93; −67 %). Any difference is written down for the maintainer (FR2.3). Story: US13.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/pre-election.ts` with its summary builders in `src/browser/dashboard-views/summaries/pre-election.ts`. Shared builder files are not edited. Story: US13.1.
+- [x] **Step 4: Refactor.** Tidy the builder module with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the real figures with the board (the six autumns' votes, documents, attendance and labels; usual 93; −67 %). Any difference is written down for the maintainer (FR2.3). Story: US13.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Write `tests/dashboard-views/pre-election.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Write `tests/dashboard-views/pre-election.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The picker choices are Votes and Documents, Votes by default, and the picker is named "Measure" (open point 1).
   - The chart has one column per election autumn, oldest first, labelled by year.
   - The comparison series is a usual autumn, with its value in words.
@@ -194,19 +194,19 @@ There is no server or endpoint layer.
   - The data date comes from the dates file.
 
   Story: US13.1 (AC13.1.1).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/pre-election-more-charts.test.ts` (4 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/pre-election-more-charts.test.ts` (4 tests) and record the failing output:
   - One series per election year, quarters in order, with a missing quarter as a gap.
   - The table lists votes and documents per quarter.
   - The title is the board's question.
   - Empty data gives the empty result.
 
   Story: US13.1 (AC13.1.4).
-- [ ] **Step 7: Green.** Rewrite `src/browser/dashboard-views/existing/pre-election.ts` as the main view, and add `pre-election-quarters.ts` beside it. If open point 1 is approved, add the optional picker-name field to `src/browser/dashboard-framework/types.ts` and use it in `render.ts`, with a framework test that a view without it still shows "Period". Add every new text key under `dashboardViews.preElection.*` and `dashboardViews.preElectionQuarters.*` in all 14 locale files. Story: US13.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US13.1.
+- [x] **Step 7: Green.** Rewrite `src/browser/dashboard-views/existing/pre-election.ts` as the main view, and add `pre-election-quarters.ts` beside it. If open point 1 is approved, add the optional picker-name field to `src/browser/dashboard-framework/types.ts` and use it in `render.ts`, with a framework test that a view without it still shows "Period". Add every new text key under `dashboardViews.preElection.*` and `dashboardViews.preElectionQuarters.*` in all 14 locale files. Story: US13.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US13.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/pre-election-page.test.ts` (6 tests) and `tests/dashboard-views/pre-election-page-entry.test.ts` (2 tests), and record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/pre-election-page.test.ts` (6 tests) and `tests/dashboard-views/pre-election-page-entry.test.ts` (2 tests), and record the failing output. The page tests check:
   - The page has the board's description.
   - It has the framework section and 1 "More charts" section with a question title.
   - None of the dropped charts' elements or the status cards remain.
@@ -217,7 +217,7 @@ There is no server or endpoint layer.
   The page entry tests check that it mounts the main view and the chart view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason.
 
   Story: US13.1 (AC13.1.1, AC13.1.3, AC13.1.4).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/pre-election.cy.js` for the new page:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/pre-election.cy.js` for the new page:
   - The main chart and table, and the usual-autumn column with its value.
   - The Votes / Documents switch.
   - Opening and closing an autumn's drill-down by keyboard.
@@ -225,18 +225,18 @@ There is no server or endpoint layer.
   - Axe in light and dark, and 360 px with the 6 columns and no sideways scrolling.
 
   It runs against the preview after a build, so its red run is recorded before Step 11 against the existing build. Story: US13.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/pre-election.html` to the board: title, meta description, keywords and JSON-LD; the description; the framework section; the view section; the related list and the locked-view list.
   - Add `src/browser/dashboard-views/pages/pre-election.ts`, and point `src/browser/main.ts`'s Pre-election entry at it.
   - Delete `src/browser/dashboards/pre-election.ts`, after checking nothing else imports it.
   - Update the tests, specs and contract entries that named it or its charts (`tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-pages.test.js`, `tests/dashboard-views/existing.test.ts`, `cypress/e2e/dashboards-per-chart/_helpers.js`, `cypress/e2e/all-dashboards.cy.js`, `cypress/e2e/dashboards.cy.js`, `src/browser/cia/csv-contracts.ts`, `cypress/fixtures/csv-contracts.json`), only where they referenced the deleted file, its data or its charts.
   - Story: US13.1 (AC13.1.4).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/pre-election.html` and `npm run check:interface-text`, then tidy. Story: US13.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/pre-election.html` and `npm run check:interface-text`, then tidy. Story: US13.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US13.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/pre-election.cy.js` against the preview. Record the green run. Story: US13.1.
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md`, `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US13.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes), then `npx cypress run --spec cypress/e2e/dashboards-per-chart/pre-election.cy.js` against the preview. Record the green run. Story: US13.1.
 - [ ] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US13.1.
 - [ ] **Step 16: Story records.**
   - Mark Pre-election approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.

@@ -73,14 +73,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'pre-election': {
-    module: 'src/browser/dashboards/pre-election.ts',
-    csvFiles: [
-      'pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv',
-      'pre-election/view_riksdagen_q4_election_year_comparison_sample.csv'
-    ]
-  },
-
   'anomaly-detection': {
     module: 'src/browser/dashboards/anomaly-detection.ts',
     csvFiles: [
@@ -336,10 +328,6 @@ describe('Dashboard-CSV Data Integrity', () => {
       'seasonal-patterns': {
         columns: ['quarter', 'total_ballots', 'attendance_rate', 'documents_produced',
           'ballot_z_score', 'doc_z_score', 'year', 'is_election_year', 'seasonal_pattern_classification'],
-      },
-      'pre-election': {
-        columns: ['year', 'total_ballots', 'total_documents', 'is_election_year',
-          'avg_party_win_rate', 'avg_party_absence_rate'],
       },
       'anomaly-detection': {
         columns: ['quarter', 'year', 'anomaly_severity', 'anomaly_type', 'max_z_score'],

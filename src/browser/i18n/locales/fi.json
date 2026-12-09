@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data CIA Platformilta | Päivitetään päivittäin",
       "more_dashboards": "⚠️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025) | Riksdagsmonitor"
+      "page_title": "Ennen vaaleja: äänestykset ja asiakirjat vaalisyksyinä tavalliseen syksyyn verrattuna | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -1139,9 +1139,117 @@
       "explainer": "Äänestykset vuoden kunakin neljänneksenä. Lasketut äänestykset: {{total}}."
     },
     "preElection": {
-      "title": "Kunkin vaaleja edeltävän vuoden viimeinen neljännes",
-      "finding": "Äänestykset vuoden {{year}} viimeisellä neljänneksellä: {{count}}",
-      "explainer": "Loka–joulukuun neljännes kunakin vaaleja edeltävänä vuonna edelliseen vuoteen verrattuna. Lasketut vuodet: {{years}}."
+      "title": "Ennen vaaleja",
+      "lede": "Miten valtiopäivät työskentelevät vaalivuoden syksyllä muihin syksyihin verrattuna.",
+      "measure": "Mittari",
+      "measures": {
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      },
+      "series": {
+        "election": "Vaalisyksy",
+        "usual": "Tavallinen syksy"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Vuodesta {{year}} vaalisyksyinä on äänestetty selvästi tavallista vähemmän",
+          "since": "Vuodesta {{year}} vaalisyksyinä on äänestetty tavallista vähemmän",
+          "below": "Vaalisyksynä {{year}} äänestettiin tavallista vähemmän",
+          "above": "Vaalisyksynä {{year}} äänestettiin tavallista enemmän",
+          "plain": "Äänestykset kunakin vaalisyksynä tavalliseen syksyyn verrattuna"
+        },
+        "documents": {
+          "sinceFar": "Vuodesta {{year}} vaalisyksyinä on syntynyt selvästi tavallista vähemmän asiakirjoja",
+          "since": "Vuodesta {{year}} vaalisyksyinä on syntynyt tavallista vähemmän asiakirjoja",
+          "below": "Vaalisyksynä {{year}} syntyi tavallista vähemmän asiakirjoja",
+          "above": "Vaalisyksynä {{year}} syntyi tavallista enemmän asiakirjoja",
+          "plain": "Asiakirjat kunakin vaalisyksynä tavalliseen syksyyn verrattuna"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Vuodesta {{since}} täysistunnossa on äänestetty vaalisyksyinä selvästi vähemmän kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "since": "Vuodesta {{since}} täysistunnossa on äänestetty vaalisyksyinä vähemmän kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "below": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa, vähemmän kuin tavallisen syksyn {{usual}}.",
+          "above": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa, enemmän kuin tavallisen syksyn {{usual}}.",
+          "plain": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa; tavallisena syksynä {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Vuodesta {{since}} vaalisyksyinä on syntynyt selvästi vähemmän asiakirjoja kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "since": "Vuodesta {{since}} vaalisyksyinä on syntynyt vähemmän asiakirjoja kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "below": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa, vähemmän kuin tavallisen syksyn {{usual}}.",
+          "above": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa, enemmän kuin tavallisen syksyn {{usual}}.",
+          "plain": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa; tavallisena syksynä {{usual}}."
+        },
+        "documentsHoldUp": "Asiakirjojen määrä pysyy paremmin yllä.",
+        "bothChanges": "Vuonna {{year}} äänestykset muuttuivat {{votes}} ja asiakirjat {{documents}} tavalliseen syksyyn verrattuna.",
+        "notYet": "Syksy {{year}} ei ole vielä tiedoissa.",
+        "pick": "Valitse vaalit nähdäksesi, miten syksy vertautui."
+      },
+      "figure": {
+        "votes": "Äänestykset loka–joulukuussa {{year}}, viimeisin vaalisyksy",
+        "usual": "Äänestykset tavallisena loka–joulukuuna",
+        "change": "{{year}} tavalliseen syksyyn verrattuna",
+        "attendance": "Äänestyksissä läsnä olleet kansanedustajat syksyllä {{year}}"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle syksylle."
+      },
+      "explainer": {
+        "votes": "Täysistunnon äänestykset kunkin vaalivuoden loka–joulukuussa. Leveä pylväs vaalisyksy, kapea pylväs tavallinen syksy.",
+        "documents": "Asiakirjat kunkin vaalivuoden loka–joulukuussa. Leveä pylväs vaalisyksy, kapea pylväs tavallinen syksy."
+      },
+      "usualNote": "Tavallinen syksy: vaalittomien vuosien loka–joulukuun keskiarvo, {{from}}–{{to}}.",
+      "notYetNote": "Loka–joulukuu {{year}} ei ole vielä tiedoissa.",
+      "unusualNote": "”Kuinka poikkeuksellinen” on tietojen oma luokitus.",
+      "unusual": {
+        "NORMAL": "Tavallinen",
+        "ELEVATED": "Kohonnut",
+        "NOTABLE": "Huomattava"
+      },
+      "table": {
+        "caption": {
+          "votes": "Äänestykset kunkin vaalivuoden loka–joulukuussa tavalliseen syksyyn verrattuna",
+          "documents": "Asiakirjat kunkin vaalivuoden loka–joulukuussa tavalliseen syksyyn verrattuna"
+        },
+        "year": "Vaalivuosi",
+        "change": "Tavalliseen verrattuna"
+      },
+      "drill": {
+        "title": "tuo syksy tavalliseen verrattuna",
+        "what": "tuo syksy lukuina",
+        "link": "Avaa kaikki syksyt vuodesta {{first}}",
+        "more": "Loka–joulukuu {{year}} keskimääräiseen syksyyn verrattuna.",
+        "none": "Tiedoissa ei ole lukuja tälle syksylle.",
+        "votes": "Äänestykset",
+        "votesChange": "{{count}} ({{change}} tavalliseen verrattuna)",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo",
+        "unusual": "Kuinka poikkeuksellinen"
+      },
+      "youGet": {
+        "summary": "Miten vaalisyksyt vertautuvat tavalliseen syksyyn äänestyksinä ja asiakirjoina.",
+        "figures": "Äänestykset viimeisimpänä vaalisyksynä ja tavallisena syksynä, muutos ja läsnäolo, päivämäärän ja lähteen kanssa.",
+        "comparison": "Jokainen vaalisyksy vuodesta 2002 tavalliseen syksyyn verrattuna.",
+        "drill": "Tuo syksy lukuina: äänestykset, asiakirjat, läsnäolo ja kuinka poikkeuksellinen se oli."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Mitä tapahtuu vaaleja edeltävänä viimeisenä vuonna?",
+      "lead": "Äänestykset ja asiakirjat neljänneksittäin kunakin vaalivuonna.",
+      "yearPart": "{{year}} (vain {{span}})",
+      "explainer": "Täysistunnon äänestykset neljänneksittäin kunakin vaalivuonna vuodesta {{first}}; taulukossa ovat myös asiakirjat.",
+      "explainerGap": "Tiedoissa ei ole heinä–syyskuun lukuja yhdeltäkään vaalivuodelta, joten se neljännes puuttuu.",
+      "explainerFirst": "Vuodesta {{year}} on mukana vain {{span}}.",
+      "explainerLast": "Vuosi {{year}} ulottuu kuukauteen {{month}}.",
+      "explainerBoth": "Vuodesta {{first}} on mukana vain {{span}}, ja vuosi {{last}} ulottuu kuukauteen {{month}}.",
+      "table": {
+        "caption": "Äänestykset ja asiakirjat neljänneksittäin kunakin vaalivuonna",
+        "year": "Vaalivuosi",
+        "quarter": "Neljännes",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      }
     },
     "anomalyDetection": {
       "title": "Poikkeukselliset neljännekset",

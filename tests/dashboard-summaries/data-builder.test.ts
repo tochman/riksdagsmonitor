@@ -47,11 +47,16 @@ import {
 } from '../../src/browser/shared/analytics/records.js';
 import { COMMITTEES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/committees.js';
 import { ELECTION_CYCLE_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/election-cycle.js';
-import { copyElectionCycleFixtures, fixtureRows } from '../dashboard-framework/helpers.js';
+import { PRE_ELECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/pre-election.js';
+import { copyElectionCycleFixtures, copyPreElectionFixtures, fixtureRows } from '../dashboard-framework/helpers.js';
 
-/** Every file the repository's modules write; the Committees (U10) and Election cycle (U13) modules keep their own file lists. */
+/**
+ * Every file the repository's modules write; the Committees (U10), Election cycle (U13) and Pre-election (U14)
+ * modules keep their own file lists.
+ */
 const ALL_OUTPUTS = [
   ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
+  ...Object.values(PRE_ELECTION_OUTPUTS),
 ].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
@@ -90,6 +95,7 @@ beforeEach(() => {
   copyFileSync(join(FIXTURES, 'committee-decisions.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.committeeDecisions));
   copyFileSync(join(FIXTURES, 'politicians.csv'), join(ciaDir, DASHBOARD_SUMMARY_SOURCES.members));
   copyElectionCycleFixtures(ciaDir);
+  copyPreElectionFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -101,7 +107,7 @@ describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
       'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees', 'election-cycle',
-      'government-alignment',
+      'government-alignment', 'pre-election',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);

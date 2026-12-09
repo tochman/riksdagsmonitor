@@ -24,7 +24,6 @@ const DASHBOARD_MODULES = [
   'src/browser/dashboards/party-dashboard.ts',
   'src/browser/dashboards/coalition-dashboard.ts',
   'src/browser/dashboards/seasonal-patterns.ts',
-  'src/browser/dashboards/pre-election.ts',
   'src/browser/dashboards/anomaly-detection.ts',
   'src/browser/dashboards/ministry-dashboard.ts',
   'src/browser/dashboards/risk-dashboard.ts',

@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 毎日更新",
       "more_dashboards": "⚠️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "選挙前：選挙年の秋の採決と文書を通常の秋と比較 | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -1139,9 +1139,117 @@
       "explainer": "年の各四半期に実施された採決。数えた採決：{{total}}。"
     },
     "preElection": {
-      "title": "選挙前の各年の最後の四半期",
-      "finding": "{{year}}年の最後の四半期の採決：{{count}}",
-      "explainer": "選挙前の各年の10月から12月の四半期を前年と比べたもの。数えた年：{{years}}。"
+      "title": "選挙前",
+      "lede": "選挙年の秋にリクスダーグがどう動くかを、ほかの年の秋と比べます。",
+      "measure": "指標",
+      "measures": {
+        "votes": "採決",
+        "documents": "文書"
+      },
+      "series": {
+        "election": "選挙年の秋",
+        "usual": "通常の秋"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "{{year}}年以降、選挙年の秋の採決は通常よりはるかに少ない",
+          "since": "{{year}}年以降、選挙年の秋の採決は通常より少ない",
+          "below": "{{year}}年の選挙年の秋は採決が通常より少なかった",
+          "above": "{{year}}年の選挙年の秋は採決が通常より多かった",
+          "plain": "各選挙年の秋の採決を通常の秋と比較"
+        },
+        "documents": {
+          "sinceFar": "{{year}}年以降、選挙年の秋の文書は通常よりはるかに少ない",
+          "since": "{{year}}年以降、選挙年の秋の文書は通常より少ない",
+          "below": "{{year}}年の選挙年の秋は文書が通常より少なかった",
+          "above": "{{year}}年の選挙年の秋は文書が通常より多かった",
+          "plain": "各選挙年の秋の文書を通常の秋と比較"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "{{since}}年以降、本会議の選挙年の秋の採決は通常の秋よりはるかに少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "since": "{{since}}年以降、本会議の選挙年の秋の採決は通常の秋より少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "below": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件で、通常の秋の{{usual}}件より少なかった。",
+          "above": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件で、通常の秋の{{usual}}件より多かった。",
+          "plain": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件でした。通常の秋は{{usual}}件です。"
+        },
+        "documents": {
+          "sinceFar": "{{since}}年以降、選挙年の秋の文書は通常の秋よりはるかに少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "since": "{{since}}年以降、選挙年の秋の文書は通常の秋より少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "below": "{{year}}年の選挙年の秋の文書は{{count}}件で、通常の秋の{{usual}}件より少なかった。",
+          "above": "{{year}}年の選挙年の秋の文書は{{count}}件で、通常の秋の{{usual}}件より多かった。",
+          "plain": "{{year}}年の選挙年の秋の文書は{{count}}件でした。通常の秋は{{usual}}件です。"
+        },
+        "documentsHoldUp": "文書の数はより持ちこたえています。",
+        "bothChanges": "{{year}}年は、通常の秋と比べて採決が{{votes}}、文書が{{documents}}変化しました。",
+        "notYet": "{{year}}年の秋はまだデータにありません。",
+        "pick": "選挙を選ぶと、その秋が通常とどう違ったかがわかります。"
+      },
+      "figure": {
+        "votes": "{{year}}年10月–12月の採決（直近の選挙年の秋）",
+        "usual": "通常の10月–12月の採決",
+        "change": "{{year}}年と通常の秋の比較",
+        "attendance": "{{year}}年秋の採決に出席した議員"
+      },
+      "na": {
+        "noValue": "この秋のデータには値がありません。"
+      },
+      "explainer": {
+        "votes": "各選挙年の10月–12月の本会議の採決。太い柱が選挙年の秋、細い柱が通常の秋です。",
+        "documents": "各選挙年の10月–12月の文書。太い柱が選挙年の秋、細い柱が通常の秋です。"
+      },
+      "usualNote": "通常の秋：選挙のない年の10月–12月の平均（{{from}}–{{to}}年）。",
+      "notYetNote": "{{year}}年10月–12月はまだデータにありません。",
+      "unusualNote": "「異例の度合い」はデータ自体の分類です。",
+      "unusual": {
+        "NORMAL": "通常",
+        "ELEVATED": "高め",
+        "NOTABLE": "顕著"
+      },
+      "table": {
+        "caption": {
+          "votes": "各選挙年の10月–12月の採決と通常の秋の比較",
+          "documents": "各選挙年の10月–12月の文書と通常の秋の比較"
+        },
+        "year": "選挙年",
+        "change": "通常との比較"
+      },
+      "drill": {
+        "title": "その秋と通常の秋の比較",
+        "what": "その秋の数字",
+        "link": "{{first}}年以降のすべての秋を開く",
+        "more": "{{year}}年10月–12月と平均的な秋の比較。",
+        "none": "この秋の数字はデータにありません。",
+        "votes": "採決",
+        "votesChange": "{{count}}（通常比{{change}}）",
+        "documents": "文書",
+        "attendance": "出席率",
+        "unusual": "異例の度合い"
+      },
+      "youGet": {
+        "summary": "選挙年の秋が通常の秋と比べてどうか、採決と文書で示します。",
+        "figures": "直近の選挙年の秋と通常の秋の採決、変化率と出席率を、日付と出典付きで。",
+        "comparison": "2002年以降の各選挙年の秋と通常の秋の比較。",
+        "drill": "その秋の数字：採決、文書、出席率、異例の度合い。"
+      }
+    },
+    "preElectionQuarters": {
+      "title": "選挙前の最後の1年に何が起きるか？",
+      "lead": "各選挙年の四半期ごとの採決と文書。",
+      "yearPart": "{{year}}年（{{span}}のみ）",
+      "explainer": "{{first}}年以降の各選挙年の四半期ごとの本会議の採決。表には文書も載せています。",
+      "explainerGap": "どの選挙年にも7月–9月の数字がデータにないため、その四半期は空白です。",
+      "explainerFirst": "{{year}}年は{{span}}のみです。",
+      "explainerLast": "{{year}}年は{{month}}までです。",
+      "explainerBoth": "{{first}}年は{{span}}のみで、{{last}}年は{{month}}までです。",
+      "table": {
+        "caption": "各選挙年の四半期ごとの採決と文書",
+        "year": "選挙年",
+        "quarter": "四半期",
+        "votes": "採決",
+        "documents": "文書"
+      }
     },
     "anomalyDetection": {
       "title": "異例の四半期",

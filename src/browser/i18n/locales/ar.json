@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 البيانات من منصة CIA | تحديث يومي",
       "more_dashboards": "⚠️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025) | Riksdagsmonitor"
+      "page_title": "قبل الانتخابات: عمليات التصويت والوثائق في فصول خريف الانتخابات مقارنة بخريف معتاد | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -1139,9 +1139,117 @@
       "explainer": "عمليات التصويت في كل ربع من السنة. عمليات التصويت المحسوبة: {{total}}."
     },
     "preElection": {
-      "title": "الربع الأخير من كل سنة قبل الانتخابات",
-      "finding": "عمليات التصويت في الربع الأخير من {{year}}: {{count}}",
-      "explainer": "ربع أكتوبر إلى ديسمبر من كل سنة قبل الانتخابات، مقارنة بالسنة السابقة. السنوات المحسوبة: {{years}}."
+      "title": "قبل الانتخابات",
+      "lede": "كيف يعمل الريكسداغ في خريف سنة الانتخابات، مقارنة بفصول الخريف الأخرى.",
+      "measure": "المقياس",
+      "measures": {
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      },
+      "series": {
+        "election": "خريف الانتخابات",
+        "usual": "خريف معتاد"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "منذ {{year}} شهدت فصول خريف الانتخابات عمليات تصويت أقل بكثير من المعتاد",
+          "since": "منذ {{year}} شهدت فصول خريف الانتخابات عمليات تصويت أقل من المعتاد",
+          "below": "شهد خريف الانتخابات {{year}} عمليات تصويت أقل من المعتاد",
+          "above": "شهد خريف الانتخابات {{year}} عمليات تصويت أكثر من المعتاد",
+          "plain": "عمليات التصويت في كل خريف انتخابات مقارنة بخريف معتاد"
+        },
+        "documents": {
+          "sinceFar": "منذ {{year}} أنتجت فصول خريف الانتخابات وثائق أقل بكثير من المعتاد",
+          "since": "منذ {{year}} أنتجت فصول خريف الانتخابات وثائق أقل من المعتاد",
+          "below": "أنتج خريف الانتخابات {{year}} وثائق أقل من المعتاد",
+          "above": "أنتج خريف الانتخابات {{year}} وثائق أكثر من المعتاد",
+          "plain": "الوثائق في كل خريف انتخابات مقارنة بخريف معتاد"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "منذ {{since}} أجرى المجلس في فصول خريف الانتخابات عمليات تصويت أقل بكثير مما في خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "since": "منذ {{since}} أجرى المجلس في فصول خريف الانتخابات عمليات تصويت أقل مما في خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "below": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت، أقل من {{usual}} في خريف معتاد.",
+          "above": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت، أكثر من {{usual}} في خريف معتاد.",
+          "plain": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت؛ وفي الخريف المعتاد {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "منذ {{since}} أنتجت فصول خريف الانتخابات وثائق أقل بكثير من خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "since": "منذ {{since}} أنتجت فصول خريف الانتخابات وثائق أقل من خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "below": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة، أقل من {{usual}} في خريف معتاد.",
+          "above": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة، أكثر من {{usual}} في خريف معتاد.",
+          "plain": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة؛ وينتج الخريف المعتاد {{usual}}."
+        },
+        "documentsHoldUp": "تصمد الوثائق بشكل أفضل.",
+        "bothChanges": "في {{year}} تغيرت عمليات التصويت بنسبة {{votes}} والوثائق بنسبة {{documents}} مقارنة بخريف معتاد.",
+        "notYet": "خريف {{year}} ليس في البيانات بعد.",
+        "pick": "اختر انتخابات لترى كيف كان خريفها مقارنة بالمعتاد."
+      },
+      "figure": {
+        "votes": "عمليات التصويت في أكتوبر–ديسمبر {{year}}، آخر خريف انتخابات",
+        "usual": "عمليات التصويت في أكتوبر–ديسمبر معتاد",
+        "change": "{{year}} مقارنة بخريف معتاد",
+        "attendance": "الأعضاء الحاضرون في عمليات التصويت في خريف {{year}}"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الخريف."
+      },
+      "explainer": {
+        "votes": "عمليات التصويت في المجلس في أكتوبر–ديسمبر من كل سنة انتخابات. العمود العريض خريف الانتخابات، والعمود الضيق خريف معتاد.",
+        "documents": "الوثائق في أكتوبر–ديسمبر من كل سنة انتخابات. العمود العريض خريف الانتخابات، والعمود الضيق خريف معتاد."
+      },
+      "usualNote": "الخريف المعتاد: متوسط أكتوبر–ديسمبر في السنوات التي لا انتخابات فيها، {{from}}–{{to}}.",
+      "notYetNote": "أكتوبر–ديسمبر {{year}} ليس في البيانات بعد.",
+      "unusualNote": "«مدى الغرابة» هو تصنيف البيانات نفسها.",
+      "unusual": {
+        "NORMAL": "عادي",
+        "ELEVATED": "مرتفع",
+        "NOTABLE": "لافت"
+      },
+      "table": {
+        "caption": {
+          "votes": "عمليات التصويت في أكتوبر–ديسمبر من كل سنة انتخابات مقارنة بخريف معتاد",
+          "documents": "الوثائق في أكتوبر–ديسمبر من كل سنة انتخابات مقارنة بخريف معتاد"
+        },
+        "year": "سنة الانتخابات",
+        "change": "مقارنة بالمعتاد"
+      },
+      "drill": {
+        "title": "ذلك الخريف مقارنة بخريف معتاد",
+        "what": "ذلك الخريف بالأرقام",
+        "link": "افتح كل فصول الخريف منذ {{first}}",
+        "more": "أكتوبر–ديسمبر {{year}} مقارنة بالخريف المتوسط.",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الخريف.",
+        "votes": "عمليات التصويت",
+        "votesChange": "{{count}} ({{change}} مقارنة بالمعتاد)",
+        "documents": "الوثائق",
+        "attendance": "الحضور",
+        "unusual": "مدى الغرابة"
+      },
+      "youGet": {
+        "summary": "كيف تقارن فصول خريف الانتخابات بخريف معتاد، في عمليات التصويت والوثائق.",
+        "figures": "عمليات التصويت في آخر خريف انتخابات وفي خريف معتاد، والتغير والحضور، مع التاريخ والمصدر.",
+        "comparison": "كل خريف انتخابات منذ 2002 مقارنة بخريف معتاد.",
+        "drill": "ذلك الخريف بالأرقام: عمليات التصويت والوثائق والحضور ومدى غرابته."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "ماذا يحدث في السنة الأخيرة قبل الانتخابات؟",
+      "lead": "عمليات التصويت والوثائق لكل ربع في كل سنة انتخابات.",
+      "yearPart": "{{year}} ({{span}} فقط)",
+      "explainer": "عمليات التصويت في المجلس لكل ربع في كل سنة انتخابات منذ {{first}}؛ ويذكر الجدول الوثائق أيضًا.",
+      "explainerGap": "لا تتضمن البيانات أرقامًا ليوليو–سبتمبر في أي سنة انتخابات، لذلك يبقى ذلك الربع فارغًا.",
+      "explainerFirst": "تشمل سنة {{year}} {{span}} فقط.",
+      "explainerLast": "تمتد سنة {{year}} حتى {{month}}.",
+      "explainerBoth": "تشمل سنة {{first}} {{span}} فقط، وتمتد سنة {{last}} حتى {{month}}.",
+      "table": {
+        "caption": "عمليات التصويت والوثائق لكل ربع في كل سنة انتخابات",
+        "year": "سنة الانتخابات",
+        "quarter": "الربع",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      }
     },
     "anomalyDetection": {
       "title": "أرباع غير عادية",

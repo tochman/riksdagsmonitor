@@ -44,10 +44,11 @@ const DASHBOARDS = [
   { slug: 'risk',               id: 'risk-dashboard' },
 ];
 
-/** Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle). */
+/** Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle, U14: Pre-election). */
 const RELATED_ON_BOARD = {
   committees: ['committee-workload', 'ministers', 'close-votes'],
   'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
+  'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
 };
 
 // Each dashboard exists once, in English; the browser translates it into
@@ -244,9 +245,9 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['seasonal-patterns', 'quarterly activity'],
   ['seasonal-patterns', 'parliamentary calendar'],
   // pre-election
-  ['pre-election', 'pre-election monitoring'],
-  ['pre-election', 'early warning'],
-  ['pre-election', 'baseline deviation'],
+  ['pre-election', 'election autumn'],
+  ['pre-election', 'usual autumn'],
+  ['pre-election', 'votes in election years'],
   // anomaly-detection
   ['anomaly-detection', 'anomaly detection'],
   ['anomaly-detection', 'severity heatmap'],

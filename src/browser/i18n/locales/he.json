@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | מתעדכן מדי יום",
       "more_dashboards": "⚠️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "לפני הבחירות: הצבעות ומסמכים בסתווי בחירות בהשוואה לסתיו רגיל | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -1139,9 +1139,117 @@
       "explainer": "ההצבעות בכל רבעון של השנה. הצבעות שנספרו: {{total}}."
     },
     "preElection": {
-      "title": "הרבעון האחרון של כל שנה לפני הבחירות",
-      "finding": "הצבעות ברבעון האחרון של {{year}}: {{count}}",
-      "explainer": "רבעון אוקטובר עד דצמבר של כל שנה לפני הבחירות, בהשוואה לשנה הקודמת. שנים שנספרו: {{years}}."
+      "title": "לפני הבחירות",
+      "lede": "כיצד הריקסדאג עובד בסתיו של שנת בחירות, בהשוואה לסתווים אחרים.",
+      "measure": "מדד",
+      "measures": {
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      },
+      "series": {
+        "election": "סתיו בחירות",
+        "usual": "סתיו רגיל"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "מאז {{year}} היו בסתווי הבחירות הרבה פחות הצבעות מהרגיל",
+          "since": "מאז {{year}} היו בסתווי הבחירות פחות הצבעות מהרגיל",
+          "below": "בסתיו הבחירות {{year}} היו פחות הצבעות מהרגיל",
+          "above": "בסתיו הבחירות {{year}} היו יותר הצבעות מהרגיל",
+          "plain": "הצבעות בכל סתיו בחירות בהשוואה לסתיו רגיל"
+        },
+        "documents": {
+          "sinceFar": "מאז {{year}} הניבו סתווי הבחירות הרבה פחות מסמכים מהרגיל",
+          "since": "מאז {{year}} הניבו סתווי הבחירות פחות מסמכים מהרגיל",
+          "below": "סתיו הבחירות {{year}} הניב פחות מסמכים מהרגיל",
+          "above": "סתיו הבחירות {{year}} הניב יותר מסמכים מהרגיל",
+          "plain": "מסמכים בכל סתיו בחירות בהשוואה לסתיו רגיל"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "מאז {{since}} קיים המליאה בסתווי הבחירות הרבה פחות הצבעות מאשר בסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "since": "מאז {{since}} קיים המליאה בסתווי הבחירות פחות הצבעות מאשר בסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "below": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות, פחות מ-{{usual}} של סתיו רגיל.",
+          "above": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות, יותר מ-{{usual}} של סתיו רגיל.",
+          "plain": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות; בסתיו רגיל יש {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "מאז {{since}} הניבו סתווי הבחירות הרבה פחות מסמכים מסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "since": "מאז {{since}} הניבו סתווי הבחירות פחות מסמכים מסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "below": "סתיו הבחירות {{year}} הניב {{count}} מסמכים, פחות מ-{{usual}} של סתיו רגיל.",
+          "above": "סתיו הבחירות {{year}} הניב {{count}} מסמכים, יותר מ-{{usual}} של סתיו רגיל.",
+          "plain": "סתיו הבחירות {{year}} הניב {{count}} מסמכים; סתיו רגיל מניב {{usual}}."
+        },
+        "documentsHoldUp": "המסמכים מחזיקים מעמד טוב יותר.",
+        "bothChanges": "ב-{{year}} השתנו ההצבעות ב-{{votes}} והמסמכים ב-{{documents}} בהשוואה לסתיו רגיל.",
+        "notYet": "סתיו {{year}} עדיין אינו בנתונים.",
+        "pick": "בחרו בחירות כדי לראות כיצד הסתיו שלהן השתווה."
+      },
+      "figure": {
+        "votes": "הצבעות באוקטובר–דצמבר {{year}}, סתיו הבחירות האחרון",
+        "usual": "הצבעות באוקטובר–דצמבר רגיל",
+        "change": "{{year}} בהשוואה לסתיו רגיל",
+        "attendance": "חברים שנכחו בהצבעות בסתיו {{year}}"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לסתיו זה."
+      },
+      "explainer": {
+        "votes": "הצבעות במליאה באוקטובר–דצמבר של כל שנת בחירות. עמודה רחבה סתיו הבחירות, עמודה צרה סתיו רגיל.",
+        "documents": "מסמכים באוקטובר–דצמבר של כל שנת בחירות. עמודה רחבה סתיו הבחירות, עמודה צרה סתיו רגיל."
+      },
+      "usualNote": "סתיו רגיל: הממוצע של אוקטובר–דצמבר בשנים ללא בחירות, {{from}}–{{to}}.",
+      "notYetNote": "אוקטובר–דצמבר {{year}} עדיין אינו בנתונים.",
+      "unusualNote": "\"עד כמה חריג\" הוא הסיווג של הנתונים עצמם.",
+      "unusual": {
+        "NORMAL": "רגיל",
+        "ELEVATED": "מוגבר",
+        "NOTABLE": "בולט"
+      },
+      "table": {
+        "caption": {
+          "votes": "הצבעות באוקטובר–דצמבר של כל שנת בחירות בהשוואה לסתיו רגיל",
+          "documents": "מסמכים באוקטובר–דצמבר של כל שנת בחירות בהשוואה לסתיו רגיל"
+        },
+        "year": "שנת בחירות",
+        "change": "בהשוואה לרגיל"
+      },
+      "drill": {
+        "title": "אותו סתיו בהשוואה לסתיו רגיל",
+        "what": "אותו סתיו במספרים",
+        "link": "פתחו את כל הסתווים מאז {{first}}",
+        "more": "אוקטובר–דצמבר {{year}} בהשוואה לסתיו הממוצע.",
+        "none": "בנתונים אין מספרים לסתיו זה.",
+        "votes": "הצבעות",
+        "votesChange": "{{count}} ({{change}} בהשוואה לרגיל)",
+        "documents": "מסמכים",
+        "attendance": "נוכחות",
+        "unusual": "עד כמה חריג"
+      },
+      "youGet": {
+        "summary": "כיצד סתווי בחירות משתווים לסתיו רגיל, בהצבעות ובמסמכים.",
+        "figures": "הצבעות בסתיו הבחירות האחרון ובסתיו רגיל, השינוי והנוכחות, עם תאריך ומקור.",
+        "comparison": "כל סתיו בחירות מאז 2002 בהשוואה לסתיו רגיל.",
+        "drill": "אותו סתיו במספרים: הצבעות, מסמכים, נוכחות ועד כמה היה חריג."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "מה קורה בשנה האחרונה לפני בחירות?",
+      "lead": "הצבעות ומסמכים לפי רבעון בכל שנת בחירות.",
+      "yearPart": "{{year}} ({{span}} בלבד)",
+      "explainer": "הצבעות במליאה לפי רבעון בכל שנת בחירות מאז {{first}}; הטבלה מציגה גם את המסמכים.",
+      "explainerGap": "בנתונים אין מספרים ליולי–ספטמבר באף שנת בחירות, ולכן רבעון זה ריק.",
+      "explainerFirst": "{{year}} כוללת את {{span}} בלבד.",
+      "explainerLast": "{{year}} נמשכת עד {{month}}.",
+      "explainerBoth": "{{first}} כוללת את {{span}} בלבד, ו-{{last}} נמשכת עד {{month}}.",
+      "table": {
+        "caption": "הצבעות ומסמכים לפי רבעון בכל שנת בחירות",
+        "year": "שנת בחירות",
+        "quarter": "רבעון",
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      }
     },
     "anomalyDetection": {
       "title": "רבעונים חריגים",

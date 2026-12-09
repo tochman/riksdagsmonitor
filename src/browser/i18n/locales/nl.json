@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data door CIA Platform | Dagelijks bijgewerkt",
       "more_dashboards": "⚠️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Voor de verkiezingen: stemmingen en documenten in verkiezingsnajaren tegenover een gewoon najaar | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1139,9 +1139,117 @@
       "explainer": "De stemmingen in elk kwartaal van het jaar. Getelde stemmingen: {{total}}."
     },
     "preElection": {
-      "title": "Het laatste kwartaal van elk jaar voor de verkiezingen",
-      "finding": "Stemmingen in het laatste kwartaal van {{year}}: {{count}}",
-      "explainer": "Het kwartaal oktober tot december van elk jaar voor de verkiezingen, vergeleken met het jaar ervoor. Getelde jaren: {{years}}."
+      "title": "Voor de verkiezingen",
+      "lede": "Hoe de Riksdag werkt in het najaar van een verkiezingsjaar, vergeleken met andere najaren.",
+      "measure": "Maat",
+      "measures": {
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      },
+      "series": {
+        "election": "Verkiezingsnajaar",
+        "usual": "Gewoon najaar"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Sinds {{year}} hebben verkiezingsnajaren veel minder stemmingen dan gewoonlijk",
+          "since": "Sinds {{year}} hebben verkiezingsnajaren minder stemmingen dan gewoonlijk",
+          "below": "Het verkiezingsnajaar van {{year}} had minder stemmingen dan gewoonlijk",
+          "above": "Het verkiezingsnajaar van {{year}} had meer stemmingen dan gewoonlijk",
+          "plain": "Stemmingen in elk verkiezingsnajaar vergeleken met een gewoon najaar"
+        },
+        "documents": {
+          "sinceFar": "Sinds {{year}} leveren verkiezingsnajaren veel minder documenten op dan gewoonlijk",
+          "since": "Sinds {{year}} leveren verkiezingsnajaren minder documenten op dan gewoonlijk",
+          "below": "Het verkiezingsnajaar van {{year}} leverde minder documenten op dan gewoonlijk",
+          "above": "Het verkiezingsnajaar van {{year}} leverde meer documenten op dan gewoonlijk",
+          "plain": "Documenten in elk verkiezingsnajaar vergeleken met een gewoon najaar"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Sinds {{since}} houdt de kamer in verkiezingsnajaren veel minder stemmingen dan in een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "since": "Sinds {{since}} houdt de kamer in verkiezingsnajaren minder stemmingen dan in een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "below": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen, minder dan de {{usual}} van een gewoon najaar.",
+          "above": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen, meer dan de {{usual}} van een gewoon najaar.",
+          "plain": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen; een gewoon najaar heeft er {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Sinds {{since}} leveren verkiezingsnajaren veel minder documenten op dan een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "since": "Sinds {{since}} leveren verkiezingsnajaren minder documenten op dan een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "below": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op, minder dan de {{usual}} van een gewoon najaar.",
+          "above": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op, meer dan de {{usual}} van een gewoon najaar.",
+          "plain": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op; een gewoon najaar levert er {{usual}}."
+        },
+        "documentsHoldUp": "De documenten houden beter stand.",
+        "bothChanges": "In {{year}} veranderden de stemmingen met {{votes}} en de documenten met {{documents}} tegenover een gewoon najaar.",
+        "notYet": "Het najaar van {{year}} staat nog niet in de gegevens.",
+        "pick": "Kies een verkiezing om te zien hoe het najaar zich verhield."
+      },
+      "figure": {
+        "votes": "Stemmingen in oktober–december {{year}}, het laatste verkiezingsnajaar",
+        "usual": "Stemmingen in een gewone oktober–december",
+        "change": "{{year}} tegenover een gewoon najaar",
+        "attendance": "Leden aanwezig bij stemmingen in het najaar van {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit najaar."
+      },
+      "explainer": {
+        "votes": "Stemmingen in de kamer in oktober–december van elk verkiezingsjaar. Brede kolom het verkiezingsnajaar, smalle kolom een gewoon najaar.",
+        "documents": "Documenten in oktober–december van elk verkiezingsjaar. Brede kolom het verkiezingsnajaar, smalle kolom een gewoon najaar."
+      },
+      "usualNote": "Een gewoon najaar: het gemiddelde van oktober–december in jaren zonder verkiezingen, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–december {{year}} staat nog niet in de gegevens.",
+      "unusualNote": "‘Hoe ongewoon’ is de eigen indeling van de gegevens.",
+      "unusual": {
+        "NORMAL": "Normaal",
+        "ELEVATED": "Verhoogd",
+        "NOTABLE": "Opvallend"
+      },
+      "table": {
+        "caption": {
+          "votes": "Stemmingen in oktober–december van elk verkiezingsjaar tegenover een gewoon najaar",
+          "documents": "Documenten in oktober–december van elk verkiezingsjaar tegenover een gewoon najaar"
+        },
+        "year": "Verkiezingsjaar",
+        "change": "Tegenover gewoonlijk"
+      },
+      "drill": {
+        "title": "dat najaar tegenover een gewoon najaar",
+        "what": "dat najaar in cijfers",
+        "link": "Alle najaren sinds {{first}} openen",
+        "more": "Oktober–december {{year}} tegenover het gemiddelde najaar.",
+        "none": "De gegevens hebben geen cijfers voor dit najaar.",
+        "votes": "Stemmingen",
+        "votesChange": "{{count}} ({{change}} tegenover gewoonlijk)",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid",
+        "unusual": "Hoe ongewoon"
+      },
+      "youGet": {
+        "summary": "Hoe verkiezingsnajaren zich verhouden tot een gewoon najaar, in stemmingen en documenten.",
+        "figures": "Stemmingen in het laatste verkiezingsnajaar en in een gewoon najaar, de verandering en de aanwezigheid, met datum en bron.",
+        "comparison": "Elk verkiezingsnajaar sinds 2002 tegenover een gewoon najaar.",
+        "drill": "Dat najaar in cijfers: stemmingen, documenten, aanwezigheid en hoe ongewoon het was."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Wat gebeurt er in het laatste jaar voor een verkiezing?",
+      "lead": "Stemmingen en documenten per kwartaal in elk verkiezingsjaar.",
+      "yearPart": "{{year}} (alleen {{span}})",
+      "explainer": "Stemmingen in de kamer per kwartaal in elk verkiezingsjaar sinds {{first}}; de tabel noemt ook de documenten.",
+      "explainerGap": "De gegevens hebben voor geen enkel verkiezingsjaar cijfers voor juli–september, dus dat kwartaal ontbreekt.",
+      "explainerFirst": "{{year}} omvat alleen {{span}}.",
+      "explainerLast": "{{year}} loopt tot {{month}}.",
+      "explainerBoth": "{{first}} omvat alleen {{span}}, en {{last}} loopt tot {{month}}.",
+      "table": {
+        "caption": "Stemmingen en documenten per kwartaal in elk verkiezingsjaar",
+        "year": "Verkiezingsjaar",
+        "quarter": "Kwartaal",
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      }
     },
     "anomalyDetection": {
       "title": "Ongewone kwartalen",

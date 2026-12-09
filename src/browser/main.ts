@@ -91,8 +91,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadDashboard(() => import('./dashboards/seasonal-patterns.js')),
   },
   {
+    // US-0106 U14: the main view and its "More charts" view, all on the framework.
     containerId: 'pre-election-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/pre-election.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/pre-election.js')),
   },
   {
     containerId: 'anomaly-detection-dashboard',

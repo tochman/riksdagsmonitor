@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data fra CIA-plattformen | Oppdateres daglig",
       "more_dashboards": "⚠️ Flere dashbord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgsyklus-etterretning (1994-2034)</span></a> <a href=\"parties_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiytelse og effektivitet</span></a> <a href=\"committees_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utvalgsytelse og nettverksanalyse</span></a> <a href=\"coalitions_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalisjons- og stemmemønsteranalyse</span></a> <a href=\"seasonal-patterns_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sesongmønstre i aktivitet (2002-2025)</span></a> <a href=\"anomaly-detection_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalideteksjon og tidlig varslingssystem</span></a> <a href=\"ministers_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko og innflytelse for regjeringsministre</span></a> <a href=\"risk_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering og anomalideteksjon</span></a>",
-      "page_title": "🗳️ Overvåkingsdashboard før valget (K4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Før valget: avstemninger og dokumenter i valghøster sammenlignet med en vanlig høst | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Hopp til hovedinnhold",
@@ -1139,9 +1139,117 @@
       "explainer": "Avstemningene i hvert kvartal av året. Telte avstemninger: {{total}}."
     },
     "preElection": {
-      "title": "Siste kvartal hvert år før valget",
-      "finding": "Avstemninger i siste kvartal av {{year}}: {{count}}",
-      "explainer": "Kvartalet oktober til desember hvert år før valget, sammenlignet med året før. Telte år: {{years}}."
+      "title": "Før valget",
+      "lede": "Hvordan Riksdagen arbeider om høsten i et valgår, sammenlignet med andre høster.",
+      "measure": "Mål",
+      "measures": {
+        "votes": "Avstemninger",
+        "documents": "Dokumenter"
+      },
+      "series": {
+        "election": "Valghøst",
+        "usual": "Vanlig høst"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Siden {{year}} har valghøstene hatt langt færre avstemninger enn vanlig",
+          "since": "Siden {{year}} har valghøstene hatt færre avstemninger enn vanlig",
+          "below": "Valghøsten {{year}} hadde færre avstemninger enn vanlig",
+          "above": "Valghøsten {{year}} hadde flere avstemninger enn vanlig",
+          "plain": "Avstemninger hver valghøst sammenlignet med en vanlig høst"
+        },
+        "documents": {
+          "sinceFar": "Siden {{year}} har valghøstene gitt langt færre dokumenter enn vanlig",
+          "since": "Siden {{year}} har valghøstene gitt færre dokumenter enn vanlig",
+          "below": "Valghøsten {{year}} ga færre dokumenter enn vanlig",
+          "above": "Valghøsten {{year}} ga flere dokumenter enn vanlig",
+          "plain": "Dokumenter hver valghøst sammenlignet med en vanlig høst"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Siden {{since}} har salen hatt langt færre avstemninger i valghøster enn i en vanlig høst: {{count}} i {{year}} mot {{usual}}.",
+          "since": "Siden {{since}} har salen hatt færre avstemninger i valghøster enn i en vanlig høst: {{count}} i {{year}} mot {{usual}}.",
+          "below": "Valghøsten {{year}} hadde salen {{count}} avstemninger, færre enn de {{usual}} i en vanlig høst.",
+          "above": "Valghøsten {{year}} hadde salen {{count}} avstemninger, flere enn de {{usual}} i en vanlig høst.",
+          "plain": "Valghøsten {{year}} hadde salen {{count}} avstemninger; en vanlig høst har {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Siden {{since}} har valghøstene gitt langt færre dokumenter enn en vanlig høst: {{count}} i {{year}} mot {{usual}}.",
+          "since": "Siden {{since}} har valghøstene gitt færre dokumenter enn en vanlig høst: {{count}} i {{year}} mot {{usual}}.",
+          "below": "Valghøsten {{year}} ga {{count}} dokumenter, færre enn de {{usual}} i en vanlig høst.",
+          "above": "Valghøsten {{year}} ga {{count}} dokumenter, flere enn de {{usual}} i en vanlig høst.",
+          "plain": "Valghøsten {{year}} ga {{count}} dokumenter; en vanlig høst gir {{usual}}."
+        },
+        "documentsHoldUp": "Dokumentene holder seg bedre.",
+        "bothChanges": "I {{year}} endret avstemningene seg med {{votes}} og dokumentene med {{documents}} sammenlignet med en vanlig høst.",
+        "notYet": "Høsten {{year}} er ennå ikke i dataene.",
+        "pick": "Velg et valg for å se hvordan høsten sto seg."
+      },
+      "figure": {
+        "votes": "Avstemninger i oktober–desember {{year}}, den siste valghøsten",
+        "usual": "Avstemninger i en vanlig oktober–desember",
+        "change": "{{year}} sammenlignet med en vanlig høst",
+        "attendance": "Medlemmer til stede ved avstemninger høsten {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen verdi for denne høsten."
+      },
+      "explainer": {
+        "votes": "Avstemninger i salen i oktober–desember hvert valgår. Bred søyle valghøsten, smal søyle en vanlig høst.",
+        "documents": "Dokumenter i oktober–desember hvert valgår. Bred søyle valghøsten, smal søyle en vanlig høst."
+      },
+      "usualNote": "En vanlig høst: gjennomsnittet for oktober–desember i år uten valg, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–desember {{year}} er ennå ikke i dataene.",
+      "unusualNote": "«Hvor uvanlig» er dataenes egen klassifisering.",
+      "unusual": {
+        "NORMAL": "Normal",
+        "ELEVATED": "Forhøyet",
+        "NOTABLE": "Bemerkelsesverdig"
+      },
+      "table": {
+        "caption": {
+          "votes": "Avstemninger i oktober–desember hvert valgår sammenlignet med en vanlig høst",
+          "documents": "Dokumenter i oktober–desember hvert valgår sammenlignet med en vanlig høst"
+        },
+        "year": "Valgår",
+        "change": "Sammenlignet med vanlig"
+      },
+      "drill": {
+        "title": "den høsten sammenlignet med en vanlig høst",
+        "what": "den høsten i tall",
+        "link": "Åpne alle høster siden {{first}}",
+        "more": "Oktober–desember {{year}} sammenlignet med en gjennomsnittlig høst.",
+        "none": "Dataene har ingen tall for denne høsten.",
+        "votes": "Avstemninger",
+        "votesChange": "{{count}} ({{change}} sammenlignet med vanlig)",
+        "documents": "Dokumenter",
+        "attendance": "Oppmøte",
+        "unusual": "Hvor uvanlig"
+      },
+      "youGet": {
+        "summary": "Hvordan valghøster står seg mot en vanlig høst, i avstemninger og dokumenter.",
+        "figures": "Avstemninger den siste valghøsten og i en vanlig høst, endringen og oppmøtet, med dato og kilde.",
+        "comparison": "Hver valghøst siden 2002 sammenlignet med en vanlig høst.",
+        "drill": "Den høsten i tall: avstemninger, dokumenter, oppmøte og hvor uvanlig den var."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Hva skjer i det siste året før et valg?",
+      "lead": "Avstemninger og dokumenter per kvartal i hvert valgår.",
+      "yearPart": "{{year}} (bare {{span}})",
+      "explainer": "Avstemninger i salen per kvartal i hvert valgår siden {{first}}; tabellen viser også dokumentene.",
+      "explainerGap": "Dataene har ingen tall for juli–september i noe valgår, så det kvartalet er tomt.",
+      "explainerFirst": "{{year}} omfatter bare {{span}}.",
+      "explainerLast": "{{year}} går til {{month}}.",
+      "explainerBoth": "{{first}} omfatter bare {{span}}, og {{last}} går til {{month}}.",
+      "table": {
+        "caption": "Avstemninger og dokumenter per kvartal i hvert valgår",
+        "year": "Valgår",
+        "quarter": "Kvartal",
+        "votes": "Avstemninger",
+        "documents": "Dokumenter"
+      }
     },
     "anomalyDetection": {
       "title": "Uvanlige kvartaler",

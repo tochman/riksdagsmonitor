@@ -19,7 +19,6 @@ import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
 import { partiesView } from '../../src/browser/dashboard-views/existing/parties.js';
 import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
-import { preElectionView } from '../../src/browser/dashboard-views/existing/pre-election.js';
 import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
 import { seasonalPatternsView } from '../../src/browser/dashboard-views/existing/seasonal-patterns.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
@@ -166,40 +165,7 @@ describe('seasonalPatternsView — votes per quarter', () => {
   });
 });
 
-describe('preElectionView — the fourth quarter before an election', () => {
-  const { build, periods, empty } = setUp(preElectionView, 'pre-election.csv');
-
-  it('loads the pre-election quarters', () => {
-    expect(Object.values(preElectionView.sources)[0]?.path)
-      .toBe('/cia-data/pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv');
-  });
-
-  it('has one period', () => {
-    expect(periods()).toEqual(['all']);
-  });
-
-  it('states the latest year\'s votes', () => {
-    expect(build('all').finding).toBe('dashboardViews.preElection.finding year=2025 count=17,099');
-  });
-
-  it('compares votes, documents and attendance with the year before', () => {
-    expect(build('all').figures.map((f) => [f.key, f.value, f.previous])).toEqual([
-      ['votes', 17099, 20940],
-      ['documents', 3451, 2344],
-      ['attendance', 85.7, 84.4],
-    ]);
-  });
-
-  it('charts the votes of every year', () => {
-    const { chart } = build('all');
-    expect(chart.labels).toEqual(['2023', '2024', '2025']);
-    expect(chart.series[0]?.data).toEqual([11517, 20940, 17099]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Pre-election view moved to its own tests (US-0106 U14): tests/dashboard-views/pre-election.test.ts.
 
 describe('anomalyDetectionView — unusual quarters', () => {
   const { build, periods, empty } = setUp(anomalyDetectionView, 'seasonal-anomalies.csv');

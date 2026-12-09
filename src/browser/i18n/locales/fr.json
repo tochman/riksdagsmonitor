@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Données par la plateforme CIA | Mise à jour quotidienne",
       "more_dashboards": "⚠️ Autres tableaux de bord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Intelligence des cycles électoraux (1994-2034)</span></a> <a href=\"parties_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Performance et efficacité des partis</span></a> <a href=\"committees_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Performance des commissions et analyse de réseau</span></a> <a href=\"coalitions_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Analyse des coalitions et des modèles de vote</span></a> <a href=\"seasonal-patterns_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Modèles d’activité saisonniers (2002-2025)</span></a> <a href=\"anomaly-detection_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Détection d’anomalies et système d’alerte précoce</span></a> <a href=\"ministers_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risque et influence des ministres du gouvernement</span></a> <a href=\"risk_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Évaluation des risques et détection d’anomalies</span></a>",
-      "page_title": "🗳️ Tableau de bord de suivi préélectoral (T4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Avant l'élection : scrutins et documents des automnes électoraux comparés à un automne habituel | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Aller au contenu principal",
@@ -1139,9 +1139,117 @@
       "explainer": "Les scrutins tenus chaque trimestre de l'année. Scrutins comptés : {{total}}."
     },
     "preElection": {
-      "title": "Le dernier trimestre de chaque année avant l'élection",
-      "finding": "Scrutins au dernier trimestre {{year}} : {{count}}",
-      "explainer": "Le trimestre d'octobre à décembre de chaque année avant l'élection, comparé à l'année précédente. Années comptées : {{years}}."
+      "title": "Avant l'élection",
+      "lede": "Comment le Riksdag travaille à l’automne d’une année électorale, comparé aux autres automnes.",
+      "measure": "Mesure",
+      "measures": {
+        "votes": "Scrutins",
+        "documents": "Documents"
+      },
+      "series": {
+        "election": "Automne électoral",
+        "usual": "Automne habituel"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Depuis {{year}}, les automnes électoraux comptent bien moins de scrutins que d’habitude",
+          "since": "Depuis {{year}}, les automnes électoraux comptent moins de scrutins que d’habitude",
+          "below": "L’automne électoral {{year}} a compté moins de scrutins que d’habitude",
+          "above": "L’automne électoral {{year}} a compté plus de scrutins que d’habitude",
+          "plain": "Les scrutins de chaque automne électoral comparés à un automne habituel"
+        },
+        "documents": {
+          "sinceFar": "Depuis {{year}}, les automnes électoraux produisent bien moins de documents que d’habitude",
+          "since": "Depuis {{year}}, les automnes électoraux produisent moins de documents que d’habitude",
+          "below": "L’automne électoral {{year}} a produit moins de documents que d’habitude",
+          "above": "L’automne électoral {{year}} a produit plus de documents que d’habitude",
+          "plain": "Les documents de chaque automne électoral comparés à un automne habituel"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Depuis {{since}}, la chambre tient bien moins de scrutins à l’automne électoral qu’à un automne habituel : {{count}} en {{year}} contre {{usual}}.",
+          "since": "Depuis {{since}}, la chambre tient moins de scrutins à l’automne électoral qu’à un automne habituel : {{count}} en {{year}} contre {{usual}}.",
+          "below": "À l’automne électoral {{year}}, la chambre a tenu {{count}} scrutins, moins que les {{usual}} d’un automne habituel.",
+          "above": "À l’automne électoral {{year}}, la chambre a tenu {{count}} scrutins, plus que les {{usual}} d’un automne habituel.",
+          "plain": "À l’automne électoral {{year}}, la chambre a tenu {{count}} scrutins ; un automne habituel en compte {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Depuis {{since}}, les automnes électoraux produisent bien moins de documents qu’un automne habituel : {{count}} en {{year}} contre {{usual}}.",
+          "since": "Depuis {{since}}, les automnes électoraux produisent moins de documents qu’un automne habituel : {{count}} en {{year}} contre {{usual}}.",
+          "below": "L’automne électoral {{year}} a produit {{count}} documents, moins que les {{usual}} d’un automne habituel.",
+          "above": "L’automne électoral {{year}} a produit {{count}} documents, plus que les {{usual}} d’un automne habituel.",
+          "plain": "L’automne électoral {{year}} a produit {{count}} documents ; un automne habituel en produit {{usual}}."
+        },
+        "documentsHoldUp": "Les documents résistent mieux.",
+        "bothChanges": "En {{year}}, les scrutins ont varié de {{votes}} et les documents de {{documents}} par rapport à un automne habituel.",
+        "notYet": "L’automne {{year}} n’est pas encore dans les données.",
+        "pick": "Choisissez une élection pour voir comment son automne s’est comparé."
+      },
+      "figure": {
+        "votes": "Scrutins d’octobre à décembre {{year}}, le dernier automne électoral",
+        "usual": "Scrutins d’un octobre–décembre habituel",
+        "change": "{{year}} par rapport à un automne habituel",
+        "attendance": "Députés présents aux scrutins à l’automne {{year}}"
+      },
+      "na": {
+        "noValue": "Les données n’ont pas de valeur pour cet automne."
+      },
+      "explainer": {
+        "votes": "Scrutins de la chambre d’octobre à décembre de chaque année électorale. Colonne large l’automne électoral, colonne étroite un automne habituel.",
+        "documents": "Documents d’octobre à décembre de chaque année électorale. Colonne large l’automne électoral, colonne étroite un automne habituel."
+      },
+      "usualNote": "Un automne habituel : la moyenne d’octobre–décembre des années sans élection, {{from}}–{{to}}.",
+      "notYetNote": "Octobre–décembre {{year}} n’est pas encore dans les données.",
+      "unusualNote": "« Degré d’inhabituel » est la classification propre des données.",
+      "unusual": {
+        "NORMAL": "Normal",
+        "ELEVATED": "Élevé",
+        "NOTABLE": "Notable"
+      },
+      "table": {
+        "caption": {
+          "votes": "Scrutins d’octobre à décembre de chaque année électorale par rapport à un automne habituel",
+          "documents": "Documents d’octobre à décembre de chaque année électorale par rapport à un automne habituel"
+        },
+        "year": "Année électorale",
+        "change": "Par rapport à l’habitude"
+      },
+      "drill": {
+        "title": "cet automne par rapport à un automne habituel",
+        "what": "cet automne en chiffres",
+        "link": "Ouvrir tous les automnes depuis {{first}}",
+        "more": "Octobre–décembre {{year}} par rapport à l’automne moyen.",
+        "none": "Les données n’ont pas de chiffres pour cet automne.",
+        "votes": "Scrutins",
+        "votesChange": "{{count}} ({{change}} par rapport à l’habitude)",
+        "documents": "Documents",
+        "attendance": "Présence",
+        "unusual": "Degré d’inhabituel"
+      },
+      "youGet": {
+        "summary": "Comment les automnes électoraux se comparent à un automne habituel, en scrutins et en documents.",
+        "figures": "Scrutins du dernier automne électoral et d’un automne habituel, la variation et la présence, avec date et source.",
+        "comparison": "Chaque automne électoral depuis 2002 par rapport à un automne habituel.",
+        "drill": "Cet automne en chiffres : scrutins, documents, présence et son degré d’inhabituel."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Que se passe-t-il la dernière année avant une élection ?",
+      "lead": "Scrutins et documents par trimestre de chaque année électorale.",
+      "yearPart": "{{year}} ({{span}} seulement)",
+      "explainer": "Scrutins de la chambre par trimestre de chaque année électorale depuis {{first}} ; le tableau indique aussi les documents.",
+      "explainerGap": "Les données n’ont pas de chiffres de juillet à septembre pour aucune année électorale ; ce trimestre est donc vide.",
+      "explainerFirst": "{{year}} ne couvre que {{span}}.",
+      "explainerLast": "{{year}} va jusqu’à {{month}}.",
+      "explainerBoth": "{{first}} ne couvre que {{span}}, et {{last}} va jusqu’à {{month}}.",
+      "table": {
+        "caption": "Scrutins et documents par trimestre de chaque année électorale",
+        "year": "Année électorale",
+        "quarter": "Trimestre",
+        "votes": "Scrutins",
+        "documents": "Documents"
+      }
     },
     "anomalyDetection": {
       "title": "Trimestres inhabituels",

@@ -12,7 +12,8 @@
  *   5. /dashboards/election-cycle.html (on the framework since US-0106 U13;
  *      `election-cycle.cy.js` tests it directly, not through this inventory)
  *   6. /dashboards/seasonal-patterns.html
- *   7. /dashboards/pre-election.html
+ *   7. /dashboards/pre-election.html (on the framework since US-0106 U14;
+ *      `pre-election.cy.js` tests it directly, not through this inventory)
  *   8. /dashboards/anomaly-detection.html
  *   9. /dashboards/ministers.html
  *  10. /dashboards/risk.html
@@ -112,20 +113,6 @@ export const DASHBOARDS = Object.freeze([
     d3Containers: [
       { id: 'seasonal-heatmap', minChildren: 1 },
     ],
-  },
-  {
-    name: 'Pre-Election Dashboard',
-    slug: 'pre-election',
-    path: '/dashboards/pre-election.html',
-    containerId: 'pre-election-dashboard',
-    charts: [
-      { id: 'q4-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'election-comparison-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'deviation-radar-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'party-trends-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'yoy-waterfall-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [],
   },
   {
     name: 'Anomaly Detection Dashboard',

@@ -54,6 +54,16 @@
       "asOf": "2025-02-26",
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
+    },
+    "pre-election-autumns.csv": {
+      "asOf": "2025-12-31",
+      "source": "pre-election/view_riksdagen_q4_election_year_comparison_sample.csv",
+      "rule": "newest-record"
+    },
+    "pre-election-quarters.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
     }
   }
 }

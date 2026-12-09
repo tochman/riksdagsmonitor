@@ -195,7 +195,7 @@ export async function renderDashboard<D>(
 
   const periodControl = (): HTMLElement => {
     const box = el('div', { class: 'rm-dashboard-period', 'data-rm-part': 'period' });
-    const labelText = text('dashboardFramework.period.label');
+    const labelText = text(view.periodLabel ?? 'dashboardFramework.period.label');
     if (periods.length > 1) {
       const select = el('select', { id: `${id}-period`, 'data-testid': 'dashboard-period-select' });
       for (const option of periods) select.append(el('option', { value: option.id }, option.label));

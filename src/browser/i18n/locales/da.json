@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data fra CIA-platformen | Opdateres dagligt",
       "more_dashboards": "⚠️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Forvalgspanel (K4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Før valget: afstemninger og dokumenter i valgefterår sammenlignet med et almindeligt efterår | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -1139,9 +1139,117 @@
       "explainer": "Afstemningerne i hvert kvartal af året. Talte afstemninger: {{total}}."
     },
     "preElection": {
-      "title": "Sidste kvartal i hvert år før valget",
-      "finding": "Afstemninger i sidste kvartal af {{year}}: {{count}}",
-      "explainer": "Kvartalet oktober til december i hvert år før valget, sammenlignet med året før. Talte år: {{years}}."
+      "title": "Før valget",
+      "lede": "Hvordan Riksdagen arbejder i efteråret i et valgår, sammenlignet med andre efterår.",
+      "measure": "Mål",
+      "measures": {
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      },
+      "series": {
+        "election": "Valgefterår",
+        "usual": "Almindeligt efterår"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Siden {{year}} har valgefterår haft langt færre afstemninger end normalt",
+          "since": "Siden {{year}} har valgefterår haft færre afstemninger end normalt",
+          "below": "Valgefteråret {{year}} havde færre afstemninger end normalt",
+          "above": "Valgefteråret {{year}} havde flere afstemninger end normalt",
+          "plain": "Afstemninger i hvert valgefterår sammenlignet med et almindeligt efterår"
+        },
+        "documents": {
+          "sinceFar": "Siden {{year}} har valgefterår givet langt færre dokumenter end normalt",
+          "since": "Siden {{year}} har valgefterår givet færre dokumenter end normalt",
+          "below": "Valgefteråret {{year}} gav færre dokumenter end normalt",
+          "above": "Valgefteråret {{year}} gav flere dokumenter end normalt",
+          "plain": "Dokumenter i hvert valgefterår sammenlignet med et almindeligt efterår"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Siden {{since}} har salen haft langt færre afstemninger i valgefterår end i et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "since": "Siden {{since}} har salen haft færre afstemninger i valgefterår end i et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "below": "I valgefteråret {{year}} havde salen {{count}} afstemninger, færre end de {{usual}} i et almindeligt efterår.",
+          "above": "I valgefteråret {{year}} havde salen {{count}} afstemninger, flere end de {{usual}} i et almindeligt efterår.",
+          "plain": "I valgefteråret {{year}} havde salen {{count}} afstemninger; et almindeligt efterår har {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Siden {{since}} har valgefterår givet langt færre dokumenter end et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "since": "Siden {{since}} har valgefterår givet færre dokumenter end et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "below": "Valgefteråret {{year}} gav {{count}} dokumenter, færre end de {{usual}} i et almindeligt efterår.",
+          "above": "Valgefteråret {{year}} gav {{count}} dokumenter, flere end de {{usual}} i et almindeligt efterår.",
+          "plain": "Valgefteråret {{year}} gav {{count}} dokumenter; et almindeligt efterår giver {{usual}}."
+        },
+        "documentsHoldUp": "Dokumenterne holder bedre stand.",
+        "bothChanges": "I {{year}} ændrede afstemningerne sig med {{votes}} og dokumenterne med {{documents}} i forhold til et almindeligt efterår.",
+        "notYet": "Efteråret {{year}} er endnu ikke i dataene.",
+        "pick": "Vælg et valg for at se, hvordan efteråret klarede sig."
+      },
+      "figure": {
+        "votes": "Afstemninger i oktober–december {{year}}, det seneste valgefterår",
+        "usual": "Afstemninger i et almindeligt oktober–december",
+        "change": "{{year}} i forhold til et almindeligt efterår",
+        "attendance": "Medlemmer til stede ved afstemninger i efteråret {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette efterår."
+      },
+      "explainer": {
+        "votes": "Afstemninger i salen i oktober–december i hvert valgår. Bred søjle valgefteråret, smal søjle et almindeligt efterår.",
+        "documents": "Dokumenter i oktober–december i hvert valgår. Bred søjle valgefteråret, smal søjle et almindeligt efterår."
+      },
+      "usualNote": "Et almindeligt efterår: gennemsnittet for oktober–december i år uden valg, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–december {{year}} er endnu ikke i dataene.",
+      "unusualNote": "»Hvor usædvanligt« er dataenes egen klassificering.",
+      "unusual": {
+        "NORMAL": "Normalt",
+        "ELEVATED": "Forhøjet",
+        "NOTABLE": "Bemærkelsesværdigt"
+      },
+      "table": {
+        "caption": {
+          "votes": "Afstemninger i oktober–december i hvert valgår sammenlignet med et almindeligt efterår",
+          "documents": "Dokumenter i oktober–december i hvert valgår sammenlignet med et almindeligt efterår"
+        },
+        "year": "Valgår",
+        "change": "I forhold til normalt"
+      },
+      "drill": {
+        "title": "det efterår sammenlignet med et almindeligt",
+        "what": "det efterår i tal",
+        "link": "Åbn alle efterår siden {{first}}",
+        "more": "Oktober–december {{year}} sammenlignet med et gennemsnitligt efterår.",
+        "none": "Dataene har ingen tal for dette efterår.",
+        "votes": "Afstemninger",
+        "votesChange": "{{count}} ({{change}} i forhold til normalt)",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde",
+        "unusual": "Hvor usædvanligt"
+      },
+      "youGet": {
+        "summary": "Hvordan valgefterår klarer sig mod et almindeligt efterår, i afstemninger og dokumenter.",
+        "figures": "Afstemninger i det seneste valgefterår og i et almindeligt efterår, ændringen og fremmødet, med dato og kilde.",
+        "comparison": "Hvert valgefterår siden 2002 sammenlignet med et almindeligt efterår.",
+        "drill": "Det efterår i tal: afstemninger, dokumenter, fremmøde og hvor usædvanligt det var."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Hvad sker der i det sidste år før et valg?",
+      "lead": "Afstemninger og dokumenter pr. kvartal i hvert valgår.",
+      "yearPart": "{{year}} (kun {{span}})",
+      "explainer": "Afstemninger i salen pr. kvartal i hvert valgår siden {{first}}; tabellen viser også dokumenterne.",
+      "explainerGap": "Dataene har ingen tal for juli–september i noget valgår, så det kvartal er tomt.",
+      "explainerFirst": "{{year}} omfatter kun {{span}}.",
+      "explainerLast": "{{year}} går til {{month}}.",
+      "explainerBoth": "{{first}} omfatter kun {{span}}, og {{last}} går til {{month}}.",
+      "table": {
+        "caption": "Afstemninger og dokumenter pr. kvartal i hvert valgår",
+        "year": "Valgår",
+        "quarter": "Kvartal",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      }
     },
     "anomalyDetection": {
       "title": "Usædvanlige kvartaler",

@@ -19,6 +19,7 @@ import Papa from 'papaparse';
 import type { LoadedTables, Translate } from '../../src/browser/dashboard-framework/types.js';
 import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
+import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
 import {
   parseBallotPartyRows,
   parseGovernmentRoles,
@@ -86,6 +87,24 @@ export function copyElectionCycleFixtures(ciaDir: string): void {
     ['election-cycle-years.csv', ELECTION_CYCLE_EXPORTS.years],
     ['seasonal-quarterly-activity.csv', ELECTION_CYCLE_EXPORTS.quarters],
     ['party-effectiveness-trends.csv', ELECTION_CYCLE_EXPORTS.parties],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
+}
+
+/**
+ * Copy the Pre-election builder's export fixtures (US-0106 U14) into
+ * `ciaDir`, in the subfolders the real exports live in, so a run of every
+ * builder module finds them. The quarterly export is the one the Election
+ * cycle fixtures already place.
+ */
+export function copyPreElectionFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['q4-election-year-comparison.csv', PRE_ELECTION_EXPORTS.autumns],
+    ['seasonal-quarterly-activity.csv', PRE_ELECTION_EXPORTS.quarters],
   ];
   for (const [fixture, target] of fixtures) {
     const path = join(ciaDir, target);

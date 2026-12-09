@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 매일 업데이트",
       "more_dashboards": "⚠️ 더 많은 대시보드",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span></a> <a href=\"parties_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 정당 성과 및 효과성</span></a> <a href=\"committees_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span></a> <a href=\"coalitions_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 연정 및 투표 패턴 분석</span></a> <a href=\"seasonal-patterns_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 계절별 활동 패턴(2002-2025)</span></a> <a href=\"anomaly-detection_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span></a> <a href=\"ministers_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span></a> <a href=\"risk_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 위험 평가 및 이상 탐지</span></a>",
-      "page_title": "🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "선거 전: 선거철 가을의 표결과 문서를 보통 가을과 비교 | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "본문으로 건너뛰기",
@@ -1139,9 +1139,117 @@
       "explainer": "한 해의 각 분기에 실시된 표결입니다. 집계된 표결: {{total}}."
     },
     "preElection": {
-      "title": "선거 전 각 해의 마지막 분기",
-      "finding": "{{year}}년 마지막 분기의 표결: {{count}}",
-      "explainer": "선거 전 각 해의 10월부터 12월까지 분기를 전년과 비교합니다. 집계된 연도: {{years}}."
+      "title": "선거 전",
+      "lede": "선거가 있는 해의 가을에 릭스다그가 어떻게 일하는지 다른 해의 가을과 비교합니다.",
+      "measure": "지표",
+      "measures": {
+        "votes": "표결",
+        "documents": "문서"
+      },
+      "series": {
+        "election": "선거철 가을",
+        "usual": "보통 가을"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "{{year}}년 이후 선거철 가을의 표결은 평소보다 훨씬 적었습니다",
+          "since": "{{year}}년 이후 선거철 가을의 표결은 평소보다 적었습니다",
+          "below": "{{year}}년 선거철 가을의 표결은 평소보다 적었습니다",
+          "above": "{{year}}년 선거철 가을의 표결은 평소보다 많았습니다",
+          "plain": "각 선거철 가을의 표결을 보통 가을과 비교"
+        },
+        "documents": {
+          "sinceFar": "{{year}}년 이후 선거철 가을의 문서는 평소보다 훨씬 적었습니다",
+          "since": "{{year}}년 이후 선거철 가을의 문서는 평소보다 적었습니다",
+          "below": "{{year}}년 선거철 가을의 문서는 평소보다 적었습니다",
+          "above": "{{year}}년 선거철 가을의 문서는 평소보다 많았습니다",
+          "plain": "각 선거철 가을의 문서를 보통 가을과 비교"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "{{since}}년 이후 본회의는 선거철 가을에 보통 가을보다 훨씬 적게 표결했습니다. {{year}}년은 {{count}}건, 보통은 {{usual}}건입니다.",
+          "since": "{{since}}년 이후 본회의는 선거철 가을에 보통 가을보다 적게 표결했습니다. {{year}}년은 {{count}}건, 보통은 {{usual}}건입니다.",
+          "below": "{{year}}년 선거철 가을 본회의 표결은 {{count}}건으로 보통 가을의 {{usual}}건보다 적었습니다.",
+          "above": "{{year}}년 선거철 가을 본회의 표결은 {{count}}건으로 보통 가을의 {{usual}}건보다 많았습니다.",
+          "plain": "{{year}}년 선거철 가을 본회의 표결은 {{count}}건이었고, 보통 가을은 {{usual}}건입니다."
+        },
+        "documents": {
+          "sinceFar": "{{since}}년 이후 선거철 가을의 문서는 보통 가을보다 훨씬 적었습니다. {{year}}년은 {{count}}건, 보통은 {{usual}}건입니다.",
+          "since": "{{since}}년 이후 선거철 가을의 문서는 보통 가을보다 적었습니다. {{year}}년은 {{count}}건, 보통은 {{usual}}건입니다.",
+          "below": "{{year}}년 선거철 가을의 문서는 {{count}}건으로 보통 가을의 {{usual}}건보다 적었습니다.",
+          "above": "{{year}}년 선거철 가을의 문서는 {{count}}건으로 보통 가을의 {{usual}}건보다 많았습니다.",
+          "plain": "{{year}}년 선거철 가을의 문서는 {{count}}건이었고, 보통 가을은 {{usual}}건입니다."
+        },
+        "documentsHoldUp": "문서 수는 더 잘 유지됩니다.",
+        "bothChanges": "{{year}}년에는 보통 가을과 비교해 표결이 {{votes}}, 문서가 {{documents}} 변했습니다.",
+        "notYet": "{{year}}년 가을은 아직 데이터에 없습니다.",
+        "pick": "선거를 골라 그해 가을이 평소와 어떻게 달랐는지 보세요."
+      },
+      "figure": {
+        "votes": "{{year}}년 10월–12월 표결, 가장 최근 선거철 가을",
+        "usual": "보통 10월–12월의 표결",
+        "change": "{{year}}년과 보통 가을 비교",
+        "attendance": "{{year}}년 가을 표결에 출석한 의원"
+      },
+      "na": {
+        "noValue": "이 가을의 데이터에는 값이 없습니다."
+      },
+      "explainer": {
+        "votes": "각 선거 연도 10월–12월의 본회의 표결. 넓은 막대는 선거철 가을, 좁은 막대는 보통 가을입니다.",
+        "documents": "각 선거 연도 10월–12월의 문서. 넓은 막대는 선거철 가을, 좁은 막대는 보통 가을입니다."
+      },
+      "usualNote": "보통 가을: 선거가 없는 해의 10월–12월 평균, {{from}}–{{to}}년.",
+      "notYetNote": "{{year}}년 10월–12월은 아직 데이터에 없습니다.",
+      "unusualNote": "‘얼마나 이례적인가’는 데이터 자체의 분류입니다.",
+      "unusual": {
+        "NORMAL": "보통",
+        "ELEVATED": "높음",
+        "NOTABLE": "두드러짐"
+      },
+      "table": {
+        "caption": {
+          "votes": "각 선거 연도 10월–12월의 표결과 보통 가을 비교",
+          "documents": "각 선거 연도 10월–12월의 문서와 보통 가을 비교"
+        },
+        "year": "선거 연도",
+        "change": "평소 대비"
+      },
+      "drill": {
+        "title": "그 가을과 보통 가을 비교",
+        "what": "그 가을의 수치",
+        "link": "{{first}}년 이후 모든 가을 열기",
+        "more": "{{year}}년 10월–12월과 평균 가을 비교.",
+        "none": "이 가을의 수치는 데이터에 없습니다.",
+        "votes": "표결",
+        "votesChange": "{{count}} (평소 대비 {{change}})",
+        "documents": "문서",
+        "attendance": "출석률",
+        "unusual": "얼마나 이례적인가"
+      },
+      "youGet": {
+        "summary": "선거철 가을이 보통 가을과 비교해 표결과 문서에서 어떤지 보여 줍니다.",
+        "figures": "가장 최근 선거철 가을과 보통 가을의 표결, 변화율과 출석률을 날짜와 출처와 함께.",
+        "comparison": "2002년 이후 각 선거철 가을과 보통 가을 비교.",
+        "drill": "그 가을의 수치: 표결, 문서, 출석률, 이례적인 정도."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "선거 전 마지막 1년에는 무슨 일이 일어날까?",
+      "lead": "각 선거 연도의 분기별 표결과 문서.",
+      "yearPart": "{{year}}년 ({{span}}만)",
+      "explainer": "{{first}}년 이후 각 선거 연도의 분기별 본회의 표결. 표에는 문서도 나옵니다.",
+      "explainerGap": "어느 선거 연도에도 7월–9월 수치가 데이터에 없어 그 분기는 비어 있습니다.",
+      "explainerFirst": "{{year}}년은 {{span}}만 포함합니다.",
+      "explainerLast": "{{year}}년은 {{month}}까지입니다.",
+      "explainerBoth": "{{first}}년은 {{span}}만 포함하고, {{last}}년은 {{month}}까지입니다.",
+      "table": {
+        "caption": "각 선거 연도의 분기별 표결과 문서",
+        "year": "선거 연도",
+        "quarter": "분기",
+        "votes": "표결",
+        "documents": "문서"
+      }
     },
     "anomalyDetection": {
       "title": "이례적인 분기",

@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 每日更新",
       "more_dashboards": "⚠️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🗳️ 选前监测仪表板 (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "选举之前：选举年秋季的表决和文件与通常秋季比较 | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "跳转到主要内容",
@@ -1139,9 +1139,117 @@
       "explainer": "一年中每个季度举行的表决。统计的表决：{{total}}。"
     },
     "preElection": {
-      "title": "选举前每年的最后一个季度",
-      "finding": "{{year}}年最后一个季度的表决：{{count}}",
-      "explainer": "选举前每年10月至12月的季度，与前一年比较。统计的年份：{{years}}。"
+      "title": "选举之前",
+      "lede": "议会在选举年秋季如何运作，与其他年份的秋季相比。",
+      "measure": "指标",
+      "measures": {
+        "votes": "表决",
+        "documents": "文件"
+      },
+      "series": {
+        "election": "选举年秋季",
+        "usual": "通常秋季"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "自{{year}}年以来，选举年秋季的表决远少于往常",
+          "since": "自{{year}}年以来，选举年秋季的表决少于往常",
+          "below": "{{year}}年选举年秋季的表决少于往常",
+          "above": "{{year}}年选举年秋季的表决多于往常",
+          "plain": "每个选举年秋季的表决与通常秋季比较"
+        },
+        "documents": {
+          "sinceFar": "自{{year}}年以来，选举年秋季的文件远少于往常",
+          "since": "自{{year}}年以来，选举年秋季的文件少于往常",
+          "below": "{{year}}年选举年秋季的文件少于往常",
+          "above": "{{year}}年选举年秋季的文件多于往常",
+          "plain": "每个选举年秋季的文件与通常秋季比较"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "自{{since}}年以来，议会全体会议在选举年秋季的表决远少于通常秋季：{{year}}年为{{count}}次，通常为{{usual}}次。",
+          "since": "自{{since}}年以来，议会全体会议在选举年秋季的表决少于通常秋季：{{year}}年为{{count}}次，通常为{{usual}}次。",
+          "below": "{{year}}年选举年秋季，全体会议表决{{count}}次，少于通常秋季的{{usual}}次。",
+          "above": "{{year}}年选举年秋季，全体会议表决{{count}}次，多于通常秋季的{{usual}}次。",
+          "plain": "{{year}}年选举年秋季，全体会议表决{{count}}次；通常秋季为{{usual}}次。"
+        },
+        "documents": {
+          "sinceFar": "自{{since}}年以来，选举年秋季的文件远少于通常秋季：{{year}}年为{{count}}份，通常为{{usual}}份。",
+          "since": "自{{since}}年以来，选举年秋季的文件少于通常秋季：{{year}}年为{{count}}份，通常为{{usual}}份。",
+          "below": "{{year}}年选举年秋季产生{{count}}份文件，少于通常秋季的{{usual}}份。",
+          "above": "{{year}}年选举年秋季产生{{count}}份文件，多于通常秋季的{{usual}}份。",
+          "plain": "{{year}}年选举年秋季产生{{count}}份文件；通常秋季为{{usual}}份。"
+        },
+        "documentsHoldUp": "文件数量保持得更好。",
+        "bothChanges": "{{year}}年与通常秋季相比，表决变化{{votes}}，文件变化{{documents}}。",
+        "notYet": "{{year}}年秋季尚未进入数据。",
+        "pick": "选择一次选举，看看其秋季与往常相比如何。"
+      },
+      "figure": {
+        "votes": "{{year}}年10月–12月的表决，最近一个选举年秋季",
+        "usual": "通常10月–12月的表决",
+        "change": "{{year}}年与通常秋季相比",
+        "attendance": "{{year}}年秋季出席表决的议员"
+      },
+      "na": {
+        "noValue": "数据中没有该秋季的数值。"
+      },
+      "explainer": {
+        "votes": "每个选举年10月–12月的全体会议表决。宽柱为选举年秋季，窄柱为通常秋季。",
+        "documents": "每个选举年10月–12月的文件。宽柱为选举年秋季，窄柱为通常秋季。"
+      },
+      "usualNote": "通常秋季：无选举年份10月–12月的平均值，{{from}}–{{to}}年。",
+      "notYetNote": "{{year}}年10月–12月尚未进入数据。",
+      "unusualNote": "“异常程度”是数据本身的分类。",
+      "unusual": {
+        "NORMAL": "正常",
+        "ELEVATED": "偏高",
+        "NOTABLE": "显著"
+      },
+      "table": {
+        "caption": {
+          "votes": "每个选举年10月–12月的表决与通常秋季比较",
+          "documents": "每个选举年10月–12月的文件与通常秋季比较"
+        },
+        "year": "选举年",
+        "change": "与往常相比"
+      },
+      "drill": {
+        "title": "该秋季与通常秋季比较",
+        "what": "该秋季的数字",
+        "link": "打开{{first}}年以来的所有秋季",
+        "more": "{{year}}年10月–12月与平均秋季比较。",
+        "none": "数据中没有该秋季的数字。",
+        "votes": "表决",
+        "votesChange": "{{count}}（与往常相比{{change}}）",
+        "documents": "文件",
+        "attendance": "出席率",
+        "unusual": "异常程度"
+      },
+      "youGet": {
+        "summary": "选举年秋季与通常秋季在表决和文件上的比较。",
+        "figures": "最近一个选举年秋季和通常秋季的表决、变化和出席率，附日期和来源。",
+        "comparison": "2002年以来每个选举年秋季与通常秋季比较。",
+        "drill": "该秋季的数字：表决、文件、出席率和异常程度。"
+      }
+    },
+    "preElectionQuarters": {
+      "title": "选举前最后一年会发生什么？",
+      "lead": "每个选举年按季度的表决和文件。",
+      "yearPart": "{{year}}年（仅{{span}}）",
+      "explainer": "{{first}}年以来每个选举年按季度的全体会议表决；表格中也列出文件。",
+      "explainerGap": "数据中没有任何选举年7月–9月的数字，因此该季度为空。",
+      "explainerFirst": "{{year}}年仅包含{{span}}。",
+      "explainerLast": "{{year}}年截至{{month}}。",
+      "explainerBoth": "{{first}}年仅包含{{span}}，{{last}}年截至{{month}}。",
+      "table": {
+        "caption": "每个选举年按季度的表决和文件",
+        "year": "选举年",
+        "quarter": "季度",
+        "votes": "表决",
+        "documents": "文件"
+      }
     },
     "anomalyDetection": {
       "title": "异常季度",

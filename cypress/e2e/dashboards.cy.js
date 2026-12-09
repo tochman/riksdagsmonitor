@@ -142,8 +142,12 @@ describe('Dashboard Functionality', () => {
       cy.get('#pre-election-dashboard').should('exist');
     });
     
-    it('should show status cards', () => {
-      cy.get('.status-card').should('have.length.greaterThan', 0);
+    // US-0106 U14: the hard-coded status cards are gone; the page is on the
+    // framework, tested in dashboards-per-chart/pre-election.cy.js.
+    it('should have the framework section and its "More charts" view', () => {
+      cy.get('[data-rm-dashboard="pre-election"]').should('exist');
+      cy.get('[data-rm-dashboard-view="pre-election-quarters"]').should('exist');
+      cy.get('.status-card').should('not.exist');
     });
   });
   

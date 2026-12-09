@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | Updated Daily",
       "more_dashboards": "⚠️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Skip to main content",
@@ -1139,9 +1139,117 @@
       "explainer": "The votes held in each quarter of the year. Votes counted: {{total}}."
     },
     "preElection": {
-      "title": "The last quarter of each year before the election",
-      "finding": "Votes held in the last quarter of {{year}}: {{count}}",
-      "explainer": "The October to December quarter of each year before the election, compared with the year before. Years counted: {{years}}."
+      "title": "Pre-election",
+      "lede": "How the Riksdag works in the autumn of an election year, compared with other autumns.",
+      "measure": "Measure",
+      "measures": {
+        "votes": "Votes",
+        "documents": "Documents"
+      },
+      "series": {
+        "election": "Election autumn",
+        "usual": "Usual autumn"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Since {{year}}, election autumns have brought far fewer votes than usual",
+          "since": "Since {{year}}, election autumns have brought fewer votes than usual",
+          "below": "In {{year}}, the election autumn brought fewer votes than usual",
+          "above": "In {{year}}, the election autumn brought more votes than usual",
+          "plain": "Votes in each election autumn against a usual autumn"
+        },
+        "documents": {
+          "sinceFar": "Since {{year}}, election autumns have brought far fewer documents than usual",
+          "since": "Since {{year}}, election autumns have brought fewer documents than usual",
+          "below": "In {{year}}, the election autumn brought fewer documents than usual",
+          "above": "In {{year}}, the election autumn brought more documents than usual",
+          "plain": "Documents in each election autumn against a usual autumn"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Since {{since}} the chamber has held far fewer votes in election autumns than in a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "since": "Since {{since}} the chamber has held fewer votes in election autumns than in a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "below": "In {{year}} the chamber held {{count}} votes in the election autumn, fewer than the {{usual}} of a usual autumn.",
+          "above": "In {{year}} the chamber held {{count}} votes in the election autumn, more than the {{usual}} of a usual autumn.",
+          "plain": "In {{year}} the chamber held {{count}} votes in the election autumn; a usual autumn has {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Since {{since}} election autumns have brought far fewer documents than a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "since": "Since {{since}} election autumns have brought fewer documents than a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "below": "In {{year}} the election autumn brought {{count}} documents, fewer than the {{usual}} of a usual autumn.",
+          "above": "In {{year}} the election autumn brought {{count}} documents, more than the {{usual}} of a usual autumn.",
+          "plain": "In {{year}} the election autumn brought {{count}} documents; a usual autumn has {{usual}}."
+        },
+        "documentsHoldUp": "Documents hold up better.",
+        "bothChanges": "In {{year}}, votes changed by {{votes}} and documents by {{documents}} against a usual autumn.",
+        "notYet": "The autumn of {{year}} is not in the data yet.",
+        "pick": "Pick an election to see how its autumn compared."
+      },
+      "figure": {
+        "votes": "Votes in October–December {{year}}, the last election autumn",
+        "usual": "Votes in a usual October–December",
+        "change": "{{year}} against a usual autumn",
+        "attendance": "Members present for votes in autumn {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this autumn."
+      },
+      "explainer": {
+        "votes": "Votes in the chamber in October–December of each election year. Wide column the election autumn, narrow column a usual autumn.",
+        "documents": "Documents in October–December of each election year. Wide column the election autumn, narrow column a usual autumn."
+      },
+      "usualNote": "A usual autumn: the average October–December of years without an election, {{from}}–{{to}}.",
+      "notYetNote": "October–December {{year}} is not in the data yet.",
+      "unusualNote": "“How unusual” is the data’s own classification.",
+      "unusual": {
+        "NORMAL": "Normal",
+        "ELEVATED": "Elevated",
+        "NOTABLE": "Notable"
+      },
+      "table": {
+        "caption": {
+          "votes": "Votes in October–December of each election year against a usual autumn",
+          "documents": "Documents in October–December of each election year against a usual autumn"
+        },
+        "year": "Election year",
+        "change": "Against usual"
+      },
+      "drill": {
+        "title": "that autumn against a usual one",
+        "what": "that autumn in figures",
+        "link": "Open every autumn since {{first}}",
+        "more": "October–December {{year}} against the average autumn.",
+        "none": "The data has no figures for this autumn.",
+        "votes": "Votes",
+        "votesChange": "{{count}} ({{change}} against usual)",
+        "documents": "Documents",
+        "attendance": "Attendance",
+        "unusual": "How unusual"
+      },
+      "youGet": {
+        "summary": "How election autumns compare with a usual autumn, in votes and documents.",
+        "figures": "Votes in the last election autumn and in a usual one, the change and attendance, with date and source.",
+        "comparison": "Each election autumn since 2002 against a usual autumn.",
+        "drill": "That autumn in figures: votes, documents, attendance and how unusual it was."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "What happens in the last year before an election?",
+      "lead": "Votes and documents per quarter in each election year.",
+      "yearPart": "{{year}} ({{span}} only)",
+      "explainer": "Votes in the chamber per quarter of each election year since {{first}}; the table also lists the documents.",
+      "explainerGap": "The data has no July–September figures for any election year, so that quarter is a gap.",
+      "explainerFirst": "{{year}} holds {{span}} only.",
+      "explainerLast": "{{year}} runs to {{month}}.",
+      "explainerBoth": "{{first}} holds {{span}} only, and {{last}} runs to {{month}}.",
+      "table": {
+        "caption": "Votes and documents per quarter in each election year",
+        "year": "Election year",
+        "quarter": "Quarter",
+        "votes": "Votes",
+        "documents": "Documents"
+      }
     },
     "anomalyDetection": {
       "title": "Unusual quarters",

@@ -1,0 +1,3 @@
+year,is_election_year,total_ballots,active_politicians,attendance_rate,documents_produced,baseline_ballots,baseline_docs,baseline_attendance,ballot_deviation_from_baseline,doc_deviation_from_baseline,attendance_deviation_from_baseline,ballot_percent_change,doc_percent_change,q4_pattern,ballot_z_score,doc_z_score,attendance_z_score,activity_classification
+2025,f,49,359,85.83,3451,93.22,2963.67,82.3,,,,-47.44,16.44,NORMAL_Q4,,,,NOTABLE
+2022,t,31,357,85.19,2538,93.22,2963.67,82.3,,,,-66.75,-14.36,NORMAL_ELECTION_Q4,,,,ELEVATED

@@ -643,7 +643,7 @@
       "data_by_cia_platform_updated": "📊 Daten von der CIA-Plattform | Täglich aktualisiert",
       "more_dashboards": "⚠️ Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Vor der Wahl: Abstimmungen und Dokumente in Wahlherbsten gegenüber einem üblichen Herbst | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1139,9 +1139,117 @@
       "explainer": "Die Abstimmungen in jedem Quartal des Jahres. Gezählte Abstimmungen: {{total}}."
     },
     "preElection": {
-      "title": "Das letzte Quartal jedes Jahres vor der Wahl",
-      "finding": "Abstimmungen im letzten Quartal {{year}}: {{count}}",
-      "explainer": "Das Quartal Oktober bis Dezember jedes Jahres vor der Wahl, verglichen mit dem Vorjahr. Gezählte Jahre: {{years}}."
+      "title": "Vor der Wahl",
+      "lede": "Wie der Reichstag im Herbst eines Wahljahres arbeitet, verglichen mit anderen Herbsten.",
+      "measure": "Messgröße",
+      "measures": {
+        "votes": "Abstimmungen",
+        "documents": "Dokumente"
+      },
+      "series": {
+        "election": "Wahlherbst",
+        "usual": "Üblicher Herbst"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Seit {{year}} gab es in Wahlherbsten weit weniger Abstimmungen als üblich",
+          "since": "Seit {{year}} gab es in Wahlherbsten weniger Abstimmungen als üblich",
+          "below": "Im Wahlherbst {{year}} gab es weniger Abstimmungen als üblich",
+          "above": "Im Wahlherbst {{year}} gab es mehr Abstimmungen als üblich",
+          "plain": "Abstimmungen in jedem Wahlherbst, verglichen mit einem üblichen Herbst"
+        },
+        "documents": {
+          "sinceFar": "Seit {{year}} brachten Wahlherbste weit weniger Dokumente als üblich",
+          "since": "Seit {{year}} brachten Wahlherbste weniger Dokumente als üblich",
+          "below": "Der Wahlherbst {{year}} brachte weniger Dokumente als üblich",
+          "above": "Der Wahlherbst {{year}} brachte mehr Dokumente als üblich",
+          "plain": "Dokumente in jedem Wahlherbst, verglichen mit einem üblichen Herbst"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Seit {{since}} hielt die Kammer in Wahlherbsten weit weniger Abstimmungen ab als in einem üblichen Herbst: {{count}} im Jahr {{year}} gegenüber {{usual}}.",
+          "since": "Seit {{since}} hielt die Kammer in Wahlherbsten weniger Abstimmungen ab als in einem üblichen Herbst: {{count}} im Jahr {{year}} gegenüber {{usual}}.",
+          "below": "Im Wahlherbst {{year}} hielt die Kammer {{count}} Abstimmungen ab, weniger als die {{usual}} eines üblichen Herbstes.",
+          "above": "Im Wahlherbst {{year}} hielt die Kammer {{count}} Abstimmungen ab, mehr als die {{usual}} eines üblichen Herbstes.",
+          "plain": "Im Wahlherbst {{year}} hielt die Kammer {{count}} Abstimmungen ab; ein üblicher Herbst hat {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Seit {{since}} brachten Wahlherbste weit weniger Dokumente als ein üblicher Herbst: {{count}} im Jahr {{year}} gegenüber {{usual}}.",
+          "since": "Seit {{since}} brachten Wahlherbste weniger Dokumente als ein üblicher Herbst: {{count}} im Jahr {{year}} gegenüber {{usual}}.",
+          "below": "Der Wahlherbst {{year}} brachte {{count}} Dokumente, weniger als die {{usual}} eines üblichen Herbstes.",
+          "above": "Der Wahlherbst {{year}} brachte {{count}} Dokumente, mehr als die {{usual}} eines üblichen Herbstes.",
+          "plain": "Der Wahlherbst {{year}} brachte {{count}} Dokumente; ein üblicher Herbst bringt {{usual}}."
+        },
+        "documentsHoldUp": "Die Dokumente halten sich besser.",
+        "bothChanges": "Im Jahr {{year}} veränderten sich die Abstimmungen um {{votes}} und die Dokumente um {{documents}} gegenüber einem üblichen Herbst.",
+        "notYet": "Der Herbst {{year}} ist noch nicht in den Daten.",
+        "pick": "Wählen Sie eine Wahl, um zu sehen, wie ihr Herbst abschnitt."
+      },
+      "figure": {
+        "votes": "Abstimmungen Oktober–Dezember {{year}}, der letzte Wahlherbst",
+        "usual": "Abstimmungen in einem üblichen Oktober–Dezember",
+        "change": "{{year}} gegenüber einem üblichen Herbst",
+        "attendance": "Bei Abstimmungen anwesende Abgeordnete im Herbst {{year}}"
+      },
+      "na": {
+        "noValue": "Die Daten haben für diesen Herbst keinen Wert."
+      },
+      "explainer": {
+        "votes": "Abstimmungen in der Kammer im Oktober–Dezember jedes Wahljahres. Breite Säule der Wahlherbst, schmale Säule ein üblicher Herbst.",
+        "documents": "Dokumente im Oktober–Dezember jedes Wahljahres. Breite Säule der Wahlherbst, schmale Säule ein üblicher Herbst."
+      },
+      "usualNote": "Ein üblicher Herbst: der Durchschnitt von Oktober–Dezember in Jahren ohne Wahl, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–Dezember {{year}} ist noch nicht in den Daten.",
+      "unusualNote": "„Wie ungewöhnlich“ ist die eigene Einstufung der Daten.",
+      "unusual": {
+        "NORMAL": "Normal",
+        "ELEVATED": "Erhöht",
+        "NOTABLE": "Auffällig"
+      },
+      "table": {
+        "caption": {
+          "votes": "Abstimmungen im Oktober–Dezember jedes Wahljahres gegenüber einem üblichen Herbst",
+          "documents": "Dokumente im Oktober–Dezember jedes Wahljahres gegenüber einem üblichen Herbst"
+        },
+        "year": "Wahljahr",
+        "change": "Gegenüber üblich"
+      },
+      "drill": {
+        "title": "dieser Herbst gegenüber einem üblichen",
+        "what": "dieser Herbst in Zahlen",
+        "link": "Alle Herbste seit {{first}} öffnen",
+        "more": "Oktober–Dezember {{year}} gegenüber dem durchschnittlichen Herbst.",
+        "none": "Die Daten haben keine Zahlen für diesen Herbst.",
+        "votes": "Abstimmungen",
+        "votesChange": "{{count}} ({{change}} gegenüber üblich)",
+        "documents": "Dokumente",
+        "attendance": "Anwesenheit",
+        "unusual": "Wie ungewöhnlich"
+      },
+      "youGet": {
+        "summary": "Wie Wahlherbste gegenüber einem üblichen Herbst abschneiden, bei Abstimmungen und Dokumenten.",
+        "figures": "Abstimmungen im letzten Wahlherbst und in einem üblichen Herbst, die Veränderung und die Anwesenheit, mit Datum und Quelle.",
+        "comparison": "Jeder Wahlherbst seit 2002 gegenüber einem üblichen Herbst.",
+        "drill": "Dieser Herbst in Zahlen: Abstimmungen, Dokumente, Anwesenheit und wie ungewöhnlich er war."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Was geschieht im letzten Jahr vor einer Wahl?",
+      "lead": "Abstimmungen und Dokumente pro Quartal in jedem Wahljahr.",
+      "yearPart": "{{year}} (nur {{span}})",
+      "explainer": "Abstimmungen in der Kammer pro Quartal in jedem Wahljahr seit {{first}}; die Tabelle nennt auch die Dokumente.",
+      "explainerGap": "Die Daten haben für kein Wahljahr Zahlen für Juli–September, daher fehlt dieses Quartal.",
+      "explainerFirst": "{{year}} umfasst nur {{span}}.",
+      "explainerLast": "{{year}} reicht bis {{month}}.",
+      "explainerBoth": "{{first}} umfasst nur {{span}}, und {{last}} reicht bis {{month}}.",
+      "table": {
+        "caption": "Abstimmungen und Dokumente pro Quartal in jedem Wahljahr",
+        "year": "Wahljahr",
+        "quarter": "Quartal",
+        "votes": "Abstimmungen",
+        "documents": "Dokumente"
+      }
     },
     "anomalyDetection": {
       "title": "Ungewöhnliche Quartale",

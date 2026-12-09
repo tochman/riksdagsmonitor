@@ -58,13 +58,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       hasD3: true,
       d3Container: 'seasonal-heatmap'
     },
-    {
-      id: 'pre-election-dashboard',
-      slug: 'pre-election',
-      name: 'Pre-Election Dashboard',
-      charts: ['q4-timeline-chart', 'election-comparison-chart', 'deviation-radar-chart', 'party-trends-chart', 'yoy-waterfall-chart'],
-      hasD3: false // warning-matrix is a non-canvas region, not a D3 container
-    },
+    // Pre-election (US-0106 U14) is on the framework now; its spec is
+    // dashboards-per-chart/pre-election.cy.js.
     {
       id: 'anomaly-detection-dashboard',
       slug: 'anomaly-detection',
