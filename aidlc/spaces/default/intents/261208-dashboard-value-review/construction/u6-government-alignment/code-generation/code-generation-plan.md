@@ -182,11 +182,11 @@ There is no server or endpoint layer.
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/government-alignment.test.ts tests/dashboard-views/attendance.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts` and record the baseline. Story: US5.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/government-alignment.test.ts tests/dashboard-views/attendance.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts` and record the baseline. Story: US5.1.
 
 ### Data access: the government-alignment builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/government-alignment-module.test.ts` (8 tests) against small fixtures with the two exports' real headers, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/government-alignment-module.test.ts` (8 tests) against small fixtures with the two exports' real headers, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - The chosen session is the newest with at least 200 counted votes, and a later thin session is passed over.
   - `government-alignment.csv` holds that session's parties with their counts, the government flag and seats, and no "no party" row.
@@ -197,12 +197,12 @@ There is no server or endpoint layer.
   - `data-dates.json` gets the chosen session's newest vote date.
 
   Update the Government alignment cases in `tests/dashboard-summaries/summaries.test.ts`, `data-builder.test.ts` and `build-script.test.ts` (one more prepared file). Story: US5.1 (AC5.1.1, AC5.1.2).
-- [ ] **Step 3: Green.** Rewrite `scripts/build-dashboard-summaries/modules/government-alignment.ts` and the summary builder `src/browser/dashboard-views/summaries/government-alignment.ts`, and add the new source in `summaries/common.ts`. Story: US5.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the eight bars, the 479 votes, the finding and the term figures with the board. Any difference is written down for the maintainer (FR2.3). Story: US5.1.
+- [x] **Step 3: Green.** Rewrite `scripts/build-dashboard-summaries/modules/government-alignment.ts` and the summary builder `src/browser/dashboard-views/summaries/government-alignment.ts`, and add the new source in `summaries/common.ts`. Story: US5.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the eight bars, the 479 votes, the finding and the term figures with the board. Any difference is written down for the maintainer (FR2.3). Story: US5.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Rewrite `tests/dashboard-views/government-alignment.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Rewrite `tests/dashboard-views/government-alignment.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - There is no period picker: the view offers only the session in the file.
   - The chart has one bar per party, highest first and equal shares in code order. Labels are the full names with codes, the values are whole percent and beside the bars.
   - The finding compares the top opposition party with the largest opposition party, and uses the other wording when they are the same party (open point 1).
@@ -214,24 +214,24 @@ There is no server or endpoint layer.
   - The sources are the prepared files only.
 
   Story: US5.1 (AC5.1.1, AC5.1.2).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/government-alignment-terms.test.ts` (4 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/government-alignment-terms.test.ts` (4 tests) and record the failing output:
   - One line per party across the full-record terms, oldest first.
   - The table lists each term's share, votes with the government and votes counted per party.
   - The title and line are the board's, with the government-change note.
   - Empty data gives the empty result.
 
   Story: US5.1.
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Move `partyName` to `src/browser/dashboard-views/shared.ts` and import it in the Attendance views.
   - Rewrite `src/browser/dashboard-views/government-alignment.ts`, and add `government-alignment-terms.ts` beside it.
   - Add every new text key under `dashboardViews.governmentAlignment.*` and `dashboardViews.governmentAlignmentTerms.*` in all 14 locale files, and remove the keys only the old view used. Update `i18n/text-rules.json`.
 
   Story: US5.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green, including Attendance's own test file (it is run because its import changed). ESLint and `tsc` must be clean. Story: US5.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green, including Attendance's own test file (it is run because its import changed). ESLint and `tsc` must be clean. Story: US5.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/government-alignment-page.test.ts` (6 tests) and update the Government alignment case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/government-alignment-page.test.ts` (6 tests) and update the Government alignment case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
   - The page has the board's name and description.
   - It has the framework section and 1 "More charts" section with a question title.
   - It shows no summary box, key figures or subscriber-only parts.
@@ -240,27 +240,27 @@ There is no server or endpoint layer.
   - The page stays free in the access policy.
 
   The page entry test checks that it mounts the main view and the section view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US5.1 (AC5.1.1).
-- [ ] **Step 10: Red.** Add Government alignment tests to `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
+- [x] **Step 10: Red.** Add Government alignment tests to `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
   - The eight bars with full names and whole-percent values beside them, and no period picker.
   - The finding and the date line.
   - The term chart and its table.
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 11 against the existing build. Story: US5.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/government-alignment.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the breadcrumb-style back link as on Close votes; the description; the framework section; the "More charts" section; and the related list.
   - Point `src/browser/dashboard-views/pages/government-alignment.ts` at both views.
   - Update `tests/dashboard-pages.test.js` and any fixture that named the old layout, only where it references Government alignment.
 
   Story: US5.1 (AC5.1.1).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/government-alignment.html` and `npm run check:interface-text`, then tidy. Story: US5.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/government-alignment.html` and `npm run check:interface-text`, then tidy. Story: US5.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US5.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US5.1.
-- [ ] **Step 15: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US5.1 (AC5.1.3).
-- [ ] **Step 16: Story records.**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US5.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US5.1.
+- [x] **Step 15: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US5.1 (AC5.1.3).
+- [x] **Step 16: Story records.**
   - Mark Government alignment approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new and rewritten files.
 
