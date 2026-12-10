@@ -153,6 +153,7 @@ As an analyst (P2), I want the Parties dashboard to show who wins votes and who 
 - **AC7.1.3** Given each kept "More charts" chart, when the dashboard is approved, then it is drawn by the shared framework, and each chart the maintainer drops is removed.
 - **AC7.1.4** Given a member listed in the drill-down, when it renders, then the name is plain text (AC1.2.5); US11.2 turns it into a profile link when profiles exist.
 - **AC7.1.5** Given the review is done, when the maintainer approves the dashboard on the preview, then it is marked done.
+- Settled in the review (2026-12-10, [Q3]): the main chart is each party's share of votes won in the picked year (2025, 2024, 2023) against the same year of the last term; parties with equal shares are ordered larger party (by seats) first; the drill-down shows the top 3 members by all-time votes against the party, from an undated export; all three "More charts" are kept (winning share since 2002, presence per party, gaining ground 2022–2025).
 - Priority: Must. Requirements: FR4.1, FR4.2, FR4.3, FR5.1. Depends on: US1.1–US1.4, US2.1.
 
 ### US8.1 Coalitions (Group 8)

@@ -191,11 +191,11 @@ Only the Parties page, its views, its builder module, its old module and its loc
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-views/pages.test.ts tests/public-pages/dashboard-gate-wiring.test.ts` and record the baseline. Story: US7.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-views/pages.test.ts tests/public-pages/dashboard-gate-wiring.test.ts` and record the baseline. Story: US7.1.
 
 ### Data access: the parties builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/parties-module.test.ts` (8 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/parties-module.test.ts` (8 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 2 files.
   - `parties-performance.csv` holds each party's votes held, votes won and winning share per full year, with no "no party" row and no part year.
   - `parties-rebels.csv` holds the top members per party by votes against the party, ties in name order, with a count row per party and the profile flag.
@@ -206,12 +206,12 @@ Only the Parties page, its views, its builder module, its old module and its loc
   - Government parties per year come from the roles export.
 
   Update `tests/dashboard-summaries/data-builder.test.ts` and `build-script.test.ts` (two more prepared files). Story: US7.1 (AC7.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/parties.ts` with its summary builders in `src/browser/dashboard-views/summaries/parties.ts`, and add the new sources in `summaries/common.ts`. Story: US7.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the eight bars and comparisons, the four key figures, the count lines and the top members with the board and the research figures. Any difference is written down for the maintainer (FR2.3). Story: US7.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/parties.ts` with its summary builders in `src/browser/dashboard-views/summaries/parties.ts`, and add the new sources in `summaries/common.ts`. Story: US7.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record both files' row counts and sizes, and compare the eight bars and comparisons, the four key figures, the count lines and the top members with the board and the research figures. Any difference is written down for the maintainer (FR2.3). Story: US7.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Rewrite the Parties cases in `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/parties.test.ts` (14 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Rewrite the Parties cases in `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/parties.test.ts` (14 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The picker offers the three newest full years, newest first, and no part year.
   - The bars: highest share first, equal shares in code order, full names with codes, whole percent, and the thin bar four years earlier with "was N %".
   - The summary sentences and the finding are built from the numbers, including the government parties of the comparison year.
@@ -224,23 +224,23 @@ Only the Parties page, its views, its builder module, its old module and its loc
   - Another year changes every part.
 
   Story: US7.1 (AC7.1.1, AC7.1.4).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/parties-more-charts.test.ts` (9 tests, 3 per view) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/parties-more-charts.test.ts` (9 tests, 3 per view) and record the failing output:
   - Winning share since 2002: one line per party, oldest first, SD from 2010, with its table.
   - Presence per party: one line per party from `attendance.csv`, with its table.
   - Gaining ground: one bar per party, the change from 2022 to 2025 in points, largest gain first, with its table.
   - Each has the board's title and line, and empty data gives the empty result.
 
   Story: US7.1 (AC7.1.3).
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Rewrite `src/browser/dashboard-views/existing/parties.ts`, and add the three "More charts" views beside it.
   - Add every new text key under `dashboardViews.parties.*` (description, summary, figures, finding, note, drill-down, the three charts and `youGet.*`) in all 14 locale files, and remove the keys only the old view and module used. Update `i18n/text-rules.json`.
 
   Story: US7.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US7.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US7.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/parties-page.test.ts` (6 tests) and `tests/dashboard-views/parties-page-entry.test.ts` (3 tests), and update the Parties cases in `tests/dashboard-views/pages.test.ts`, `tests/public-pages/dashboard-gate-wiring.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/parties-page.test.ts` (6 tests) and `tests/dashboard-views/parties-page-entry.test.ts` (3 tests), and update the Parties cases in `tests/dashboard-views/pages.test.ts`, `tests/public-pages/dashboard-gate-wiring.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Record the failing output. The page tests check:
   - The page has the board's name and description inside the gate.
   - It has the framework section and 3 "More charts" sections with question titles, inside the gate's area.
   - The locked view lists what subscribers get on Parties, and none of the subscriber parts (AC7.1.2).
@@ -249,7 +249,7 @@ Only the Parties page, its views, its builder module, its old module and its loc
   - None of the old charts' canvases remain.
 
   The page entry test checks that it mounts the main view and the three section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US7.1 (AC7.1.1, AC7.1.2, AC7.1.3).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/parties.cy.js` for the new page, and update the Parties entries in `dashboard-framework.cy.js`, `_helpers.js` and `all-dashboards.cy.js`. The tests check:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/parties.cy.js` for the new page, and update the Parties entries in `dashboard-framework.cy.js`, `_helpers.js` and `all-dashboards.cy.js`. The tests check:
   - A free visitor sees the locked view only.
   - A subscriber sees the summary, the four figures, the eight bars with comparison bars, and the year picker.
   - Opening a bar shows its drill-down with plain-text names.
@@ -257,20 +257,20 @@ Only the Parties page, its views, its builder module, its old module and its loc
   - Axe in light and dark, the Arabic page, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 11 against the existing build. Story: US7.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/parties.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the description; the framework section; the three "More charts" sections inside `#party-dashboard`; the locked-view list; and the related list.
   - Add `src/browser/dashboard-views/pages/parties.ts` and point the Parties line in `main.ts` at it.
   - Delete `src/browser/dashboards/party-dashboard.ts` and `tests/party-dashboard.test.js`, and remove their Parties entries from the CSV contracts and the configuration files named under Boundaries.
 
   Story: US7.1 (AC7.1.1, AC7.1.3).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/parties.html` and `npm run check:interface-text`, then tidy. Story: US7.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/parties.html` and `npm run check:interface-text`, then tidy. Story: US7.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US7.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/parties.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US7.1.
-- [ ] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). The maintainer settles the drill-down's period and the kept charts here if they differ from the plan (FR4.2). Changes the maintainer asks for are made and re-tested before approval. Story: US7.1 (AC7.1.5).
-- [ ] **Step 16: Story records.**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US7.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/parties.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US7.1.
+- [x] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). The maintainer settles the drill-down's period and the kept charts here if they differ from the plan (FR4.2). Changes the maintainer asks for are made and re-tested before approval. Story: US7.1 (AC7.1.5).
+- [x] **Step 16: Story records.**
   - Mark Parties approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Add the criteria settled in the review to US7.1 ([Q3]).
   - Update the `@module` headers of the new and rewritten files.

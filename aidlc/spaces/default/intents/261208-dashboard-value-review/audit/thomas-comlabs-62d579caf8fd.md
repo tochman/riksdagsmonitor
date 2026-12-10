@@ -17186,3 +17186,661 @@
 **Git Name**: github-actions[bot]
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-10T10:52:32Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T10:52:53Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-parties
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: d33fd5ebe3566d9caaa37b0ab3e52720b8852aef94f51544aa903d1b31ae1071
+**Current**: 82e63b4756342ef5f79e439387051e029f60c2249fcb7c0b0bd385df47da66c0
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-b1ed98f5-cee5-4794-94c2-44c0dbd76741.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u8-parties now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-10T10:52:56Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T10:53:01Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ab69a7539954d0c7e
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T10:55:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:01:18Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:03:20Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:03:43Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:06:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:07:22Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-10T11:10:38Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:11:24Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: ad57aee95ada7c739
+**Message**: <analysis>\nI am a delegated developer agent working on U8 Parties, Steps 1–14 only. Steps 1–6 are done and ticked. Step 7 (Green) is partly done: the views, the summaries, the module and the English l
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:16:53Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:17:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:20:00Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:29:47Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:31:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:31:44Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:32:41Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:36:05Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a980bbc9b5f5da299
+**Message**: I'll wait for the build notification.
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T11:36:10Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:36:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a93efcdbe325e2b32
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:39:27Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a980bbc9b5f5da299
+**Message**: Waiting for the Cypress run to finish.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:43:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Context**: construction > u8-parties > code-generation > code-generation-plan.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T11:44:33Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:44:33Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a980bbc9b5f5da299
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-10T11:46:54Z
+**Event**: HUMAN_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve","Larger party first"]
+**Message Id**: 95bb052c
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-questions.md","entries":{"Plan Approval":"ba457b2c50ed961d"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-10T11:46:55Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: Approve the Parties dashboard as shown? Free view: http://127.0.0.1:4173/dashboards/parties.html. Subscribed view: http://127.0.0.1:4180/dashboards/parties.html. All bars, comparisons, key figures and drill-down counts match the board. Differences: comparison label reads "2021 (last term): 56%" not "was 56 %"; the fall reads "−54" with "percentage points" in the label; the drill-down link says "Politician dashboard" in English but "Members" in the other 13 languages.
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-10T11:46:55Z
+**Event**: QUESTION_REPLIED
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Question**: M and L tie at 448 of 452 votes won in 2025, so the bars read L, M, KD (ties in code order). The board shows M, KD, L. Which order for tied bars?
+**Reply**: Larger party first
+**Options**: ["Larger party first","Keep code order"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T11:48:15Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/user-stories/stories.md
+**Context**: inception > user-stories > stories.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-10T11:48:32Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-10T11:48:37Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-summary.md
+**Context**: construction > u8-parties > code-generation > code-summary.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-10T11:48:52Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json
+**Context**: construction > u8-parties > code-generation > traceability.json
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-10T11:49:07Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u8-parties
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:49:13Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a6a82363b313de9c6
+**Message**: <analysis>\nThe session continued the AI-DLC Construction loop for intent 261208-dashboard-value-review (US-0106), stage code-generation, unit-major and serial.\n\nU6 Government alignment:\n- The user app
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-10T11:49:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 9cfe77b4
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-10T11:49:28Z
+**Event**: SENSOR_PASSED
+**Fire id**: 9cfe77b4
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md
+**Duration ms**: 200
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-10T11:49:28Z
+**Event**: SENSOR_FIRED
+**Fire id**: 26020012
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-10T11:49:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 26020012
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/unit-test-instructions.md
+**Duration ms**: 190
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-10T11:49:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 055be9f5
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-10T11:49:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 055be9f5
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-summary.md
+**Duration ms**: 200
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-10T11:49:29Z
+**Event**: SENSOR_FIRED
+**Fire id**: 11e4bbda
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-10T11:49:29Z
+**Event**: SENSOR_PASSED
+**Fire id**: 11e4bbda
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json
+**Duration ms**: 196
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-10T11:49:30Z
+**Event**: SENSOR_FIRED
+**Fire id**: 0cfd70c9
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-10T11:49:30Z
+**Event**: SENSOR_PASSED
+**Fire id**: 0cfd70c9
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u8-parties
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json
+**Duration ms**: 210
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u7-committee-workload
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/dashboard-framework.cy.js, cypress/e2e/dashboards-direction-a.cy.js, i18n/text-rules.json, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json, src/browser/i18n/locales/fi.json (and 11 more)
+**Recorded**: sha256:e3f262456074e4b009ea89eebfc2ad98f48ceac4a3225275c45fb945fbe11279
+**Current**: sha256:51e498f2d97e1debcea20963b0dd54eaa5fc2f4877d75ef7628041f7774416cb
+**Details**: cia-data/summaries/data-dates.json, cypress/e2e/dashboard-framework.cy.js, cypress/e2e/dashboards-direction-a.cy.js, i18n/text-rules.json, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json, src/browser/i18n/locales/fi.json (and 11 more) changed after the committee workload Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u6-government-alignment
+**Checkpoint**: review-receipt
+**Changed**: scripts/build-dashboard-summaries/module-api.ts, tests/dashboard-summaries/build-script.test.ts
+**Recorded**: sha256:3d199e49a909bbdd7a414abcf72ea2afcfe7063b6e571e11b3f2b2b4af7c5e1e
+**Current**: sha256:4c160041f726d10bb6cddbf2d195ddf836eddce0d6660eb5c5d80ea2dece5588
+**Details**: scripts/build-dashboard-summaries/module-api.ts, tests/dashboard-summaries/build-script.test.ts changed after the government alignment Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Checkpoint**: review-receipt
+**Changed**: scripts/build-dashboard-summaries/sources.ts, tests/dashboard-framework/helpers.ts
+**Recorded**: sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d
+**Current**: sha256:e093d0848e61d7b70ea501d2e6ca9f65a571087198edfc4ffb5d779a919a741a
+**Details**: scripts/build-dashboard-summaries/sources.ts, tests/dashboard-framework/helpers.ts changed after the attendance Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html, profiles/members/0112333043027.html, profiles/members/011548866929.html (and 385 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:15f689d5926d395f79146acafc4c05862ebb3a5029c5c6636eeb472d0d4d0ec1
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u16-anomaly-detection
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, tests/dashboard-cia-data-absolute-paths.test.ts, tests/dashboard-csv-integrity.test.js, tests/dashboard-views/existing.test.ts
+**Recorded**: sha256:064657ce0190e031785d80022aa0715c7291507ee57aba2a4095ec7fdc9b9501
+**Current**: sha256:065370f8f1bbabc3279ef15e44740906c78fce8c31eb08605422e7b3ec39cd85
+**Details**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, tests/dashboard-cia-data-absolute-paths.test.ts, tests/dashboard-csv-integrity.test.js, tests/dashboard-views/existing.test.ts changed after the anomaly detection Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:d69658f40e7b05b99bbcf59eab62951494644539bc4dd53da5b836430b4dfd6b
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, src/browser/dashboards/anomaly-detection.ts, src/browser/dashboards/party-dashboard.ts, tests/anomaly-detection.test.ts, tests/dashboards/no-invented-values.test.ts, tests/party-dashboard.test.js, tests/public-pages/dashboard-pages-hooks.json
+**Recorded**: sha256:b4bc9eecaf7cbfa88d599b4c2bfde4788a98c720e65c6ce74fe7e6adc958c323
+**Current**: sha256:0deeedec283329b2981eb398f9bfd82ffe11800c6f77bdc4fcbcf89cc27fb134
+**Details**: The honest data Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T11:49:36Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: dashboards/parties.html, scripts/build-dashboard-summaries/build.ts, scripts/build-dashboard-summaries/modules/parties.ts, src/browser/dashboard-views/summaries/parties.ts
+**Recorded**: sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8
+**Current**: sha256:6101cb83a93eb900b7acc283ac814a1b7231d82ad5bf316d56753b03802f1bbb
+**Details**: dashboards/parties.html, scripts/build-dashboard-summaries/build.ts, scripts/build-dashboard-summaries/modules/parties.ts, src/browser/dashboard-views/summaries/parties.ts changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-10T11:49:39Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-parties
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:784bbfdbf59497e53f74cf8a141da5b37b388f1f2de0cd662115f00028c11168
+**Request Id**: review:fc04442823d2345e9ae339c92552fe52
+**Source Fingerprint**: 6a6afa4f9b9b373816fda7d91201f7382b7999beb15df48c5ec473da02ab1090
+**Unit Source Fingerprint**: sha256:03ad92e05240dad5f2956e23dae481f9d0dec415ac59833d24f55ed84532b70a
+**Review File**: .aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.fc04442823d2345e9ae339c92552fe52.review.md
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-10T11:49:48Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-10T11:50:34Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.fc04442823d2345e9ae339c92552fe52.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u8-parties > 858c4a0a7942071d > 1.fc04442823d2345e9ae339c92552fe52.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T11:50:40Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: a99e4f0361a44f2d3
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.fc04442823d2345e9ae339c92552fe52.review.md=cddc907fd3bfa3c7fddc3706e67e28e34d26059d5151060e6cac02ea88809910
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T11:50:43Z
+**Event**: HOST_TURN
+**Session**: 794dcf2d-48f3-4b39-943d-ded97ef7dbeb
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-10T11:50:56Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u8-parties
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:784bbfdbf59497e53f74cf8a141da5b37b388f1f2de0cd662115f00028c11168
+**Artifact Fingerprint**: sha256:784bbfdbf59497e53f74cf8a141da5b37b388f1f2de0cd662115f00028c11168
+**Request Id**: review:fc04442823d2345e9ae339c92552fe52
+**Request Source Fingerprint**: 6a6afa4f9b9b373816fda7d91201f7382b7999beb15df48c5ec473da02ab1090
+**Source Fingerprint**: 6a6afa4f9b9b373816fda7d91201f7382b7999beb15df48c5ec473da02ab1090
+**Unit Source Fingerprint**: sha256:03ad92e05240dad5f2956e23dae481f9d0dec415ac59833d24f55ed84532b70a
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json
+**Review Record Digest**: sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147
+**Testing Contract**: sha256:f31f6343e5c0639cfb8301f1398c71abc9ae4a094f6f1a171b970088bb0cba77
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-10T11:51:03Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u8-parties
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-10T11:51:34Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u8-parties
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: 4b1dcb6e-e22d-4657-ab8c-a9f2a6635edc
+**Fingerprint**: sha256:ac09d87edbb29965e3766fcc708753a84a177d644b3738c5b5050a047bd71f99
+**Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-10T11:51:52Z
+**Event**: GATE_APPROVED
+**Unit**: u8-parties
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:ac09d87edbb29965e3766fcc708753a84a177d644b3738c5b5050a047bd71f99
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Verification Id**: 4b1dcb6e-e22d-4657-ab8c-a9f2a6635edc
+**Approved Evidence**: {"code-generation":["sha256:784bbfdbf59497e53f74cf8a141da5b37b388f1f2de0cd662115f00028c11168","sha256:03ad92e05240dad5f2956e23dae481f9d0dec415ac59833d24f55ed84532b70a"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:4e36893d250644f56f7a9f74a0dcc5368decdb5a8d5e7c6ad74c8cfd55799c20","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json","digest":"sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:340b438443a359b0cc6a9c29742bc17e01fea01704a563d10cc26820f113e5f2","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json","digest":"sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:25378596ea634d2540547f34d03f8e849377d659ad50355a46fc657dea56f116","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json","digest":"sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md","id":"R-04","fingerprint":"sha256:5d84da11e34cf414537dbfdf98e51c956422613c622f990b1dd4bf416329a6b3","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json","digest":"sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md","id":"R-05","fingerprint":"sha256:fe078548ae6cac94d00fa79b82c4a27e3fbc984619dcae173c8d83b3a98df6c2","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u8-parties/858c4a0a7942071d/1.json","digest":"sha256:811d80886ec3536cd6f63461013e513709639f52221b5f33dbfa4fc0e2af9147"}}]}
+
+---
