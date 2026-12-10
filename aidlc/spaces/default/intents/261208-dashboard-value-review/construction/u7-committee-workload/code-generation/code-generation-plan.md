@@ -183,11 +183,11 @@ Only the Committee workload page, its views, its builder module's date rule and 
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/committee-workload.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-framework/data-dates.test.ts tests/dashboard-views/pages.test.ts` and record the baseline. Story: US6.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/committee-workload.test.ts tests/dashboard-summaries/summaries.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-framework/data-dates.test.ts tests/dashboard-views/pages.test.ts` and record the baseline. Story: US6.1.
 
 ### Data access: the committee-workload builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/committee-workload-module.test.ts` (5 tests) against small fixtures with the two exports' real headers, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/committee-workload-module.test.ts` (5 tests) against small fixtures with the two exports' real headers, and record the failing output. The tests check:
   - The module is found by file pattern and writes its file.
   - The file is dated by the newest publication date among the newest full year's reports, rule `newest-record`, and a later partial year is passed over.
   - A missing column fails the build, naming the file and the column.
@@ -195,12 +195,12 @@ Only the Committee workload page, its views, its builder module's date rule and 
   - The rows are unchanged: year, committee, received and reported.
 
   Update the Committee workload cases in `tests/dashboard-summaries/data-builder.test.ts` and `tests/dashboard-framework/data-dates.test.ts` for the new rule. Story: US6.1 (AC6.1.2).
-- [ ] **Step 3: Green.** Change `scripts/build-dashboard-summaries/modules/committee-workload.ts` to date its file by rule `newest-record`, reading the decisions' publication dates. Story: US6.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count, size and date, and compare the fifteen bars, UFöU and the finding with the board. Any difference is written down for the maintainer (FR2.3). Story: US6.1.
+- [x] **Step 3: Green.** Change `scripts/build-dashboard-summaries/modules/committee-workload.ts` to date its file by rule `newest-record`, reading the decisions' publication dates. Story: US6.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count, size and date, and compare the fifteen bars, UFöU and the finding with the board. Any difference is written down for the maintainer (FR2.3). Story: US6.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Rewrite `tests/dashboard-views/committee-workload.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Rewrite `tests/dashboard-views/committee-workload.test.ts` (9 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - There is no period picker: the view offers only the newest full year, and a later partial year is passed over.
   - The chart has one bar per standing committee, most reports first and equal values in code order. Labels are the names with codes (FiU, JuU, FöU), the values are beside the bars, and UFöU is left out.
   - The finding names the committee with the most reports by its formal name, with the year and the count.
@@ -212,7 +212,7 @@ Only the Committee workload page, its views, its builder module's date rule and 
   - The sources are the prepared files only.
 
   Story: US6.1 (AC6.1.1).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/committee-workload-years.test.ts` (5 tests) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/committee-workload-years.test.ts` (5 tests) and record the failing output:
   - The year picker offers the full years, newest first, and no partial year.
   - One bar per standing committee for the chosen year, most received first, with "N reports delivered" under each bar.
   - The table lists received and delivered per committee.
@@ -220,16 +220,16 @@ Only the Committee workload page, its views, its builder module's date rule and 
   - Empty data gives the empty result.
 
   Story: US6.1.
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Rewrite `src/browser/dashboard-views/committee-workload.ts`, and add `committee-workload-years.ts` beside it, reusing `committeeLabel` and `committeeOf`.
   - Add every new text key under `dashboardViews.committeeWorkload.*` and `dashboardViews.committeeWorkloadYears.*`, the formal committee names (open point 3) and the TU rename (open point 4) in all 14 locale files, and remove the keys only the old view used. Update `i18n/text-rules.json`.
 
   Story: US6.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. If `committeeLabel` moves to shared helpers, the Committees view's own test file is run by name, because its import changes. ESLint and `tsc` must be clean. Story: US6.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. If `committeeLabel` moves to shared helpers, the Committees view's own test file is run by name, because its import changes. ESLint and `tsc` must be clean. Story: US6.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/committee-workload-page.test.ts` (6 tests) and update the Committee workload case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/committee-workload-page.test.ts` (6 tests) and update the Committee workload case in `tests/dashboard-views/pages.test.ts` (2 tests). Record the failing output. The page tests check:
   - The page has the board's name and description.
   - It has the framework section and 1 "More charts" section with a question title.
   - It shows no summary box, key figures or subscriber-only parts.
@@ -238,27 +238,27 @@ Only the Committee workload page, its views, its builder module's date rule and 
   - The page stays free in the access policy.
 
   The page entry test checks that it mounts the main view and the section view. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US6.1 (AC6.1.1).
-- [ ] **Step 10: Red.** Add Committee workload tests to `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
+- [x] **Step 10: Red.** Add Committee workload tests to `cypress/e2e/dashboard-framework.cy.js` and `cypress/e2e/dashboards-direction-a.cy.js`. They check:
   - The fifteen bars with names and values beside them, no UFöU and no period picker.
   - The finding and the date line.
   - The "More charts" bars, its year picker and its table.
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 11 against the existing build. Story: US6.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/committee-workload.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the back link as on Government alignment; the description; the framework section; the "More charts" section; and the related list.
   - Point `src/browser/dashboard-views/pages/committee-workload.ts` at both views.
   - Update `tests/dashboard-pages.test.js` and any fixture that named the old layout, only where it references Committee workload.
 
   Story: US6.1 (AC6.1.1).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/committee-workload.html` and `npm run check:interface-text`, then tidy. Story: US6.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/committee-workload.html` and `npm run check:interface-text`, then tidy. Story: US6.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US6.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US6.1.
-- [ ] **Step 15: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US6.1 (AC6.1.3).
-- [ ] **Step 16: Story records.**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US6.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboard-framework.cy.js,cypress/e2e/dashboards-direction-a.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US6.1.
+- [x] **Step 15: Maintainer review (FR3.2).** Show the maintainer the dashboard on the local preview, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval. The dashboard is marked done only after the maintainer approves it. Story: US6.1 (AC6.1.3).
+- [x] **Step 16: Story records.**
   - Mark Committee workload approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Update the `@module` headers of the new and rewritten files.
 
