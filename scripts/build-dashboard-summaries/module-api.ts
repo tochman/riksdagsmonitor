@@ -24,9 +24,11 @@ export class DashboardSummaryBuildError extends Error {
 /**
  * How a prepared file's data date was chosen. `export-refreshed` (US-0106
  * U8) is for an export with no date column: the day the export was last
- * refreshed in the repository.
+ * refreshed in the repository. `days-served` (US-0106 U11) is the day the
+ * government role export counts the current posts' days in office to: each
+ * current post's first day plus its days served.
  */
-export type DataDateRule = 'newest-record' | 'newest-full-year' | 'export-refreshed';
+export type DataDateRule = 'newest-record' | 'newest-full-year' | 'export-refreshed' | 'days-served';
 
 /**
  * The data date of one prepared file (DataDate entity): the newest record

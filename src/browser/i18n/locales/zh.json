@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "以无障碍表格查看数据",
       "more_dashboards": "🎖️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🎖️ 政府部长风险与影响力 | Riksdagsmonitor"
+      "page_title": "大臣：各部向议会提交了什么，以及由谁领导 | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "跳转到主要内容",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "各部的产出",
-      "finding": "{{period}}：产出文件最多的是{{ministry}}（{{count}}）",
-      "findingOne": "{{period}}：{{ministry}}产出了{{count}}份文件",
-      "explainer": "一年中每个季度产出的文件和政府法案。数据中的部门：{{ministries}}。"
+      "title": "大臣",
+      "lede": "各部向议会提交了什么，以及由谁领导。",
+      "summary": {
+        "top": "{{year}}年向议会提交法案最多的是{{ministry}}，共{{total}}项中的{{count}}项，其次是{{second}}，{{secondCount}}项。",
+        "only": "{{year}}年的全部{{count}}项政府法案都由{{ministry}}向议会提交。",
+        "half": "两者合计提交了全部政府法案的一半。",
+        "share": "两者合计提交了全部政府法案的{{share}}。",
+        "pick": "选择一个部，查看其大臣及其法案。"
+      },
+      "finding": {
+        "half": "{{year}}年{{first}}和{{second}}提交了政府一半的法案",
+        "share": "{{year}}年{{first}}和{{second}}提交了政府{{share}}的法案",
+        "only": "{{year}}年{{first}}提交了政府全部法案"
+      },
+      "figure": {
+        "total": "{{year}}年向议会提交的政府法案",
+        "top": "{{ministry}}的法案，各部中最多",
+        "second": "{{ministry}}的法案，第二",
+        "secondNone": "第二名部门的法案",
+        "ministers": "政府中的大臣"
+      },
+      "na": {
+        "oneMinistry": "今年只有一个部提交了法案。"
+      },
+      "note": "{{year}}年各部向议会提交的政府法案（propositions）。",
+      "source": "来源：各部生产力导出数据（propositions）；大臣及其法案来自政府职务导出数据（total_propositions）。",
+      "table": {
+        "caption": "{{year}}年各部的政府法案",
+        "share": "占全年法案的比例"
+      },
+      "drill": {
+        "title": "大臣及其法案",
+        "what": "大臣",
+        "link": "打开该部的所有大臣",
+        "more": "{{year}}年该部的大臣，以及每位大臣在任何部以大臣身份向议会提交的法案。",
+        "dated": "数据截至{{date}}。",
+        "item": "{{name}}，{{title}}（{{party}}）",
+        "detail": "以大臣身份提交{{count}}项法案 · 自{{date}}起任此职",
+        "detailNoCount": "数据中无法案数量 · 自{{date}}起任此职",
+        "none": "数据中没有大臣在{{year}}年于该部任职。"
+      },
+      "youGet": {
+        "summary": "哪些部向议会提交的法案最多，以及前两个部合计提交多少。",
+        "figures": "当年的法案、最活跃的两个部和政府中的大臣，附日期和来源。",
+        "comparison": "各部每个完整年份的法案，以及2015年以来各部的变化。",
+        "drill": "各部的大臣及其法案，每位都链接到其简介。"
+      },
+      "short": {
+        "statsradsberedningen": "首相办公室",
+        "arbetsmarknadsdepartementet": "劳工",
+        "finansdepartementet": "财政",
+        "forsvarsdepartementet": "国防",
+        "justitiedepartementet": "司法",
+        "klimatOchNaringslivsdepartementet": "气候与工商",
+        "kulturdepartementet": "文化",
+        "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施",
+        "socialdepartementet": "卫生与社会事务",
+        "utbildningsdepartementet": "教育与科研",
+        "utrikesdepartementet": "外交",
+        "infrastrukturdepartementet": "基础设施",
+        "miljodepartementet": "环境",
+        "miljoOchEnergidepartementet": "环境与能源",
+        "naringsdepartementet": "工商"
+      }
+    },
+    "ministersHistory": {
+      "title": "2015年以来各部提交了多少法案？",
+      "lead": "各部的政府法案，逐年。",
+      "explainer": "{{first}}年至{{last}}年各部每年提交的政府法案，使用该部当时的名称。",
+      "source": "来源：年度文件导出数据（doc_count），仅各部的行。"
+    },
+    "ministersTop": {
+      "title": "哪些大臣向议会提交的法案最多？",
+      "lead": "以大臣身份提交法案最多的现任大臣。",
+      "label": "{{name}}（{{party}}）",
+      "minister": "大臣",
+      "bills": "以大臣身份提交的政府法案",
+      "explainer": "每位现任大臣在其担任过的所有职务中以大臣身份向议会提交的政府法案。",
+      "note": "{{total}}位现任大臣中最多的{{shown}}位。",
+      "noteTie": "{{total}}位现任大臣中最多的{{shown}}位；并列第十的大臣全部显示。",
+      "noteAll": "全部{{total}}位现任大臣。",
+      "source": "来源：政府职务导出数据（total_propositions）。",
+      "table": {
+        "caption": "以大臣身份提交的政府法案，最多的{{shown}}位现任大臣"
+      }
     },
     "risk": {
       "title": "各党的平均风险分数",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "面包屑导航",
     "member": { "role": "议会议员" },
+    "minister": {
+      "summary": "{{name}}自{{since}}起代表{{party}}担任{{title}}，以大臣身份向议会提交了{{count}}项法案。",
+      "ministry": "{{ministry}}在{{year}}年提交了{{bills}}项法案，数量排名{{rank}}。",
+      "ministryTop": "{{ministry}}在{{year}}年提交了{{bills}}项法案，各部中最多。",
+      "figure": { "bills": "以大臣身份向议会提交的政府法案", "documents": "过去一年的文件", "days": "现任职务天数", "ministry": "{{year}}年{{ministry}}的法案" },
+      "bars": { "title": "{{year}}年该部的法案数量排名{{rank}}", "titleTop": "{{year}}年该部的法案数量最多", "titleNone": "{{year}}年提交法案最多的部", "note": "{{year}}年各部向议会提交的政府法案：最多的五个部，以及本部。", "own": "{{ministry}}（本部）" },
+      "ordinals": { "2": "第二", "3": "第三", "4": "第四", "5": "第五", "6": "第六", "7": "第七", "8": "第八", "9": "第九", "10": "第十", "11": "第十一" },
+      "na": { "bills": "数据中没有该大臣的法案数量。", "documents": "数据中没有该大臣的文件数量。", "days": "数据中没有该大臣的任职天数。", "ministry": "该部在数据的最新年份没有提交法案。" },
+      "failed": "无法加载该大臣的数据。上方的免费数据仍然有效。"
+    },
     "facts": { "party": "政党", "daysInRiksdag": "在议会天数", "ministerSince": "任大臣自", "daysInOffice": "任职天数" },
     "parties": { "independent": "无党派" },
     "free": {
       "member": { "title": "免费：过去一年的出席", "label": "截至数据日期的12个月内，该议员出席的议会表决所占比例" },
-      "minister": { "title": "免费：上任以来的法案", "label": "该大臣上任以来至数据日期向议会提交的政府法案" }
+      "minister": { "title": "免费：以大臣身份提交的法案", "label": "该大臣在所有职务中以大臣身份至数据日期向议会提交的政府法案" }
     },
     "asOf": "数据截至",
     "source": "来源：CIA开放数据，基于议会记录编制。",
     "reasons": {
       "notInRiskSummary": "暂无：该议员不在包含过去一年出席情况的汇总中。",
       "noAbsenceRate": "暂无：汇总中没有该议员的出席数据。",
-      "billsUnverified": "暂无：数据中的法案数量尚未与议会记录核对。"
+      "noBillCount": "暂无：数据中没有该大臣的法案数量。"
     },
     "roles": { "memberTitle": "委员会与职务", "ministerTitle": "担任职务", "noDates": "数据中没有日期，因此每项职务显示其总天数，过去和现在的合计。", "daysInTotal": "天（合计）", "since": "自" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "首相办公室", "arbetsmarknadsdepartementet": "劳工部", "finansdepartementet": "财政部",
       "forsvarsdepartementet": "国防部", "infrastrukturdepartementet": "基础设施部", "justitiedepartementet": "司法部",
       "klimatOchNaringslivsdepartementet": "气候与工商部", "kulturdepartementet": "文化部",
-      "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施部", "miljodepartementet": "环境部",
+      "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施部", "miljodepartementet": "环境部", "miljoOchEnergidepartementet": "环境与能源部",
       "naringsdepartementet": "工商部", "socialdepartementet": "卫生与社会事务部", "utbildningsdepartementet": "教育与科研部",
       "utrikesdepartementet": "外交部"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "以上内容全部免费。订阅者还能看到该议员的：",
       "leadMinister": "以上内容全部免费。订阅者还能看到该大臣的：",
       "member": { "figures": "可直接复制和引用的关键数据", "comparison": "出席情况与政党和议会相比如何", "votes": "逐次表决的投票记录", "against": "每一次违背党的路线的投票" },
-      "minister": { "figures": "可直接复制和引用的关键数据", "comparison": "该部与其他部相比如何", "bills": "向议会提交的每一项法案" },
+      "minister": { "figures": "可直接复制和引用的关键数据", "comparison": "该部与其他部相比如何", "posts": "担任过的每一个职位" },
       "subscribe": "订阅以查看完整资料",
       "signIn": "已经订阅？登录"
     },

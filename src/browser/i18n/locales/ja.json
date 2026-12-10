@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "データをアクセシブルな表で表示",
       "more_dashboards": "🎖️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🎖️ 政府大臣のリスクと影響力 | Riksdagsmonitor"
+      "page_title": "大臣：各省が国会に何を提出したか、そして誰が率いているか | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "省庁の成果",
-      "finding": "{{period}}：最も多くの文書を作成したのは{{ministry}}（{{count}}）",
-      "findingOne": "{{period}}：{{ministry}}は{{count}}件の文書を作成",
-      "explainer": "年の各四半期に作成された文書と政府法案。データにある省庁：{{ministries}}。"
+      "title": "大臣",
+      "lede": "各省が国会に何を提出したか、そして誰が率いているか。",
+      "summary": {
+        "top": "{{year}}年に国会へ最も多くの法案を提出したのは{{ministry}}で、{{total}}件中{{count}}件でした。次は{{second}}の{{secondCount}}件です。",
+        "only": "{{year}}年の政府法案{{count}}件はすべて{{ministry}}が国会に提出しました。",
+        "half": "2省で政府法案全体の半分を提出しました。",
+        "share": "2省で政府法案全体の{{share}}を提出しました。",
+        "pick": "省を選ぶと、その大臣と法案が表示されます。"
+      },
+      "finding": {
+        "half": "{{year}}年、{{first}}と{{second}}が政府法案の半分を提出",
+        "share": "{{year}}年、{{first}}と{{second}}が政府法案の{{share}}を提出",
+        "only": "{{year}}年、{{first}}が政府法案をすべて提出"
+      },
+      "figure": {
+        "total": "{{year}}年に国会へ提出された政府法案",
+        "top": "{{ministry}}の法案（全省で最多）",
+        "second": "{{ministry}}の法案（2位）",
+        "secondNone": "2位の省の法案",
+        "ministers": "政府の大臣"
+      },
+      "na": {
+        "oneMinistry": "今年法案を提出したのは1省だけです。"
+      },
+      "note": "{{year}}年に各省が国会へ提出した政府法案（propositions）。",
+      "source": "出典：省庁の生産性エクスポート（propositions）、大臣とその法案は政府役職エクスポート（total_propositions）。",
+      "table": {
+        "caption": "{{year}}年の省別政府法案",
+        "share": "年間法案に占める割合"
+      },
+      "drill": {
+        "title": "大臣とその法案",
+        "what": "大臣",
+        "link": "この省のすべての大臣を開く",
+        "more": "{{year}}年のこの省の大臣と、各大臣がいずれかの省の大臣として国会に提出した法案。",
+        "dated": "{{date}}時点のデータ。",
+        "item": "{{name}}、{{title}}（{{party}}）",
+        "detail": "大臣として{{count}}件の法案 · {{date}}からこの役職",
+        "detailNoCount": "データに法案数なし · {{date}}からこの役職",
+        "none": "{{year}}年にこの省で役職にあった大臣はデータにいません。"
+      },
+      "youGet": {
+        "summary": "国会に最も多くの法案を提出する省と、上位2省の合計。",
+        "figures": "その年の法案、最も活発な2省、政府の大臣を、日付と出典付きで。",
+        "comparison": "各省の各年の法案と、2015年以降の各省の推移。",
+        "drill": "各省の大臣とその法案、それぞれのプロフィールへのリンク付き。"
+      },
+      "short": {
+        "statsradsberedningen": "首相府",
+        "arbetsmarknadsdepartementet": "労働",
+        "finansdepartementet": "財務",
+        "forsvarsdepartementet": "国防",
+        "justitiedepartementet": "法務",
+        "klimatOchNaringslivsdepartementet": "気候・産業",
+        "kulturdepartementet": "文化",
+        "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ",
+        "socialdepartementet": "保健・社会",
+        "utbildningsdepartementet": "教育・研究",
+        "utrikesdepartementet": "外務",
+        "infrastrukturdepartementet": "インフラ",
+        "miljodepartementet": "環境",
+        "miljoOchEnergidepartementet": "環境・エネルギー",
+        "naringsdepartementet": "産業"
+      }
+    },
+    "ministersHistory": {
+      "title": "2015年以降、各省はいくつの法案を提出したか？",
+      "lead": "省別の政府法案、年ごと。",
+      "explainer": "{{first}}年から{{last}}年まで、各省が毎年提出した政府法案。省名は当時のもの。",
+      "source": "出典：年次文書エクスポート（doc_count）、省の行のみ。"
+    },
+    "ministersTop": {
+      "title": "国会に最も多くの法案を提出した大臣は？",
+      "lead": "大臣として最も多くの法案を提出した現職の大臣。",
+      "label": "{{name}}（{{party}}）",
+      "minister": "大臣",
+      "bills": "大臣としての政府法案",
+      "explainer": "現職の各大臣が、これまでのすべての役職で大臣として国会に提出した政府法案。",
+      "note": "現職大臣{{total}}人のうち上位{{shown}}人。",
+      "noteTie": "現職大臣{{total}}人のうち上位{{shown}}人。10位で並ぶ大臣はすべて表示しています。",
+      "noteAll": "現職大臣{{total}}人全員。",
+      "source": "出典：政府役職エクスポート（total_propositions）。",
+      "table": {
+        "caption": "大臣としての政府法案、上位{{shown}}人の現職大臣"
+      }
     },
     "risk": {
       "title": "政党別の平均リスクスコア",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "パンくずリスト",
     "member": { "role": "国会議員" },
+    "minister": {
+      "summary": "{{name}}は{{since}}から{{party}}の{{title}}を務め、大臣として国会に{{count}}件の法案を提出しています。",
+      "ministry": "{{ministry}}は{{year}}年に{{bills}}件の法案を提出し、{{rank}}に多い数でした。",
+      "ministryTop": "{{ministry}}は{{year}}年に{{bills}}件の法案を提出し、全省で最多でした。",
+      "figure": { "bills": "大臣として国会に提出した政府法案", "documents": "過去1年の文書", "days": "現在の役職での日数", "ministry": "{{year}}年の{{ministry}}の法案" },
+      "bars": { "title": "{{year}}年、この省の法案数は{{rank}}に多い", "titleTop": "{{year}}年、この省の法案数は最多", "titleNone": "{{year}}年に法案が多かった省", "note": "{{year}}年に各省が国会へ提出した政府法案：上位5省とこの省。", "own": "{{ministry}}（この省）" },
+      "ordinals": { "2": "2番目", "3": "3番目", "4": "4番目", "5": "5番目", "6": "6番目", "7": "7番目", "8": "8番目", "9": "9番目", "10": "10番目", "11": "11番目" },
+      "na": { "bills": "データにこの大臣の法案数がありません。", "documents": "データにこの大臣の文書数がありません。", "days": "データにこの大臣の在任日数がありません。", "ministry": "データの最新年にこの省は法案を提出していません。" },
+      "failed": "大臣の数値を読み込めませんでした。上の無料の数値は引き続き有効です。"
+    },
     "facts": { "party": "政党", "daysInRiksdag": "国会在任日数", "ministerSince": "大臣就任日", "daysInOffice": "在任日数" },
     "parties": { "independent": "無所属" },
     "free": {
       "member": { "title": "無料：過去1年の出席", "label": "データ日付までの12か月間に、この議員が出席した本会議採決の割合" },
-      "minister": { "title": "無料：就任以来の法案", "label": "この大臣が就任以来、データ日付までに国会に提出した政府法案" }
+      "minister": { "title": "無料：大臣としての法案", "label": "この大臣がすべての役職で大臣として、データ日付までに国会に提出した政府法案" }
     },
     "asOf": "データ時点",
     "source": "出典：国会の記録に基づくCIAのオープンデータ。",
     "reasons": {
       "notInRiskSummary": "該当なし：この議員は過去1年の出席を含む集計に含まれていません。",
       "noAbsenceRate": "該当なし：集計にこの議員の出席の数値がありません。",
-      "billsUnverified": "まだ該当なし：データ内の法案数は国会の記録と照合されていません。"
+      "noBillCount": "該当なし：データにこの大臣の法案数がありません。"
     },
     "roles": { "memberTitle": "委員会と役職", "ministerTitle": "就任した職", "noDates": "データに日付がないため、各役職は過去と現在を合わせた合計日数を表示します。", "daysInTotal": "日（合計）", "since": "就任" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "首相府", "arbetsmarknadsdepartementet": "労働省", "finansdepartementet": "財務省",
       "forsvarsdepartementet": "国防省", "infrastrukturdepartementet": "インフラ省", "justitiedepartementet": "法務省",
       "klimatOchNaringslivsdepartementet": "気候・産業省", "kulturdepartementet": "文化省",
-      "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ省", "miljodepartementet": "環境省",
+      "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ省", "miljodepartementet": "環境省", "miljoOchEnergidepartementet": "環境・エネルギー省",
       "naringsdepartementet": "産業省", "socialdepartementet": "保健・社会省", "utbildningsdepartementet": "教育・研究省",
       "utrikesdepartementet": "外務省"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "ここまではすべて無料です。購読者はこの議員について、さらに次の情報も見られます：",
       "leadMinister": "ここまではすべて無料です。購読者はこの大臣について、さらに次の情報も見られます：",
       "member": { "figures": "コピーと引用ができる主要な数値", "comparison": "出席が政党や本会議と比べてどうか", "votes": "採決ごとの投票履歴", "against": "党の方針に反したすべての投票" },
-      "minister": { "figures": "コピーと引用ができる主要な数値", "comparison": "省が他の省と比べてどうか", "bills": "国会に提出したすべての法案" },
+      "minister": { "figures": "コピーと引用ができる主要な数値", "comparison": "省が他の省と比べてどうか", "posts": "これまでに務めたすべての役職" },
       "subscribe": "購読してプロフィール全体を見る",
       "signIn": "すでに購読中ですか？ログイン"
     },

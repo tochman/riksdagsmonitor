@@ -74,6 +74,13 @@ describe('Dashboards invent no values (US2.1, FR2.1)', () => {
     for (const view of coalitions) expect(view.code, view.file).not.toMatch(/new Date\(\s*\)|Date\.now\(/);
   });
 
+  it('the Ministers views show no date built from the current date, and the old module is gone (US-0106 U11)', () => {
+    expect(modules.find((m) => m.file.endsWith('dashboards/ministry-dashboard.ts'))).toBeUndefined();
+    const ministers = modules.filter((m) => /dashboard-views\/(existing|summaries|pages)\/ministers[\w-]*\.ts$/.test(m.file));
+    expect(ministers.length).toBeGreaterThanOrEqual(5);
+    for (const view of ministers) expect(view.code, view.file).not.toMatch(/new Date\(\s*\)|Date\.now\(|Math\.random\(/);
+  });
+
   it('no dashboard module passes a synthetic or mock source to the disclaimer', () => {
     const offenders = modules
       .filter((m) => m.code.includes('showDataSourceDisclaimer('))

@@ -58,11 +58,13 @@ import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summari
 import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
 import { PARTIES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/parties.js';
 import { COALITIONS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/coalitions.js';
+import { MINISTERS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/ministers.js';
 import {
   copyAnomalyDetectionFixtures,
   copyAttendanceFixtures,
   copyCoalitionsFixtures,
   copyElectionCycleFixtures,
+  copyMinistersFixtures,
   copyPartiesFixtures,
   copyPreElectionFixtures,
   copyProfilesFixtures,
@@ -79,6 +81,7 @@ const ALL_OUTPUTS = [
   ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
   ...Object.values(PRE_ELECTION_OUTPUTS), ...Object.values(SEASONAL_PATTERNS_OUTPUTS), ...Object.values(ANOMALY_DETECTION_OUTPUTS),
   ...Object.values(PROFILES_OUTPUTS), ...Object.values(PARTIES_OUTPUTS), ...Object.values(COALITIONS_OUTPUTS),
+  ...Object.values(MINISTERS_OUTPUTS),
 ].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
@@ -126,6 +129,8 @@ beforeEach(() => {
   copyPartiesFixtures(ciaDir);
   // US-0106 U9: the coalition pairs export (the Coalitions module's ballots and roles are above).
   copyCoalitionsFixtures(ciaDir);
+  // US-0106 U11: the ministry exports (the Ministers module's roles and annual documents are above).
+  copyMinistersFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -137,7 +142,7 @@ describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
       'anomaly-detection', 'attendance', 'attendance-members', 'close-votes', 'coalitions', 'committee-workload', 'committees',
-      'election-cycle', 'government-alignment', 'parties', 'pre-election', 'profiles', 'seasonal-patterns',
+      'election-cycle', 'government-alignment', 'ministers', 'parties', 'pre-election', 'profiles', 'seasonal-patterns',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);

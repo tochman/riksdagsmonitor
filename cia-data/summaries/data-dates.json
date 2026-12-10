@@ -90,6 +90,21 @@
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
     },
+    "ministers-bills.csv": {
+      "asOf": "2025-12-31",
+      "source": "ministry/distribution_ministry_productivity_matrix.csv",
+      "rule": "newest-full-year"
+    },
+    "ministers-history.csv": {
+      "asOf": "2025-12-31",
+      "source": "distribution_annual_committee_documents.csv",
+      "rule": "newest-full-year"
+    },
+    "ministers-people.csv": {
+      "asOf": "2026-08-30",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "days-served"
+    },
     "parties-performance.csv": {
       "asOf": "2025-12-31",
       "source": "party/view_riksdagen_party_longitudinal_performance_sample.csv",
@@ -111,7 +126,7 @@
       "rule": "newest-record"
     },
     "profile-index.csv": {
-      "asOf": "2026-10-02",
+      "asOf": "2026-08-30",
       "source": "view_riksdagen_goverment_role_member_sample.csv",
       "rule": "newest-record"
     },

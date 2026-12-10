@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Daten als barrierefreie Tabelle anzeigen",
       "more_dashboards": "🎖️ Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🎖️ Risiko & Einfluss von Regierungsministern | Riksdagsmonitor"
+      "page_title": "Minister: was jedes Ministerium dem Reichstag vorgelegt hat, und wer es leitet | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Leistung der Ministerien",
-      "finding": "{{period}}: {{ministry}} erstellte die meisten Dokumente ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} erstellte {{count}} Dokumente",
-      "explainer": "Die Dokumente und Regierungsvorlagen, die in jedem Quartal des Jahres erstellt wurden. Ministerien in den Daten: {{ministries}}."
+      "title": "Minister",
+      "lede": "Was jedes Ministerium dem Reichstag vorgelegt hat, und wer es leitet.",
+      "summary": {
+        "top": "Das {{ministry}} legte dem Reichstag {{year}} die meisten Vorlagen vor, {{count}} von {{total}}, vor {{second}} mit {{secondCount}}.",
+        "only": "Das {{ministry}} legte dem Reichstag {{year}} alle {{count}} Regierungsvorlagen vor.",
+        "half": "Zusammen legten sie die Hälfte aller Regierungsvorlagen vor.",
+        "share": "Zusammen legten sie {{share}} aller Regierungsvorlagen vor.",
+        "pick": "Wählen Sie ein Ministerium, um seine Minister und ihre Vorlagen zu sehen."
+      },
+      "finding": {
+        "half": "{{first}} und {{second}} legten {{year}} die Hälfte der Regierungsvorlagen vor",
+        "share": "{{first}} und {{second}} legten {{year}} {{share}} der Regierungsvorlagen vor",
+        "only": "{{first}} legte {{year}} alle Regierungsvorlagen vor"
+      },
+      "figure": {
+        "total": "Regierungsvorlagen an den Reichstag {{year}}",
+        "top": "Vorlagen aus dem {{ministry}}, die meisten aller Ministerien",
+        "second": "Vorlagen aus dem {{ministry}}, an zweiter Stelle",
+        "secondNone": "Vorlagen des Ministeriums an zweiter Stelle",
+        "ministers": "Minister in der Regierung"
+      },
+      "na": {
+        "oneMinistry": "Nur ein Ministerium hat in diesem Jahr Vorlagen eingebracht."
+      },
+      "note": "Regierungsvorlagen (Propositionen), die jedes Ministerium dem Reichstag {{year}} vorgelegt hat.",
+      "source": "Quelle: der Export zur Produktivität der Ministerien (propositions); die Minister und ihre Vorlagen aus dem Export der Regierungsämter (total_propositions).",
+      "table": {
+        "caption": "Regierungsvorlagen je Ministerium {{year}}",
+        "share": "Anteil an den Vorlagen des Jahres"
+      },
+      "drill": {
+        "title": "Minister und ihre Vorlagen",
+        "what": "die Minister",
+        "link": "Alle Minister dieses Ministeriums öffnen",
+        "more": "Minister dieses Ministeriums {{year}} und die Vorlagen, die jeder als Minister dem Reichstag vorgelegt hat, in jedem Ministerium.",
+        "dated": "Datenstand {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} Vorlagen als Minister · in diesem Amt seit {{date}}",
+        "detailNoCount": "Keine Zahl der Vorlagen in den Daten · in diesem Amt seit {{date}}",
+        "none": "Kein Minister in den Daten hatte {{year}} ein Amt in diesem Ministerium."
+      },
+      "youGet": {
+        "summary": "Welche Ministerien dem Reichstag die meisten Vorlagen vorlegen, und wie viel die beiden größten zusammen vorlegen.",
+        "figures": "Die Vorlagen des Jahres, die beiden aktivsten Ministerien und die Minister der Regierung, mit Datum und Quelle.",
+        "comparison": "Die Vorlagen jedes Ministeriums für jedes volle Jahr, und jedes Ministeriums seit 2015.",
+        "drill": "Die Minister jedes Ministeriums und ihre Vorlagen, jeweils mit Link zum Profil."
+      },
+      "short": {
+        "statsradsberedningen": "Amt des Ministerpräsidenten",
+        "arbetsmarknadsdepartementet": "Arbeit",
+        "finansdepartementet": "Finanzen",
+        "forsvarsdepartementet": "Verteidigung",
+        "justitiedepartementet": "Justiz",
+        "klimatOchNaringslivsdepartementet": "Klima und Wirtschaft",
+        "kulturdepartementet": "Kultur",
+        "landsbygdsOchInfrastrukturdepartementet": "Ländlicher Raum und Infrastruktur",
+        "socialdepartementet": "Gesundheit und Soziales",
+        "utbildningsdepartementet": "Bildung und Forschung",
+        "utrikesdepartementet": "Auswärtiges",
+        "infrastrukturdepartementet": "Infrastruktur",
+        "miljodepartementet": "Umwelt",
+        "miljoOchEnergidepartementet": "Umwelt und Energie",
+        "naringsdepartementet": "Wirtschaft"
+      }
+    },
+    "ministersHistory": {
+      "title": "Wie viele Vorlagen hat jedes Ministerium seit 2015 eingebracht?",
+      "lead": "Regierungsvorlagen je Ministerium, Jahr für Jahr.",
+      "explainer": "Regierungsvorlagen, die jedes Ministerium pro Jahr eingebracht hat, {{first}} bis {{last}}, unter dem Namen, den das Ministerium damals trug.",
+      "source": "Quelle: der Export der jährlichen Dokumente (doc_count), nur die Zeilen der Ministerien."
+    },
+    "ministersTop": {
+      "title": "Welche Minister haben dem Reichstag die meisten Vorlagen vorgelegt?",
+      "lead": "Die amtierenden Minister mit den meisten Vorlagen als Minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Regierungsvorlagen als Minister",
+      "explainer": "Regierungsvorlagen, die jeder amtierende Minister dem Reichstag als Minister vorgelegt hat, in allen Ämtern, die er innehatte.",
+      "note": "Die {{shown}} mit den meisten von {{total}} amtierenden Ministern.",
+      "noteTie": "Die {{shown}} mit den meisten von {{total}} amtierenden Ministern; Minister, die sich den zehnten Platz teilen, werden alle gezeigt.",
+      "noteAll": "Alle {{total}} amtierenden Minister.",
+      "source": "Quelle: der Export der Regierungsämter (total_propositions).",
+      "table": {
+        "caption": "Regierungsvorlagen als Minister, die {{shown}} amtierenden Minister mit den meisten"
+      }
     },
     "risk": {
       "title": "Durchschnittlicher Risikowert pro Partei",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "Brotkrumen",
     "member": { "role": "Mitglied des Reichstags" },
+    "minister": {
+      "summary": "{{name}} ist seit {{since}} {{title}} für {{party}} und hat dem Reichstag als Minister {{count}} Vorlagen vorgelegt.",
+      "ministry": "Das {{ministry}} legte {{year}} {{bills}} Vorlagen vor, die {{rank}} meisten.",
+      "ministryTop": "Das {{ministry}} legte {{year}} {{bills}} Vorlagen vor, die meisten aller Ministerien.",
+      "figure": { "bills": "Regierungsvorlagen an den Reichstag als Minister", "documents": "Dokumente im letzten Jahr", "days": "Tage im aktuellen Amt", "ministry": "Vorlagen aus dem {{ministry}} {{year}}" },
+      "bars": { "title": "Das Ministerium legte {{year}} die {{rank}} meisten Vorlagen vor", "titleTop": "Das Ministerium legte {{year}} die meisten Vorlagen vor", "titleNone": "Die Ministerien mit den meisten Vorlagen {{year}}", "note": "Regierungsvorlagen, die jedes Ministerium dem Reichstag {{year}} vorgelegt hat: die fünf mit den meisten, und dieses Ministerium.", "own": "{{ministry}} (dieses Ministerium)" },
+      "ordinals": { "2": "zweit", "3": "dritt", "4": "viert", "5": "fünft", "6": "sechst", "7": "siebt", "8": "acht", "9": "neunt", "10": "zehnt", "11": "elft" },
+      "na": { "bills": "Die Daten enthalten keine Zahl der Vorlagen für dieses Regierungsmitglied.", "documents": "Die Daten enthalten keine Zahl der Dokumente für dieses Regierungsmitglied.", "days": "Die Daten enthalten keine Tage im Amt für dieses Regierungsmitglied.", "ministry": "Das Ministerium hat im neuesten Jahr der Daten keine Vorlagen eingebracht." },
+      "failed": "Die Zahlen des Regierungsmitglieds konnten nicht geladen werden. Die kostenlose Zahl oben gilt weiterhin."
+    },
     "facts": { "party": "Partei", "daysInRiksdag": "Tage im Reichstag", "ministerSince": "Minister seit", "daysInOffice": "Tage im Amt" },
     "parties": { "independent": "Fraktionslos" },
     "free": {
       "member": { "title": "Kostenlos: Anwesenheit im letzten Jahr", "label": "Anteil der Abstimmungen der Kammer, bei denen dieses Mitglied in den 12 Monaten bis zum Datenstand anwesend war" },
-      "minister": { "title": "Kostenlos: Gesetzesvorlagen seit Amtsantritt", "label": "Regierungsvorlagen, die dieses Regierungsmitglied seit Amtsantritt bis zum Datenstand dem Reichstag vorgelegt hat" }
+      "minister": { "title": "Kostenlos: Gesetzesvorlagen als Minister", "label": "Regierungsvorlagen, die dieses Regierungsmitglied als Minister in allen Ämtern bis zum Datenstand dem Reichstag vorgelegt hat" }
     },
     "asOf": "Datenstand",
     "source": "Quelle: offene Daten des CIA-Projekts, erstellt aus den Unterlagen des Reichstags.",
     "reasons": {
       "notInRiskSummary": "Nicht verfügbar: Dieses Mitglied ist nicht in der Übersicht mit der Anwesenheit des letzten Jahres.",
       "noAbsenceRate": "Nicht verfügbar: Die Übersicht enthält keinen Anwesenheitswert für dieses Mitglied.",
-      "billsUnverified": "Noch nicht verfügbar: Die Zahl der Vorlagen in den Daten ist noch nicht mit den Unterlagen des Reichstags abgeglichen."
+      "noBillCount": "Nicht verfügbar: Die Daten enthalten keine Zahl der Vorlagen für dieses Regierungsmitglied."
     },
     "roles": { "memberTitle": "Ausschüsse und Ämter", "ministerTitle": "Ämter", "noDates": "Die Daten enthalten keine Daten, daher zeigt jedes Amt seine Tage insgesamt, frühere und heutige zusammen.", "daysInTotal": "Tage insgesamt", "since": "Seit" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "Amt des Ministerpräsidenten", "arbetsmarknadsdepartementet": "Arbeitsministerium", "finansdepartementet": "Finanzministerium",
       "forsvarsdepartementet": "Verteidigungsministerium", "infrastrukturdepartementet": "Infrastrukturministerium", "justitiedepartementet": "Justizministerium",
       "klimatOchNaringslivsdepartementet": "Ministerium für Klima und Wirtschaft", "kulturdepartementet": "Kulturministerium",
-      "landsbygdsOchInfrastrukturdepartementet": "Ministerium für ländlichen Raum und Infrastruktur", "miljodepartementet": "Umweltministerium",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerium für ländlichen Raum und Infrastruktur", "miljodepartementet": "Umweltministerium", "miljoOchEnergidepartementet": "Ministerium für Umwelt und Energie",
       "naringsdepartementet": "Wirtschaftsministerium", "socialdepartementet": "Ministerium für Gesundheit und Soziales", "utbildningsdepartementet": "Ministerium für Bildung und Forschung",
       "utrikesdepartementet": "Außenministerium"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Mitglied außerdem:",
       "leadMinister": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Regierungsmitglied außerdem:",
       "member": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie die Anwesenheit im Vergleich zu Partei und Kammer abschneidet", "votes": "Das Abstimmungsverhalten, Abstimmung für Abstimmung", "against": "Jede Stimme gegen die Parteilinie" },
-      "minister": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie das Ministerium im Vergleich zu den anderen abschneidet", "bills": "Jede Vorlage, die dem Reichstag vorgelegt wurde" },
+      "minister": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie das Ministerium im Vergleich zu den anderen abschneidet", "posts": "Jedes Amt, das sie innehatten" },
       "subscribe": "Abonnieren, um das ganze Profil zu sehen",
       "signIn": "Schon Abonnent? Anmelden"
     },

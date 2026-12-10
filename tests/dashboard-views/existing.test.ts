@@ -14,7 +14,6 @@ import { describe, expect, it } from 'vitest';
 
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
-import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
 import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
 import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
@@ -83,40 +82,7 @@ describe('hubView — seats in the Riksdag', () => {
 
 // The Anomaly detection view moved to its own tests (US-0106 U16): tests/dashboard-views/anomaly-detection.test.ts.
 
-describe('ministersView — ministry output', () => {
-  const { build, periods, empty } = setUp(ministersView, 'ministry-effectiveness.csv');
-
-  it('loads the ministry output', () => {
-    expect(Object.values(ministersView.sources)[0]?.path).toBe('/cia-data/distribution_ministry_effectiveness.csv');
-  });
-
-  it('offers the years in the data', () => {
-    expect(periods()).toEqual(['2024', '2025']);
-  });
-
-  it('does not call the only ministry in the data the one with the most documents', () => {
-    expect(build('2025').finding).toBe('dashboardViews.ministers.findingOne ministry=Kulturdepartementet count=233 period=2025');
-  });
-
-  it('names the ministry with the most documents when there are several', () => {
-    const rows = [
-      { ministry_name: 'Kulturdepartementet', year: '2025', quarter: '1', documents_produced: '17', government_bills: '1' },
-      { ministry_name: 'Finansdepartementet', year: '2025', quarter: '1', documents_produced: '40', government_bills: '9' },
-    ];
-    const result = ministersView.build(ministersView.prepare!({ rows }), '2025', CONTEXT);
-    expect(result.empty ? '' : result.finding).toBe('dashboardViews.ministers.finding ministry=Finansdepartementet count=40 period=2025');
-  });
-
-  it('gives documents and government bills as figures, and charts them per quarter', () => {
-    const result = build('2025');
-    expect(figures(result)).toEqual([['documents', 233], ['bills', 31]]);
-    expect(result.chart.series.map((s) => s.data)).toEqual([[17, 216], [15, 16]]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Ministers view moved to its own tests (US-0106 U11): tests/dashboard-views/ministers.test.ts.
 
 describe('riskView — average risk score per party', () => {
   const { build, periods, empty } = setUp(riskView, 'risk-by-party.csv');

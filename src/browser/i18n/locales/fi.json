@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Näytä data saavutettavana taulukkona",
       "more_dashboards": "🎖️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🎖️ Hallituksen ministerien riski ja vaikutusvalta | Riksdagsmonitor"
+      "page_title": "Ministerit: mitä kukin ministeriö on antanut valtiopäiville, ja kuka sitä johtaa | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Ministeriöiden tuotos",
-      "finding": "{{period}}: {{ministry}} tuotti eniten asiakirjoja ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} tuotti {{count}} asiakirjaa",
-      "explainer": "Vuoden kunakin neljänneksenä tuotetut asiakirjat ja hallituksen esitykset. Ministeriöitä aineistossa: {{ministries}}."
+      "title": "Ministerit",
+      "lede": "Mitä kukin ministeriö on antanut valtiopäiville, ja kuka sitä johtaa.",
+      "summary": {
+        "top": "Eniten esityksiä valtiopäiville vuonna {{year}} antoi {{ministry}}: {{count}}/{{total}}, seuraavana {{second}} ({{secondCount}}).",
+        "only": "Kaikki {{count}} hallituksen esitystä vuonna {{year}} antoi {{ministry}}.",
+        "half": "Yhdessä ne antoivat puolet kaikista hallituksen esityksistä.",
+        "share": "Yhdessä ne antoivat {{share}} kaikista hallituksen esityksistä.",
+        "pick": "Valitse ministeriö nähdäksesi sen ministerit ja heidän esityksensä."
+      },
+      "finding": {
+        "half": "{{first}} ja {{second}} antoivat puolet hallituksen esityksistä vuonna {{year}}",
+        "share": "{{first}} ja {{second}} antoivat {{share}} hallituksen esityksistä vuonna {{year}}",
+        "only": "{{first}} antoi kaikki hallituksen esitykset vuonna {{year}}"
+      },
+      "figure": {
+        "total": "Hallituksen esitykset valtiopäiville vuonna {{year}}",
+        "top": "Esitykset: {{ministry}}, eniten kaikista ministeriöistä",
+        "second": "Esitykset: {{ministry}}, toiseksi eniten",
+        "secondNone": "Esitykset: toiseksi eniten antanut ministeriö",
+        "ministers": "Ministerit hallituksessa"
+      },
+      "na": {
+        "oneMinistry": "Vain yksi ministeriö antoi esityksiä tänä vuonna."
+      },
+      "note": "Hallituksen esitykset (propositions), jotka kukin ministeriö antoi valtiopäiville vuonna {{year}}.",
+      "source": "Lähde: ministeriöiden tuottavuuden vienti (propositions); ministerit ja heidän esityksensä hallituksen tehtävien viennistä (total_propositions).",
+      "table": {
+        "caption": "Hallituksen esitykset ministeriöittäin vuonna {{year}}",
+        "share": "Osuus vuoden esityksistä"
+      },
+      "drill": {
+        "title": "ministerit ja heidän esityksensä",
+        "what": "ministerit",
+        "link": "Avaa kaikki tämän ministeriön ministerit",
+        "more": "Tämän ministeriön ministerit vuonna {{year}} ja esitykset, jotka kukin on antanut valtiopäiville ministerinä, missä tahansa ministeriössä.",
+        "dated": "Tiedot {{date}} mennessä.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} esitystä ministerinä · tässä tehtävässä {{date}} alkaen",
+        "detailNoCount": "Ei esitysten määrää aineistossa · tässä tehtävässä {{date}} alkaen",
+        "none": "Kenelläkään aineiston ministerillä ei ollut tehtävää tässä ministeriössä vuonna {{year}}."
+      },
+      "youGet": {
+        "summary": "Mitkä ministeriöt antavat eniten esityksiä valtiopäiville, ja kuinka paljon kaksi suurinta antavat yhdessä.",
+        "figures": "Vuoden esitykset, kaksi aktiivisinta ministeriötä ja hallituksen ministerit, päivämäärän ja lähteen kanssa.",
+        "comparison": "Jokaisen ministeriön esitykset jokaiselta täydeltä vuodelta, ja jokaisen ministeriön vuodesta 2015.",
+        "drill": "Kunkin ministeriön ministerit ja heidän esityksensä, jokainen linkitettynä profiiliinsa."
+      },
+      "short": {
+        "statsradsberedningen": "Pääministerin kanslia",
+        "arbetsmarknadsdepartementet": "Työ",
+        "finansdepartementet": "Valtiovarain",
+        "forsvarsdepartementet": "Puolustus",
+        "justitiedepartementet": "Oikeus",
+        "klimatOchNaringslivsdepartementet": "Ilmasto ja elinkeinot",
+        "kulturdepartementet": "Kulttuuri",
+        "landsbygdsOchInfrastrukturdepartementet": "Maaseutu ja infrastruktuuri",
+        "socialdepartementet": "Sosiaali ja terveys",
+        "utbildningsdepartementet": "Opetus ja tutkimus",
+        "utrikesdepartementet": "Ulkoasiat",
+        "infrastrukturdepartementet": "Infrastruktuuri",
+        "miljodepartementet": "Ympäristö",
+        "miljoOchEnergidepartementet": "Ympäristö ja energia",
+        "naringsdepartementet": "Elinkeinot"
+      }
+    },
+    "ministersHistory": {
+      "title": "Kuinka monta esitystä kukin ministeriö on antanut vuodesta 2015?",
+      "lead": "Hallituksen esitykset ministeriöittäin, vuosi vuodelta.",
+      "explainer": "Hallituksen esitykset, jotka kukin ministeriö antoi vuosittain, {{first}}–{{last}}, sillä nimellä, joka ministeriöllä silloin oli.",
+      "source": "Lähde: vuosittaisten asiakirjojen vienti (doc_count), vain ministeriöiden rivit."
+    },
+    "ministersTop": {
+      "title": "Ketkä ministerit ovat antaneet eniten esityksiä valtiopäiville?",
+      "lead": "Nykyiset ministerit, joilla on eniten esityksiä ministerinä.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Ministeri",
+      "bills": "Hallituksen esitykset ministerinä",
+      "explainer": "Hallituksen esitykset, jotka kukin nykyinen ministeri on antanut valtiopäiville ministerinä, kaikissa tehtävissään.",
+      "note": "{{shown}} eniten antanutta {{total}} nykyisestä ministeristä.",
+      "noteTie": "{{shown}} eniten antanutta {{total}} nykyisestä ministeristä; kaikki kymmenennellä sijalla tasoissa olevat näytetään.",
+      "noteAll": "Kaikki {{total}} nykyistä ministeriä.",
+      "source": "Lähde: hallituksen tehtävien vienti (total_propositions).",
+      "table": {
+        "caption": "Hallituksen esitykset ministerinä, {{shown}} eniten antanutta nykyistä ministeriä"
+      }
     },
     "risk": {
       "title": "Keskimääräinen riskipistemäärä puolueittain",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "Murupolku",
     "member": { "role": "Valtiopäivien jäsen" },
+    "minister": {
+      "summary": "{{name}} on ollut {{title}} ({{party}}) {{since}} alkaen ja on antanut valtiopäiville {{count}} esitystä ministerinä.",
+      "ministry": "{{ministry}} antoi {{bills}} esitystä vuonna {{year}}, {{rank}} eniten.",
+      "ministryTop": "{{ministry}} antoi {{bills}} esitystä vuonna {{year}}, eniten kaikista ministeriöistä.",
+      "figure": { "bills": "Hallituksen esitykset valtiopäiville ministerinä", "documents": "Asiakirjat viimeisen vuoden aikana", "days": "Päiviä nykyisessä tehtävässä", "ministry": "Esitykset: {{ministry}} vuonna {{year}}" },
+      "bars": { "title": "Ministeriö antoi {{rank}} eniten esityksiä vuonna {{year}}", "titleTop": "Ministeriö antoi eniten esityksiä vuonna {{year}}", "titleNone": "Eniten esityksiä antaneet ministeriöt vuonna {{year}}", "note": "Hallituksen esitykset, jotka kukin ministeriö antoi valtiopäiville vuonna {{year}}: viisi eniten antanutta ja tämä ministeriö.", "own": "{{ministry}} (tämä ministeriö)" },
+      "ordinals": { "2": "toiseksi", "3": "kolmanneksi", "4": "neljänneksi", "5": "viidenneksi", "6": "kuudenneksi", "7": "seitsemänneksi", "8": "kahdeksanneksi", "9": "yhdeksänneksi", "10": "kymmenenneksi", "11": "yhdenneksitoista" },
+      "na": { "bills": "Aineistossa ei ole tämän ministerin esitysten määrää.", "documents": "Aineistossa ei ole tämän ministerin asiakirjojen määrää.", "days": "Aineistossa ei ole tämän ministerin tehtäväpäiviä.", "ministry": "Ministeriö ei antanut esityksiä aineiston uusimpana vuonna." },
+      "failed": "Ministerin lukuja ei voitu ladata. Yllä oleva ilmainen luku on edelleen voimassa."
+    },
     "facts": { "party": "Puolue", "daysInRiksdag": "Päiviä valtiopäivillä", "ministerSince": "Ministerinä alkaen", "daysInOffice": "Päiviä tehtävässä" },
     "parties": { "independent": "Sitoutumaton" },
     "free": {
       "member": { "title": "Ilmainen: läsnäolo viimeisen vuoden aikana", "label": "Osuus kamarin äänestyksistä, joissa jäsen oli läsnä tietojen päivämäärää edeltäneiden 12 kuukauden aikana" },
-      "minister": { "title": "Ilmainen: esitykset tehtävään astumisen jälkeen", "label": "Hallituksen esitykset, jotka ministeri on antanut valtiopäiville tehtävään astumisensa jälkeen tietojen päivämäärään asti" }
+      "minister": { "title": "Ilmainen: esitykset ministerinä", "label": "Hallituksen esitykset, jotka ministeri on antanut valtiopäiville ministerinä kaikissa tehtävissään tietojen päivämäärään asti" }
     },
     "asOf": "Tiedot",
     "source": "Lähde: CIA:n avoin data, joka perustuu valtiopäivien tietoihin.",
     "reasons": {
       "notInRiskSummary": "Ei saatavilla: jäsen ei ole yhteenvedossa, jossa on viimeisen vuoden läsnäolo.",
       "noAbsenceRate": "Ei saatavilla: yhteenvedossa ei ole läsnäolotietoa tälle jäsenelle.",
-      "billsUnverified": "Ei vielä saatavilla: datan esitysten määrää ei ole tarkistettu valtiopäivien tiedoista."
+      "noBillCount": "Ei saatavilla: aineistossa ei ole tämän ministerin esitysten määrää."
     },
     "roles": { "memberTitle": "Valiokunnat ja tehtävät", "ministerTitle": "Hoidetut tehtävät", "noDates": "Päivämääriä ei ole datassa, joten jokaisesta tehtävästä näytetään päivien kokonaismäärä, aiemmat ja nykyiset yhdessä.", "daysInTotal": "päivää yhteensä", "since": "Alkaen" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "Pääministerin kanslia", "arbetsmarknadsdepartementet": "Työministeriö", "finansdepartementet": "Valtiovarainministeriö",
       "forsvarsdepartementet": "Puolustusministeriö", "infrastrukturdepartementet": "Infrastruktuuriministeriö", "justitiedepartementet": "Oikeusministeriö",
       "klimatOchNaringslivsdepartementet": "Ilmasto- ja elinkeinoministeriö", "kulturdepartementet": "Kulttuuriministeriö",
-      "landsbygdsOchInfrastrukturdepartementet": "Maaseutu- ja infrastruktuuriministeriö", "miljodepartementet": "Ympäristöministeriö",
+      "landsbygdsOchInfrastrukturdepartementet": "Maaseutu- ja infrastruktuuriministeriö", "miljodepartementet": "Ympäristöministeriö", "miljoOchEnergidepartementet": "Ympäristö- ja energiaministeriö",
       "naringsdepartementet": "Elinkeinoministeriö", "socialdepartementet": "Sosiaali- ja terveysministeriö", "utbildningsdepartementet": "Opetus- ja tutkimusministeriö",
       "utrikesdepartementet": "Ulkoministeriö"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä jäsenestä myös:",
       "leadMinister": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä ministeristä myös:",
       "member": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten läsnäolo vertautuu puolueeseen ja kamariin", "votes": "Äänestyshistoria äänestys kerrallaan", "against": "Jokainen ääni puoluelinjaa vastaan" },
-      "minister": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten ministeriö vertautuu muihin", "bills": "Jokainen ministerin valtiopäiville antama esitys" },
+      "minister": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten ministeriö vertautuu muihin", "posts": "Jokainen ministerin hoitama tehtävä" },
       "subscribe": "Tilaa nähdäksesi koko profiilin",
       "signIn": "Oletko jo tilaaja? Kirjaudu sisään"
     },

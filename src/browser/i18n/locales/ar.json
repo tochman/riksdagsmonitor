@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "عرض البيانات كجدول قابل للوصول",
       "more_dashboards": "🎖️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🎖️ مخاطر وتأثير وزراء الحكومة | Riksdagsmonitor"
+      "page_title": "الوزراء: ما أرسلته كل وزارة إلى الريكسداغ، ومن يقودها | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "إنتاج الوزارات",
-      "finding": "{{period}}: أنتجت {{ministry}} أكبر عدد من الوثائق ({{count}})",
-      "findingOne": "{{period}}: أنتجت {{ministry}} {{count}} وثيقة",
-      "explainer": "الوثائق ومشاريع القوانين الحكومية التي أُنتجت في كل ربع من السنة. الوزارات في البيانات: {{ministries}}."
+      "title": "الوزراء",
+      "lede": "ما أرسلته كل وزارة إلى الريكسداغ، ومن يقودها.",
+      "summary": {
+        "top": "أرسلت {{ministry}} أكبر عدد من مشاريع القوانين إلى الريكسداغ في {{year}}، {{count}} من {{total}}، متقدمة على {{second}} بـ {{secondCount}}.",
+        "only": "أرسلت {{ministry}} جميع مشاريع القوانين الحكومية البالغة {{count}} إلى الريكسداغ في {{year}}.",
+        "half": "أرسلتا معًا نصف جميع مشاريع القوانين الحكومية.",
+        "share": "أرسلتا معًا {{share}} من جميع مشاريع القوانين الحكومية.",
+        "pick": "اختر وزارة لترى وزراءها ومشاريع قوانينهم."
+      },
+      "finding": {
+        "half": "أرسلت {{first}} و{{second}} نصف مشاريع القوانين الحكومية في {{year}}",
+        "share": "أرسلت {{first}} و{{second}} {{share}} من مشاريع القوانين الحكومية في {{year}}",
+        "only": "أرسلت {{first}} جميع مشاريع القوانين الحكومية في {{year}}"
+      },
+      "figure": {
+        "total": "مشاريع القوانين الحكومية المرسلة إلى الريكسداغ في {{year}}",
+        "top": "مشاريع قوانين {{ministry}}، الأكثر بين جميع الوزارات",
+        "second": "مشاريع قوانين {{ministry}}، في المرتبة الثانية",
+        "secondNone": "مشاريع قوانين الوزارة الثانية",
+        "ministers": "الوزراء في الحكومة"
+      },
+      "na": {
+        "oneMinistry": "أرسلت وزارة واحدة فقط مشاريع قوانين هذا العام."
+      },
+      "note": "مشاريع القوانين الحكومية (propositions) التي أرسلتها كل وزارة إلى الريكسداغ في {{year}}.",
+      "source": "المصدر: تصدير إنتاجية الوزارات (propositions)؛ الوزراء ومشاريع قوانينهم من تصدير المناصب الحكومية (total_propositions).",
+      "table": {
+        "caption": "مشاريع القوانين الحكومية لكل وزارة في {{year}}",
+        "share": "الحصة من مشاريع قوانين العام"
+      },
+      "drill": {
+        "title": "الوزراء ومشاريع قوانينهم",
+        "what": "الوزراء",
+        "link": "افتح جميع وزراء هذه الوزارة",
+        "more": "وزراء هذه الوزارة في {{year}}، ومشاريع القوانين التي قدمها كل منهم إلى الريكسداغ بصفته وزيرًا، في أي وزارة.",
+        "dated": "البيانات حتى {{date}}.",
+        "item": "{{name}}، {{title}} ({{party}})",
+        "detail": "{{count}} مشروع قانون بصفته وزيرًا · في هذا المنصب منذ {{date}}",
+        "detailNoCount": "لا يوجد عدد مشاريع القوانين في البيانات · في هذا المنصب منذ {{date}}",
+        "none": "لم يشغل أي وزير في البيانات منصبًا في هذه الوزارة في {{year}}."
+      },
+      "youGet": {
+        "summary": "الوزارات التي ترسل أكبر عدد من مشاريع القوانين إلى الريكسداغ، وكم ترسل الوزارتان الأوليان معًا.",
+        "figures": "مشاريع قوانين العام، والوزارتان الأكثر نشاطًا، والوزراء في الحكومة، مع التاريخ والمصدر.",
+        "comparison": "مشاريع قوانين كل وزارة لكل عام كامل، ولكل وزارة منذ 2015.",
+        "drill": "وزراء كل وزارة ومشاريع قوانينهم، مع رابط إلى ملف كل منهم."
+      },
+      "short": {
+        "statsradsberedningen": "مكتب رئيس الوزراء",
+        "arbetsmarknadsdepartementet": "العمل",
+        "finansdepartementet": "المالية",
+        "forsvarsdepartementet": "الدفاع",
+        "justitiedepartementet": "العدل",
+        "klimatOchNaringslivsdepartementet": "المناخ والأعمال",
+        "kulturdepartementet": "الثقافة",
+        "landsbygdsOchInfrastrukturdepartementet": "الشؤون الريفية والبنية التحتية",
+        "socialdepartementet": "الصحة والشؤون الاجتماعية",
+        "utbildningsdepartementet": "التعليم والبحث العلمي",
+        "utrikesdepartementet": "الخارجية",
+        "infrastrukturdepartementet": "البنية التحتية",
+        "miljodepartementet": "البيئة",
+        "miljoOchEnergidepartementet": "البيئة والطاقة",
+        "naringsdepartementet": "الأعمال"
+      }
+    },
+    "ministersHistory": {
+      "title": "كم عدد مشاريع القوانين التي أرسلتها كل وزارة منذ 2015؟",
+      "lead": "مشاريع القوانين الحكومية لكل وزارة، عامًا بعد عام.",
+      "explainer": "مشاريع القوانين الحكومية التي أرسلتها كل وزارة سنويًا، من {{first}} إلى {{last}}، بالاسم الذي كانت تحمله الوزارة آنذاك.",
+      "source": "المصدر: تصدير الوثائق السنوية (doc_count)، صفوف الوزارات فقط."
+    },
+    "ministersTop": {
+      "title": "أي الوزراء قدموا أكبر عدد من مشاريع القوانين إلى الريكسداغ؟",
+      "lead": "الوزراء الحاليون الذين قدموا أكبر عدد من مشاريع القوانين بصفتهم وزراء.",
+      "label": "{{name}} ({{party}})",
+      "minister": "الوزير",
+      "bills": "مشاريع القوانين الحكومية بصفته وزيرًا",
+      "explainer": "مشاريع القوانين الحكومية التي قدمها كل وزير حالي إلى الريكسداغ بصفته وزيرًا، في جميع المناصب التي شغلها.",
+      "note": "الـ {{shown}} الأكثر من بين {{total}} وزيرًا حاليًا.",
+      "noteTie": "الـ {{shown}} الأكثر من بين {{total}} وزيرًا حاليًا؛ يُعرض جميع الوزراء المتعادلين في المركز العاشر.",
+      "noteAll": "جميع الوزراء الحاليين البالغ عددهم {{total}}.",
+      "source": "المصدر: تصدير المناصب الحكومية (total_propositions).",
+      "table": {
+        "caption": "مشاريع القوانين الحكومية بصفتهم وزراء، الـ {{shown}} وزيرًا حاليًا الأكثر"
+      }
     },
     "risk": {
       "title": "متوسط درجة المخاطر لكل حزب",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "مسار التنقل",
     "member": { "role": "عضو في الريكسداغ" },
+    "minister": {
+      "summary": "يشغل {{name}} منصب {{title}} عن {{party}} منذ {{since}}، وقدم {{count}} مشروع قانون إلى الريكسداغ بصفته وزيرًا.",
+      "ministry": "أرسلت {{ministry}} {{bills}} مشروع قانون في {{year}}، وهو {{rank}} أعلى عدد.",
+      "ministryTop": "أرسلت {{ministry}} {{bills}} مشروع قانون في {{year}}، وهو الأعلى بين جميع الوزارات.",
+      "figure": { "bills": "مشاريع القوانين الحكومية المقدمة إلى الريكسداغ بصفته وزيرًا", "documents": "الوثائق في العام الأخير", "days": "الأيام في المنصب الحالي", "ministry": "مشاريع قوانين {{ministry}} في {{year}}" },
+      "bars": { "title": "أرسلت الوزارة {{rank}} أعلى عدد من مشاريع القوانين في {{year}}", "titleTop": "أرسلت الوزارة أكبر عدد من مشاريع القوانين في {{year}}", "titleNone": "الوزارات التي أرسلت أكبر عدد من مشاريع القوانين في {{year}}", "note": "مشاريع القوانين الحكومية التي أرسلتها كل وزارة إلى الريكسداغ في {{year}}: الخمس الأكثر، وهذه الوزارة.", "own": "{{ministry}} (هذه الوزارة)" },
+      "ordinals": { "2": "ثاني", "3": "ثالث", "4": "رابع", "5": "خامس", "6": "سادس", "7": "سابع", "8": "ثامن", "9": "تاسع", "10": "عاشر", "11": "حادي عشر" },
+      "na": { "bills": "لا تتضمن البيانات عدد مشاريع القوانين لهذا الوزير.", "documents": "لا تتضمن البيانات عدد الوثائق لهذا الوزير.", "days": "لا تتضمن البيانات أيام المنصب لهذا الوزير.", "ministry": "لم ترسل الوزارة أي مشاريع قوانين في أحدث عام في البيانات." },
+      "failed": "تعذر تحميل أرقام الوزير. الرقم المجاني أعلاه لا يزال قائمًا."
+    },
     "facts": { "party": "الحزب", "daysInRiksdag": "أيام في الريكسداغ", "ministerSince": "وزير منذ", "daysInOffice": "أيام في المنصب" },
     "parties": { "independent": "مستقل" },
     "free": {
       "member": { "title": "مجاني: الحضور خلال العام الماضي", "label": "نسبة تصويتات المجلس التي حضرها هذا العضو خلال الأشهر الاثني عشر حتى تاريخ البيانات" },
-      "minister": { "title": "مجاني: مشاريع القوانين منذ تولي المنصب", "label": "مشاريع القوانين الحكومية التي قدمها هذا الوزير إلى الريكسداغ منذ توليه المنصب حتى تاريخ البيانات" }
+      "minister": { "title": "مجاني: مشاريع القوانين بصفته وزيرًا", "label": "مشاريع القوانين الحكومية التي قدمها هذا الوزير إلى الريكسداغ بصفته وزيرًا، في جميع مناصبه، حتى تاريخ البيانات" }
     },
     "asOf": "البيانات حتى",
     "source": "المصدر: البيانات المفتوحة لمشروع CIA، المبنية على سجلات الريكسداغ.",
     "reasons": {
       "notInRiskSummary": "غير متاح: هذا العضو ليس في الملخص الذي يتضمن الحضور للعام الماضي.",
       "noAbsenceRate": "غير متاح: لا يتضمن الملخص رقم حضور لهذا العضو.",
-      "billsUnverified": "غير متاح بعد: لم يُتحقق من عدد مشاريع القوانين في البيانات مقابل سجلات الريكسداغ."
+      "noBillCount": "غير متاح: لا تتضمن البيانات عدد مشاريع القوانين لهذا الوزير."
     },
     "roles": { "memberTitle": "اللجان والمهام", "ministerTitle": "المناصب", "noDates": "التواريخ غير موجودة في البيانات، لذا تعرض كل مهمة مجموع أيامها، السابقة والحالية معًا.", "daysInTotal": "يومًا إجمالًا", "since": "منذ" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "مكتب رئيس الوزراء", "arbetsmarknadsdepartementet": "وزارة العمل", "finansdepartementet": "وزارة المالية",
       "forsvarsdepartementet": "وزارة الدفاع", "infrastrukturdepartementet": "وزارة البنية التحتية", "justitiedepartementet": "وزارة العدل",
       "klimatOchNaringslivsdepartementet": "وزارة المناخ والأعمال", "kulturdepartementet": "وزارة الثقافة",
-      "landsbygdsOchInfrastrukturdepartementet": "وزارة الشؤون الريفية والبنية التحتية", "miljodepartementet": "وزارة البيئة",
+      "landsbygdsOchInfrastrukturdepartementet": "وزارة الشؤون الريفية والبنية التحتية", "miljodepartementet": "وزارة البيئة", "miljoOchEnergidepartementet": "وزارة البيئة والطاقة",
       "naringsdepartementet": "وزارة الأعمال", "socialdepartementet": "وزارة الصحة والشؤون الاجتماعية", "utbildningsdepartementet": "وزارة التعليم والبحث العلمي",
       "utrikesdepartementet": "وزارة الخارجية"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا العضو:",
       "leadMinister": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا الوزير:",
       "member": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف يقارن الحضور بالحزب والمجلس", "votes": "سجل التصويت، تصويتًا تلو الآخر", "against": "كل صوت ضد خط الحزب" },
-      "minister": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف تقارن الوزارة بالوزارات الأخرى", "bills": "كل مشروع قانون قدمه إلى الريكسداغ" },
+      "minister": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف تقارن الوزارة بالوزارات الأخرى", "posts": "كل منصب شغله" },
       "subscribe": "اشترك لرؤية الملف الكامل",
       "signIn": "مشترك بالفعل؟ سجّل الدخول"
     },

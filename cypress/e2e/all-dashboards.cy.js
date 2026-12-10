@@ -44,14 +44,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
     // dashboards-per-chart/pre-election.cy.js.
     // Anomaly detection (US-0106 U16) is on the framework now; its spec is
     // dashboards-per-chart/anomaly-detection.cy.js.
-    {
-      id: 'ministry-dashboard',
-      slug: 'ministers',
-      name: 'Ministry Dashboard',
-      charts: ['ministerInfluenceChart', 'ministryProductivityChart', 'decisionImpactChart'],
-      hasD3: true,
-      d3Container: 'ministryRiskHeatMap'
-    },
+    // Ministers (US-0106 U11) is on the framework now; its spec is
+    // dashboards-per-chart/ministers.cy.js.
     {
       id: 'risk-dashboard',
       slug: 'risk',
@@ -197,8 +191,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       expect(new Set(slugs).size).to.equal(slugs.length);
       expect(new Set(ids).size).to.equal(ids.length);
       // The pages rebuilt on the framework (US-0106) have their own specs and
-      // left this list; Ministers and Risk remain (after U9).
-      expect(slugs).to.deep.equal(['ministers', 'risk']);
+      // left this list; Risk remains (after U11).
+      expect(slugs).to.deep.equal(['risk']);
     });
 
     it('home page links the dashboard hub, and the hub links every dashboard slug', () => {

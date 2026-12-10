@@ -345,60 +345,27 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   // --------------------------------------------------------------
-  // /dashboards/ministers.html
+  // /dashboards/ministers.html (US-0106 U11): the CIA exports the
+  // Ministers summary builder reads besides the government role export
+  // (listed under coalitions) and the annual documents export (listed
+  // under committees). The page itself reads only the prepared files
+  // under /cia-data/summaries/.
   // --------------------------------------------------------------
   {
     path: '/cia-data/ministry/distribution_ministry_productivity_matrix.csv',
     dashboard: 'ministers',
-    requiredColumns: [
-      'ministry_name',
-      'year',
-      'documents_produced',
-      'propositions',
-      'government_bills',
-      'unique_contributors',
-      'performance_assessment',
-    ],
+    requiredColumns: ['ministry_name', 'year', 'propositions'],
   },
   {
-    path: '/cia-data/ministry/distribution_ministry_risk_levels.csv',
+    path: '/cia-data/ministry/view_ministry_productivity_matrix_sample.csv',
     dashboard: 'ministers',
-    requiredColumns: ['risk_level', 'period_count', 'percentage', 'avg_documents'],
+    requiredColumns: ['name', 'year', 'earliest_document', 'latest_document'],
   },
   {
-    path: '/cia-data/ministry/distribution_ministry_decision_impact.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'ministry_code',
-      'committee',
-      'decision_type',
-      'total_proposals',
-      'approved_proposals',
-      'rejected_proposals',
-      'approval_rate',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/distribution_ministry_effectiveness.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'ministry_name',
-      'year',
-      'quarter',
-      'documents_produced',
-      'government_bills',
-      'active_members',
-      'effectiveness_assessment',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/distribution_ministry_risk_quarterly.csv',
-    dashboard: 'ministers',
-    requiredColumns: ['year', 'quarter', 'risk_level', 'ministry_count', 'avg_documents'],
-  },
-  {
+    // The Politician dashboard reads it; the old Ministry module (removed in
+    // US-0106 U11) did too.
     path: '/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv',
-    dashboard: 'ministers',
+    dashboard: 'politician',
     requiredColumns: [
       'person_id',
       'first_name',
@@ -409,39 +376,6 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
       'influence_classification',
       'broker_classification',
       'influence_assessment',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/view_ministry_productivity_matrix_sample.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'org_code',
-      'name',
-      'year',
-      'documents_produced',
-      'propositions',
-      'government_bills',
-      'unique_contributors',
-      'avg_documents',
-      'productivity_quartile',
-      'performance_assessment',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/view_ministry_risk_evolution_sample.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'org_code',
-      'name',
-      'assessment_period',
-      'year',
-      'quarter',
-      'documents_produced',
-      'legislative_count',
-      'active_members',
-      'document_trend',
-      'risk_level',
-      'risk_assessment',
     ],
   },
   // --------------------------------------------------------------

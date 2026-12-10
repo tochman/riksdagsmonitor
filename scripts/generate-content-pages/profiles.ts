@@ -170,7 +170,8 @@ const KIND_PARTS: Readonly<Record<ProfileKind, KindParts>> = {
       ['/dashboards/government-alignment.html', 'dashboardHub.names.governmentAlignment'],
       ['/dashboards/committees.html', 'dashboardHub.names.committees'],
     ],
-    locked: ['figures', 'comparison', 'bills'],
+    // US-0106 U11: no export holds bill titles per minister, so the third item is the posts (open point 11).
+    locked: ['figures', 'comparison', 'posts'],
   },
 };
 
@@ -215,7 +216,7 @@ ${facts.join('\n')}
 const REASON_KEYS: Readonly<Record<string, string>> = {
   [PROFILE_REASONS.notInRiskSummary]: 'profiles.reasons.notInRiskSummary',
   [PROFILE_REASONS.noAbsenceRate]: 'profiles.reasons.noAbsenceRate',
-  [PROFILE_REASONS.billsUnverified]: 'profiles.reasons.billsUnverified',
+  [PROFILE_REASONS.noBillCount]: 'profiles.reasons.noBillCount',
 };
 
 function freeFigure(profile: ProfileIndexRow): string {

@@ -1,0 +1,6 @@
+org_code,short_code,name,year,documents_produced,propositions,government_bills,unique_contributors,earliest_document,latest_document,median_documents,avg_documents,p25_documents,p75_documents,pct_vs_average,productivity_quartile,performance_assessment
+Fi,Fi,Finansdepartementet,2023,26,25,0,7,2023-09-05,2023-12-21,9,9,6,17,0,TOP_QUARTILE,High-performing ministry
+Fi,Fi,Finansdepartementet,2024,55,54,0,6,2024-01-23,2024-12-23,9,9,6,17,0,TOP_QUARTILE,High-performing ministry
+Ju,Ju,Justitiedepartementet,2024,43,42,0,9,2024-01-03,2024-12-19,9,9,6,17,0,TOP_QUARTILE,High-performing ministry
+Fi,Fi,Finansdepartementet,2025,66,65,0,6,2025-01-07,2025-12-17,9,9,6,17,0,TOP_QUARTILE,High-performing ministry
+Fi,Fi,Finansdepartementet,2026,21,20,0,6,2026-01-20,2026-06-30,9,9,6,17,0,TOP_QUARTILE,High-performing ministry

@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Ver datos como tabla accesible",
       "more_dashboards": "🎖️ Más paneles",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Inteligencia de ciclos electorales (1994-2034)</span></a> <a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"coalitions_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Análisis de coaliciones y patrones de votación</span></a> <a href=\"seasonal-patterns_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Patrones estacionales de actividad (2002-2025)</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Detección de anomalías y sistema de alerta temprana</span></a> <a href=\"risk_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Evaluación de riesgo y detección de anomalías</span></a>",
-      "page_title": "🎖️ Riesgo e influencia de ministros del gobierno | Riksdagsmonitor"
+      "page_title": "Ministros: lo que cada ministerio ha enviado al Riksdag, y quién lo dirige | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Saltar al contenido principal",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Producción de los ministerios",
-      "finding": "{{period}}: {{ministry}} produjo más documentos ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} produjo {{count}} documentos",
-      "explainer": "Los documentos y proyectos de ley producidos en cada trimestre del año. Ministerios en los datos: {{ministries}}."
+      "title": "Ministros",
+      "lede": "Lo que cada ministerio ha enviado al Riksdag, y quién lo dirige.",
+      "summary": {
+        "top": "{{ministry}} envió más proyectos de ley al Riksdag en {{year}}, {{count}} de {{total}}, por delante de {{second}} con {{secondCount}}.",
+        "only": "{{ministry}} envió los {{count}} proyectos de ley del Gobierno al Riksdag en {{year}}.",
+        "half": "Juntos enviaron la mitad de todos los proyectos de ley del Gobierno.",
+        "share": "Juntos enviaron el {{share}} de todos los proyectos de ley del Gobierno.",
+        "pick": "Elija un ministerio para ver sus ministros y sus proyectos de ley."
+      },
+      "finding": {
+        "half": "{{first}} y {{second}} enviaron la mitad de los proyectos de ley del Gobierno en {{year}}",
+        "share": "{{first}} y {{second}} enviaron el {{share}} de los proyectos de ley del Gobierno en {{year}}",
+        "only": "{{first}} envió todos los proyectos de ley del Gobierno en {{year}}"
+      },
+      "figure": {
+        "total": "Proyectos de ley enviados al Riksdag en {{year}}",
+        "top": "Proyectos de ley de {{ministry}}, el que más de todos los ministerios",
+        "second": "Proyectos de ley de {{ministry}}, segundo",
+        "secondNone": "Proyectos de ley del segundo ministerio",
+        "ministers": "Ministros del Gobierno"
+      },
+      "na": {
+        "oneMinistry": "Solo un ministerio envió proyectos de ley este año."
+      },
+      "note": "Proyectos de ley del Gobierno (propositions) que cada ministerio envió al Riksdag en {{year}}.",
+      "source": "Fuente: la exportación de productividad de los ministerios (propositions); los ministros y sus proyectos de ley, de la exportación de cargos de gobierno (total_propositions).",
+      "table": {
+        "caption": "Proyectos de ley por ministerio en {{year}}",
+        "share": "Proporción de los proyectos de ley del año"
+      },
+      "drill": {
+        "title": "ministros y sus proyectos de ley",
+        "what": "los ministros",
+        "link": "Abrir todos los ministros de este ministerio",
+        "more": "Ministros de este ministerio en {{year}} y los proyectos de ley que cada uno ha presentado al Riksdag como ministro, en cualquier ministerio.",
+        "dated": "Datos a {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} proyectos de ley como ministro · en este cargo desde {{date}}",
+        "detailNoCount": "Sin número de proyectos de ley en los datos · en este cargo desde {{date}}",
+        "none": "Ningún ministro de los datos tuvo un cargo en este ministerio en {{year}}."
+      },
+      "youGet": {
+        "summary": "Qué ministerios envían más proyectos de ley al Riksdag, y cuánto envían juntos los dos primeros.",
+        "figures": "Los proyectos de ley del año, los dos ministerios más activos y los ministros del Gobierno, con fecha y fuente.",
+        "comparison": "Los proyectos de ley de cada ministerio en cada año completo, y de cada ministerio desde 2015.",
+        "drill": "Los ministros de cada ministerio y sus proyectos de ley, cada uno con enlace a su perfil."
+      },
+      "short": {
+        "statsradsberedningen": "Oficina del Primer Ministro",
+        "arbetsmarknadsdepartementet": "Empleo",
+        "finansdepartementet": "Hacienda",
+        "forsvarsdepartementet": "Defensa",
+        "justitiedepartementet": "Justicia",
+        "klimatOchNaringslivsdepartementet": "Clima y Empresa",
+        "kulturdepartementet": "Cultura",
+        "landsbygdsOchInfrastrukturdepartementet": "Asuntos Rurales e Infraestructuras",
+        "socialdepartementet": "Sanidad y Asuntos Sociales",
+        "utbildningsdepartementet": "Educación e Investigación",
+        "utrikesdepartementet": "Asuntos Exteriores",
+        "infrastrukturdepartementet": "Infraestructuras",
+        "miljodepartementet": "Medio Ambiente",
+        "miljoOchEnergidepartementet": "Medio Ambiente y Energía",
+        "naringsdepartementet": "Empresa"
+      }
+    },
+    "ministersHistory": {
+      "title": "¿Cuántos proyectos de ley ha enviado cada ministerio desde 2015?",
+      "lead": "Proyectos de ley por ministerio, año a año.",
+      "explainer": "Proyectos de ley que cada ministerio envió por año, de {{first}} a {{last}}, con el nombre que tenía el ministerio entonces.",
+      "source": "Fuente: la exportación de documentos anuales (doc_count), solo las filas de los ministerios."
+    },
+    "ministersTop": {
+      "title": "¿Qué ministros han presentado más proyectos de ley al Riksdag?",
+      "lead": "Los ministros actuales con más proyectos de ley como ministro.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Ministro",
+      "bills": "Proyectos de ley como ministro",
+      "explainer": "Proyectos de ley que cada ministro actual ha presentado al Riksdag como ministro, en todos los cargos que ha ocupado.",
+      "note": "Los {{shown}} con más de {{total}} ministros actuales.",
+      "noteTie": "Los {{shown}} con más de {{total}} ministros actuales; se muestran todos los ministros empatados en el décimo puesto.",
+      "noteAll": "Los {{total}} ministros actuales.",
+      "source": "Fuente: la exportación de cargos de gobierno (total_propositions).",
+      "table": {
+        "caption": "Proyectos de ley como ministro, los {{shown}} ministros actuales con más"
+      }
     },
     "risk": {
       "title": "Puntuación de riesgo media por partido",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "Ruta de navegación",
     "member": { "role": "Miembro del Riksdag" },
+    "minister": {
+      "summary": "{{name}} es {{title}} por {{party}} desde el {{since}} y ha presentado {{count}} proyectos de ley al Riksdag como ministro.",
+      "ministry": "{{ministry}} envió {{bills}} proyectos de ley en {{year}}, el {{rank}} mayor número.",
+      "ministryTop": "{{ministry}} envió {{bills}} proyectos de ley en {{year}}, más que ningún otro ministerio.",
+      "figure": { "bills": "Proyectos de ley presentados al Riksdag como ministro", "documents": "Documentos en el último año", "days": "Días en el cargo actual", "ministry": "Proyectos de ley de {{ministry}} en {{year}}" },
+      "bars": { "title": "El ministerio envió el {{rank}} mayor número de proyectos de ley en {{year}}", "titleTop": "El ministerio envió más proyectos de ley que ningún otro en {{year}}", "titleNone": "Los ministerios que más proyectos de ley enviaron en {{year}}", "note": "Proyectos de ley que cada ministerio envió al Riksdag en {{year}}: los cinco con más, y este ministerio.", "own": "{{ministry}} (este ministerio)" },
+      "ordinals": { "2": "segundo", "3": "tercer", "4": "cuarto", "5": "quinto", "6": "sexto", "7": "séptimo", "8": "octavo", "9": "noveno", "10": "décimo", "11": "undécimo" },
+      "na": { "bills": "Los datos no tienen el número de proyectos de ley de este ministro.", "documents": "Los datos no tienen el número de documentos de este ministro.", "days": "Los datos no tienen los días en el cargo de este ministro.", "ministry": "El ministerio no envió proyectos de ley en el año más reciente de los datos." },
+      "failed": "No se pudieron cargar las cifras del ministro. La cifra gratuita de arriba sigue siendo válida."
+    },
     "facts": { "party": "Partido", "daysInRiksdag": "Días en el Riksdag", "ministerSince": "Ministro desde", "daysInOffice": "Días en el cargo" },
     "parties": { "independent": "Independiente" },
     "free": {
       "member": { "title": "Gratis: asistencia en el último año", "label": "Proporción de las votaciones de la cámara en las que este miembro estuvo presente en los 12 meses hasta la fecha de los datos" },
-      "minister": { "title": "Gratis: proyectos de ley desde que asumió el cargo", "label": "Proyectos de ley del Gobierno que este ministro ha presentado al Riksdag desde que asumió el cargo, hasta la fecha de los datos" }
+      "minister": { "title": "Gratis: proyectos de ley como ministro", "label": "Proyectos de ley del Gobierno que este ministro ha presentado al Riksdag como ministro, en todos sus cargos, hasta la fecha de los datos" }
     },
     "asOf": "Datos a",
     "source": "Fuente: datos abiertos del CIA, elaborados a partir de los registros del Riksdag.",
     "reasons": {
       "notInRiskSummary": "No disponible: este miembro no figura en el resumen que contiene la asistencia del último año.",
       "noAbsenceRate": "No disponible: el resumen no tiene cifra de asistencia para este miembro.",
-      "billsUnverified": "Aún no disponible: el número de proyectos de ley en los datos no se ha comprobado con los registros del Riksdag."
+      "noBillCount": "No disponible: los datos no tienen el número de proyectos de ley de este ministro."
     },
     "roles": { "memberTitle": "Comisiones y cargos", "ministerTitle": "Cargos ocupados", "noDates": "Las fechas no están en los datos, así que cada cargo muestra su total de días, pasados y actuales juntos.", "daysInTotal": "días en total", "since": "Desde" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "Oficina del Primer Ministro", "arbetsmarknadsdepartementet": "Ministerio de Empleo", "finansdepartementet": "Ministerio de Hacienda",
       "forsvarsdepartementet": "Ministerio de Defensa", "infrastrukturdepartementet": "Ministerio de Infraestructuras", "justitiedepartementet": "Ministerio de Justicia",
       "klimatOchNaringslivsdepartementet": "Ministerio de Clima y Empresa", "kulturdepartementet": "Ministerio de Cultura",
-      "landsbygdsOchInfrastrukturdepartementet": "Ministerio de Asuntos Rurales e Infraestructuras", "miljodepartementet": "Ministerio de Medio Ambiente",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerio de Asuntos Rurales e Infraestructuras", "miljodepartementet": "Ministerio de Medio Ambiente", "miljoOchEnergidepartementet": "Ministerio de Medio Ambiente y Energía",
       "naringsdepartementet": "Ministerio de Empresa", "socialdepartementet": "Ministerio de Sanidad y Asuntos Sociales", "utbildningsdepartementet": "Ministerio de Educación e Investigación",
       "utrikesdepartementet": "Ministerio de Asuntos Exteriores"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "Todo lo anterior es gratis. Los suscriptores también ven, para este miembro:",
       "leadMinister": "Todo lo anterior es gratis. Los suscriptores también ven, para este ministro:",
       "member": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara su asistencia con la del partido y la cámara", "votes": "Su historial de votaciones, votación a votación", "against": "Cada voto en contra de la línea del partido" },
-      "minister": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara el ministerio con los demás", "bills": "Cada proyecto de ley que ha presentado al Riksdag" },
+      "minister": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara el ministerio con los demás", "posts": "Cada cargo que ha ocupado" },
       "subscribe": "Suscríbete para ver el perfil completo",
       "signIn": "¿Ya eres suscriptor? Inicia sesión"
     },

@@ -22,7 +22,7 @@ export const MEMBER: ProfileIndexRow = {
 export const MINISTER: ProfileIndexRow = {
   kind: 'minister', personId: MINISTER_ID, path: `profiles/ministers/${MINISTER_ID}.html`, name: 'Minister Three', party: 'M',
   roleCode: 'Socialtjänstminister', ministryCode: 'Socialdepartementet', since: '2025-09-09', days: 355,
-  freeValue: null, freeReason: 'bills-unverified', freeAsOf: '2026-10-02',
+  freeValue: 17, freeReason: '', freeAsOf: '2026-08-30',
 };
 
 const MEMBER_ROLES: ProfileRoleRow[] = [
@@ -59,6 +59,51 @@ export const PERSON_FILE = {
     ],
   },
 };
+
+/**
+ * The Ministers files a minister profile reads its figures from (US-0106
+ * U11): the posts, with the minister above in Health and Social Affairs, a
+ * Culture minister outside the five busiest ministries and a minister with
+ * no documents count; and the real 2025 bills per ministry.
+ */
+export const CULTURE_MINISTER_ID = '0100000000302';
+export const NO_COUNT_MINISTER_ID = '0100000000303';
+
+export const MINISTERS_PEOPLE_CSV = [
+  'person_id,name,title,party,ministry,from,to,active,days,documents_last_year,bills,profile',
+  `${MINISTER_ID},Minister Three,Socialtjänstminister,M,Socialdepartementet,2025-09-09,2026-10-02,yes,355,8,17,yes`,
+  `${MINISTER_ID},Minister Three,Statsråd,M,Socialdepartementet,2024-09-10,2025-06-27,no,290,8,17,yes`,
+  `${CULTURE_MINISTER_ID},Minister Four,Kulturminister,M,Kulturdepartementet,2025-09-09,2026-10-02,yes,355,2,11,yes`,
+  `${NO_COUNT_MINISTER_ID},Minister Five,Finansminister,M,Finansdepartementet,2024-09-10,2026-10-02,yes,719,,169,yes`,
+].join('\n');
+
+export const MINISTERS_BILLS_CSV = [
+  'year,ministry,bills,share',
+  '2024,Finansdepartementet,54,29.5082',
+  '2024,Socialdepartementet,19,10.3825',
+  '2025,Finansdepartementet,65,30.0926',
+  '2025,Justitiedepartementet,45,20.8333',
+  '2025,Socialdepartementet,27,12.5',
+  '2025,Landsbygds- och infrastrukturdepartementet,22,10.1852',
+  '2025,Klimat- och näringslivsdepartementet,17,7.8704',
+  '2025,Försvarsdepartementet,10,4.6296',
+  '2025,Utbildningsdepartementet,10,4.6296',
+  '2025,Utrikesdepartementet,8,3.7037',
+  '2025,Kulturdepartementet,5,2.3148',
+  '2025,Arbetsmarknadsdepartementet,4,1.8519',
+  '2025,Statsrådsberedningen,3,1.3889',
+].join('\n');
+
+export const MINISTERS_DATES = {
+  files: {
+    'ministers-people.csv': { asOf: '2026-08-30', source: 'view_riksdagen_goverment_role_member_sample.csv', rule: 'days-served' },
+    'ministers-bills.csv': { asOf: '2025-12-31', source: 'ministry/distribution_ministry_productivity_matrix.csv', rule: 'newest-full-year' },
+  },
+};
+
+export function csv(body: string, status = 200): Response {
+  return new Response(body, { status, headers: { 'Content-Type': 'text/csv' } });
+}
 
 export const VOTES = {
   tookSeatOn: '',

@@ -6,10 +6,9 @@
  * current minister (`active = t` in the government role export), with the
  * page path, name, party, the minister's title and ministry, since, days and
  * the one free figure: a member's attendance in the last year
- * (100 − `annual_absence_rate`, risk summary). A minister's bills since
- * taking office are empty with a reason: the export's
- * `total_government_bills` did not hold up against the board (Step 4), so
- * U11 gives that figure. `profile-roles.csv` holds each member's committees, other
+ * (100 − `annual_absence_rate`, risk summary), or a minister's government
+ * bills put to the Riksdag as a minister (`total_propositions`, every post
+ * they have held; US-0106 U11). `profile-roles.csv` holds each member's committees, other
  * Riksdag bodies and party roles from `roles_json` (role and total days; the
  * export has no dates), and each minister's offices with their dates.
  *
@@ -47,6 +46,7 @@ export const PROFILE_EXPORT_COLUMNS = {
   members: ['person_id', 'first_name', 'last_name', 'party', 'total_days_served_parliament', 'active_parliament'],
   ministers: [
     'person_id', 'first_name', 'last_name', 'party', 'role_code', 'detail', 'from_date', 'to_date', 'total_days_served', 'active',
+    'total_propositions',
   ],
   experience: ['person_id', 'roles_json'],
   risk: ['person_id', 'latest_violation_date', 'annual_absence_rate'],
@@ -75,12 +75,8 @@ export const PROFILE_REASONS = {
   notInRiskSummary: 'not-in-risk-summary',
   /** The member is in the risk summary without an absence rate. */
   noAbsenceRate: 'no-absence-rate',
-  /**
-   * A minister's bills since taking office are not yet checked: the
-   * government role file's `total_government_bills` did not match the board's
-   * example (U2 Step 4), so U11 gives the figure.
-   */
-  billsUnverified: 'bills-unverified',
+  /** The government role file has no bill count (`total_propositions`) for the minister (US-0106 U11). */
+  noBillCount: 'no-bill-count',
 } as const;
 
 const PERSON_ID = /^0\d+$/;
@@ -137,6 +133,8 @@ export interface ProfileGovernmentRoleRecord {
   readonly days: number | null;
   /** `active = t`: the office held now. */
   readonly current: boolean;
+  /** Government bills put to the Riksdag as a minister, in every office (`total_propositions`; US-0106 U11). */
+  readonly bills: number | null;
 }
 
 /** One role in a member's `roles_json`: its type, role, organisation code and total days (no dates). */
@@ -218,6 +216,7 @@ export function parseProfileGovernmentRoleRows(rows: readonly CsvRow[]): ParseRe
     to: isoDay(text(row, 'to_date')),
     days: numberOf(row, 'total_days_served'),
     current: isTrue(row, 'active'),
+    bills: numberOf(row, 'total_propositions'),
   }));
 }
 

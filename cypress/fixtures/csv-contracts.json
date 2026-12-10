@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:44:12.527Z",
+  "generatedAt": "2026-12-10T14:20:44.072Z",
   "contracts": [
     {
       "dashboard": "parties",
@@ -327,67 +327,23 @@
       "requiredColumns": [
         "ministry_name",
         "year",
-        "documents_produced",
-        "propositions",
-        "government_bills",
-        "unique_contributors",
-        "performance_assessment"
+        "propositions"
       ],
       "minRows": 1
     },
     {
       "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_risk_levels.csv",
+      "path": "/cia-data/ministry/view_ministry_productivity_matrix_sample.csv",
       "requiredColumns": [
-        "risk_level",
-        "period_count",
-        "percentage",
-        "avg_documents"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_decision_impact.csv",
-      "requiredColumns": [
-        "ministry_code",
-        "committee",
-        "decision_type",
-        "total_proposals",
-        "approved_proposals",
-        "rejected_proposals",
-        "approval_rate"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_effectiveness.csv",
-      "requiredColumns": [
-        "ministry_name",
+        "name",
         "year",
-        "quarter",
-        "documents_produced",
-        "government_bills",
-        "active_members",
-        "effectiveness_assessment"
+        "earliest_document",
+        "latest_document"
       ],
       "minRows": 1
     },
     {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_risk_quarterly.csv",
-      "requiredColumns": [
-        "year",
-        "quarter",
-        "risk_level",
-        "ministry_count",
-        "avg_documents"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
+      "dashboard": "politician",
       "path": "/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv",
       "requiredColumns": [
         "person_id",
@@ -399,41 +355,6 @@
         "influence_classification",
         "broker_classification",
         "influence_assessment"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/view_ministry_productivity_matrix_sample.csv",
-      "requiredColumns": [
-        "org_code",
-        "name",
-        "year",
-        "documents_produced",
-        "propositions",
-        "government_bills",
-        "unique_contributors",
-        "avg_documents",
-        "productivity_quartile",
-        "performance_assessment"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/view_ministry_risk_evolution_sample.csv",
-      "requiredColumns": [
-        "org_code",
-        "name",
-        "assessment_period",
-        "year",
-        "quarter",
-        "documents_produced",
-        "legislative_count",
-        "active_members",
-        "document_trend",
-        "risk_level",
-        "risk_assessment"
       ],
       "minRows": 1
     },

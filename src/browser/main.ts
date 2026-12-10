@@ -104,8 +104,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadFrameworkView(() => import('./dashboard-views/pages/anomaly-detection.js')),
   },
   {
+    // US-0106 U11: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'ministry-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/ministry-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/ministers.js')),
   },
   {
     containerId: 'risk-dashboard',

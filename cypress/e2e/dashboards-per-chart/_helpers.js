@@ -19,7 +19,8 @@
  *      `pre-election.cy.js` tests it directly, not through this inventory)
  *   8. /dashboards/anomaly-detection.html (on the framework since US-0106 U16;
  *      `anomaly-detection.cy.js` tests it directly, not through this inventory)
- *   9. /dashboards/ministers.html
+ *   9. /dashboards/ministers.html (on the framework since US-0106 U11;
+ *      `ministers.cy.js` tests it directly, not through this inventory)
  *  10. /dashboards/risk.html
  *
  * Each chart entry drives a strict per-chart Cypress test asserting:
@@ -70,20 +71,6 @@ export const DASHBOARDS = Object.freeze([
       { id: 'network-visualization', minTextLength: 20 },
     ],
     d3Containers: [],
-  },
-  {
-    name: 'Ministry Dashboard',
-    slug: 'ministers',
-    path: '/dashboards/ministers.html',
-    containerId: 'ministry-dashboard',
-    charts: [
-      { id: 'ministerInfluenceChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'ministryProductivityChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionImpactChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'ministryRiskHeatMap', minChildren: 1 },
-    ],
   },
   {
     name: 'Risk Dashboard',

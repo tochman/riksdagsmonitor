@@ -142,20 +142,20 @@
       "slug": "ministers",
       "frameworkId": "ministers-framework",
       "containerId": "ministry-dashboard",
-      "canvasIds": ["ministerInfluenceChart", "ministryProductivityChart", "decisionImpactChart"],
+      "note": "Re-recorded 2026-12-10 for US-0106 U11 (US10.1, AC10.1.4): the page was rebuilt on its board. The 4 old charts (risk heat map, influential ministers, productivity, decision impact) and their texts are gone, and the container now holds the 2 \"More charts\" as framework views.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.ministers.title",
-        "dashboards.ministers.decision_impact_trends",
-        "dashboards.ministers.ministry_productivity_matrix",
-        "dashboards.ministers.ministry_risk_heat_map",
-        "dashboards.ministers.top_10_most_influential_ministers",
-        "dashboards.ministers.view_data_as_accessible_table"
+        "dashboardViews.ministersHistory.lead",
+        "dashboardViews.ministersHistory.title",
+        "dashboardViews.ministersTop.lead",
+        "dashboardViews.ministersTop.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "62423bf786298880791c702c65f7f46ca42134cdacc18b9cdf7df663be0e57ca"
+      "containerHash": "31e161b1fbf959bdd285b18bed35b440a73c0b289370f918c0596af72c745028"
     },
     {
       "file": "dashboards/election-cycle.html",

@@ -17,7 +17,25 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { initI18n } from '../../src/browser/i18n/index.js';
 import en from '../../src/browser/i18n/locales/en.json';
 import { mountProfileView, personFilePath } from '../../src/browser/profiles/profile-view.js';
-import { MEMBER, MEMBER_ID, MINISTER, MINISTER_ID, PERSON_FILE, VOTES, fetchStub, json, loadProfile, settle, type Answers } from './fixtures.js';
+import type { ProfileIndexRow } from '../../src/browser/dashboard-views/summaries/profiles.js';
+import {
+  CULTURE_MINISTER_ID,
+  MEMBER,
+  MEMBER_ID,
+  MINISTER,
+  MINISTERS_BILLS_CSV,
+  MINISTERS_DATES,
+  MINISTERS_PEOPLE_CSV,
+  NO_COUNT_MINISTER_ID,
+  PERSON_FILE,
+  VOTES,
+  csv,
+  fetchStub,
+  json,
+  loadProfile,
+  settle,
+  type Answers,
+} from './fixtures.js';
 
 const VOTES_URL = `/api/members-file?path=voting-history%2F${MEMBER_ID}.json`;
 
@@ -42,6 +60,15 @@ const withFile: Answers = {
   [personFilePath('member', MEMBER_ID)]: () => json(PERSON_FILE),
   '/api/members-file': () => json(VOTES),
 };
+
+/** The Ministers files a minister profile reads (US-0106 U11). */
+const ministerFiles: Answers = {
+  '/cia-data/summaries/ministers-people.csv': () => csv(MINISTERS_PEOPLE_CSV),
+  '/cia-data/summaries/ministers-bills.csv': () => csv(MINISTERS_BILLS_CSV),
+  '/cia-data/summaries/data-dates.json': () => json(MINISTERS_DATES),
+};
+
+const ministerAt = (personId: string): ProfileIndexRow => ({ ...MINISTER, personId, path: `profiles/ministers/${personId}.html` });
 
 beforeAll(async () => {
   await initI18n({ language: 'en', applyToDocument: false, resources: { en } });
@@ -159,11 +186,13 @@ describe('ProfileView (US1.5, AC1.5.3)', () => {
   });
 
   it('gives a minister profile no Votes tab and never reads the members\' file', async () => {
-    const { fetchFn } = await mount({ [personFilePath('minister', MINISTER_ID)]: () => json(PERSON_FILE) }, MINISTER);
-    expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([`/cia-data/summaries/people/ministers/${MINISTER_ID}.json`]);
+    const { fetchFn } = await mount(ministerFiles, MINISTER);
+    expect(fetchFn.mock.calls.map(([url]) => url).sort()).toEqual([
+      '/cia-data/summaries/data-dates.json', '/cia-data/summaries/ministers-bills.csv', '/cia-data/summaries/ministers-people.csv',
+    ]);
     expect(q('[data-testid="profile-tab-votes"]')).toBeNull();
     expect(q('[data-rm-profile-activity]')!.hidden).toBe(true);
-    expect(document.querySelectorAll('[data-testid="dashboard-figure-copy"]')).toHaveLength(2);
+    expect(document.querySelectorAll('[data-testid="dashboard-figure-copy"]')).toHaveLength(4);
   });
 
   it('writes data as text, never as markup', async () => {
@@ -179,5 +208,83 @@ describe('ProfileView (US1.5, AC1.5.3)', () => {
     await settle();
     const writeText = (navigator as unknown as { clipboard: { writeText: ReturnType<typeof vi.fn> } }).clipboard.writeText;
     expect(writeText).toHaveBeenCalledWith(`94% Votes present for in the last year, data as of August 29, 2026. Source: CIA open data, riksdagsmonitor.com/profiles/members/${MEMBER_ID}.html`);
+  });
+});
+
+describe('ProfileView for a minister (US-0106 U11, US10.2, AC10.2.2, AC10.2.3)', () => {
+  it('builds In short, the four key figures and the comparison bars from the minister\'s row and the newest year\'s bills, through text keys', async () => {
+    const { container } = await mount(ministerFiles, MINISTER);
+    expect(text(container.querySelector('[data-rm-part="summary"] p'))).toBe(
+      'Minister Three has been Minister for Social Services for the Moderates since September 9, 2025 and has put 17 bills to the Riksdag as a minister. '
+      + 'The Ministry of Health and Social Affairs sent 27 bills in 2025, the third most.',
+    );
+    const figures = [...container.querySelectorAll('[data-rm-part="figures"] .rm-dashboard-figure')];
+    expect(figures.map((f) => [text(f.querySelector('dt')), text(f.querySelector('.rm-dashboard-figure-value'))])).toEqual([
+      ['Government bills put to the Riksdag as a minister', '17'],
+      ['Documents in the last year', '8'],
+      ['Days in the current post', '355'],
+      ['Bills from the Ministry of Health and Social Affairs in 2025', '27'],
+    ]);
+    expect(text(container.querySelector('.rm-dashboard-figures-date'))).toBe('Data as of August 30, 2026. Source: CIA open data, built from the Riksdag’s records.');
+    expect(text(container.querySelector('.rm-dashboard-citation-text'))).toContain('profile of Minister Three, data as of August 30, 2026');
+    const bars = q('[data-rm-profile-bars]')!;
+    expect(bars.hidden).toBe(false);
+    expect(text(bars.querySelector('h2'))).toBe('The ministry sent the third most bills in 2025');
+    expect(text(bars.querySelector('.rm-profile-chart-date'))).toBe('Data as of December 31, 2025.');
+    expect(q('[data-rm-profile-free]')!.hidden, 'the key figures replace the free figure').toBe(true);
+  });
+
+  it('marks the minister\'s own ministry among the five busiest, and adds it when it is not among them', async () => {
+    await mount(ministerFiles, MINISTER);
+    const labels = (): string[] => [...document.querySelectorAll('[data-rm-profile-bars] .rm-value-bar-item')]
+      .map((item) => text(item.querySelector('.rm-value-bar-label')));
+    expect(labels()).toEqual([
+      'Finance', 'Justice', 'Health and Social Affairs (this ministry)', 'Rural Affairs and Infrastructure', 'Climate and Enterprise',
+    ]);
+    await mount(ministerFiles, ministerAt(CULTURE_MINISTER_ID));
+    expect(labels()).toEqual([
+      'Finance', 'Justice', 'Health and Social Affairs', 'Rural Affairs and Infrastructure', 'Climate and Enterprise', 'Culture (this ministry)',
+    ]);
+    expect(text(q('[data-rm-profile-bars] h2'))).toBe('The ministry sent the ninth most bills in 2025');
+  });
+
+  it('shows "n/a" with its reason for a value the data does not have, never 0 (AC10.2.3)', async () => {
+    const { container } = await mount(ministerFiles, ministerAt(NO_COUNT_MINISTER_ID));
+    const documents = container.querySelector('[data-testid="profile-figure-documents"]')!;
+    expect(text(documents.querySelector('.rm-dashboard-figure-value'))).toBe('n/a');
+    expect(text(documents.querySelector('.rm-dashboard-figure-change'))).toBe('The data has no documents count for this minister.');
+    expect(text(q('[data-rm-profile-bars] h2'))).toBe('The ministry sent the most bills in 2025');
+  });
+
+  it('gives the failed state when a file does not load, and keeps the free figure', async () => {
+    const { container } = await mount({ ...ministerFiles, '/cia-data/summaries/ministers-bills.csv': () => csv('', 500) }, MINISTER);
+    expect(text(container.querySelector('[role="alert"]'))).toBe('The minister’s figures could not be loaded. The free figure above still holds.');
+    expect(container.querySelector('[data-rm-part="figures"]')).toBeNull();
+    expect(q('[data-rm-profile-bars]')!.hidden).toBe(true);
+    expect(q('[data-rm-profile-free]')!.hidden).toBe(false);
+  });
+
+  it('writes every sentence and label from text keys, so one file serves all 14 languages', async () => {
+    loadProfile(MINISTER);
+    const container = q('#profile-view')!;
+    const echo = (key: string, values?: Readonly<Record<string, string | number>>): string =>
+      (values ? `${key} ${Object.entries(values).map(([k, v]) => `${k}=${v}`).join(' ')}` : key);
+    await mountProfileView({
+      container, kind: 'minister', personId: MINISTER.personId, name: MINISTER.name, path: MINISTER.path,
+      fetchFn: fetchStub(ministerFiles), context: { text: echo, lang: 'sv' },
+    });
+    await settle();
+    const summary = text(container.querySelector('[data-rm-part="summary"] p'));
+    expect(summary).toContain('profiles.minister.summary name=Minister Three title=Socialtjänstminister party=M');
+    expect(summary).toContain('count=17');
+    expect(summary).toContain('profiles.minister.ministry ministry=profiles.ministries.socialdepartementet bills=27 year=2025 rank=profiles.minister.ordinals.3');
+    expect(text(container.querySelector('[data-testid="profile-figure-bills"] dt'))).toBe('profiles.minister.figure.bills');
+  });
+
+  it('leaves a member profile as it was: the person file, never the Ministers files', async () => {
+    const { fetchFn } = await mount(withFile);
+    const urls = fetchFn.mock.calls.map(([url]) => url);
+    expect(urls).toContain(personFilePath('member', MEMBER_ID));
+    expect(urls.some((url) => url.includes('ministers-'))).toBe(false);
   });
 });

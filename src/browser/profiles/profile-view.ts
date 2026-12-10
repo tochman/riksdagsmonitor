@@ -4,14 +4,16 @@
  * ProfileView, US1.5, AC1.5.3), mounted into `#profile-view` by the page
  * entry only after the subscriber gate says "subscribed" (ADR-002).
  *
- * From the person's figure file
- * (`/cia-data/summaries/people/{members,ministers}/<id>.json`, written by
- * U11 for ministers and U12 for members) it renders, with the dashboard
+ * For a member, from the person's figure file
+ * (`/cia-data/summaries/people/members/<id>.json`, written by U12); for a
+ * minister, from the Ministers dashboard's prepared files, built with text
+ * keys by `minister-figures.ts` (US-0106 U11, open point 10; a file that does
+ * not load gives a failed line and keeps the free figure). It renders, with the dashboard
  * framework's parts and in the board's order: "In short"; the key figures,
  * each with Copy; "Data as of" and the citation line with Copy citation;
  * the comparison bars beside the roles; and, for a member, Latest activity
  * with the Votes tab. The key figures take the place of the free figure.
- * Without a figure file (a 404 until U11 and U12 write them) none of those
+ * Without a member's figure file (a 404 until U12 writes them) none of those
  * sections is shown, so nothing appears empty or with placeholder numbers
  * (AC2.1.3); a member still gets Latest activity with the Votes tab.
  *
@@ -34,6 +36,7 @@ import { figureCopyText, renderSummary, type QuoteSource } from '../dashboard-fr
 import type { Figure, ValueUnit, ViewContext } from '../dashboard-framework/types.js';
 import type { ProfileKind } from '../dashboard-views/summaries/profiles.js';
 import { currentLanguage, t } from '../i18n/index.js';
+import { readMinisterFigures } from './minister-figures.js';
 import { loadVotes } from './votes-tab.js';
 
 /** The site address of a person's figure file. */
@@ -217,8 +220,15 @@ export async function mountProfileView(options: ProfileViewOptions): Promise<voi
   const fetchFn = options.fetchFn ?? defaultFetch;
   const { container } = options;
   container.setAttribute('aria-busy', 'true');
-  const file = await readPersonFile(fetchFn, options.kind, options.personId);
   const parts: HTMLElement[] = [];
+  let file: PersonFile | null;
+  if (options.kind === 'minister') {
+    const read = await readMinisterFigures(fetchFn, options.personId, context);
+    file = read.ok ? read.file : null;
+    if (!read.ok) parts.push(el('p', { class: 'rm-profile-failed', role: 'alert' }, context.text('profiles.minister.failed')));
+  } else {
+    file = await readPersonFile(fetchFn, options.kind, options.personId);
+  }
   if (file) {
     if (file.summary) parts.push(renderSummary(file.summary, context, 'profile-summary-heading'));
     if (file.figures.length > 0) parts.push(keyFigures(file, options, context));

@@ -46,11 +46,12 @@ const DASHBOARDS = [
 
 /**
  * Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle,
- * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties, U9: Coalitions).
+ * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties, U9: Coalitions, U11: Ministers).
  */
 const RELATED_ON_BOARD = {
   parties: ['coalitions', 'government-alignment', 'politician'],
   coalitions: ['parties', 'government-alignment', 'close-votes'],
+  ministers: ['committees', 'government-alignment', 'politician'],
   committees: ['committee-workload', 'ministers', 'close-votes'],
   'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
   'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
@@ -263,9 +264,9 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['anomaly-detection', 'unusual quarters'],
   ['anomaly-detection', 'distance from normal'],
   // ministers
-  ['ministers', 'government ministers'],
-  ['ministers', 'minister risk'],
-  ['ministers', 'influence rankings'],
+  ['ministers', 'bills per ministry'],
+  ['ministers', 'ministers and their bills'],
+  ['ministers', 'ministry bills since 2015'],
   // risk
   ['risk', '45 risk rules'],
   ['risk', 'MP risk scoring'],
@@ -448,10 +449,10 @@ describe('U5 existing dashboards on the framework', () => {
 // D3 charts whose nodes, bars or cells are focusable are groups, not images:
 // an image may not hold interactive controls (WCAG 2.1 4.1.2, axe
 // nested-interactive), found by the U5 whole-page axe check. The Coalitions
-// network went with the old Coalitions module (US-0106 U9).
+// network went with the old Coalitions module (US-0106 U9), the ministry
+// risk heat map with the old Ministers module (US-0106 U11).
 describe('U5 interactive D3 containers are groups', () => {
   const containers = [
-    ['dashboards/ministers.html', 'ministryRiskHeatMap'],
     ['dashboards/risk.html', 'riskHeatMap'],
   ];
   it.each(containers)('%s #%s has role="group"', (file, id) => {

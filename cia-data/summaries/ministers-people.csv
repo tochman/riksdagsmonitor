@@ -1,0 +1,107 @@
+person_id,name,title,party,ministry,from,to,active,days,documents_last_year,bills,profile
+0108109641223,Carl-Oskar Bohlin,Minister för civilt försvar,M,Försvarsdepartementet,2025-09-09,2026-10-02,yes,355,11,18,yes
+0108109641223,Carl-Oskar Bohlin,Minister för civilt försvar,M,Försvarsdepartementet,2025-09-08,2025-09-09,no,1,11,18,yes
+0108109641223,Carl-Oskar Bohlin,Statsråd,M,Försvarsdepartementet,2025-06-28,2025-09-07,no,71,11,18,yes
+0108109641223,Carl-Oskar Bohlin,Statsråd,M,Försvarsdepartementet,2025-04-01,2025-06-27,no,87,11,18,yes
+0108109641223,Carl-Oskar Bohlin,Statsråd,M,Försvarsdepartementet,2024-09-10,2025-03-31,no,202,11,18,yes
+0108109641223,Carl-Oskar Bohlin,Statsråd,M,Försvarsdepartementet,2022-10-18,2024-09-10,no,693,11,18,yes
+0125036219125,Nina Larsson,Jämställdhetsminister,L,Arbetsmarknadsdepartementet,2025-09-09,2026-10-02,yes,355,4,4,yes
+0125036219125,Nina Larsson,Jämställdhetsminister,L,Arbetsmarknadsdepartementet,2025-09-08,2025-09-09,no,1,4,4,yes
+0125036219125,Nina Larsson,Statsråd,L,Arbetsmarknadsdepartementet,2025-06-28,2025-09-07,no,71,4,4,yes
+0125036219125,Nina Larsson,Statsråd,L,Arbetsmarknadsdepartementet,2025-04-01,2025-06-27,no,87,4,4,yes
+0126797549328,Johan Forssell,Migrationsminister,M,Justitiedepartementet,2025-09-09,2026-10-02,yes,355,19,30,yes
+0126797549328,Johan Forssell,Migrationsminister,M,Justitiedepartementet,2025-09-08,2025-09-09,no,1,19,30,yes
+0126797549328,Johan Forssell,Statsråd,M,Justitiedepartementet,2025-06-28,2025-09-07,no,71,19,30,yes
+0126797549328,Johan Forssell,Statsråd,M,Justitiedepartementet,2024-09-10,2025-06-27,no,290,19,30,yes
+0126797549328,Johan Forssell,Statsråd,M,Utrikesdepartementet,2022-10-18,2024-09-10,no,693,19,30,yes
+0168348837024,Peter Kullgren,Landsbygdsminister,KD,Landsbygds- och infrastrukturdepartementet,2025-09-09,2026-10-02,yes,355,12,32,yes
+0168348837024,Peter Kullgren,Landsbygdsminister,KD,Landsbygds- och infrastrukturdepartementet,2025-06-28,2025-09-09,no,73,12,32,yes
+0168348837024,Peter Kullgren,Landsbygdsminister,KD,Landsbygds- och infrastrukturdepartementet,2024-09-10,2025-06-27,no,290,12,32,yes
+0168348837024,Peter Kullgren,Landsbygdsminister,KD,Landsbygds- och infrastrukturdepartementet,2023-01-01,2024-09-10,no,618,12,32,yes
+0222691314314,Ulf Kristersson,Statsminister,M,Statsrådsberedningen,2022-10-18,2026-10-02,yes,1412,185,563,yes
+0224712677012,Johan Pehrson,Utbildningsminister,L,Utbildningsdepartementet,2024-09-10,2025-06-27,no,290,0,12,no
+0224712677012,Johan Pehrson,Arbetsmarknads- och integrationsminister,L,Arbetsmarknadsdepartementet,2022-10-18,2024-09-10,no,693,0,12,no
+023001325318,Lotta Edholm,"Gymnasie-, högskole- och forskningsminister",L,Utbildningsdepartementet,2025-09-09,2026-10-02,yes,355,44,56,yes
+023001325318,Lotta Edholm,"Gymnasie-, högskole- och forskningsminister",L,Utbildningsdepartementet,2025-09-08,2025-09-09,no,1,44,56,yes
+023001325318,Lotta Edholm,Statsråd,L,Utbildningsdepartementet,2024-09-10,2025-09-07,no,362,44,56,yes
+023001325318,Lotta Edholm,Statsråd,L,Utbildningsdepartementet,2022-10-18,2024-09-10,no,693,44,56,yes
+023767922422,Mats Persson,Arbetsmarknads- och integrationsminister,L,Arbetsmarknadsdepartementet,2024-09-10,2025-06-27,no,290,2,10,no
+023767922422,Mats Persson,Utbildningsminister,L,Utbildningsdepartementet,2022-10-18,2024-09-10,no,693,2,10,no
+0277853016020,Simona Mohamsson,Utbildnings- och integrationsminister,L,Utbildningsdepartementet,2025-09-09,2026-10-02,yes,355,14,14,yes
+0277853016020,Simona Mohamsson,Utbildnings- och integrationsminister,L,Utbildningsdepartementet,2025-06-28,2025-09-09,no,73,14,14,yes
+0397205342021,Johan Britz,Arbetsmarknadsminister,L,Arbetsmarknadsdepartementet,2026-06-15,2026-10-02,yes,76,14,14,yes
+0397205342021,Johan Britz,Arbetsmarknadsminister,L,Arbetsmarknadsdepartementet,2025-09-09,2026-03-01,no,173,14,14,yes
+0397205342021,Johan Britz,Arbetsmarknadsminister,L,Arbetsmarknadsdepartementet,2025-06-28,2025-09-09,no,73,14,14,yes
+0476336341120,Anna Tenje,Äldre- och socialförsäkringsminister,M,Socialdepartementet,2025-09-09,2026-10-02,yes,355,15,28,yes
+0476336341120,Anna Tenje,Äldre- och socialförsäkringsminister,M,Socialdepartementet,2025-09-08,2025-09-09,no,1,15,28,yes
+0476336341120,Anna Tenje,Statsråd,M,Socialdepartementet,2025-06-28,2025-09-07,no,71,15,28,yes
+0476336341120,Anna Tenje,Statsråd,M,Socialdepartementet,2024-09-10,2025-06-27,no,290,15,28,yes
+0476336341120,Anna Tenje,Statsråd,M,Socialdepartementet,2022-10-18,2024-09-10,no,693,15,28,yes
+0493288854424,Niklas Wykman,Finansmarknadsminister,M,Finansdepartementet,2025-09-09,2026-10-02,yes,355,29,89,yes
+0493288854424,Niklas Wykman,Finansmarknadsminister,M,Finansdepartementet,2025-09-08,2025-09-09,no,1,29,89,yes
+0493288854424,Niklas Wykman,Statsråd,M,Finansdepartementet,2025-06-28,2025-09-07,no,71,29,89,yes
+0493288854424,Niklas Wykman,Statsråd,M,Finansdepartementet,2024-09-10,2025-06-27,no,290,29,89,yes
+0493288854424,Niklas Wykman,Statsråd,M,Finansdepartementet,2022-10-18,2024-09-10,no,693,29,89,yes
+0512510717328,Ebba Busch,Energi- och näringsminister,KD,Klimat- och näringslivsdepartementet,2023-01-01,2026-10-02,yes,1337,56,139,yes
+0542160909628,Andreas Carlson,Infrastruktur- och bostadsminister,KD,Landsbygds- och infrastrukturdepartementet,2025-09-09,2026-10-02,yes,355,13,42,yes
+0542160909628,Andreas Carlson,Infrastruktur- och bostadsminister,KD,Landsbygds- och infrastrukturdepartementet,2025-09-08,2025-09-09,no,1,13,42,yes
+0542160909628,Andreas Carlson,Statsråd,KD,Landsbygds- och infrastrukturdepartementet,2025-06-28,2025-09-07,no,71,13,42,yes
+0542160909628,Andreas Carlson,Statsråd,KD,Landsbygds- och infrastrukturdepartementet,2025-04-01,2025-06-27,no,87,13,42,yes
+0542160909628,Andreas Carlson,Statsråd,KD,Landsbygds- och infrastrukturdepartementet,2024-09-10,2025-03-31,no,202,13,42,yes
+0542160909628,Andreas Carlson,Statsråd,KD,Landsbygds- och infrastrukturdepartementet,2023-01-01,2024-09-10,no,618,13,42,yes
+0572788110724,Maria Malmer Stenergard,Utrikesminister,M,Utrikesdepartementet,2025-09-09,2026-10-02,yes,355,4,20,yes
+0572788110724,Maria Malmer Stenergard,Utrikesminister,M,Utrikesdepartementet,2025-06-28,2025-09-09,no,73,4,20,yes
+0572788110724,Maria Malmer Stenergard,Utrikesminister,M,Utrikesdepartementet,2024-09-10,2025-06-27,no,290,4,20,yes
+0572788110724,Maria Malmer Stenergard,Statsråd,M,Justitiedepartementet,2022-10-18,2024-09-10,no,693,4,20,yes
+0642224351118,Pål Jonson,Försvarsminister,M,Försvarsdepartementet,2025-09-09,2026-10-02,yes,355,5,26,yes
+0642224351118,Pål Jonson,Försvarsminister,M,Försvarsdepartementet,2025-06-28,2025-09-09,no,73,5,26,yes
+0642224351118,Pål Jonson,Försvarsminister,M,Försvarsdepartementet,2024-09-10,2025-06-27,no,290,5,26,yes
+0642224351118,Pål Jonson,Försvarsminister,M,Försvarsdepartementet,2022-10-18,2024-09-10,no,693,5,26,yes
+0647668663722,Parisa Liljestrand,Kulturminister,M,Kulturdepartementet,2025-09-09,2026-10-02,yes,355,2,11,yes
+0647668663722,Parisa Liljestrand,Kulturminister,M,Kulturdepartementet,2025-06-28,2025-09-09,no,73,2,11,yes
+0647668663722,Parisa Liljestrand,Kulturminister,M,Kulturdepartementet,2024-09-10,2025-06-27,no,290,2,11,yes
+0647668663722,Parisa Liljestrand,Kulturminister,M,Kulturdepartementet,2022-10-18,2024-09-10,no,693,2,11,yes
+0718034011110,Jessika Roswall,Statsråd,M,Statsrådsberedningen,2022-10-18,2024-09-10,no,693,0,13,no
+0767167947420,Erik Slottner,Civilminister,KD,Finansdepartementet,2025-09-09,2026-10-02,yes,355,12,39,yes
+0767167947420,Erik Slottner,Civilminister,KD,Finansdepartementet,2025-09-08,2025-09-09,no,1,12,39,yes
+0767167947420,Erik Slottner,Statsråd,KD,Finansdepartementet,2025-06-28,2025-09-07,no,71,12,39,yes
+0767167947420,Erik Slottner,Statsråd,KD,Finansdepartementet,2024-09-10,2025-06-27,no,290,12,39,yes
+0767167947420,Erik Slottner,Statsråd,KD,Finansdepartementet,2022-10-18,2024-09-10,no,693,12,39,yes
+0781623040415,Camilla Waltersson Grönvall,Socialtjänstminister,M,Socialdepartementet,2025-09-09,2026-10-02,yes,355,8,17,yes
+0781623040415,Camilla Waltersson Grönvall,Socialtjänstminister,M,Socialdepartementet,2025-09-08,2025-09-09,no,1,8,17,yes
+0781623040415,Camilla Waltersson Grönvall,Statsråd,M,Socialdepartementet,2025-06-28,2025-09-07,no,71,8,17,yes
+0781623040415,Camilla Waltersson Grönvall,Statsråd,M,Socialdepartementet,2024-09-10,2025-06-27,no,290,8,17,yes
+0781623040415,Camilla Waltersson Grönvall,Statsråd,M,Socialdepartementet,2022-10-18,2024-09-10,no,693,8,17,yes
+0796071663617,Acko Ankarberg Johansson,Sjukvårdsminister,KD,Socialdepartementet,2025-09-08,2025-09-09,no,1,0,20,no
+0796071663617,Acko Ankarberg Johansson,Statsråd,KD,Socialdepartementet,2024-09-10,2025-09-07,no,362,0,20,no
+0796071663617,Acko Ankarberg Johansson,Statsråd,KD,Socialdepartementet,2022-10-18,2024-09-10,no,693,0,20,no
+0875693083423,Romina Pourmokhtari,Klimat- och miljöminister,L,Klimat- och näringslivsdepartementet,2025-09-09,2026-10-02,yes,355,9,28,yes
+0875693083423,Romina Pourmokhtari,Klimat- och miljöminister,L,Klimat- och näringslivsdepartementet,2025-09-08,2025-09-09,no,1,9,28,yes
+0875693083423,Romina Pourmokhtari,Statsråd,L,Klimat- och näringslivsdepartementet,2025-06-28,2025-09-07,no,71,9,28,yes
+0875693083423,Romina Pourmokhtari,Statsråd,L,Klimat- och näringslivsdepartementet,2025-04-01,2025-06-27,no,87,9,28,yes
+0875693083423,Romina Pourmokhtari,Statsråd,L,Klimat- och näringslivsdepartementet,2024-09-10,2025-03-31,no,202,9,28,yes
+0875693083423,Romina Pourmokhtari,Statsråd,L,Klimat- och näringslivsdepartementet,2023-01-01,2024-09-10,no,618,9,28,yes
+0897334717419,Gunnar Strömmer,Justitieminister,M,Justitiedepartementet,2025-09-09,2026-10-02,yes,355,60,137,yes
+0897334717419,Gunnar Strömmer,Justitieminister,M,Justitiedepartementet,2025-06-28,2025-09-09,no,73,60,137,yes
+0897334717419,Gunnar Strömmer,Justitieminister,M,Justitiedepartementet,2024-09-10,2025-06-27,no,290,60,137,yes
+0897334717419,Gunnar Strömmer,Justitieminister,M,Justitiedepartementet,2022-10-18,2024-09-10,no,693,60,137,yes
+0899112324519,Elisabeth Svantesson,Finansminister,M,Finansdepartementet,2024-09-10,2026-10-02,yes,719,52,169,yes
+0899112324519,Elisabeth Svantesson,Finansminister,M,Finansdepartementet,2022-10-18,2024-09-10,no,693,52,169,yes
+0910272619521,Benjamin Dousa,Bistånds- och utrikeshandelsminister,M,Utrikesdepartementet,2025-09-09,2026-10-02,yes,355,10,14,yes
+0910272619521,Benjamin Dousa,Bistånds- och utrikeshandelsminister,M,Utrikesdepartementet,2025-09-08,2025-09-09,no,1,10,14,yes
+0910272619521,Benjamin Dousa,Statsråd,M,Utrikesdepartementet,2025-06-28,2025-09-07,no,71,10,14,yes
+0910272619521,Benjamin Dousa,Statsråd,M,Utrikesdepartementet,2025-04-01,2025-06-27,no,87,10,14,yes
+0910272619521,Benjamin Dousa,Statsråd,M,Utrikesdepartementet,2024-09-10,2025-03-31,no,202,10,14,yes
+0956595590924,Tobias Billström,Utrikesminister,M,Utrikesdepartementet,2022-10-18,2024-09-10,no,693,0,17,no
+0973566938927,Elisabet Lann,Sjukvårdsminister,KD,Socialdepartementet,2025-09-09,2026-10-02,yes,355,6,6,yes
+0982795248728,Jakob Forssmed,Socialminister,KD,Socialdepartementet,2025-09-09,2026-10-02,yes,355,13,30,yes
+0982795248728,Jakob Forssmed,Socialminister,KD,Socialdepartementet,2025-06-28,2025-09-09,no,73,13,30,yes
+0982795248728,Jakob Forssmed,Socialminister,KD,Socialdepartementet,2024-09-10,2025-06-27,no,290,13,30,yes
+0982795248728,Jakob Forssmed,Socialminister,KD,Socialdepartementet,2022-10-18,2024-09-10,no,693,13,30,yes
+099099202224,Paulina Brandberg,Statsråd,L,Arbetsmarknadsdepartementet,2024-09-10,2025-03-31,no,202,0,5,no
+099099202224,Paulina Brandberg,Statsråd,L,Arbetsmarknadsdepartementet,2022-10-18,2024-09-10,no,693,0,5,no
+0992420223820,Jessica Rosencrantz,EU-minister,M,Statsrådsberedningen,2025-09-09,2026-10-02,yes,355,1,5,yes
+0992420223820,Jessica Rosencrantz,EU-minister,M,Statsrådsberedningen,2025-09-08,2025-09-09,no,1,1,5,yes
+0992420223820,Jessica Rosencrantz,Statsråd,M,Statsrådsberedningen,2025-06-28,2025-09-07,no,71,1,5,yes
+0992420223820,Jessica Rosencrantz,Statsråd,M,Statsrådsberedningen,2025-04-01,2025-06-27,no,87,1,5,yes
+0992420223820,Jessica Rosencrantz,Statsråd,M,Statsrådsberedningen,2024-09-10,2025-03-31,no,202,1,5,yes

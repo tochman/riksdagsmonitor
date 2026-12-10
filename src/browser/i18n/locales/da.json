@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Vis data som tilgængelig tabel",
       "more_dashboards": "🎖️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🎖️ Ministerrisiko og indflydelse | Riksdagsmonitor"
+      "page_title": "Ministre: hvad hvert ministerium har sendt til Riksdagen, og hvem der leder det | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Ministeriernes produktion",
-      "finding": "{{period}}: {{ministry}} lavede flest dokumenter ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} lavede {{count}} dokumenter",
-      "explainer": "De dokumenter og regeringsforslag, der blev lavet i hvert kvartal af året. Ministerier i data: {{ministries}}."
+      "title": "Ministre",
+      "lede": "Hvad hvert ministerium har sendt til Riksdagen, og hvem der leder det.",
+      "summary": {
+        "top": "{{ministry}} sendte flest lovforslag til Riksdagen i {{year}}, {{count}} af {{total}}, foran {{second}} med {{secondCount}}.",
+        "only": "{{ministry}} sendte alle {{count}} lovforslag til Riksdagen i {{year}}.",
+        "half": "Tilsammen sendte de halvdelen af alle regeringens lovforslag.",
+        "share": "Tilsammen sendte de {{share}} af alle regeringens lovforslag.",
+        "pick": "Vælg et ministerium for at se dets ministre og deres lovforslag."
+      },
+      "finding": {
+        "half": "{{first}} og {{second}} sendte halvdelen af regeringens lovforslag i {{year}}",
+        "share": "{{first}} og {{second}} sendte {{share}} af regeringens lovforslag i {{year}}",
+        "only": "{{first}} sendte alle regeringens lovforslag i {{year}}"
+      },
+      "figure": {
+        "total": "Lovforslag sendt til Riksdagen i {{year}}",
+        "top": "Lovforslag fra {{ministry}}, flest af alle ministerier",
+        "second": "Lovforslag fra {{ministry}}, næstflest",
+        "secondNone": "Lovforslag fra ministeriet med næstflest",
+        "ministers": "Ministre i regeringen"
+      },
+      "na": {
+        "oneMinistry": "Kun ét ministerium sendte lovforslag dette år."
+      },
+      "note": "Lovforslag (propositioner), som hvert ministerium sendte til Riksdagen i {{year}}.",
+      "source": "Kilde: eksporten om ministeriernes produktivitet (propositions); ministrene og deres lovforslag fra eksporten om regeringsposter (total_propositions).",
+      "table": {
+        "caption": "Lovforslag pr. ministerium i {{year}}",
+        "share": "Andel af årets lovforslag"
+      },
+      "drill": {
+        "title": "ministre og deres lovforslag",
+        "what": "ministrene",
+        "link": "Åbn alle ministre i dette ministerium",
+        "more": "Ministre i dette ministerium i {{year}}, og de lovforslag hver af dem har fremsat for Riksdagen som minister, i ethvert ministerium.",
+        "dated": "Data pr. {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} lovforslag som minister · på posten siden {{date}}",
+        "detailNoCount": "Intet antal lovforslag i dataene · på posten siden {{date}}",
+        "none": "Ingen minister i dataene havde en post i dette ministerium i {{year}}."
+      },
+      "youGet": {
+        "summary": "Hvilke ministerier der sender flest lovforslag til Riksdagen, og hvor meget de to største sender tilsammen.",
+        "figures": "Årets lovforslag, de to travleste ministerier og ministrene i regeringen, med dato og kilde.",
+        "comparison": "Hvert ministeriums lovforslag for hvert helt år, og for hvert ministerium siden 2015.",
+        "drill": "Ministrene i hvert ministerium og deres lovforslag, hver med link til sin profil."
+      },
+      "short": {
+        "statsradsberedningen": "Statsministeriet",
+        "arbetsmarknadsdepartementet": "Beskæftigelse",
+        "finansdepartementet": "Finans",
+        "forsvarsdepartementet": "Forsvar",
+        "justitiedepartementet": "Justits",
+        "klimatOchNaringslivsdepartementet": "Klima og erhverv",
+        "kulturdepartementet": "Kultur",
+        "landsbygdsOchInfrastrukturdepartementet": "Landdistrikter og infrastruktur",
+        "socialdepartementet": "Social og sundhed",
+        "utbildningsdepartementet": "Undervisning og forskning",
+        "utrikesdepartementet": "Udenrigs",
+        "infrastrukturdepartementet": "Infrastruktur",
+        "miljodepartementet": "Miljø",
+        "miljoOchEnergidepartementet": "Miljø og energi",
+        "naringsdepartementet": "Erhverv"
+      }
+    },
+    "ministersHistory": {
+      "title": "Hvor mange lovforslag har hvert ministerium sendt siden 2015?",
+      "lead": "Lovforslag pr. ministerium, år for år.",
+      "explainer": "Lovforslag, som hvert ministerium sendte pr. år, {{first}} til {{last}}, under det navn ministeriet havde dengang.",
+      "source": "Kilde: eksporten med årlige dokumenter (doc_count), kun ministeriernes rækker."
+    },
+    "ministersTop": {
+      "title": "Hvilke ministre har fremsat flest lovforslag for Riksdagen?",
+      "lead": "De nuværende ministre med flest lovforslag som minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Lovforslag som minister",
+      "explainer": "Lovforslag, som hver nuværende minister har fremsat for Riksdagen som minister, på alle de poster, de har haft.",
+      "note": "De {{shown}} med flest af {{total}} nuværende ministre.",
+      "noteTie": "De {{shown}} med flest af {{total}} nuværende ministre; ministre, der deler tiendepladsen, vises alle.",
+      "noteAll": "Alle {{total}} nuværende ministre.",
+      "source": "Kilde: eksporten om regeringsposter (total_propositions).",
+      "table": {
+        "caption": "Lovforslag som minister, de {{shown}} nuværende ministre med flest"
+      }
     },
     "risk": {
       "title": "Gennemsnitlig risikoscore pr. parti",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "Brødkrummer",
     "member": { "role": "Medlem af Riksdagen" },
+    "minister": {
+      "summary": "{{name}} har været {{title}} for {{party}} siden {{since}} og har fremsat {{count}} lovforslag for Riksdagen som minister.",
+      "ministry": "{{ministry}} sendte {{bills}} lovforslag i {{year}}, det {{rank}} højeste antal.",
+      "ministryTop": "{{ministry}} sendte {{bills}} lovforslag i {{year}}, flest af alle ministerier.",
+      "figure": { "bills": "Lovforslag fremsat for Riksdagen som minister", "documents": "Dokumenter det seneste år", "days": "Dage på den nuværende post", "ministry": "Lovforslag fra {{ministry}} i {{year}}" },
+      "bars": { "title": "Ministeriet sendte det {{rank}} højeste antal lovforslag i {{year}}", "titleTop": "Ministeriet sendte flest lovforslag i {{year}}", "titleNone": "Ministerierne, der sendte flest lovforslag i {{year}}", "note": "Lovforslag, som hvert ministerium sendte til Riksdagen i {{year}}: de fem med flest, og dette ministerium.", "own": "{{ministry}} (dette ministerium)" },
+      "ordinals": { "2": "næst", "3": "tredje", "4": "fjerde", "5": "femte", "6": "sjette", "7": "syvende", "8": "ottende", "9": "niende", "10": "tiende", "11": "ellevte" },
+      "na": { "bills": "Dataene har intet antal lovforslag for denne minister.", "documents": "Dataene har intet antal dokumenter for denne minister.", "days": "Dataene har ingen dage på posten for denne minister.", "ministry": "Ministeriet sendte ingen lovforslag i det nyeste år i dataene." },
+      "failed": "Ministerens tal kunne ikke indlæses. Det gratis tal ovenfor gælder stadig."
+    },
     "facts": { "party": "Parti", "daysInRiksdag": "Dage i Riksdagen", "ministerSince": "Minister siden", "daysInOffice": "Dage i embedet" },
     "parties": { "independent": "Løsgænger" },
     "free": {
       "member": { "title": "Gratis: fremmøde det seneste år", "label": "Andel af kammerets afstemninger, som medlemmet var til stede ved i de 12 måneder op til datadatoen" },
-      "minister": { "title": "Gratis: lovforslag siden tiltrædelsen", "label": "Regeringens lovforslag, som ministeren har fremsat for Riksdagen siden tiltrædelsen, op til datadatoen" }
+      "minister": { "title": "Gratis: lovforslag som minister", "label": "Regeringens lovforslag, som ministeren har fremsat for Riksdagen som minister, på alle poster, op til datadatoen" }
     },
     "asOf": "Data pr.",
     "source": "Kilde: CIA's åbne data, bygget på Riksdagens oplysninger.",
     "reasons": {
       "notInRiskSummary": "Ikke tilgængelig: medlemmet indgår ikke i oversigten med fremmøde for det seneste år.",
       "noAbsenceRate": "Ikke tilgængelig: oversigten har intet fremmødetal for medlemmet.",
-      "billsUnverified": "Endnu ikke tilgængelig: antallet af lovforslag i dataene er ikke kontrolleret mod Riksdagens oplysninger."
+      "noBillCount": "Ikke tilgængelig: dataene har intet antal lovforslag for denne minister."
     },
     "roles": { "memberTitle": "Udvalg og hverv", "ministerTitle": "Poster", "noDates": "Datoer findes ikke i dataene, så hvert hverv viser sit samlede antal dage, tidligere og nuværende sammen.", "daysInTotal": "dage i alt", "since": "Siden" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "Statsministeriet", "arbetsmarknadsdepartementet": "Beskæftigelsesministeriet", "finansdepartementet": "Finansministeriet",
       "forsvarsdepartementet": "Forsvarsministeriet", "infrastrukturdepartementet": "Infrastrukturministeriet", "justitiedepartementet": "Justitsministeriet",
       "klimatOchNaringslivsdepartementet": "Klima- og Erhvervsministeriet", "kulturdepartementet": "Kulturministeriet",
-      "landsbygdsOchInfrastrukturdepartementet": "Ministeriet for Landdistrikter og Infrastruktur", "miljodepartementet": "Miljøministeriet",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministeriet for Landdistrikter og Infrastruktur", "miljodepartementet": "Miljøministeriet", "miljoOchEnergidepartementet": "Miljø- og Energiministeriet",
       "naringsdepartementet": "Erhvervsministeriet", "socialdepartementet": "Social- og Sundhedsministeriet", "utbildningsdepartementet": "Undervisnings- og Forskningsministeriet",
       "utrikesdepartementet": "Udenrigsministeriet"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "Alt ovenfor er gratis. Abonnenter ser også, for dette medlem:",
       "leadMinister": "Alt ovenfor er gratis. Abonnenter ser også, for denne minister:",
       "member": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan fremmødet ligger i forhold til partiet og kammeret", "votes": "Afstemningshistorikken, afstemning for afstemning", "against": "Hver stemme imod partilinjen" },
-      "minister": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan ministeriet ligger i forhold til de andre", "bills": "Hvert lovforslag, ministeren har fremsat for Riksdagen" },
+      "minister": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan ministeriet ligger i forhold til de andre", "posts": "Hver post, ministeren har haft" },
       "subscribe": "Abonnér for at se hele profilen",
       "signIn": "Allerede abonnent? Log ind"
     },

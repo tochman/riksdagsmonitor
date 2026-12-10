@@ -5,8 +5,8 @@
  * `profile-index.csv` holds one row per profile page: every current member
  * (`active_parliament = t`) and every current minister (`active = t`), with
  * the page path, name, party, title and ministry, since, days and the free
- * figure (a member's attendance in the last year; a minister's bills are
- * empty with a reason until U11, see Step 4).
+ * figure (a member's attendance in the last year; a minister's government
+ * bills as a minister, from US-0106 U11).
  * `profile-roles.csv` holds each member's committees, other Riksdag bodies
  * and party roles from `roles_json`, and each minister's offices with their
  * dates. Person ids keep their leading zero and length (FR6.7). A record the
@@ -136,8 +136,8 @@ describe('the profiles builder module', () => {
       'member,0123,profiles/members/0123.html,Member A,S,,,,1434,94.25,,2026-08-29',
       'member,0456789012345,profiles/members/0456789012345.html,Member B,M,,,,524,,not-in-risk-summary,2026-08-29',
       'member,0888,profiles/members/0888.html,Member D,-,,,,200,80,,2026-08-29',
-      'minister,0555,profiles/ministers/0555.html,Minister E,L,"Gymnasie-, högskole- och forskningsminister",Utbildningsdepartementet,2025-09-09,355,,bills-unverified,2026-10-02',
-      'minister,0999,profiles/ministers/0999.html,Minister B,KD,Finansminister,Finansdepartementet,2025-09-09,355,,bills-unverified,2026-10-02',
+      'minister,0555,profiles/ministers/0555.html,Minister E,L,"Gymnasie-, högskole- och forskningsminister",Utbildningsdepartementet,2025-09-09,355,9,,2026-08-30',
+      'minister,0999,profiles/ministers/0999.html,Minister B,KD,Finansminister,Finansdepartementet,2025-09-09,355,20,,2026-08-30',
     ]);
   });
 
@@ -170,18 +170,27 @@ describe('the profiles builder module', () => {
     ]);
   });
 
-  // Step 4: `total_government_bills` did not hold up against the board's example (the board's 17 bills is
-  // `total_propositions`; the same minister has `total_government_bills` 2), so a minister's bills are empty with a
-  // reason until U11 replaces them (plan open point 4).
-  it('gives attendance as 100 − annual_absence_rate, and an empty value with a reason (never 0) for a member not in the risk summary and for a minister\'s bills', () => {
+  it('gives attendance as 100 − annual_absence_rate, and an empty value with a reason (never 0) for a member not in the risk summary', () => {
     build();
     const byId = new Map(lines(PROFILES_OUTPUTS.index).slice(1).map((row) => [row.split(',')[1], row]));
     expect(byId.get('0123')).toContain(',94.25,,2026-08-29');
     expect(byId.get('0888')).toContain(',80,,2026-08-29');
     expect(byId.get('0456789012345')).toContain(',,not-in-risk-summary,');
     expect(byId.get('0456789012345')).not.toContain(',0,not-in-risk-summary');
-    expect(byId.get('0999')).toContain(',355,,bills-unverified,2026-10-02');
+  });
+
+  // US-0106 U11 (plan open points 4 and 7): a minister's free figure is the bills put to the Riksdag as a minister,
+  // `total_propositions` (every post they have held; `total_government_bills`, 12 here, is not it), dated by the day
+  // the export's days in office run to (2025-09-09 + 355 days). Without a count it is empty with a reason, never 0.
+  it('gives a minister\'s bills as a minister from total_propositions, dated by the days in office, or empty with a reason', () => {
+    build();
+    const byId = new Map(lines(PROFILES_OUTPUTS.index).slice(1).map((row) => [row.split(',')[1], row]));
+    expect(byId.get('0999')).toContain(',355,20,,2026-08-30');
     expect(byId.get('0999')).not.toContain(',12,');
+    writeSources({ ...GOOD, ministers: [MINISTERS[0]!.replace(',4,20,12,', ',4,,12,'), ...MINISTERS.slice(1)] });
+    build();
+    const after = new Map(lines(PROFILES_OUTPUTS.index).slice(1).map((row) => [row.split(',')[1], row]));
+    expect(after.get('0999')).toContain(',355,,no-bill-count,2026-08-30');
   });
 
   it('fails the build on a record it cannot use, naming the person id (NFR6)', () => {
@@ -207,7 +216,8 @@ describe('the profiles builder module', () => {
   it('dates both files in data-dates.json: the index by its newest free figure date, the roles by the government role file', () => {
     build();
     const dates = (JSON.parse(readFileSync(join(outDir, DATA_DATES_FILE), 'utf8')) as DataDatesFile).files;
-    expect(dates[PROFILES_OUTPUTS.index]).toEqual({ asOf: '2026-10-02', source: PROFILE_EXPORTS.ministers, rule: 'newest-record' });
+    // The ministers' free figures run to 30 August 2026 (US-0106 U11), a day after the members' attendance.
+    expect(dates[PROFILES_OUTPUTS.index]).toEqual({ asOf: '2026-08-30', source: PROFILE_EXPORTS.ministers, rule: 'newest-record' });
     expect(dates[PROFILES_OUTPUTS.roles]).toEqual({ asOf: '2026-10-02', source: PROFILE_EXPORTS.ministers, rule: 'newest-record' });
   });
 });

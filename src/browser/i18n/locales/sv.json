@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Visa data som tillgänglig tabell",
       "more_dashboards": "🎖️ Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "🎖️ Ministersrisk och inflytande | Riksdagsmonitor"
+      "page_title": "Statsråd: vad varje departement har lämnat till riksdagen, och vem som leder det | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Departementens produktion",
-      "finding": "{{period}}: {{ministry}} tog fram flest dokument ({{count}})",
-      "findingOne": "{{period}}: dokument som {{ministry}} tog fram ({{count}})",
-      "explainer": "Dokument och propositioner som togs fram under varje kvartal av året. Departement i underlaget: {{ministries}}."
+      "title": "Statsråd",
+      "lede": "Vad varje departement har lämnat till riksdagen, och vem som leder det.",
+      "summary": {
+        "top": "{{ministry}} lämnade flest propositioner till riksdagen {{year}}, {{count}} av {{total}}, före {{second}} med {{secondCount}}.",
+        "only": "{{ministry}} lämnade alla {{count}} propositioner till riksdagen {{year}}.",
+        "half": "Tillsammans lämnade de hälften av alla propositioner.",
+        "share": "Tillsammans lämnade de {{share}} av alla propositioner.",
+        "pick": "Välj ett departement för att se dess statsråd och deras propositioner."
+      },
+      "finding": {
+        "half": "{{first}} och {{second}} lämnade hälften av regeringens propositioner {{year}}",
+        "share": "{{first}} och {{second}} lämnade {{share}} av regeringens propositioner {{year}}",
+        "only": "{{first}} lämnade alla regeringens propositioner {{year}}"
+      },
+      "figure": {
+        "total": "Propositioner till riksdagen {{year}}",
+        "top": "Propositioner från {{ministry}}, flest av alla departement",
+        "second": "Propositioner från {{ministry}}, näst flest",
+        "secondNone": "Propositioner från departementet med näst flest",
+        "ministers": "Statsråd i regeringen"
+      },
+      "na": {
+        "oneMinistry": "Bara ett departement lämnade propositioner det här året."
+      },
+      "note": "Propositioner som varje departement lämnade till riksdagen {{year}}.",
+      "source": "Källa: exporten om departementens produktivitet (propositions); statsråden och deras propositioner från exporten om regeringsuppdrag (total_propositions).",
+      "table": {
+        "caption": "Propositioner per departement {{year}}",
+        "share": "Andel av årets propositioner"
+      },
+      "drill": {
+        "title": "statsråd och deras propositioner",
+        "what": "statsråden",
+        "link": "Öppna alla statsråd i departementet",
+        "more": "Statsråd i departementet {{year}}, och de propositioner var och en har lämnat till riksdagen som statsråd, i vilket departement som helst.",
+        "dated": "Data per {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} propositioner som statsråd · på posten sedan {{date}}",
+        "detailNoCount": "Inget antal propositioner i datan · på posten sedan {{date}}",
+        "none": "Inget statsråd i datan hade en post i departementet {{year}}."
+      },
+      "youGet": {
+        "summary": "Vilka departement som lämnar flest propositioner till riksdagen, och hur mycket de två största lämnar tillsammans.",
+        "figures": "Årets propositioner, de två största departementen och statsråden i regeringen, med datum och källa.",
+        "comparison": "Varje departements propositioner för varje helt år, och för varje departement sedan 2015.",
+        "drill": "Statsråden i varje departement och deras propositioner, med länk till varje profil."
+      },
+      "short": {
+        "statsradsberedningen": "Statsrådsberedningen",
+        "arbetsmarknadsdepartementet": "Arbetsmarknadsdepartementet",
+        "finansdepartementet": "Finansdepartementet",
+        "forsvarsdepartementet": "Försvarsdepartementet",
+        "justitiedepartementet": "Justitiedepartementet",
+        "klimatOchNaringslivsdepartementet": "Klimat- och näringslivsdepartementet",
+        "kulturdepartementet": "Kulturdepartementet",
+        "landsbygdsOchInfrastrukturdepartementet": "Landsbygds- och infrastrukturdepartementet",
+        "socialdepartementet": "Socialdepartementet",
+        "utbildningsdepartementet": "Utbildningsdepartementet",
+        "utrikesdepartementet": "Utrikesdepartementet",
+        "infrastrukturdepartementet": "Infrastrukturdepartementet",
+        "miljodepartementet": "Miljödepartementet",
+        "miljoOchEnergidepartementet": "Miljö- och energidepartementet",
+        "naringsdepartementet": "Näringsdepartementet"
+      }
+    },
+    "ministersHistory": {
+      "title": "Hur många propositioner har varje departement lämnat sedan 2015?",
+      "lead": "Propositioner per departement, år för år.",
+      "explainer": "Propositioner som varje departement lämnade per år, {{first}} till {{last}}, under det namn departementet hade då.",
+      "source": "Källa: exporten med årliga dokument (doc_count), bara departementens rader."
+    },
+    "ministersTop": {
+      "title": "Vilka statsråd har lämnat flest propositioner till riksdagen?",
+      "lead": "De nuvarande statsråden med flest propositioner som statsråd.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Statsråd",
+      "bills": "Propositioner som statsråd",
+      "explainer": "Propositioner som varje nuvarande statsråd har lämnat till riksdagen som statsråd, på alla poster de har haft.",
+      "note": "De {{shown}} med flest av {{total}} nuvarande statsråd.",
+      "noteTie": "De {{shown}} med flest av {{total}} nuvarande statsråd; statsråd som delar tiondeplatsen visas alla.",
+      "noteAll": "Alla {{total}} nuvarande statsråd.",
+      "source": "Källa: exporten om regeringsuppdrag (total_propositions).",
+      "table": {
+        "caption": "Propositioner som statsråd, de {{shown}} nuvarande statsråden med flest"
+      }
     },
     "risk": {
       "title": "Genomsnittlig riskpoäng per parti",
@@ -2045,6 +2126,43 @@
     "member": {
       "role": "Riksdagsledamot"
     },
+    "minister": {
+      "summary": "{{name}} har varit {{title}} för {{party}} sedan {{since}} och har lämnat {{count}} propositioner till riksdagen som statsråd.",
+      "ministry": "{{ministry}} lämnade {{bills}} propositioner {{year}}, det {{rank}} högsta antalet.",
+      "ministryTop": "{{ministry}} lämnade {{bills}} propositioner {{year}}, flest av alla departement.",
+      "figure": {
+        "bills": "Propositioner till riksdagen som statsråd",
+        "documents": "Dokument det senaste året",
+        "days": "Dagar på nuvarande post",
+        "ministry": "Propositioner från {{ministry}} {{year}}"
+      },
+      "bars": {
+        "title": "Departementet lämnade det {{rank}} högsta antalet propositioner {{year}}",
+        "titleTop": "Departementet lämnade flest propositioner {{year}}",
+        "titleNone": "Departementen som lämnade flest propositioner {{year}}",
+        "note": "Propositioner som varje departement lämnade till riksdagen {{year}}: de fem med flest, och det här departementet.",
+        "own": "{{ministry}} (det här departementet)"
+      },
+      "ordinals": {
+        "2": "näst",
+        "3": "tredje",
+        "4": "fjärde",
+        "5": "femte",
+        "6": "sjätte",
+        "7": "sjunde",
+        "8": "åttonde",
+        "9": "nionde",
+        "10": "tionde",
+        "11": "elfte"
+      },
+      "na": {
+        "bills": "Datan har inget antal propositioner för statsrådet.",
+        "documents": "Datan har inget antal dokument för statsrådet.",
+        "days": "Datan har inga dagar på posten för statsrådet.",
+        "ministry": "Departementet lämnade inga propositioner det senaste året i datan."
+      },
+      "failed": "Statsrådets siffror kunde inte läsas in. Den kostnadsfria siffran ovan gäller fortfarande."
+    },
     "facts": {
       "party": "Parti",
       "daysInRiksdag": "Dagar i riksdagen",
@@ -2060,8 +2178,8 @@
         "label": "Andel av kammarens omröstningar som ledamoten var närvarande vid under de 12 månaderna fram till datadatumet"
       },
       "minister": {
-        "title": "Gratis: propositioner sedan tillträdet",
-        "label": "Propositioner som statsrådet har lämnat till riksdagen sedan tillträdet, fram till datadatumet"
+        "title": "Gratis: propositioner som statsråd",
+        "label": "Propositioner som statsrådet har lämnat till riksdagen som statsråd, på alla poster, fram till datadatumet"
       }
     },
     "asOf": "Data per",
@@ -2069,7 +2187,7 @@
     "reasons": {
       "notInRiskSummary": "Saknas: ledamoten finns inte i sammanställningen som håller närvaron för det senaste året.",
       "noAbsenceRate": "Saknas: sammanställningen har ingen närvarosiffra för ledamoten.",
-      "billsUnverified": "Saknas än så länge: antalet propositioner i datan är inte kontrollerat mot riksdagens uppgifter."
+      "noBillCount": "Saknas: datan har inget antal propositioner för statsrådet."
     },
     "roles": {
       "memberTitle": "Utskott och uppdrag",
@@ -2141,6 +2259,7 @@
       "kulturdepartementet": "Kulturdepartementet",
       "landsbygdsOchInfrastrukturdepartementet": "Landsbygds- och infrastrukturdepartementet",
       "miljodepartementet": "Miljödepartementet",
+      "miljoOchEnergidepartementet": "Miljö- och energidepartementet",
       "naringsdepartementet": "Näringsdepartementet",
       "socialdepartementet": "Socialdepartementet",
       "utbildningsdepartementet": "Utbildningsdepartementet",
@@ -2159,7 +2278,7 @@
       "minister": {
         "figures": "Nyckeltal, klara att kopiera och citera",
         "comparison": "Hur departementet står sig mot de andra",
-        "bills": "Varje proposition statsrådet har lämnat till riksdagen"
+        "posts": "Varje post statsrådet har haft"
       },
       "subscribe": "Prenumerera för att se hela profilen",
       "signIn": "Redan prenumerant? Logga in"

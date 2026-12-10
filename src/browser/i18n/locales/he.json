@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "הצג נתונים כטבלה נגישה",
       "more_dashboards": "🎖️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🎖️ סיכון והשפעה של שרי ממשלה | Riksdagsmonitor"
+      "page_title": "שרים: מה כל משרד שלח לריקסדאג, ומי עומד בראשו | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "תפוקת המשרדים",
-      "finding": "{{period}}: {{ministry}} הפיק הכי הרבה מסמכים ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} הפיק {{count}} מסמכים",
-      "explainer": "המסמכים והצעות החוק של הממשלה שהופקו בכל רבעון של השנה. משרדים בנתונים: {{ministries}}."
+      "title": "שרים",
+      "lede": "מה כל משרד שלח לריקסדאג, ומי עומד בראשו.",
+      "summary": {
+        "top": "{{ministry}} שלח הכי הרבה הצעות חוק לריקסדאג ב-{{year}}, {{count}} מתוך {{total}}, לפני {{second}} עם {{secondCount}}.",
+        "only": "{{ministry}} שלח את כל {{count}} הצעות החוק הממשלתיות לריקסדאג ב-{{year}}.",
+        "half": "יחד הם שלחו מחצית מכל הצעות החוק הממשלתיות.",
+        "share": "יחד הם שלחו {{share}} מכל הצעות החוק הממשלתיות.",
+        "pick": "בחרו משרד כדי לראות את השרים שלו ואת הצעות החוק שלהם."
+      },
+      "finding": {
+        "half": "{{first}} ו{{second}} שלחו מחצית מהצעות החוק של הממשלה ב-{{year}}",
+        "share": "{{first}} ו{{second}} שלחו {{share}} מהצעות החוק של הממשלה ב-{{year}}",
+        "only": "{{first}} שלח את כל הצעות החוק של הממשלה ב-{{year}}"
+      },
+      "figure": {
+        "total": "הצעות חוק ממשלתיות שנשלחו לריקסדאג ב-{{year}}",
+        "top": "הצעות חוק של {{ministry}}, הכי הרבה מכל המשרדים",
+        "second": "הצעות חוק של {{ministry}}, במקום השני",
+        "secondNone": "הצעות חוק של המשרד השני",
+        "ministers": "שרים בממשלה"
+      },
+      "na": {
+        "oneMinistry": "רק משרד אחד שלח הצעות חוק השנה."
+      },
+      "note": "הצעות חוק ממשלתיות (propositions) שכל משרד שלח לריקסדאג ב-{{year}}.",
+      "source": "מקור: ייצוא הפריון של המשרדים (propositions); השרים והצעות החוק שלהם מייצוא תפקידי הממשלה (total_propositions).",
+      "table": {
+        "caption": "הצעות חוק ממשלתיות לפי משרד ב-{{year}}",
+        "share": "חלק מהצעות החוק של השנה"
+      },
+      "drill": {
+        "title": "שרים והצעות החוק שלהם",
+        "what": "השרים",
+        "link": "לפתוח את כל השרים במשרד הזה",
+        "more": "השרים במשרד הזה ב-{{year}}, והצעות החוק שכל אחד מהם הגיש לריקסדאג כשר, בכל משרד.",
+        "dated": "נתונים נכון ל-{{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} הצעות חוק כשר · בתפקיד הזה מאז {{date}}",
+        "detailNoCount": "אין מספר הצעות חוק בנתונים · בתפקיד הזה מאז {{date}}",
+        "none": "אף שר בנתונים לא כיהן במשרד הזה ב-{{year}}."
+      },
+      "youGet": {
+        "summary": "אילו משרדים שולחים הכי הרבה הצעות חוק לריקסדאג, וכמה שני הראשונים שולחים יחד.",
+        "figures": "הצעות החוק של השנה, שני המשרדים הפעילים ביותר והשרים בממשלה, עם תאריך ומקור.",
+        "comparison": "הצעות החוק של כל משרד בכל שנה מלאה, ושל כל משרד מאז 2015.",
+        "drill": "השרים של כל משרד והצעות החוק שלהם, כל אחד עם קישור לפרופיל שלו."
+      },
+      "short": {
+        "statsradsberedningen": "משרד ראש הממשלה",
+        "arbetsmarknadsdepartementet": "עבודה",
+        "finansdepartementet": "אוצר",
+        "forsvarsdepartementet": "ביטחון",
+        "justitiedepartementet": "משפטים",
+        "klimatOchNaringslivsdepartementet": "אקלים ועסקים",
+        "kulturdepartementet": "תרבות",
+        "landsbygdsOchInfrastrukturdepartementet": "פריפריה כפרית ותשתיות",
+        "socialdepartementet": "בריאות ורווחה",
+        "utbildningsdepartementet": "חינוך ומחקר",
+        "utrikesdepartementet": "חוץ",
+        "infrastrukturdepartementet": "תשתיות",
+        "miljodepartementet": "סביבה",
+        "miljoOchEnergidepartementet": "סביבה ואנרגיה",
+        "naringsdepartementet": "כלכלה"
+      }
+    },
+    "ministersHistory": {
+      "title": "כמה הצעות חוק שלח כל משרד מאז 2015?",
+      "lead": "הצעות חוק ממשלתיות לפי משרד, שנה אחר שנה.",
+      "explainer": "הצעות חוק ממשלתיות שכל משרד שלח בכל שנה, {{first}} עד {{last}}, בשם שהיה למשרד אז.",
+      "source": "מקור: ייצוא המסמכים השנתיים (doc_count), שורות המשרדים בלבד."
+    },
+    "ministersTop": {
+      "title": "אילו שרים הגישו הכי הרבה הצעות חוק לריקסדאג?",
+      "lead": "השרים המכהנים עם הכי הרבה הצעות חוק כשרים.",
+      "label": "{{name}} ({{party}})",
+      "minister": "שר",
+      "bills": "הצעות חוק ממשלתיות כשר",
+      "explainer": "הצעות חוק ממשלתיות שכל שר מכהן הגיש לריקסדאג כשר, בכל התפקידים שמילא.",
+      "note": "{{shown}} השרים עם הכי הרבה מתוך {{total}} שרים מכהנים.",
+      "noteTie": "{{shown}} השרים עם הכי הרבה מתוך {{total}} שרים מכהנים; כל השרים שחולקים את המקום העשירי מוצגים.",
+      "noteAll": "כל {{total}} השרים המכהנים.",
+      "source": "מקור: ייצוא תפקידי הממשלה (total_propositions).",
+      "table": {
+        "caption": "הצעות חוק ממשלתיות כשר, {{shown}} השרים המכהנים עם הכי הרבה"
+      }
     },
     "risk": {
       "title": "ציון סיכון ממוצע לפי מפלגה",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "פירורי לחם",
     "member": { "role": "חבר הריקסדאג" },
+    "minister": {
+      "summary": "{{name}} מכהן כ{{title}} מטעם {{party}} מאז {{since}} והגיש {{count}} הצעות חוק לריקסדאג כשר.",
+      "ministry": "{{ministry}} שלח {{bills}} הצעות חוק ב-{{year}}, המספר ה{{rank}} בגודלו.",
+      "ministryTop": "{{ministry}} שלח {{bills}} הצעות חוק ב-{{year}}, הכי הרבה מכל המשרדים.",
+      "figure": { "bills": "הצעות חוק ממשלתיות שהוגשו לריקסדאג כשר", "documents": "מסמכים בשנה האחרונה", "days": "ימים בתפקיד הנוכחי", "ministry": "הצעות חוק של {{ministry}} ב-{{year}}" },
+      "bars": { "title": "המשרד שלח את המספר ה{{rank}} בגודלו של הצעות חוק ב-{{year}}", "titleTop": "המשרד שלח הכי הרבה הצעות חוק ב-{{year}}", "titleNone": "המשרדים ששלחו הכי הרבה הצעות חוק ב-{{year}}", "note": "הצעות חוק ממשלתיות שכל משרד שלח לריקסדאג ב-{{year}}: חמשת המשרדים עם הכי הרבה, והמשרד הזה.", "own": "{{ministry}} (המשרד הזה)" },
+      "ordinals": { "2": "שני", "3": "שלישי", "4": "רביעי", "5": "חמישי", "6": "שישי", "7": "שביעי", "8": "שמיני", "9": "תשיעי", "10": "עשירי", "11": "אחד עשר" },
+      "na": { "bills": "בנתונים אין מספר הצעות חוק לשר הזה.", "documents": "בנתונים אין מספר מסמכים לשר הזה.", "days": "בנתונים אין ימים בתפקיד לשר הזה.", "ministry": "המשרד לא שלח הצעות חוק בשנה החדשה ביותר בנתונים." },
+      "failed": "לא ניתן היה לטעון את הנתונים של השר. הנתון החינמי למעלה עדיין תקף."
+    },
     "facts": { "party": "מפלגה", "daysInRiksdag": "ימים בריקסדאג", "ministerSince": "שר מאז", "daysInOffice": "ימים בתפקיד" },
     "parties": { "independent": "עצמאי" },
     "free": {
       "member": { "title": "חינם: נוכחות בשנה האחרונה", "label": "שיעור ההצבעות במליאה שבהן חבר זה נכח ב-12 החודשים עד תאריך הנתונים" },
-      "minister": { "title": "חינם: הצעות חוק מאז כניסה לתפקיד", "label": "הצעות חוק ממשלתיות שהשר הגיש לריקסדאג מאז כניסתו לתפקיד, עד תאריך הנתונים" }
+      "minister": { "title": "חינם: הצעות חוק כשר", "label": "הצעות חוק ממשלתיות שהשר הגיש לריקסדאג כשר, בכל תפקידיו, עד תאריך הנתונים" }
     },
     "asOf": "נתונים נכון ל-",
     "source": "מקור: הנתונים הפתוחים של CIA, המבוססים על רשומות הריקסדאג.",
     "reasons": {
       "notInRiskSummary": "לא זמין: חבר זה אינו בסיכום שמכיל את הנוכחות לשנה האחרונה.",
       "noAbsenceRate": "לא זמין: בסיכום אין נתון נוכחות לחבר זה.",
-      "billsUnverified": "עדיין לא זמין: מספר הצעות החוק בנתונים לא נבדק מול רשומות הריקסדאג."
+      "noBillCount": "לא זמין: בנתונים אין מספר הצעות חוק לשר הזה."
     },
     "roles": { "memberTitle": "ועדות ותפקידים", "ministerTitle": "תפקידים", "noDates": "התאריכים אינם בנתונים, ולכן כל תפקיד מציג את סך הימים שלו, קודמים ונוכחיים יחד.", "daysInTotal": "ימים בסך הכול", "since": "מאז" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "משרד ראש הממשלה", "arbetsmarknadsdepartementet": "משרד העבודה", "finansdepartementet": "משרד האוצר",
       "forsvarsdepartementet": "משרד הביטחון", "infrastrukturdepartementet": "משרד התשתיות", "justitiedepartementet": "משרד המשפטים",
       "klimatOchNaringslivsdepartementet": "משרד האקלים והעסקים", "kulturdepartementet": "משרד התרבות",
-      "landsbygdsOchInfrastrukturdepartementet": "משרד הפריפריה הכפרית והתשתיות", "miljodepartementet": "משרד הסביבה",
+      "landsbygdsOchInfrastrukturdepartementet": "משרד הפריפריה הכפרית והתשתיות", "miljodepartementet": "משרד הסביבה", "miljoOchEnergidepartementet": "משרד הסביבה והאנרגיה",
       "naringsdepartementet": "משרד הכלכלה", "socialdepartementet": "משרד הבריאות והרווחה", "utbildningsdepartementet": "משרד החינוך והמחקר",
       "utrikesdepartementet": "משרד החוץ"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "כל מה שלמעלה חינם. מנויים רואים גם, על חבר זה:",
       "leadMinister": "כל מה שלמעלה חינם. מנויים רואים גם, על שר זה:",
       "member": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך הנוכחות משתווה למפלגה ולמליאה", "votes": "היסטוריית ההצבעות, הצבעה אחר הצבעה", "against": "כל הצבעה נגד קו המפלגה" },
-      "minister": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך המשרד משתווה לאחרים", "bills": "כל הצעת חוק שהוגשה לריקסדאג" },
+      "minister": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך המשרד משתווה לאחרים", "posts": "כל תפקיד שמילא" },
       "subscribe": "הירשמו כמנויים כדי לראות את הפרופיל המלא",
       "signIn": "כבר מנויים? התחברו"
     },

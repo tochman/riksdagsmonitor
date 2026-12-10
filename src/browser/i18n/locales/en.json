@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "View data as accessible table",
       "more_dashboards": "🎖️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🎖️ Government Minister Risk & Influence | Riksdagsmonitor"
+      "page_title": "Ministers: what each ministry has sent to the Riksdag, and who leads it | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Skip to main content",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Ministry output",
-      "finding": "{{period}}: {{ministry}} produced the most documents ({{count}})",
-      "findingOne": "{{period}}: documents produced by {{ministry}} ({{count}})",
-      "explainer": "The documents and government bills produced in each quarter of the year. Ministries in the data: {{ministries}}."
+      "title": "Ministers",
+      "lede": "What each ministry has sent to the Riksdag, and who leads it.",
+      "summary": {
+        "top": "The {{ministry}} sent the most bills to the Riksdag in {{year}}, {{count}} of {{total}}, ahead of {{second}} with {{secondCount}}.",
+        "only": "The {{ministry}} sent all {{count}} government bills to the Riksdag in {{year}}.",
+        "half": "Together they sent half of all government bills.",
+        "share": "Together they sent {{share}} of all government bills.",
+        "pick": "Pick a ministry to see its ministers and their bills."
+      },
+      "finding": {
+        "half": "{{first}} and {{second}} sent half of the government’s bills in {{year}}",
+        "share": "{{first}} and {{second}} sent {{share}} of the government’s bills in {{year}}",
+        "only": "{{first}} sent all of the government’s bills in {{year}}"
+      },
+      "figure": {
+        "total": "Government bills sent to the Riksdag in {{year}}",
+        "top": "Bills from the {{ministry}}, the most of any ministry",
+        "second": "Bills from the {{ministry}}, second",
+        "secondNone": "Bills from the second ministry",
+        "ministers": "Ministers in the government"
+      },
+      "na": {
+        "oneMinistry": "Only one ministry sent bills this year."
+      },
+      "note": "Government bills (propositions) each ministry sent to the Riksdag in {{year}}.",
+      "source": "Source: the ministry productivity export (propositions); the ministers and their bills from the government role export (total_propositions).",
+      "table": {
+        "caption": "Government bills per ministry in {{year}}",
+        "share": "Share of the year’s bills"
+      },
+      "drill": {
+        "title": "ministers and their bills",
+        "what": "the ministers",
+        "link": "Open every minister in this ministry",
+        "more": "Ministers in this ministry in {{year}}, and the bills each has put to the Riksdag as a minister, in any ministry.",
+        "dated": "Data as of {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} bills as a minister · in this post since {{date}}",
+        "detailNoCount": "No bill count in the data · in this post since {{date}}",
+        "none": "No minister in the data held office in this ministry in {{year}}."
+      },
+      "youGet": {
+        "summary": "Which ministries send the most bills to the Riksdag, and how much the top two send together.",
+        "figures": "The year’s bills, the two busiest ministries and the ministers in the government, with date and source.",
+        "comparison": "The bills of every ministry for each full year, and of each ministry since 2015.",
+        "drill": "The ministers of each ministry and their bills, each linked to their profile."
+      },
+      "short": {
+        "statsradsberedningen": "Prime Minister’s Office",
+        "arbetsmarknadsdepartementet": "Employment",
+        "finansdepartementet": "Finance",
+        "forsvarsdepartementet": "Defence",
+        "justitiedepartementet": "Justice",
+        "klimatOchNaringslivsdepartementet": "Climate and Enterprise",
+        "kulturdepartementet": "Culture",
+        "landsbygdsOchInfrastrukturdepartementet": "Rural Affairs and Infrastructure",
+        "socialdepartementet": "Health and Social Affairs",
+        "utbildningsdepartementet": "Education and Research",
+        "utrikesdepartementet": "Foreign Affairs",
+        "infrastrukturdepartementet": "Infrastructure",
+        "miljodepartementet": "Environment",
+        "miljoOchEnergidepartementet": "Environment and Energy",
+        "naringsdepartementet": "Enterprise and Innovation"
+      }
+    },
+    "ministersHistory": {
+      "title": "How many bills has each ministry sent since 2015?",
+      "lead": "Government bills per ministry, year by year.",
+      "explainer": "Government bills each ministry sent per year, {{first}} to {{last}}, under the name the ministry had then.",
+      "source": "Source: the annual documents export (doc_count), ministry rows only."
+    },
+    "ministersTop": {
+      "title": "Which ministers have put the most bills to the Riksdag?",
+      "lead": "The current ministers with the most bills as a minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Government bills as a minister",
+      "explainer": "Government bills each current minister has put to the Riksdag as a minister, in every post they have held.",
+      "note": "The {{shown}} with the most of {{total}} current ministers.",
+      "noteTie": "The {{shown}} with the most of {{total}} current ministers; ministers tied at tenth place are all shown.",
+      "noteAll": "All {{total}} current ministers.",
+      "source": "Source: the government role export (total_propositions).",
+      "table": {
+        "caption": "Government bills as a minister, the {{shown}} current ministers with the most"
+      }
     },
     "risk": {
       "title": "Average risk score per party",
@@ -2045,6 +2126,43 @@
     "member": {
       "role": "Member of the Riksdag"
     },
+    "minister": {
+      "summary": "{{name}} has been {{title}} for the {{party}} since {{since}} and has put {{count}} bills to the Riksdag as a minister.",
+      "ministry": "The {{ministry}} sent {{bills}} bills in {{year}}, the {{rank}} most.",
+      "ministryTop": "The {{ministry}} sent {{bills}} bills in {{year}}, the most of any ministry.",
+      "figure": {
+        "bills": "Government bills put to the Riksdag as a minister",
+        "documents": "Documents in the last year",
+        "days": "Days in the current post",
+        "ministry": "Bills from the {{ministry}} in {{year}}"
+      },
+      "bars": {
+        "title": "The ministry sent the {{rank}} most bills in {{year}}",
+        "titleTop": "The ministry sent the most bills in {{year}}",
+        "titleNone": "The ministries that sent the most bills in {{year}}",
+        "note": "Government bills each ministry sent to the Riksdag in {{year}}: the five with the most, and this ministry.",
+        "own": "{{ministry}} (this ministry)"
+      },
+      "ordinals": {
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "fifth",
+        "6": "sixth",
+        "7": "seventh",
+        "8": "eighth",
+        "9": "ninth",
+        "10": "tenth",
+        "11": "eleventh"
+      },
+      "na": {
+        "bills": "The data has no bill count for this minister.",
+        "documents": "The data has no documents count for this minister.",
+        "days": "The data has no days in office for this minister.",
+        "ministry": "The ministry sent no bills in the newest year in the data."
+      },
+      "failed": "The minister’s figures could not be loaded. The free figure above still holds."
+    },
     "facts": {
       "party": "Party",
       "daysInRiksdag": "Days in the Riksdag",
@@ -2060,8 +2178,8 @@
         "label": "Share of the chamber’s votes this member was present for in the 12 months to the data date"
       },
       "minister": {
-        "title": "Free: bills since taking office",
-        "label": "Government bills this minister has put to the Riksdag since taking office, up to the data date"
+        "title": "Free: bills as a minister",
+        "label": "Government bills this minister has put to the Riksdag as a minister, in every post, up to the data date"
       }
     },
     "asOf": "Data as of",
@@ -2069,7 +2187,7 @@
     "reasons": {
       "notInRiskSummary": "Not available: this member is not in the summary that holds attendance for the last year.",
       "noAbsenceRate": "Not available: the summary has no attendance figure for this member.",
-      "billsUnverified": "Not available yet: the bill count in the data has not been checked against the Riksdag’s records."
+      "noBillCount": "Not available: the data has no bill count for this minister."
     },
     "roles": {
       "memberTitle": "Committees and roles",
@@ -2141,6 +2259,7 @@
       "kulturdepartementet": "Ministry of Culture",
       "landsbygdsOchInfrastrukturdepartementet": "Ministry of Rural Affairs and Infrastructure",
       "miljodepartementet": "Ministry of the Environment",
+      "miljoOchEnergidepartementet": "Ministry of the Environment and Energy",
       "naringsdepartementet": "Ministry of Enterprise and Innovation",
       "socialdepartementet": "Ministry of Health and Social Affairs",
       "utbildningsdepartementet": "Ministry of Education and Research",
@@ -2159,7 +2278,7 @@
       "minister": {
         "figures": "Key figures, ready to copy and cite",
         "comparison": "How the ministry compares with the others",
-        "bills": "Every bill they have put to the Riksdag"
+        "posts": "Every post they have held"
       },
       "subscribe": "Subscribe to see the full profile",
       "signIn": "Already a subscriber? Sign in"

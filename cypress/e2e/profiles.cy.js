@@ -8,7 +8,9 @@
  *    section is shown.
  *  - Subscribed (`/api/subscription-status` and `/api/members-file`
  *    stubbed): the locked panel is gone and, for the member, the Votes tab
- *    lists the stubbed votes, newest first.
+ *    lists the stubbed votes, newest first; for the minister, the four key
+ *    figures and the ministry bars, from the Ministers files (US-0106 U11,
+ *    US10.2), take the place of the free figure.
  *  - axe finds no WCAG 2.1 AA issue in the light and dark themes; Arabic
  *    lays the page out right to left; at 360 px nothing scrolls sideways.
  *
@@ -50,7 +52,7 @@ function emulateScheme(value) {
   }), { log: false });
 }
 
-/** Stub the account calls, the person figure files (none yet: U11 and U12 write them) and the voting record. */
+/** Stub the account calls, the member figure files (none yet: U12 writes them) and the voting record. */
 function stubAccount(subscribed) {
   cy.intercept('GET', '/api/session', { statusCode: 200, body: { signedIn: subscribed } });
   cy.intercept('GET', '/api/subscription-status', { statusCode: 200, body: subscribed ? ACTIVE : SIGNED_OUT }).as('status');
@@ -112,13 +114,16 @@ describe('Profile pages, free (AC1.5.1, AC1.5.2)', () => {
     cy.get('#profile-basics').should('have.attr', 'data-rm-profile-kind', 'minister');
     cy.get('h1#profile-name').should('have.text', 'Camilla Waltersson Grönvall');
     cy.get('.rm-profile-facts').should('contain.text', 'Minister since').and('contain.text', 'Days in office');
-    cy.get('[data-testid="profile-free-value"]').should('have.text', 'n/a');
-    cy.get('.rm-profile-free-reason').should('be.visible').and('contain.text', 'has not been checked');
+    // US-0106 U11: the one free figure, the bills she has put to the Riksdag as a minister.
+    cy.get('[data-testid="profile-free-value"]').should('be.visible').and('have.text', '17');
+    cy.get('[data-rm-profile-free] h2').should('have.text', 'Free: bills as a minister');
+    cy.get('.rm-profile-free-reason').should('not.exist');
     cy.get('[data-testid="profile-roles"] li').should('have.length.greaterThan', 0);
     cy.get('[data-testid="profile-roles"] time[data-rm-date]').should('exist');
     cy.get('[data-rm-gate-locked]').should('be.visible');
-    cy.get('[data-testid="profile-locked-list"] li').should('have.length', 3);
+    cy.get('[data-testid="profile-locked-list"] li').should('have.length', 3).last().should('have.text', 'Every post they have held');
     cy.get('[data-rm-gate-dashboard]').should('not.be.visible');
+    cy.get('[data-rm-profile-bars]').should('not.be.visible');
   });
 });
 
@@ -138,14 +143,22 @@ describe('Profile pages, subscribed (AC1.5.3, NFR7)', () => {
     cy.get('#profile-view').children().should('have.length', 0);
   });
 
-  it('a minister page drops the locked panel and asks for no voting record', () => {
+  it('a minister page shows the four key figures and the ministry bars in place of the free figure, and asks for no voting record (US10.2)', () => {
     stubAccount(true);
     visit(PAGES.minister);
     gateSettled('subscribed');
-    cy.wait('@personFile');
     cy.get('[data-rm-gate-locked]').should('not.be.visible');
+    cy.get('#profile-view [data-rm-part="figures"] .rm-dashboard-figure', { timeout: LOAD_TIMEOUT }).should('have.length', 4);
+    cy.get('[data-testid="profile-figure-bills"] .rm-dashboard-figure-value').should('have.text', '17');
+    cy.get('#profile-view [data-rm-part="summary"]').invoke('text').should('contain', 'Camilla Waltersson Grönvall has been Minister for Social Services');
+    cy.get('[data-rm-profile-bars]').should('be.visible');
+    cy.get('[data-rm-profile-bars] h2').should('have.text', 'The ministry sent the third most bills in 2025');
+    cy.get('[data-rm-profile-bars] .rm-value-bar-item').should('have.length', 5)
+      .eq(2).should('contain.text', 'Health and Social Affairs (this ministry)');
+    cy.get('[data-rm-profile-free]').should('not.be.visible');
     cy.get('[data-rm-profile-activity]').should('not.be.visible');
     cy.get('@votes.all').should('have.length', 0);
+    cy.get('@personFile.all').should('have.length', 0);
   });
 });
 
@@ -161,6 +174,7 @@ describe('Profile pages, accessibility and layout (AC1.5.4)', () => {
         visit(path, { theme });
         gateSettled('subscribed');
         if (kind === 'member') cy.get('[data-testid="profile-vote"]', { timeout: LOAD_TIMEOUT }).should('have.length', 2);
+        else cy.get('[data-rm-profile-bars] .rm-value-bar-item', { timeout: LOAD_TIMEOUT }).should('have.length', 5);
         cy.checkPageA11y();
       });
     });
@@ -190,6 +204,7 @@ describe('Profile pages, accessibility and layout (AC1.5.4)', () => {
         visit(path);
         gateSettled(subscribed ? 'subscribed' : 'for-subscribers');
         if (subscribed && kind === 'member') cy.get('[data-testid="profile-vote"]', { timeout: LOAD_TIMEOUT }).should('have.length', 2);
+        if (subscribed && kind === 'minister') cy.get('[data-rm-profile-bars] .rm-value-bar-item', { timeout: LOAD_TIMEOUT }).should('have.length', 5);
         cy.document().then((doc) => {
           expect(doc.documentElement.scrollWidth, `${kind} page width`).to.be.at.most(doc.documentElement.clientWidth);
           [...doc.querySelectorAll('#profile-basics *')].filter(isShown).forEach((el) => {

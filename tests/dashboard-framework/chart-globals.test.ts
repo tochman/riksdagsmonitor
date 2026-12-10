@@ -79,7 +79,7 @@ describe('main.ts lazy registry', () => {
     expect(main).toMatch(/containerId: 'party-dashboard',\s*loader: \(\) => loadFrameworkView\(/);
   });
 
-  it('loads the legacy ministry dashboard with the full globals', () => {
-    expect(main).toMatch(/containerId: 'ministry-dashboard',\s*loader: \(\) => loadDashboard\(/);
+  it('loads the Ministers page on the framework (US-0106 U11)', () => {
+    expect(main).toMatch(/containerId: 'ministry-dashboard',\s*loader: \(\) => loadFrameworkView\(\(\) => import\('\.\/dashboard-views\/pages\/ministers\.js'\)\)/);
   });
 });

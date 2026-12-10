@@ -559,7 +559,7 @@
       "view_data_as_accessible_table": "Bekijk gegevens als toegankelijke tabel",
       "more_dashboards": "🎖️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🎖️ Risico en invloed van regeringsministers | Riksdagsmonitor"
+      "page_title": "Ministers: wat elk ministerie naar de Riksdag heeft gestuurd, en wie het leidt | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1607,10 +1607,91 @@
       }
     },
     "ministers": {
-      "title": "Productie van de ministeries",
-      "finding": "{{period}}: {{ministry}} maakte de meeste documenten ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} maakte {{count}} documenten",
-      "explainer": "De documenten en wetsvoorstellen die in elk kwartaal van het jaar zijn gemaakt. Ministeries in de gegevens: {{ministries}}."
+      "title": "Ministers",
+      "lede": "Wat elk ministerie naar de Riksdag heeft gestuurd, en wie het leidt.",
+      "summary": {
+        "top": "Het {{ministry}} stuurde in {{year}} de meeste wetsvoorstellen naar de Riksdag, {{count}} van {{total}}, voor {{second}} met {{secondCount}}.",
+        "only": "Het {{ministry}} stuurde in {{year}} alle {{count}} regeringswetsvoorstellen naar de Riksdag.",
+        "half": "Samen stuurden ze de helft van alle regeringswetsvoorstellen.",
+        "share": "Samen stuurden ze {{share}} van alle regeringswetsvoorstellen.",
+        "pick": "Kies een ministerie om de ministers en hun wetsvoorstellen te zien."
+      },
+      "finding": {
+        "half": "{{first}} en {{second}} stuurden in {{year}} de helft van de regeringswetsvoorstellen",
+        "share": "{{first}} en {{second}} stuurden in {{year}} {{share}} van de regeringswetsvoorstellen",
+        "only": "{{first}} stuurde in {{year}} alle regeringswetsvoorstellen"
+      },
+      "figure": {
+        "total": "Wetsvoorstellen naar de Riksdag in {{year}}",
+        "top": "Wetsvoorstellen van het {{ministry}}, de meeste van alle ministeries",
+        "second": "Wetsvoorstellen van het {{ministry}}, tweede",
+        "secondNone": "Wetsvoorstellen van het tweede ministerie",
+        "ministers": "Ministers in de regering"
+      },
+      "na": {
+        "oneMinistry": "Maar één ministerie stuurde dit jaar wetsvoorstellen."
+      },
+      "note": "Regeringswetsvoorstellen (propositions) die elk ministerie in {{year}} naar de Riksdag stuurde.",
+      "source": "Bron: de export over de productiviteit van de ministeries (propositions); de ministers en hun wetsvoorstellen uit de export van regeringsfuncties (total_propositions).",
+      "table": {
+        "caption": "Wetsvoorstellen per ministerie in {{year}}",
+        "share": "Aandeel in de wetsvoorstellen van het jaar"
+      },
+      "drill": {
+        "title": "ministers en hun wetsvoorstellen",
+        "what": "de ministers",
+        "link": "Alle ministers van dit ministerie openen",
+        "more": "Ministers van dit ministerie in {{year}}, en de wetsvoorstellen die elk als minister bij de Riksdag heeft ingediend, bij welk ministerie ook.",
+        "dated": "Gegevens per {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} wetsvoorstellen als minister · in deze functie sinds {{date}}",
+        "detailNoCount": "Geen aantal wetsvoorstellen in de gegevens · in deze functie sinds {{date}}",
+        "none": "Geen minister in de gegevens had in {{year}} een functie bij dit ministerie."
+      },
+      "youGet": {
+        "summary": "Welke ministeries de meeste wetsvoorstellen naar de Riksdag sturen, en hoeveel de twee grootste samen sturen.",
+        "figures": "De wetsvoorstellen van het jaar, de twee drukste ministeries en de ministers in de regering, met datum en bron.",
+        "comparison": "De wetsvoorstellen van elk ministerie voor elk volledig jaar, en van elk ministerie sinds 2015.",
+        "drill": "De ministers van elk ministerie en hun wetsvoorstellen, elk met een link naar hun profiel."
+      },
+      "short": {
+        "statsradsberedningen": "Kabinet van de minister-president",
+        "arbetsmarknadsdepartementet": "Werkgelegenheid",
+        "finansdepartementet": "Financiën",
+        "forsvarsdepartementet": "Defensie",
+        "justitiedepartementet": "Justitie",
+        "klimatOchNaringslivsdepartementet": "Klimaat en Bedrijfsleven",
+        "kulturdepartementet": "Cultuur",
+        "landsbygdsOchInfrastrukturdepartementet": "Plattelandszaken en Infrastructuur",
+        "socialdepartementet": "Volksgezondheid en Sociale Zaken",
+        "utbildningsdepartementet": "Onderwijs en Onderzoek",
+        "utrikesdepartementet": "Buitenlandse Zaken",
+        "infrastrukturdepartementet": "Infrastructuur",
+        "miljodepartementet": "Milieu",
+        "miljoOchEnergidepartementet": "Milieu en Energie",
+        "naringsdepartementet": "Economische Zaken"
+      }
+    },
+    "ministersHistory": {
+      "title": "Hoeveel wetsvoorstellen heeft elk ministerie sinds 2015 gestuurd?",
+      "lead": "Regeringswetsvoorstellen per ministerie, jaar na jaar.",
+      "explainer": "Regeringswetsvoorstellen die elk ministerie per jaar stuurde, {{first}} tot en met {{last}}, onder de naam die het ministerie toen had.",
+      "source": "Bron: de export van jaarlijkse documenten (doc_count), alleen de rijen van de ministeries."
+    },
+    "ministersTop": {
+      "title": "Welke ministers hebben de meeste wetsvoorstellen bij de Riksdag ingediend?",
+      "lead": "De huidige ministers met de meeste wetsvoorstellen als minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Regeringswetsvoorstellen als minister",
+      "explainer": "Regeringswetsvoorstellen die elke huidige minister als minister bij de Riksdag heeft ingediend, in alle functies die hij of zij heeft gehad.",
+      "note": "De {{shown}} met de meeste van {{total}} huidige ministers.",
+      "noteTie": "De {{shown}} met de meeste van {{total}} huidige ministers; ministers die de tiende plaats delen, worden allemaal getoond.",
+      "noteAll": "Alle {{total}} huidige ministers.",
+      "source": "Bron: de export van regeringsfuncties (total_propositions).",
+      "table": {
+        "caption": "Regeringswetsvoorstellen als minister, de {{shown}} huidige ministers met de meeste"
+      }
     },
     "risk": {
       "title": "Gemiddelde risicoscore per partij",
@@ -2043,18 +2124,28 @@
   "profiles": {
     "crumbLabel": "Kruimelpad",
     "member": { "role": "Lid van de Riksdag" },
+    "minister": {
+      "summary": "{{name}} is sinds {{since}} {{title}} voor {{party}} en heeft als minister {{count}} wetsvoorstellen bij de Riksdag ingediend.",
+      "ministry": "Het {{ministry}} stuurde in {{year}} {{bills}} wetsvoorstellen, het {{rank}} hoogste aantal.",
+      "ministryTop": "Het {{ministry}} stuurde in {{year}} {{bills}} wetsvoorstellen, de meeste van alle ministeries.",
+      "figure": { "bills": "Wetsvoorstellen bij de Riksdag ingediend als minister", "documents": "Documenten in het afgelopen jaar", "days": "Dagen in de huidige functie", "ministry": "Wetsvoorstellen van het {{ministry}} in {{year}}" },
+      "bars": { "title": "Het ministerie stuurde in {{year}} het {{rank}} hoogste aantal wetsvoorstellen", "titleTop": "Het ministerie stuurde in {{year}} de meeste wetsvoorstellen", "titleNone": "De ministeries die in {{year}} de meeste wetsvoorstellen stuurden", "note": "Wetsvoorstellen die elk ministerie in {{year}} naar de Riksdag stuurde: de vijf met de meeste, en dit ministerie.", "own": "{{ministry}} (dit ministerie)" },
+      "ordinals": { "2": "tweede", "3": "derde", "4": "vierde", "5": "vijfde", "6": "zesde", "7": "zevende", "8": "achtste", "9": "negende", "10": "tiende", "11": "elfde" },
+      "na": { "bills": "De gegevens hebben geen aantal wetsvoorstellen voor deze minister.", "documents": "De gegevens hebben geen aantal documenten voor deze minister.", "days": "De gegevens hebben geen dagen in functie voor deze minister.", "ministry": "Het ministerie stuurde geen wetsvoorstellen in het nieuwste jaar van de gegevens." },
+      "failed": "De cijfers van de minister konden niet worden geladen. Het gratis cijfer hierboven blijft gelden."
+    },
     "facts": { "party": "Partij", "daysInRiksdag": "Dagen in de Riksdag", "ministerSince": "Minister sinds", "daysInOffice": "Dagen in functie" },
     "parties": { "independent": "Onafhankelijk" },
     "free": {
       "member": { "title": "Gratis: aanwezigheid in het afgelopen jaar", "label": "Aandeel van de stemmingen in de kamer waarbij dit lid aanwezig was in de 12 maanden tot de gegevensdatum" },
-      "minister": { "title": "Gratis: wetsvoorstellen sinds het aantreden", "label": "Regeringswetsvoorstellen die deze minister sinds het aantreden bij de Riksdag heeft ingediend, tot de gegevensdatum" }
+      "minister": { "title": "Gratis: wetsvoorstellen als minister", "label": "Regeringswetsvoorstellen die deze minister als minister, in alle functies, bij de Riksdag heeft ingediend, tot de gegevensdatum" }
     },
     "asOf": "Gegevens per",
     "source": "Bron: open data van CIA, opgebouwd uit de gegevens van de Riksdag.",
     "reasons": {
       "notInRiskSummary": "Niet beschikbaar: dit lid staat niet in het overzicht met de aanwezigheid van het afgelopen jaar.",
       "noAbsenceRate": "Niet beschikbaar: het overzicht heeft geen aanwezigheidscijfer voor dit lid.",
-      "billsUnverified": "Nog niet beschikbaar: het aantal wetsvoorstellen in de gegevens is nog niet gecontroleerd met de gegevens van de Riksdag."
+      "noBillCount": "Niet beschikbaar: de gegevens hebben geen aantal wetsvoorstellen voor deze minister."
     },
     "roles": { "memberTitle": "Commissies en functies", "ministerTitle": "Bekleed ambten", "noDates": "Data staan niet in de gegevens, dus elke functie toont het totaal aantal dagen, vroegere en huidige samen.", "daysInTotal": "dagen in totaal", "since": "Sinds" },
     "roleNames": {
@@ -2080,7 +2171,7 @@
       "statsradsberedningen": "Kabinet van de minister-president", "arbetsmarknadsdepartementet": "Ministerie van Werkgelegenheid", "finansdepartementet": "Ministerie van Financiën",
       "forsvarsdepartementet": "Ministerie van Defensie", "infrastrukturdepartementet": "Ministerie van Infrastructuur", "justitiedepartementet": "Ministerie van Justitie",
       "klimatOchNaringslivsdepartementet": "Ministerie van Klimaat en Bedrijfsleven", "kulturdepartementet": "Ministerie van Cultuur",
-      "landsbygdsOchInfrastrukturdepartementet": "Ministerie van Plattelandszaken en Infrastructuur", "miljodepartementet": "Ministerie van Milieu",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerie van Plattelandszaken en Infrastructuur", "miljodepartementet": "Ministerie van Milieu", "miljoOchEnergidepartementet": "Ministerie van Milieu en Energie",
       "naringsdepartementet": "Ministerie van Economische Zaken", "socialdepartementet": "Ministerie van Volksgezondheid en Sociale Zaken", "utbildningsdepartementet": "Ministerie van Onderwijs en Onderzoek",
       "utrikesdepartementet": "Ministerie van Buitenlandse Zaken"
     },
@@ -2089,7 +2180,7 @@
       "leadMember": "Alles hierboven is gratis. Abonnees zien voor dit lid ook:",
       "leadMinister": "Alles hierboven is gratis. Abonnees zien voor deze minister ook:",
       "member": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe de aanwezigheid zich verhoudt tot de partij en de kamer", "votes": "Het stemgedrag, stemming voor stemming", "against": "Elke stem tegen de partijlijn" },
-      "minister": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe het ministerie zich verhoudt tot de andere", "bills": "Elk wetsvoorstel dat bij de Riksdag is ingediend" },
+      "minister": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe het ministerie zich verhoudt tot de andere", "posts": "Elke functie die ze hebben bekleed" },
       "subscribe": "Abonneer je om het hele profiel te zien",
       "signIn": "Al abonnee? Log in"
     },

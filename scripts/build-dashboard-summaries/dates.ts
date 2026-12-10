@@ -42,6 +42,21 @@ export function newestInColumn(table: SummaryTable, column: string): string | nu
 }
 
 /**
+ * The day the days in office of the current posts run to (rule `days-served`,
+ * US-0106 U11): the newest of each current post's first day plus its days
+ * served. `null` when no current post has both.
+ */
+export function daysServedDate(posts: Iterable<{ readonly from: string; readonly days: number | null; readonly active: boolean }>): string | null {
+  const ends: string[] = [];
+  for (const post of posts) {
+    if (!post.active || post.days === null || !Number.isInteger(post.days) || !ISO_DATE.test(post.from)) continue;
+    const start = Date.parse(`${post.from}T00:00:00Z`);
+    ends.push(new Date(start + post.days * 86_400_000).toISOString().slice(0, 10));
+  }
+  return newestDate(ends);
+}
+
+/**
  * The last day of the newest complete year among `years`. A year that has
  * not ended at `now` is not complete, so the year before it is used.
  */

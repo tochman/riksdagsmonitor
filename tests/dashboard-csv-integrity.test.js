@@ -41,14 +41,15 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'ministry-dashboard': {
-    module: 'src/browser/dashboards/ministry-dashboard.ts',
+  // The Ministers page reads the builder's prepared files (US-0106 U11); the
+  // builder's ministers module reads these exports.
+  'ministers-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/ministers.ts',
     csvFiles: [
-      'ministry/distribution_ministry_risk_levels.csv',
       'ministry/distribution_ministry_productivity_matrix.csv',
-      'ministry/distribution_ministry_decision_impact.csv',
-      'ministry/distribution_ministry_effectiveness.csv',
-      'ministry/distribution_ministry_risk_quarterly.csv'
+      'ministry/view_ministry_productivity_matrix_sample.csv',
+      'view_riksdagen_goverment_role_member_sample.csv',
+      'distribution_annual_committee_documents.csv'
     ]
   },
 
@@ -279,9 +280,9 @@ describe('Dashboard-CSV Data Integrity', () => {
       'stats-loader': {
         columns: ['object_name', 'row_count', 'status'],
       },
-      'ministry-dashboard': {
-        columns: ['ministry_name', 'documents_produced', 'risk_level', 'year',
-          'ministry_code', 'committee', 'approval_rate', 'total_proposals'],
+      'ministers-summary': {
+        columns: ['ministry_name', 'year', 'propositions', 'earliest_document', 'latest_document', 'detail', 'role_code',
+          'person_id', 'from_date', 'to_date', 'active', 'documents_last_year', 'total_propositions', 'committee', 'doc_count'],
       },
       'risk-dashboard': {
         columns: ['party'],

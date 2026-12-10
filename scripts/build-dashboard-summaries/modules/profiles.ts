@@ -7,7 +7,10 @@
  * member's committees, other Riksdag bodies and party roles from
  * `roles_json`, and each minister's offices, newest first. The page
  * generator writes one page per index row, and later units link only to
- * people in the index, so a link never points at a missing page.
+ * people in the index, so a link never points at a missing page. A
+ * minister's free figure is their bills as a minister (`total_propositions`,
+ * every post they have held), the same count the Ministers dashboard shows
+ * (US-0106 U11, US10.2, open point 4).
  *
  * A record the build cannot use fails it, naming the person id (NFR6): a
  * person id that is not one, a missing name, a party code that is not a
@@ -45,7 +48,7 @@ import {
   type ProfileRiskRecord,
   type ProfileRoleRow,
 } from '../../../src/browser/dashboard-views/summaries/profiles.js';
-import { newestDate } from '../dates.js';
+import { daysServedDate, newestDate } from '../dates.js';
 import { DashboardSummaryBuildError, preparedCsv, type SourceParser, type SummaryModule } from '../module-api.js';
 import { requireColumns } from '../sources.js';
 
@@ -111,15 +114,17 @@ function memberRow(member: ProfileMemberRecord, risk: ProfileRiskRecord | undefi
 }
 
 /**
- * A minister's index row, from the office held now. The bills since taking
- * office are empty with a reason: `total_government_bills` did not match the
- * board's example (Step 4), so U11 gives the figure.
+ * A minister's index row, from the office held now. The free figure is the
+ * government bills put to the Riksdag as a minister, in every office
+ * (`total_propositions`; US-0106 U11, open point 4), dated by the day the
+ * export's days in office run to (rule `days-served`, open point 7); without
+ * a count it is empty with a reason, never 0.
  */
-function ministerRow(office: ProfileGovernmentRoleRecord, snapshot: string): ProfileIndexRow {
+function ministerRow(office: ProfileGovernmentRoleRecord, figuresDate: string): ProfileIndexRow {
   return {
     kind: 'minister', personId: office.personId, path: profilePath('minister', office.personId), name: nameOf(office),
     party: office.party, roleCode: office.title, ministryCode: office.ministry, since: office.from, days: office.days,
-    freeValue: null, freeReason: PROFILE_REASONS.billsUnverified, freeAsOf: snapshot,
+    freeValue: office.bills, freeReason: office.bills === null ? PROFILE_REASONS.noBillCount : '', freeAsOf: figuresDate,
   };
 }
 
@@ -159,16 +164,17 @@ export const summaryModule: SummaryModule = {
 
     const members = checkPeople('member', allMembers.filter((member) => member.current));
     const ministers = checkPeople('minister', offices.filter((office) => office.current));
+    const figuresDate = daysServedDate(ministers.map((office) => ({ from: office.from, days: office.days, active: true }))) ?? snapshot;
     const index = [
       ...members.map((member) => memberRow(member, riskByPerson.get(member.personId), riskDate)),
-      ...ministers.map((office) => ministerRow(office, snapshot)),
+      ...ministers.map((office) => ministerRow(office, figuresDate)),
     ];
     const roles = [
       ...members.flatMap((member) => memberRoles(member.personId, experience.get(member.personId))),
       ...ministers.flatMap((office) => ministerOffices(office.personId, offices)),
     ];
     const indexDate = newestDate(index.map((row) => row.freeAsOf));
-    const indexSource = indexDate !== null && indexDate === snapshot ? EXPORTS.ministers : EXPORTS.risk;
+    const indexSource = indexDate !== null && indexDate === figuresDate ? EXPORTS.ministers : EXPORTS.risk;
     return [
       preparedCsv(PROFILES_OUTPUTS.index, profileIndexSummary(index), { asOf: indexDate, source: indexSource, rule: 'newest-record' }),
       preparedCsv(PROFILES_OUTPUTS.roles, profileRolesSummary(roles), { asOf: snapshot || null, source: EXPORTS.ministers, rule: 'newest-record' }),

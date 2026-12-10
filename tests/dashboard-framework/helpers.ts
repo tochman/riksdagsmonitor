@@ -22,6 +22,7 @@ import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/sum
 import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
 import { COALITIONS_EXPORTS } from '../../src/browser/dashboard-views/summaries/coalitions.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
+import { MINISTERS_EXPORTS } from '../../src/browser/dashboard-views/summaries/ministers.js';
 import { PARTIES_EXPORTS } from '../../src/browser/dashboard-views/summaries/parties.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
 import { PROFILE_EXPORTS } from '../../src/browser/dashboard-views/summaries/profiles.js';
@@ -185,6 +186,25 @@ export function copyCoalitionsFixtures(ciaDir: string): void {
   const path = join(ciaDir, COALITIONS_EXPORTS.pairs);
   mkdirSync(dirname(path), { recursive: true });
   copyFileSync(join(ROOT, 'tests', 'fixtures', 'dashboard-views', 'coalition-alignment.csv'), path);
+}
+
+/**
+ * Copy the Ministers builder's two ministry export fixtures (US-0106 U11)
+ * into `ciaDir`: the bills per ministry and year, and each year's oldest and
+ * newest document. Its other exports, the government roles and the annual
+ * documents, are the ones `government-roles.csv` and
+ * `annual-committee-documents.csv` already place.
+ */
+export function copyMinistersFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['ministry-productivity-matrix.csv', MINISTERS_EXPORTS.bills],
+    ['ministry-productivity-sample.csv', MINISTERS_EXPORTS.spans],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
 }
 
 /** The same tables with every row removed (header-only files). */

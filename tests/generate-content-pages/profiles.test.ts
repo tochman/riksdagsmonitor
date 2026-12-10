@@ -127,10 +127,12 @@ describe('the profile page generator (US1.5)', () => {
     expect(text(independent)).not.toMatch(/\b0 %/);
 
     const minister = page(outDir, 'ministers', MINISTER).querySelector('[data-rm-profile-free]');
-    expect(text(minister?.querySelector('h2'))).toBe('Free: bills since taking office');
-    expect(text(minister?.querySelector('[data-testid="profile-free-value"]'))).toBe('n/a');
-    expect(minister?.querySelector('.rm-profile-free-reason')?.getAttribute('data-i18n')).toBe('profiles.reasons.billsUnverified');
-    expect(minister?.querySelector('time')?.getAttribute('datetime')).toBe('2026-10-02');
+    // US-0106 U11: the bills the minister has put to the Riksdag as a minister, dated to the days in office.
+    expect(text(minister?.querySelector('h2'))).toBe('Free: bills as a minister');
+    expect(text(minister?.querySelector('[data-testid="profile-free-value"]'))).toBe('17');
+    expect(text(minister?.querySelector('.rm-profile-free-label'))).toMatch(/as a minister, in every post/);
+    expect(minister?.querySelector('.rm-profile-free-reason')).toBeNull();
+    expect(minister?.querySelector('time')?.getAttribute('datetime')).toBe('2026-08-30');
   });
 
   it('has no subscriber figure, summary, comparison bar or activity item in the HTML (AC1.5.2)', () => {
@@ -171,7 +173,12 @@ describe('the profile page generator (US1.5)', () => {
     expect(locked?.querySelector('[data-testid="profile-sign-in-link"]')?.hasAttribute('data-rm-gate-locked-sign-in')).toBe(true);
     const minister = page(outDir, 'ministers', MINISTER);
     expect(minister.querySelector('[data-rm-gate]')?.getAttribute('data-rm-gate')).toBe('profile-minister');
-    expect(minister.querySelectorAll('[data-rm-gate-locked] li')).toHaveLength(3);
+    // US-0106 U11: no export holds bill titles per minister, so "Every bill" became "Every post" (open point 11).
+    expect([...minister.querySelectorAll('[data-rm-gate-locked] li')].map((item) => text(item))).toEqual([
+      'Key figures, ready to copy and cite',
+      'How the ministry compares with the others',
+      'Every post they have held',
+    ]);
     expect(member.querySelector('#profile-basics')?.getAttribute('data-rm-person-id')).toBe(MEMBER);
     expect(member.querySelector('#profile-basics')?.getAttribute('data-rm-profile-kind')).toBe('member');
     const related = [...member.querySelectorAll('[data-testid="profile-related-link"]')].map((a) => a.getAttribute('href'));
