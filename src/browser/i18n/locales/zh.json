@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "环形图展示各政党的势头指标得分，并附带百分位基准。",
       "more_dashboards": "🏛️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🗳️ 政党绩效与有效性 | Riksdagsmonitor"
+      "page_title": "政党：各党如何投票、赢得了多少次表决，本届和上一届 | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "跳转到主要内容",
@@ -926,9 +926,90 @@
       "explainer": "各党议员目前在瑞典议会拥有的席位。统计的席位：{{total}}。"
     },
     "parties": {
-      "title": "各党记录的投票",
-      "finding": "{{period}}：记录投票最多的是{{party}}的议员（{{count}}）",
-      "explainer": "各党一年内记录的投票：赞成、反对、弃权和缺席。较大的政党投票更多。记录的投票：{{total}}。"
+      "title": "政党",
+      "lede": "各党如何投票、赢得了多少次表决，本届和上一届。",
+      "comparison": "{{year}}（上一届）",
+      "finding": {
+        "government": "政府一方几乎赢得每一次表决；失地最多的是{{parties}}",
+        "governmentOnly": "政府一方几乎赢得每一次表决",
+        "top": "最常站在获胜一方的是{{party}}；失地最多的是{{parties}}",
+        "topOnly": "最常站在获胜一方的是{{party}}"
+      },
+      "summary": {
+        "top": "{{year}}年，{{parties}}在{{share}}的表决中站在获胜一方，{{next}}为{{nextShare}}。",
+        "topOnly": "{{year}}年，{{parties}}在{{share}}的表决中站在获胜一方。",
+        "leftGovernment": "{{parties}}在{{compareYear}}年执政，当时赢得{{then}}的表决，现在处于反对派，赢得{{now}}。",
+        "leftGovernmentPercent": "{{parties}}在{{compareYear}}年执政，当时赢得{{then}}的表决，现在处于反对派，赢得{{now}}。",
+        "fall": "自{{compareYear}}年以来失地最多的是{{party}}，从{{then}}的表决降至{{now}}。",
+        "pick": "选择一个政党，查看其哪些议员违背了党的路线。"
+      },
+      "share": {
+        "quarter": "四分之一",
+        "third": "三分之一",
+        "half": "约一半",
+        "twoThirds": "三分之二",
+        "threeQuarters": "四分之三",
+        "nineTenths": "十分之九",
+        "orFewer": "{{share}}或更少"
+      },
+      "figure": {
+        "topShare": "{{year}}年{{party}}站在获胜一方的表决",
+        "votesHeld": "{{year}}年全体会议举行的表决",
+        "largestFall": "自{{compareYear}}年以来获胜比例的下降：{{party}}，百分点",
+        "largestFallNone": "自{{compareYear}}年以来政党获胜比例的最大下降，百分点",
+        "presence": "{{year}}年议员出席的全体会议表决比例"
+      },
+      "na": {
+        "noCompare": "数据中没有四年前的获胜比例。",
+        "noFall": "没有政党赢得的表决比例低于四年前。",
+        "noPresence": "出席数据中没有本年度的表决。"
+      },
+      "explainer": "各党站在获胜一方的表决比例。粗条为{{year}}年，细条为上一届同一年{{compareYear}}年。",
+      "source": "来源：政党表现导出数据，举行的表决（total_ballots）中赢得的表决（ballots_won）；出席情况来自政党年度投票导出数据（vote_count, absent）。",
+      "table": {
+        "caption": "{{year}}年和{{compareYear}}年各党站在获胜一方的表决比例",
+        "change": "变化（百分点）",
+        "won": "{{year}}年赢得的表决"
+      },
+      "drill": {
+        "title": "违背党的路线投票的议员",
+        "what": "议员",
+        "link": "在议员仪表板中打开这些议员",
+        "more": "{{count}}名现任和前任议员至少一次违背党的路线投票。",
+        "moreOne": "1名现任或前任议员至少一次违背党的路线投票。",
+        "note": "来自异常投票导出数据的历年总数，该数据没有日期。",
+        "item": "{{name}}（{{party}}）",
+        "votes": "{{count}}次违背本党的投票",
+        "votesOne": "1次违背本党的投票",
+        "noProfile": "{{detail}} · 前议员，无个人资料",
+        "none": "数据中该党没有议员违背党的路线投票。"
+      },
+      "youGet": {
+        "summary": "今年哪些政党赢得最多表决，以及哪些政党自上一届以来失地。",
+        "figures": "最高获胜比例、表决次数、最大降幅和全体会议出席率，附日期和来源。",
+        "comparison": "各党赢得表决的比例，今年与上一届同一年对比。",
+        "drill": "违背本党投票的议员，按党列出。"
+      }
+    },
+    "partiesHistory": {
+      "title": "自2002年以来各党表现如何？",
+      "lead": "各党的获胜比例，逐年。",
+      "explainer": "各党站在获胜一方的表决比例，{{first}}年至{{last}}年。某党没有数据的年份留空。来源：政党表现导出数据（ballots_won, total_ballots）。"
+    },
+    "partiesPresence": {
+      "title": "各党出席的频率如何？",
+      "lead": "各党的出席率，逐年。",
+      "explainer": "各党议员出席的表决比例，{{first}}年至{{last}}年。来源：政党年度投票导出数据（vote_count, absent）。"
+    },
+    "partiesGaining": {
+      "title": "谁在扩大优势？",
+      "lead": "最近三年各党获胜比例的变化。",
+      "series": "{{from}}年至{{to}}年的变化，百分点",
+      "explainer": "{{from}}年至{{to}}年各党赢得表决比例的变化，以百分点计。两年都没有比例的政党不列入。来源：政党表现导出数据（ballots_won, total_ballots）。",
+      "table": {
+        "caption": "{{from}}年和{{to}}年各党赢得表决的比例及变化",
+        "change": "变化（百分点）"
+      }
     },
     "committees": {
       "title": "委员会",

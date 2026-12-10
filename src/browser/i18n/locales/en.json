@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Doughnut chart displaying momentum indicator scores for each party with percentile benchmarks.",
       "more_dashboards": "🏛️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Party Performance & Effectiveness | Riksdagsmonitor"
+      "page_title": "Parties: how each party has voted and won votes, this term and the last | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Skip to main content",
@@ -926,9 +926,90 @@
       "explainer": "The seats held now by each party's members serving in the Riksdag. Seats counted: {{total}}."
     },
     "parties": {
-      "title": "Votes recorded per party",
-      "finding": "{{period}}: {{party}} members had the most recorded votes ({{count}})",
-      "explainer": "Each party's recorded votes in the year: yes, no, abstain and absent. Bigger parties record more votes. Votes recorded: {{total}}."
+      "title": "Parties",
+      "lede": "How each party has voted and won votes, this term and the last.",
+      "comparison": "{{year}} (last term)",
+      "finding": {
+        "government": "The government side wins nearly every vote; the {{parties}} have lost the most ground",
+        "governmentOnly": "The government side wins nearly every vote",
+        "top": "The {{party}} were on the winning side most often; the {{parties}} have lost the most ground",
+        "topOnly": "The {{party}} were on the winning side most often"
+      },
+      "summary": {
+        "top": "The {{parties}} were on the winning side of {{share}} of votes in {{year}}, and the {{next}} of {{nextShare}}.",
+        "topOnly": "The {{parties}} were on the winning side of {{share}} of votes in {{year}}.",
+        "leftGovernment": "The {{parties}}, in government in {{compareYear}} and winning {{then}} votes then, are in opposition now and win {{now}}.",
+        "leftGovernmentPercent": "The {{parties}}, in government in {{compareYear}} and winning {{then}} of votes then, are in opposition now and win {{now}}.",
+        "fall": "The {{party}} lost the most ground since {{compareYear}}, from {{then}} of votes to {{now}}.",
+        "pick": "Pick a party to see which of its members have broken ranks."
+      },
+      "share": {
+        "quarter": "one in four",
+        "third": "one in three",
+        "half": "about half",
+        "twoThirds": "two in three",
+        "threeQuarters": "three in four",
+        "nineTenths": "nine in ten",
+        "orFewer": "{{share}} or fewer"
+      },
+      "figure": {
+        "topShare": "Votes in {{year}} the {{party}} ended on the winning side of",
+        "votesHeld": "Votes held in the chamber in {{year}}",
+        "largestFall": "Fall in the {{party}}’s winning share since {{compareYear}}, in percentage points",
+        "largestFallNone": "Largest fall in a party’s winning share since {{compareYear}}, in percentage points",
+        "presence": "Share of the chamber’s votes members were present for in {{year}}"
+      },
+      "na": {
+        "noCompare": "The data has no winning shares for four years earlier.",
+        "noFall": "No party won a smaller share of votes than four years earlier.",
+        "noPresence": "The attendance data has no votes for this year."
+      },
+      "explainer": "Share of votes each party was on the winning side of. Thick bar {{year}}, thin bar {{compareYear}}, the same year of the last term.",
+      "source": "Source: the party performance export, votes won (ballots_won) out of votes held (total_ballots); presence from the yearly party votes export (vote_count, absent).",
+      "table": {
+        "caption": "Share of votes each party was on the winning side of in {{year}} and {{compareYear}}",
+        "change": "Change (points)",
+        "won": "Votes won in {{year}}"
+      },
+      "drill": {
+        "title": "members who voted against the party line",
+        "what": "the members",
+        "link": "Open these members in the Politician dashboard",
+        "more": "{{count}} members, current and former, have voted against the party line at least once.",
+        "moreOne": "1 member, current or former, has voted against the party line at least once.",
+        "note": "All-time totals from the voting anomaly export, which gives no date.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} votes against the party",
+        "votesOne": "1 vote against the party",
+        "noProfile": "{{detail}} · former member, no profile",
+        "none": "No member of this party has voted against the party line in the data."
+      },
+      "youGet": {
+        "summary": "Which parties win the most votes this year, and which have lost ground since the last term.",
+        "figures": "The top winning share, votes held, the largest fall and the chamber’s presence, with date and source.",
+        "comparison": "Each party’s share of votes won, this year against the same year last term.",
+        "drill": "The members who voted against their party, party by party."
+      }
+    },
+    "partiesHistory": {
+      "title": "How has each party done since 2002?",
+      "lead": "Winning-side share per party, year by year.",
+      "explainer": "Share of votes each party was on the winning side of, {{first}} to {{last}}. A year with no data for a party is a gap. Source: the party performance export (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "How often is each party present?",
+      "lead": "Attendance per party, year by year.",
+      "explainer": "Share of the votes each party’s members were present for, {{first}} to {{last}}. Source: the yearly party votes export (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Who is gaining ground?",
+      "lead": "Change in each party’s winning share over the last three years.",
+      "series": "Change {{from}} to {{to}}, in percentage points",
+      "explainer": "Change in each party’s share of votes won from {{from}} to {{to}}, in percentage points. Parties without a share in both years are left out. Source: the party performance export (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Each party’s share of votes won in {{from}} and {{to}}, and the change",
+        "change": "Change (points)"
+      }
     },
     "committees": {
       "title": "Committees",

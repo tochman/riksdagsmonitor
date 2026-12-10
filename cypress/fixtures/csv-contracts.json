@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-12-08T09:16:09.943Z",
+  "generatedAt": "2026-12-10T11:34:20.669Z",
   "contracts": [
     {
       "dashboard": "parties",
+      "path": "/cia-data/party/view_riksdagen_party_longitudinal_performance_sample.csv",
+      "requiredColumns": [
+        "calendar_year",
+        "party",
+        "total_ballots",
+        "ballots_won",
+        "participation_rate",
+        "total_votes",
+        "active_members"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "parties",
+      "path": "/cia-data/voting/view_riksdagen_voting_anomaly_detection_sample.csv",
+      "requiredColumns": [
+        "person_id",
+        "first_name",
+        "last_name",
+        "party",
+        "total_rebellions"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_party_performance.csv",
       "requiredColumns": [
         "party",
@@ -18,7 +44,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "election-cycle",
       "path": "/cia-data/party/distribution_party_effectiveness_trends.csv",
       "requiredColumns": [
         "party",
@@ -33,7 +59,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "coalitions",
       "path": "/cia-data/party/distribution_party_momentum.csv",
       "requiredColumns": [
         "party",
@@ -48,7 +74,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "coalitions",
       "path": "/cia-data/party/distribution_coalition_alignment.csv",
       "requiredColumns": [
         "party1",
@@ -63,7 +89,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_annual_party_members.csv",
       "requiredColumns": [
         "year",

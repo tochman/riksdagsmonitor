@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Donutdiagram, der viser momentumindikatorscorer for hvert parti med percentilbenchmarks.",
       "more_dashboards": "🏛️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Partiydelse og effektivitet | Riksdagsmonitor"
+      "page_title": "Partier: hvordan hvert parti har stemt og vundet afstemninger, denne valgperiode og den forrige | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -926,9 +926,90 @@
       "explainer": "De pladser, hvert partis medlemmer har i Riksdagen nu. Talte pladser: {{total}}."
     },
     "parties": {
-      "title": "Registrerede stemmer pr. parti",
-      "finding": "{{period}}: medlemmer fra {{party}} havde flest registrerede stemmer ({{count}})",
-      "explainer": "Hvert partis registrerede stemmer i året: ja, nej, hverken for eller imod og fraværende. Større partier har flere stemmer. Registrerede stemmer: {{total}}."
+      "title": "Partier",
+      "lede": "Hvordan hvert parti har stemt og vundet afstemninger, denne valgperiode og den forrige.",
+      "comparison": "{{year}} (forrige valgperiode)",
+      "finding": {
+        "government": "Regeringssiden vinder næsten hver afstemning; {{parties}} har tabt mest terræn",
+        "governmentOnly": "Regeringssiden vinder næsten hver afstemning",
+        "top": "{{party}} var oftest på den vindende side; {{parties}} har tabt mest terræn",
+        "topOnly": "{{party}} var oftest på den vindende side"
+      },
+      "summary": {
+        "top": "{{parties}} var på den vindende side i {{share}} af afstemningerne i {{year}}, og {{next}} i {{nextShare}}.",
+        "topOnly": "{{parties}} var på den vindende side i {{share}} af afstemningerne i {{year}}.",
+        "leftGovernment": "{{parties}}, som sad i regeringen i {{compareYear}} og dengang vandt {{then}} afstemninger, er nu i opposition og vinder {{now}}.",
+        "leftGovernmentPercent": "{{parties}}, som sad i regeringen i {{compareYear}} og dengang vandt {{then}} af afstemningerne, er nu i opposition og vinder {{now}}.",
+        "fall": "{{party}} har tabt mest terræn siden {{compareYear}}, fra {{then}} af afstemningerne til {{now}}.",
+        "pick": "Vælg et parti for at se, hvilke af dets medlemmer der har brudt partilinjen."
+      },
+      "share": {
+        "quarter": "én ud af fire",
+        "third": "én ud af tre",
+        "half": "omkring halvdelen",
+        "twoThirds": "to ud af tre",
+        "threeQuarters": "tre ud af fire",
+        "nineTenths": "ni ud af ti",
+        "orFewer": "{{share}} eller færre"
+      },
+      "figure": {
+        "topShare": "Afstemninger i {{year}}, hvor {{party}} endte på den vindende side",
+        "votesHeld": "Afstemninger i salen i {{year}}",
+        "largestFall": "Fald i andelen af vundne afstemninger for {{party}} siden {{compareYear}}, i procentpoint",
+        "largestFallNone": "Største fald i et partis andel af vundne afstemninger siden {{compareYear}}, i procentpoint",
+        "presence": "Andel af salens afstemninger, som medlemmerne var til stede ved i {{year}}"
+      },
+      "na": {
+        "noCompare": "Dataene har ingen andele af vundne afstemninger for fire år tidligere.",
+        "noFall": "Intet parti vandt en mindre andel af afstemningerne end fire år tidligere.",
+        "noPresence": "Fremmødedataene har ingen afstemninger for dette år."
+      },
+      "explainer": "Andel af afstemningerne, hvor hvert parti var på den vindende side. Tyk bjælke {{year}}, tynd bjælke {{compareYear}}, samme år i forrige valgperiode.",
+      "source": "Kilde: partiernes resultateksport, vundne afstemninger (ballots_won) ud af afholdte afstemninger (total_ballots); fremmøde fra eksporten af partiernes stemmer pr. år (vote_count, absent).",
+      "table": {
+        "caption": "Andel af afstemningerne, hvor hvert parti var på den vindende side i {{year}} og {{compareYear}}",
+        "change": "Ændring (procentpoint)",
+        "won": "Vundne afstemninger i {{year}}"
+      },
+      "drill": {
+        "title": "medlemmer, der har stemt imod partilinjen",
+        "what": "medlemmerne",
+        "link": "Åbn disse medlemmer i oversigten Medlemmer",
+        "more": "{{count}} medlemmer, nuværende og tidligere, har stemt imod partilinjen mindst én gang.",
+        "moreOne": "1 medlem, nuværende eller tidligere, har stemt imod partilinjen mindst én gang.",
+        "note": "Samlede tal for hele perioden fra eksporten om afvigende stemmeafgivning, som ikke har nogen dato.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} stemmer imod partiet",
+        "votesOne": "1 stemme imod partiet",
+        "noProfile": "{{detail}} · tidligere medlem, ingen profil",
+        "none": "Intet medlem af dette parti har stemt imod partilinjen i dataene."
+      },
+      "youGet": {
+        "summary": "Hvilke partier der vinder flest afstemninger i år, og hvilke der har tabt terræn siden forrige valgperiode.",
+        "figures": "Den højeste andel af vundne afstemninger, antal afstemninger, det største fald og salens fremmøde, med dato og kilde.",
+        "comparison": "Hvert partis andel af vundne afstemninger, i år mod samme år i forrige valgperiode.",
+        "drill": "Medlemmerne, der har stemt imod deres parti, parti for parti."
+      }
+    },
+    "partiesHistory": {
+      "title": "Hvordan er det gået hvert parti siden 2002?",
+      "lead": "Andel af vundne afstemninger pr. parti, år for år.",
+      "explainer": "Andel af afstemningerne, hvor hvert parti var på den vindende side, {{first}} til {{last}}. Et år uden data for et parti er et hul. Kilde: partiernes resultateksport (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Hvor ofte er hvert parti til stede?",
+      "lead": "Fremmøde pr. parti, år for år.",
+      "explainer": "Andel af afstemningerne, som hvert partis medlemmer var til stede ved, {{first}} til {{last}}. Kilde: eksporten af partiernes stemmer pr. år (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Hvem vinder terræn?",
+      "lead": "Ændring i hvert partis andel af vundne afstemninger over de seneste tre år.",
+      "series": "Ændring {{from}} til {{to}}, i procentpoint",
+      "explainer": "Ændring i hvert partis andel af vundne afstemninger fra {{from}} til {{to}}, i procentpoint. Partier uden en andel i begge år er udeladt. Kilde: partiernes resultateksport (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Hvert partis andel af vundne afstemninger i {{from}} og {{to}}, og ændringen",
+        "change": "Ændring (procentpoint)"
+      }
     },
     "committees": {
       "title": "Udvalg",

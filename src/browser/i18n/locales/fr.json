@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Diagramme en anneau affichant les indicateurs de dynamique de chaque parti avec des repères percentiles.",
       "more_dashboards": "🏛️ Autres tableaux de bord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Intelligence des cycles électoraux (1994-2034)</span></a> <a href=\"committees_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Performance des commissions et analyse de réseau</span></a> <a href=\"coalitions_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Analyse des coalitions et des modèles de vote</span></a> <a href=\"seasonal-patterns_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Modèles d’activité saisonniers (2002-2025)</span></a> <a href=\"pre-election_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Tableau de bord de suivi préélectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Détection d’anomalies et système d’alerte précoce</span></a> <a href=\"ministers_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risque et influence des ministres du gouvernement</span></a> <a href=\"risk_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Évaluation des risques et détection d’anomalies</span></a>",
-      "page_title": "🗳️ Performance et efficacité des partis | Riksdagsmonitor"
+      "page_title": "Partis : comment chaque parti a voté et remporté des votes, pendant cette législature et la précédente | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Aller au contenu principal",
@@ -926,9 +926,90 @@
       "explainer": "Les sièges occupés aujourd'hui par les députés de chaque parti au Riksdag. Sièges comptés : {{total}}."
     },
     "parties": {
-      "title": "Votes enregistrés par parti",
-      "finding": "{{period}} : les députés de {{party}} ont le plus de votes enregistrés ({{count}})",
-      "explainer": "Les votes enregistrés de chaque parti dans l'année : oui, non, abstention et absent. Les grands partis enregistrent plus de votes. Votes enregistrés : {{total}}."
+      "title": "Partis",
+      "lede": "Comment chaque parti a voté et remporté des votes, pendant cette législature et la précédente.",
+      "comparison": "{{year}} (législature précédente)",
+      "finding": {
+        "government": "Le camp gouvernemental remporte presque chaque vote ; ont perdu le plus de terrain : {{parties}}",
+        "governmentOnly": "Le camp gouvernemental remporte presque chaque vote",
+        "top": "Le plus souvent du côté gagnant : {{party}} ; ont perdu le plus de terrain : {{parties}}",
+        "topOnly": "Le plus souvent du côté gagnant : {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}} : du côté gagnant de {{share}} des votes en {{year}} ; {{next}} : de {{nextShare}}.",
+        "topOnly": "{{parties}} : du côté gagnant de {{share}} des votes en {{year}}.",
+        "leftGovernment": "{{parties}}, au gouvernement en {{compareYear}} et gagnant alors {{then}} votes, sont aujourd’hui dans l’opposition et en gagnent {{now}}.",
+        "leftGovernmentPercent": "{{parties}}, au gouvernement en {{compareYear}} et gagnant alors {{then}} des votes, sont aujourd’hui dans l’opposition et en gagnent {{now}}.",
+        "fall": "Le plus de terrain perdu depuis {{compareYear}} : {{party}}, de {{then}} des votes à {{now}}.",
+        "pick": "Choisissez un parti pour voir lesquels de ses députés ont rompu avec la ligne du parti."
+      },
+      "share": {
+        "quarter": "un sur quatre",
+        "third": "un sur trois",
+        "half": "environ la moitié",
+        "twoThirds": "deux sur trois",
+        "threeQuarters": "trois sur quatre",
+        "nineTenths": "neuf sur dix",
+        "orFewer": "{{share}} ou moins"
+      },
+      "figure": {
+        "topShare": "Votes en {{year}} où {{party}} a fini du côté gagnant",
+        "votesHeld": "Votes tenus en séance en {{year}}",
+        "largestFall": "Baisse de la part de votes gagnés depuis {{compareYear}} : {{party}}, en points de pourcentage",
+        "largestFallNone": "Plus forte baisse de la part de votes gagnés d’un parti depuis {{compareYear}}, en points de pourcentage",
+        "presence": "Part des votes en séance auxquels les députés étaient présents en {{year}}"
+      },
+      "na": {
+        "noCompare": "Les données ne contiennent pas de parts de votes gagnés quatre ans plus tôt.",
+        "noFall": "Aucun parti n’a gagné une plus petite part des votes que quatre ans plus tôt.",
+        "noPresence": "Les données de présence ne contiennent aucun vote pour cette année."
+      },
+      "explainer": "Part des votes où chaque parti était du côté gagnant. Barre épaisse {{year}}, barre fine {{compareYear}}, la même année de la législature précédente.",
+      "source": "Source : l’export des résultats des partis, votes gagnés (ballots_won) sur votes tenus (total_ballots) ; présence issue de l’export annuel des votes des partis (vote_count, absent).",
+      "table": {
+        "caption": "Part des votes où chaque parti était du côté gagnant en {{year}} et en {{compareYear}}",
+        "change": "Variation (points)",
+        "won": "Votes gagnés en {{year}}"
+      },
+      "drill": {
+        "title": "députés qui ont voté contre la ligne du parti",
+        "what": "les députés",
+        "link": "Ouvrir ces députés dans le tableau de bord Députés",
+        "more": "{{count}} députés, actuels et anciens, ont voté au moins une fois contre la ligne du parti.",
+        "moreOne": "1 député, actuel ou ancien, a voté au moins une fois contre la ligne du parti.",
+        "note": "Totaux depuis le début, issus de l’export sur les votes divergents, qui ne donne pas de date.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} votes contre le parti",
+        "votesOne": "1 vote contre le parti",
+        "noProfile": "{{detail}} · ancien député, pas de profil",
+        "none": "Aucun membre de ce parti n’a voté contre la ligne du parti dans les données."
+      },
+      "youGet": {
+        "summary": "Quels partis remportent le plus de votes cette année, et lesquels ont perdu du terrain depuis la législature précédente.",
+        "figures": "La plus forte part de votes gagnés, les votes tenus, la plus forte baisse et la présence en séance, avec date et source.",
+        "comparison": "La part de votes gagnés de chaque parti, cette année face à la même année de la législature précédente.",
+        "drill": "Les députés qui ont voté contre leur parti, parti par parti."
+      }
+    },
+    "partiesHistory": {
+      "title": "Comment chaque parti s’en sort-il depuis 2002 ?",
+      "lead": "Part de votes gagnés par parti, année par année.",
+      "explainer": "Part des votes où chaque parti était du côté gagnant, de {{first}} à {{last}}. Une année sans données pour un parti est un vide. Source : l’export des résultats des partis (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "À quelle fréquence chaque parti est-il présent ?",
+      "lead": "Présence par parti, année par année.",
+      "explainer": "Part des votes auxquels les députés de chaque parti étaient présents, de {{first}} à {{last}}. Source : l’export annuel des votes des partis (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Qui gagne du terrain ?",
+      "lead": "Variation de la part de votes gagnés de chaque parti sur les trois dernières années.",
+      "series": "Variation de {{from}} à {{to}}, en points de pourcentage",
+      "explainer": "Variation de la part de votes gagnés de chaque parti de {{from}} à {{to}}, en points de pourcentage. Les partis sans part pour les deux années sont exclus. Source : l’export des résultats des partis (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Part de votes gagnés de chaque parti en {{from}} et en {{to}}, et la variation",
+        "change": "Variation (points)"
+      }
     },
     "committees": {
       "title": "Commissions",

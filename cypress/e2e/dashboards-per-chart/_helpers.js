@@ -5,7 +5,8 @@
  * across the 10 dashboard pages listed in the task tracker:
  *
  *   1. /dashboard/index.html          (CIA intelligence hub)
- *   2. /dashboards/parties.html
+ *   2. /dashboards/parties.html (on the framework since US-0106 U8;
+ *      `parties.cy.js` tests it directly, not through this inventory)
  *   3. /dashboards/committees.html (on the framework since US-0106 U10;
  *      `committees.cy.js` tests it directly, not through this inventory)
  *   4. /dashboards/coalitions.html
@@ -68,24 +69,6 @@ export const DASHBOARDS = Object.freeze([
       { id: 'network-visualization', minTextLength: 20 },
     ],
     d3Containers: [],
-  },
-  {
-    name: 'Party Dashboard',
-    slug: 'parties',
-    path: '/dashboards/parties.html',
-    containerId: 'party-dashboard',
-    charts: [
-      { id: 'partyEffectivenessChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'partyComparisonChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'partyMomentumChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    // `coalitionAlignmentChart` is a <div role="region"> placeholder
-    // populated with HTML text by party-dashboard.ts (no D3 SVG yet) —
-    // assert it has rendered content from CSV instead of an SVG.
-    d3Containers: [],
-    populatedRegions: [
-      { id: 'coalitionAlignmentChart', minTextLength: 1 },
-    ],
   },
   {
     name: 'Coalition Dashboard',

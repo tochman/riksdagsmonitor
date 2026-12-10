@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Munkdiagram som visar momentumindikatorpoäng för varje parti med percentilreferenser.",
       "more_dashboards": "🏛️ Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "🗳️ Partiprestanda och effektivitet | Riksdagsmonitor"
+      "page_title": "Partier: hur varje parti har röstat och vunnit voteringar, den här mandatperioden och den förra | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -926,9 +926,90 @@
       "explainer": "Platserna som varje partis ledamöter i riksdagen har nu. Räknade platser: {{total}}."
     },
     "parties": {
-      "title": "Registrerade röster per parti",
-      "finding": "{{period}}: ledamöter från {{party}} hade flest registrerade röster ({{count}})",
-      "explainer": "Varje partis registrerade röster under året: ja, nej, avstår och frånvarande. Större partier har fler röster. Registrerade röster: {{total}}."
+      "title": "Partier",
+      "lede": "Hur varje parti har röstat och vunnit voteringar, den här mandatperioden och den förra.",
+      "comparison": "{{year}} (förra mandatperioden)",
+      "finding": {
+        "government": "Regeringssidan vinner nästan varje votering; {{parties}} har tappat mest mark",
+        "governmentOnly": "Regeringssidan vinner nästan varje votering",
+        "top": "{{party}} var oftast på den vinnande sidan; {{parties}} har tappat mest mark",
+        "topOnly": "{{party}} var oftast på den vinnande sidan"
+      },
+      "summary": {
+        "top": "{{parties}} var på den vinnande sidan i {{share}} av voteringarna {{year}}, och {{next}} i {{nextShare}}.",
+        "topOnly": "{{parties}} var på den vinnande sidan i {{share}} av voteringarna {{year}}.",
+        "leftGovernment": "{{parties}}, som satt i regeringen {{compareYear}} och då vann {{then}} voteringar, är nu i opposition och vinner {{now}}.",
+        "leftGovernmentPercent": "{{parties}}, som satt i regeringen {{compareYear}} och då vann {{then}} av voteringarna, är nu i opposition och vinner {{now}}.",
+        "fall": "{{party}} har tappat mest mark sedan {{compareYear}}, från {{then}} av voteringarna till {{now}}.",
+        "pick": "Välj ett parti för att se vilka av dess ledamöter som har brutit partilinjen."
+      },
+      "share": {
+        "quarter": "en av fyra",
+        "third": "en av tre",
+        "half": "ungefär hälften",
+        "twoThirds": "två av tre",
+        "threeQuarters": "tre av fyra",
+        "nineTenths": "nio av tio",
+        "orFewer": "{{share}} eller färre"
+      },
+      "figure": {
+        "topShare": "Voteringar {{year}} där {{party}} hamnade på den vinnande sidan",
+        "votesHeld": "Voteringar i kammaren {{year}}",
+        "largestFall": "Minskning av andelen vunna voteringar för {{party}} sedan {{compareYear}}, i procentenheter",
+        "largestFallNone": "Största minskningen av ett partis andel vunna voteringar sedan {{compareYear}}, i procentenheter",
+        "presence": "Andel av kammarens voteringar som ledamöterna var närvarande vid {{year}}"
+      },
+      "na": {
+        "noCompare": "Uppgifterna har inga andelar vunna voteringar för fyra år tidigare.",
+        "noFall": "Inget parti vann en mindre andel voteringar än för fyra år sedan.",
+        "noPresence": "Närvarouppgifterna har inga voteringar för det här året."
+      },
+      "explainer": "Andel voteringar där varje parti var på den vinnande sidan. Tjock stapel {{year}}, tunn stapel {{compareYear}}, samma år under förra mandatperioden.",
+      "source": "Källa: partiernas resultatexport, vunna voteringar (ballots_won) av hållna voteringar (total_ballots); närvaron från exporten av partiernas röster per år (vote_count, absent).",
+      "table": {
+        "caption": "Andel voteringar där varje parti var på den vinnande sidan {{year}} och {{compareYear}}",
+        "change": "Förändring (procentenheter)",
+        "won": "Vunna voteringar {{year}}"
+      },
+      "drill": {
+        "title": "ledamöter som har röstat mot partilinjen",
+        "what": "ledamöterna",
+        "link": "Öppna de här ledamöterna i panelen Ledamöter",
+        "more": "{{count}} ledamöter, nuvarande och tidigare, har röstat mot partilinjen minst en gång.",
+        "moreOne": "1 ledamot, nuvarande eller tidigare, har röstat mot partilinjen minst en gång.",
+        "note": "Totalt genom åren enligt exporten om avvikande röstning, som saknar datum.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} röster mot partiet",
+        "votesOne": "1 röst mot partiet",
+        "noProfile": "{{detail}} · tidigare ledamot, ingen profil",
+        "none": "Ingen ledamot i det här partiet har röstat mot partilinjen i uppgifterna."
+      },
+      "youGet": {
+        "summary": "Vilka partier som vinner flest voteringar i år, och vilka som har tappat mark sedan förra mandatperioden.",
+        "figures": "Den högsta andelen vunna voteringar, antalet voteringar, den största minskningen och kammarens närvaro, med datum och källa.",
+        "comparison": "Varje partis andel vunna voteringar, i år mot samma år förra mandatperioden.",
+        "drill": "Ledamöterna som har röstat mot sitt parti, parti för parti."
+      }
+    },
+    "partiesHistory": {
+      "title": "Hur har det gått för varje parti sedan 2002?",
+      "lead": "Andel vunna voteringar per parti, år för år.",
+      "explainer": "Andel voteringar där varje parti var på den vinnande sidan, {{first}} till {{last}}. Ett år utan uppgifter för ett parti är en lucka. Källa: partiernas resultatexport (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Hur ofta är varje parti närvarande?",
+      "lead": "Närvaro per parti, år för år.",
+      "explainer": "Andel av voteringarna där varje partis ledamöter var närvarande, {{first}} till {{last}}. Källa: exporten av partiernas röster per år (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Vem vinner mark?",
+      "lead": "Förändring av varje partis andel vunna voteringar de senaste tre åren.",
+      "series": "Förändring {{from}} till {{to}}, i procentenheter",
+      "explainer": "Förändring av varje partis andel vunna voteringar från {{from}} till {{to}}, i procentenheter. Partier som saknar en andel något av åren är utelämnade. Källa: partiernas resultatexport (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Varje partis andel vunna voteringar {{from}} och {{to}}, och förändringen",
+        "change": "Förändring (procentenheter)"
+      }
     },
     "committees": {
       "title": "Utskott",

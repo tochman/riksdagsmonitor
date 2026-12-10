@@ -21,8 +21,12 @@ export class DashboardSummaryBuildError extends Error {
   }
 }
 
-/** How a prepared file's data date was chosen. */
-export type DataDateRule = 'newest-record' | 'newest-full-year';
+/**
+ * How a prepared file's data date was chosen. `export-refreshed` (US-0106
+ * U8) is for an export with no date column: the day the export was last
+ * refreshed in the repository.
+ */
+export type DataDateRule = 'newest-record' | 'newest-full-year' | 'export-refreshed';
 
 /**
  * The data date of one prepared file (DataDate entity): the newest record
@@ -53,6 +57,12 @@ export interface ModuleContext {
   read<T>(file: string, parse: SourceParser<T>): T[];
   /** The build time, only to tell whether the newest year of a yearly export is complete. */
   readonly now: Date;
+  /**
+   * The day a CIA export (a file name in the CIA directory) was last
+   * refreshed, `YYYY-MM-DD`, or `null` when it cannot be told; for the rule
+   * `export-refreshed` (US-0106 U8).
+   */
+  refreshed?(file: string): string | null;
 }
 
 /** One builder module, found in `modules/` by file pattern. */

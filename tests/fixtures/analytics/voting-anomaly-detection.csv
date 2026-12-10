@@ -1,0 +1,4 @@
+person_id,first_name,last_name,party,total_rebellions,strong_consensus_rebellions,very_strong_consensus_rebellions,avg_consensus_strength_rebelled_against,anomaly_classification,anomaly_assessment
+0100000000001,Anna,Andersson,S,30,7,3,56.90,MODERATE_REBEL,MILD ANOMALY: Moderate pattern of voting against party majority
+0100000000002,Bo,Berg,M,12,4,1,59.78,OCCASIONAL_REBEL,LOW ANOMALY: Occasional independent voting behavior
+0100000000099,Ulla,Utan,-,40,9,2,60.00,MODERATE_REBEL,MILD ANOMALY: Moderate pattern of voting against party majority

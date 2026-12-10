@@ -30,14 +30,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
    * Dashboard configuration for systematic testing
    */
   const dashboards = [
-    {
-      id: 'party-dashboard',
-      slug: 'parties',
-      name: 'Party Dashboard',
-      charts: ['partyEffectivenessChart', 'partyComparisonChart', 'partyMomentumChart'],
-      hasD3: true, // coalitionAlignmentChart is a div container, not a canvas
-      d3Container: 'coalitionAlignmentChart'
-    },
+    // Parties (US-0106 U8) is on the framework now; its spec is
+    // dashboards-per-chart/parties.cy.js.
     // Election cycle (US-0106 U13) is on the framework now; its spec is
     // dashboards-per-chart/election-cycle.cy.js.
     // Committees (US-0106 U10) is on the framework now; its spec is
@@ -203,12 +197,14 @@ describe('All Dashboards - Comprehensive Coverage', () => {
   });
   
   describe('Dashboard Integration', () => {
-    it('all 9 dashboards should have a unique slug + container ID', () => {
+    it('the legacy dashboards listed here have a unique slug + container ID', () => {
       const slugs = dashboards.map(d => d.slug);
       const ids   = dashboards.map(d => d.id);
       expect(new Set(slugs).size).to.equal(slugs.length);
       expect(new Set(ids).size).to.equal(ids.length);
-      expect(slugs).to.have.length(9);
+      // The pages rebuilt on the framework (US-0106) have their own specs and
+      // left this list; Coalitions, Ministers and Risk remain (after U8).
+      expect(slugs).to.deep.equal(['coalitions', 'ministers', 'risk']);
     });
 
     it('home page links the dashboard hub, and the hub links every dashboard slug', () => {
@@ -257,14 +253,12 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       });
     });
 
-    it('parties dashboard renders its first Chart.js canvas with Chart.js instance', () => {
+    it('parties dashboard draws its eight party bars from the prepared CSV (US-0106 U8)', () => {
       cy.visit('/dashboards/parties.html');
-      // Scroll into view to trigger lazy loading
-      cy.get('#party-dashboard').scrollIntoView();
-      // Use waitForChart which validates Chart.getChart() — proves the
-      // full pipeline: main.ts loaded → register-globals → dashboard
-      // module imported → CSV fetched → chart drawn.
-      cy.waitForChart('partyEffectivenessChart');
+      // Proves the full pipeline: main.ts loaded → gate says subscribed →
+      // framework view imported → CSV fetched → bars drawn.
+      cy.get('[data-rm-dashboard="parties"]', { timeout: 60000 }).scrollIntoView();
+      cy.get('[data-rm-dashboard="parties"] [data-testid="dashboard-bar"]', { timeout: 60000 }).should('have.length', 8);
     });
   });
 });

@@ -46,15 +46,19 @@ const DASHBOARDS = [
 
 /**
  * Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle,
- * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection).
+ * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties).
  */
 const RELATED_ON_BOARD = {
+  parties: ['coalitions', 'government-alignment', 'politician'],
   committees: ['committee-workload', 'ministers', 'close-votes'],
   'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
   'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
   'seasonal-patterns': ['election-cycle', 'anomaly-detection', 'pre-election'],
   'anomaly-detection': ['seasonal-patterns', 'election-cycle', 'attendance'],
 };
+
+/** A related dashboard that is not under `dashboards/`: the Members (politician) dashboard sits at the site root. */
+const RELATED_HREF = { politician: '../politician-dashboard.html' };
 
 // Each dashboard exists once, in English; the browser translates it into
 // 14 languages (src/browser/i18n). Language variants are `?lang=` URLs.
@@ -168,7 +172,7 @@ describe('Specialised dashboard pages — structural contract', () => {
         if (fromBoard) {
           const linked = [...asideHtml.matchAll(/data-rm-dashboard-slug="([^"]+)"/g)].map((m) => m[1]);
           expect(linked).toEqual(fromBoard);
-          for (const other of fromBoard) expect(asideHtml).toContain(`href="${other}${suffix}.html"`);
+          for (const other of fromBoard) expect(asideHtml).toContain(`href="${RELATED_HREF[other] ?? `${other}${suffix}.html`}"`);
           return;
         }
 
@@ -234,9 +238,9 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['election-cycle', 'Swedish elections'],
   ['election-cycle', 'performance timeline'],
   // parties
-  ['parties', 'party performance'],
-  ['parties', 'coalition alignment'],
-  ['parties', 'momentum indicators'],
+  ['parties', 'votes won'],
+  ['parties', 'winning side'],
+  ['parties', 'voting against the party'],
   // committees
   ['committees', 'committee performance'],
   ['committees', 'productivity heatmap'],

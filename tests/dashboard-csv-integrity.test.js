@@ -41,18 +41,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'party-dashboard': {
-    module: 'src/browser/dashboards/party-dashboard.ts',
-    csvFiles: [
-      'party/distribution_party_performance.csv',
-      'party/distribution_party_effectiveness_trends.csv',
-      'party/distribution_party_momentum.csv',
-      'party/distribution_coalition_alignment.csv',
-      'party/distribution_annual_party_members.csv',
-      'party/distribution_annual_party_votes.csv'
-    ]
-  },
-
   'coalition-dashboard': {
     module: 'src/browser/dashboards/coalition-dashboard.ts',
     csvFiles: [
@@ -303,9 +291,6 @@ describe('Dashboard-CSV Data Integrity', () => {
     const DASHBOARD_COLUMN_REQUIREMENTS = {
       'stats-loader': {
         columns: ['object_name', 'row_count', 'status'],
-      },
-      'party-dashboard': {
-        columns: ['party', 'year', 'momentum', 'alignment_rate', 'party1', 'party2'],
       },
       'coalition-dashboard': {
         columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',

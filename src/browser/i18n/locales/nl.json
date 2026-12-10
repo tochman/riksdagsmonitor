@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Donutdiagram met momentumindicator-scores per partij en percentielbenchmarks.",
       "more_dashboards": "🏛️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Partijprestaties en effectiviteit | Riksdagsmonitor"
+      "page_title": "Partijen: hoe elke partij heeft gestemd en stemmingen heeft gewonnen, in deze en de vorige zittingsperiode | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -926,9 +926,90 @@
       "explainer": "De zetels die de leden van elke partij nu in de Riksdag hebben. Getelde zetels: {{total}}."
     },
     "parties": {
-      "title": "Geregistreerde stemmen per partij",
-      "finding": "{{period}}: leden van {{party}} hadden de meeste geregistreerde stemmen ({{count}})",
-      "explainer": "De geregistreerde stemmen van elke partij in het jaar: voor, tegen, onthouding en afwezig. Grotere partijen hebben meer stemmen. Geregistreerde stemmen: {{total}}."
+      "title": "Partijen",
+      "lede": "Hoe elke partij heeft gestemd en stemmingen heeft gewonnen, in deze en de vorige zittingsperiode.",
+      "comparison": "{{year}} (vorige zittingsperiode)",
+      "finding": {
+        "government": "De regeringskant wint bijna elke stemming; het meeste terrein verloren: {{parties}}",
+        "governmentOnly": "De regeringskant wint bijna elke stemming",
+        "top": "Het vaakst aan de winnende kant: {{party}}; het meeste terrein verloren: {{parties}}",
+        "topOnly": "Het vaakst aan de winnende kant: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}} stonden in {{year}} bij {{share}} van de stemmingen aan de winnende kant, {{next}} bij {{nextShare}}.",
+        "topOnly": "{{parties}} stonden in {{year}} bij {{share}} van de stemmingen aan de winnende kant.",
+        "leftGovernment": "{{parties}} zaten in {{compareYear}} in de regering en wonnen toen {{then}} stemmingen; nu zitten ze in de oppositie en winnen ze {{now}}.",
+        "leftGovernmentPercent": "{{parties}} zaten in {{compareYear}} in de regering en wonnen toen {{then}} van de stemmingen; nu zitten ze in de oppositie en winnen ze {{now}}.",
+        "fall": "Het meeste terrein verloren sinds {{compareYear}}: {{party}}, van {{then}} van de stemmingen naar {{now}}.",
+        "pick": "Kies een partij om te zien welke leden tegen de partijlijn hebben gestemd."
+      },
+      "share": {
+        "quarter": "één op de vier",
+        "third": "één op de drie",
+        "half": "ongeveer de helft",
+        "twoThirds": "twee op de drie",
+        "threeQuarters": "drie op de vier",
+        "nineTenths": "negen op de tien",
+        "orFewer": "{{share}} of minder"
+      },
+      "figure": {
+        "topShare": "Stemmingen in {{year}} waarbij {{party}} aan de winnende kant eindigde",
+        "votesHeld": "Stemmingen in de Kamer in {{year}}",
+        "largestFall": "Daling van het aandeel gewonnen stemmingen sinds {{compareYear}}: {{party}}, in procentpunten",
+        "largestFallNone": "Grootste daling van het aandeel gewonnen stemmingen van een partij sinds {{compareYear}}, in procentpunten",
+        "presence": "Aandeel van de stemmingen in de Kamer waarbij de leden in {{year}} aanwezig waren"
+      },
+      "na": {
+        "noCompare": "De gegevens bevatten geen aandelen gewonnen stemmingen van vier jaar eerder.",
+        "noFall": "Geen enkele partij won een kleiner aandeel van de stemmingen dan vier jaar eerder.",
+        "noPresence": "De aanwezigheidsgegevens bevatten geen stemmingen voor dit jaar."
+      },
+      "explainer": "Aandeel van de stemmingen waarbij elke partij aan de winnende kant stond. Dikke balk {{year}}, dunne balk {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+      "source": "Bron: de export van partijresultaten, gewonnen stemmingen (ballots_won) van gehouden stemmingen (total_ballots); aanwezigheid uit de jaarlijkse export van partijstemmen (vote_count, absent).",
+      "table": {
+        "caption": "Aandeel van de stemmingen waarbij elke partij in {{year}} en {{compareYear}} aan de winnende kant stond",
+        "change": "Verandering (procentpunten)",
+        "won": "Gewonnen stemmingen in {{year}}"
+      },
+      "drill": {
+        "title": "leden die tegen de partijlijn hebben gestemd",
+        "what": "de leden",
+        "link": "Open deze leden in het overzicht Leden",
+        "more": "{{count}} huidige en voormalige leden hebben minstens één keer tegen de partijlijn gestemd.",
+        "moreOne": "1 huidig of voormalig lid heeft minstens één keer tegen de partijlijn gestemd.",
+        "note": "Totalen over alle jaren uit de export over afwijkend stemgedrag, die geen datum geeft.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} stemmen tegen de partij",
+        "votesOne": "1 stem tegen de partij",
+        "noProfile": "{{detail}} · voormalig lid, geen profiel",
+        "none": "Geen enkel lid van deze partij heeft in de gegevens tegen de partijlijn gestemd."
+      },
+      "youGet": {
+        "summary": "Welke partijen dit jaar de meeste stemmingen winnen, en welke sinds de vorige zittingsperiode terrein hebben verloren.",
+        "figures": "Het hoogste aandeel gewonnen stemmingen, het aantal stemmingen, de grootste daling en de aanwezigheid in de Kamer, met datum en bron.",
+        "comparison": "Het aandeel gewonnen stemmingen van elke partij, dit jaar tegenover hetzelfde jaar van de vorige zittingsperiode.",
+        "drill": "De leden die tegen hun partij hebben gestemd, partij voor partij."
+      }
+    },
+    "partiesHistory": {
+      "title": "Hoe heeft elke partij het gedaan sinds 2002?",
+      "lead": "Aandeel gewonnen stemmingen per partij, jaar na jaar.",
+      "explainer": "Aandeel van de stemmingen waarbij elke partij aan de winnende kant stond, {{first}} tot {{last}}. Een jaar zonder gegevens voor een partij is een gat. Bron: de export van partijresultaten (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Hoe vaak is elke partij aanwezig?",
+      "lead": "Aanwezigheid per partij, jaar na jaar.",
+      "explainer": "Aandeel van de stemmingen waarbij de leden van elke partij aanwezig waren, {{first}} tot {{last}}. Bron: de jaarlijkse export van partijstemmen (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Wie wint terrein?",
+      "lead": "Verandering in het aandeel gewonnen stemmingen van elke partij over de laatste drie jaar.",
+      "series": "Verandering {{from}} tot {{to}}, in procentpunten",
+      "explainer": "Verandering in het aandeel gewonnen stemmingen van elke partij van {{from}} tot {{to}}, in procentpunten. Partijen zonder aandeel in beide jaren zijn weggelaten. Bron: de export van partijresultaten (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Aandeel gewonnen stemmingen van elke partij in {{from}} en {{to}}, en de verandering",
+        "change": "Verandering (procentpunten)"
+      }
     },
     "committees": {
       "title": "Commissies",

@@ -16,7 +16,6 @@ import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/
 import { coalitionsView } from '../../src/browser/dashboard-views/existing/coalitions.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
-import { partiesView } from '../../src/browser/dashboard-views/existing/parties.js';
 import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
 import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
@@ -71,37 +70,7 @@ describe('hubView — seats in the Riksdag', () => {
   });
 });
 
-describe('partiesView — votes cast per party', () => {
-  const { build, periods, empty } = setUp(partiesView, 'annual-party-votes.csv');
-
-  it('loads the yearly party votes', () => {
-    expect(Object.values(partiesView.sources)[0]?.path).toBe('/cia-data/voting/distribution_annual_party_votes.csv');
-  });
-
-  it('offers the years in the data', () => {
-    expect(periods()).toEqual(['2024', '2025']);
-  });
-
-  it('finds the party that cast the most votes in the year', () => {
-    expect(build('2025').finding).toBe('dashboardViews.parties.finding party=S count=13,000 period=2025');
-  });
-
-  it('gives all votes cast and the leading party\'s votes as figures', () => {
-    expect(figures(build('2025'))).toEqual([['total', 32600], ['highest', 13000]]);
-  });
-
-  it('charts each party, most votes first', () => {
-    const { chart } = build('2025');
-    expect(chart.labels).toEqual(['S', 'SD', 'M', 'dashboardFramework.labels.noParty']);
-    expect(chart.series[0]?.data).toEqual([13000, 9800, 9500, 300]);
-  });
-
-  it('is empty without data and for a year not in it', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-    expect(partiesView.build(partiesView.prepare!(fixtureTables({ rows: ['dashboard-views', 'annual-party-votes.csv'] })), '2019', CONTEXT))
-      .toEqual({ empty: true });
-  });
-});
+// The Parties view moved to its own tests (US-0106 U8): tests/dashboard-views/parties.test.ts.
 
 // The Committees view moved to its own tests (US-0106 U10): tests/dashboard-views/committees.test.ts.
 

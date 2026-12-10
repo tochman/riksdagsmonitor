@@ -71,6 +71,8 @@ const CIA_FILES = [
   'summaries/government-alignment.csv',
   'summaries/government-alignment-terms.csv',
   'summaries/committee-workload.csv',
+  'summaries/parties-performance.csv',
+  'summaries/parties-rebels.csv',
   'view_riksdagen_party_summary_sample.csv',
   'party/distribution_party_performance.csv',
   'party/distribution_party_effectiveness_trends.csv',
@@ -139,15 +141,6 @@ function waitForDashboard() {
 function waitForMoreCharts() {
   cy.get('[data-rm-dashboard-view]', { timeout: LOAD_TIMEOUT }).should('have.length.at.least', 1)
     .each(($view) => cy.wrap($view).should('not.have.attr', 'aria-busy'));
-}
-
-/** The framework's chart has drawn: its canvas carries a description and has a size. */
-function expectChartDrawn() {
-  cy.get('[data-rm-dashboard] [data-rm-part="chart"] canvas[role="img"]', { timeout: LOAD_TIMEOUT })
-    .should(($canvas) => {
-      expect($canvas[0].getAttribute('aria-label'), 'chart description').to.match(/\S/);
-      expect($canvas[0].width, 'canvas width').to.be.greaterThan(0);
-    });
 }
 
 const font = (el) => el.ownerDocument.defaultView.getComputedStyle(el).fontFamily;
@@ -341,7 +334,8 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           cy.get('[data-rm-gate-dashboard]').should('be.visible');
           cy.get('[data-rm-gate-notice]').should('not.be.visible');
           waitForDashboard();
-          expectChartDrawn();
+          // US-0106 U8: Parties draws eight value bars, not a canvas.
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row', { timeout: LOAD_TIMEOUT }).should('have.length', 8);
           cy.get('a[data-testid="dashboard-download"]', { timeout: LOAD_TIMEOUT }).should('have.attr', 'download');
           cy.get('a[data-testid="dashboard-download"]').invoke('attr', 'href').then((href) => {
             expect(href).to.match(/\.csv$/);

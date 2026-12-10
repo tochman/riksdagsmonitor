@@ -80,28 +80,22 @@
       "slug": "parties",
       "frameworkId": "parties-framework",
       "containerId": "party-dashboard",
-      "canvasIds": ["partyEffectivenessChart", "partyComparisonChart", "partyMomentumChart"],
+      "note": "Re-recorded 2026-12-10 for US-0106 U8 (US7.1, AC7.1.3): the page was rebuilt on its board. The 4 old charts and their texts are gone, and the container now holds the 3 \"More charts\" as framework views.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.parties.title",
-        "dashboards.parties.coalition_alignment",
-        "dashboards.parties.coalition_patterns_and_inter_party",
-        "dashboards.parties.comparative_analysis_of_party_performance",
-        "dashboards.parties.comprehensive_analysis_of_swedish_political",
-        "dashboards.parties.doughnut_chart_displaying_momentum_indicator",
-        "dashboards.parties.effectiveness_trends_1990_2026",
-        "dashboards.parties.historical_party_effectiveness_scores_showing",
-        "dashboards.parties.horizontal_bar_chart_showing_comparative",
-        "dashboards.parties.line_chart_displaying_effectiveness_scores",
-        "dashboards.parties.momentum_indicators",
-        "dashboards.parties.party_comparison_current_period",
-        "dashboards.parties.party_momentum_scores_with_percentile",
-        "dashboards.parties.visual_representation_of_coalition_patterns"
+        "dashboardViews.partiesGaining.lead",
+        "dashboardViews.partiesGaining.title",
+        "dashboardViews.partiesHistory.lead",
+        "dashboardViews.partiesHistory.title",
+        "dashboardViews.partiesPresence.lead",
+        "dashboardViews.partiesPresence.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "3e326927c1a60a5d0d48f63c6d7af4f4d85230bd5a8a7a3c1301e902ae55491a"
+      "containerHash": "f4886b2832d3fb66c3958f59e8dc99912ef45c14211d786331755b565c7f779f"
     },
     {
       "file": "dashboards/coalitions.html",

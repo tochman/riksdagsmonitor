@@ -43,6 +43,8 @@ export interface BuildDashboardSummariesOptions {
   readonly modules?: readonly SummaryModule[];
   /** The build time, only to tell whether a year has ended; defaults to now. */
   readonly now?: Date;
+  /** When a CIA export was last refreshed (rule `export-refreshed`, US-0106 U8); defaults to its last commit date. */
+  readonly refreshed?: (file: string) => string | null;
 }
 
 /** One written summary. */
@@ -99,7 +101,7 @@ function writeAllOrNothing(outDir: string, files: readonly (readonly [string, st
 /** Build every prepared file from `options.ciaDir` and write them to `options.outDir`. Throws `DashboardSummaryBuildError`. */
 export function buildDashboardSummaries(options: BuildDashboardSummariesOptions): WrittenSummary[] {
   const modules = options.modules ?? SUMMARY_MODULES;
-  const context = createModuleContext(options.ciaDir, options.now ?? new Date());
+  const context = createModuleContext(options.ciaDir, options.now ?? new Date(), options.refreshed);
   const prepared = checkPrepared(modules.flatMap((module) => module.build(context)));
   writeAllOrNothing(options.outDir, [
     ...prepared.map((file) => [file.file, file.content] as const),

@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "תרשים דונאט המציג ציוני מחווני מומנטום לכל מפלגה עם מדדי אחוזונים.",
       "more_dashboards": "🏛️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ ביצועי מפלגות ואפקטיביות | Riksdagsmonitor"
+      "page_title": "מפלגות: איך כל מפלגה הצביעה וכמה הצבעות ניצחה, בכנס הזה ובקודם | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -926,9 +926,90 @@
       "explainer": "המושבים שבידי חברי כל מפלגה בריקסדאג כעת. מושבים שנספרו: {{total}}."
     },
     "parties": {
-      "title": "קולות רשומים לפי מפלגה",
-      "finding": "{{period}}: לחברי {{party}} היו הכי הרבה קולות רשומים ({{count}})",
-      "explainer": "הקולות הרשומים של כל מפלגה בשנה: בעד, נגד, נמנע ונעדר. למפלגות גדולות יש יותר קולות. קולות רשומים: {{total}}."
+      "title": "מפלגות",
+      "lede": "איך כל מפלגה הצביעה וכמה הצבעות ניצחה, בכנס הזה ובקודם.",
+      "comparison": "{{year}} (הכנס הקודם)",
+      "finding": {
+        "government": "צד הממשלה מנצח כמעט בכל הצבעה; הכי הרבה קרקע איבדו: {{parties}}",
+        "governmentOnly": "צד הממשלה מנצח כמעט בכל הצבעה",
+        "top": "הכי הרבה בצד המנצח: {{party}}; הכי הרבה קרקע איבדו: {{parties}}",
+        "topOnly": "הכי הרבה בצד המנצח: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}}: בצד המנצח ב-{{share}} מההצבעות ב-{{year}}, ו{{next}}: ב-{{nextShare}}.",
+        "topOnly": "{{parties}}: בצד המנצח ב-{{share}} מההצבעות ב-{{year}}.",
+        "leftGovernment": "{{parties}} היו בממשלה ב-{{compareYear}} וניצחו אז ב{{then}} הצבעות; עכשיו הן באופוזיציה ומנצחות ב{{now}}.",
+        "leftGovernmentPercent": "{{parties}} היו בממשלה ב-{{compareYear}} וניצחו אז ב-{{then}} מההצבעות; עכשיו הן באופוזיציה ומנצחות ב-{{now}}.",
+        "fall": "הכי הרבה קרקע מאז {{compareYear}} איבדה {{party}}: מ-{{then}} מההצבעות ל-{{now}}.",
+        "pick": "בחרו מפלגה כדי לראות אילו מחבריה הצביעו נגד קו המפלגה."
+      },
+      "share": {
+        "quarter": "אחת מכל ארבע",
+        "third": "אחת מכל שלוש",
+        "half": "כמחצית",
+        "twoThirds": "שתיים מכל שלוש",
+        "threeQuarters": "שלוש מכל ארבע",
+        "nineTenths": "תשע מכל עשר",
+        "orFewer": "{{share}} או פחות"
+      },
+      "figure": {
+        "topShare": "הצבעות ב-{{year}} שבהן {{party}} סיימה בצד המנצח",
+        "votesHeld": "הצבעות במליאה ב-{{year}}",
+        "largestFall": "ירידה בשיעור הניצחונות מאז {{compareYear}}: {{party}}, בנקודות אחוז",
+        "largestFallNone": "הירידה הגדולה ביותר בשיעור הניצחונות של מפלגה מאז {{compareYear}}, בנקודות אחוז",
+        "presence": "שיעור הצבעות המליאה שבהן החברים נכחו ב-{{year}}"
+      },
+      "na": {
+        "noCompare": "בנתונים אין שיעורי ניצחון מלפני ארבע שנים.",
+        "noFall": "אף מפלגה לא ניצחה בשיעור קטן יותר של הצבעות מאשר לפני ארבע שנים.",
+        "noPresence": "בנתוני הנוכחות אין הצבעות לשנה זו."
+      },
+      "explainer": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח. עמודה עבה {{year}}, עמודה דקה {{compareYear}}, אותה שנה בכנס הקודם.",
+      "source": "מקור: קובץ ביצועי המפלגות, הצבעות שנוצחו (ballots_won) מתוך הצבעות שנערכו (total_ballots); נוכחות מקובץ הקולות השנתי של המפלגות (vote_count, absent).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח ב-{{year}} וב-{{compareYear}}",
+        "change": "שינוי (נקודות)",
+        "won": "הצבעות שנוצחו ב-{{year}}"
+      },
+      "drill": {
+        "title": "חברים שהצביעו נגד קו המפלגה",
+        "what": "החברים",
+        "link": "לפתוח את החברים האלה בלוח חברי פרלמנט",
+        "more": "{{count}} חברים, נוכחיים ולשעבר, הצביעו נגד קו המפלגה לפחות פעם אחת.",
+        "moreOne": "חבר אחד, נוכחי או לשעבר, הצביע נגד קו המפלגה לפחות פעם אחת.",
+        "note": "סכומים לכל השנים מקובץ ההצבעות החריגות, שאין בו תאריך.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} קולות נגד המפלגה",
+        "votesOne": "קול אחד נגד המפלגה",
+        "noProfile": "{{detail}} · חבר לשעבר, אין פרופיל",
+        "none": "אף חבר במפלגה זו לא הצביע נגד קו המפלגה בנתונים."
+      },
+      "youGet": {
+        "summary": "אילו מפלגות מנצחות ברוב ההצבעות השנה, ואילו איבדו קרקע מאז הכנס הקודם.",
+        "figures": "שיעור הניצחון הגבוה ביותר, ההצבעות שנערכו, הירידה הגדולה ביותר והנוכחות במליאה, עם תאריך ומקור.",
+        "comparison": "שיעור ההצבעות שכל מפלגה ניצחה בהן, השנה מול אותה שנה בכנס הקודם.",
+        "drill": "החברים שהצביעו נגד מפלגתם, מפלגה אחר מפלגה."
+      }
+    },
+    "partiesHistory": {
+      "title": "איך הצליחה כל מפלגה מאז 2002?",
+      "lead": "שיעור הניצחון לכל מפלגה, שנה אחר שנה.",
+      "explainer": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח, {{first}} עד {{last}}. שנה בלי נתונים למפלגה היא פער. מקור: קובץ ביצועי המפלגות (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "באיזו תדירות כל מפלגה נוכחת?",
+      "lead": "נוכחות לכל מפלגה, שנה אחר שנה.",
+      "explainer": "שיעור ההצבעות שבהן חברי כל מפלגה נכחו, {{first}} עד {{last}}. מקור: קובץ הקולות השנתי של המפלגות (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "מי מתחזק?",
+      "lead": "השינוי בשיעור הניצחון של כל מפלגה בשלוש השנים האחרונות.",
+      "series": "שינוי {{from}} עד {{to}}, בנקודות אחוז",
+      "explainer": "השינוי בשיעור ההצבעות שכל מפלגה ניצחה בהן מ-{{from}} עד {{to}}, בנקודות אחוז. מפלגות בלי שיעור בשתי השנים לא נכללות. מקור: קובץ ביצועי המפלגות (ballots_won, total_ballots).",
+      "table": {
+        "caption": "שיעור ההצבעות שכל מפלגה ניצחה בהן ב-{{from}} וב-{{to}}, והשינוי",
+        "change": "שינוי (נקודות)"
+      }
     },
     "committees": {
       "title": "ועדות",

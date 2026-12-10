@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "각 정당의 모멘텀 지표 점수와 백분위 기준을 보여주는 도넛 차트입니다.",
       "more_dashboards": "🏛️ 더 많은 대시보드",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span></a> <a href=\"committees_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span></a> <a href=\"coalitions_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 연정 및 투표 패턴 분석</span></a> <a href=\"seasonal-patterns_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 계절별 활동 패턴(2002-2025)</span></a> <a href=\"pre-election_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span></a> <a href=\"ministers_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span></a> <a href=\"risk_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 위험 평가 및 이상 탐지</span></a>",
-      "page_title": "🗳️ 정당 성과 및 효과성 | Riksdagsmonitor"
+      "page_title": "정당: 각 정당이 어떻게 투표하고 표결에서 얼마나 이겼는지, 이번 회기와 지난 회기 | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "본문으로 건너뛰기",
@@ -926,9 +926,90 @@
       "explainer": "각 정당 의원이 현재 릭스다그에서 가진 의석입니다. 집계된 의석: {{total}}."
     },
     "parties": {
-      "title": "정당별 기록된 표",
-      "finding": "{{period}}: 기록된 표가 가장 많은 정당은 {{party}} ({{count}})",
-      "explainer": "한 해 동안 각 정당의 기록된 표: 찬성, 반대, 기권, 불참. 큰 정당일수록 표가 많습니다. 기록된 표: {{total}}."
+      "title": "정당",
+      "lede": "각 정당이 어떻게 투표하고 표결에서 얼마나 이겼는지, 이번 회기와 지난 회기.",
+      "comparison": "{{year}} (지난 회기)",
+      "finding": {
+        "government": "정부 측이 거의 모든 표결에서 이깁니다. 가장 많이 밀려난 정당: {{parties}}",
+        "governmentOnly": "정부 측이 거의 모든 표결에서 이깁니다",
+        "top": "가장 자주 이긴 쪽에 있었던 정당: {{party}}. 가장 많이 밀려난 정당: {{parties}}",
+        "topOnly": "가장 자주 이긴 쪽에 있었던 정당: {{party}}"
+      },
+      "summary": {
+        "top": "{{year}}년 {{parties}}은(는) 표결의 {{share}}에서 이긴 쪽에 있었고, {{next}}은(는) {{nextShare}}였습니다.",
+        "topOnly": "{{year}}년 {{parties}}은(는) 표결의 {{share}}에서 이긴 쪽에 있었습니다.",
+        "leftGovernment": "{{parties}}은(는) {{compareYear}}년에 정부에 있었고 당시 표결의 {{then}}에서 이겼지만, 지금은 야당으로 {{now}}에서 이깁니다.",
+        "leftGovernmentPercent": "{{parties}}은(는) {{compareYear}}년에 정부에 있었고 당시 표결의 {{then}}에서 이겼지만, 지금은 야당으로 {{now}}에서 이깁니다.",
+        "fall": "{{compareYear}}년 이후 가장 많이 밀려난 정당은 {{party}}으로, 표결의 {{then}}에서 {{now}}로 줄었습니다.",
+        "pick": "정당을 선택하면 당론에 반해 투표한 의원을 볼 수 있습니다."
+      },
+      "share": {
+        "quarter": "네 번 중 한 번",
+        "third": "세 번 중 한 번",
+        "half": "약 절반",
+        "twoThirds": "세 번 중 두 번",
+        "threeQuarters": "네 번 중 세 번",
+        "nineTenths": "열 번 중 아홉 번",
+        "orFewer": "{{share}} 이하"
+      },
+      "figure": {
+        "topShare": "{{year}}년 {{party}}이(가) 이긴 쪽에 있었던 표결",
+        "votesHeld": "{{year}}년 본회의 표결",
+        "largestFall": "{{compareYear}}년 이후 승률 하락: {{party}}, 퍼센트포인트",
+        "largestFallNone": "{{compareYear}}년 이후 정당 승률의 최대 하락, 퍼센트포인트",
+        "presence": "{{year}}년 의원들이 출석한 본회의 표결의 비율"
+      },
+      "na": {
+        "noCompare": "4년 전의 승률 데이터가 없습니다.",
+        "noFall": "4년 전보다 표결 승률이 낮아진 정당이 없습니다.",
+        "noPresence": "이 해의 출석 데이터에 표결이 없습니다."
+      },
+      "explainer": "각 정당이 이긴 쪽에 있었던 표결의 비율. 굵은 막대는 {{year}}년, 가는 막대는 지난 회기의 같은 해인 {{compareYear}}년.",
+      "source": "출처: 정당 성과 내보내기, 실시된 표결(total_ballots) 중 이긴 표결(ballots_won). 출석은 정당 연간 투표 내보내기(vote_count, absent).",
+      "table": {
+        "caption": "{{year}}년과 {{compareYear}}년 각 정당이 이긴 쪽에 있었던 표결의 비율",
+        "change": "변화(포인트)",
+        "won": "{{year}}년 이긴 표결"
+      },
+      "drill": {
+        "title": "당론에 반해 투표한 의원",
+        "what": "의원",
+        "link": "이 의원들을 의원 대시보드에서 열기",
+        "more": "현직과 전직 의원 {{count}}명이 적어도 한 번 당론에 반해 투표했습니다.",
+        "moreOne": "현직 또는 전직 의원 1명이 적어도 한 번 당론에 반해 투표했습니다.",
+        "note": "날짜가 없는 이탈 투표 내보내기의 전체 기간 합계입니다.",
+        "item": "{{name}} ({{party}})",
+        "votes": "당에 반한 투표 {{count}}회",
+        "votesOne": "당에 반한 투표 1회",
+        "noProfile": "{{detail}} · 전직 의원, 프로필 없음",
+        "none": "데이터에서 이 정당의 의원 중 당론에 반해 투표한 사람은 없습니다."
+      },
+      "youGet": {
+        "summary": "올해 표결에서 가장 많이 이기는 정당과 지난 회기 이후 밀려난 정당.",
+        "figures": "최고 승률, 표결 수, 최대 하락, 본회의 출석률을 날짜와 출처와 함께.",
+        "comparison": "각 정당의 표결 승률을 올해와 지난 회기의 같은 해로 비교합니다.",
+        "drill": "자기 정당에 반해 투표한 의원을 정당별로."
+      }
+    },
+    "partiesHistory": {
+      "title": "2002년 이후 각 정당은 어땠을까?",
+      "lead": "정당별 승률, 연도별.",
+      "explainer": "각 정당이 이긴 쪽에 있었던 표결의 비율, {{first}}년부터 {{last}}년까지. 데이터가 없는 해는 빈칸입니다. 출처: 정당 성과 내보내기(ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "각 정당은 얼마나 자주 출석할까?",
+      "lead": "정당별 출석률, 연도별.",
+      "explainer": "각 정당 의원들이 출석한 표결의 비율, {{first}}년부터 {{last}}년까지. 출처: 정당 연간 투표 내보내기(vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "누가 세력을 넓히고 있을까?",
+      "lead": "최근 3년간 각 정당의 승률 변화.",
+      "series": "{{from}}년부터 {{to}}년까지의 변화, 퍼센트포인트",
+      "explainer": "{{from}}년부터 {{to}}년까지 각 정당의 표결 승률 변화, 퍼센트포인트. 두 해 모두 승률이 없는 정당은 제외합니다. 출처: 정당 성과 내보내기(ballots_won, total_ballots).",
+      "table": {
+        "caption": "{{from}}년과 {{to}}년 각 정당의 표결 승률과 변화",
+        "change": "변화(포인트)"
+      }
     },
     "committees": {
       "title": "위원회",

@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Donutdiagramm mit Momentumindikatorwerten je Partei einschließlich Perzentil-Benchmarks.",
       "more_dashboards": "🏛️ Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🗳️ Parteileistung & Wirksamkeit | Riksdagsmonitor"
+      "page_title": "Parteien: wie jede Partei abgestimmt und Abstimmungen gewonnen hat, in dieser und der letzten Wahlperiode | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -926,9 +926,90 @@
       "explainer": "Die Sitze, die die Abgeordneten jeder Partei derzeit im Riksdag haben. Gezählte Sitze: {{total}}."
     },
     "parties": {
-      "title": "Erfasste Stimmen pro Partei",
-      "finding": "{{period}}: Abgeordnete von {{party}} hatten die meisten erfassten Stimmen ({{count}})",
-      "explainer": "Die erfassten Stimmen jeder Partei im Jahr: Ja, Nein, Enthaltung und abwesend. Größere Parteien haben mehr Stimmen. Erfasste Stimmen: {{total}}."
+      "title": "Parteien",
+      "lede": "Wie jede Partei abgestimmt und Abstimmungen gewonnen hat, in dieser und der letzten Wahlperiode.",
+      "comparison": "{{year}} (letzte Wahlperiode)",
+      "finding": {
+        "government": "Die Regierungsseite gewinnt fast jede Abstimmung; am meisten Boden verloren haben: {{parties}}",
+        "governmentOnly": "Die Regierungsseite gewinnt fast jede Abstimmung",
+        "top": "Am häufigsten auf der Gewinnerseite: {{party}}; am meisten Boden verloren haben: {{parties}}",
+        "topOnly": "Am häufigsten auf der Gewinnerseite: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}} standen {{year}} bei {{share}} der Abstimmungen auf der Gewinnerseite, {{next}} bei {{nextShare}}.",
+        "topOnly": "{{parties}} standen {{year}} bei {{share}} der Abstimmungen auf der Gewinnerseite.",
+        "leftGovernment": "{{parties}} waren {{compareYear}} in der Regierung und gewannen damals {{then}} Abstimmungen; heute sind sie in der Opposition und gewinnen {{now}}.",
+        "leftGovernmentPercent": "{{parties}} waren {{compareYear}} in der Regierung und gewannen damals {{then}} der Abstimmungen; heute sind sie in der Opposition und gewinnen {{now}}.",
+        "fall": "Am meisten Boden seit {{compareYear}} verloren hat {{party}}: von {{then}} der Abstimmungen auf {{now}}.",
+        "pick": "Wählen Sie eine Partei, um zu sehen, welche ihrer Abgeordneten von der Parteilinie abgewichen sind."
+      },
+      "share": {
+        "quarter": "einer von vier",
+        "third": "einer von drei",
+        "half": "etwa der Hälfte",
+        "twoThirds": "zwei von drei",
+        "threeQuarters": "drei von vier",
+        "nineTenths": "neun von zehn",
+        "orFewer": "{{share}} oder weniger"
+      },
+      "figure": {
+        "topShare": "Abstimmungen {{year}}, bei denen {{party}} auf der Gewinnerseite stand",
+        "votesHeld": "Abstimmungen im Plenum {{year}}",
+        "largestFall": "Rückgang des Gewinneranteils seit {{compareYear}}: {{party}}, in Prozentpunkten",
+        "largestFallNone": "Größter Rückgang des Gewinneranteils einer Partei seit {{compareYear}}, in Prozentpunkten",
+        "presence": "Anteil der Abstimmungen im Plenum, bei denen die Abgeordneten {{year}} anwesend waren"
+      },
+      "na": {
+        "noCompare": "Die Daten enthalten keine Gewinneranteile für vier Jahre zuvor.",
+        "noFall": "Keine Partei gewann einen kleineren Anteil der Abstimmungen als vier Jahre zuvor.",
+        "noPresence": "Die Anwesenheitsdaten enthalten keine Abstimmungen für dieses Jahr."
+      },
+      "explainer": "Anteil der Abstimmungen, bei denen jede Partei auf der Gewinnerseite stand. Dicker Balken {{year}}, dünner Balken {{compareYear}}, dasselbe Jahr der letzten Wahlperiode.",
+      "source": "Quelle: Export der Parteileistung, gewonnene Abstimmungen (ballots_won) von abgehaltenen Abstimmungen (total_ballots); Anwesenheit aus dem Export der jährlichen Parteistimmen (vote_count, absent).",
+      "table": {
+        "caption": "Anteil der Abstimmungen, bei denen jede Partei {{year}} und {{compareYear}} auf der Gewinnerseite stand",
+        "change": "Veränderung (Prozentpunkte)",
+        "won": "Gewonnene Abstimmungen {{year}}"
+      },
+      "drill": {
+        "title": "Abgeordnete, die gegen die Parteilinie gestimmt haben",
+        "what": "die Abgeordneten",
+        "link": "Diese Abgeordneten in der Übersicht Abgeordnete öffnen",
+        "more": "{{count}} aktuelle und frühere Abgeordnete haben mindestens einmal gegen die Parteilinie gestimmt.",
+        "moreOne": "1 aktuelle oder frühere Abgeordnete Person hat mindestens einmal gegen die Parteilinie gestimmt.",
+        "note": "Gesamtzahlen über alle Jahre aus dem Export zu abweichendem Stimmverhalten, der kein Datum enthält.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} Stimmen gegen die Partei",
+        "votesOne": "1 Stimme gegen die Partei",
+        "noProfile": "{{detail}} · frühere Abgeordnete Person, kein Profil",
+        "none": "Kein Mitglied dieser Partei hat in den Daten gegen die Parteilinie gestimmt."
+      },
+      "youGet": {
+        "summary": "Welche Parteien in diesem Jahr die meisten Abstimmungen gewinnen und welche seit der letzten Wahlperiode Boden verloren haben.",
+        "figures": "Der höchste Gewinneranteil, die Zahl der Abstimmungen, der größte Rückgang und die Anwesenheit im Plenum, mit Datum und Quelle.",
+        "comparison": "Der Anteil gewonnener Abstimmungen jeder Partei, dieses Jahr gegenüber demselben Jahr der letzten Wahlperiode.",
+        "drill": "Die Abgeordneten, die gegen ihre Partei gestimmt haben, Partei für Partei."
+      }
+    },
+    "partiesHistory": {
+      "title": "Wie hat jede Partei seit 2002 abgeschnitten?",
+      "lead": "Gewinneranteil pro Partei, Jahr für Jahr.",
+      "explainer": "Anteil der Abstimmungen, bei denen jede Partei auf der Gewinnerseite stand, {{first}} bis {{last}}. Ein Jahr ohne Daten für eine Partei ist eine Lücke. Quelle: Export der Parteileistung (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Wie oft ist jede Partei anwesend?",
+      "lead": "Anwesenheit pro Partei, Jahr für Jahr.",
+      "explainer": "Anteil der Abstimmungen, bei denen die Abgeordneten jeder Partei anwesend waren, {{first}} bis {{last}}. Quelle: Export der jährlichen Parteistimmen (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Wer gewinnt an Boden?",
+      "lead": "Veränderung des Gewinneranteils jeder Partei in den letzten drei Jahren.",
+      "series": "Veränderung {{from}} bis {{to}}, in Prozentpunkten",
+      "explainer": "Veränderung des Anteils gewonnener Abstimmungen jeder Partei von {{from}} bis {{to}}, in Prozentpunkten. Parteien ohne Anteil in beiden Jahren sind nicht enthalten. Quelle: Export der Parteileistung (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Anteil gewonnener Abstimmungen jeder Partei {{from}} und {{to}} und die Veränderung",
+        "change": "Veränderung (Prozentpunkte)"
+      }
     },
     "committees": {
       "title": "Ausschüsse",

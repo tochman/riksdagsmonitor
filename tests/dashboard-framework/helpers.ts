@@ -21,6 +21,7 @@ import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views
 import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/anomaly-detection.js';
 import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
+import { PARTIES_EXPORTS } from '../../src/browser/dashboard-views/summaries/parties.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
 import { PROFILE_EXPORTS } from '../../src/browser/dashboard-views/summaries/profiles.js';
 import {
@@ -154,6 +155,24 @@ export function copyAttendanceFixtures(ciaDir: string): void {
   const path = join(ciaDir, ATTENDANCE_EXPORTS.parties);
   mkdirSync(dirname(path), { recursive: true });
   copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', 'annual-party-votes.csv'), path);
+}
+
+/**
+ * Copy the Parties builder's party performance and voting anomaly export
+ * fixtures (US-0106 U8) into `ciaDir`. Its other exports, the government
+ * roles and the members, are the ones `government-roles.csv` and
+ * `politicians.csv` already place.
+ */
+export function copyPartiesFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['party-longitudinal-performance.csv', PARTIES_EXPORTS.performance],
+    ['voting-anomaly-detection.csv', PARTIES_EXPORTS.rebels],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
 }
 
 /** The same tables with every row removed (header-only files). */

@@ -60,10 +60,11 @@ describe('Dashboards invent no values (US2.1, FR2.1)', () => {
     expect(filesMatching(/\b(generateMock\w*|generateFallbackData|useMockData)\b/)).toEqual([]);
   });
 
-  it('the Parties attribution shows no "last updated" built from the current date', () => {
-    const party = modules.find((m) => m.file.endsWith('dashboards/party-dashboard.ts'));
-    expect(party).toBeDefined();
-    expect(party?.code).not.toMatch(/lastUpdated[^\n;]*new Date\(/);
+  it('the Parties view shows no "last updated" built from the current date, and the old module is gone (US-0106 U8)', () => {
+    expect(modules.find((m) => m.file.endsWith('dashboards/party-dashboard.ts'))).toBeUndefined();
+    const parties = modules.filter((m) => /dashboard-views\/(existing|summaries|pages)\/parties[\w-]*\.ts$/.test(m.file));
+    expect(parties.length).toBeGreaterThanOrEqual(5);
+    for (const party of parties) expect(party.code, party.file).not.toMatch(/new Date\(\s*\)|Date\.now\(/);
   });
 
   it('no dashboard module passes a synthetic or mock source to the disclaimer', () => {

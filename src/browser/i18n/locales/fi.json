@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Rengaskaavio näyttää kunkin puolueen momentum-indikaattoripisteet prosenttipistevertailuineen.",
       "more_dashboards": "🏛️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Puoluesuoritus ja vaikuttavuus | Riksdagsmonitor"
+      "page_title": "Puolueet: miten kukin puolue on äänestänyt ja voittanut äänestyksiä tällä ja edellisellä vaalikaudella | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -926,9 +926,90 @@
       "explainer": "Paikat, jotka kunkin puolueen jäsenillä on nyt Riksdagissa. Lasketut paikat: {{total}}."
     },
     "parties": {
-      "title": "Kirjatut äänet puolueittain",
-      "finding": "{{period}}: puolueen {{party}} jäsenillä oli eniten kirjattuja ääniä ({{count}})",
-      "explainer": "Kunkin puolueen kirjatut äänet vuoden aikana: jaa, ei, tyhjä ja poissa. Suuremmilla puolueilla on enemmän ääniä. Kirjatut äänet: {{total}}."
+      "title": "Puolueet",
+      "lede": "Miten kukin puolue on äänestänyt ja voittanut äänestyksiä tällä ja edellisellä vaalikaudella.",
+      "comparison": "{{year}} (edellinen vaalikausi)",
+      "finding": {
+        "government": "Hallituspuoli voittaa lähes jokaisen äänestyksen; eniten asemiaan ovat menettäneet {{parties}}",
+        "governmentOnly": "Hallituspuoli voittaa lähes jokaisen äänestyksen",
+        "top": "{{party}} oli useimmin voittavalla puolella; eniten asemiaan ovat menettäneet {{parties}}",
+        "topOnly": "{{party}} oli useimmin voittavalla puolella"
+      },
+      "summary": {
+        "top": "{{parties}} olivat voittavalla puolella {{share}} äänestyksistä vuonna {{year}}, ja {{next}} {{nextShare}}.",
+        "topOnly": "{{parties}} olivat voittavalla puolella {{share}} äänestyksistä vuonna {{year}}.",
+        "leftGovernment": "{{parties}} olivat hallituksessa vuonna {{compareYear}} ja voittivat silloin {{then}} äänestyksistä; nyt ne ovat oppositiossa ja voittavat {{now}}.",
+        "leftGovernmentPercent": "{{parties}} olivat hallituksessa vuonna {{compareYear}} ja voittivat silloin {{then}} äänestyksistä; nyt ne ovat oppositiossa ja voittavat {{now}}.",
+        "fall": "{{party}} on menettänyt eniten asemiaan vuodesta {{compareYear}}: {{then}} äänestyksistä on pudonnut {{now}}:iin.",
+        "pick": "Valitse puolue nähdäksesi, ketkä sen jäsenistä ovat äänestäneet puoluelinjaa vastaan."
+      },
+      "share": {
+        "quarter": "yhden neljästä",
+        "third": "yhden kolmesta",
+        "half": "noin puolet",
+        "twoThirds": "kaksi kolmesta",
+        "threeQuarters": "kolme neljästä",
+        "nineTenths": "yhdeksän kymmenestä",
+        "orFewer": "{{share}} tai vähemmän"
+      },
+      "figure": {
+        "topShare": "Äänestykset vuonna {{year}}, joissa {{party}} oli voittavalla puolella",
+        "votesHeld": "Täysistunnon äänestykset vuonna {{year}}",
+        "largestFall": "Puolueen {{party}} voitto-osuuden lasku vuodesta {{compareYear}}, prosenttiyksikköinä",
+        "largestFallNone": "Suurin puolueen voitto-osuuden lasku vuodesta {{compareYear}}, prosenttiyksikköinä",
+        "presence": "Osuus täysistunnon äänestyksistä, joissa jäsenet olivat paikalla vuonna {{year}}"
+      },
+      "na": {
+        "noCompare": "Tiedoissa ei ole voitto-osuuksia neljän vuoden takaa.",
+        "noFall": "Mikään puolue ei voittanut pienempää osuutta äänestyksistä kuin neljä vuotta aiemmin.",
+        "noPresence": "Läsnäolotiedoissa ei ole äänestyksiä tältä vuodelta."
+      },
+      "explainer": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella. Paksu palkki {{year}}, ohut palkki {{compareYear}}, sama vuosi edellisellä vaalikaudella.",
+      "source": "Lähde: puolueiden tulosvienti, voitetut äänestykset (ballots_won) pidetyistä äänestyksistä (total_ballots); läsnäolo puolueiden vuosittaisten äänten viennistä (vote_count, absent).",
+      "table": {
+        "caption": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella vuosina {{year}} ja {{compareYear}}",
+        "change": "Muutos (prosenttiyksikköä)",
+        "won": "Voitetut äänestykset vuonna {{year}}"
+      },
+      "drill": {
+        "title": "jäsenet, jotka ovat äänestäneet puoluelinjaa vastaan",
+        "what": "jäsenet",
+        "link": "Avaa nämä jäsenet Jäsenet-näkymässä",
+        "more": "{{count}} nykyistä ja entistä jäsentä on äänestänyt puoluelinjaa vastaan ainakin kerran.",
+        "moreOne": "1 nykyinen tai entinen jäsen on äänestänyt puoluelinjaa vastaan ainakin kerran.",
+        "note": "Kaikkien aikojen yhteismäärät poikkeavan äänestyskäyttäytymisen viennistä, jossa ei ole päivämäärää.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} ääntä puoluetta vastaan",
+        "votesOne": "1 ääni puoluetta vastaan",
+        "noProfile": "{{detail}} · entinen jäsen, ei profiilia",
+        "none": "Kukaan tämän puolueen jäsen ei ole äänestänyt puoluelinjaa vastaan tiedoissa."
+      },
+      "youGet": {
+        "summary": "Mitkä puolueet voittavat eniten äänestyksiä tänä vuonna ja mitkä ovat menettäneet asemiaan edellisestä vaalikaudesta.",
+        "figures": "Suurin voitto-osuus, äänestysten määrä, suurin lasku ja täysistunnon läsnäolo päivämäärän ja lähteen kanssa.",
+        "comparison": "Kunkin puolueen osuus voitetuista äänestyksistä tänä vuonna verrattuna samaan vuoteen edellisellä vaalikaudella.",
+        "drill": "Jäsenet, jotka ovat äänestäneet puoluettaan vastaan, puolue kerrallaan."
+      }
+    },
+    "partiesHistory": {
+      "title": "Miten kullakin puolueella on mennyt vuodesta 2002?",
+      "lead": "Voitto-osuus puolueittain, vuosi vuodelta.",
+      "explainer": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella, {{first}}–{{last}}. Vuosi ilman puolueen tietoja on aukko. Lähde: puolueiden tulosvienti (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Kuinka usein kukin puolue on paikalla?",
+      "lead": "Läsnäolo puolueittain, vuosi vuodelta.",
+      "explainer": "Osuus äänestyksistä, joissa kunkin puolueen jäsenet olivat paikalla, {{first}}–{{last}}. Lähde: puolueiden vuosittaisten äänten vienti (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Kuka vahvistaa asemiaan?",
+      "lead": "Muutos kunkin puolueen voitto-osuudessa viimeisten kolmen vuoden aikana.",
+      "series": "Muutos {{from}}–{{to}}, prosenttiyksikköinä",
+      "explainer": "Muutos kunkin puolueen voitetuissa äänestyksissä vuodesta {{from}} vuoteen {{to}}, prosenttiyksikköinä. Puolueet, joilla ei ole osuutta molempina vuosina, jätetään pois. Lähde: puolueiden tulosvienti (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Kunkin puolueen osuus voitetuista äänestyksistä vuosina {{from}} ja {{to}} sekä muutos",
+        "change": "Muutos (prosenttiyksikköä)"
+      }
     },
     "committees": {
       "title": "Valiokunnat",

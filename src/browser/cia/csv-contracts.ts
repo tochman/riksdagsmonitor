@@ -37,11 +37,27 @@ export interface CsvContract {
 
 export const CSV_CONTRACTS: readonly CsvContract[] = [
   // --------------------------------------------------------------
-  // /dashboards/parties.html
+  // /dashboards/parties.html (US-0106 U8): the two CIA exports the
+  // Parties summary builder reads. The page itself reads only the
+  // prepared files under /cia-data/summaries/.
+  // --------------------------------------------------------------
+  {
+    path: '/cia-data/party/view_riksdagen_party_longitudinal_performance_sample.csv',
+    dashboard: 'parties',
+    requiredColumns: ['calendar_year', 'party', 'total_ballots', 'ballots_won', 'participation_rate', 'total_votes', 'active_members'],
+  },
+  {
+    path: '/cia-data/voting/view_riksdagen_voting_anomaly_detection_sample.csv',
+    dashboard: 'parties',
+    requiredColumns: ['person_id', 'first_name', 'last_name', 'party', 'total_rebellions'],
+  },
+  // --------------------------------------------------------------
+  // Party exports the old Parties module read (removed in US-0106 U8),
+  // listed under the dashboards that still read them.
   // --------------------------------------------------------------
   {
     path: '/cia-data/party/distribution_party_performance.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party',
       'party_name',
@@ -56,7 +72,7 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_party_effectiveness_trends.csv',
-    dashboard: 'parties',
+    dashboard: 'election-cycle',
     requiredColumns: [
       'party',
       'year',
@@ -70,7 +86,7 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_party_momentum.csv',
-    dashboard: 'parties',
+    dashboard: 'coalitions',
     requiredColumns: [
       'party',
       'year',
@@ -84,7 +100,7 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_coalition_alignment.csv',
-    dashboard: 'parties',
+    dashboard: 'coalitions',
     requiredColumns: [
       'party1',
       'party2',
@@ -98,7 +114,7 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_annual_party_members.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: ['year', 'party', 'active_members'],
   },
   // --------------------------------------------------------------

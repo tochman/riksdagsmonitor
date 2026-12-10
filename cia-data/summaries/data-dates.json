@@ -75,6 +75,16 @@
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
     },
+    "parties-performance.csv": {
+      "asOf": "2025-12-31",
+      "source": "party/view_riksdagen_party_longitudinal_performance_sample.csv",
+      "rule": "newest-full-year"
+    },
+    "parties-rebels.csv": {
+      "asOf": "2026-08-30",
+      "source": "voting/view_riksdagen_voting_anomaly_detection_sample.csv",
+      "rule": "export-refreshed"
+    },
     "pre-election-autumns.csv": {
       "asOf": "2025-12-31",
       "source": "pre-election/view_riksdagen_q4_election_year_comparison_sample.csv",

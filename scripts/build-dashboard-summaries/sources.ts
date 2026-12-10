@@ -9,8 +9,9 @@
  * @license Apache-2.0
  */
 
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { basename, dirname, join } from 'node:path';
 
 import { parseCSV } from '../../src/browser/cia/csv-utils.js';
 import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
@@ -79,15 +80,41 @@ export function checkedParser<T>(file: string, columns: readonly string[], parse
 }
 
 /**
+ * The day the file at `path` was last refreshed (US-0106 U8, rule
+ * `export-refreshed`): the date of its last commit in the repository, or,
+ * outside a repository, the day the file was last written; `null` when the
+ * file does not exist.
+ */
+export function lastRefreshed(path: string): string | null {
+  if (!existsSync(path)) return null;
+  try {
+    const day = execFileSync('git', ['log', '-1', '--format=%cs', '--', basename(path)], {
+      cwd: dirname(path), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+  } catch {
+    // Not a repository, or git is not installed: fall back to the file's own date below.
+  }
+  return statSync(path).mtime.toISOString().slice(0, 10);
+}
+
+/**
  * A module context over `ciaDir` whose reader parses each export once per
  * parser. The cache is keyed on the file and the parser (US-0106 U10): two
  * modules that read the same export into different records (committee
  * workload and Committees both read the decisions) each get their own.
+ * `refreshed` tells when an export was last refreshed; by default
+ * {@link lastRefreshed} (US-0106 U8).
  */
-export function createModuleContext(ciaDir: string, now: Date): ModuleContext {
+export function createModuleContext(
+  ciaDir: string,
+  now: Date,
+  refreshed: (file: string) => string | null = (file) => lastRefreshed(join(ciaDir, file)),
+): ModuleContext {
   const cache = new Map<string, Map<SourceParser<unknown>, unknown[]>>();
   return {
     now,
+    refreshed,
     read<T>(file: string, parse: SourceParser<T>): T[] {
       const byParser = cache.get(file) ?? new Map<SourceParser<unknown>, unknown[]>();
       cache.set(file, byParser);

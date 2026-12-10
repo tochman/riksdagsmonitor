@@ -413,6 +413,22 @@ describeBuilt('Dashboard framework — every dashboard page', () => {
       cy.checkPageA11y();
     });
   });
+
+  it('parties: eight bars with the same year last term beside each, a three-year picker and the 3 "More charts" sections (US-0106 U8, AC7.1.1, AC7.1.3)', () => {
+    cy.visit('/dashboards/parties.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard="parties"] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 8);
+    cy.get('[data-rm-dashboard="parties"] .rm-value-bar-compare-value').should('have.length', 8)
+      .first().invoke('text').should('match', /^\d{4} \(last term\): \d{1,3}\s?%$/);
+    cy.get('[data-rm-dashboard="parties"] select[data-testid="dashboard-period-select"] option').should('have.length', 3);
+    cy.get('[data-rm-dashboard="parties"] [data-rm-part="key-figures"] .rm-dashboard-figure').should('have.length', 4);
+    cy.get('[data-rm-dashboard="parties"] a[data-testid="dashboard-download"]').should('have.attr', 'href', '/cia-data/summaries/parties-performance.csv');
+    ['parties-history', 'parties-presence', 'parties-gaining'].forEach((id) => {
+      cy.get(`[data-rm-dashboard-view="${id}"]`, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+      cy.get(`[data-rm-dashboard-view="${id}"]`, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+      cy.get(`[data-rm-dashboard-view="${id}"] [data-rm-part="table"] tbody tr`).should('have.length.at.least', 1);
+    });
+  });
 });
 
 describeParts('Dashboard framework — the shared parts (US-0106 U1)', () => {

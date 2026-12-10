@@ -595,7 +595,7 @@
       "doughnut_chart_displaying_momentum_indicator": "مخطط دائري حلقي يعرض درجات مؤشر الزخم لكل حزب مع المعايير المئينية.",
       "more_dashboards": "🏛️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ أداء الأحزاب وفعاليتها | Riksdagsmonitor"
+      "page_title": "الأحزاب: كيف صوّت كل حزب وكم عملية تصويت ربح، في هذه الدورة والدورة السابقة | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -926,9 +926,90 @@
       "explainer": "المقاعد التي يشغلها الآن أعضاء كل حزب في الريكسداغ. المقاعد المحسوبة: {{total}}."
     },
     "parties": {
-      "title": "الأصوات المسجلة لكل حزب",
-      "finding": "{{period}}: كان لأعضاء {{party}} أكبر عدد من الأصوات المسجلة ({{count}})",
-      "explainer": "الأصوات المسجلة لكل حزب خلال السنة: نعم ولا وامتناع وغياب. الأحزاب الأكبر تسجل أصواتًا أكثر. الأصوات المسجلة: {{total}}."
+      "title": "الأحزاب",
+      "lede": "كيف صوّت كل حزب وكم عملية تصويت ربح، في هذه الدورة والدورة السابقة.",
+      "comparison": "{{year}} (الدورة السابقة)",
+      "finding": {
+        "government": "جانب الحكومة يربح كل عملية تصويت تقريبًا؛ الأكثر خسارة للأرض: {{parties}}",
+        "governmentOnly": "جانب الحكومة يربح كل عملية تصويت تقريبًا",
+        "top": "الأكثر وجودًا في الجانب الفائز: {{party}}؛ الأكثر خسارة للأرض: {{parties}}",
+        "topOnly": "الأكثر وجودًا في الجانب الفائز: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}}: في الجانب الفائز في {{share}} من عمليات التصويت في {{year}}، و{{next}}: في {{nextShare}}.",
+        "topOnly": "{{parties}}: في الجانب الفائز في {{share}} من عمليات التصويت في {{year}}.",
+        "leftGovernment": "{{parties}} كانت في الحكومة في {{compareYear}} وربحت آنذاك {{then}} عمليات التصويت، وهي الآن في المعارضة وتربح {{now}}.",
+        "leftGovernmentPercent": "{{parties}} كانت في الحكومة في {{compareYear}} وربحت آنذاك {{then}} من عمليات التصويت، وهي الآن في المعارضة وتربح {{now}}.",
+        "fall": "الأكثر خسارة للأرض منذ {{compareYear}}: {{party}}، من {{then}} من عمليات التصويت إلى {{now}}.",
+        "pick": "اختر حزبًا لترى أيّ أعضائه خرجوا عن خط الحزب."
+      },
+      "share": {
+        "quarter": "واحدة من كل أربع",
+        "third": "واحدة من كل ثلاث",
+        "half": "نحو النصف",
+        "twoThirds": "اثنتين من كل ثلاث",
+        "threeQuarters": "ثلاثًا من كل أربع",
+        "nineTenths": "تسعًا من كل عشر",
+        "orFewer": "{{share}} أو أقل"
+      },
+      "figure": {
+        "topShare": "عمليات التصويت في {{year}} التي انتهى فيها {{party}} في الجانب الفائز",
+        "votesHeld": "عمليات التصويت في المجلس في {{year}}",
+        "largestFall": "تراجع حصة الفوز منذ {{compareYear}}: {{party}}، بالنقاط المئوية",
+        "largestFallNone": "أكبر تراجع في حصة فوز حزب منذ {{compareYear}}، بالنقاط المئوية",
+        "presence": "نسبة عمليات التصويت في المجلس التي حضرها النواب في {{year}}"
+      },
+      "na": {
+        "noCompare": "لا تحتوي البيانات على حصص فوز قبل أربع سنوات.",
+        "noFall": "لم يربح أي حزب حصة أصغر من عمليات التصويت مما قبل أربع سنوات.",
+        "noPresence": "لا تحتوي بيانات الحضور على عمليات تصويت لهذه السنة."
+      },
+      "explainer": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز. العمود السميك {{year}}، والعمود الرفيع {{compareYear}}، السنة نفسها من الدورة السابقة.",
+      "source": "المصدر: ملف نتائج الأحزاب، عمليات التصويت المربوحة (ballots_won) من عمليات التصويت المعقودة (total_ballots)؛ الحضور من ملف أصوات الأحزاب السنوي (vote_count, absent).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز في {{year}} و{{compareYear}}",
+        "change": "التغيّر (نقاط)",
+        "won": "عمليات التصويت المربوحة في {{year}}"
+      },
+      "drill": {
+        "title": "النواب الذين صوّتوا ضد خط الحزب",
+        "what": "النواب",
+        "link": "افتح هؤلاء النواب في لوحة النواب",
+        "more": "صوّت {{count}} نائبًا، حاليًا وسابقًا، ضد خط الحزب مرة واحدة على الأقل.",
+        "moreOne": "صوّت نائب واحد، حالي أو سابق، ضد خط الحزب مرة واحدة على الأقل.",
+        "note": "مجاميع لكل السنوات من ملف التصويت المخالف، الذي لا يذكر تاريخًا.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} صوتًا ضد الحزب",
+        "votesOne": "صوت واحد ضد الحزب",
+        "noProfile": "{{detail}} · نائب سابق، بلا ملف شخصي",
+        "none": "لم يصوّت أي عضو في هذا الحزب ضد خط الحزب في البيانات."
+      },
+      "youGet": {
+        "summary": "أيّ الأحزاب تربح أكثر عمليات التصويت هذا العام، وأيّها خسر أرضًا منذ الدورة السابقة.",
+        "figures": "أعلى حصة فوز، وعمليات التصويت المعقودة، وأكبر تراجع، وحضور المجلس، مع التاريخ والمصدر.",
+        "comparison": "حصة كل حزب من عمليات التصويت المربوحة، هذا العام مقابل السنة نفسها من الدورة السابقة.",
+        "drill": "النواب الذين صوّتوا ضد حزبهم، حزبًا حزبًا."
+      }
+    },
+    "partiesHistory": {
+      "title": "كيف كان أداء كل حزب منذ 2002؟",
+      "lead": "حصة الفوز لكل حزب، سنة بعد سنة.",
+      "explainer": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز، من {{first}} إلى {{last}}. السنة التي لا بيانات فيها لحزب تظهر فجوة. المصدر: ملف نتائج الأحزاب (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "كم مرة يحضر كل حزب؟",
+      "lead": "الحضور لكل حزب، سنة بعد سنة.",
+      "explainer": "نسبة عمليات التصويت التي حضرها نواب كل حزب، من {{first}} إلى {{last}}. المصدر: ملف أصوات الأحزاب السنوي (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "من يكسب أرضًا؟",
+      "lead": "التغيّر في حصة فوز كل حزب خلال السنوات الثلاث الأخيرة.",
+      "series": "التغيّر من {{from}} إلى {{to}}، بالنقاط المئوية",
+      "explainer": "التغيّر في حصة كل حزب من عمليات التصويت المربوحة من {{from}} إلى {{to}}، بالنقاط المئوية. تُستبعد الأحزاب التي ليست لها حصة في السنتين. المصدر: ملف نتائج الأحزاب (ballots_won, total_ballots).",
+      "table": {
+        "caption": "حصة كل حزب من عمليات التصويت المربوحة في {{from}} و{{to}}، والتغيّر",
+        "change": "التغيّر (نقاط)"
+      }
     },
     "committees": {
       "title": "اللجان",
