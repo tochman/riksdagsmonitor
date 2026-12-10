@@ -66,7 +66,7 @@ As an engaged citizen (P4), I want a profile page that shows anyone the basics a
 
 - Tested on a fixture profile (sample person data), before any real profile page exists.
 - **AC1.5.1** Given a profile, when a free visitor opens it, then they see breadcrumb, name, role line, party, constituency or ministry, years in office and committees and roles (or offices held), then the panel "Stats and voting record are for subscribers" listing what subscribers see, with Subscribe and Sign in.
-- **AC1.5.2** Given a free visitor, when the profile renders, then no subscriber figure, summary, subject bar or activity item is in the page.
+- **AC1.5.2** Given a free visitor, when the profile renders, then the one free figure drawn on the profile boards is the only figure in the page; no other subscriber figure, summary, subject bar or activity item is in it (updated 2026-12-10, refined mockups [Q3] B).
 - **AC1.5.3** Given a subscriber, when they open the same profile, then they see the summary, key figures with data date and citation, subject bars and latest activity, and no subscriber panel.
 - **AC1.5.4** Given a visitor whose subscription status is still being checked or cannot be read, when the profile renders, then only the basics show until access is confirmed.
 - Priority: Must. Requirements: FR1.8, FR6.3, NFR7. Depends on: none.
@@ -186,6 +186,7 @@ As an analyst (P2), I want the Ministers dashboard to compare government bills a
 - **AC10.1.3** Given a free visitor, when they open Ministers, then they see the locked view only.
 - **AC10.1.4** Given each kept "More charts" chart, when the dashboard is approved, then it is drawn by the shared framework; dropped charts are removed.
 - **AC10.1.5** Given a minister named on the page, when it renders, then the name links to their profile (US10.2).
+- Settled in the review (2026-12-10, [Q3]): no comparison against last term, because the ministry export starts in 2023; "government bills" are the export's propositions (its `government_bills` column is 0); all 11 ministries are shown, 216 bills in 2025; the year picker offers 2025 and 2024, the full years in the export; the drill-down lists the ministers who held office in the ministry that year, each with "bills as a minister" (every post they have held, not only the current one) and a link to their profile; "More charts" are bills per ministry year by year since 2015, under the names the ministries had then, and the current ministers with the most bills, a tie at tenth included and the Prime Minister kept; minister figures are dated 30 August 2026, bills the end of 2025; the risk heat map, influence ranking, productivity and decision impact charts are removed.
 - Priority: Must. Requirements: FR4.1, FR4.2, FR4.3, FR2.5, FR2.3, FR5.1, FR6.5. Depends on: US1.1–US1.4, US2.1, US10.2 (built in the same review).
 
 ### US10.2 Minister profile (Group 10)
@@ -197,6 +198,7 @@ As a journalist (P1), I want a profile page for every current minister, so that 
 - **AC10.2.3** Given a minister field no export holds (questions answered on time, interpellations answered), when the profile is reviewed, then the nearest supported figure is proposed before it is built, and a missing value shows "n/a" with a reason.
 - **AC10.2.4** Given a record the step cannot render, when the build runs, then it fails naming the person id.
 - **AC10.2.5** Given person ids, when they are used in page names and links, then leading zeros and length are kept.
+- Settled in the review (2026-12-10, [Q3]): the free figure is the minister's bills as a minister; subscribers see a summary, four key figures (bills as a minister, documents in the last year, days in the current post, bills from the ministry in 2025) and bars comparing the ministry with the five busiest in 2025; the "Bills" tab is left out because no export lists bill titles per minister, and the locked item reads "Every post they have held"; one prepared file serves all 14 languages.
 - Priority: Must. Requirements: FR6.2, FR6.3, FR6.5, FR6.6, FR6.7, FR2.3, NFR6. Depends on: US1.5.
 
 ### US11.1 Politician (Group 11)

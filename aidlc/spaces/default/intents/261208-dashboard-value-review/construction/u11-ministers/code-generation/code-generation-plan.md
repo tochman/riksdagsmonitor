@@ -217,11 +217,11 @@ Only the Ministers page, its views, its builder module, its old module, the mini
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts` plus the existing profile-view and profiles-module tests, and record the baseline. Stories: US10.1, US10.2.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts` plus the existing profile-view and profiles-module tests, and record the baseline. Stories: US10.1, US10.2.
 
 ### Data access: the ministers builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/ministers-module.test.ts` (11 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/ministers-module.test.ts` (11 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 3 files.
   - `ministers-bills.csv` holds the full years only (a year whose newest document is before December, or whose oldest is after January, is left out), with bills from `propositions` and each ministry's share.
   - `ministers-people.csv` holds every minister who held a post in a full year, with the current post's dates, days, documents last year and bills as a minister, and the profile flag.
@@ -233,8 +233,8 @@ Only the Ministers page, its views, its builder module, its old module, the mini
   - `data-dates.json` gets each file's date by its rule, including the new `days-served` rule.
 
   Update `tests/dashboard-summaries/data-builder.test.ts`, `build-script.test.ts` (three more prepared files) and the profiles-module test (the minister free figure). Stories: US10.1 (AC10.1.1), US10.2 (AC10.2.3–AC10.2.5).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/ministers.ts` with its summary builders and sources in `src/browser/dashboard-views/summaries/ministers.ts`, add the `days-served` date rule, and fill the minister free figure in `modules/profiles.ts`. Stories: US10.1, US10.2.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the three files' row counts and sizes. Compare with the board and the research figures:
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/ministers.ts` with its summary builders and sources in `src/browser/dashboard-views/summaries/ministers.ts`, add the `days-served` date rule, and fill the minister free figure in `modules/profiles.ts`. Stories: US10.1, US10.2.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the three files' row counts and sizes. Compare with the board and the research figures:
   - the 11 bars for 2025 and 2024 and the four key figures;
   - the drill-down for Health and Social Affairs;
   - the top ministers;
@@ -245,7 +245,7 @@ Only the Ministers page, its views, its builder module, its old module, the mini
 
 ### Business logic: the views and the profile figures
 
-- [ ] **Step 5: Red.** Move the Ministers cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/ministers.test.ts` (13 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Move the Ministers cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/ministers.test.ts` (13 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The year picker offers the full years, newest first, and no comparison bar.
   - The bars: every ministry, most bills first, equal counts in name order, short names.
   - The summary sentences, the finding and the four key figures are built from the numbers.
@@ -257,13 +257,13 @@ Only the Ministers page, its views, its builder module, its old module, the mini
   - A failed load gives the failed state, never invented values; empty data gives the empty result.
 
   Stories: US10.1 (AC10.1.1, AC10.1.2, AC10.1.5).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/ministers-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/ministers-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
   - Since 2015: one line per ministry, oldest year first, with the names of the time, and its table.
   - Top ministers: the ten with the most bills, with a tie at tenth place included, and its table.
   - Each has the board's title and line, and empty data gives the empty result.
 
   Story: US10.1 (AC10.1.4).
-- [ ] **Step 7: Red.** Extend the profile-view tests (6 tests) for minister profiles, and record the failing output. The tests check:
+- [x] **Step 7: Red.** Extend the profile-view tests (6 tests) for minister profiles, and record the failing output. The tests check:
   - The summary, the four key figures and the comparison bars are built from the minister's row and the 2025 bills, through locale keys.
   - The minister's own ministry is marked, and added when it is not among the five busiest.
   - A missing value shows "n/a" with its reason (AC10.2.3).
@@ -271,17 +271,17 @@ Only the Ministers page, its views, its builder module, its old module, the mini
   - Member profiles are unchanged.
 
   Story: US10.2 (AC10.2.2, AC10.2.3).
-- [ ] **Step 8: Green.**
+- [x] **Step 8: Green.**
   - Rewrite `src/browser/dashboard-views/existing/ministers.ts`, and add the two "More charts" views beside it.
   - Change `src/browser/profiles/profile-view.ts` for minister profiles.
   - Add every new text key (description, summary, figures, finding, note, drill-down, the two charts, `youGet.*`, short and long ministry names including the older names, and the profile summary, figures and bars) in all 14 locale files. Replace the free figure's label "since taking office" with "as a minister". Remove the keys only the old view and module used. Update `i18n/text-rules.json`.
 
   Stories: US10.1, US10.2.
-- [ ] **Step 9: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Stories: US10.1, US10.2.
+- [x] **Step 9: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Stories: US10.1, US10.2.
 
 ### Frontend behaviour: the page and the profile
 
-- [ ] **Step 10: Red.** Write `tests/public-pages/ministers-page.test.ts` (6 tests) and `tests/dashboard-views/ministers-page-entry.test.ts` (3 tests). Update the Ministers cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-framework/chart-globals.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Update the minister profile's locked-list check. Record the failing output. The page tests check:
+- [x] **Step 10: Red.** Write `tests/public-pages/ministers-page.test.ts` (6 tests) and `tests/dashboard-views/ministers-page-entry.test.ts` (3 tests). Update the Ministers cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-framework/chart-globals.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Update the minister profile's locked-list check. Record the failing output. The page tests check:
   - The page has the board's name and description inside the gate.
   - It has the framework section and 2 "More charts" sections with question titles, inside the gate's area.
   - The locked view lists what subscribers get on Ministers, and none of the subscriber parts (AC10.1.3).
@@ -290,7 +290,7 @@ Only the Ministers page, its views, its builder module, its old module, the mini
   - None of the old charts' elements remain.
 
   The page entry test checks that it mounts the main view and the two section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Stories: US10.1 (AC10.1.1, AC10.1.3, AC10.1.4), US10.2 (AC10.2.2).
-- [ ] **Step 11: Red.** Rewrite `cypress/e2e/dashboards-per-chart/ministers.cy.js` for the new page, as `coalitions.cy.js` was. Update the Ministers entries in `_helpers.js` and `all-dashboards.cy.js`. Add a minister profile check: a subscriber sees the four figures and the bars, and a free visitor the free figure only. The tests check:
+- [x] **Step 11: Red.** Rewrite `cypress/e2e/dashboards-per-chart/ministers.cy.js` for the new page, as `coalitions.cy.js` was. Update the Ministers entries in `_helpers.js` and `all-dashboards.cy.js`. Add a minister profile check: a subscriber sees the four figures and the bars, and a free visitor the free figure only. The tests check:
   - A free visitor sees the locked view only.
   - A subscriber sees the summary, the four figures, the 11 bars and the year picker; picking 2024 changes the bars.
   - Opening a bar shows its ministers, each linking to a profile page that exists.
@@ -298,20 +298,20 @@ Only the Ministers page, its views, its builder module, its old module, the mini
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 12 against the existing build. Stories: US10.1, US10.2.
-- [ ] **Step 12: Green.**
+- [x] **Step 12: Green.**
   - Update `dashboards/ministers.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the description; the framework section; the two "More charts" sections inside `#ministry-dashboard`; the locked-view list; and the related list.
   - Update the minister profile's locked list (no "Bills" item).
   - Add `src/browser/dashboard-views/pages/ministers.ts` and point the Ministers page line in `main.ts` at it.
   - Delete `src/browser/dashboards/ministry-dashboard.ts` and the fixture `tests/fixtures/dashboard-views/ministry-effectiveness.csv`, and update the CSV contracts.
 
   Stories: US10.1 (AC10.1.1, AC10.1.4), US10.2.
-- [ ] **Step 13: Refactor.** Run HTMLHint on `dashboards/ministers.html` and `npm run check:interface-text`, then tidy. Stories: US10.1, US10.2.
+- [x] **Step 13: Refactor.** Run HTMLHint on `dashboards/ministers.html` and `npm run check:interface-text`, then tidy. Stories: US10.1, US10.2.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Stories: US10.1, US10.2.
-- [ ] **Step 15: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/ministers.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` and the profile spec against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Stories: US10.1, US10.2.
-- [ ] **Step 16: Maintainer review and story records (FR4.3).**
+- [x] **Step 14: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Stories: US10.1, US10.2.
+- [x] **Step 15: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/ministers.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` and the profile spec against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Stories: US10.1, US10.2.
+- [x] **Step 16: Maintainer review and story records (FR4.3).**
   - Show the dashboard and one minister profile to the maintainer on the local subscriber preview (port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval.
   - Then mark Ministers approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 stays 🚧 In progress until all 14 dashboards are approved.
   - Add the criteria settled in the review to US10.1 and US10.2 ([Q3]).
