@@ -19721,3 +19721,230 @@
 **Context**: construction > u11-ministers > code-generation > code-summary.md
 
 ---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:20:38Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: sed -n 215,230p inception/user-stories/stories.md; ls inception/refined-mockups; grep -il "politician\|member profile" inception/refined-mockups/* | head
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:20:51Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: cd <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/refined-mockups; sed -n 21,66p mockups.md | grep -
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-10T20:21:29Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: Explore
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:21:37Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: cd <project-dir>/cia-data; ls -la politician summaries/people 2>&1 | head -80; for f in summaries/*.csv; do echo "== $f $(wc -l <$f)"; h
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:21:57Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: cd <project-dir>/cia-data && cmp politician/view_politician_risk_summary_sample.csv risk/view_politician_risk_summary_sample.csv && echo
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:22:01Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: python3 -I -c "import csv; r=list(csv.DictReader(open('<project-dir>/cia-data/politician/view_politician_risk_summary_sample.csv',encodi
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:23:22Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: grep -rl --include=*.csv -m1 "ballot_id" <project-dir>/cia-data; grep -rl --include=*.csv -m1 "^.*embedded_id_intressent_id\|intressent_
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:24:18Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: grep -n "periodLabel\|measure" <project-dir>/src/browser/dashboard-views/existing/pre-election.ts | head; sed -n 1,60p /home/thomas/Proj
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-10T20:24:43Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: grep -n "outDir\|out-dir\|summaries" <project-dir>/scripts/build-dashboard-summaries/cli.ts; sed -n 1,40p /home/thomas/Projects/riksdags
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u12-politician
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T20:26:31Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T20:26:31Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: Explore
+**Agent ID**: a32892181f79e06a6
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-10T20:28:45Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T20:28:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T20:29:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-10T20:29:29Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/unit-test-instructions.md
+**Context**: construction > u12-politician > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-12-10T20:29:43Z
+**Event**: QUESTION_ASKED
+**Question Id**: e9fa6e45
+**Question Type**: plan-approval
+**Question Chat**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question Shows**: sha256:4242065e82d63c2ff74eb0725c62d38797b18feb8b6a70eb82d3a11f44359a82
+**Stage**: code-generation
+**Unit**: u12-politician
+**Ask Id**: 6250e95e932cbac48573e57604326fe3
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 4c36df48ac7adda3146cf8633f9455080f0c532f79b51d120e11f9fce3bc6d69
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-10T20:54:19Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve Plan"]
+**Message Id**: 05fe854a
+**Open Questions**: debee5f4, e9fa6e45
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-questions.md","entries":{"Plan Approval":"26a1178de9c124a8"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-10T20:54:26Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u12-politician
+**Intent**: 01a25554-e56a-70fa-9fe8-360169aff021
+**Directive Epoch**: sha256:0770eb1731c0452d0d948c2b884dd45997ea5b522b578803444569dce3250ebc
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Approval Fingerprint**: sha256:v3:2e9e35c1b47948af3cea8e49a610d3df722cee39bff9f428af02aef0688c73b7
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-questions.md
+**Questions SHA-256**: 42986ca4fa74333d2a655cd9918b57d81c7fd520bd4203aa59fe24e60fd92a7b
+**Prompt SHA-256**: e93b971e037eb314bc612cc21ec426205aef6af226ca8639d5f37cb8bb4dcc3b
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Asked By**: engine
+**Person Reply**: Approve Plan
+**Message Id**: 05fe854a
+**Unit**: u12-politician
+**Git Name**: github-actions[bot]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-10T20:54:26Z
+**Event**: QUESTION_REPLIED
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question**: Approve the code plan for u12-politician (Politician dashboard and member profile figures)?
+**Reply**: Approve Plan
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+
+---
