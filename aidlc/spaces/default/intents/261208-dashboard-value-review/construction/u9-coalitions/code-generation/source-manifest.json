@@ -1,0 +1,175 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-coalitions",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cypress/e2e/all-dashboards.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/_helpers.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/coalitions.cy.js"
+    },
+    {
+      "path": "cypress/fixtures/csv-contracts.json"
+    },
+    {
+      "path": "dashboards/coalitions.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "knip.json"
+    },
+    {
+      "path": "scripts/strip-in-method-comments.ts"
+    },
+    {
+      "path": "src/browser/cia/csv-contracts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/coalitions.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "src/browser/main.ts"
+    },
+    {
+      "path": "src/browser/shared/analytics/alignment.ts"
+    },
+    {
+      "path": "styles/foundation/dashboard.css"
+    },
+    {
+      "path": "tests/dashboard-cia-data-absolute-paths.test.ts"
+    },
+    {
+      "path": "tests/dashboard-csv-integrity.test.js"
+    },
+    {
+      "path": "tests/dashboard-framework/helpers.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/existing.test.ts"
+    },
+    {
+      "path": "tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "tests/public-pages/dashboard-styles.test.ts"
+    },
+    {
+      "path": "tsconfig.npm-scripts.json"
+    },
+    {
+      "path": "tsconfig.scripts.json"
+    },
+    {
+      "path": "tsconfig.typedoc.json"
+    },
+    {
+      "path": "typedoc.json"
+    },
+    {
+      "path": "vitest.config.js"
+    },
+    {
+      "path": "cia-data/summaries/coalitions-blocs.csv"
+    },
+    {
+      "path": "cia-data/summaries/coalitions-pairs.csv"
+    },
+    {
+      "path": "cia-data/summaries/coalitions-splits.csv"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/coalitions.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/coalitions-blocs.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/coalitions-pairs.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/coalitions.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/coalitions.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/coalitions-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/coalitions-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/coalitions-page-entry.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/coalitions.test.ts"
+    },
+    {
+      "path": "tests/public-pages/coalitions-page.test.ts"
+    }
+  ]
+}

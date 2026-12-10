@@ -164,6 +164,7 @@ As an analyst (P2), I want the Coalitions dashboard to show how often each pair 
 - **AC8.1.2** Given a free visitor, when they open Coalitions, then they see the locked view only.
 - **AC8.1.3** Given each kept "More charts" chart, when the dashboard is approved, then it is drawn by the shared framework; dropped charts are removed.
 - **AC8.1.4** Given the review is done, when the maintainer approves it, then it is marked done.
+- Settled in the review (2026-12-10, [Q3]): no comparison against last term, because the pairs export adds up all years and has no date; the bars are the top 10 of 28 party pairs, each with its own shared-vote count (7,522 for pairs with SD); the drill-down shows the 2013/14 votes where the pair split, and a pair that never split then shows why and its newest split in the records; "More charts" are every pair as bars (the framework has no grid) and "Which blocs hold together?" as the average agreement between each pair of parties on the same side, per session 2002/03–2013/14.
 - Priority: Must. Requirements: FR4.1, FR4.2, FR4.3, FR5.1. Depends on: US1.1–US1.4, US2.1.
 
 ### US9.1 Committees (Group 9)

@@ -197,11 +197,11 @@ Only the Coalitions page, its views, its builder module, its old module and scri
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboards/no-invented-values.test.ts` and record the baseline. Story: US8.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboards/no-invented-values.test.ts` and record the baseline. Story: US8.1.
 
 ### Data access: the coalitions builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/coalitions-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/coalitions-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its 3 files.
   - `coalitions-pairs.csv` holds the real pairs with their counts and share from the counts, and no "no party" pair.
   - The chosen session is the newest with at least 200 votes, and a later thin session is passed over.
@@ -213,12 +213,12 @@ Only the Coalitions page, its views, its builder module, its old module and scri
   - The vote-by-vote export is never copied whole.
 
   Update `tests/dashboard-summaries/data-builder.test.ts` and `build-script.test.ts` (three more prepared files). Story: US8.1 (AC8.1.1).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/coalitions.ts` with its summary builders and sources in `src/browser/dashboard-views/summaries/coalitions.ts`. Story: US8.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the three files' row counts and sizes, and compare the ten bars, the four key figures, the 2013/14 split counts per pair (MP–S 147, MP–V 78, S–V 113, KD–SD 172, the Alliance pairs 0) and the blocs with the board and the research figures. Any difference is written down for the maintainer (FR2.3). Story: US8.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/coalitions.ts` with its summary builders and sources in `src/browser/dashboard-views/summaries/coalitions.ts`. Story: US8.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the three files' row counts and sizes, and compare the ten bars, the four key figures, the 2013/14 split counts per pair (MP–S 147, MP–V 78, S–V 113, KD–SD 172, the Alliance pairs 0) and the blocs with the board and the research figures. Any difference is written down for the maintainer (FR2.3). Story: US8.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Move the Coalitions cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/coalitions.test.ts` (14 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Move the Coalitions cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/coalitions.test.ts` (14 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - There is no period picker and no comparison bar.
   - The bars: the top 10 of the real pairs, highest share first, equal shares in pair-code order, whole percent beside each bar, labels "KD and M".
   - The summary sentences and the finding are built from the numbers.
@@ -235,22 +235,22 @@ Only the Coalitions page, its views, its builder module, its old module and scri
   - Empty data gives the empty result.
 
   Story: US8.1 (AC8.1.1).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/coalitions-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/coalitions-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
   - Every pair: 28 bars, highest first, with its table.
   - Blocs: two lines (government, opposition) per session, oldest first, with the parties of each side in the table.
   - Each has the board's title and line, and empty data gives the empty result.
 
   Story: US8.1 (AC8.1.3).
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Rewrite `src/browser/dashboard-views/existing/coalitions.ts`, and add the two "More charts" views beside it.
   - Add every new text key under `dashboardViews.coalitions.*` (description, summary, figures, finding, note, drill-down, the two charts and `youGet.*`) and their chart blocks in all 14 locale files, and remove the keys only the old view and module used. Update `i18n/text-rules.json`.
 
   Story: US8.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US8.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US8.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/coalitions-page.test.ts` (6 tests) and `tests/dashboard-views/coalitions-page-entry.test.ts` (3 tests), and update the Coalitions cases in `tests/dashboard-pages.test.js`, `tests/dashboards/no-invented-values.test.ts`, `tests/public-pages/dashboard-styles.test.ts`, `tests/dashboard-csv-integrity.test.js` and `tests/dashboard-cia-data-absolute-paths.test.ts`. Record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/coalitions-page.test.ts` (6 tests) and `tests/dashboard-views/coalitions-page-entry.test.ts` (3 tests), and update the Coalitions cases in `tests/dashboard-pages.test.js`, `tests/dashboards/no-invented-values.test.ts`, `tests/public-pages/dashboard-styles.test.ts`, `tests/dashboard-csv-integrity.test.js` and `tests/dashboard-cia-data-absolute-paths.test.ts`. Record the failing output. The page tests check:
   - The page has the board's name and description inside the gate.
   - It has the framework section and 2 "More charts" sections with question titles, inside the gate's area.
   - The locked view lists what subscribers get on Coalitions, and none of the subscriber parts (AC8.1.2).
@@ -259,7 +259,7 @@ Only the Coalitions page, its views, its builder module, its old module and scri
   - None of the old charts' elements remain.
 
   The page entry test checks that it mounts the main view and the two section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US8.1 (AC8.1.1, AC8.1.2, AC8.1.3).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/coalitions.cy.js` for the new page, as `parties.cy.js` was, and update the Coalitions entries in `_helpers.js` and `all-dashboards.cy.js`. The tests check:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/coalitions.cy.js` for the new page, as `parties.cy.js` was, and update the Coalitions entries in `_helpers.js` and `all-dashboards.cy.js`. The tests check:
   - A free visitor sees the locked view only.
   - A subscriber sees the summary, the four figures, the ten bars and no period picker.
   - Opening a bar with splits shows its votes with links; opening an Alliance pair shows the empty state with its reason.
@@ -267,20 +267,20 @@ Only the Coalitions page, its views, its builder module, its old module and scri
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 11 against the existing build. Story: US8.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/coalitions.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the description; the framework section; the two "More charts" sections inside `#coalition-dashboard`; the locked-view list; and the related list.
   - Add `src/browser/dashboard-views/pages/coalitions.ts` and point the Coalitions page line in `main.ts` at it.
   - Delete `src/browser/dashboards/coalition-dashboard.ts`, `tests/coalition-dashboard.test.js` and the orphan `scripts/coalition-dashboard.ts` with its folder, and update the CSV contracts and the configuration files named under Boundaries.
 
   Story: US8.1 (AC8.1.1, AC8.1.3).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/coalitions.html` and `npm run check:interface-text`, then tidy. Story: US8.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/coalitions.html` and `npm run check:interface-text`, then tidy. Story: US8.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US8.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/coalitions.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US8.1.
-- [ ] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). The maintainer settles the drill-down and the kept charts here if they differ from the plan (FR4.2). Changes the maintainer asks for are made and re-tested before approval. Story: US8.1 (AC8.1.4).
-- [ ] **Step 16: Story records.**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Story: US8.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; it takes about 15 minutes). Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/coalitions.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Story: US8.1.
+- [x] **Step 15: Maintainer review (FR4.3).** Show the dashboard to the maintainer on the local subscriber preview (`builds/local-subscriber-preview.mjs`, port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). The maintainer settles the drill-down and the kept charts here if they differ from the plan (FR4.2). Changes the maintainer asks for are made and re-tested before approval. Story: US8.1 (AC8.1.4).
+- [x] **Step 16: Story records.**
   - Mark Coalitions approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 itself stays 🚧 In progress until all 14 dashboards are approved.
   - Add the criteria settled in the review to US8.1 ([Q3]).
   - Update the `@module` headers of the new and rewritten files.
