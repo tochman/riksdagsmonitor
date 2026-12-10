@@ -189,11 +189,20 @@ describe('dashboard data builder', () => {
 
   it('dates a yearly export by its newest complete year, and uses the year before when the newest is not complete', () => {
     buildDashboardSummaries({ ciaDir, outDir, now: new Date('2026-03-01T00:00:00Z') });
-    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]).toEqual({
-      asOf: '2025-12-31', source: DASHBOARD_SUMMARY_SOURCES.committeeDocuments, rule: 'newest-full-year',
+    expect(readDates().files[SUMMARY_OUTPUTS.attendance]).toEqual({
+      asOf: '2025-12-31', source: DASHBOARD_SUMMARY_SOURCES.partyVotes, rule: 'newest-full-year',
     });
     buildDashboardSummaries({ ciaDir, outDir, now: new Date('2025-06-01T00:00:00Z') });
-    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]?.asOf).toBe('2024-12-31');
+    expect(readDates().files[SUMMARY_OUTPUTS.attendance]?.asOf).toBe('2024-12-31');
+  });
+
+  it('dates committee-workload.csv by the newest report of its newest full year (US-0106 U7, AC6.1.2)', () => {
+    buildDashboardSummaries({ ciaDir, outDir, now: new Date('2026-03-01T00:00:00Z') });
+    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]).toEqual({
+      asOf: '2025-03-10', source: DASHBOARD_SUMMARY_SOURCES.committeeDecisions, rule: 'newest-record',
+    });
+    buildDashboardSummaries({ ciaDir, outDir, now: new Date('2025-06-01T00:00:00Z') });
+    expect(readDates().files[SUMMARY_OUTPUTS.committeeWorkload]?.asOf).toBe('2024-11-15');
   });
 
   it('fails a prepared file over 1 MB, naming the file and its size, and writes nothing', () => {

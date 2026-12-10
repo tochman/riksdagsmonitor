@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Utskottens arbetsbörda",
       "pageTitle": "Utskottens arbetsbörda | Riksdagsmonitor",
-      "lead": "De ärenden varje utskott i riksdagen tog emot och de betänkanden det lämnade.",
-      "finding": "{{period}}: {{committee}} tog emot flest ärenden ({{count}})",
-      "explainer": "Ärenden som varje utskott tog emot och betänkanden det lämnade under året. Mottagna ärenden: {{received}}. Lämnade betänkanden: {{reported}}."
+      "lede": "Hur många betänkanden varje utskott lämnade till kammaren.",
+      "finding": "{{committee}} lämnade flest betänkanden {{year}}: {{count}}",
+      "series": "Lämnade betänkanden {{year}}",
+      "note": "Utskottsbetänkanden publicerade {{year}}, per utskott, så som de står i CIA:s export av utskottsbeslut.",
+      "dataNote": "Datadatumet är det senaste betänkandet {{year}}, det senaste hela året i datan ({{next}} är inte avslutat än).",
+      "table": {
+        "caption": "Betänkanden som varje utskott lämnade {{year}}"
+      },
+      "formalNames": {
+        "au": "Arbetsmarknadsutskottet",
+        "bou": "Bostadsutskottet",
+        "cu": "Civilutskottet",
+        "fiu": "Finansutskottet",
+        "fou": "Försvarsutskottet",
+        "juu": "Justitieutskottet",
+        "kru": "Kulturutskottet",
+        "ku": "Konstitutionsutskottet",
+        "lu": "Lagutskottet",
+        "mju": "Miljö- och jordbruksutskottet",
+        "nu": "Näringsutskottet",
+        "sfu": "Socialförsäkringsutskottet",
+        "sku": "Skatteutskottet",
+        "sou": "Socialutskottet",
+        "tu": "Trafikutskottet",
+        "ubu": "Utbildningsutskottet",
+        "uu": "Utrikesutskottet"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hur mycket tar varje utskott emot, och hur mycket lämnar det?",
+      "lead": "Mottagna dokument mot lämnade betänkanden, per utskott och år.",
+      "series": "Mottagna dokument {{year}}",
+      "detail": {
+        "one": "{{count}} betänkande lämnat",
+        "other": "{{count}} betänkanden lämnade"
+      },
+      "explainer": "Dokumenten som varje ständigt utskott tog emot {{year}}, enligt CIA:s årliga export av utskottsdokument, och betänkandena det lämnade, så som de står i CIA:s export av utskottsbeslut. De sammansatta utskotten är inte med.",
+      "table": {
+        "caption": "Mottagna dokument och lämnade betänkanden per utskott {{year}}",
+        "received": "Mottagna dokument"
+      }
     }
   },
   "billing": {

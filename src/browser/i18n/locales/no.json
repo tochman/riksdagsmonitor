@@ -1000,7 +1000,7 @@
         "sfu": "Trygdekomiteen",
         "sku": "Skattekomiteen",
         "sou": "Helse- og sosialkomiteen",
-        "tu": "Transportkomiteen",
+        "tu": "Transport- og kommunikasjonskomiteen",
         "ubu": "Utdanningskomiteen",
         "ufou": "Den felles utenriks- og forsvarskomiteen",
         "uu": "Utenrikskomiteen"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Komiteenes arbeidsmengde",
       "pageTitle": "Komiteenes arbeidsmengde | Riksdagsmonitor",
-      "lead": "Sakene hver komité i Riksdagen mottok, og innstillingene den avga.",
-      "finding": "{{period}}: {{committee}} mottok flest saker ({{count}})",
-      "explainer": "Saker hver komité mottok og innstillinger den avga i året. Mottatte saker: {{received}}. Avgitte innstillinger: {{reported}}."
+      "lede": "Hvor mange innstillinger hver komité avga til salen.",
+      "finding": "{{committee}} avga flest innstillinger i {{year}}: {{count}}",
+      "series": "Avgitte innstillinger i {{year}}",
+      "note": "Komitéinnstillinger publisert i {{year}}, per komité, slik de står i CIAs eksport av komitévedtak.",
+      "dataNote": "Datadatoen er den nyeste innstillingen i {{year}}, det nyeste hele året i dataene ({{next}} er ikke avsluttet ennå).",
+      "table": {
+        "caption": "Innstillinger hver komité avga i {{year}}"
+      },
+      "formalNames": {
+        "au": "Arbeidsmarkedskomiteen",
+        "bou": "Boligkomiteen",
+        "cu": "Komiteen for sivile saker",
+        "fiu": "Finanskomiteen",
+        "fou": "Forsvarskomiteen",
+        "juu": "Justiskomiteen",
+        "kru": "Kulturkomiteen",
+        "ku": "Konstitusjonskomiteen",
+        "lu": "Lovkomiteen",
+        "mju": "Miljø- og landbrukskomiteen",
+        "nu": "Næringskomiteen",
+        "sfu": "Trygdekomiteen",
+        "sku": "Skattekomiteen",
+        "sou": "Helse- og sosialkomiteen",
+        "tu": "Transport- og kommunikasjonskomiteen",
+        "ubu": "Utdanningskomiteen",
+        "uu": "Utenrikskomiteen"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hvor mye mottar hver komité, og hvor mye avgir den?",
+      "lead": "Mottatte dokumenter mot avgitte innstillinger, per komité og år.",
+      "series": "Mottatte dokumenter i {{year}}",
+      "detail": {
+        "one": "{{count}} innstilling avgitt",
+        "other": "{{count}} innstillinger avgitt"
+      },
+      "explainer": "Dokumentene hver faste komité mottok i {{year}}, fra CIAs årlige eksport av komitédokumenter, og innstillingene den avga, slik de står i CIAs eksport av komitévedtak. De felles komiteene er utelatt.",
+      "table": {
+        "caption": "Mottatte dokumenter og avgitte innstillinger per komité i {{year}}",
+        "received": "Mottatte dokumenter"
+      }
     }
   },
   "billing": {

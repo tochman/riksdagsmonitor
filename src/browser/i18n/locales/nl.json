@@ -1000,7 +1000,7 @@
         "sfu": "Commissie Sociale Verzekeringen",
         "sku": "Commissie Belastingen",
         "sou": "Commissie Volksgezondheid en Welzijn",
-        "tu": "Commissie Verkeer",
+        "tu": "Commissie Verkeer en Communicatie",
         "ubu": "Commissie Onderwijs",
         "ufou": "Gezamenlijke Commissie Buitenlandse Zaken en Defensie",
         "uu": "Commissie Buitenlandse Zaken"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Werklast van de commissies",
       "pageTitle": "Werklast van de commissies | Riksdagsmonitor",
-      "lead": "De zaken die elke commissie van de Riksdag ontving en de verslagen die ze uitbracht.",
-      "finding": "{{period}}: {{committee}} ontving de meeste zaken ({{count}})",
-      "explainer": "De zaken die elke commissie ontving en de verslagen die ze in het jaar uitbracht. Ontvangen zaken: {{received}}. Uitgebrachte verslagen: {{reported}}."
+      "lede": "Hoeveel verslagen elke commissie aan de plenaire vergadering uitbracht.",
+      "finding": "{{committee}} bracht in {{year}} de meeste verslagen uit: {{count}}",
+      "series": "Uitgebrachte verslagen in {{year}}",
+      "note": "Commissieverslagen gepubliceerd in {{year}}, per commissie, zoals vastgelegd in de CIA-export van commissiebesluiten.",
+      "dataNote": "De datum van de gegevens is het nieuwste verslag van {{year}}, het nieuwste volledige jaar in de gegevens ({{next}} is nog niet afgelopen).",
+      "table": {
+        "caption": "Verslagen die elke commissie in {{year}} uitbracht"
+      },
+      "formalNames": {
+        "au": "De Commissie Arbeidsmarkt",
+        "bou": "De Commissie Wonen",
+        "cu": "De Commissie Burgerlijke Zaken",
+        "fiu": "De Commissie Financiën",
+        "fou": "De Commissie Defensie",
+        "juu": "De Commissie Justitie",
+        "kru": "De Commissie Cultuur",
+        "ku": "De Constitutionele Commissie",
+        "lu": "De Commissie Wetgeving",
+        "mju": "De Commissie Milieu en Landbouw",
+        "nu": "De Commissie Economische Zaken",
+        "sfu": "De Commissie Sociale Verzekeringen",
+        "sku": "De Commissie Belastingen",
+        "sou": "De Commissie Volksgezondheid en Welzijn",
+        "tu": "De Commissie Verkeer en Communicatie",
+        "ubu": "De Commissie Onderwijs",
+        "uu": "De Commissie Buitenlandse Zaken"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hoeveel ontvangt elke commissie, en hoeveel brengt ze uit?",
+      "lead": "Ontvangen documenten tegenover uitgebrachte verslagen, per commissie en per jaar.",
+      "series": "Ontvangen documenten in {{year}}",
+      "detail": {
+        "one": "{{count}} verslag uitgebracht",
+        "other": "{{count}} verslagen uitgebracht"
+      },
+      "explainer": "De documenten die elke vaste commissie in {{year}} ontving, uit de jaarlijkse CIA-export van commissiedocumenten, en de verslagen die ze uitbracht, zoals vastgelegd in de CIA-export van commissiebesluiten. De gezamenlijke commissies zijn weggelaten.",
+      "table": {
+        "caption": "Ontvangen documenten en uitgebrachte verslagen per commissie in {{year}}",
+        "received": "Ontvangen documenten"
+      }
     }
   },
   "billing": {

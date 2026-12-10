@@ -1000,7 +1000,7 @@
         "sfu": "Commission des assurances sociales",
         "sku": "Commission des impôts",
         "sou": "Commission de la santé et des affaires sociales",
-        "tu": "Commission des transports",
+        "tu": "Commission des transports et des communications",
         "ubu": "Commission de l’éducation",
         "ufou": "Commission mixte des affaires étrangères et de la défense",
         "uu": "Commission des affaires étrangères"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Charge de travail des commissions",
       "pageTitle": "Charge de travail des commissions | Riksdagsmonitor",
-      "lead": "Les affaires reçues par chaque commission du Riksdag et les rapports qu'elle a rendus.",
-      "finding": "{{period}} : {{committee}} a reçu le plus d'affaires ({{count}})",
-      "explainer": "Les affaires reçues par chaque commission et les rapports qu'elle a remis dans l'année. Affaires reçues : {{received}}. Rapports remis : {{reported}}."
+      "lede": "Combien de rapports chaque commission a remis à la Chambre.",
+      "finding": "{{committee}} a remis le plus de rapports en {{year}} : {{count}}",
+      "series": "Rapports remis en {{year}}",
+      "note": "Rapports de commission publiés en {{year}}, par commission, tels qu’ils figurent dans l’export CIA des décisions des commissions.",
+      "dataNote": "La date des données est celle du rapport le plus récent de {{year}}, la dernière année complète des données ({{next}} n’est pas encore terminée).",
+      "table": {
+        "caption": "Rapports remis par chaque commission en {{year}}"
+      },
+      "formalNames": {
+        "au": "La commission du marché du travail",
+        "bou": "La commission du logement",
+        "cu": "La commission des affaires civiles",
+        "fiu": "La commission des finances",
+        "fou": "La commission de la défense",
+        "juu": "La commission de la justice",
+        "kru": "La commission des affaires culturelles",
+        "ku": "La commission de la Constitution",
+        "lu": "La commission des lois",
+        "mju": "La commission de l’environnement et de l’agriculture",
+        "nu": "La commission de l’industrie et du commerce",
+        "sfu": "La commission des assurances sociales",
+        "sku": "La commission des impôts",
+        "sou": "La commission de la santé et des affaires sociales",
+        "tu": "La commission des transports et des communications",
+        "ubu": "La commission de l’éducation",
+        "uu": "La commission des affaires étrangères"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Combien chaque commission reçoit-elle, et combien remet-elle ?",
+      "lead": "Documents reçus face aux rapports remis, par commission et par année.",
+      "series": "Documents reçus en {{year}}",
+      "detail": {
+        "one": "{{count}} rapport remis",
+        "other": "{{count}} rapports remis"
+      },
+      "explainer": "Les documents reçus par chaque commission permanente en {{year}}, d’après l’export CIA annuel des documents des commissions, et les rapports qu’elle a remis, tels qu’ils figurent dans l’export CIA des décisions des commissions. Les commissions mixtes ne sont pas incluses.",
+      "table": {
+        "caption": "Documents reçus et rapports remis par commission en {{year}}",
+        "received": "Documents reçus"
+      }
     }
   },
   "billing": {

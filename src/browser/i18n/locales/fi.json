@@ -1000,7 +1000,7 @@
         "sfu": "Sosiaalivakuutusvaliokunta",
         "sku": "Verovaliokunta",
         "sou": "Sosiaali- ja terveysvaliokunta",
-        "tu": "Liikennevaliokunta",
+        "tu": "Liikenne- ja viestintävaliokunta",
         "ubu": "Opetusvaliokunta",
         "ufou": "Yhdistetty ulko- ja puolustusvaliokunta",
         "uu": "Ulkoasiainvaliokunta"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Valiokuntien työmäärä",
       "pageTitle": "Valiokuntien työmäärä | Riksdagsmonitor",
-      "lead": "Asiat, jotka kukin Riksdagin valiokunta sai, ja mietinnöt, jotka se antoi.",
-      "finding": "{{period}}: {{committee}} sai eniten asioita ({{count}})",
-      "explainer": "Asiat, jotka kukin valiokunta sai, ja mietinnöt, jotka se antoi vuoden aikana. Saapuneet asiat: {{received}}. Annetut mietinnöt: {{reported}}."
+      "lede": "Kuinka monta mietintöä kukin valiokunta antoi täysistunnolle.",
+      "finding": "{{committee}} antoi eniten mietintöjä vuonna {{year}}: {{count}}",
+      "series": "Annetut mietinnöt vuonna {{year}}",
+      "note": "Vuonna {{year}} julkaistut valiokuntien mietinnöt valiokunnittain, sellaisina kuin ne ovat CIA:n valiokuntapäätösten viennissä.",
+      "dataNote": "Tietojen päivämäärä on vuoden {{year}} uusin mietintö; {{year}} on tietojen uusin kokonainen vuosi ({{next}} ei ole vielä päättynyt).",
+      "table": {
+        "caption": "Kunkin valiokunnan antamat mietinnöt vuonna {{year}}"
+      },
+      "formalNames": {
+        "au": "Työmarkkinavaliokunta",
+        "bou": "Asuntovaliokunta",
+        "cu": "Siviiliasiainvaliokunta",
+        "fiu": "Valtiovarainvaliokunta",
+        "fou": "Puolustusvaliokunta",
+        "juu": "Oikeusvaliokunta",
+        "kru": "Kulttuurivaliokunta",
+        "ku": "Perustuslakivaliokunta",
+        "lu": "Lakivaliokunta",
+        "mju": "Ympäristö- ja maatalousvaliokunta",
+        "nu": "Elinkeinovaliokunta",
+        "sfu": "Sosiaalivakuutusvaliokunta",
+        "sku": "Verovaliokunta",
+        "sou": "Sosiaali- ja terveysvaliokunta",
+        "tu": "Liikenne- ja viestintävaliokunta",
+        "ubu": "Opetusvaliokunta",
+        "uu": "Ulkoasiainvaliokunta"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Kuinka paljon kukin valiokunta saa ja antaa?",
+      "lead": "Saapuneet asiakirjat ja annetut mietinnöt valiokunnittain ja vuosittain.",
+      "series": "Saapuneet asiakirjat vuonna {{year}}",
+      "detail": {
+        "one": "{{count}} mietintö annettu",
+        "other": "{{count}} mietintöä annettu"
+      },
+      "explainer": "Asiakirjat, jotka kukin pysyvä valiokunta sai vuonna {{year}}, CIA:n vuosittaisesta valiokunta-asiakirjojen viennistä, ja mietinnöt, jotka se antoi, sellaisina kuin ne ovat CIA:n valiokuntapäätösten viennissä. Yhdistetyt valiokunnat on jätetty pois.",
+      "table": {
+        "caption": "Saapuneet asiakirjat ja annetut mietinnöt valiokunnittain vuonna {{year}}",
+        "received": "Saapuneet asiakirjat"
+      }
     }
   },
   "billing": {

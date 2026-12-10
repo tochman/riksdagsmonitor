@@ -50,7 +50,7 @@ describe('committeesYearlyView — documents per committee, year by year', () =>
     expect(result.chart.labels).toEqual(['2002', '2003', '2004']);
     expect(result.chart.series).toEqual([
       { label: 'Health and Welfare (SoU)', data: [410, null, 420] },
-      { label: 'Transport (TU)', data: [300, 310, 320] },
+      { label: 'Transport and Communications (TU)', data: [300, 310, 320] },
     ]);
   });
 
@@ -73,7 +73,7 @@ describe('committeesQuartersView — reports per committee by quarter', () => {
     expect(options.map((o) => o.id)).toEqual(['2025', '2024']);
     expect(committeesQuartersView.defaultPeriod?.(options)).toBe('2025');
     const result = built(committeesQuartersView, quarters, '2025');
-    expect(result.chart.labels).toEqual(['Transport (TU)', 'Health and Welfare (SoU)']);
+    expect(result.chart.labels).toEqual(['Transport and Communications (TU)', 'Health and Welfare (SoU)']);
     expect(result.chart.series).toEqual([
       { label: 'Quarter 1', data: [0, 4] },
       { label: 'Quarter 2', data: [0, 6] },

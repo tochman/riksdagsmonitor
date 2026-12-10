@@ -1000,7 +1000,7 @@
         "sfu": "Comisión de Seguridad Social",
         "sku": "Comisión de Impuestos",
         "sou": "Comisión de Sanidad y Bienestar",
-        "tu": "Comisión de Transportes",
+        "tu": "Comisión de Transportes y Comunicaciones",
         "ubu": "Comisión de Educación",
         "ufou": "Comisión Mixta de Asuntos Exteriores y Defensa",
         "uu": "Comisión de Asuntos Exteriores"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Carga de trabajo de las comisiones",
       "pageTitle": "Carga de trabajo de las comisiones | Riksdagsmonitor",
-      "lead": "Los asuntos que recibió cada comisión del Riksdag y los informes que presentó.",
-      "finding": "{{period}}: {{committee}} recibió más asuntos ({{count}})",
-      "explainer": "Los asuntos que recibió cada comisión y los informes que entregó en el año. Asuntos recibidos: {{received}}. Informes entregados: {{reported}}."
+      "lede": "Cuántos informes presentó cada comisión al pleno.",
+      "finding": "{{committee}} presentó más informes en {{year}}: {{count}}",
+      "series": "Informes presentados en {{year}}",
+      "note": "Informes de comisión publicados en {{year}}, por comisión, tal como constan en la exportación de decisiones de comisión de la CIA.",
+      "dataNote": "La fecha de los datos es la del informe más reciente de {{year}}, el último año completo de los datos ({{next}} aún no ha terminado).",
+      "table": {
+        "caption": "Informes que presentó cada comisión en {{year}}"
+      },
+      "formalNames": {
+        "au": "La Comisión de Mercado Laboral",
+        "bou": "La Comisión de Vivienda",
+        "cu": "La Comisión de Asuntos Civiles",
+        "fiu": "La Comisión de Hacienda",
+        "fou": "La Comisión de Defensa",
+        "juu": "La Comisión de Justicia",
+        "kru": "La Comisión de Asuntos Culturales",
+        "ku": "La Comisión Constitucional",
+        "lu": "La Comisión de Legislación",
+        "mju": "La Comisión de Medio Ambiente y Agricultura",
+        "nu": "La Comisión de Industria y Comercio",
+        "sfu": "La Comisión de Seguridad Social",
+        "sku": "La Comisión de Impuestos",
+        "sou": "La Comisión de Sanidad y Bienestar",
+        "tu": "La Comisión de Transportes y Comunicaciones",
+        "ubu": "La Comisión de Educación",
+        "uu": "La Comisión de Asuntos Exteriores"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "¿Cuánto recibe cada comisión, y cuánto presenta?",
+      "lead": "Documentos recibidos frente a informes presentados, por comisión y año.",
+      "series": "Documentos recibidos en {{year}}",
+      "detail": {
+        "one": "{{count}} informe presentado",
+        "other": "{{count}} informes presentados"
+      },
+      "explainer": "Los documentos que recibió cada comisión permanente en {{year}}, según la exportación anual de documentos de comisión de la CIA, y los informes que presentó, tal como constan en la exportación de decisiones de comisión de la CIA. Las comisiones mixtas no se incluyen.",
+      "table": {
+        "caption": "Documentos recibidos e informes presentados por comisión en {{year}}",
+        "received": "Documentos recibidos"
+      }
     }
   },
   "billing": {

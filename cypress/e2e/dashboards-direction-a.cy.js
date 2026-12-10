@@ -11,7 +11,8 @@
  *    lock marking subscriber rows, and nothing scrolling sideways;
  *  - the free dashboard draws its charts with no status request, and so
  *    does Close votes, with its seven bars and no axe issue (US-0106 U5),
- *    and Government alignment, with its eight party bars (US-0106 U6);
+ *    and Government alignment, with its eight party bars (US-0106 U6),
+ *    and Committee workload, with its fifteen committee bars (US-0106 U7);
  *  - signed out, parties shows "For subscribers" with Subscribe, Sign in and
  *    the free links; subscribed, it draws its charts and its CSV download
  *    answers;
@@ -44,6 +45,8 @@ const PAGES = {
 const CLOSE_VOTES = '/dashboards/close-votes.html';
 // US-0106 U6: the free Government alignment board, likewise.
 const GOVERNMENT_ALIGNMENT = '/dashboards/government-alignment.html';
+// US-0106 U7: the free Committee workload board, likewise.
+const COMMITTEE_WORKLOAD = '/dashboards/committee-workload.html';
 
 const ACTIVE = { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2027-01-05T12:00:00.000Z', cancelAtPeriodEnd: false, message: null };
 const SIGNED_OUT = { available: true, signedIn: false, active: false };
@@ -67,6 +70,7 @@ const CIA_FILES = [
   'summaries/close-votes-sessions.csv',
   'summaries/government-alignment.csv',
   'summaries/government-alignment-terms.csv',
+  'summaries/committee-workload.csv',
   'view_riksdagen_party_summary_sample.csv',
   'party/distribution_party_performance.csv',
   'party/distribution_party_effectiveness_trends.csv',
@@ -291,6 +295,31 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="chart"] canvas[role="img"]')
             .should(($canvas) => expect($canvas[0].width, 'term chart canvas width').to.be.greaterThan(0));
           cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="table"] tbody tr').should('have.length', 22);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
+        });
+
+        it('draws Committee workload free: 15 committee bars with the reports beside them, no UFöU, no period picker, the finding and date, the "More charts" bars with their year picker, no sideways scroll and no axe issue (US-0106 U7)', () => {
+          stubAccount(false);
+          visit(COMMITTEE_WORKLOAD, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 15)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'committee').to.match(/\((AU|CU|FiU|FöU|JuU|KrU|KU|MJU|NU|SfU|SkU|SoU|TU|UbU|UU)\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'reports beside the bar').to.match(/^\d+$/);
+            });
+          cy.get('[data-rm-dashboard]').should('not.contain.text', 'UFöU');
+          cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+            .should('have.text', 'The Committee on the Constitution delivered the most reports in 2025: 37');
+          cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of December 29, 2025.');
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] select[data-testid="dashboard-period-select"]').should('have.value', '2025');
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] [data-testid="dashboard-value-bars"] .rm-value-bar-detail')
+            .should('have.length', 15);
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] [data-rm-part="table"] tbody tr').should('have.length', 15);
           cy.get('@status.all').should('have.length', 0);
           cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
           cy.checkPageA11y();

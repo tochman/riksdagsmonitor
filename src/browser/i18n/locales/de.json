@@ -1000,7 +1000,7 @@
         "sfu": "Sozialversicherungsausschuss",
         "sku": "Steuerausschuss",
         "sou": "Ausschuss für Gesundheit und Soziales",
-        "tu": "Verkehrsausschuss",
+        "tu": "Verkehrs- und Kommunikationsausschuss",
         "ubu": "Bildungsausschuss",
         "ufou": "Gemeinsamer Ausschuss für Auswärtiges und Verteidigung",
         "uu": "Auswärtiger Ausschuss"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Arbeitslast der Ausschüsse",
       "pageTitle": "Arbeitslast der Ausschüsse | Riksdagsmonitor",
-      "lead": "Die Vorlagen, die jeder Ausschuss des Riksdag erhielt, und die Berichte, die er vorlegte.",
-      "finding": "{{period}}: {{committee}} erhielt die meisten Vorlagen ({{count}})",
-      "explainer": "Die Vorlagen, die jeder Ausschuss im Jahr erhielt, und die Berichte, die er vorlegte. Eingegangene Vorlagen: {{received}}. Vorgelegte Berichte: {{reported}}."
+      "lede": "Wie viele Berichte jeder Ausschuss dem Plenum vorlegte.",
+      "finding": "{{committee}} legte {{year}} die meisten Berichte vor: {{count}}",
+      "series": "Vorgelegte Berichte {{year}}",
+      "note": "Im Jahr {{year}} veröffentlichte Ausschussberichte je Ausschuss, wie sie im CIA-Export der Ausschussbeschlüsse verzeichnet sind.",
+      "dataNote": "Das Datum der Daten ist der neueste Bericht von {{year}}, dem neuesten vollständigen Jahr in den Daten ({{next}} ist noch nicht abgeschlossen).",
+      "table": {
+        "caption": "Berichte, die jeder Ausschuss {{year}} vorlegte"
+      },
+      "formalNames": {
+        "au": "Der Arbeitsmarktausschuss",
+        "bou": "Der Wohnungsausschuss",
+        "cu": "Der Ausschuss für Zivilrecht",
+        "fiu": "Der Finanzausschuss",
+        "fou": "Der Verteidigungsausschuss",
+        "juu": "Der Justizausschuss",
+        "kru": "Der Kulturausschuss",
+        "ku": "Der Verfassungsausschuss",
+        "lu": "Der Rechtsausschuss",
+        "mju": "Der Umwelt- und Landwirtschaftsausschuss",
+        "nu": "Der Wirtschaftsausschuss",
+        "sfu": "Der Sozialversicherungsausschuss",
+        "sku": "Der Steuerausschuss",
+        "sou": "Der Ausschuss für Gesundheit und Soziales",
+        "tu": "Der Verkehrs- und Kommunikationsausschuss",
+        "ubu": "Der Bildungsausschuss",
+        "uu": "Der Auswärtige Ausschuss"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Wie viel erhält jeder Ausschuss, und wie viel legt er vor?",
+      "lead": "Eingegangene Dokumente gegenüber vorgelegten Berichten, je Ausschuss und Jahr.",
+      "series": "Eingegangene Dokumente {{year}}",
+      "detail": {
+        "one": "{{count}} Bericht vorgelegt",
+        "other": "{{count}} Berichte vorgelegt"
+      },
+      "explainer": "Die Dokumente, die jeder ständige Ausschuss {{year}} erhielt, aus dem jährlichen CIA-Export der Ausschussdokumente, und die Berichte, die er vorlegte, wie sie im CIA-Export der Ausschussbeschlüsse verzeichnet sind. Die gemeinsamen Ausschüsse sind nicht enthalten.",
+      "table": {
+        "caption": "Eingegangene Dokumente und vorgelegte Berichte je Ausschuss {{year}}",
+        "received": "Eingegangene Dokumente"
+      }
     }
   },
   "billing": {

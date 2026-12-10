@@ -331,7 +331,9 @@ const NEW_VIEWS = [
   // US-0106 U4: Attendance was rebuilt on its board; its framework section is
   // #attendance-framework and #attendance-dashboard holds the "More charts".
   { slug: 'attendance', id: 'attendance-dashboard', frameworkId: 'attendance-framework' },
-  { slug: 'committee-workload', id: 'committee-workload-dashboard' },
+  // US-0106 U7: Committee workload was rebuilt on its board the same way; its framework
+  // section is #committee-workload-framework and #committee-workload-dashboard holds the "More charts".
+  { slug: 'committee-workload', id: 'committee-workload-dashboard', frameworkId: 'committee-workload-framework' },
 ];
 
 describe('U5 new view pages', () => {
@@ -495,18 +497,21 @@ describe('U5 static finding headings (Step 17b)', () => {
     expect(sectionAttrs).toContain(`aria-labelledby="${id}"`);
   });
 
-  // Each new view has a short static lead right under its heading, so the
-  // page paints a sentence of context before the data loads. Its key is
-  // dashboardViews.<id>.lead in all 14 locales; the English page text is the
-  // English lead.
+  // Each new view gives a sentence of context before the data loads. Until
+  // US-0106 it was a short static lead under the section heading
+  // (dashboardViews.<id>.lead). US-0106 U4: the Attendance board gives its
+  // description under the page's name (dashboardViews.attendance.lede) and
+  // the finding straight after it, so its section has no lead. US-0106 U5:
+  // Close votes likewise; U6: Government alignment; U7: Committee workload,
+  // the last of the four, so no new view keeps a lead.
   const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
-  // US-0106 U4: the Attendance board gives its description under the page's
-  // name (dashboardViews.attendance.lede) and the finding straight after it,
-  // so its section has no lead. US-0106 U5: Close votes likewise; U6: Government alignment.
-  const ON_BOARD = ['attendance', 'close-votes', 'government-alignment'];
-  const WITH_LEAD = NEW_VIEWS.filter(({ slug }) => !ON_BOARD.includes(slug));
+  const ON_BOARD = ['attendance', 'close-votes', 'government-alignment', 'committee-workload'];
 
-  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5, U6)', (slug) => {
+  it('has every new view on its board', () => {
+    expect(NEW_VIEWS.map(({ slug }) => slug).sort()).toEqual([...ON_BOARD].sort());
+  });
+
+  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5, U6, U7)', (slug) => {
     for (const lang of LOCALES) {
       const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
       const lede = locale.dashboardViews?.[camel(slug)]?.lede;
@@ -515,24 +520,11 @@ describe('U5 static finding headings (Step 17b)', () => {
     }
   });
 
-  it.each(WITH_LEAD)('the $slug page has the static lead under its heading', ({ slug }) => {
+  it.each(ON_BOARD)('the %s page has no lead under its finding heading', (slug) => {
     const html = readPage(`dashboards/${slug}.html`);
-    const key = `dashboardViews.${camel(slug)}.lead`;
-    const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h2\\b[^>]*>[^<]*</h2>\\s*<p\\b([^>]*)>([^<]*)</p>`));
-    expect(match, `${slug}: a <p> follows the h2 finding heading`).not.toBeNull();
-    const [, attrs, text] = match;
-    expect(attrs).toContain('class="rm-dashboard-lead"');
-    expect(attrs).toContain('data-rm-part="lead"');
-    expect(attrs).toContain(`data-i18n="${key}"`);
-    expect(text.trim()).toBe(en.dashboardViews[camel(slug)].lead);
-  });
-
-  it.each(WITH_LEAD)('every locale has a non-empty lead for $slug', ({ slug }) => {
-    for (const lang of LOCALES) {
-      const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
-      const lead = locale.dashboardViews?.[camel(slug)]?.lead;
-      expect(typeof lead === 'string' && lead.trim().length > 0, `${lang}: dashboardViews.${camel(slug)}.lead`).toBe(true);
-    }
+    const section = html.match(new RegExp(`<section\\b[^>]*data-rm-dashboard="${slug}"[^>]*>([\\s\\S]*?)</section>`))?.[1] ?? '';
+    expect(section, `${slug}: the framework section`).not.toBe('');
+    expect(section).not.toContain('data-rm-part="lead"');
   });
 });
 

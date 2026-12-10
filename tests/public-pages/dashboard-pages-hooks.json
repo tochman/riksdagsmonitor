@@ -60,13 +60,20 @@
     {
       "file": "dashboards/committee-workload.html",
       "slug": "committee-workload",
-      "frameworkId": "committee-workload-dashboard",
+      "frameworkId": "committee-workload-framework",
       "containerId": "committee-workload-dashboard",
+      "note": "Re-recorded 2026-12-10 for US-0106 U7 (US6.1, AC6.1.1): the page was rebuilt on its refined board. The framework section is now #committee-workload-framework with no lead under the finding, and the container holds the 1 \"More charts\" view: documents received against reports delivered, by year.",
       "canvasIds": [],
       "csvLinks": [],
-      "i18nKeys": ["dashboardFramework.loading", "dashboardViews.committeeWorkload.lead", "dashboardViews.committeeWorkload.title"],
+      "i18nKeys": [
+        "dashboardFramework.loading",
+        "dashboardFramework.moreCharts",
+        "dashboardViews.committeeWorkload.title",
+        "dashboardViews.committeeWorkloadYears.lead",
+        "dashboardViews.committeeWorkloadYears.title"
+      ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "682911f7fd915c7572ad5f51930b09f3fccbf8aadcb9d441ea540fafa731b0c3"
+      "containerHash": "fc489c287d3b24907c73a241c824b22dff1d0dc3bced70963720fb0ad0f7a199"
     },
     {
       "file": "dashboards/parties.html",

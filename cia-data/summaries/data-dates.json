@@ -31,9 +31,9 @@
       "rule": "newest-record"
     },
     "committee-workload.csv": {
-      "asOf": "2025-12-31",
-      "source": "distribution_annual_committee_documents.csv",
-      "rule": "newest-full-year"
+      "asOf": "2025-12-29",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
     },
     "committees-decisions.csv": {
       "asOf": "2026-05-25",

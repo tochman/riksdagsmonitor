@@ -22,7 +22,8 @@ import {
 const DATES = {
   files: {
     'attendance.csv': { asOf: '2025-06-18', source: 'view_riksdagen_committee_ballot_decision_party_summary.csv', rule: 'newest-record' },
-    'committee-workload.csv': { asOf: '2025-12-31', source: 'distribution_annual_committee_documents.csv', rule: 'newest-full-year' },
+    // US-0106 U7: the newest report of the newest full year (AC6.1.2).
+    'committee-workload.csv': { asOf: '2025-12-29', source: 'view_riksdagen_committee_decisions.csv', rule: 'newest-record' },
     'attendance-members.csv': { asOf: null, source: 'view_riksdagen_politician_sample.csv', rule: 'newest-record' },
   },
 };
@@ -36,7 +37,7 @@ describe('data dates', () => {
     const fetchDates = vi.fn(async () => DATES);
     expect(DATA_DATES_PATH).toBe('/cia-data/summaries/data-dates.json');
     expect(await readDataDate('/cia-data/summaries/attendance.csv', fetchDates)).toBe('2025-06-18');
-    expect(await readDataDate('/cia-data/summaries/committee-workload.csv', fetchDates)).toBe('2025-12-31');
+    expect(await readDataDate('/cia-data/summaries/committee-workload.csv', fetchDates)).toBe('2025-12-29');
   });
 
   it('gives no date for a file the dates file does not list, or lists without a date', async () => {

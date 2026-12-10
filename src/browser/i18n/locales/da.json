@@ -1000,7 +1000,7 @@
         "sfu": "Socialforsikringsudvalget",
         "sku": "Skatteudvalget",
         "sou": "Sundheds- og socialudvalget",
-        "tu": "Trafikudvalget",
+        "tu": "Trafik- og kommunikationsudvalget",
         "ubu": "Uddannelsesudvalget",
         "ufou": "Det fælles udenrigs- og forsvarsudvalg",
         "uu": "Udenrigsudvalget"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Udvalgenes arbejdsbyrde",
       "pageTitle": "Udvalgenes arbejdsbyrde | Riksdagsmonitor",
-      "lead": "De sager hvert udvalg i Riksdagen modtog, og de betænkninger det afgav.",
-      "finding": "{{period}}: {{committee}} modtog flest sager ({{count}})",
-      "explainer": "Sager, som hvert udvalg modtog, og betænkninger, det afgav i året. Modtagne sager: {{received}}. Afgivne betænkninger: {{reported}}."
+      "lede": "Hvor mange betænkninger hvert udvalg afgav til salen.",
+      "finding": "{{committee}} afgav flest betænkninger i {{year}}: {{count}}",
+      "series": "Afgivne betænkninger i {{year}}",
+      "note": "Udvalgsbetænkninger offentliggjort i {{year}}, pr. udvalg, som de står i CIA's eksport af udvalgsbeslutninger.",
+      "dataNote": "Datadatoen er den nyeste betænkning i {{year}}, det nyeste hele år i dataene ({{next}} er ikke afsluttet endnu).",
+      "table": {
+        "caption": "Betænkninger, som hvert udvalg afgav i {{year}}"
+      },
+      "formalNames": {
+        "au": "Arbejdsmarkedsudvalget",
+        "bou": "Boligudvalget",
+        "cu": "Udvalget for civile anliggender",
+        "fiu": "Finansudvalget",
+        "fou": "Forsvarsudvalget",
+        "juu": "Retsudvalget",
+        "kru": "Kulturudvalget",
+        "ku": "Forfatningsudvalget",
+        "lu": "Lovudvalget",
+        "mju": "Miljø- og landbrugsudvalget",
+        "nu": "Erhvervsudvalget",
+        "sfu": "Socialforsikringsudvalget",
+        "sku": "Skatteudvalget",
+        "sou": "Sundheds- og socialudvalget",
+        "tu": "Trafik- og kommunikationsudvalget",
+        "ubu": "Uddannelsesudvalget",
+        "uu": "Udenrigsudvalget"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hvor meget modtager hvert udvalg, og hvor meget afgiver det?",
+      "lead": "Modtagne dokumenter over for afgivne betænkninger, pr. udvalg og år.",
+      "series": "Modtagne dokumenter i {{year}}",
+      "detail": {
+        "one": "{{count}} betænkning afgivet",
+        "other": "{{count}} betænkninger afgivet"
+      },
+      "explainer": "De dokumenter, hvert stående udvalg modtog i {{year}}, fra CIA's årlige eksport af udvalgsdokumenter, og de betænkninger, det afgav, som de står i CIA's eksport af udvalgsbeslutninger. De fælles udvalg er udeladt.",
+      "table": {
+        "caption": "Modtagne dokumenter og afgivne betænkninger pr. udvalg i {{year}}",
+        "received": "Modtagne dokumenter"
+      }
     }
   },
   "billing": {

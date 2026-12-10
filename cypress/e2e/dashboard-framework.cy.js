@@ -33,7 +33,8 @@ const NEW_VIEWS = [
   // US-0106 U5: Close votes is a free bar chart too, with yes and no beside each margin.
   { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS, valueBars: true },
   { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_PARTY_VOTES, valueBars: true },
-  { path: '/dashboards/committee-workload.html', csv: 'summaries/committee-workload', full: FULL_DECISIONS },
+  // US-0106 U7: Committee workload is a free bar chart too, with the reports delivered beside each bar.
+  { path: '/dashboards/committee-workload.html', csv: 'summaries/committee-workload', full: FULL_DECISIONS, valueBars: true },
 ];
 
 const ALL_PAGES = [
@@ -297,6 +298,61 @@ describeBuilt('Dashboard framework — the four new views', () => {
     cy.get(`${section} [data-rm-part="table"] tbody tr`).first().find('th, td').first().should('have.text', '2002–2006');
     cy.get(`${section} [data-rm-part="table"] tbody tr`).last().find('th, td').first().should('have.text', '2010–2014');
     cy.get(`${section} [data-rm-part="explainer"]`).invoke('text').should('contain', 'S alone in 2002–2006');
+  });
+
+  it('committee workload: fifteen bars with committee names and the reports beside them, no UFöU and no period picker (US-0106 U7, AC6.1.1)', () => {
+    cy.visit('/dashboards/committee-workload.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard] .rm-value-bar-label').then(($labels) => {
+      expect([...$labels].map((l) => l.textContent)).to.deep.equal([
+        'Constitution (KU)', 'Justice (JuU)', 'Health and Welfare (SoU)', 'Finance (FiU)', 'Environment and Agriculture (MJU)',
+        'Education (UbU)', 'Taxation (SkU)', 'Civil Affairs (CU)', 'Industry and Trade (NU)', 'Social Insurance (SfU)',
+        'Transport and Communications (TU)', 'Foreign Affairs (UU)', 'Defence (FöU)', 'Labour Market (AU)', 'Cultural Affairs (KrU)',
+      ]);
+    });
+    cy.get('[data-rm-dashboard] .rm-value-bar-value').then(($values) => {
+      expect([...$values].map((v) => v.textContent)).to.deep.equal(['37', '32', '30', '29', '29', '27', '24', '23', '21', '18', '17', '16', '12', '10', '10']);
+    });
+    cy.get('[data-rm-dashboard]').should('not.contain.text', 'UFöU');
+    cy.get('[data-rm-dashboard] select').should('not.exist');
+    cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+    cy.get('[data-rm-dashboard] [data-rm-part="table"] tbody tr').should('have.length', 15);
+  });
+
+  it('committee workload: the computed finding, the data date and the year in the note (US-0106 U7, AC6.1.2)', () => {
+    cy.visit('/dashboards/committee-workload.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+      .should('have.text', 'The Committee on the Constitution delivered the most reports in 2025: 37');
+    cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of December 29, 2025.');
+    cy.get('[data-rm-dashboard] [data-rm-part="explainer"]').invoke('text')
+      .should('contain', 'Committee reports published in 2025, per committee, as recorded in the CIA committee decisions export.')
+      .and('contain', 'the newest report of 2025, the newest full year in the data (2026 is not complete yet)');
+  });
+
+  it('committee workload: documents received with the reports delivered beside them, its own year picker and its table in the "More charts" section (US-0106 U7)', () => {
+    const section = '[data-rm-dashboard-view="committee-workload-years"]';
+    cy.visit('/dashboards/committee-workload.html');
+    cy.get(section, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+    cy.get(section, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    cy.get(`${section} [data-rm-part="heading"]`).should('have.text', 'How much does each committee receive, and deliver?');
+    cy.get(`${section} select[data-testid="dashboard-period-select"]`).should('have.value', '2025').find('option').then(($options) => {
+      const years = [...$options].map((o) => o.value);
+      expect(years[0], 'newest full year first').to.equal('2025');
+      expect(years.at(-1), 'oldest year last').to.equal('2000');
+      expect(years, 'no partial year').not.to.include('2026');
+    });
+    cy.get(`${section} [data-testid="dashboard-value-bars"] .rm-value-bar-row`).should('have.length', 15).each(($row) => {
+      expect($row.find('.rm-value-bar-value').text(), 'documents received beside the bar').to.match(/^\d+$/);
+      expect($row.find('.rm-value-bar-detail').text(), 'reports delivered beside the value').to.match(/^\d+ reports? delivered$/);
+    });
+    cy.get(`${section} .rm-value-bar-label`).first().should('have.text', 'Health and Welfare (SoU)');
+    cy.get(`${section} [data-rm-part="table"] thead th`).should('have.length', 3);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).should('have.length', 15);
+    cy.get(`${section} select[data-testid="dashboard-period-select"]`).select('2010');
+    cy.location('search').should('contain', 'period=2010');
+    cy.get(`${section} [data-rm-part="table"] caption`).should('contain.text', '2010');
+    cy.get(`${section} [data-testid="dashboard-value-bars"] .rm-value-bar-row`).should('have.length.at.least', 1);
   });
 });
 

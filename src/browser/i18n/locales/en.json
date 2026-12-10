@@ -1000,7 +1000,7 @@
         "sfu": "Social Insurance",
         "sku": "Taxation",
         "sou": "Health and Welfare",
-        "tu": "Transport",
+        "tu": "Transport and Communications",
         "ubu": "Education",
         "ufou": "Foreign Affairs and Defence",
         "uu": "Foreign Affairs"
@@ -1567,9 +1567,47 @@
     "committeeWorkload": {
       "title": "Committee workload",
       "pageTitle": "Committee workload | Riksdagsmonitor",
-      "lead": "The matters each Riksdag committee received and the reports it delivered.",
-      "finding": "{{period}}: {{committee}} received the most matters ({{count}})",
-      "explainer": "The matters each committee received and the reports it delivered in the year. Matters received: {{received}}. Reports delivered: {{reported}}."
+      "lede": "How many reports each committee delivered to the chamber.",
+      "finding": "The {{committee}} delivered the most reports in {{year}}: {{count}}",
+      "series": "Reports delivered in {{year}}",
+      "note": "Committee reports published in {{year}}, per committee, as recorded in the CIA committee decisions export.",
+      "dataNote": "The data date is the newest report of {{year}}, the newest full year in the data ({{next}} is not complete yet).",
+      "table": {
+        "caption": "Reports each committee delivered in {{year}}"
+      },
+      "formalNames": {
+        "au": "Committee on the Labour Market",
+        "bou": "Committee on Housing",
+        "cu": "Committee on Civil Affairs",
+        "fiu": "Committee on Finance",
+        "fou": "Committee on Defence",
+        "juu": "Committee on Justice",
+        "kru": "Committee on Cultural Affairs",
+        "ku": "Committee on the Constitution",
+        "lu": "Committee on Civil-Law Legislation",
+        "mju": "Committee on Environment and Agriculture",
+        "nu": "Committee on Industry and Trade",
+        "sfu": "Committee on Social Insurance",
+        "sku": "Committee on Taxation",
+        "sou": "Committee on Health and Welfare",
+        "tu": "Committee on Transport and Communications",
+        "ubu": "Committee on Education",
+        "uu": "Committee on Foreign Affairs"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "How much does each committee receive, and deliver?",
+      "lead": "Documents received against reports delivered, per committee, by year.",
+      "series": "Documents received in {{year}}",
+      "detail": {
+        "one": "{{count}} report delivered",
+        "other": "{{count}} reports delivered"
+      },
+      "explainer": "The documents each standing committee received in {{year}}, from the CIA annual committee documents export, and the reports it delivered, as recorded in the CIA committee decisions export. The joint committees are left out.",
+      "table": {
+        "caption": "Documents received and reports delivered per committee in {{year}}",
+        "received": "Documents received"
+      }
     }
   },
   "billing": {

@@ -130,7 +130,7 @@ describe('committeesView — the Committees dashboard', () => {
   it('charts the top 10 committees with their names and codes, and lists all 16 in the table', () => {
     const result = build('2025');
     expect(result.chart.labels).toHaveLength(10);
-    expect(result.chart.labels.slice(0, 2)).toEqual(['Health and Welfare (SoU)', 'Transport (TU)']);
+    expect(result.chart.labels.slice(0, 2)).toEqual(['Health and Welfare (SoU)', 'Transport and Communications (TU)']);
     expect(result.chart.series[0]).toEqual({ label: '2025', data: [557, 498, 429, 378, 334, 321, 316, 249, 248, 219] });
     expect(result.chart).toMatchObject({ type: 'bar', horizontal: true, unit: 'count' });
     expect(result.table?.rows).toHaveLength(16);
