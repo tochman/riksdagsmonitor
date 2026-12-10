@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datakilde:</strong> Visualiseringer drevet av etterretningseksport fra CIA-plattformen. Data oppdateres ukentlig fra åpne data-API-er i Sveriges riksdag.",
       "more_dashboards": "🤝 Flere dashbord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgsyklus-etterretning (1994-2034)</span></a> <a href=\"parties_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiytelse og effektivitet</span></a> <a href=\"committees_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utvalgsytelse og nettverksanalyse</span></a> <a href=\"seasonal-patterns_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sesongmønstre i aktivitet (2002-2025)</span></a> <a href=\"pre-election_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Overvåkingsdashboard før valget (K4 2023-2025)</span></a> <a href=\"anomaly-detection_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalideteksjon og tidlig varslingssystem</span></a> <a href=\"ministers_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko og innflytelse for regjeringsministre</span></a> <a href=\"risk_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering og anomalideteksjon</span></a>",
-      "page_title": "🤝 Koalisjons- og stemmemønsteranalyse | Riksdagsmonitor"
+      "page_title": "Koalisjoner: hvilke partier som stemmer likt, og hvor ofte | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Hopp til hovedinnhold",
@@ -1098,9 +1098,84 @@
       "explainer": "Innstillinger per komité i hvert kvartal av {{year}}, etter datoen hver innstilling ble opprettet. Telte innstillinger: {{total}}."
     },
     "coalitions": {
-      "title": "Hvor ofte partier stemmer likt",
-      "finding": "{{pair}} stemte oftest likt: i {{share}} av avstemningene med begge",
-      "explainer": "For hvert partipar andelen avstemninger der begge stemte likt. Medlemmer uten parti telles ikke. Sammenlignede par: {{pairs}}."
+      "title": "Koalisjoner",
+      "lede": "Hvilke partier som stemmer likt, og hvor ofte.",
+      "pairLabel": "{{one}} og {{two}}",
+      "finding": {
+        "group": "Hvert par blant {{parties}} stemmer likt i {{share}} av avstemningene; ingen par på venstresiden kommer i nærheten",
+        "groupClose": "Hvert par blant {{parties}} stemmer likt i {{share}} av avstemningene; nærmest på venstresiden er {{otherPair}} med {{otherShare}}",
+        "pair": "{{pair}} stemmer likt i {{share}} av avstemningene; ingen par på venstresiden kommer i nærheten",
+        "pairClose": "{{pair}} stemmer likt i {{share}} av avstemningene; nærmest på venstresiden er {{otherPair}} med {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Hvert par blant {{parties}} stemte likt i {{share}} av avstemningene, de mest samstemte parene i salen, regnet over alle år i dataene.",
+        "closePair": "{{first}} og {{second}} stemte likt i {{share}} av avstemningene, det mest samstemte paret i salen, regnet over alle år i dataene.",
+        "otherSide": "På den andre siden står {{partner}} nærmest {{party}}, foran {{third}}.",
+        "pick": "Velg et par for å se hvor det stemte ulikt."
+      },
+      "figure": {
+        "closest": "Avstemninger der {{first}} og {{second}} stemte likt",
+        "left": "Det mest samstemte paret på venstresiden: {{first}} og {{second}}",
+        "leftNone": "Det mest samstemte paret på venstresiden",
+        "newcomer": "{{other}} og {{party}}, det mest samstemte paret med {{code}}",
+        "compared": "Sammenlignede avstemninger for hvert par",
+        "comparedFewer": "Sammenlignede avstemninger for hvert par ({{count}} for par med {{party}})",
+        "comparedSince": "Sammenlignede avstemninger for hvert par ({{count}} for par med {{party}}, som kom inn i Riksdagen i {{year}})"
+      },
+      "na": {
+        "noOther": "Hvert par i dataene omfatter et av de mest samstemte partiene."
+      },
+      "note": "Andel avstemninger der begge partiene stemte likt, alle år samlet. De {{shown}} øverste av {{total}} par.",
+      "noteAll": "Andel avstemninger der begge partiene stemte likt, alle år samlet. Alle {{total}} par.",
+      "dated": "Datoen er når eksporten sist ble oppdatert: eksporten summerer alle år og har ingen datokolonne.",
+      "source": "Kilde: eksporten om partienes samstemthet, like stemmer (aligned_votes) av felles avstemninger (shared_votes); avstemningene bak et par fra avstemningseksporten (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Andel avstemninger der begge partiene stemte likt, de {{shown}} mest samstemte parene",
+        "agreed": "Like avstemninger"
+      },
+      "drill": {
+        "title": "avstemninger der paret stemte ulikt, {{session}}",
+        "titleAll": "avstemninger der paret stemte ulikt",
+        "what": "avstemningene",
+        "link": "Åpne alle avstemninger der dette paret stemte ulikt",
+        "allYears": "Over alle år: av {{shared}} felles avstemninger stemte de likt i {{agreed}}.",
+        "session": "Avstemningene nedenfor er fra sesjonen {{session}}, den nyeste med data avstemning for avstemning: {{votes}} avstemninger, den siste {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nei",
+        "none": "De stemte likt i alle {{votes}} avstemninger i {{session}}.",
+        "noVotes": "De to partiene stemte ikke begge i {{session}}.",
+        "newest": "Sist de stemte ulikt i dataene var {{date}} ({{report}}).",
+        "never": "De har aldri stemt ulikt i dataene."
+      },
+      "youGet": {
+        "summary": "Hvilke partipar som oftest stemmer likt, og hvordan den andre siden står seg.",
+        "figures": "De mest samstemte parene, på venstresiden og med SD, og antall sammenlignede avstemninger, med dato og kilde.",
+        "comparison": "Hvor ofte hvert partipar stemmer likt, de ti mest samstemte side om side.",
+        "drill": "Avstemningene der et par stemte ulikt, hver med lenke til avstemningen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Hvilke partier stemmer likt, i hvert par?",
+      "lead": "Hvert partipar, alle år samlet.",
+      "explainer": "Andel avstemninger der begge partiene stemte likt, alle år samlet, for alle {{total}} par. Kilde: eksporten om partienes samstemthet (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Andel avstemninger der begge partiene stemte likt, alle {{total}} par"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Hvilke blokker holder sammen?",
+      "lead": "Samstemthet i regjeringen og i opposisjonen, per sesjon.",
+      "session": "Sesjon",
+      "government": "Regjeringspartier",
+      "opposition": "Opposisjonspartier",
+      "explainer": "Den gjennomsnittlige samstemtheten mellom hvert par av partier på samme side, {{first}} til {{last}}: i hver avstemning sammenlignes hvert par av regjeringspartier som begge tok stilling, og hvert par av opposisjonspartier; linjen er andelen av de sammenligningene der de to partiene stemte likt. Regjeringen er hvert parti med en statsråd på avstemningsdagen. En sesjon med en ettpartiregjering har ingen verdi for regjeringen. Kilde: avstemningseksporten (party_yes_votes, party_no_votes) og eksporten over regjeringsverv.",
+      "table": {
+        "caption": "Samstemthet i regjeringspartiene og i opposisjonspartiene, per sesjon",
+        "government": "Samstemthet mellom regjeringspartiene",
+        "opposition": "Samstemthet mellom opposisjonspartiene"
+      }
     },
     "electionCycle": {
       "title": "Valgsyklusen",

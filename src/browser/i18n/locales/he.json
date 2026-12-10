@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>ייחוס נתונים:</strong> הדמיות המופעלות על ידי יצוא מודיעין של פלטפורמת CIA. עדכוני נתונים מדי שבוע מממשקי API של נתונים פתוחים של הפרלמנט השוודי.",
       "more_dashboards": "🤝 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🤝 ניתוח קואליציה ודפוסי הצבעה | Riksdagsmonitor"
+      "page_title": "קואליציות: אילו מפלגות מצביעות באותו אופן, ובאיזו תדירות | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -1098,9 +1098,84 @@
       "explainer": "דוחות לפי ועדה בכל רבעון של {{year}}, לפי תאריך יצירת כל דוח. דוחות שנספרו: {{total}}."
     },
     "coalitions": {
-      "title": "באיזו תדירות מפלגות מצביעות באותו אופן",
-      "finding": "{{pair}} הצביעו באותו אופן הכי הרבה: ב-{{share}} מההצבעות שבהן השתתפו שתיהן",
-      "explainer": "לכל זוג מפלגות, שיעור ההצבעות שבהן שתיהן הצביעו באותו אופן. חברים ללא מפלגה אינם נספרים. זוגות שהושוו: {{pairs}}."
+      "title": "קואליציות",
+      "lede": "אילו מפלגות מצביעות באותו אופן, ובאיזו תדירות.",
+      "pairLabel": "{{one}} ו-{{two}}",
+      "finding": {
+        "group": "כל זוג מבין {{parties}} מצביע באותו אופן ב-{{share}} מההצבעות; אף זוג בשמאל אינו מתקרב לכך",
+        "groupClose": "כל זוג מבין {{parties}} מצביע באותו אופן ב-{{share}} מההצבעות; הזוג הקרוב ביותר בשמאל, {{otherPair}}, ב-{{otherShare}}",
+        "pair": "{{pair}} מצביעות באותו אופן ב-{{share}} מההצבעות; אף זוג בשמאל אינו מתקרב לכך",
+        "pairClose": "{{pair}} מצביעות באותו אופן ב-{{share}} מההצבעות; הזוג הקרוב ביותר בשמאל, {{otherPair}}, ב-{{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "כל זוג מבין {{parties}} הצביע באותו אופן ב-{{share}} מההצבעות, הזוגות הקרובים ביותר במליאה, בספירה על פני כל השנים בנתונים.",
+        "closePair": "{{first}} ו-{{second}} הצביעו באותו אופן ב-{{share}} מההצבעות, הזוג הקרוב ביותר במליאה, בספירה על פני כל השנים בנתונים.",
+        "otherSide": "בצד השני, השותפה הקרובה ביותר של {{party}} היא {{partner}}, לפני {{third}}.",
+        "pick": "בחרו זוג כדי לראות היכן הצביע אחרת."
+      },
+      "figure": {
+        "closest": "הצבעות שבהן {{first}} ו-{{second}} הצביעו באותו אופן",
+        "left": "הזוג הקרוב ביותר בשמאל: {{first}} ו-{{second}}",
+        "leftNone": "הזוג הקרוב ביותר בשמאל",
+        "newcomer": "{{other}} ו-{{party}}, הזוג הקרוב ביותר עם {{code}}",
+        "compared": "הצבעות שהושוו לכל זוג",
+        "comparedFewer": "הצבעות שהושוו לכל זוג ({{count}} לזוגות עם {{party}})",
+        "comparedSince": "הצבעות שהושוו לכל זוג ({{count}} לזוגות עם {{party}}, שנכנסה לפרלמנט ב-{{year}})"
+      },
+      "na": {
+        "noOther": "כל זוג בנתונים כולל אחת מהמפלגות הקרובות ביותר."
+      },
+      "note": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד. {{shown}} העליונים מתוך {{total}} זוגות.",
+      "noteAll": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד. כל {{total}} הזוגות.",
+      "dated": "תאריך הנתונים הוא העדכון האחרון של הייצוא: הייצוא מסכם את כל השנים ואין בו עמודת תאריך.",
+      "source": "מקור: ייצוא ההתאמה בין המפלגות, קולות תואמים (aligned_votes) מתוך הצבעות משותפות (shared_votes); ההצבעות מאחורי כל זוג מייצוא ההצבעות (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, {{shown}} הזוגות הקרובים ביותר",
+        "agreed": "קולות תואמים"
+      },
+      "drill": {
+        "title": "הצבעות שבהן הזוג הצביע אחרת, {{session}}",
+        "titleAll": "הצבעות שבהן הזוג הצביע אחרת",
+        "what": "ההצבעות",
+        "link": "פתחו את כל ההצבעות שבהן הזוג הזה הצביע אחרת",
+        "allYears": "על פני כל השנים: מתוך {{shared}} הצבעות משותפות הן הצביעו באותו אופן ב-{{agreed}}.",
+        "session": "ההצבעות להלן הן ממושב {{session}}, החדש ביותר עם נתונים לכל הצבעה: {{votes}} הצבעות, האחרונה ב-{{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "בעד",
+        "no": "נגד",
+        "none": "הן הצביעו באותו אופן בכל {{votes}} ההצבעות של {{session}}.",
+        "noVotes": "שתי המפלגות לא הצביעו שתיהן ב-{{session}}.",
+        "newest": "הפעם האחרונה שהצביעו אחרת בנתונים הייתה ב-{{date}} ({{report}}).",
+        "never": "הן מעולם לא נקטו עמדות מנוגדות בנתונים."
+      },
+      "youGet": {
+        "summary": "אילו זוגות מפלגות מצביעים באותו אופן לעתים קרובות ביותר, ואיך הצד השני משתווה.",
+        "figures": "הזוגות הקרובים ביותר, בשמאל ועם SD, ומספר ההצבעות שהושוו, עם תאריך ומקור.",
+        "comparison": "באיזו תדירות כל זוג מפלגות מצביע באותו אופן, עשרת הקרובים זה לצד זה.",
+        "drill": "ההצבעות שבהן זוג הצביע אחרת, כל אחת עם קישור להצבעה."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "אילו מפלגות מצביעות באותו אופן, בכל זוג?",
+      "lead": "כל זוג מפלגות, כל השנים יחד.",
+      "explainer": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד, לכל {{total}} הזוגות. מקור: ייצוא ההתאמה בין המפלגות (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל {{total}} הזוגות"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "אילו גושים נשארים מלוכדים?",
+      "lead": "הסכמה בתוך הממשלה ובתוך האופוזיציה, לפי מושב.",
+      "session": "מושב",
+      "government": "מפלגות הממשלה",
+      "opposition": "מפלגות האופוזיציה",
+      "explainer": "ההסכמה הממוצעת בין כל זוג מפלגות באותו צד, מ-{{first}} עד {{last}}: בכל הצבעה מושווה כל זוג מפלגות ממשלה ששתיהן נקטו עמדה, וכל זוג מפלגות אופוזיציה; הקו הוא שיעור ההשוואות שבהן שתי המפלגות הצביעו באותו אופן. הממשלה היא כל מפלגה עם שר ביום ההצבעה. למושב עם ממשלה של מפלגה אחת אין ערך לממשלה. מקור: ייצוא ההצבעות (party_yes_votes, party_no_votes) וייצוא התפקידים הממשלתיים.",
+      "table": {
+        "caption": "הסכמה בתוך מפלגות הממשלה ובתוך מפלגות האופוזיציה, לפי מושב",
+        "government": "הסכמה בין מפלגות הממשלה",
+        "opposition": "הסכמה בין מפלגות האופוזיציה"
+      }
     },
     "electionCycle": {
       "title": "מחזור הבחירות",

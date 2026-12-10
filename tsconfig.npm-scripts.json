@@ -41,8 +41,6 @@
     "dist",
     "scripts/build-csv-contracts-fixture.ts",
     "scripts/i18n-static-pages.ts",
-    "scripts/coalition-dashboard.ts",
-    "scripts/coalition-dashboard",
     "scripts/back-to-top.ts",
     "scripts/validate-articles-playwright.ts",
     "scripts/**/*.js"

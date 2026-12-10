@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>データ出典:</strong> CIA プラットフォームのインテリジェンス エクスポートを活用した視覚化。データはスウェーデン議会のオープンデータ API から毎週更新されます。",
       "more_dashboards": "🤝 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🤝 連立と投票パターン分析 | Riksdagsmonitor"
+      "page_title": "連立：どの政党が同じ投票をするか、どれくらいの頻度か | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -1098,9 +1098,84 @@
       "explainer": "{{year}}年の各四半期の委員会別報告書（報告書の作成日による）。数えた報告書：{{total}}。"
     },
     "coalitions": {
-      "title": "政党が同じ投票をする頻度",
-      "finding": "最も多く同じ投票をしたのは{{pair}}：両党が参加した採決の{{share}}",
-      "explainer": "政党の組ごとに、両党が同じ投票をした採決の割合。無所属の議員は数えません。比較した組：{{pairs}}。"
+      "title": "連立",
+      "lede": "どの政党が同じ投票をするか、そしてどれくらいの頻度か。",
+      "pairLabel": "{{one}}と{{two}}",
+      "finding": {
+        "group": "{{parties}}のどの組も採決の{{share}}で同じ投票をしています。左派のどの組もこれに及びません",
+        "groupClose": "{{parties}}のどの組も採決の{{share}}で同じ投票をしています。左派で最も近い組の{{otherPair}}は{{otherShare}}です",
+        "pair": "{{pair}}は採決の{{share}}で同じ投票をしています。左派のどの組もこれに及びません",
+        "pairClose": "{{pair}}は採決の{{share}}で同じ投票をしています。左派で最も近い組の{{otherPair}}は{{otherShare}}です"
+      },
+      "summary": {
+        "closeGroup": "{{parties}}のどの組も採決の{{share}}で同じ投票をしました。議場で最も近い組で、データの全年度で数えています。",
+        "closePair": "{{first}}と{{second}}は採決の{{share}}で同じ投票をしました。議場で最も近い組で、データの全年度で数えています。",
+        "otherSide": "反対側では、{{party}}に最も近いのは{{partner}}で、{{third}}がそれに続きます。",
+        "pick": "組を選ぶと、意見が分かれた採決が見られます。"
+      },
+      "figure": {
+        "closest": "{{first}}と{{second}}が同じ投票をした採決",
+        "left": "左派で最も近い組：{{first}}と{{second}}",
+        "leftNone": "左派で最も近い組",
+        "newcomer": "{{other}}と{{party}}、{{code}}を含む最も近い組",
+        "compared": "組ごとに比較した採決",
+        "comparedFewer": "組ごとに比較した採決（{{party}}を含む組は{{count}}）",
+        "comparedSince": "組ごとに比較した採決（{{year}}年に議会入りした{{party}}を含む組は{{count}}）"
+      },
+      "na": {
+        "noOther": "データのすべての組に、最も近い政党のいずれかが含まれています。"
+      },
+      "note": "両党が同じ投票をした採決の割合、全年度の合計。{{total}}組のうち上位{{shown}}組。",
+      "noteAll": "両党が同じ投票をした採決の割合、全年度の合計。全{{total}}組。",
+      "dated": "データの日付はエクスポートの最終更新日です。エクスポートは全年度を合計しており、日付の列がありません。",
+      "source": "出典：政党の一致に関するエクスポート、共通の採決（shared_votes）のうち同じ投票（aligned_votes）。組ごとの採決は採決エクスポート（party_yes_votes、party_no_votes）から。",
+      "table": {
+        "caption": "両党が同じ投票をした採決の割合、最も近い{{shown}}組",
+        "agreed": "同じ投票"
+      },
+      "drill": {
+        "title": "組の意見が分かれた採決、{{session}}",
+        "titleAll": "組の意見が分かれた採決",
+        "what": "採決",
+        "link": "この組の意見が分かれたすべての採決を開く",
+        "allYears": "全年度：共通の採決{{shared}}件のうち{{agreed}}件で同じ投票をしました。",
+        "session": "以下の採決は、採決ごとの記録がある最新の会期{{session}}のものです：採決{{votes}}件、最後は{{date}}。",
+        "item": "{{title}}（{{report}}）",
+        "detail": "{{date}} · {{one}} {{oneSide}}、{{two}} {{twoSide}}",
+        "yes": "賛成",
+        "no": "反対",
+        "none": "{{session}}の採決{{votes}}件すべてで同じ投票をしました。",
+        "noVotes": "{{session}}では両党がともに投票してはいません。",
+        "newest": "記録上で最後に意見が分かれたのは{{date}}（{{report}}）です。",
+        "never": "記録上、反対の立場をとったことはありません。"
+      },
+      "youGet": {
+        "summary": "どの政党の組が最も多く同じ投票をするか、そして反対側はどうか。",
+        "figures": "最も近い組（左派とSDを含む組）と比較した採決数、日付と出典つき。",
+        "comparison": "各政党の組が同じ投票をする頻度、最も近い10組を並べて。",
+        "drill": "組の意見が分かれた採決、それぞれ採決へのリンクつき。"
+      }
+    },
+    "coalitionsPairs": {
+      "title": "どの政党が同じ投票をするか、すべての組で？",
+      "lead": "すべての政党の組、全年度の合計。",
+      "explainer": "両党が同じ投票をした採決の割合、全年度の合計、全{{total}}組。出典：政党の一致に関するエクスポート（aligned_votes、shared_votes）。",
+      "table": {
+        "caption": "両党が同じ投票をした採決の割合、全{{total}}組"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "どの陣営がまとまっているか？",
+      "lead": "政府内と野党内の一致、会期ごと。",
+      "session": "会期",
+      "government": "与党",
+      "opposition": "野党",
+      "explainer": "同じ側にある政党の各組の平均一致度、{{first}}から{{last}}まで。各採決で、ともに立場を示した与党の各組と野党の各組を比較し、線は二党が同じ投票をした比較の割合です。政府とは採決日に大臣を出しているすべての政党です。単独政権の会期には政府の値がありません。出典：採決エクスポート（party_yes_votes、party_no_votes）と政府役職のエクスポート。",
+      "table": {
+        "caption": "与党内と野党内の一致、会期ごと",
+        "government": "与党間の一致度",
+        "opposition": "野党間の一致度"
+      }
     },
     "electionCycle": {
       "title": "選挙サイクル",

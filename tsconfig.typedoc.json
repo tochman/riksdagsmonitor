@@ -30,8 +30,6 @@
     "builds",
     "js/lib",
     "scripts/validate-articles-playwright.ts",
-    "scripts/coalition-dashboard.ts",
-    "scripts/coalition-dashboard/**",
     "tests",
     "cypress",
     "api"

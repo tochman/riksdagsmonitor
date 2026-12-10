@@ -102,27 +102,20 @@
       "slug": "coalitions",
       "frameworkId": "coalitions-framework",
       "containerId": "coalition-dashboard",
-      "canvasIds": ["votingAnomalyChart", "behavioralPatternsChart", "decisionTrendsChart"],
+      "note": "Re-recorded 2026-12-10 for US-0106 U9 (US8.1, AC8.1.3): the page was rebuilt on its board. The 5 old charts and their texts are gone, and the container now holds the 2 \"More charts\" as framework views.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.coalitions.title",
-        "dashboards.coalitions.behavioral_patterns",
-        "dashboards.coalitions.coalition_network_interactive",
-        "dashboards.coalitions.data_attribution_visualizations_powered_by",
-        "dashboards.coalitions.decision_trends_1990_2026",
-        "dashboards.coalitions.force_directed_graph_showing_coalition",
-        "dashboards.coalitions.historical_timeline_showing_annual_voting",
-        "dashboards.coalitions.interactive_analysis_of_coalition_dynamics",
-        "dashboards.coalitions.matrix_visualization_showing_cross_party",
-        "dashboards.coalitions.party_alignment_heat_map",
-        "dashboards.coalitions.party_voting_consistency_scores_measuring",
-        "dashboards.coalitions.scatter_plot_highlighting_unusual_voting",
-        "dashboards.coalitions.voting_anomalies_last_5_years"
+        "dashboardViews.coalitionsBlocs.lead",
+        "dashboardViews.coalitionsBlocs.title",
+        "dashboardViews.coalitionsPairs.lead",
+        "dashboardViews.coalitionsPairs.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "30e1a66b2fe7418a80498aba92f454340d07be94c4acc5ae2a0c2a03567abae5"
+      "containerHash": "d7a5f1b031b91de8f8193640fe1ad712c8d789ef42a95078f94a8c11375edfee"
     },
     {
       "file": "dashboards/committees.html",

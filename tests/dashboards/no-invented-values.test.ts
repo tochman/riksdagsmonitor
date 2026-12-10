@@ -67,6 +67,13 @@ describe('Dashboards invent no values (US2.1, FR2.1)', () => {
     for (const party of parties) expect(party.code, party.file).not.toMatch(/new Date\(\s*\)|Date\.now\(/);
   });
 
+  it('the Coalitions views show no date built from the current date, and the old module is gone (US-0106 U9)', () => {
+    expect(modules.find((m) => m.file.endsWith('dashboards/coalition-dashboard.ts'))).toBeUndefined();
+    const coalitions = modules.filter((m) => /dashboard-views\/(existing|summaries|pages)\/coalitions[\w-]*\.ts$/.test(m.file));
+    expect(coalitions.length).toBeGreaterThanOrEqual(5);
+    for (const view of coalitions) expect(view.code, view.file).not.toMatch(/new Date\(\s*\)|Date\.now\(/);
+  });
+
   it('no dashboard module passes a synthetic or mock source to the disclaimer', () => {
     const offenders = modules
       .filter((m) => m.code.includes('showDataSourceDisclaimer('))

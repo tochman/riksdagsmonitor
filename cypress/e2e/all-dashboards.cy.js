@@ -36,14 +36,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
     // dashboards-per-chart/election-cycle.cy.js.
     // Committees (US-0106 U10) is on the framework now; its spec is
     // dashboards-per-chart/committees.cy.js.
-    {
-      id: 'coalition-dashboard',
-      slug: 'coalitions',
-      name: 'Coalition Dashboard',
-      charts: ['votingAnomalyChart', 'behavioralPatternsChart', 'decisionTrendsChart'],
-      hasD3: true,
-      d3Container: 'coalitionNetwork'
-    },
+    // Coalitions (US-0106 U9) is on the framework now; its spec is
+    // dashboards-per-chart/coalitions.cy.js.
     // Seasonal patterns (US-0106 U15) is on the framework now; its spec is
     // dashboards-per-chart/seasonal-patterns.cy.js.
     // Pre-election (US-0106 U14) is on the framework now; its spec is
@@ -203,8 +197,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       expect(new Set(slugs).size).to.equal(slugs.length);
       expect(new Set(ids).size).to.equal(ids.length);
       // The pages rebuilt on the framework (US-0106) have their own specs and
-      // left this list; Coalitions, Ministers and Risk remain (after U8).
-      expect(slugs).to.deep.equal(['coalitions', 'ministers', 'risk']);
+      // left this list; Ministers and Risk remain (after U9).
+      expect(slugs).to.deep.equal(['ministers', 'risk']);
     });
 
     it('home page links the dashboard hub, and the hub links every dashboard slug', () => {
@@ -259,6 +253,12 @@ describe('All Dashboards - Comprehensive Coverage', () => {
       // framework view imported → CSV fetched → bars drawn.
       cy.get('[data-rm-dashboard="parties"]', { timeout: 60000 }).scrollIntoView();
       cy.get('[data-rm-dashboard="parties"] [data-testid="dashboard-bar"]', { timeout: 60000 }).should('have.length', 8);
+    });
+
+    it('coalitions dashboard draws its ten pair bars from the prepared CSV (US-0106 U9)', () => {
+      cy.visit('/dashboards/coalitions.html');
+      cy.get('[data-rm-dashboard="coalitions"]', { timeout: 60000 }).scrollIntoView();
+      cy.get('[data-rm-dashboard="coalitions"] [data-testid="dashboard-bar"]', { timeout: 60000 }).should('have.length', 10);
     });
   });
 });

@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>数据归属:</strong> 由 CIA 平台情报导出提供支持的可视化。瑞典议会开放数据 API 每周更新数据。",
       "more_dashboards": "🤝 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🤝 联盟与投票模式分析 | Riksdagsmonitor"
+      "page_title": "联盟：哪些政党投票相同，以及多久一次 | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "跳转到主要内容",
@@ -1098,9 +1098,84 @@
       "explainer": "{{year}}年每个季度各委员会的报告（按每份报告的创建日期）。统计的报告：{{total}}。"
     },
     "coalitions": {
-      "title": "政党投票相同的频率",
-      "finding": "投票相同最频繁的是{{pair}}：在两党都参与的表决中占{{share}}",
-      "explainer": "每对政党在两党都参与的表决中投票相同的比例。无党派议员不计入。比较的组合：{{pairs}}。"
+      "title": "联盟",
+      "lede": "哪些政党投票相同，以及多久一次。",
+      "pairLabel": "{{one}}和{{two}}",
+      "finding": {
+        "group": "{{parties}}中每一对在{{share}}的表决中投票相同；左翼没有一对能接近",
+        "groupClose": "{{parties}}中每一对在{{share}}的表决中投票相同；左翼最接近的一对{{otherPair}}为{{otherShare}}",
+        "pair": "{{pair}}在{{share}}的表决中投票相同；左翼没有一对能接近",
+        "pairClose": "{{pair}}在{{share}}的表决中投票相同；左翼最接近的一对{{otherPair}}为{{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "{{parties}}中每一对在{{share}}的表决中投票相同，是议会中最接近的组合，按数据中所有年份计算。",
+        "closePair": "{{first}}和{{second}}在{{share}}的表决中投票相同，是议会中最接近的一对，按数据中所有年份计算。",
+        "otherSide": "在另一边，与{{party}}最接近的是{{partner}}，其次是{{third}}。",
+        "pick": "选择一对，查看其分歧所在。"
+      },
+      "figure": {
+        "closest": "{{first}}和{{second}}投票相同的表决",
+        "left": "左翼最接近的一对：{{first}}和{{second}}",
+        "leftNone": "左翼最接近的一对",
+        "newcomer": "{{other}}和{{party}}，与{{code}}最接近的一对",
+        "compared": "每对比较的表决",
+        "comparedFewer": "每对比较的表决（含{{party}}的组合为{{count}}）",
+        "comparedSince": "每对比较的表决（含{{party}}的组合为{{count}}，该党于{{year}}年进入议会）"
+      },
+      "na": {
+        "noOther": "数据中的每一对都包含一个最接近的政党。"
+      },
+      "note": "两党投票相同的表决比例，所有年份合计。{{total}}对中的前{{shown}}对。",
+      "noteAll": "两党投票相同的表决比例，所有年份合计。全部{{total}}对。",
+      "dated": "数据日期是导出最后更新的日期：该导出汇总所有年份，没有日期列。",
+      "source": "来源：政党一致性导出，共同表决（shared_votes）中的相同投票（aligned_votes）；每对背后的表决来自表决导出（party_yes_votes、party_no_votes）。",
+      "table": {
+        "caption": "两党投票相同的表决比例，最接近的{{shown}}对",
+        "agreed": "相同投票"
+      },
+      "drill": {
+        "title": "该对出现分歧的表决，{{session}}",
+        "titleAll": "该对出现分歧的表决",
+        "what": "表决",
+        "link": "打开该对出现分歧的所有表决",
+        "allYears": "所有年份：在{{shared}}次共同表决中，有{{agreed}}次投票相同。",
+        "session": "以下表决来自{{session}}会期，即有逐项表决记录的最新会期：共{{votes}}次表决，最后一次在{{date}}。",
+        "item": "{{title}}（{{report}}）",
+        "detail": "{{date}} · {{one}} {{oneSide}}，{{two}} {{twoSide}}",
+        "yes": "赞成",
+        "no": "反对",
+        "none": "在{{session}}的全部{{votes}}次表决中投票相同。",
+        "noVotes": "两党在{{session}}没有都参与投票。",
+        "newest": "记录中最近一次分歧在{{date}}（{{report}}）。",
+        "never": "记录中从未站在对立面。"
+      },
+      "youGet": {
+        "summary": "哪些政党组合最常投票相同，以及另一边的情况。",
+        "figures": "最接近的组合（左翼及含SD的组合）和比较的表决数，附日期和来源。",
+        "comparison": "每对政党投票相同的频率，最接近的十对并列。",
+        "drill": "该对出现分歧的表决，每项均链接到表决。"
+      }
+    },
+    "coalitionsPairs": {
+      "title": "哪些政党投票相同，每一对如何？",
+      "lead": "每一对政党，所有年份合计。",
+      "explainer": "两党投票相同的表决比例，所有年份合计，全部{{total}}对。来源：政党一致性导出（aligned_votes、shared_votes）。",
+      "table": {
+        "caption": "两党投票相同的表决比例，全部{{total}}对"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "哪些阵营保持团结？",
+      "lead": "政府内部和反对派内部的一致性，按会期。",
+      "session": "会期",
+      "government": "执政党",
+      "opposition": "反对党",
+      "explainer": "同一阵营中每对政党的平均一致度，从{{first}}到{{last}}：每次表决中，比较每对都表明立场的执政党，以及每对反对党；线条是两党投票相同的比较所占比例。政府是在表决当天有部长的每个政党。一党政府的会期没有政府数值。来源：表决导出（party_yes_votes、party_no_votes）和政府职务导出。",
+      "table": {
+        "caption": "执政党内部和反对党内部的一致性，按会期",
+        "government": "执政党之间的一致度",
+        "opposition": "反对党之间的一致度"
+      }
     },
     "electionCycle": {
       "title": "选举周期",

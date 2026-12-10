@@ -146,4 +146,10 @@ describe('dashboard and hub styles (US-0405 U5, US1.8, FR1.2–FR1.5, NFR6)', ()
     expect(hubOwn, 'dashboard/styles.css').toBeLessThanOrEqual(pages['dashboard/index.html'] - baseline.sharedStylesheet.distBytes);
     expect(pages['dashboards/parties.html']).toBe(baseline.sharedStylesheet.distBytes);
   });
+
+  it('keeps no rules for the old Coalitions charts, which went with the old module (US-0106 U9)', () => {
+    const old = /#(coalitionNetwork|alignmentHeatMap)\b|#coalition-dashboard \.chart-card/;
+    const left = [...declarations('styles/foundation/dashboard.css', null), ...legacy()].filter((d) => d.selectors.some((s) => old.test(s)));
+    expect(left.map(where)).toEqual([]);
+  });
 });

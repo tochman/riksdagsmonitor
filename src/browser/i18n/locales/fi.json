@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datan lähde:</strong> Visualisoinnit perustuvat CIA Platformin tiedusteluvienteihin. Data päivittyy viikoittain Ruotsin parlamentin avoimen datan API-rajapinnoista.",
       "more_dashboards": "🤝 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🤝 Koalitio- ja äänestysmallianalyysi | Riksdagsmonitor"
+      "page_title": "Koalitiot: mitkä puolueet äänestävät samoin, ja kuinka usein | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -1098,9 +1098,84 @@
       "explainer": "Mietinnöt valiokunnittain vuoden {{year}} kullakin neljänneksellä, mietinnön luontipäivän mukaan. Lasketut mietinnöt: {{total}}."
     },
     "coalitions": {
-      "title": "Kuinka usein puolueet äänestävät samoin",
-      "finding": "{{pair}} äänestivät useimmin samoin: {{share}} äänestyksistä, joihin molemmat osallistuivat",
-      "explainer": "Kunkin puolueparin osuus äänestyksistä, joissa molemmat äänestivät samoin. Puolueettomia jäseniä ei lasketa. Verratut parit: {{pairs}}."
+      "title": "Koalitiot",
+      "lede": "Mitkä puolueet äänestävät samoin, ja kuinka usein.",
+      "pairLabel": "{{one}} ja {{two}}",
+      "finding": {
+        "group": "Jokainen pari puolueista {{parties}} äänestää samoin {{share}} äänestyksistä; mikään vasemmiston pari ei pääse lähelle",
+        "groupClose": "Jokainen pari puolueista {{parties}} äänestää samoin {{share}} äänestyksistä; vasemmiston lähin pari {{otherPair}} äänestää samoin {{otherShare}}",
+        "pair": "{{pair}} äänestävät samoin {{share}} äänestyksistä; mikään vasemmiston pari ei pääse lähelle",
+        "pairClose": "{{pair}} äänestävät samoin {{share}} äänestyksistä; vasemmiston lähin pari {{otherPair}} äänestää samoin {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Jokainen pari puolueista {{parties}} äänesti samoin {{share}} äänestyksistä, salin yksimielisimmät parit, laskettuna kaikilta aineiston vuosilta.",
+        "closePair": "{{first}} ja {{second}} äänestivät samoin {{share}} äänestyksistä, salin yksimielisin pari, laskettuna kaikilta aineiston vuosilta.",
+        "otherSide": "Toisella puolella puolueen {{party}} lähin kumppani on {{partner}}, ennen puoluetta {{third}}.",
+        "pick": "Valitse pari nähdäksesi, missä se äänesti eri tavoin."
+      },
+      "figure": {
+        "closest": "Äänestykset, joissa {{first}} ja {{second}} äänestivät samoin",
+        "left": "Vasemmiston yksimielisin pari: {{first}} ja {{second}}",
+        "leftNone": "Vasemmiston yksimielisin pari",
+        "newcomer": "{{other}} ja {{party}}, yksimielisin pari, jossa on {{code}}",
+        "compared": "Verratut äänestykset kutakin paria kohden",
+        "comparedFewer": "Verratut äänestykset kutakin paria kohden ({{count}} pareille, joissa on {{party}})",
+        "comparedSince": "Verratut äänestykset kutakin paria kohden ({{count}} pareille, joissa on {{party}}, joka tuli valtiopäiville vuonna {{year}})"
+      },
+      "na": {
+        "noOther": "Jokaisessa aineiston parissa on mukana jokin yksimielisimmistä puolueista."
+      },
+      "note": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä. {{shown}} ylintä {{total}} parista.",
+      "noteAll": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä. Kaikki {{total}} paria.",
+      "dated": "Päivämäärä on se, jolloin aineisto viimeksi päivitettiin: aineisto laskee kaikki vuodet yhteen eikä siinä ole päivämääräsaraketta.",
+      "source": "Lähde: puolueiden yksimielisyysaineisto, samoin annetut äänet (aligned_votes) yhteisistä äänestyksistä (shared_votes); parin takana olevat äänestykset äänestysaineistosta (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, {{shown}} yksimielisintä paria",
+        "agreed": "Samoin äänestetyt"
+      },
+      "drill": {
+        "title": "äänestykset, joissa pari äänesti eri tavoin, {{session}}",
+        "titleAll": "äänestykset, joissa pari äänesti eri tavoin",
+        "what": "äänestykset",
+        "link": "Avaa kaikki äänestykset, joissa tämä pari äänesti eri tavoin",
+        "allYears": "Kaikkina vuosina: {{shared}} yhteisestä äänestyksestä he äänestivät samoin {{agreed}}.",
+        "session": "Alla olevat äänestykset ovat valtiopäiviltä {{session}}, uusimmilta, joilta on äänestyskohtaiset tiedot: {{votes}} äänestystä, viimeinen {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "jaa",
+        "no": "ei",
+        "none": "He äänestivät samoin kaikissa {{votes}} äänestyksessä valtiopäivillä {{session}}.",
+        "noVotes": "Molemmat puolueet eivät äänestäneet valtiopäivillä {{session}}.",
+        "newest": "Viimeksi he äänestivät aineistossa eri tavoin {{date}} ({{report}}).",
+        "never": "He eivät ole koskaan äänestäneet eri tavoin aineistossa."
+      },
+      "youGet": {
+        "summary": "Mitkä puolueparit äänestävät useimmin samoin, ja miten toinen puoli vertautuu.",
+        "figures": "Yksimielisimmät parit, vasemmistossa ja SD:n kanssa, ja verrattujen äänestysten määrä, päivämäärän ja lähteen kera.",
+        "comparison": "Kuinka usein kukin puoluepari äänestää samoin, kymmenen yksimielisintä rinnakkain.",
+        "drill": "Äänestykset, joissa pari äänesti eri tavoin, kukin linkitettynä äänestykseen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Mitkä puolueet äänestävät samoin, joka parissa?",
+      "lead": "Jokainen puoluepari, kaikki vuodet yhteensä.",
+      "explainer": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä, kaikille {{total}} parille. Lähde: puolueiden yksimielisyysaineisto (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki {{total}} paria"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Mitkä blokit pysyvät koossa?",
+      "lead": "Yksimielisyys hallituksessa ja oppositiossa, valtiopäivittäin.",
+      "session": "Valtiopäivät",
+      "government": "Hallituspuolueet",
+      "opposition": "Oppositiopuolueet",
+      "explainer": "Keskimääräinen yksimielisyys kunkin samalla puolella olevan puolueparin välillä, {{first}}–{{last}}: jokaisessa äänestyksessä verrataan jokaista hallituspuolueiden paria, jotka molemmat ottivat kantaa, ja jokaista oppositiopuolueiden paria; viiva on niiden vertailujen osuus, joissa kaksi puoluetta äänesti samoin. Hallitus on jokainen puolue, jolla on ministeri äänestyspäivänä. Yhden puolueen hallituksen valtiopäivillä hallitukselle ei ole arvoa. Lähde: äänestysaineisto (party_yes_votes, party_no_votes) ja hallitustehtävien aineisto.",
+      "table": {
+        "caption": "Yksimielisyys hallituspuolueissa ja oppositiopuolueissa, valtiopäivittäin",
+        "government": "Yksimielisyys hallituspuolueiden kesken",
+        "opposition": "Yksimielisyys oppositiopuolueiden kesken"
+      }
     },
     "electionCycle": {
       "title": "Vaalikausi",

@@ -46,10 +46,11 @@ const DASHBOARDS = [
 
 /**
  * Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle,
- * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties).
+ * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties, U9: Coalitions).
  */
 const RELATED_ON_BOARD = {
   parties: ['coalitions', 'government-alignment', 'politician'],
+  coalitions: ['parties', 'government-alignment', 'close-votes'],
   committees: ['committee-workload', 'ministers', 'close-votes'],
   'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
   'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
@@ -246,9 +247,9 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['committees', 'productivity heatmap'],
   ['committees', 'decision effectiveness'],
   // coalitions
-  ['coalitions', 'coalition analysis'],
-  ['coalitions', 'voting patterns'],
-  ['coalitions', 'Tidö agreement'],
+  ['coalitions', 'parties voting alike'],
+  ['coalitions', 'party pairs'],
+  ['coalitions', 'government and opposition blocs'],
   // seasonal-patterns
   ['seasonal-patterns', 'seasonal patterns'],
   ['seasonal-patterns', 'votes per quarter'],
@@ -446,10 +447,10 @@ describe('U5 existing dashboards on the framework', () => {
 
 // D3 charts whose nodes, bars or cells are focusable are groups, not images:
 // an image may not hold interactive controls (WCAG 2.1 4.1.2, axe
-// nested-interactive), found by the U5 whole-page axe check.
+// nested-interactive), found by the U5 whole-page axe check. The Coalitions
+// network went with the old Coalitions module (US-0106 U9).
 describe('U5 interactive D3 containers are groups', () => {
   const containers = [
-    ['dashboards/coalitions.html', 'coalitionNetwork'],
     ['dashboards/ministers.html', 'ministryRiskHeatMap'],
     ['dashboards/risk.html', 'riskHeatMap'],
   ];

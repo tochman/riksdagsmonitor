@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>데이터 출처:</strong> CIA 플랫폼 인텔리전스 내보내기를 기반으로 한 시각화. 스웨덴 의회 공개 데이터 API를 통해 매주 데이터가 업데이트됩니다.",
       "more_dashboards": "🤝 더 많은 대시보드",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span></a> <a href=\"parties_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 정당 성과 및 효과성</span></a> <a href=\"committees_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span></a> <a href=\"seasonal-patterns_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 계절별 활동 패턴(2002-2025)</span></a> <a href=\"pre-election_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span></a> <a href=\"ministers_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span></a> <a href=\"risk_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 위험 평가 및 이상 탐지</span></a>",
-      "page_title": "🤝 연정 및 투표 패턴 분석 | Riksdagsmonitor"
+      "page_title": "연정: 어떤 정당들이 같은 표를 던지는지, 얼마나 자주인지 | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "본문으로 건너뛰기",
@@ -1098,9 +1098,84 @@
       "explainer": "{{year}}년 각 분기의 위원회별 보고서(각 보고서의 작성일 기준). 집계된 보고서: {{total}}."
     },
     "coalitions": {
-      "title": "정당들이 같은 표를 던지는 빈도",
-      "finding": "가장 자주 같은 표를 던진 쌍은 {{pair}}: 두 정당이 참여한 표결의 {{share}}",
-      "explainer": "정당 쌍마다 두 정당이 같은 표를 던진 표결의 비율입니다. 무소속 의원은 집계하지 않습니다. 비교한 쌍: {{pairs}}."
+      "title": "연정",
+      "lede": "어떤 정당들이 같은 표를 던지는지, 그리고 얼마나 자주인지.",
+      "pairLabel": "{{one}}과 {{two}}",
+      "finding": {
+        "group": "{{parties}} 중 모든 쌍이 표결의 {{share}}에서 같은 표를 던집니다. 좌파의 어떤 쌍도 근접하지 못합니다",
+        "groupClose": "{{parties}} 중 모든 쌍이 표결의 {{share}}에서 같은 표를 던집니다. 좌파에서 가장 가까운 쌍인 {{otherPair}}은 {{otherShare}}입니다",
+        "pair": "{{pair}}은 표결의 {{share}}에서 같은 표를 던집니다. 좌파의 어떤 쌍도 근접하지 못합니다",
+        "pairClose": "{{pair}}은 표결의 {{share}}에서 같은 표를 던집니다. 좌파에서 가장 가까운 쌍인 {{otherPair}}은 {{otherShare}}입니다"
+      },
+      "summary": {
+        "closeGroup": "{{parties}} 중 모든 쌍이 표결의 {{share}}에서 같은 표를 던졌습니다. 의회에서 가장 가까운 쌍들이며, 데이터의 모든 연도를 합산했습니다.",
+        "closePair": "{{first}}과 {{second}}은 표결의 {{share}}에서 같은 표를 던졌습니다. 의회에서 가장 가까운 쌍이며, 데이터의 모든 연도를 합산했습니다.",
+        "otherSide": "반대편에서 {{party}}에 가장 가까운 정당은 {{partner}}이며, 그다음이 {{third}}입니다.",
+        "pick": "쌍을 선택하면 어디서 갈라졌는지 볼 수 있습니다."
+      },
+      "figure": {
+        "closest": "{{first}}과 {{second}}이 같은 표를 던진 표결",
+        "left": "좌파에서 가장 가까운 쌍: {{first}}과 {{second}}",
+        "leftNone": "좌파에서 가장 가까운 쌍",
+        "newcomer": "{{other}}과 {{party}}, {{code}}가 포함된 가장 가까운 쌍",
+        "compared": "쌍마다 비교한 표결",
+        "comparedFewer": "쌍마다 비교한 표결({{party}}가 포함된 쌍은 {{count}})",
+        "comparedSince": "쌍마다 비교한 표결({{year}}년에 의회에 진입한 {{party}}가 포함된 쌍은 {{count}})"
+      },
+      "na": {
+        "noOther": "데이터의 모든 쌍에 가장 가까운 정당 중 하나가 포함되어 있습니다."
+      },
+      "note": "두 정당이 같은 표를 던진 표결의 비율, 모든 연도 합계. {{total}}쌍 중 상위 {{shown}}쌍.",
+      "noteAll": "두 정당이 같은 표를 던진 표결의 비율, 모든 연도 합계. 전체 {{total}}쌍.",
+      "dated": "데이터 날짜는 내보내기가 마지막으로 갱신된 날입니다. 내보내기는 모든 연도를 합산하며 날짜 열이 없습니다.",
+      "source": "출처: 정당 일치도 내보내기, 공동 표결(shared_votes) 중 같은 표(aligned_votes). 쌍별 표결은 표결 내보내기(party_yes_votes, party_no_votes)에서.",
+      "table": {
+        "caption": "두 정당이 같은 표를 던진 표결의 비율, 가장 가까운 {{shown}}쌍",
+        "agreed": "같은 표"
+      },
+      "drill": {
+        "title": "쌍이 갈라진 표결, {{session}}",
+        "titleAll": "쌍이 갈라진 표결",
+        "what": "표결",
+        "link": "이 쌍이 갈라진 모든 표결 열기",
+        "allYears": "모든 연도: 공동 표결 {{shared}}건 중 {{agreed}}건에서 같은 표를 던졌습니다.",
+        "session": "아래 표결은 표결별 기록이 있는 최신 회기 {{session}}의 것입니다: 표결 {{votes}}건, 마지막은 {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "찬성",
+        "no": "반대",
+        "none": "{{session}}의 표결 {{votes}}건 모두에서 같은 표를 던졌습니다.",
+        "noVotes": "{{session}}에는 두 정당이 모두 표결하지 않았습니다.",
+        "newest": "기록상 가장 최근에 갈라진 것은 {{date}}({{report}})입니다.",
+        "never": "기록상 반대 입장을 취한 적이 없습니다."
+      },
+      "youGet": {
+        "summary": "어떤 정당 쌍이 가장 자주 같은 표를 던지는지, 그리고 반대편은 어떤지.",
+        "figures": "가장 가까운 쌍(좌파와 SD 포함 쌍)과 비교한 표결 수, 날짜와 출처 포함.",
+        "comparison": "각 정당 쌍이 같은 표를 던지는 빈도, 가장 가까운 10쌍을 나란히.",
+        "drill": "쌍이 갈라진 표결, 각각 표결로 연결."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "어떤 정당들이 같은 표를 던지나, 모든 쌍에서?",
+      "lead": "모든 정당 쌍, 모든 연도 합계.",
+      "explainer": "두 정당이 같은 표를 던진 표결의 비율, 모든 연도 합계, 전체 {{total}}쌍. 출처: 정당 일치도 내보내기(aligned_votes, shared_votes).",
+      "table": {
+        "caption": "두 정당이 같은 표를 던진 표결의 비율, 전체 {{total}}쌍"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "어떤 진영이 단합하나?",
+      "lead": "정부 내와 야당 내의 일치, 회기별.",
+      "session": "회기",
+      "government": "여당",
+      "opposition": "야당",
+      "explainer": "같은 편에 있는 정당 쌍마다의 평균 일치도, {{first}}부터 {{last}}까지. 각 표결에서 둘 다 입장을 밝힌 여당 쌍과 야당 쌍을 각각 비교하며, 선은 두 정당이 같은 표를 던진 비교의 비율입니다. 정부는 표결일에 장관이 있는 모든 정당입니다. 단독 정부 회기에는 정부 값이 없습니다. 출처: 표결 내보내기(party_yes_votes, party_no_votes)와 정부 직위 내보내기.",
+      "table": {
+        "caption": "여당 내와 야당 내의 일치, 회기별",
+        "government": "여당 간 일치도",
+        "opposition": "야당 간 일치도"
+      }
     },
     "electionCycle": {
       "title": "선거 주기",

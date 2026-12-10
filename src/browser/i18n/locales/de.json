@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datenhinweis:</strong> Visualisierungen basieren auf Intelligence-Exporten der CIA-Plattform. Daten werden wöchentlich aus offenen Daten-APIs des schwedischen Parlaments aktualisiert.",
       "more_dashboards": "🤝 Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a> <a href=\"risk_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikobewertung &amp; Anomalieerkennung</span></a>",
-      "page_title": "🤝 Koalitions- & Abstimmungsmusteranalyse | Riksdagsmonitor"
+      "page_title": "Koalitionen: welche Parteien gleich abstimmen, und wie oft | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1098,9 +1098,84 @@
       "explainer": "Berichte pro Ausschuss in jedem Quartal {{year}}, nach dem Datum, an dem der Bericht erstellt wurde. Gezählte Berichte: {{total}}."
     },
     "coalitions": {
-      "title": "Wie oft Parteien gleich abstimmen",
-      "finding": "{{pair}} stimmten am häufigsten gleich ab: in {{share}} der Abstimmungen mit beiden",
-      "explainer": "Für jedes Parteipaar der Anteil der Abstimmungen, in denen beide gleich stimmten. Abgeordnete ohne Partei zählen nicht. Verglichene Paare: {{pairs}}."
+      "title": "Koalitionen",
+      "lede": "Welche Parteien gleich abstimmen, und wie oft.",
+      "pairLabel": "{{one}} und {{two}}",
+      "finding": {
+        "group": "Jedes Paar unter {{parties}} stimmt in {{share}} der Abstimmungen gleich; kein Paar auf der Linken kommt nahe heran",
+        "groupClose": "Jedes Paar unter {{parties}} stimmt in {{share}} der Abstimmungen gleich; das engste Paar auf der Linken, {{otherPair}}, in {{otherShare}}",
+        "pair": "{{pair}} stimmen in {{share}} der Abstimmungen gleich; kein Paar auf der Linken kommt nahe heran",
+        "pairClose": "{{pair}} stimmen in {{share}} der Abstimmungen gleich; das engste Paar auf der Linken, {{otherPair}}, in {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Jedes Paar unter {{parties}} stimmte in {{share}} der Abstimmungen gleich, die engsten Paare im Plenum, gezählt über alle Jahre der Daten.",
+        "closePair": "{{first}} und {{second}} stimmten in {{share}} der Abstimmungen gleich, das engste Paar im Plenum, gezählt über alle Jahre der Daten.",
+        "otherSide": "Auf der anderen Seite steht {{partner}} {{party}} am nächsten, vor {{third}}.",
+        "pick": "Wählen Sie ein Paar, um zu sehen, wo es unterschiedlich stimmte."
+      },
+      "figure": {
+        "closest": "Abstimmungen, in denen {{first}} und {{second}} gleich stimmten",
+        "left": "Das engste Paar auf der Linken: {{first}} und {{second}}",
+        "leftNone": "Das engste Paar auf der Linken",
+        "newcomer": "{{other}} und {{party}}, das engste Paar mit {{code}}",
+        "compared": "Verglichene Abstimmungen je Paar",
+        "comparedFewer": "Verglichene Abstimmungen je Paar ({{count}} für Paare mit {{party}})",
+        "comparedSince": "Verglichene Abstimmungen je Paar ({{count}} für Paare mit {{party}}, seit {{year}} im Reichstag)"
+      },
+      "na": {
+        "noOther": "Jedes Paar in den Daten enthält eine der engsten Parteien."
+      },
+      "note": "Anteil der Abstimmungen, in denen beide Parteien gleich stimmten, alle Jahre zusammen. Die obersten {{shown}} von {{total}} Paaren.",
+      "noteAll": "Anteil der Abstimmungen, in denen beide Parteien gleich stimmten, alle Jahre zusammen. Alle {{total}} Paare.",
+      "dated": "Das Datum ist die letzte Aktualisierung des Exports: Der Export fasst alle Jahre zusammen und hat keine Datumsspalte.",
+      "source": "Quelle: der Export zur Übereinstimmung der Parteien, gleiche Stimmen (aligned_votes) von gemeinsamen Abstimmungen (shared_votes); die Abstimmungen hinter einem Paar aus dem Abstimmungsexport (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Anteil der Abstimmungen, in denen beide Parteien gleich stimmten, die {{shown}} engsten Paare",
+        "agreed": "Gleiche Abstimmungen"
+      },
+      "drill": {
+        "title": "Abstimmungen, in denen das Paar unterschiedlich stimmte, {{session}}",
+        "titleAll": "Abstimmungen, in denen das Paar unterschiedlich stimmte",
+        "what": "die Abstimmungen",
+        "link": "Alle Abstimmungen öffnen, in denen dieses Paar unterschiedlich stimmte",
+        "allYears": "Über alle Jahre: von {{shared}} gemeinsamen Abstimmungen stimmten sie in {{agreed}} gleich.",
+        "session": "Die Abstimmungen unten stammen aus der Sitzungsperiode {{session}}, der neuesten mit Daten zu jeder Abstimmung: {{votes}} Abstimmungen, die letzte am {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nein",
+        "none": "Sie stimmten in allen {{votes}} Abstimmungen von {{session}} gleich.",
+        "noVotes": "Die beiden Parteien stimmten in {{session}} nicht beide ab.",
+        "newest": "Zuletzt stimmten sie in den Daten am {{date}} ({{report}}) unterschiedlich.",
+        "never": "Sie stimmten in den Daten nie unterschiedlich."
+      },
+      "youGet": {
+        "summary": "Welche Parteipaare am häufigsten gleich stimmen, und wie die andere Seite abschneidet.",
+        "figures": "Die engsten Paare, auf der Linken und mit SD, und die verglichenen Abstimmungen, mit Datum und Quelle.",
+        "comparison": "Wie oft jedes Parteipaar gleich stimmt, die zehn engsten nebeneinander.",
+        "drill": "Die Abstimmungen, in denen ein Paar unterschiedlich stimmte, jeweils mit Link zur Abstimmung."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Welche Parteien stimmen gleich, in jedem Paar?",
+      "lead": "Jedes Parteipaar, alle Jahre zusammen.",
+      "explainer": "Anteil der Abstimmungen, in denen beide Parteien gleich stimmten, alle Jahre zusammen, für alle {{total}} Paare. Quelle: der Export zur Übereinstimmung der Parteien (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Anteil der Abstimmungen, in denen beide Parteien gleich stimmten, alle {{total}} Paare"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Welche Blöcke halten zusammen?",
+      "lead": "Übereinstimmung in der Regierung und in der Opposition, je Sitzungsperiode.",
+      "session": "Sitzungsperiode",
+      "government": "Regierungsparteien",
+      "opposition": "Oppositionsparteien",
+      "explainer": "Die durchschnittliche Übereinstimmung zwischen jedem Paar von Parteien auf derselben Seite, {{first}} bis {{last}}: In jeder Abstimmung wird jedes Paar von Regierungsparteien verglichen, die beide eine Position bezogen, und jedes Paar von Oppositionsparteien; die Linie ist der Anteil dieser Vergleiche, in denen beide Parteien gleich stimmten. Zur Regierung zählt jede Partei mit einem Minister am Tag der Abstimmung. Eine Sitzungsperiode mit einer Einparteienregierung hat keinen Wert für die Regierung. Quelle: der Abstimmungsexport (party_yes_votes, party_no_votes) und der Export der Regierungsämter.",
+      "table": {
+        "caption": "Übereinstimmung in den Regierungsparteien und in den Oppositionsparteien, je Sitzungsperiode",
+        "government": "Übereinstimmung unter den Regierungsparteien",
+        "opposition": "Übereinstimmung unter den Oppositionsparteien"
+      }
     },
     "electionCycle": {
       "title": "Wahlperiode",

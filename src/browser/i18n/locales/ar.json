@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>نسبة البيانات:</strong> التصورات مدعومة بصادرات استخبارات منصة CIA. تُحدَّث البيانات أسبوعياً من واجهات بيانات البرلمان السويدي المفتوحة.",
       "more_dashboards": "🤝 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🤝 تحليل الائتلاف وأنماط التصويت | Riksdagsmonitor"
+      "page_title": "الائتلافات: أي الأحزاب تصوّت بالطريقة نفسها، وكم مرة | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -1098,9 +1098,84 @@
       "explainer": "التقارير لكل لجنة في كل ربع من {{year}}، حسب تاريخ إنشاء كل تقرير. التقارير المحسوبة: {{total}}."
     },
     "coalitions": {
-      "title": "كم مرة تصوّت الأحزاب بالطريقة نفسها",
-      "finding": "صوّت {{pair}} بالطريقة نفسها أكثر من غيرهما: في {{share}} من عمليات التصويت التي شارك فيها الاثنان",
-      "explainer": "لكل زوج من الأحزاب، نسبة عمليات التصويت التي صوّت فيها الاثنان بالطريقة نفسها. لا يُحسب الأعضاء بلا حزب. الأزواج المقارنة: {{pairs}}."
+      "title": "الائتلافات",
+      "lede": "أي الأحزاب تصوّت بالطريقة نفسها، وكم مرة.",
+      "pairLabel": "{{one}} و{{two}}",
+      "finding": {
+        "group": "كل زوج من {{parties}} يصوّت بالطريقة نفسها في {{share}} من عمليات التصويت؛ لا يقترب أي زوج من اليسار من ذلك",
+        "groupClose": "كل زوج من {{parties}} يصوّت بالطريقة نفسها في {{share}} من عمليات التصويت؛ وأقرب زوج في اليسار، {{otherPair}}، في {{otherShare}}",
+        "pair": "{{pair}} يصوّتان بالطريقة نفسها في {{share}} من عمليات التصويت؛ لا يقترب أي زوج من اليسار من ذلك",
+        "pairClose": "{{pair}} يصوّتان بالطريقة نفسها في {{share}} من عمليات التصويت؛ وأقرب زوج في اليسار، {{otherPair}}، في {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "صوّت كل زوج من {{parties}} بالطريقة نفسها في {{share}} من عمليات التصويت، وهي أقرب الأزواج في المجلس، محسوبة على جميع السنوات في البيانات.",
+        "closePair": "صوّت {{first}} و{{second}} بالطريقة نفسها في {{share}} من عمليات التصويت، وهما أقرب زوج في المجلس، محسوبة على جميع السنوات في البيانات.",
+        "otherSide": "على الجانب الآخر، أقرب شريك لـ{{party}} هو {{partner}}، يليه {{third}}.",
+        "pick": "اختر زوجًا لترى أين اختلف تصويته."
+      },
+      "figure": {
+        "closest": "عمليات التصويت التي صوّت فيها {{first}} و{{second}} بالطريقة نفسها",
+        "left": "أقرب زوج في اليسار: {{first}} و{{second}}",
+        "leftNone": "أقرب زوج في اليسار",
+        "newcomer": "{{other}} و{{party}}، أقرب زوج مع {{code}}",
+        "compared": "عمليات التصويت المقارنة لكل زوج",
+        "comparedFewer": "عمليات التصويت المقارنة لكل زوج ({{count}} للأزواج مع {{party}})",
+        "comparedSince": "عمليات التصويت المقارنة لكل زوج ({{count}} للأزواج مع {{party}}، الذي دخل البرلمان عام {{year}})"
+      },
+      "na": {
+        "noOther": "كل زوج في البيانات يضم أحد أقرب الأحزاب."
+      },
+      "note": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا. أعلى {{shown}} من {{total}} زوجًا.",
+      "noteAll": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا. جميع الأزواج الـ{{total}}.",
+      "dated": "تاريخ البيانات هو آخر تحديث للتصدير: يجمع التصدير كل السنوات ولا يحتوي على عمود للتاريخ.",
+      "source": "المصدر: تصدير توافق الأحزاب، الأصوات المتطابقة (aligned_votes) من عمليات التصويت المشتركة (shared_votes)؛ وعمليات التصويت وراء كل زوج من تصدير عمليات التصويت (party_yes_votes، party_no_votes).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، أقرب {{shown}} أزواج",
+        "agreed": "أصوات متطابقة"
+      },
+      "drill": {
+        "title": "عمليات التصويت التي اختلف فيها الزوج، {{session}}",
+        "titleAll": "عمليات التصويت التي اختلف فيها الزوج",
+        "what": "عمليات التصويت",
+        "link": "افتح كل عمليات التصويت التي اختلف فيها هذا الزوج",
+        "allYears": "على مدى كل السنوات: من {{shared}} عملية تصويت مشتركة صوّتا بالطريقة نفسها في {{agreed}}.",
+        "session": "عمليات التصويت أدناه من الدورة {{session}}، أحدث دورة ببيانات لكل عملية تصويت: {{votes}} عملية تصويت، آخرها في {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}، {{two}} {{twoSide}}",
+        "yes": "نعم",
+        "no": "لا",
+        "none": "صوّتا بالطريقة نفسها في جميع عمليات التصويت الـ{{votes}} في {{session}}.",
+        "noVotes": "لم يصوّت الحزبان كلاهما في {{session}}.",
+        "newest": "آخر اختلاف بينهما في البيانات كان في {{date}} ({{report}}).",
+        "never": "لم يتخذا قط موقفين متعارضين في البيانات."
+      },
+      "youGet": {
+        "summary": "أي أزواج الأحزاب تصوّت بالطريقة نفسها أكثر، وكيف يبدو الجانب الآخر.",
+        "figures": "أقرب الأزواج، في اليسار ومع SD، وعدد عمليات التصويت المقارنة، مع التاريخ والمصدر.",
+        "comparison": "كم مرة يصوّت كل زوج من الأحزاب بالطريقة نفسها، أقرب عشرة جنبًا إلى جنب.",
+        "drill": "عمليات التصويت التي اختلف فيها زوج، كل منها مع رابط إلى التصويت."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "أي الأحزاب تصوّت بالطريقة نفسها، في كل زوج؟",
+      "lead": "كل زوج من الأحزاب، جميع السنوات معًا.",
+      "explainer": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا، لجميع الأزواج الـ{{total}}. المصدر: تصدير توافق الأحزاب (aligned_votes، shared_votes).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع الأزواج الـ{{total}}"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "أي الكتل تبقى متماسكة؟",
+      "lead": "التوافق داخل الحكومة وداخل المعارضة، لكل دورة.",
+      "session": "الدورة",
+      "government": "أحزاب الحكومة",
+      "opposition": "أحزاب المعارضة",
+      "explainer": "متوسط التوافق بين كل زوج من الأحزاب في الجانب نفسه، من {{first}} إلى {{last}}: في كل عملية تصويت يُقارن كل زوج من أحزاب الحكومة اتخذ كلاهما موقفًا، وكل زوج من أحزاب المعارضة؛ والخط هو نسبة تلك المقارنات التي صوّت فيها الحزبان بالطريقة نفسها. الحكومة هي كل حزب له وزير في يوم التصويت. الدورة ذات حكومة الحزب الواحد ليس لها قيمة للحكومة. المصدر: تصدير عمليات التصويت (party_yes_votes، party_no_votes) وتصدير المناصب الحكومية.",
+      "table": {
+        "caption": "التوافق داخل أحزاب الحكومة وداخل أحزاب المعارضة، لكل دورة",
+        "government": "التوافق بين أحزاب الحكومة",
+        "opposition": "التوافق بين أحزاب المعارضة"
+      }
     },
     "electionCycle": {
       "title": "الدورة الانتخابية",

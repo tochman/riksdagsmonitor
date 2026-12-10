@@ -30,6 +30,21 @@
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
     },
+    "coalitions-blocs.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "coalitions-pairs.csv": {
+      "asOf": "2026-06-30",
+      "source": "party/distribution_coalition_alignment.csv",
+      "rule": "export-refreshed"
+    },
+    "coalitions-splits.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
     "committee-workload.csv": {
       "asOf": "2025-12-29",
       "source": "view_riksdagen_committee_decisions.csv",

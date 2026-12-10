@@ -41,19 +41,6 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'coalition-dashboard': {
-    module: 'src/browser/dashboards/coalition-dashboard.ts',
-    csvFiles: [
-      'party/distribution_coalition_alignment.csv',
-      'parties/distribution_behavioral_patterns_by_party.csv',
-      'parties/distribution_decision_patterns_by_party.csv',
-      'anomaly/distribution_anomaly_by_party.csv',
-      'voting/distribution_annual_party_votes.csv',
-      'voting/distribution_decision_trends.csv',
-      'distribution_party_momentum.csv'
-    ]
-  },
-
   'ministry-dashboard': {
     module: 'src/browser/dashboards/ministry-dashboard.ts',
     csvFiles: [
@@ -291,10 +278,6 @@ describe('Dashboard-CSV Data Integrity', () => {
     const DASHBOARD_COLUMN_REQUIREMENTS = {
       'stats-loader': {
         columns: ['object_name', 'row_count', 'status'],
-      },
-      'coalition-dashboard': {
-        columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',
-          'anomaly_classification', 'avg_rebellions', 'politician_count', 'vote_count', 'year'],
       },
       'ministry-dashboard': {
         columns: ['ministry_name', 'documents_produced', 'risk_level', 'year',

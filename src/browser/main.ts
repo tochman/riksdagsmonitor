@@ -84,8 +84,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadFrameworkView(() => import('./dashboard-views/pages/committees.js')),
   },
   {
+    // US-0106 U9: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'coalition-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/coalition-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/coalitions.js')),
   },
   {
     // US-0106 U15: the main view on the framework; the page has no "More charts".

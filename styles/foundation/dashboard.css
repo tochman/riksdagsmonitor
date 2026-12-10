@@ -370,17 +370,7 @@
   overflow-x: auto;
 }
 
-#coalition-dashboard .chart-card {
-  min-block-size: 400px;
-}
-
-#coalitionNetwork,
-#alignmentHeatMap {
-  position: relative;
-  min-block-size: 500px;
-}
-
-:is(#riskHeatMap, #seasonal-heatmap, #severity-heatmap, #coalitionNetwork, #alignmentHeatMap) svg {
+:is(#riskHeatMap, #seasonal-heatmap, #severity-heatmap) svg {
   display: block;
   max-inline-size: none;
 }
@@ -429,11 +419,6 @@
 
   #seasonal-heatmap {
     min-block-size: 400px;
-  }
-
-  #coalitionNetwork,
-  #alignmentHeatMap {
-    min-block-size: 350px;
   }
 }
 

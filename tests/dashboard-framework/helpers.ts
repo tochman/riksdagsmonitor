@@ -20,6 +20,7 @@ import type { LoadedTables, Translate } from '../../src/browser/dashboard-framew
 import { summaryCsv, type SummaryTable } from '../../src/browser/dashboard-views/summaries.js';
 import { ANOMALY_DETECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/anomaly-detection.js';
 import { ATTENDANCE_EXPORTS } from '../../src/browser/dashboard-views/summaries/attendance.js';
+import { COALITIONS_EXPORTS } from '../../src/browser/dashboard-views/summaries/coalitions.js';
 import { ELECTION_CYCLE_EXPORTS } from '../../src/browser/dashboard-views/summaries/election-cycle.js';
 import { PARTIES_EXPORTS } from '../../src/browser/dashboard-views/summaries/parties.js';
 import { PRE_ELECTION_EXPORTS } from '../../src/browser/dashboard-views/summaries/pre-election.js';
@@ -173,6 +174,17 @@ export function copyPartiesFixtures(ciaDir: string): void {
     mkdirSync(dirname(path), { recursive: true });
     copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
   }
+}
+
+/**
+ * Copy the Coalitions builder's pairs export fixture (US-0106 U9) into
+ * `ciaDir`. Its other exports, the ballots and the government roles, are the
+ * ones `ballots.csv` and `government-roles.csv` already place.
+ */
+export function copyCoalitionsFixtures(ciaDir: string): void {
+  const path = join(ciaDir, COALITIONS_EXPORTS.pairs);
+  mkdirSync(dirname(path), { recursive: true });
+  copyFileSync(join(ROOT, 'tests', 'fixtures', 'dashboard-views', 'coalition-alignment.csv'), path);
 }
 
 /** The same tables with every row removed (header-only files). */

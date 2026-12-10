@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datakälla:</strong> Visualiseringar drivna av CIA-plattformens underrättelseexporter. Data uppdateras veckovis från Sveriges riksdags öppna data-API:er.",
       "more_dashboards": "🤝 Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a> <a href=\"risk_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskbedömning &amp; avvikelsedetektering</span></a>",
-      "page_title": "🤝 Koalitions- och röstmönsteranalys | Riksdagsmonitor"
+      "page_title": "Koalitioner: vilka partier som röstar lika, och hur ofta | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -1098,9 +1098,84 @@
       "explainer": "Betänkanden per utskott i varje kvartal {{year}}, efter datumet då betänkandet skapades. Räknade betänkanden: {{total}}."
     },
     "coalitions": {
-      "title": "Hur ofta partier röstar lika",
-      "finding": "{{pair}} röstade oftast lika: i {{share}} av omröstningarna där båda deltog",
-      "explainer": "För varje partipar: andelen omröstningar där båda röstade likadant. Ledamöter utan parti räknas inte. Jämförda par: {{pairs}}."
+      "title": "Koalitioner",
+      "lede": "Vilka partier som röstar lika, och hur ofta.",
+      "pairLabel": "{{one}} och {{two}}",
+      "finding": {
+        "group": "Varje par bland {{parties}} röstar lika i {{share}} av voteringarna; inget par på vänsterkanten kommer i närheten",
+        "groupClose": "Varje par bland {{parties}} röstar lika i {{share}} av voteringarna; närmast på vänsterkanten är {{otherPair}} med {{otherShare}}",
+        "pair": "{{pair}} röstar lika i {{share}} av voteringarna; inget par på vänsterkanten kommer i närheten",
+        "pairClose": "{{pair}} röstar lika i {{share}} av voteringarna; närmast på vänsterkanten är {{otherPair}} med {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Varje par bland {{parties}} röstade likadant i {{share}} av voteringarna, de mest eniga paren i kammaren, räknat över alla år i uppgifterna.",
+        "closePair": "{{first}} och {{second}} röstade likadant i {{share}} av voteringarna, det mest eniga paret i kammaren, räknat över alla år i uppgifterna.",
+        "otherSide": "På andra sidan står {{partner}} närmast {{party}}, före {{third}}.",
+        "pick": "Välj ett par för att se var det röstade olika."
+      },
+      "figure": {
+        "closest": "Voteringar där {{first}} och {{second}} röstade lika",
+        "left": "Det mest eniga paret på vänsterkanten: {{first}} och {{second}}",
+        "leftNone": "Det mest eniga paret på vänsterkanten",
+        "newcomer": "{{other}} och {{party}}, det mest eniga paret med {{code}}",
+        "compared": "Jämförda voteringar för varje par",
+        "comparedFewer": "Jämförda voteringar för varje par ({{count}} för par med {{party}})",
+        "comparedSince": "Jämförda voteringar för varje par ({{count}} för par med {{party}}, som kom in i riksdagen {{year}})"
+      },
+      "na": {
+        "noOther": "Varje par i uppgifterna innehåller något av de mest eniga partierna."
+      },
+      "note": "Andel voteringar där båda partierna röstade likadant, alla år sammantaget. De {{shown}} översta av {{total}} par.",
+      "noteAll": "Andel voteringar där båda partierna röstade likadant, alla år sammantaget. Alla {{total}} par.",
+      "dated": "Datumet är när exporten senast uppdaterades: exporten summerar alla år och har ingen datumkolumn.",
+      "source": "Källa: exporten om partiernas samstämmighet, lika röstade voteringar (aligned_votes) av gemensamma voteringar (shared_votes); voteringarna bakom ett par från voteringsexporten (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Andel voteringar där båda partierna röstade likadant, de {{shown}} mest eniga paren",
+        "agreed": "Lika röstade voteringar"
+      },
+      "drill": {
+        "title": "voteringar där paret röstade olika, {{session}}",
+        "titleAll": "voteringar där paret röstade olika",
+        "what": "voteringarna",
+        "link": "Öppna alla voteringar där det här paret röstade olika",
+        "allYears": "Över alla år: av {{shared}} gemensamma voteringar röstade de lika i {{agreed}}.",
+        "session": "Voteringarna nedan är från riksmötet {{session}}, det senaste med uppgifter votering för votering: {{votes}} voteringar, den sista den {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nej",
+        "none": "De röstade likadant i alla {{votes}} voteringar under {{session}}.",
+        "noVotes": "De två partierna röstade inte båda under {{session}}.",
+        "newest": "Senast de röstade olika i uppgifterna var den {{date}} ({{report}}).",
+        "never": "De har aldrig röstat olika i uppgifterna."
+      },
+      "youGet": {
+        "summary": "Vilka partipar som oftast röstar lika, och hur den andra sidan står sig.",
+        "figures": "De mest eniga paren, på vänsterkanten och med SD, och antalet jämförda voteringar, med datum och källa.",
+        "comparison": "Hur ofta varje partipar röstar lika, de tio mest eniga sida vid sida.",
+        "drill": "Voteringarna där ett par röstade olika, var och en länkad till voteringen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Vilka partier röstar lika, i varje par?",
+      "lead": "Varje partipar, alla år sammantaget.",
+      "explainer": "Andel voteringar där båda partierna röstade likadant, alla år sammantaget, för alla {{total}} par. Källa: exporten om partiernas samstämmighet (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Andel voteringar där båda partierna röstade likadant, alla {{total}} par"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Vilka block håller ihop?",
+      "lead": "Enighet inom regeringen och inom oppositionen, per riksmöte.",
+      "session": "Riksmöte",
+      "government": "Regeringspartier",
+      "opposition": "Oppositionspartier",
+      "explainer": "Den genomsnittliga samstämmigheten mellan varje par av partier på samma sida, {{first}} till {{last}}: i varje votering jämförs varje par av regeringspartier som båda tog ställning, och varje par av oppositionspartier; linjen är andelen av de jämförelserna där de två partierna röstade likadant. Regeringen är varje parti med en minister på voteringsdagen. Ett riksmöte med en enpartiregering har inget värde för regeringen. Källa: voteringsexporten (party_yes_votes, party_no_votes) och exporten över regeringsuppdrag.",
+      "table": {
+        "caption": "Enighet inom regeringspartierna och inom oppositionspartierna, per riksmöte",
+        "government": "Samstämmighet mellan regeringspartierna",
+        "opposition": "Samstämmighet mellan oppositionspartierna"
+      }
     },
     "electionCycle": {
       "title": "Valcykeln",

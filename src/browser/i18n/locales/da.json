@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datakilde:</strong> Visualiseringer drevet af CIA-platformens efterretningseksporter. Data opdateres ugentligt fra Sveriges riksdags åbne data-API'er.",
       "more_dashboards": "🤝 Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🤝 Koalitions- og afstemnings­mønsteranalyse | Riksdagsmonitor"
+      "page_title": "Koalitioner: hvilke partier der stemmer ens, og hvor ofte | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -1098,9 +1098,84 @@
       "explainer": "Betænkninger pr. udvalg i hvert kvartal af {{year}}, efter datoen hver betænkning blev oprettet. Talte betænkninger: {{total}}."
     },
     "coalitions": {
-      "title": "Hvor ofte partier stemmer ens",
-      "finding": "{{pair}} stemte oftest ens: i {{share}} af afstemningerne med begge",
-      "explainer": "For hvert partipar andelen af afstemninger, hvor begge stemte ens. Medlemmer uden parti tælles ikke. Sammenlignede par: {{pairs}}."
+      "title": "Koalitioner",
+      "lede": "Hvilke partier der stemmer ens, og hvor ofte.",
+      "pairLabel": "{{one}} og {{two}}",
+      "finding": {
+        "group": "Hvert par blandt {{parties}} stemmer ens i {{share}} af afstemningerne; intet par på venstrefløjen kommer i nærheden",
+        "groupClose": "Hvert par blandt {{parties}} stemmer ens i {{share}} af afstemningerne; nærmest på venstrefløjen er {{otherPair}} med {{otherShare}}",
+        "pair": "{{pair}} stemmer ens i {{share}} af afstemningerne; intet par på venstrefløjen kommer i nærheden",
+        "pairClose": "{{pair}} stemmer ens i {{share}} af afstemningerne; nærmest på venstrefløjen er {{otherPair}} med {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Hvert par blandt {{parties}} stemte ens i {{share}} af afstemningerne, de mest enige par i salen, talt over alle år i dataene.",
+        "closePair": "{{first}} og {{second}} stemte ens i {{share}} af afstemningerne, det mest enige par i salen, talt over alle år i dataene.",
+        "otherSide": "På den anden side står {{partner}} nærmest {{party}}, foran {{third}}.",
+        "pick": "Vælg et par for at se, hvor det stemte forskelligt."
+      },
+      "figure": {
+        "closest": "Afstemninger, hvor {{first}} og {{second}} stemte ens",
+        "left": "Det mest enige par på venstrefløjen: {{first}} og {{second}}",
+        "leftNone": "Det mest enige par på venstrefløjen",
+        "newcomer": "{{other}} og {{party}}, det mest enige par med {{code}}",
+        "compared": "Sammenlignede afstemninger for hvert par",
+        "comparedFewer": "Sammenlignede afstemninger for hvert par ({{count}} for par med {{party}})",
+        "comparedSince": "Sammenlignede afstemninger for hvert par ({{count}} for par med {{party}}, som kom i Rigsdagen i {{year}})"
+      },
+      "na": {
+        "noOther": "Hvert par i dataene omfatter et af de mest enige partier."
+      },
+      "note": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet. De {{shown}} øverste af {{total}} par.",
+      "noteAll": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet. Alle {{total}} par.",
+      "dated": "Datoen er, hvornår eksporten sidst blev opdateret: eksporten lægger alle år sammen og har ingen datokolonne.",
+      "source": "Kilde: eksporten om partiernes enighed, ens afgivne stemmer (aligned_votes) ud af fælles afstemninger (shared_votes); afstemningerne bag et par fra afstemningseksporten (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Andel af afstemninger, hvor begge partier stemte ens, de {{shown}} mest enige par",
+        "agreed": "Ens afstemninger"
+      },
+      "drill": {
+        "title": "afstemninger, hvor parret stemte forskelligt, {{session}}",
+        "titleAll": "afstemninger, hvor parret stemte forskelligt",
+        "what": "afstemningerne",
+        "link": "Åbn alle afstemninger, hvor dette par stemte forskelligt",
+        "allYears": "Over alle år: af {{shared}} fælles afstemninger stemte de ens i {{agreed}}.",
+        "session": "Afstemningerne nedenfor er fra samlingen {{session}}, den nyeste med data afstemning for afstemning: {{votes}} afstemninger, den sidste {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nej",
+        "none": "De stemte ens i alle {{votes}} afstemninger i {{session}}.",
+        "noVotes": "De to partier stemte ikke begge i {{session}}.",
+        "newest": "Sidst de stemte forskelligt i dataene var {{date}} ({{report}}).",
+        "never": "De har aldrig stemt forskelligt i dataene."
+      },
+      "youGet": {
+        "summary": "Hvilke partipar der oftest stemmer ens, og hvordan den anden side klarer sig.",
+        "figures": "De mest enige par, på venstrefløjen og med SD, og antallet af sammenlignede afstemninger, med dato og kilde.",
+        "comparison": "Hvor ofte hvert partipar stemmer ens, de ti mest enige side om side.",
+        "drill": "Afstemningerne, hvor et par stemte forskelligt, hver med link til afstemningen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Hvilke partier stemmer ens, i hvert par?",
+      "lead": "Hvert partipar, alle år samlet.",
+      "explainer": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet, for alle {{total}} par. Kilde: eksporten om partiernes enighed (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Andel af afstemninger, hvor begge partier stemte ens, alle {{total}} par"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Hvilke blokke holder sammen?",
+      "lead": "Enighed i regeringen og i oppositionen, pr. samling.",
+      "session": "Samling",
+      "government": "Regeringspartier",
+      "opposition": "Oppositionspartier",
+      "explainer": "Den gennemsnitlige enighed mellem hvert par af partier på samme side, {{first}} til {{last}}: i hver afstemning sammenlignes hvert par af regeringspartier, der begge tog stilling, og hvert par af oppositionspartier; linjen er andelen af de sammenligninger, hvor de to partier stemte ens. Regeringen er hvert parti med en minister på afstemningsdagen. En samling med en etpartiregering har ingen værdi for regeringen. Kilde: afstemningseksporten (party_yes_votes, party_no_votes) og eksporten over regeringsposter.",
+      "table": {
+        "caption": "Enighed i regeringspartierne og i oppositionspartierne, pr. samling",
+        "government": "Enighed mellem regeringspartierne",
+        "opposition": "Enighed mellem oppositionspartierne"
+      }
     },
     "electionCycle": {
       "title": "Valgcyklus",

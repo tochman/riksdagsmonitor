@@ -21,7 +21,6 @@ const ROOT = process.cwd();
 /** Modules whose source must not contain a bare `'cia-data/...'` literal. */
 const DASHBOARD_MODULES = [
   'src/browser/dashboards/stats-loader.ts',
-  'src/browser/dashboards/coalition-dashboard.ts',
   'src/browser/dashboards/ministry-dashboard.ts',
   'src/browser/dashboards/risk-dashboard.ts',
   'src/browser/dashboards/politician-dashboard.ts',

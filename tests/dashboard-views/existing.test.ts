@@ -13,7 +13,6 @@
 import { describe, expect, it } from 'vitest';
 
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
-import { coalitionsView } from '../../src/browser/dashboard-views/existing/coalitions.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
 import { ministersView } from '../../src/browser/dashboard-views/existing/ministers.js';
 import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
@@ -74,33 +73,7 @@ describe('hubView — seats in the Riksdag', () => {
 
 // The Committees view moved to its own tests (US-0106 U10): tests/dashboard-views/committees.test.ts.
 
-describe('coalitionsView — how often two parties vote alike', () => {
-  const { build, periods, empty } = setUp(coalitionsView, 'coalition-alignment.csv');
-
-  it('loads the coalition alignment', () => {
-    expect(Object.values(coalitionsView.sources)[0]?.path).toBe('/cia-data/party/distribution_coalition_alignment.csv');
-  });
-
-  it('has one period', () => {
-    expect(periods()).toEqual(['all']);
-  });
-
-  it('finds the pair that votes alike most often, leaving out members outside a party', () => {
-    expect(build('all').finding).toBe('dashboardViews.coalitions.finding pair=KD–M share=84%');
-  });
-
-  it('gives the highest and lowest pair and the pairs compared as figures', () => {
-    expect(figures(build('all'))).toEqual([['highest', 84], ['lowest', 44], ['pairs', 3]]);
-  });
-
-  it('tables each pair with its share and the votes both took part in', () => {
-    expect(build('all').table?.rows).toEqual([['KD–M', 84, 10790], ['MP–S', 70, 10790], ['S–SD', 44, 7522]]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Coalitions view moved to its own tests (US-0106 U9): tests/dashboard-views/coalitions.test.ts.
 
 // The Election cycle view moved to its own tests (US-0106 U13): tests/dashboard-views/election-cycle.test.ts.
 

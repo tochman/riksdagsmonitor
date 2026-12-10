@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Atribución de datos:</strong> Visualizaciones impulsadas por exportaciones de inteligencia de la plataforma CIA. Los datos se actualizan semanalmente desde APIs abiertas del parlamento sueco.",
       "more_dashboards": "🤝 Más paneles",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Inteligencia de ciclos electorales (1994-2034)</span></a> <a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"seasonal-patterns_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Patrones estacionales de actividad (2002-2025)</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Detección de anomalías y sistema de alerta temprana</span></a> <a href=\"ministers_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Riesgo e influencia de ministros del gobierno</span></a> <a href=\"risk_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Evaluación de riesgo y detección de anomalías</span></a>",
-      "page_title": "🤝 Análisis de coaliciones y patrones de votación | Riksdagsmonitor"
+      "page_title": "Coaliciones: qué partidos votan igual, y con qué frecuencia | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Saltar al contenido principal",
@@ -1098,9 +1098,84 @@
       "explainer": "Informes por comisión en cada trimestre de {{year}}, según la fecha en que se creó cada informe. Informes contados: {{total}}."
     },
     "coalitions": {
-      "title": "Con qué frecuencia los partidos votan igual",
-      "finding": "{{pair}} votaron igual con más frecuencia: en el {{share}} de las votaciones con ambos",
-      "explainer": "Para cada par de partidos, la parte de las votaciones en que ambos votaron igual. No se cuentan los diputados sin partido. Pares comparados: {{pairs}}."
+      "title": "Coaliciones",
+      "lede": "Qué partidos votan igual, y con qué frecuencia.",
+      "pairLabel": "{{one}} y {{two}}",
+      "finding": {
+        "group": "Cada par entre {{parties}} vota igual en el {{share}} de las votaciones; ningún par de la izquierda se acerca",
+        "groupClose": "Cada par entre {{parties}} vota igual en el {{share}} de las votaciones; el par más cercano de la izquierda, {{otherPair}}, en el {{otherShare}}",
+        "pair": "{{pair}} votan igual en el {{share}} de las votaciones; ningún par de la izquierda se acerca",
+        "pairClose": "{{pair}} votan igual en el {{share}} de las votaciones; el par más cercano de la izquierda, {{otherPair}}, en el {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Cada par entre {{parties}} votó igual en el {{share}} de las votaciones, los pares más cercanos de la cámara, contando todos los años de los datos.",
+        "closePair": "{{first}} y {{second}} votaron igual en el {{share}} de las votaciones, el par más cercano de la cámara, contando todos los años de los datos.",
+        "otherSide": "Al otro lado, el socio más cercano de {{party}} es {{partner}}, por delante de {{third}}.",
+        "pick": "Elija un par para ver dónde votó distinto."
+      },
+      "figure": {
+        "closest": "Votaciones en que {{first}} y {{second}} votaron igual",
+        "left": "El par más cercano de la izquierda: {{first}} y {{second}}",
+        "leftNone": "El par más cercano de la izquierda",
+        "newcomer": "{{other}} y {{party}}, el par más cercano con {{code}}",
+        "compared": "Votaciones comparadas por par",
+        "comparedFewer": "Votaciones comparadas por par ({{count}} para los pares con {{party}})",
+        "comparedSince": "Votaciones comparadas por par ({{count}} para los pares con {{party}}, que entró en el Riksdag en {{year}})"
+      },
+      "na": {
+        "noOther": "Cada par de los datos incluye uno de los partidos más cercanos."
+      },
+      "note": "Parte de las votaciones en que ambos partidos votaron igual, todos los años juntos. Los {{shown}} primeros de {{total}} pares.",
+      "noteAll": "Parte de las votaciones en que ambos partidos votaron igual, todos los años juntos. Los {{total}} pares.",
+      "dated": "La fecha es la última actualización de la exportación: la exportación suma todos los años y no tiene columna de fecha.",
+      "source": "Fuente: la exportación de coincidencia entre partidos, votos iguales (aligned_votes) sobre votaciones compartidas (shared_votes); las votaciones de un par, de la exportación de votaciones (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Parte de las votaciones en que ambos partidos votaron igual, los {{shown}} pares más cercanos",
+        "agreed": "Votos iguales"
+      },
+      "drill": {
+        "title": "votaciones en que el par votó distinto, {{session}}",
+        "titleAll": "votaciones en que el par votó distinto",
+        "what": "las votaciones",
+        "link": "Abrir todas las votaciones en que este par votó distinto",
+        "allYears": "En todos los años: de {{shared}} votaciones compartidas, votaron igual en {{agreed}}.",
+        "session": "Las votaciones de abajo son de la sesión {{session}}, la más reciente con datos de cada votación: {{votes}} votaciones, la última el {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "sí",
+        "no": "no",
+        "none": "Votaron igual en las {{votes}} votaciones de {{session}}.",
+        "noVotes": "Los dos partidos no votaron ambos en {{session}}.",
+        "newest": "Su última división en los datos fue el {{date}} ({{report}}).",
+        "never": "Nunca votaron distinto en los datos."
+      },
+      "youGet": {
+        "summary": "Qué pares de partidos votan igual más a menudo, y cómo se compara el otro lado.",
+        "figures": "Los pares más cercanos, en la izquierda y con SD, y las votaciones comparadas, con fecha y fuente.",
+        "comparison": "Con qué frecuencia vota igual cada par de partidos, los diez más cercanos uno al lado del otro.",
+        "drill": "Las votaciones en que un par votó distinto, cada una con enlace a la votación."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "¿Qué partidos votan igual, en cada par?",
+      "lead": "Cada par de partidos, todos los años juntos.",
+      "explainer": "Parte de las votaciones en que ambos partidos votaron igual, todos los años juntos, para los {{total}} pares. Fuente: la exportación de coincidencia entre partidos (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Parte de las votaciones en que ambos partidos votaron igual, los {{total}} pares"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "¿Qué bloques se mantienen unidos?",
+      "lead": "Acuerdo dentro del gobierno y dentro de la oposición, por sesión.",
+      "session": "Sesión",
+      "government": "Partidos del gobierno",
+      "opposition": "Partidos de la oposición",
+      "explainer": "El acuerdo medio entre cada par de partidos del mismo lado, de {{first}} a {{last}}: en cada votación se compara cada par de partidos del gobierno que tomaron posición, y cada par de partidos de la oposición; la línea es la parte de esas comparaciones en que los dos partidos votaron igual. El gobierno es cada partido con un ministro el día de la votación. Una sesión con un gobierno de un solo partido no tiene valor para el gobierno. Fuente: la exportación de votaciones (party_yes_votes, party_no_votes) y la exportación de cargos de gobierno.",
+      "table": {
+        "caption": "Acuerdo dentro de los partidos del gobierno y de la oposición, por sesión",
+        "government": "Acuerdo entre los partidos del gobierno",
+        "opposition": "Acuerdo entre los partidos de la oposición"
+      }
     },
     "electionCycle": {
       "title": "Ciclo electoral",

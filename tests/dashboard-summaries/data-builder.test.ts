@@ -57,9 +57,11 @@ import { SEASONAL_PATTERNS_OUTPUTS } from '../../scripts/build-dashboard-summari
 import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/anomaly-detection.js';
 import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
 import { PARTIES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/parties.js';
+import { COALITIONS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/coalitions.js';
 import {
   copyAnomalyDetectionFixtures,
   copyAttendanceFixtures,
+  copyCoalitionsFixtures,
   copyElectionCycleFixtures,
   copyPartiesFixtures,
   copyPreElectionFixtures,
@@ -76,7 +78,7 @@ import {
 const ALL_OUTPUTS = [
   ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
   ...Object.values(PRE_ELECTION_OUTPUTS), ...Object.values(SEASONAL_PATTERNS_OUTPUTS), ...Object.values(ANOMALY_DETECTION_OUTPUTS),
-  ...Object.values(PROFILES_OUTPUTS), ...Object.values(PARTIES_OUTPUTS),
+  ...Object.values(PROFILES_OUTPUTS), ...Object.values(PARTIES_OUTPUTS), ...Object.values(COALITIONS_OUTPUTS),
 ].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
@@ -122,6 +124,8 @@ beforeEach(() => {
   copyAttendanceFixtures(ciaDir);
   // US-0106 U8: the party performance and voting anomaly exports.
   copyPartiesFixtures(ciaDir);
+  // US-0106 U9: the coalition pairs export (the Coalitions module's ballots and roles are above).
+  copyCoalitionsFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -132,7 +136,7 @@ afterEach(() => {
 describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
-      'anomaly-detection', 'attendance', 'attendance-members', 'close-votes', 'committee-workload', 'committees',
+      'anomaly-detection', 'attendance', 'attendance-members', 'close-votes', 'coalitions', 'committee-workload', 'committees',
       'election-cycle', 'government-alignment', 'parties', 'pre-election', 'profiles', 'seasonal-patterns',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });

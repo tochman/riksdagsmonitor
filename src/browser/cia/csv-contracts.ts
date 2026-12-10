@@ -85,8 +85,10 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   {
+    // The CIA hub still reads it; the old Coalitions module (removed in
+    // US-0106 U9) did too.
     path: '/cia-data/party/distribution_party_momentum.csv',
-    dashboard: 'coalitions',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party',
       'year',
@@ -99,8 +101,10 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   {
+    // The CIA hub reads it in the browser; the Coalitions summary builder
+    // (US-0106 U9) reads party1, party2, shared_votes and aligned_votes.
     path: '/cia-data/party/distribution_coalition_alignment.csv',
-    dashboard: 'coalitions',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party1',
       'party2',
@@ -118,39 +122,34 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     requiredColumns: ['year', 'party', 'active_members'],
   },
   // --------------------------------------------------------------
-  // /dashboards/coalitions.html
+  // /dashboards/coalitions.html (US-0106 U9): the CIA exports the
+  // Coalitions summary builder reads besides the alignment export
+  // above. The page itself reads only the prepared files under
+  // /cia-data/summaries/.
   // --------------------------------------------------------------
   {
-    path: '/cia-data/parties/distribution_behavioral_patterns_by_party.csv',
+    path: '/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv',
     dashboard: 'coalitions',
     requiredColumns: [
-      'party',
-      'behavioral_assessment',
-      'politician_count',
-      'avg_absence_rate',
+      'ballot_id',
+      'embedded_id_concern',
+      'embedded_id_party',
+      'rm',
+      'vote_date',
+      'title',
+      'committee_report',
+      'yes_votes',
+      'no_votes',
+      'party_yes_votes',
+      'party_no_votes',
+      'party_absent_votes',
+      'party_total_votes',
     ],
   },
   {
-    path: '/cia-data/parties/distribution_decision_patterns_by_party.csv',
+    path: '/cia-data/view_riksdagen_goverment_role_member_sample.csv',
     dashboard: 'coalitions',
-    requiredColumns: [
-      'party',
-      'committee',
-      'decision_year',
-      'decision_count',
-      'total_decisions',
-      'avg_approval_rate',
-    ],
-  },
-  {
-    path: '/cia-data/anomaly/distribution_anomaly_by_party.csv',
-    dashboard: 'coalitions',
-    requiredColumns: [
-      'party',
-      'anomaly_classification',
-      'politician_count',
-      'avg_rebellions',
-    ],
+    requiredColumns: ['party', 'role_code', 'from_date', 'to_date'],
   },
   // --------------------------------------------------------------
   // /dashboards/committees.html

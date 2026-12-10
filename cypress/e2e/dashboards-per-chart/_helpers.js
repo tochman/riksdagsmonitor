@@ -9,7 +9,8 @@
  *      `parties.cy.js` tests it directly, not through this inventory)
  *   3. /dashboards/committees.html (on the framework since US-0106 U10;
  *      `committees.cy.js` tests it directly, not through this inventory)
- *   4. /dashboards/coalitions.html
+ *   4. /dashboards/coalitions.html (on the framework since US-0106 U9;
+ *      `coalitions.cy.js` tests it directly, not through this inventory)
  *   5. /dashboards/election-cycle.html (on the framework since US-0106 U13;
  *      `election-cycle.cy.js` tests it directly, not through this inventory)
  *   6. /dashboards/seasonal-patterns.html (on the framework since US-0106 U15;
@@ -69,20 +70,6 @@ export const DASHBOARDS = Object.freeze([
       { id: 'network-visualization', minTextLength: 20 },
     ],
     d3Containers: [],
-  },
-  {
-    name: 'Coalition Dashboard',
-    slug: 'coalitions',
-    path: '/dashboards/coalitions.html',
-    containerId: 'coalition-dashboard',
-    charts: [
-      { id: 'votingAnomalyChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'behavioralPatternsChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionTrendsChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'coalitionNetwork', minChildren: 1 },
-    ],
   },
   {
     name: 'Ministry Dashboard',

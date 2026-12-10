@@ -27,9 +27,11 @@ import { SEASONAL_PATTERNS_OUTPUTS } from '../../scripts/build-dashboard-summari
 import { ANOMALY_DETECTION_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/anomaly-detection.js';
 import { PROFILES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/profiles.js';
 import { PARTIES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/parties.js';
+import { COALITIONS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/coalitions.js';
 import {
   copyAnomalyDetectionFixtures,
   copyAttendanceFixtures,
+  copyCoalitionsFixtures,
   copyElectionCycleFixtures,
   copyPartiesFixtures,
   copyPreElectionFixtures,
@@ -70,6 +72,8 @@ beforeEach(() => {
   copyAttendanceFixtures(ciaDir);
   // US-0106 U8: the Parties module's party performance and voting anomaly exports (its roles and members are above).
   copyPartiesFixtures(ciaDir);
+  // US-0106 U9: the Coalitions module's pairs export (its ballots and roles are above).
+  copyCoalitionsFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -156,14 +160,17 @@ describe('build-dashboard-summaries', () => {
     expect(main({ ciaDir, outDir })).toBe(0);
     // One line per prepared file, the Committees module's four (U10), the Election cycle module's two (U13)
     // the Pre-election module's two (U14), the Seasonal patterns module's one (U15) and the Anomaly detection
-    // module's two (U16) included, the profiles module's two (U2) and the Parties module's two (U8). The Seasonal
-    // patterns module reads the same quarterly export the Pre-election fixtures already copy.
+    // module's two (U16) included, the profiles module's two (U2), the Parties module's two (U8) and the
+    // Coalitions module's three (U9). The Seasonal patterns module reads the same quarterly export the
+    // Pre-election fixtures already copy.
     expect(Object.values(PROFILES_OUTPUTS)).toHaveLength(2);
     expect(Object.values(PARTIES_OUTPUTS)).toHaveLength(2);
+    expect(Object.values(COALITIONS_OUTPUTS)).toHaveLength(3);
     expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length
       + Object.values(ELECTION_CYCLE_OUTPUTS).length + Object.values(PRE_ELECTION_OUTPUTS).length
       + Object.values(SEASONAL_PATTERNS_OUTPUTS).length + Object.values(ANOMALY_DETECTION_OUTPUTS).length
-      + Object.values(PROFILES_OUTPUTS).length + Object.values(PARTIES_OUTPUTS).length);
+      + Object.values(PROFILES_OUTPUTS).length + Object.values(PARTIES_OUTPUTS).length
+      + Object.values(COALITIONS_OUTPUTS).length);
     info.mockRestore();
   });
 

@@ -35,9 +35,11 @@ export interface AlignmentResult {
   skipped: { noGovernment: number; noGovernmentSide: number };
 }
 
-type Side = 'yes' | 'no' | null;
+/** A party's or the government's side in a vote; `null` without a yes-or-no majority. */
+export type Side = 'yes' | 'no' | null;
 
-function majority(yes: number, no: number): Side {
+/** The yes-or-no majority of `yes` and `no` votes; `null` on an even split or none (also the Coalitions rule, US-0106 U9). */
+export function majority(yes: number, no: number): Side {
   if (yes > no) return 'yes';
   if (no > yes) return 'no';
   return null;

@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Databronvermelding:</strong> Visualisaties aangedreven door intelligence-exports van CIA Platform. Gegevens worden wekelijks bijgewerkt vanuit open data-API’s van het Zweedse parlement.",
       "more_dashboards": "🤝 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🤝 Coalitie- en stempatroonanalyse | Riksdagsmonitor"
+      "page_title": "Coalities: welke partijen hetzelfde stemmen, en hoe vaak | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1098,9 +1098,84 @@
       "explainer": "Verslagen per commissie in elk kwartaal van {{year}}, naar de datum waarop elk verslag werd opgesteld. Getelde verslagen: {{total}}."
     },
     "coalitions": {
-      "title": "Hoe vaak partijen hetzelfde stemmen",
-      "finding": "{{pair}} stemden het vaakst hetzelfde: in {{share}} van de stemmingen met beide",
-      "explainer": "Voor elk partijpaar het deel van de stemmingen waarin beide hetzelfde stemden. Leden zonder partij tellen niet mee. Vergeleken paren: {{pairs}}."
+      "title": "Coalities",
+      "lede": "Welke partijen hetzelfde stemmen, en hoe vaak.",
+      "pairLabel": "{{one}} en {{two}}",
+      "finding": {
+        "group": "Elk paar onder {{parties}} stemt in {{share}} van de stemmingen hetzelfde; geen paar op links komt in de buurt",
+        "groupClose": "Elk paar onder {{parties}} stemt in {{share}} van de stemmingen hetzelfde; het dichtste paar op links, {{otherPair}}, in {{otherShare}}",
+        "pair": "{{pair}} stemmen in {{share}} van de stemmingen hetzelfde; geen paar op links komt in de buurt",
+        "pairClose": "{{pair}} stemmen in {{share}} van de stemmingen hetzelfde; het dichtste paar op links, {{otherPair}}, in {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Elk paar onder {{parties}} stemde in {{share}} van de stemmingen hetzelfde, de dichtste paren in de Kamer, geteld over alle jaren in de gegevens.",
+        "closePair": "{{first}} en {{second}} stemden in {{share}} van de stemmingen hetzelfde, het dichtste paar in de Kamer, geteld over alle jaren in de gegevens.",
+        "otherSide": "Aan de andere kant is {{partner}} de dichtste partner van {{party}}, vóór {{third}}.",
+        "pick": "Kies een paar om te zien waar het verschillend stemde."
+      },
+      "figure": {
+        "closest": "Stemmingen waarin {{first}} en {{second}} hetzelfde stemden",
+        "left": "Het dichtste paar op links: {{first}} en {{second}}",
+        "leftNone": "Het dichtste paar op links",
+        "newcomer": "{{other}} en {{party}}, het dichtste paar met {{code}}",
+        "compared": "Vergeleken stemmingen per paar",
+        "comparedFewer": "Vergeleken stemmingen per paar ({{count}} voor paren met {{party}})",
+        "comparedSince": "Vergeleken stemmingen per paar ({{count}} voor paren met {{party}}, sinds {{year}} in de Riksdag)"
+      },
+      "na": {
+        "noOther": "Elk paar in de gegevens bevat een van de dichtste partijen."
+      },
+      "note": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen. De bovenste {{shown}} van {{total}} paren.",
+      "noteAll": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen. Alle {{total}} paren.",
+      "dated": "De datum is de laatste bijwerking van de export: de export telt alle jaren op en heeft geen datumkolom.",
+      "source": "Bron: de export over de overeenstemming van partijen, gelijke stemmen (aligned_votes) van gedeelde stemmingen (shared_votes); de stemmingen achter een paar uit de stemmingsexport (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, de {{shown}} dichtste paren",
+        "agreed": "Gelijke stemmen"
+      },
+      "drill": {
+        "title": "stemmingen waarin het paar verschillend stemde, {{session}}",
+        "titleAll": "stemmingen waarin het paar verschillend stemde",
+        "what": "de stemmingen",
+        "link": "Open alle stemmingen waarin dit paar verschillend stemde",
+        "allYears": "Over alle jaren: van {{shared}} gedeelde stemmingen stemden ze in {{agreed}} hetzelfde.",
+        "session": "De stemmingen hieronder komen uit zitting {{session}}, de nieuwste met gegevens per stemming: {{votes}} stemmingen, de laatste op {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nee",
+        "none": "Ze stemden hetzelfde in alle {{votes}} stemmingen van {{session}}.",
+        "noVotes": "De twee partijen stemden in {{session}} niet allebei.",
+        "newest": "Hun laatste verschil in de gegevens was op {{date}} ({{report}}).",
+        "never": "Ze stemden in de gegevens nooit verschillend."
+      },
+      "youGet": {
+        "summary": "Welke partijparen het vaakst hetzelfde stemmen, en hoe de andere kant zich verhoudt.",
+        "figures": "De dichtste paren, op links en met SD, en de vergeleken stemmingen, met datum en bron.",
+        "comparison": "Hoe vaak elk partijpaar hetzelfde stemt, de tien dichtste naast elkaar.",
+        "drill": "De stemmingen waarin een paar verschillend stemde, elk met een link naar de stemming."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Welke partijen stemmen hetzelfde, in elk paar?",
+      "lead": "Elk partijpaar, alle jaren samen.",
+      "explainer": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen, voor alle {{total}} paren. Bron: de export over de overeenstemming van partijen (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle {{total}} paren"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Welke blokken blijven bij elkaar?",
+      "lead": "Overeenstemming binnen de regering en binnen de oppositie, per zitting.",
+      "session": "Zitting",
+      "government": "Regeringspartijen",
+      "opposition": "Oppositiepartijen",
+      "explainer": "De gemiddelde overeenstemming tussen elk paar partijen aan dezelfde kant, {{first}} tot {{last}}: in elke stemming wordt elk paar regeringspartijen vergeleken dat allebei een standpunt innam, en elk paar oppositiepartijen; de lijn is het deel van die vergelijkingen waarin de twee partijen hetzelfde stemden. De regering is elke partij met een minister op de dag van de stemming. Een zitting met een eenpartijregering heeft geen waarde voor de regering. Bron: de stemmingsexport (party_yes_votes, party_no_votes) en de export van regeringsfuncties.",
+      "table": {
+        "caption": "Overeenstemming binnen de regeringspartijen en binnen de oppositiepartijen, per zitting",
+        "government": "Overeenstemming tussen regeringspartijen",
+        "opposition": "Overeenstemming tussen oppositiepartijen"
+      }
     },
     "electionCycle": {
       "title": "Verkiezingscyclus",

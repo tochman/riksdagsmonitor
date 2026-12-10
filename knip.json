@@ -6,7 +6,6 @@
     "scripts/*.ts",
     "scripts/audits/**/*.ts",
     "scripts/backfill-lib/**/*.ts",
-    "scripts/coalition-dashboard/*.ts",
     "scripts/data-transformers/**/*.ts",
     "scripts/generate-news-indexes/**/*.ts",
     "scripts/mcp-client/**/*.ts",

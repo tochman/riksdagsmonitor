@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.coalitions.page_title">🤝 Coalition &amp; Voting Pattern Analysis | Riksdagsmonitor</title>
+<title data-i18n="dashboards.coalitions.page_title">Coalitions: which parties vote alike, and how often | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/coalitions.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/coalitions.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.">
-<meta name="keywords" content="coalition analysis, voting patterns, coalition stability, Tidö agreement, parliamentary coalitions, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="How often each pair of parties in the Riksdag voted the same way, all years together; the votes where a pair split in the newest session with vote-by-vote records; and how closely the government and the opposition parties held together, session by session.">
+<meta name="keywords" content="Swedish coalitions, parties voting alike, party pairs, government and opposition blocs, votes where parties split, Riksdag votes, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/coalitions.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="🤝 Coalition &amp; Voting Pattern Analysis | Riksdagsmonitor">
-<meta property="og:description" content="Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.">
+<meta property="og:title" content="Coalitions | Riksdagsmonitor">
+<meta property="og:description" content="Which parties vote alike, and how often.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="🤝 Coalition &amp; Voting Pattern Analysis | Riksdagsmonitor">
+<meta property="og:image:alt" content="Coalitions | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🤝 Coalition &amp; Voting Pattern Analysis | Riksdagsmonitor">
-<meta name="twitter:description" content="Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.">
+<meta name="twitter:title" content="Coalitions | Riksdagsmonitor">
+<meta name="twitter:description" content="Which parties vote alike, and how often.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="🤝 Coalition &amp; Voting Pattern Analysis | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Coalitions | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/coalitions.html#webpage",
-      "name": "🤝 Coalition & Voting Pattern Analysis | Riksdagsmonitor",
-      "description": "Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.",
+      "name": "Coalitions | Riksdagsmonitor",
+      "description": "Which parties vote alike, and how often.",
       "url": "https://riksdagsmonitor.com/dashboards/coalitions.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -95,8 +95,7 @@
       },
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
-        { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "🤝 Coalition & Voting Pattern Analysis" }
+        { "@type": "Thing", "name": "Swedish political parties" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +114,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "🤝 Coalition & Voting Pattern Analysis", "item": "https://riksdagsmonitor.com/dashboards/coalitions.html" }
+        { "@type": "ListItem", "position": 3, "name": "Coalitions", "item": "https://riksdagsmonitor.com/dashboards/coalitions.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "🤝 Coalition & Voting Pattern Analysis",
-      "description": "Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.",
+      "name": "Coalitions",
+      "description": "For each pair of Riksdag parties, the votes both took part in and the share where they voted the same way, all years together; the votes where a pair took opposite sides in the newest session with vote-by-vote records; and per session, how often the government parties and the opposition parties each voted the same way.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "coalition analysis, voting patterns, coalition stability, Tidö agreement, parliamentary coalitions, Swedish Riksdag, OSINT, parliament"
+      "keywords": "Swedish coalitions, parties voting alike, party pairs, government and opposition blocs, votes where parties split, Swedish Riksdag"
     }
   ]
 }
@@ -159,69 +158,39 @@
 
 <section class="rm-gate" data-rm-gate="coalitions" aria-labelledby="coalitions-name">
 <h1 id="coalitions-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.coalitions">Coalitions</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.coalitions">Which parties vote together, and how that has changed.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.coalitions.lede">Which parties vote alike, and how often.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="coalitions-framework" class="rm-dashboard" data-rm-dashboard="coalitions" aria-labelledby="coalitions-title" aria-busy="true">
-<h2 id="coalitions-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.coalitions.title">How often parties vote alike</h2>
+<h2 id="coalitions-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.coalitions.title">Coalitions</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="coalition-dashboard" class="dashboard-container" aria-labelledby="coalition-more-charts">
+<section id="coalition-dashboard" aria-labelledby="coalition-more-charts">
 <h2 id="coalition-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p data-i18n="dashboards.coalitions.interactive_analysis_of_coalition_dynamics">Interactive analysis of coalition dynamics, party alignments, and voting behavior patterns in the Swedish Riksdag.</p>
-
-<div class="dashboard-grid">
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.coalitions.coalition_network_interactive">Coalition Network (Interactive)</h3>
-<p data-i18n="dashboards.coalitions.force_directed_graph_showing_coalition">Force-directed graph showing coalition strength between Swedish political parties. Drag nodes, zoom, and click for details.</p>
-<div id="coalitionNetwork" role="group" aria-label="Coalition network diagram showing relationships between 8 Swedish political parties" data-i18n-attr="aria-label:dashboards.coalitions.attr.aria_label_coalition_network_diagram"></div>
-<table class="sr-only" id="coalitionNetworkTable">
-<!-- Accessible table fallback populated by JavaScript -->
-</table>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.coalitions.voting_anomalies_last_5_years">Voting Anomalies (Last 5 Years)</h3>
-<p data-i18n="dashboards.coalitions.scatter_plot_highlighting_unusual_voting">Scatter plot highlighting unusual voting patterns and party defections from expected behavior.</p>
-<canvas id="votingAnomalyChart" role="img" aria-label="Voting anomaly scatter plot showing deviation scores for all parties"></canvas>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.coalitions.party_alignment_heat_map">Party Alignment Heat Map</h3>
-<p data-i18n="dashboards.coalitions.matrix_visualization_showing_cross_party">Matrix visualization showing cross-party voting agreement levels based on historical voting records.</p>
-<div id="alignmentHeatMap" role="img" aria-label="Party alignment heat map showing voting agreement percentages between all party pairs" data-i18n-attr="aria-label:dashboards.coalitions.attr.aria_label_party_alignment_heat"></div>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.coalitions.behavioral_patterns">Behavioral Patterns</h3>
-<p data-i18n="dashboards.coalitions.party_voting_consistency_scores_measuring">Party voting consistency scores measuring adherence to party line across all votes.</p>
-<canvas id="behavioralPatternsChart" role="img" aria-label="Behavioral patterns bar chart showing voting consistency percentages for all parties"></canvas>
-</div>
-
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.coalitions.decision_trends_1990_2026">Decision Trends (1990-2026)</h3>
-<p data-i18n="dashboards.coalitions.historical_timeline_showing_annual_voting">Historical timeline showing annual voting activity trends for all parties over 36 years.</p>
-<canvas id="decisionTrendsChart" role="img" aria-label="Decision trends timeline showing annual voting volumes from 1990 to 2026"></canvas>
-</div>
-</div>
-
-<p class="note dashboard-attribution" data-i18n-html="dashboards.coalitions.data_attribution_visualizations_powered_by">
-<strong>Data Attribution:</strong> Visualizations powered by CIA Platform intelligence exports. Data updates weekly from Swedish Parliament open data APIs.
-</p>
+<section id="coalitions-pairs" class="rm-dashboard" data-rm-dashboard-view="coalitions-pairs" aria-labelledby="coalitions-pairs-title" aria-busy="true">
+<h2 id="coalitions-pairs-title" data-rm-part="heading" data-i18n="dashboardViews.coalitionsPairs.title">Which parties vote alike, in every pair?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.coalitionsPairs.lead">Every pair of parties, all years together.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="coalitions-blocs" class="rm-dashboard" data-rm-dashboard-view="coalitions-blocs" aria-labelledby="coalitions-blocs-title" aria-busy="true">
+<h2 id="coalitions-blocs-title" data-rm-part="heading" data-i18n="dashboardViews.coalitionsBlocs.title">Which blocs hold together?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.coalitionsBlocs.lead">Agreement inside the government and inside the opposition, per session.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.coalitions">Which parties vote together, and how that has changed.</p>
+<p data-i18n="dashboardViews.coalitions.lede">Which parties vote alike, and how often.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.coalitions.youGet.summary">Which pairs of parties vote alike most often, and how the other side compares.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.coalitions.youGet.figures">The closest pairs, on the left and with SD, and the votes compared, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.coalitions.youGet.comparison">How often each pair of parties votes alike, the ten closest side by side.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.coalitions.youGet.drill">The votes where a pair split, each linked to the vote.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -230,14 +199,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
 <li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
-<li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
 </ul>
 </aside>
 </main>

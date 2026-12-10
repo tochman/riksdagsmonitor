@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T11:34:20.669Z",
+  "generatedAt": "2026-12-10T12:44:12.527Z",
   "contracts": [
     {
       "dashboard": "parties",
@@ -59,7 +59,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "coalitions",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_party_momentum.csv",
       "requiredColumns": [
         "party",
@@ -74,7 +74,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "coalitions",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_coalition_alignment.csv",
       "requiredColumns": [
         "party1",
@@ -100,36 +100,32 @@
     },
     {
       "dashboard": "coalitions",
-      "path": "/cia-data/parties/distribution_behavioral_patterns_by_party.csv",
+      "path": "/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv",
       "requiredColumns": [
-        "party",
-        "behavioral_assessment",
-        "politician_count",
-        "avg_absence_rate"
+        "ballot_id",
+        "embedded_id_concern",
+        "embedded_id_party",
+        "rm",
+        "vote_date",
+        "title",
+        "committee_report",
+        "yes_votes",
+        "no_votes",
+        "party_yes_votes",
+        "party_no_votes",
+        "party_absent_votes",
+        "party_total_votes"
       ],
       "minRows": 1
     },
     {
       "dashboard": "coalitions",
-      "path": "/cia-data/parties/distribution_decision_patterns_by_party.csv",
+      "path": "/cia-data/view_riksdagen_goverment_role_member_sample.csv",
       "requiredColumns": [
         "party",
-        "committee",
-        "decision_year",
-        "decision_count",
-        "total_decisions",
-        "avg_approval_rate"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "coalitions",
-      "path": "/cia-data/anomaly/distribution_anomaly_by_party.csv",
-      "requiredColumns": [
-        "party",
-        "anomaly_classification",
-        "politician_count",
-        "avg_rebellions"
+        "role_code",
+        "from_date",
+        "to_date"
       ],
       "minRows": 1
     },

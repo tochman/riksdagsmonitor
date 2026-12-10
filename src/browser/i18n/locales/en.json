@@ -455,7 +455,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Data Attribution:</strong> Visualizations powered by CIA Platform intelligence exports. Data updates weekly from Swedish Parliament open data APIs.",
       "more_dashboards": "🤝 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🤝 Coalition & Voting Pattern Analysis | Riksdagsmonitor"
+      "page_title": "Coalitions: which parties vote alike, and how often | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Skip to main content",
@@ -1098,9 +1098,84 @@
       "explainer": "Reports per committee in each quarter of {{year}}, by the date each report was created. Reports counted: {{total}}."
     },
     "coalitions": {
-      "title": "How often parties vote alike",
-      "finding": "{{pair}} voted the same way most often: in {{share}} of the votes both took part in",
-      "explainer": "For each pair of parties, the share of votes where both voted the same way. Members outside a party are left out. Pairs compared: {{pairs}}."
+      "title": "Coalitions",
+      "lede": "Which parties vote alike, and how often.",
+      "pairLabel": "{{one}} and {{two}}",
+      "finding": {
+        "group": "Each pair among {{parties}} agrees in {{share}} of votes; no pair on the left comes close",
+        "groupClose": "Each pair among {{parties}} agrees in {{share}} of votes; the closest pair on the left, {{otherPair}}, agrees in {{otherShare}}",
+        "pair": "{{pair}} agree in {{share}} of votes; no pair on the left comes close",
+        "pairClose": "{{pair}} agree in {{share}} of votes; the closest pair on the left, {{otherPair}}, agrees in {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Each pair among the {{parties}} voted the same way in {{share}} of votes, the closest pairs in the chamber, counted over all years in the data.",
+        "closePair": "The {{first}} and {{second}} voted the same way in {{share}} of votes, the closest pair in the chamber, counted over all years in the data.",
+        "otherSide": "On the other side, the closest partner of the {{party}} is the {{partner}}, ahead of the {{third}}.",
+        "pick": "Pick a pair to see where it split."
+      },
+      "figure": {
+        "closest": "Votes where the {{first}} and {{second}} voted alike",
+        "left": "The closest pair on the left: {{first}} and {{second}}",
+        "leftNone": "The closest pair on the left",
+        "newcomer": "{{other}} and {{party}}, the closest pair with {{code}}",
+        "compared": "Votes compared for each pair",
+        "comparedFewer": "Votes compared for each pair ({{count}} for pairs with {{party}})",
+        "comparedSince": "Votes compared for each pair ({{count}} for pairs with {{party}}, which entered the Riksdag in {{year}})"
+      },
+      "na": {
+        "noOther": "Every pair in the data includes one of the closest parties."
+      },
+      "note": "Share of votes where both parties voted the same way, all years together. Top {{shown}} of {{total}} pairs.",
+      "noteAll": "Share of votes where both parties voted the same way, all years together. All {{total}} pairs.",
+      "dated": "The data date is when the export was last refreshed: the export adds up all years and has no date column.",
+      "source": "Source: the coalition alignment export, votes agreed (aligned_votes) out of shared votes (shared_votes); the votes behind a pair from the ballot export (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Share of votes where both parties voted the same way, the {{shown}} closest pairs",
+        "agreed": "Votes agreed"
+      },
+      "drill": {
+        "title": "votes where the pair split, {{session}}",
+        "titleAll": "votes where the pair split",
+        "what": "the votes",
+        "link": "Open every vote where this pair split",
+        "allYears": "Over all years: of {{shared}} shared votes they agreed in {{agreed}}.",
+        "session": "The votes below are from session {{session}}, the newest with vote-by-vote records: {{votes}} votes, the last on {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "yes",
+        "no": "no",
+        "none": "They voted the same way in all {{votes}} votes of {{session}}.",
+        "noVotes": "The two parties did not both vote in {{session}}.",
+        "newest": "Their newest split in the records was on {{date}} ({{report}}).",
+        "never": "They never took opposite sides in the records."
+      },
+      "youGet": {
+        "summary": "Which pairs of parties vote alike most often, and how the other side compares.",
+        "figures": "The closest pairs, on the left and with SD, and the votes compared, with date and source.",
+        "comparison": "How often each pair of parties votes alike, the ten closest side by side.",
+        "drill": "The votes where a pair split, each linked to the vote."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Which parties vote alike, in every pair?",
+      "lead": "Every pair of parties, all years together.",
+      "explainer": "Share of votes where both parties voted the same way, all years together, for all {{total}} pairs. Source: the coalition alignment export (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Share of votes where both parties voted the same way, all {{total}} pairs"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Which blocs hold together?",
+      "lead": "Agreement inside the government and inside the opposition, per session.",
+      "session": "Session",
+      "government": "Government parties",
+      "opposition": "Opposition parties",
+      "explainer": "The average agreement between each pair of parties on the same side, {{first}} to {{last}}: in every vote, each pair of government parties that both took a side is compared, and each pair of opposition parties; the line is the share of those comparisons where the two parties voted the same way. The government is every party with a minister on the vote’s date. A session with a one-party government has no government value. Source: the ballot export (party_yes_votes, party_no_votes) and the government roles export.",
+      "table": {
+        "caption": "Agreement inside the government parties and inside the opposition parties, per session",
+        "government": "Agreement among government parties",
+        "opposition": "Agreement among opposition parties"
+      }
     },
     "electionCycle": {
       "title": "Election cycle",
