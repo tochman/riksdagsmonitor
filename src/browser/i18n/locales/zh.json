@@ -1475,11 +1475,31 @@
     "allDashboards": "全部仪表板",
     "newViews": "表决、出席与委员会",
     "governmentAlignment": {
-      "title": "与政府一致的投票",
-      "pageTitle": "与政府一致的投票 | Riksdagsmonitor",
-      "lead": "各政党与政府投票一致的频率。",
-      "finding": "{{period}}：{{party}} 在 {{share}} 的表决中与政府投票一致",
-      "explainer": "各政党与执政党投票一致的表决比例。计入的表决：{{votes}}。表决较少时，一次表决就可能使比例大幅变化。"
+      "title": "与政府一致",
+      "pageTitle": "与政府一致 | Riksdagsmonitor",
+      "lede": "各政党与执政党投票一致的频率。",
+      "finding": {
+        "compare": "{{session}} 会期，{{top}} 与政府投票一致的次数多于 {{largest}}",
+        "most": "{{session}} 会期，在反对党中与政府投票一致最多的是 {{party}}"
+      },
+      "series": "{{session}} 与政府一致的投票",
+      "note": "{{session}} 会期的表决中，各政党与执政党（{{parties}}）投票一致的比例。这是拥有每次表决完整记录的最新会期。",
+      "dataNote": "数据日期是 {{session}} 会期的最后一次表决（{{votes}} 次）。之后的会期记录的表决太少，不予计算。",
+      "table": {
+        "caption": "{{session}} 会期各政党与政府一致的投票"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "各政党与政府一致的投票在各届任期中如何变化？",
+      "lead": "与政府一致的投票比例，2002 年以来按任期。",
+      "explainer": "从 {{first}} 到 {{last}} 各届任期中各政党与政府投票一致的比例；这些任期拥有每次表决的完整记录（计入的表决不少于 {{min}} 次）。之后的任期计入的表决太少，已略去。执政党：{{governments}}。",
+      "government": {
+        "alone": "{{years}} 由 {{parties}} 单独执政",
+        "many": "{{years}} 为 {{parties}}"
+      },
+      "table": {
+        "caption": "各届任期各政党与政府一致的投票比例，{{first}} 至 {{last}}"
+      }
     },
     "closeVotes": {
       "title": "接近的表决",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "出席",
       "closeVotes": "接近的表决",
-      "governmentAlignment": "与政府一致的投票",
+      "governmentAlignment": "与政府一致",
       "committeeWorkload": "委员会工作量"
     },
     "ended": "你的订阅已结束。续订后即可再次打开此仪表板。",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "出席",
       "closeVotes": "接近的表决",
-      "governmentAlignment": "与政府一致的投票",
+      "governmentAlignment": "与政府一致",
       "committeeWorkload": "委员会工作量",
       "parties": "政党",
       "coalitions": "联盟",

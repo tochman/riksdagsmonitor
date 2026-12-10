@@ -1475,11 +1475,31 @@
     "allDashboards": "Alle overzichten",
     "newViews": "Stemmingen, aanwezigheid en commissies",
     "governmentAlignment": {
-      "title": "Stemmen met de regering",
-      "pageTitle": "Stemmen met de regering | Riksdagsmonitor",
-      "lead": "Hoe vaak elke partij hetzelfde stemt als de regering.",
-      "finding": "{{period}}: {{party}} stemde in {{share}} van de stemmingen met de regering",
-      "explainer": "Het aandeel stemmingen waarin elke partij hetzelfde stemde als de regeringspartijen. Getelde stemmingen: {{votes}}. Bij weinig stemmingen kan één stemming een aandeel sterk veranderen."
+      "title": "Overeenstemming met de regering",
+      "pageTitle": "Overeenstemming met de regering | Riksdagsmonitor",
+      "lede": "Hoe vaak elke partij hetzelfde stemde als de regeringspartijen.",
+      "finding": {
+        "compare": "In zitting {{session}} stemden de {{top}} vaker met de regering dan de {{largest}}",
+        "most": "In zitting {{session}} stemden de {{party}} van de oppositiepartijen het vaakst met de regering"
+      },
+      "series": "Stemmen met de regering in {{session}}",
+      "note": "Aandeel stemmingen in zitting {{session}} waarin elke partij met de regeringspartijen ({{parties}}) stemde. Dat is de nieuwste zitting met volledige gegevens over elke stemming.",
+      "dataNote": "De datum van de gegevens is de laatste stemming van zitting {{session}} ({{votes}} stemmingen). Latere zittingen hebben te weinig vastgelegde stemmingen om te tellen.",
+      "table": {
+        "caption": "De stemmen van elke partij met de regering in zitting {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hoe is het stemmen van elke partij met de regering per zittingsperiode veranderd?",
+      "lead": "Aandeel stemmen met de regering, per zittingsperiode sinds 2002.",
+      "explainer": "Het aandeel stemmen van elke partij met de regering per zittingsperiode, van {{first}} tot {{last}}: de zittingsperiodes met volledige gegevens over elke stemming ({{min}} getelde stemmingen of meer). Latere zittingsperiodes hebben te weinig getelde stemmingen en zijn weggelaten. Regeringspartijen: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alleen in {{years}}",
+        "many": "{{parties}} in {{years}}"
+      },
+      "table": {
+        "caption": "Het aandeel stemmen van elke partij met de regering per zittingsperiode, {{first}} tot {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Spannende stemmingen",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Aanwezigheid",
       "closeVotes": "Spannende stemmingen",
-      "governmentAlignment": "Stemmen met de regering",
+      "governmentAlignment": "Overeenstemming met de regering",
       "committeeWorkload": "Werklast van de commissies"
     },
     "ended": "Je abonnement is beëindigd. Verleng het om dit overzicht weer te openen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Aanwezigheid",
       "closeVotes": "Spannende stemmingen",
-      "governmentAlignment": "Stemmen met de regering",
+      "governmentAlignment": "Overeenstemming met de regering",
       "committeeWorkload": "Werklast van de commissies",
       "parties": "Partijen",
       "coalitions": "Coalities",

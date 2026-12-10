@@ -10,7 +10,8 @@
  *  - the hub table ruled at 1600 px and stacked with labels at 360 px, the
  *    lock marking subscriber rows, and nothing scrolling sideways;
  *  - the free dashboard draws its charts with no status request, and so
- *    does Close votes, with its seven bars and no axe issue (US-0106 U5);
+ *    does Close votes, with its seven bars and no axe issue (US-0106 U5),
+ *    and Government alignment, with its eight party bars (US-0106 U6);
  *  - signed out, parties shows "For subscribers" with Subscribe, Sign in and
  *    the free links; subscribed, it draws its charts and its CSV download
  *    answers;
@@ -41,6 +42,8 @@ const PAGES = {
 
 // US-0106 U5: the free Close votes board, checked on its own (not one of the four page kinds).
 const CLOSE_VOTES = '/dashboards/close-votes.html';
+// US-0106 U6: the free Government alignment board, likewise.
+const GOVERNMENT_ALIGNMENT = '/dashboards/government-alignment.html';
 
 const ACTIVE = { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2027-01-05T12:00:00.000Z', cancelAtPeriodEnd: false, message: null };
 const SIGNED_OUT = { available: true, signedIn: false, active: false };
@@ -62,6 +65,8 @@ const CIA_FILES = [
   'summaries/attendance-members.csv',
   'summaries/close-votes.csv',
   'summaries/close-votes-sessions.csv',
+  'summaries/government-alignment.csv',
+  'summaries/government-alignment-terms.csv',
   'view_riksdagen_party_summary_sample.csv',
   'party/distribution_party_performance.csv',
   'party/distribution_party_effectiveness_trends.csv',
@@ -263,6 +268,29 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
           cy.get('[data-rm-dashboard-view="close-votes-sessions"] [data-testid="dashboard-value-bars"] .rm-value-bar-row')
             .should('have.length', 12);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
+        });
+
+        it('draws Government alignment free: 8 party bars with the whole percent beside them, no period picker, the finding, the term chart, no sideways scroll and no axe issue (US-0106 U6)', () => {
+          stubAccount(false);
+          visit(GOVERNMENT_ALIGNMENT, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 8)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'party').to.match(/\([A-Z]{1,2}\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'value beside the bar').to.match(/^\d{2,3}\s?%$/);
+            });
+          cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+            .should('have.text', 'In 2013/14 the Sweden Democrats sided with the government more often than the Social Democrats did');
+          cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of June 25, 2014.');
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="chart"] canvas[role="img"]')
+            .should(($canvas) => expect($canvas[0].width, 'term chart canvas width').to.be.greaterThan(0));
+          cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="table"] tbody tr').should('have.length', 22);
           cy.get('@status.all').should('have.length', 0);
           cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
           cy.checkPageA11y();

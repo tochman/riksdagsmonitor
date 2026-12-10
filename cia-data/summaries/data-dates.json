@@ -65,8 +65,13 @@
       "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
       "rule": "newest-record"
     },
+    "government-alignment-terms.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
     "government-alignment.csv": {
-      "asOf": "2025-02-26",
+      "asOf": "2014-06-25",
       "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
       "rule": "newest-record"
     },

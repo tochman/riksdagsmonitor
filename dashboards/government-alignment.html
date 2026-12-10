@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboardViews.governmentAlignment.pageTitle">Votes with the government | Riksdagsmonitor</title>
+<title data-i18n="dashboardViews.governmentAlignment.pageTitle">Government alignment | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/government-alignment.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/government-alignment.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="How often each party in the Riksdag votes the same way as the government, for the current session and the whole term. Free to use, with the data as a CSV.">
-<meta name="keywords" content="votes with the government, government alignment, Riksdag votes, Swedish parties, riksdagsmonitor">
+<meta name="description" content="How often each party in the Riksdag voted the same way as the government parties in session 2013/14, the newest session with full vote-by-vote records, and how that changed term by term since 2002. Free to use, with the data as a CSV.">
+<meta name="keywords" content="government alignment, votes with the government, government parties, opposition parties, Riksdag votes, Swedish parties, alignment per term, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -34,18 +34,18 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/government-alignment.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="Votes with the government | Riksdagsmonitor">
-<meta property="og:description" content="How often each party in the Riksdag votes the same way as the government, for the current session and the whole term.">
+<meta property="og:title" content="Government alignment | Riksdagsmonitor">
+<meta property="og:description" content="How often each party voted the same way as the government parties.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Votes with the government | Riksdagsmonitor">
+<meta property="og:image:alt" content="Government alignment | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Votes with the government | Riksdagsmonitor">
-<meta name="twitter:description" content="How often each party in the Riksdag votes the same way as the government.">
+<meta name="twitter:title" content="Government alignment | Riksdagsmonitor">
+<meta name="twitter:description" content="How often each party voted the same way as the government parties.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="Votes with the government | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Government alignment | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -58,8 +58,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/government-alignment.html#webpage",
-      "name": "Votes with the government | Riksdagsmonitor",
-      "description": "How often each party in the Riksdag votes the same way as the government, for the current session and the whole term.",
+      "name": "Government alignment | Riksdagsmonitor",
+      "description": "How often each party voted the same way as the government parties.",
       "url": "https://riksdagsmonitor.com/dashboards/government-alignment.html",
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Riksdagsmonitor", "url": "https://riksdagsmonitor.com" },
@@ -72,13 +72,13 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "Votes with the government", "item": "https://riksdagsmonitor.com/dashboards/government-alignment.html" }
+        { "@type": "ListItem", "position": 3, "name": "Government alignment", "item": "https://riksdagsmonitor.com/dashboards/government-alignment.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "Votes with the government",
-      "description": "Each party's share of Riksdag votes cast the same way as the government parties.",
+      "name": "Government alignment",
+      "description": "Each party's share of Riksdag votes cast the same way as the government parties in session 2013/14, with the votes with the government and the votes counted, and the same share per term from 2002–2006 to 2010–2014.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -114,20 +114,28 @@
 </nav>
 
 <h1 id="government-alignment-name" class="rm-dashboard-name" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.governmentAlignment">How often each party votes the same way as the government, this session and this term.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.governmentAlignment.lede">How often each party voted the same way as the government parties.</p>
 
-<section id="government-alignment-dashboard" class="rm-dashboard" data-rm-dashboard="government-alignment" aria-labelledby="government-alignment-title" aria-busy="true">
-<h2 id="government-alignment-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.governmentAlignment.title">Votes with the government</h2>
-<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.governmentAlignment.lead">How often each party votes the same way as the government.</p>
+<section id="government-alignment-framework" class="rm-dashboard" data-rm-dashboard="government-alignment" aria-labelledby="government-alignment-title" aria-busy="true">
+<h2 id="government-alignment-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.governmentAlignment.title">Government alignment</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+
+<section id="government-alignment-dashboard" aria-labelledby="government-alignment-more-charts">
+<h2 id="government-alignment-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
+<section id="government-alignment-terms" class="rm-dashboard" data-rm-dashboard-view="government-alignment-terms" aria-labelledby="government-alignment-terms-title" aria-busy="true">
+<h2 id="government-alignment-terms-title" data-rm-part="heading" data-i18n="dashboardViews.governmentAlignmentTerms.title">How has each party’s alignment changed term by term?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.governmentAlignmentTerms.lead">Share of votes with the government, per term since 2002.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 
 <nav class="rm-dashboard-related" aria-labelledby="government-alignment-related">
 <h2 id="government-alignment-related" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
 <li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
-<li><a href="committee-workload.html" data-rm-dashboard-slug="committee-workload" data-testid="dashboard-related-link-committee-workload" data-i18n="dashboardHub.names.committeeWorkload">Committee workload</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
+<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
 <li><a href="../dashboard/index.html" data-testid="dashboard-related-link-all" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
 </ul>
 </nav>

@@ -5,7 +5,8 @@
  * page (US-0106 U4, AC3.1.4) also draws its two "More charts" sections: the
  * member lookup and the year-by-year chart. The Close votes page (US-0106
  * U5, AC4.1.4) also draws its "More charts" section, the close votes of each
- * session.
+ * session, and the Government alignment page (US-0106 U6, US5.1) the
+ * alignment term by term.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -40,7 +41,6 @@ afterEach(() => {
 
 describe('new view page entries', () => {
   it.each([
-    ['government-alignment', () => import('../../src/browser/dashboard-views/pages/government-alignment.js')],
     ['committee-workload', () => import('../../src/browser/dashboard-views/pages/committee-workload.js')],
   ])('%s mounts its view', async (id, load) => {
     const { init } = await load();
@@ -50,7 +50,6 @@ describe('new view page entries', () => {
   });
 
   it.each([
-    ['government-alignment', () => import('../../src/browser/dashboard-views/pages/government-alignment.js')],
     ['committee-workload', () => import('../../src/browser/dashboard-views/pages/committee-workload.js')],
   ])('%s passes the lazy loader\'s Chart.js promise on, so it draws before Chart.js arrives (Step 17b)', async (_id, load) => {
     const { init } = await load();
@@ -79,6 +78,39 @@ describe('the Close votes page entry (US-0106 U5)', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     const chartReady = Promise.resolve();
     document.body.innerHTML = '<section data-rm-dashboard-view="close-votes-sessions"></section>';
+    const { init } = await load();
+    await init({ chartReady });
+    expect(mountDashboard.mock.calls[0]?.[1]).toEqual({ chartReady });
+    expect(renderDashboard.mock.calls[0]?.[2]).toMatchObject({ chartReady });
+    document.body.replaceChildren();
+    renderDashboard.mockClear();
+    await init({ chartReady });
+    expect(renderDashboard).not.toHaveBeenCalled();
+    expect(warn).toHaveBeenCalledTimes(1);
+    warn.mockRestore();
+  });
+});
+
+describe('the Government alignment page entry (US-0106 U6)', () => {
+  const load = () => import('../../src/browser/dashboard-views/pages/government-alignment.js');
+  const SECTION = '<section data-rm-dashboard-view="government-alignment-terms"></section>';
+
+  it('mounts the main view, and draws the alignment term by term in its own section', async () => {
+    document.body.innerHTML = SECTION;
+    const terms = document.querySelector<HTMLElement>('[data-rm-dashboard-view="government-alignment-terms"]')!;
+    const { init } = await load();
+    await init();
+    expect(mountDashboard).toHaveBeenCalledTimes(1);
+    expect(mountDashboard.mock.calls[0]?.[0]).toMatchObject({ id: 'government-alignment' });
+    expect(renderDashboard).toHaveBeenCalledTimes(1);
+    expect(renderDashboard.mock.calls[0]?.[0]).toMatchObject({ id: 'government-alignment-terms' });
+    expect(renderDashboard.mock.calls[0]?.[1]).toBe(terms);
+  });
+
+  it('passes the lazy loader\'s Chart.js promise on to both charts, and skips a section the page does not have', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const chartReady = Promise.resolve();
+    document.body.innerHTML = SECTION;
     const { init } = await load();
     await init({ chartReady });
     expect(mountDashboard.mock.calls[0]?.[1]).toEqual({ chartReady });

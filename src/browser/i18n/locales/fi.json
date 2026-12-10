@@ -1475,11 +1475,31 @@
     "allDashboards": "Kaikki näkymät",
     "newViews": "Äänestykset, läsnäolo ja valiokunnat",
     "governmentAlignment": {
-      "title": "Äänet hallituksen kanssa",
-      "pageTitle": "Äänet hallituksen kanssa | Riksdagsmonitor",
-      "lead": "Kuinka usein kukin puolue äänestää samoin kuin hallitus.",
-      "finding": "{{period}}: {{party}} äänesti hallituksen kanssa {{share}} äänestyksistä",
-      "explainer": "Osuus äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet. Lasketut äänestykset: {{votes}}. Kun äänestyksiä on vähän, yksi äänestys voi muuttaa osuutta paljon."
+      "title": "Yhtenevyys hallituksen kanssa",
+      "pageTitle": "Yhtenevyys hallituksen kanssa | Riksdagsmonitor",
+      "lede": "Kuinka usein kukin puolue äänesti samoin kuin hallituspuolueet.",
+      "finding": {
+        "compare": "Valtiopäivillä {{session}} {{top}} äänesti hallituksen kanssa useammin kuin {{largest}}",
+        "most": "Valtiopäivillä {{session}} {{party}} äänesti oppositiopuolueista useimmin hallituksen kanssa"
+      },
+      "series": "Äänet hallituksen kanssa {{session}}",
+      "note": "Osuus valtiopäivien {{session}} äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet ({{parties}}). Ne ovat uusimmat valtiopäivät, joilta on täydet tiedot jokaisesta äänestyksestä.",
+      "dataNote": "Tietojen päivä on valtiopäivien {{session}} viimeinen äänestys ({{votes}} äänestystä). Myöhemmiltä valtiopäiviltä on liian vähän kirjattuja äänestyksiä laskettavaksi.",
+      "table": {
+        "caption": "Kunkin puolueen äänet hallituksen kanssa valtiopäivillä {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Miten kunkin puolueen äänestäminen hallituksen kanssa on muuttunut vaalikausittain?",
+      "lead": "Osuus äänistä hallituksen kanssa, vaalikausittain vuodesta 2002.",
+      "explainer": "Kunkin puolueen osuus äänistä hallituksen kanssa vaalikausittain, {{first}}–{{last}}: vaalikaudet, joilta on täydet tiedot jokaisesta äänestyksestä ({{min}} laskettua äänestystä tai enemmän). Myöhemmiltä vaalikausilta on liian vähän laskettuja äänestyksiä, joten ne on jätetty pois. Hallituspuolueet: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} yksin {{years}}",
+        "many": "{{parties}} {{years}}"
+      },
+      "table": {
+        "caption": "Kunkin puolueen osuus äänistä hallituksen kanssa vaalikausittain, {{first}}–{{last}}"
+      }
     },
     "closeVotes": {
       "title": "Tiukat äänestykset",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Läsnäolo",
       "closeVotes": "Tiukat äänestykset",
-      "governmentAlignment": "Äänet hallituksen kanssa",
+      "governmentAlignment": "Yhtenevyys hallituksen kanssa",
       "committeeWorkload": "Valiokuntien työmäärä"
     },
     "ended": "Tilauksesi on päättynyt. Uusi se avataksesi tämän näkymän uudelleen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Läsnäolo",
       "closeVotes": "Tiukat äänestykset",
-      "governmentAlignment": "Äänet hallituksen kanssa",
+      "governmentAlignment": "Yhtenevyys hallituksen kanssa",
       "committeeWorkload": "Valiokuntien työmäärä",
       "parties": "Puolueet",
       "coalitions": "Koalitiot",

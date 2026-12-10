@@ -1475,11 +1475,31 @@
     "allDashboards": "Alle Übersichten",
     "newViews": "Abstimmungen, Anwesenheit und Ausschüsse",
     "governmentAlignment": {
-      "title": "Stimmen mit der Regierung",
-      "pageTitle": "Stimmen mit der Regierung | Riksdagsmonitor",
-      "lead": "Wie oft jede Partei so abstimmt wie die Regierung.",
-      "finding": "{{period}}: {{party}} stimmte in {{share}} der Abstimmungen mit der Regierung",
-      "explainer": "Der Anteil der Abstimmungen, in denen jede Partei wie die Regierungsparteien stimmte. Gezählte Abstimmungen: {{votes}}. Bei wenigen Abstimmungen kann eine einzige den Anteil stark verändern."
+      "title": "Übereinstimmung mit der Regierung",
+      "pageTitle": "Übereinstimmung mit der Regierung | Riksdagsmonitor",
+      "lede": "Wie oft jede Partei so abstimmte wie die Regierungsparteien.",
+      "finding": {
+        "compare": "In der Sitzungsperiode {{session}} stimmte die Partei {{top}} öfter mit der Regierung als die Partei {{largest}}",
+        "most": "In der Sitzungsperiode {{session}} stimmte die Partei {{party}} von den Oppositionsparteien am häufigsten mit der Regierung"
+      },
+      "series": "Stimmen mit der Regierung {{session}}",
+      "note": "Anteil der Abstimmungen in der Sitzungsperiode {{session}}, in denen jede Partei mit den Regierungsparteien ({{parties}}) stimmte. Das ist die neueste Sitzungsperiode mit vollständigen Angaben zu jeder Abstimmung.",
+      "dataNote": "Das Datum der Daten ist die letzte Abstimmung der Sitzungsperiode {{session}} ({{votes}} Abstimmungen). Spätere Sitzungsperioden enthalten zu wenige erfasste Abstimmungen, um sie zu zählen.",
+      "table": {
+        "caption": "Die Stimmen jeder Partei mit der Regierung in der Sitzungsperiode {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Wie hat sich das Abstimmen jeder Partei mit der Regierung von Wahlperiode zu Wahlperiode verändert?",
+      "lead": "Anteil der Stimmen mit der Regierung, je Wahlperiode seit 2002.",
+      "explainer": "Der Anteil der Stimmen jeder Partei mit der Regierung je Wahlperiode, von {{first}} bis {{last}}: die Wahlperioden mit vollständigen Angaben zu jeder Abstimmung ({{min}} gezählte Abstimmungen oder mehr). Spätere Wahlperioden enthalten zu wenige gezählte Abstimmungen und sind ausgelassen. Regierungsparteien: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} allein {{years}}",
+        "many": "{{parties}} {{years}}"
+      },
+      "table": {
+        "caption": "Der Anteil der Stimmen jeder Partei mit der Regierung je Wahlperiode, {{first}} bis {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Knappe Abstimmungen",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Anwesenheit",
       "closeVotes": "Knappe Abstimmungen",
-      "governmentAlignment": "Stimmen mit der Regierung",
+      "governmentAlignment": "Übereinstimmung mit der Regierung",
       "committeeWorkload": "Arbeitslast der Ausschüsse"
     },
     "ended": "Ihr Abonnement ist beendet. Verlängern Sie es, um diese Übersicht wieder zu öffnen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Anwesenheit",
       "closeVotes": "Knappe Abstimmungen",
-      "governmentAlignment": "Stimmen mit der Regierung",
+      "governmentAlignment": "Übereinstimmung mit der Regierung",
       "committeeWorkload": "Arbeitslast der Ausschüsse",
       "parties": "Parteien",
       "coalitions": "Koalitionen",

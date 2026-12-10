@@ -1475,11 +1475,31 @@
     "allDashboards": "Todos los paneles",
     "newViews": "Votaciones, asistencia y comisiones",
     "governmentAlignment": {
-      "title": "Votos con el Gobierno",
-      "pageTitle": "Votos con el Gobierno | Riksdagsmonitor",
-      "lead": "Con qué frecuencia cada partido vota igual que el Gobierno.",
-      "finding": "{{period}}: {{party}} votó con el Gobierno en el {{share}} de las votaciones",
-      "explainer": "El porcentaje de votaciones en que cada partido votó igual que los partidos del Gobierno. Votaciones contadas: {{votes}}. Con pocas votaciones, una sola puede cambiar mucho un porcentaje."
+      "title": "Alineación con el gobierno",
+      "pageTitle": "Alineación con el gobierno | Riksdagsmonitor",
+      "lede": "Con qué frecuencia cada partido votó igual que los partidos del Gobierno.",
+      "finding": {
+        "compare": "En el periodo de sesiones {{session}}, el partido {{top}} votó con el Gobierno más a menudo que el partido {{largest}}",
+        "most": "En el periodo de sesiones {{session}}, el partido {{party}} fue el de la oposición que más a menudo votó con el Gobierno"
+      },
+      "series": "Votos con el Gobierno en {{session}}",
+      "note": "Porcentaje de votaciones del periodo de sesiones {{session}} en que cada partido votó con los partidos del Gobierno ({{parties}}). Es el periodo más reciente con datos completos de cada votación.",
+      "dataNote": "La fecha de los datos es la última votación del periodo de sesiones {{session}} ({{votes}} votaciones). Los periodos posteriores tienen muy pocas votaciones registradas para contarlas.",
+      "table": {
+        "caption": "Los votos de cada partido con el Gobierno en el periodo de sesiones {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "¿Cómo ha cambiado el voto de cada partido con el Gobierno de una legislatura a otra?",
+      "lead": "Porcentaje de votos con el Gobierno, por legislatura desde 2002.",
+      "explainer": "El porcentaje de votos de cada partido con el Gobierno por legislatura, de {{first}} a {{last}}: las legislaturas con datos completos de cada votación ({{min}} votaciones contadas o más). Las legislaturas posteriores tienen muy pocas votaciones contadas y se omiten. Partidos del Gobierno: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} en solitario en {{years}}",
+        "many": "{{parties}} en {{years}}"
+      },
+      "table": {
+        "caption": "El porcentaje de votos de cada partido con el Gobierno por legislatura, de {{first}} a {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Votaciones ajustadas",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Asistencia",
       "closeVotes": "Votaciones ajustadas",
-      "governmentAlignment": "Votos con el Gobierno",
+      "governmentAlignment": "Alineación con el gobierno",
       "committeeWorkload": "Carga de trabajo de las comisiones"
     },
     "ended": "Tu suscripción ha terminado. Renuévala para volver a abrir este panel.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Asistencia",
       "closeVotes": "Votaciones ajustadas",
-      "governmentAlignment": "Votos con el Gobierno",
+      "governmentAlignment": "Alineación con el gobierno",
       "committeeWorkload": "Carga de trabajo de las comisiones",
       "parties": "Partidos",
       "coalitions": "Coaliciones",

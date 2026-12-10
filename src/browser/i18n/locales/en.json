@@ -1475,11 +1475,31 @@
     "allDashboards": "All dashboards",
     "newViews": "Votes, attendance and committees",
     "governmentAlignment": {
-      "title": "Votes with the government",
-      "pageTitle": "Votes with the government | Riksdagsmonitor",
-      "lead": "How often each party votes the same way as the government.",
-      "finding": "{{period}}: {{party}} voted with the government in {{share}} of votes",
-      "explainer": "The share of votes where each party voted the same way as the government parties. Votes counted: {{votes}}. With few votes, a single vote can move a share a lot."
+      "title": "Government alignment",
+      "pageTitle": "Government alignment | Riksdagsmonitor",
+      "lede": "How often each party voted the same way as the government parties.",
+      "finding": {
+        "compare": "In {{session}} the {{top}} sided with the government more often than the {{largest}} did",
+        "most": "In {{session}} the {{party}} sided with the government most often of the opposition parties"
+      },
+      "series": "Votes with the government in {{session}}",
+      "note": "Share of votes in session {{session}} where each party voted with the government parties ({{parties}}). That is the newest session with full vote-by-vote records.",
+      "dataNote": "The data date is the last vote of session {{session}} ({{votes}} votes). Later sessions hold too few recorded votes to count.",
+      "table": {
+        "caption": "Each party’s votes with the government in session {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "How has each party’s alignment changed term by term?",
+      "lead": "Share of votes with the government, per term since 2002.",
+      "explainer": "Each party’s share of votes with the government per term, from {{first}} to {{last}}: the terms with full vote-by-vote records ({{min}} counted votes or more). Later terms hold too few counted votes and are left out. Government parties: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alone in {{years}}",
+        "many": "{{parties}} in {{years}}"
+      },
+      "table": {
+        "caption": "Each party’s share of votes with the government per term, {{first}} to {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Close votes",

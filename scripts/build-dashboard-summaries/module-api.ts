@@ -67,6 +67,7 @@ const outputName = (file: string): string => file.replace(/^summaries\//, '');
 /** The file each summary is written to, relative to the output directory. */
 export const SUMMARY_OUTPUTS = {
   governmentAlignment: outputName(SUMMARY_FILES.governmentAlignment),
+  governmentAlignmentTerms: outputName(SUMMARY_FILES.governmentAlignmentTerms),
   closeVotes: outputName(SUMMARY_FILES.closeVotes),
   closeVotesSessions: outputName(SUMMARY_FILES.closeVotesSessions),
   attendance: outputName(SUMMARY_FILES.attendance),

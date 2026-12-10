@@ -6,7 +6,8 @@
  * period, figures, chart with "What this shows", table, download), a period
  * change that redraws the heading and table, the attendance member lookup
  * and year-by-year chart (US-0106 U4), the close votes' seven bars, links
- * and session-by-session chart (US-0106 U5), the CSV download
+ * and session-by-session chart (US-0106 U5), the government alignment's
+ * eight party bars, finding, date line and term chart (US-0106 U6), the CSV download
  * answering 200, the load-failure state with the CSV answering 500 (local and
  * GitHub fallback), the missing-data state with a header-only CSV, no page
  * scroll at 360 px, and no axe WCAG 2.1 AA violations.
@@ -27,7 +28,8 @@ const FULL_DECISIONS = '/cia-data/view_riksdagen_committee_decisions.csv';
 // a free bar chart with the values beside the bars: no key figures, no canvas.
 const FULL_PARTY_VOTES = '/cia-data/party/distribution_annual_party_votes.csv';
 const NEW_VIEWS = [
-  { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS },
+  // US-0106 U6: Government alignment is a free bar chart too, with the whole percent beside each bar.
+  { path: '/dashboards/government-alignment.html', csv: 'summaries/government-alignment', full: FULL_BALLOTS, valueBars: true },
   // US-0106 U5: Close votes is a free bar chart too, with yes and no beside each margin.
   { path: '/dashboards/close-votes.html', csv: 'summaries/close-votes', full: FULL_BALLOTS, valueBars: true },
   { path: '/dashboards/attendance.html', csv: 'summaries/attendance', full: FULL_PARTY_VOTES, valueBars: true },
@@ -254,6 +256,47 @@ describeBuilt('Dashboard framework — the four new views', () => {
     cy.get(`${section} .rm-value-bar-label`).last().should('have.text', '2013/14');
     cy.get(`${section} [data-rm-part="table"] thead th`).should('have.length', 4);
     cy.get(`${section} [data-rm-part="table"] tbody tr`).should('have.length', 12);
+  });
+
+  it('government alignment: eight bars with full party names and whole percent beside them, and no period picker (US-0106 U6, AC5.1.1)', () => {
+    cy.visit('/dashboards/government-alignment.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard] .rm-value-bar-label').then(($labels) => {
+      expect([...$labels].map((l) => l.textContent)).to.deep.equal([
+        'Centre Party (C)', 'Christian Democrats (KD)', 'Liberals (L)', 'Moderates (M)',
+        'Sweden Democrats (SD)', 'Social Democrats (S)', 'Green Party (MP)', 'Left Party (V)',
+      ]);
+    });
+    cy.get('[data-rm-dashboard] .rm-value-bar-value').then(($values) => {
+      expect([...$values].map((v) => v.textContent.replace(/\s/g, ''))).to.deep.equal(['100%', '100%', '100%', '100%', '61%', '53%', '52%', '37%']);
+    });
+    cy.get('[data-rm-dashboard] select').should('not.exist');
+    cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+  });
+
+  it('government alignment: the computed finding, the data date and the votes counted (US-0106 U6, AC5.1.2)', () => {
+    cy.visit('/dashboards/government-alignment.html');
+    waitForDashboard();
+    cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+      .should('have.text', 'In 2013/14 the Sweden Democrats sided with the government more often than the Social Democrats did');
+    cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of June 25, 2014.');
+    cy.get('[data-rm-dashboard] [data-rm-part="explainer"]').invoke('text')
+      .should('contain', 'the government parties (M, L, C and KD)')
+      .and('contain', 'the last vote of session 2013/14 (479 votes)');
+  });
+
+  it('government alignment: draws each party’s alignment term by term, 2002–2006 to 2010–2014, in the "More charts" section (US-0106 U6)', () => {
+    const section = '[data-rm-dashboard-view="government-alignment-terms"]';
+    cy.visit('/dashboards/government-alignment.html');
+    cy.get(section, { timeout: LOAD_TIMEOUT }).scrollIntoView();
+    cy.get(section, { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    cy.get(`${section} [data-rm-part="heading"]`).should('have.text', 'How has each party’s alignment changed term by term?');
+    cy.get(`${section} [data-rm-part="chart"] canvas[role="img"]`).should('have.attr', 'aria-label');
+    cy.get(`${section} [data-rm-part="table"] thead th`).should('have.length', 5);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).should('have.length', 22);
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).first().find('th, td').first().should('have.text', '2002–2006');
+    cy.get(`${section} [data-rm-part="table"] tbody tr`).last().find('th, td').first().should('have.text', '2010–2014');
+    cy.get(`${section} [data-rm-part="explainer"]`).invoke('text').should('contain', 'S alone in 2002–2006');
   });
 });
 

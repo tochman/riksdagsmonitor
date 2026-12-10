@@ -322,7 +322,9 @@ describe('dashboard/index.html hub — specialised dashboards section', () => {
 // view renders into, and nothing that asks the reader to sign in (AC5.4.2,
 // AC8.9.1). The hub and the site lists link every one of them.
 const NEW_VIEWS = [
-  { slug: 'government-alignment', id: 'government-alignment-dashboard' },
+  // US-0106 U6: Government alignment was rebuilt on its board the same way; its framework
+  // section is #government-alignment-framework and #government-alignment-dashboard holds the "More charts".
+  { slug: 'government-alignment', id: 'government-alignment-dashboard', frameworkId: 'government-alignment-framework' },
   // US-0106 U5: Close votes was rebuilt on its board the same way; its framework
   // section is #close-votes-framework and #close-votes-dashboard holds the "More charts".
   { slug: 'close-votes', id: 'close-votes-dashboard', frameworkId: 'close-votes-framework' },
@@ -500,11 +502,11 @@ describe('U5 static finding headings (Step 17b)', () => {
   const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
   // US-0106 U4: the Attendance board gives its description under the page's
   // name (dashboardViews.attendance.lede) and the finding straight after it,
-  // so its section has no lead. US-0106 U5: Close votes likewise.
-  const ON_BOARD = ['attendance', 'close-votes'];
+  // so its section has no lead. US-0106 U5: Close votes likewise; U6: Government alignment.
+  const ON_BOARD = ['attendance', 'close-votes', 'government-alignment'];
   const WITH_LEAD = NEW_VIEWS.filter(({ slug }) => !ON_BOARD.includes(slug));
 
-  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5)', (slug) => {
+  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5, U6)', (slug) => {
     for (const lang of LOCALES) {
       const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
       const lede = locale.dashboardViews?.[camel(slug)]?.lede;

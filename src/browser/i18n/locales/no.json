@@ -1475,11 +1475,31 @@
     "allDashboards": "Alle oversikter",
     "newViews": "Voteringer, oppmøte og komiteer",
     "governmentAlignment": {
-      "title": "Stemmer med regjeringen",
-      "pageTitle": "Stemmer med regjeringen | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert parti stemmer som regjeringen.",
-      "finding": "{{period}}: {{party}} stemte med regjeringen i {{share}} av voteringene",
-      "explainer": "Andelen voteringer der hvert parti stemte som regjeringspartiene. Talte voteringer: {{votes}}. Med få voteringer kan én votering flytte en andel mye."
+      "title": "Samstemmighet med regjeringen",
+      "pageTitle": "Samstemmighet med regjeringen | Riksdagsmonitor",
+      "lede": "Hvor ofte hvert parti stemte som regjeringspartiene.",
+      "finding": {
+        "compare": "I {{session}} stemte {{top}} oftere med regjeringen enn {{largest}}",
+        "most": "I {{session}} stemte {{party}} oftest med regjeringen av opposisjonspartiene"
+      },
+      "series": "Stemmer med regjeringen i {{session}}",
+      "note": "Andelen voteringer i sesjonen {{session}} der hvert parti stemte som regjeringspartiene ({{parties}}). Det er den nyeste sesjonen med fullstendige opplysninger om hver votering.",
+      "dataNote": "Datadatoen er den siste voteringen i sesjonen {{session}} ({{votes}} voteringer). Senere sesjoner har for få registrerte voteringer til å telle.",
+      "table": {
+        "caption": "Hvert partis stemmer med regjeringen i sesjonen {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hvordan har hvert partis stemmer med regjeringen endret seg periode for periode?",
+      "lead": "Andel stemmer med regjeringen, per valgperiode siden 2002.",
+      "explainer": "Hvert partis andel stemmer med regjeringen per valgperiode, fra {{first}} til {{last}}: valgperiodene med fullstendige opplysninger om hver votering ({{min}} talte voteringer eller flere). Senere valgperioder har for få talte voteringer og er utelatt. Regjeringspartier: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alene i {{years}}",
+        "many": "{{parties}} i {{years}}"
+      },
+      "table": {
+        "caption": "Hvert partis andel stemmer med regjeringen per valgperiode, {{first}} til {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Jevne voteringer",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Oppmøte",
       "closeVotes": "Jevne voteringer",
-      "governmentAlignment": "Stemmer med regjeringen",
+      "governmentAlignment": "Samstemmighet med regjeringen",
       "committeeWorkload": "Komiteenes arbeidsmengde"
     },
     "ended": "Abonnementet ditt er avsluttet. Forny det for å åpne oversikten igjen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Oppmøte",
       "closeVotes": "Jevne voteringer",
-      "governmentAlignment": "Stemmer med regjeringen",
+      "governmentAlignment": "Samstemmighet med regjeringen",
       "committeeWorkload": "Komiteenes arbeidsmengde",
       "parties": "Partier",
       "coalitions": "Koalisjoner",

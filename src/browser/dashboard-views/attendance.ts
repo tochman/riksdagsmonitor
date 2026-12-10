@@ -32,8 +32,8 @@ import type {
   ViewContext,
   ViewResult,
 } from '../dashboard-framework/types.js';
-import { NO_PARTY, partyLabel } from './existing/common.js';
-import { ciaSource, show, viewKey } from './shared.js';
+import { NO_PARTY } from './existing/common.js';
+import { ciaSource, partyName, show, viewKey } from './shared.js';
 import {
   ATTENDANCE_EXPORTS,
   SUMMARY_SOURCES,
@@ -63,14 +63,6 @@ export interface PartyShare {
 
 /** A value to one decimal. */
 export const tenth = (value: number): number => Math.round(value * 10) / 10;
-
-/** A party as the charts label it: "Social Democrats (S)"; the code alone when its name is unknown. */
-export function partyName(code: string, text: Translate): string {
-  if (code === NO_PARTY) return partyLabel(code, text);
-  const nameKey = `home.parties.${code}`;
-  const name = text(nameKey);
-  return name === nameKey || name === '' ? code : `${name} (${code})`;
-}
 
 /** The parties' shares in `year`, highest first; a party with no share comes last; equal shares by code. */
 export function sharesIn(data: AttendanceData, year: number): PartyShare[] {

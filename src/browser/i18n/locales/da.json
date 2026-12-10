@@ -1475,11 +1475,31 @@
     "allDashboards": "Alle oversigter",
     "newViews": "Afstemninger, fremmøde og udvalg",
     "governmentAlignment": {
-      "title": "Stemmer med regeringen",
-      "pageTitle": "Stemmer med regeringen | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert parti stemmer som regeringen.",
-      "finding": "{{period}}: {{party}} stemte med regeringen i {{share}} af afstemningerne",
-      "explainer": "Andelen af afstemninger, hvor hvert parti stemte som regeringspartierne. Talte afstemninger: {{votes}}. Med få afstemninger kan en enkelt afstemning flytte en andel meget."
+      "title": "Enighed med regeringen",
+      "pageTitle": "Enighed med regeringen | Riksdagsmonitor",
+      "lede": "Hvor ofte hvert parti stemte som regeringspartierne.",
+      "finding": {
+        "compare": "I {{session}} stemte {{top}} oftere med regeringen end {{largest}}",
+        "most": "I {{session}} stemte {{party}} oftest med regeringen af oppositionspartierne"
+      },
+      "series": "Stemmer med regeringen i {{session}}",
+      "note": "Andelen af afstemninger i samlingen {{session}}, hvor hvert parti stemte som regeringspartierne ({{parties}}). Det er den nyeste samling med fuldstændige oplysninger om hver afstemning.",
+      "dataNote": "Datadatoen er den sidste afstemning i samlingen {{session}} ({{votes}} afstemninger). Senere samlinger har for få registrerede afstemninger til at tælle.",
+      "table": {
+        "caption": "Hvert partis stemmer med regeringen i samlingen {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hvordan har hvert partis stemmer med regeringen ændret sig valgperiode for valgperiode?",
+      "lead": "Andel af stemmer med regeringen, per valgperiode siden 2002.",
+      "explainer": "Hvert partis andel af stemmer med regeringen per valgperiode, fra {{first}} til {{last}}: valgperioderne med fuldstændige oplysninger om hver afstemning ({{min}} talte afstemninger eller flere). Senere valgperioder har for få talte afstemninger og er udeladt. Regeringspartier: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alene i {{years}}",
+        "many": "{{parties}} i {{years}}"
+      },
+      "table": {
+        "caption": "Hvert partis andel af stemmer med regeringen per valgperiode, {{first}} til {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Tætte afstemninger",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Fremmøde",
       "closeVotes": "Tætte afstemninger",
-      "governmentAlignment": "Stemmer med regeringen",
+      "governmentAlignment": "Enighed med regeringen",
       "committeeWorkload": "Udvalgenes arbejdsbyrde"
     },
     "ended": "Dit abonnement er ophørt. Forny det for at åbne denne oversigt igen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Fremmøde",
       "closeVotes": "Tætte afstemninger",
-      "governmentAlignment": "Stemmer med regeringen",
+      "governmentAlignment": "Enighed med regeringen",
       "committeeWorkload": "Udvalgenes arbejdsbyrde",
       "parties": "Partier",
       "coalitions": "Koalitioner",

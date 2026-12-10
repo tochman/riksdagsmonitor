@@ -42,13 +42,20 @@
     {
       "file": "dashboards/government-alignment.html",
       "slug": "government-alignment",
-      "frameworkId": "government-alignment-dashboard",
+      "frameworkId": "government-alignment-framework",
       "containerId": "government-alignment-dashboard",
+      "note": "Re-recorded 2026-12-10 for US-0106 U6 (US5.1, AC5.1.1): the page was rebuilt on its refined board. The framework section is now #government-alignment-framework with no lead under the finding, and the container holds the 1 \"More charts\" view: each party's alignment term by term.",
       "canvasIds": [],
       "csvLinks": [],
-      "i18nKeys": ["dashboardFramework.loading", "dashboardViews.governmentAlignment.lead", "dashboardViews.governmentAlignment.title"],
+      "i18nKeys": [
+        "dashboardFramework.loading",
+        "dashboardFramework.moreCharts",
+        "dashboardViews.governmentAlignment.title",
+        "dashboardViews.governmentAlignmentTerms.lead",
+        "dashboardViews.governmentAlignmentTerms.title"
+      ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "a7c9bbc29c4b94ba7d1f330dcd997a483d9f4dd34cdfacf9d2935ce0eac583fe"
+      "containerHash": "77bf506346d56684c09ffe30a763445290b687c7fc7f91d3e55bf35f3202e113"
     },
     {
       "file": "dashboards/committee-workload.html",

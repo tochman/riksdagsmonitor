@@ -1475,11 +1475,31 @@
     "allDashboards": "Alla översikter",
     "newViews": "Omröstningar, närvaro och utskott",
     "governmentAlignment": {
-      "title": "Röster med regeringen",
-      "pageTitle": "Röster med regeringen | Riksdagsmonitor",
-      "lead": "Hur ofta varje parti röstar som regeringen.",
-      "finding": "{{period}}: {{party}} röstade med regeringen i {{share}} av omröstningarna",
-      "explainer": "Andelen omröstningar där varje parti röstade som regeringspartierna. Räknade omröstningar: {{votes}}. Med få omröstningar kan en enda omröstning ändra en andel mycket."
+      "title": "Samstämmighet med regeringen",
+      "pageTitle": "Samstämmighet med regeringen | Riksdagsmonitor",
+      "lede": "Hur ofta varje parti röstade likadant som regeringspartierna.",
+      "finding": {
+        "compare": "Under {{session}} röstade {{top}} med regeringen oftare än {{largest}}",
+        "most": "Under {{session}} röstade {{party}} med regeringen oftast av oppositionspartierna"
+      },
+      "series": "Röster med regeringen {{session}}",
+      "note": "Andel omröstningar under riksmötet {{session}} där varje parti röstade som regeringspartierna ({{parties}}). Det är det senaste riksmötet med fullständiga uppgifter om varje omröstning.",
+      "dataNote": "Datadatumet är den sista omröstningen under riksmötet {{session}} ({{votes}} omröstningar). Senare riksmöten har för få registrerade omröstningar för att räknas.",
+      "table": {
+        "caption": "Varje partis röster med regeringen under riksmötet {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hur har varje partis röstande med regeringen ändrats mandatperiod för mandatperiod?",
+      "lead": "Andel röster med regeringen, per mandatperiod sedan 2002.",
+      "explainer": "Varje partis andel röster med regeringen per mandatperiod, från {{first}} till {{last}}: mandatperioderna med fullständiga uppgifter om varje omröstning ({{min}} räknade omröstningar eller fler). Senare mandatperioder har för få räknade omröstningar och är utelämnade. Regeringspartier: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} ensamt {{years}}",
+        "many": "{{parties}} {{years}}"
+      },
+      "table": {
+        "caption": "Varje partis andel röster med regeringen per mandatperiod, {{first}} till {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Jämna omröstningar",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Närvaro",
       "closeVotes": "Jämna omröstningar",
-      "governmentAlignment": "Röster med regeringen",
+      "governmentAlignment": "Samstämmighet med regeringen",
       "committeeWorkload": "Utskottens arbetsbörda"
     },
     "ended": "Din prenumeration har upphört. Förnya den för att öppna översikten igen.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Närvaro",
       "closeVotes": "Jämna omröstningar",
-      "governmentAlignment": "Röster med regeringen",
+      "governmentAlignment": "Samstämmighet med regeringen",
       "committeeWorkload": "Utskottens arbetsbörda",
       "parties": "Partier",
       "coalitions": "Koalitioner",

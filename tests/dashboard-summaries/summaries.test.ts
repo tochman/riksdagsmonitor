@@ -8,6 +8,7 @@
  * each summary stays under 200 KB. US-0106 U4: attendance reads the yearly
  * party votes export and the member risk summary instead. US-0106 U5: the
  * closest votes are those of one session, with every session's counts.
+ * US-0106 U6: votes with the government likewise, with every term's counts.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -23,12 +24,15 @@ import {
   CLOSE_VOTES_SHOWN,
   FULL_RECORDS_VOTES,
   alignmentSummary,
+  alignmentTermsSummary,
+  analyseAlignment,
   analyseCloseVotes,
   attendanceMembersSummary,
   attendanceSummary,
   closeVotesSessionsSummary,
   closeVotesSummary,
   parseAlignmentSummary,
+  parseAlignmentTerms,
   parseAttendanceMembersSummary,
   parseAttendanceSummary,
   parseCloseVotesSessions,
@@ -67,36 +71,42 @@ function reparse(table: SummaryTable): CSVRow[] {
 const sessions = [...new Set(rows.map((row) => periodOfVote(row, 'session')))].sort();
 const terms = [...new Set(rows.map((row) => periodOfVote(row, 'term')))].sort();
 
-describe('alignmentSummary (votes with the government)', () => {
-  const table = alignmentSummary(rows, roles);
-  const summary = parseAlignmentSummary(reparse(table));
+// US-0106 U6: the chosen session's alignment, and every term's.
+describe('alignmentSummary and alignmentTermsSummary (votes with the government)', () => {
+  const analysis = analyseAlignment(rows, roles);
+  const summary = parseAlignmentSummary(reparse(alignmentSummary(analysis)));
+  const perTerm = parseAlignmentTerms(reparse(alignmentTermsSummary(analysis)));
 
-  it('holds only the columns the view needs', () => {
-    expect(table.columns).toEqual(['period_kind', 'period', 'latest', 'party', 'with_government', 'counted', 'ballots_counted']);
+  it('hold only the columns the views need', () => {
+    expect(alignmentSummary(analysis).columns)
+      .toEqual(['session', 'party', 'with_government', 'counted', 'ballots_counted', 'in_government', 'seats']);
+    expect(alignmentTermsSummary(analysis).columns)
+      .toEqual(['term', 'party', 'with_government', 'counted', 'ballots_counted', 'in_government', 'seats', 'full_records']);
   });
 
-  it('gives the same shares as governmentAlignment over the full rows, for every session and term (AC5.1.2)', () => {
-    for (const [kind, periods] of [['session', sessions], ['term', terms]] as const) {
-      for (const period of periods) {
-        const full = governmentAlignment(rows.filter((row) => periodOfVote(row, kind) === period), roles, kind);
-        const mine = summary.filter((row) => row.kind === kind && row.period === period);
-        expect(mine.map((row) => [row.party, row.withGovernment, row.counted]))
-          .toEqual(full.shares.map((share) => [share.party, share.withGovernment, share.counted]));
-        for (const row of mine) expect(row.ballotsCounted).toBe(full.ballotsCounted);
-      }
+  it('give the chosen session the same shares as governmentAlignment over its rows (AC5.1.2)', () => {
+    // No fixture session has full records, so the one with the most counted votes is chosen.
+    expect(analysis.chosen?.period).toBe('2024/25');
+    const full = governmentAlignment(rows.filter((row) => periodOfVote(row, 'session') === '2024/25'), roles, 'session');
+    expect(summary.map((row) => [row.session, row.party, row.withGovernment, row.counted, row.ballotsCounted]))
+      .toEqual(full.shares.map((share) => ['2024/25', share.party, share.withGovernment, share.counted, full.ballotsCounted]));
+  });
+
+  it('flag the parties in government on the session\'s last vote, with each party\'s seats on that vote', () => {
+    expect(summary.map((row) => [row.party, row.inGovernment, row.seats]))
+      .toEqual([['KD', true, 19], ['M', true, 68], ['S', false, 100], ['SD', false, 73]]);
+  });
+
+  it('give every term the same shares as governmentAlignment, and mark none of the thin fixture terms as full', () => {
+    // A term with no counted vote (2006–2010 has no minister on its vote's date) has no rows.
+    expect([...new Set(perTerm.map((row) => row.term))]).toEqual(['2018–2022', '2022–2026']);
+    for (const term of terms) {
+      const full = governmentAlignment(rows.filter((row) => periodOfVote(row, 'term') === term), roles, 'term');
+      const mine = perTerm.filter((row) => row.term === term);
+      expect(mine.map((row) => [row.party, row.withGovernment, row.counted, row.ballotsCounted]), term)
+        .toEqual(full.shares.map((share) => [share.party, share.withGovernment, share.counted, full.ballotsCounted]));
     }
-  });
-
-  it('marks the session and term of the newest vote as latest', () => {
-    const latest = [...new Set(summary.filter((row) => row.latest).map((row) => `${row.kind}:${row.period}`))];
-    expect(latest).toEqual(['session:2024/25', 'term:2022–2026']);
-  });
-
-  it('keeps the totals of the full rows: votes with the government and votes counted per term', () => {
-    const full = governmentAlignment(rows, roles, 'term');
-    const sum = (list: readonly { withGovernment: number; counted: number }[]) =>
-      list.reduce((acc, s) => [acc[0]! + s.withGovernment, acc[1]! + s.counted], [0, 0]);
-    expect(sum(summary.filter((row) => row.kind === 'term'))).toEqual(sum(full.shares));
+    expect(perTerm.some((row) => row.fullRecords)).toBe(false);
   });
 });
 
@@ -222,8 +232,10 @@ describe('parsers', () => {
     expect(parseAttendanceSummary([{ year: 'x', party: 'S', votes: '1', absent: '0', present_share: '100' }])).toEqual([]);
     expect(parseAttendanceMembersSummary([{ person_id: '', first_name: 'A', last_name: 'B', party: 'S', votes: '1', present_share: '9' }]))
       .toEqual([]);
-    expect(parseAlignmentSummary([{ period_kind: 'year', period: '2024', latest: '0', party: 'S',
-      with_government: '1', counted: '1', ballots_counted: '1' }])).toEqual([]);
+    expect(parseAlignmentSummary([{ session: '2013/14', party: 'S', with_government: 'x', counted: '1', ballots_counted: '1',
+      in_government: '0', seats: '112' }])).toEqual([]);
+    expect(parseAlignmentTerms([{ term: '2010–2014', party: '', with_government: '1', counted: '1', ballots_counted: '1',
+      in_government: '0', seats: '112', full_records: '1' }])).toEqual([]);
     expect(parseCloseVotesSummary([{ session: '2024/25', rank: '', vote_id: 'A' }])).toEqual([]);
     expect(parseCloseVotesSessions([{ session: '2013/14', votes: 'x', close_votes: '6', full_records: '1' }])).toEqual([]);
   });
@@ -249,7 +261,8 @@ describe.runIf(existsSync(REAL_BALLOTS) && existsSync(REAL_ROLES))('on the real 
   const realRoles = parseGovernmentRoles(parse(REAL_ROLES)).records;
 
   it.each([
-    ['government-alignment', () => alignmentSummary(realRows, realRoles)],
+    ['government-alignment', () => alignmentSummary(analyseAlignment(realRows, realRoles))],
+    ['government-alignment-terms', () => alignmentTermsSummary(analyseAlignment(realRows, realRoles))],
     ['close-votes', () => closeVotesSummary(analyseCloseVotes(realRows))],
     ['close-votes-sessions', () => closeVotesSessionsSummary(analyseCloseVotes(realRows))],
   ] as const)('%s stays under 200 KB', (_name, make) => {

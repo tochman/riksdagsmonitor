@@ -16,9 +16,9 @@
  */
 
 import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../dashboard-framework/types.js';
-import { partyName, prepareAttendance, sharesIn, tenth, type AttendanceData } from './attendance.js';
+import { prepareAttendance, sharesIn, tenth, type AttendanceData } from './attendance.js';
 import { singlePeriod } from './existing/common.js';
-import { viewKey } from './shared.js';
+import { partyName, viewKey } from './shared.js';
 import { SUMMARY_SOURCES, presentShare } from './summaries.js';
 
 const ID = 'attendance-years';

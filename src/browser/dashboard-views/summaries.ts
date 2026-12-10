@@ -11,7 +11,8 @@
  * workload* and the *attendance* member list. US-0106 U4: *attendance* reads
  * the yearly party votes export and its member list the member risk summary.
  * US-0106 U5: *closest votes* holds one session's closest votes, with every
- * session's counts in a second file.
+ * session's counts in a second file. US-0106 U6: *votes with the government*
+ * likewise holds one session, with every term's counts in a second file.
  *
  * US-0106 U1: one file per summary under `summaries/`, the project's
  * shim-to-folder pattern; this shim only re-exports them. The builders are
@@ -23,7 +24,20 @@
  */
 
 export { SUMMARY_FILES, SUMMARY_SOURCES, summaryCsv, type SummaryTable } from './summaries/common.js';
-export { alignmentSummary, parseAlignmentSummary, type AlignmentSummaryRow } from './summaries/government-alignment.js';
+export {
+  ALIGNMENT_BALLOT_COLUMNS,
+  ALIGNMENT_ROLE_COLUMNS,
+  alignmentSummary,
+  alignmentTermsSummary,
+  analyseAlignment,
+  parseAlignmentSummary,
+  parseAlignmentTerms,
+  type AlignmentAnalysis,
+  type AlignmentSummaryRow,
+  type AlignmentTermRow,
+  type PartyAlignment,
+  type PeriodAlignment,
+} from './summaries/government-alignment.js';
 export {
   CLOSE_MARGIN,
   CLOSE_VOTES_EXPORT_COLUMNS,

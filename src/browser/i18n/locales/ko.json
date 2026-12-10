@@ -1475,11 +1475,31 @@
     "allDashboards": "모든 대시보드",
     "newViews": "표결, 출석, 위원회",
     "governmentAlignment": {
-      "title": "정부와 같은 표",
-      "pageTitle": "정부와 같은 표 | Riksdagsmonitor",
-      "lead": "각 정당이 정부와 같이 투표하는 빈도입니다.",
-      "finding": "{{period}}: {{party}}은(는) 표결의 {{share}}에서 정부와 같이 투표했습니다",
-      "explainer": "각 정당이 여당과 같이 투표한 표결의 비율입니다. 집계한 표결: {{votes}}. 표결 수가 적으면 한 번의 표결로 비율이 크게 바뀔 수 있습니다."
+      "title": "정부와의 일치",
+      "pageTitle": "정부와의 일치 | Riksdagsmonitor",
+      "lede": "각 정당이 여당과 같이 투표한 빈도입니다.",
+      "finding": {
+        "compare": "{{session}} 회기에 {{top}}은(는) {{largest}}보다 더 자주 정부와 같이 투표했습니다",
+        "most": "{{session}} 회기에 야당 가운데 정부와 가장 자주 같이 투표한 정당은 {{party}}입니다"
+      },
+      "series": "{{session}} 정부와 같은 표",
+      "note": "{{session}} 회기 표결 가운데 각 정당이 여당({{parties}})과 같이 투표한 비율입니다. 모든 표결의 기록이 온전한 가장 최근 회기입니다.",
+      "dataNote": "데이터 날짜는 {{session}} 회기의 마지막 표결입니다({{votes}}건). 이후 회기는 기록된 표결이 너무 적어 집계하지 않습니다.",
+      "table": {
+        "caption": "{{session}} 회기 각 정당의 정부와 같은 표"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "각 정당이 정부와 같이 투표한 비율은 임기마다 어떻게 바뀌었을까요?",
+      "lead": "정부와 같은 표의 비율, 2002년 이후 임기별.",
+      "explainer": "{{first}}부터 {{last}}까지 임기별로 각 정당이 정부와 같이 투표한 비율입니다. 모든 표결의 기록이 온전한 임기(집계한 표결 {{min}}건 이상)만 포함합니다. 이후 임기는 집계한 표결이 너무 적어 제외했습니다. 여당: {{governments}}.",
+      "government": {
+        "alone": "{{years}} {{parties}} 단독",
+        "many": "{{years}} {{parties}}"
+      },
+      "table": {
+        "caption": "임기별 각 정당의 정부와 같은 표 비율, {{first}}~{{last}}"
+      }
     },
     "closeVotes": {
       "title": "접전 표결",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "출석",
       "closeVotes": "접전 표결",
-      "governmentAlignment": "정부와 같은 표",
+      "governmentAlignment": "정부와의 일치",
       "committeeWorkload": "위원회 업무량"
     },
     "ended": "구독이 종료되었습니다. 이 대시보드를 다시 열려면 구독을 갱신하세요.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "출석",
       "closeVotes": "접전 표결",
-      "governmentAlignment": "정부와 같은 표",
+      "governmentAlignment": "정부와의 일치",
       "committeeWorkload": "위원회 업무량",
       "parties": "정당",
       "coalitions": "연합",

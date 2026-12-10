@@ -1475,11 +1475,31 @@
     "allDashboards": "Tous les tableaux de bord",
     "newViews": "Votes, présence et commissions",
     "governmentAlignment": {
-      "title": "Votes avec le gouvernement",
-      "pageTitle": "Votes avec le gouvernement | Riksdagsmonitor",
-      "lead": "À quelle fréquence chaque parti vote comme le gouvernement.",
-      "finding": "{{period}} : {{party}} a voté avec le gouvernement dans {{share}} des votes",
-      "explainer": "La part des votes où chaque parti a voté comme les partis du gouvernement. Votes comptés : {{votes}}. Avec peu de votes, un seul vote peut beaucoup changer une part."
+      "title": "Alignement sur le gouvernement",
+      "pageTitle": "Alignement sur le gouvernement | Riksdagsmonitor",
+      "lede": "À quelle fréquence chaque parti a voté comme les partis du gouvernement.",
+      "finding": {
+        "compare": "Lors de la session {{session}}, le parti {{top}} a voté avec le gouvernement plus souvent que le parti {{largest}}",
+        "most": "Lors de la session {{session}}, le parti {{party}} a voté avec le gouvernement le plus souvent parmi les partis d’opposition"
+      },
+      "series": "Votes avec le gouvernement en {{session}}",
+      "note": "Part des votes de la session {{session}} où chaque parti a voté avec les partis du gouvernement ({{parties}}). C’est la session la plus récente avec des données complètes pour chaque vote.",
+      "dataNote": "La date des données est le dernier vote de la session {{session}} ({{votes}} votes). Les sessions suivantes comptent trop peu de votes enregistrés pour être comptées.",
+      "table": {
+        "caption": "Les votes de chaque parti avec le gouvernement lors de la session {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Comment le vote de chaque parti avec le gouvernement a-t-il évolué d’une législature à l’autre ?",
+      "lead": "Part des votes avec le gouvernement, par législature depuis 2002.",
+      "explainer": "La part des votes de chaque parti avec le gouvernement par législature, de {{first}} à {{last}} : les législatures avec des données complètes pour chaque vote ({{min}} votes comptés ou plus). Les législatures suivantes comptent trop peu de votes comptés et sont omises. Partis du gouvernement : {{governments}}.",
+      "government": {
+        "alone": "{{parties}} seul en {{years}}",
+        "many": "{{parties}} en {{years}}"
+      },
+      "table": {
+        "caption": "La part des votes de chaque parti avec le gouvernement par législature, de {{first}} à {{last}}"
+      }
     },
     "closeVotes": {
       "title": "Votes serrés",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "Présence",
       "closeVotes": "Votes serrés",
-      "governmentAlignment": "Votes avec le gouvernement",
+      "governmentAlignment": "Alignement sur le gouvernement",
       "committeeWorkload": "Charge de travail des commissions"
     },
     "ended": "Votre abonnement a pris fin. Renouvelez-le pour rouvrir ce tableau de bord.",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "Présence",
       "closeVotes": "Votes serrés",
-      "governmentAlignment": "Votes avec le gouvernement",
+      "governmentAlignment": "Alignement sur le gouvernement",
       "committeeWorkload": "Charge de travail des commissions",
       "parties": "Partis",
       "coalitions": "Coalitions",

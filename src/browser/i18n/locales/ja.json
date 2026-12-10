@@ -1475,11 +1475,31 @@
     "allDashboards": "すべてのダッシュボード",
     "newViews": "採決、出席、委員会",
     "governmentAlignment": {
-      "title": "政府と同じ投票",
-      "pageTitle": "政府と同じ投票 | Riksdagsmonitor",
-      "lead": "各政党が政府と同じ投票をする頻度です。",
-      "finding": "{{period}}: {{party}} は採決の {{share}} で政府と同じ投票をしました",
-      "explainer": "各政党が与党と同じ投票をした採決の割合です。集計した採決: {{votes}}。採決が少ないと、1 回の採決で割合が大きく変わることがあります。"
+      "title": "政府との一致",
+      "pageTitle": "政府との一致 | Riksdagsmonitor",
+      "lede": "各政党が与党と同じ投票をした頻度です。",
+      "finding": {
+        "compare": "{{session}} 会期、{{top}} は {{largest}} よりも多く政府と同じ投票をしました",
+        "most": "{{session}} 会期、野党のなかで最も多く政府と同じ投票をしたのは {{party}} でした"
+      },
+      "series": "{{session}} の政府と同じ投票",
+      "note": "{{session}} 会期の採決のうち、各政党が与党（{{parties}}）と同じ投票をした割合です。すべての採決の記録がそろう最新の会期です。",
+      "dataNote": "データの日付は {{session}} 会期の最後の採決です（{{votes}} 件）。それ以降の会期は記録された採決が少なすぎるため集計しません。",
+      "table": {
+        "caption": "{{session}} 会期の各政党の政府と同じ投票"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "各政党の政府と同じ投票は任期ごとにどう変わったか？",
+      "lead": "政府と同じ投票の割合、2002 年以降の任期ごと。",
+      "explainer": "{{first}} から {{last}} までの任期ごとの、各政党が政府と同じ投票をした割合です。対象は、すべての採決の記録がそろう任期（集計した採決が {{min}} 件以上）です。それ以降の任期は集計した採決が少なすぎるため除いています。与党: {{governments}}。",
+      "government": {
+        "alone": "{{years}} は {{parties}} の単独",
+        "many": "{{years}} は {{parties}}"
+      },
+      "table": {
+        "caption": "任期ごとの各政党の政府と同じ投票の割合（{{first}}〜{{last}}）"
+      }
     },
     "closeVotes": {
       "title": "接戦の採決",
@@ -1775,7 +1795,7 @@
     "freeNames": {
       "attendance": "出席",
       "closeVotes": "接戦の採決",
-      "governmentAlignment": "政府と同じ投票",
+      "governmentAlignment": "政府との一致",
       "committeeWorkload": "委員会の作業量"
     },
     "ended": "購読が終了しました。このダッシュボードを再び開くには購読を更新してください。",
@@ -1796,7 +1816,7 @@
     "names": {
       "attendance": "出席",
       "closeVotes": "接戦の採決",
-      "governmentAlignment": "政府と同じ投票",
+      "governmentAlignment": "政府との一致",
       "committeeWorkload": "委員会の作業量",
       "parties": "政党",
       "coalitions": "連立",

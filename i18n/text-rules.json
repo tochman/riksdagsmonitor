@@ -28,6 +28,7 @@
     "dashboardViews.allDashboards",
     "dashboardViews.newViews",
     "dashboardViews.governmentAlignment.title",
+    "dashboardViews.governmentAlignment.series",
     "dashboardViews.closeVotes.title",
     "dashboardViews.closeVotesSessions.series",
     "dashboardViews.closeVotesSessions.table.session",

@@ -32,6 +32,8 @@ import {
 } from '../../scripts/build-dashboard-summaries.js';
 import {
   alignmentSummary,
+  alignmentTermsSummary,
+  analyseAlignment,
   analyseCloseVotes,
   attendanceMembersSummary,
   attendanceSummary,
@@ -154,11 +156,15 @@ describe('dashboard data builder', () => {
     expect(main({ ciaDir, outDir, log: quiet, now: NOW })).toBe(0);
     const dates = readDates();
     expect(Object.keys(dates.files).sort()).toEqual(ALL_OUTPUTS);
+    // US-0106 U6: both Government alignment files by the chosen session's newest vote (no fixture term has full records).
     const ballots = parseBallotPartyRows(fixtureRows('analytics', 'ballots.csv')).records;
-    const newestVote = ballots.map((r) => r.voteDate).sort().at(-1);
-    expect(dates.files[SUMMARY_OUTPUTS.governmentAlignment]).toEqual({
-      asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
-    });
+    const session = readFileSync(join(outDir, SUMMARY_OUTPUTS.governmentAlignment), 'utf8').split('\n')[1]!.split(',')[0]!;
+    const newestVote = ballots.filter((r) => r.rm === session).map((r) => r.voteDate).sort().at(-1);
+    for (const file of [SUMMARY_OUTPUTS.governmentAlignment, SUMMARY_OUTPUTS.governmentAlignmentTerms]) {
+      expect(dates.files[file], file).toEqual({
+        asOf: newestVote, source: DASHBOARD_SUMMARY_SOURCES.ballots, rule: 'newest-record',
+      });
+    }
     // US-0106 U4: the yearly party votes up to the newest full year, and the member risk summary.
     expect(dates.files[SUMMARY_OUTPUTS.attendance]).toEqual({
       asOf: '2025-12-31', source: DASHBOARD_SUMMARY_SOURCES.partyVotes, rule: 'newest-full-year',
@@ -222,7 +228,8 @@ describe('dashboard data builder', () => {
     const partyYears = parsePartyVoteRows(fixtureRows('analytics', 'annual-party-votes.csv')).records;
     const members = parseRiskMemberRows(fixtureRows('analytics', 'politician-risk-summary.csv')).records;
     const expected = {
-      [SUMMARY_OUTPUTS.governmentAlignment]: summaryCsv(alignmentSummary(rows, roles)),
+      [SUMMARY_OUTPUTS.governmentAlignment]: summaryCsv(alignmentSummary(analyseAlignment(rows, roles))),
+      [SUMMARY_OUTPUTS.governmentAlignmentTerms]: summaryCsv(alignmentTermsSummary(analyseAlignment(rows, roles))),
       [SUMMARY_OUTPUTS.closeVotes]: summaryCsv(closeVotesSummary(analyseCloseVotes(rows))),
       [SUMMARY_OUTPUTS.closeVotesSessions]: summaryCsv(closeVotesSessionsSummary(analyseCloseVotes(rows))),
       [SUMMARY_OUTPUTS.attendance]: summaryCsv(attendanceSummary(partyYears, NOW.getUTCFullYear() - 1)),
