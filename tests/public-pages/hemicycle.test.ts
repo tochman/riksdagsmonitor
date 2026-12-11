@@ -20,7 +20,8 @@ function seats(svg: string): Array<{ party: string; cls: string }> {
 }
 
 function textOf(html: string): string {
-  return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const text = new DOMParser().parseFromString(html, 'text/html').body.textContent ?? '';
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 describe('seatPositions', () => {

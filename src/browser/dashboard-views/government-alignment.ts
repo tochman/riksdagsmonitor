@@ -55,7 +55,7 @@ const shareOf = (row: { withGovernment: number; counted: number }): number =>
 
 /** Parties by share, highest first; equal shares by party code. */
 export function rankByShare<T extends { party: string; withGovernment: number; counted: number }>(rows: readonly T[]): T[] {
-  return rankDescending(rows, shareOf, (r) => r.party);
+  return rankDescending<T>(rows, shareOf, (r) => r.party);
 }
 
 /** The government parties among `rows`, largest first by seats, equal seats by code, as one list. */
