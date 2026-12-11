@@ -94,11 +94,13 @@ export default defineConfig({
         'js/chart-init.js',
         'js/theme-init.js',
         'js/theme-toggle.js',
-        // Browser-only TS dashboards loaded via `<script>` in HTML
-        // (each one is the migrated replacement for a deleted legacy
-        // `js/*.js` IIFE and is exercised by `cypress/e2e/all-dashboards.cy.js`
-        // and per-dashboard E2E specs, not by unit tests).
-        'src/browser/dashboards/**',
+        // Browser-only dashboard loaders, exercised by
+        // `cypress/e2e/all-dashboards.cy.js` and per-dashboard E2E specs.
+        // US-0106 removed the old dashboard modules and brings the files it
+        // changed (`gate.ts`, `access-policy.ts`) into coverage (NFR5), so
+        // only the two untouched loaders stay excluded.
+        'src/browser/dashboards/coalition-loader.ts',
+        'src/browser/dashboards/stats-loader.ts',
         'src/browser/ui/**',
         'src/browser/cia/dashboard-init.ts',
         'src/browser/cia/election-predictions.ts',

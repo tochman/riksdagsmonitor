@@ -16,44 +16,43 @@ describe('Dashboard Functionality', () => {
     cy.stubSubscriber();
   });
 
-  const partyChartSelectors = '#partyEffectivenessChart, #partyComparisonChart, #partyMomentumChart';
+  // Framework views (US-0106): the main view draws its bars as buttons, the
+  // "More charts" views draw a labelled canvas.
+  const partyChartSelectors = '[data-rm-dashboard="parties"] [data-testid="dashboard-bar"], [data-rm-dashboard-view^="parties-"] canvas';
+  const PARTIES_MAIN = '[data-rm-dashboard="parties"]';
 
   describe('Party Dashboard', () => {
     beforeEach(() => {
-      cy.stubCIAData();
+      // The framework views read the prepared files under /cia-data/summaries/,
+      // which cy.stubCIAData() does not provide, so the real build data is used.
+      cy.clearOfflineCache();
       cy.visit('/dashboards/parties.html');
     });
 
     it('should display party dashboard', () => {
       cy.get('#party-dashboard').should('be.visible');
     });
-    
-    it('should have party effectiveness chart', () => {
-      cy.get('#partyEffectivenessChart').should('exist');
+
+    // US-0106 U8: the four old Parties charts are gone; the page is on the
+    // framework, tested in dashboards-per-chart/parties.cy.js.
+    it('should have the framework section and its three "More charts" views', () => {
+      cy.get('[data-rm-dashboard="parties"]').should('exist');
+      ['parties-history', 'parties-presence', 'parties-gaining'].forEach((view) => {
+        cy.get(`[data-rm-dashboard-view="${view}"]`).should('exist');
+      });
     });
-    
-    it('should have party comparison chart', () => {
-      cy.get('#partyComparisonChart').should('exist');
+
+    it('should not have the old Parties charts', () => {
+      cy.get('#partyEffectivenessChart, #partyComparisonChart, #coalitionAlignmentChart, #partyMomentumChart')
+        .should('not.exist');
     });
-    
-    it('should have coalition alignment chart', () => {
-      // Fail-fast: Chart must exist, no conditionals
-      cy.get('#coalitionAlignmentChart').should('exist');
-    });
-    
-    it('should have party momentum chart', () => {
-      cy.get('#partyMomentumChart').should('exist');
-    });
-    
-    it('should render charts after data loads', () => {
-      // Scroll the dashboard into view so the IntersectionObserver-based
-      // lazy loader (src/browser/main.ts → loadDashboard) fires and
-      // registerBrowserGlobals() attaches Chart.js to window.Chart.
-      // Without this, the canvas is below the viewport in headless Chrome
-      // and waitForChart() times out waiting for window.Chart.
-      cy.get('#party-dashboard').scrollIntoView();
-      cy.waitForChart('partyEffectivenessChart');
-      cy.get('#partyEffectivenessChart').should('be.visible');
+
+    it('should render the main chart after data loads', () => {
+      // Scroll the framework section into view so the lazy loader fires.
+      cy.get('#parties-framework').scrollIntoView();
+      cy.get(PARTIES_MAIN, { timeout: 20000 }).should('not.have.attr', 'aria-busy');
+      cy.get(`${PARTIES_MAIN} [data-testid="dashboard-value-bars"] [data-testid="dashboard-bar"]`)
+        .should('have.length.at.least', 1);
     });
   });
   
@@ -119,16 +118,20 @@ describe('Dashboard Functionality', () => {
     // Use the parties dashboard as a representative page; chart and SR
     // markup is identical across all 9 specialised dashboard pages.
     beforeEach(() => {
-      cy.stubCIAData();
+      cy.clearOfflineCache();
       cy.visit('/dashboards/parties.html');
+      cy.get('#parties-framework').scrollIntoView();
+      cy.get(PARTIES_MAIN, { timeout: 20000 }).should('not.have.attr', 'aria-busy');
     });
 
-    it('should have ARIA labels on charts', () => {
-      cy.get('canvas[role="img"]').should('have.attr', 'aria-label');
+    // US-0106: the framework's bars are buttons that state whether they are
+    // pressed, and every chart has a values table for screen readers.
+    it('should have ARIA states on the chart bars', () => {
+      cy.get(`${PARTIES_MAIN} [data-testid="dashboard-bar"]`).first().should('have.attr', 'aria-pressed');
     });
-    
-    it('should have screen reader text', () => {
-      cy.get('.sr-only').should('exist');
+
+    it('should have a values table for screen readers', () => {
+      cy.get(`${PARTIES_MAIN} [data-rm-part="table"] tbody tr`).should('have.length.at.least', 1);
     });
     
     it('should be keyboard navigable', () => {
