@@ -96,10 +96,9 @@ describe('Dedicated dashboard pages — no-scroll lazy-load regression', () => {
         });
         cy.get('body').then(($body) => {
           // Look for visible error containers in the dashboard section.
-          // Skip empty placeholders (e.g. risk.html's #earlyWarnings banner
-          // which is `role="alert"` but contains no children until JS
-          // populates it) — only fail on containers that actually render
-          // user-visible error text.
+          // Skip empty placeholders (`role="alert"` containers with no
+          // children until JS populates them) — only fail on containers
+          // that actually render user-visible error text.
           const $errors = $body
             .find('.error-message, [role="alert"]')
             .filter((_, el) => {

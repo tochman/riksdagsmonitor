@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>リスクスコアは4領域（政治家、政党、委員会、省庁）における45の透明性ルールで算出。異常検知はP90（警告）・P99（重大）の統計閾値を使用します。</em>",
       "more_dashboards": "⚠️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a>",
-      "page_title": "⚠️ リスク評価と異常検知 | Riksdagsmonitor"
+      "page_title": "リスク：議員の記録にある警告サイン（政党別） | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "リスク",
+      "lede": "欠席など、議員の記録にある警告サインを政党ごとに合計。",
       "title": "政党別の平均リスクスコア",
-      "finding": "平均リスクスコアが最も高いのは{{party}}の議員：{{score}}",
-      "explainer": "各党の議員の平均リスクスコア（議員数で加重）。無所属の議員は数えません。数えた議員：{{members}}。"
+      "summary": {
+        "prompt": "リスクスコアは、よく確かめるためのきっかけであり、評価ではありません。",
+        "signs": "議員の記録にある警告サインを合計したもので、主に{{kind}}です。",
+        "parties": "政党の中で平均が最も高いのは{{highest}}の議員で{{high}}、最も低いのは{{lowest}}で{{low}}です。",
+        "high": "{{members}}人中{{high}}人の議員が高リスクです。",
+        "highOne": "{{members}}人中1人の議員が高リスクです。",
+        "highNone": "{{members}}人の議員のうち、高リスクの議員はいません。"
+      },
+      "finding": "{{party}}の議員のスコアが最も高く、主な要因は{{kind}}",
+      "kinds": {
+        "absence": "欠席",
+        "effectiveness": "有効性",
+        "discipline": "規律",
+        "productivity": "生産性",
+        "collaboration": "協力"
+      },
+      "kindsInText": {
+        "absence": "欠席",
+        "effectiveness": "有効性",
+        "discipline": "党規律",
+        "productivity": "生産性",
+        "collaboration": "協力"
+      },
+      "levels": {
+        "LOW": "低",
+        "MEDIUM": "中",
+        "HIGH": "高"
+      },
+      "members": "議員",
+      "noParty": "無所属（{{count}}人）",
+      "noPartyOne": "無所属（1人）",
+      "figure": {
+        "high": "高リスクの議員（{{members}}人中、現職と代理議員）",
+        "medium": "中リスクの議員",
+        "commonKind": "現職議員に記録された{{kindInText}}の警告（1人が複数持つこともある）、最も多いサイン",
+        "highestParty": "{{party}}の平均スコア、政党の中で最高"
+      },
+      "note": "政党別の平均リスクスコア（0〜100）、現職議員と代理議員が対象。前の任期と比べるためのスコア履歴はありません。",
+      "ranges": "レベルはエクスポート独自のものです。このデータでは{{ranges}}。",
+      "range": {
+        "LOW": "低は{{from}}〜{{to}}",
+        "MEDIUM": "中は{{from}}〜{{to}}",
+        "HIGH": "高は{{from}}〜{{to}}"
+      },
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: risk_score, risk_level, status）。",
+      "table": {
+        "caption": "政党別の平均リスクスコアと各レベルの議員数"
+      },
+      "drill": {
+        "title": "スコアが最も高い議員",
+        "what": "議員",
+        "more": "{{members}}人：低{{low}}、中{{medium}}、高{{high}}。スコアの高い順。各スコアを上げた要因：",
+        "member": "{{name}}（{{party}}）",
+        "independent": "無所属",
+        "detail": "スコア{{score}} · {{raised}}",
+        "link": "スコアの算出方法（警告サインの種類別）"
+      },
+      "raised": {
+        "absenceAndDiscipline": "欠席と党規律",
+        "mostlyAbsence": "主に欠席",
+        "absence": "欠席",
+        "discipline": "党規律",
+        "other": "その他の警告",
+        "none": "警告なし"
+      },
+      "method": {
+        "title": "スコアの算出方法",
+        "prompt": "リスクスコアは、よく確かめるためのきっかけであり、評価ではありません。スコアはCitizen Intelligence Agencyの議員リスクのエクスポートによるもので、Riksdagのすべての議員と代理議員に0〜100のスコアを付けています。",
+        "build": "スコアは、議員の記録にある警告を種類ごとに合計し、過去1年間の欠席と投票の記録を合わせたものです。",
+        "levels": "各議員のレベル（低・中・高）はエクスポート独自のもので、そのまま表示しています。現在のデータで各レベルが含むスコアはグラフの下に示しています。",
+        "kindsLead": "エクスポートは5種類の警告サインを挙げています：",
+        "kinds": {
+          "absence": "欠席：本会議での投票を欠いたこと。",
+          "discipline": "規律：自分の政党に反する投票。",
+          "others": "有効性、生産性、協力：エクスポートはこれらの種類を挙げていますが、説明はしていません。エクスポートが名前を挙げていない種類の警告もあります。"
+        }
+      },
+      "youGet": {
+        "summary": "平均スコアが最も高い政党、高リスクの議員の数、最も多い警告サイン。",
+        "figures": "高リスク・中リスクの議員、最も多い警告サイン、最も高い政党平均（日付と出典つき）。",
+        "comparison": "各政党の平均リスクスコアと、各レベルの議員数。",
+        "drill": "各政党でスコアが最も高い議員とその要因、プロフィールへのリンクつき。"
+      }
+    },
+    "riskKinds": {
+      "title": "最も多い警告サインは何ですか？",
+      "lead": "種類別の警告：欠席、有効性、規律、生産性、協力。",
+      "kind": "警告サインの種類",
+      "warnings": "警告",
+      "explainer": "現職議員に記録された警告を種類別に。1人が複数持つこともあります。",
+      "unnamed": "さらに{{count}}件の警告は、エクスポートが名前を挙げていない種類です。",
+      "unnamedOne": "さらに1件の警告は、エクスポートが名前を挙げていない種類です。",
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations）。",
+      "table": {
+        "caption": "現職議員に記録された種類別の警告"
+      }
+    },
+    "riskLevels": {
+      "title": "議員はリスクレベルにどう分かれていますか？",
+      "lead": "政党別の低・中・高。",
+      "explainer": "エクスポートが示す各リスクレベルの議員（現職と代理議員）、政党別：{{count}}人。",
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: risk_level, party）。",
+      "table": {
+        "caption": "政党別の各リスクレベルの議員数"
+      }
     },
     "politician": {
       "name": "議員",

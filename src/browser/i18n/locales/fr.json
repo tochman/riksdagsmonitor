@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Les scores de risque sont calculés à l’aide de 45 règles de transparence sur 4 domaines (politicien, parti, commission, ministère). La détection d’anomalies utilise les seuils statistiques P90 (alerte) et P99 (critique).</em>",
       "more_dashboards": "⚠️ Autres tableaux de bord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Intelligence des cycles électoraux (1994-2034)</span></a> <a href=\"parties_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Performance et efficacité des partis</span></a> <a href=\"committees_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Performance des commissions et analyse de réseau</span></a> <a href=\"coalitions_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Analyse des coalitions et des modèles de vote</span></a> <a href=\"seasonal-patterns_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Modèles d’activité saisonniers (2002-2025)</span></a> <a href=\"pre-election_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Tableau de bord de suivi préélectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Détection d’anomalies et système d’alerte précoce</span></a> <a href=\"ministers_fr.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risque et influence des ministres du gouvernement</span></a>",
-      "page_title": "⚠️ Évaluation des risques et détection d’anomalies | Riksdagsmonitor"
+      "page_title": "Risque : signaux d’alerte dans le dossier des députés, par parti | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Aller au contenu principal",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risque",
+      "lede": "Les signaux d’alerte dans le dossier des députés, comme l’absence, additionnés par parti.",
       "title": "Score de risque moyen par parti",
-      "finding": "Les députés de {{party}} ont le score de risque moyen le plus élevé : {{score}}",
-      "explainer": "Le score de risque moyen des députés de chaque parti, pondéré par le nombre de députés. Les députés sans parti ne sont pas comptés. Députés comptés : {{members}}."
+      "summary": {
+        "prompt": "Un score de risque invite à regarder de plus près ; ce n’est pas un jugement.",
+        "signs": "Il additionne les signaux d’alerte du dossier d’un député, surtout : {{kind}}.",
+        "parties": "Parmi les partis, les députés de {{highest}} ont la moyenne la plus élevée, {{high}} ; ceux de {{lowest}} la plus basse, {{low}}.",
+        "high": "{{high}} députés sur {{members}} présentent un risque élevé.",
+        "highOne": "1 député sur {{members}} présente un risque élevé.",
+        "highNone": "Aucun des {{members}} députés ne présente un risque élevé."
+      },
+      "finding": "Les députés de {{party}} ont les scores les plus élevés, surtout en raison de : {{kind}}",
+      "kinds": {
+        "absence": "Absence",
+        "effectiveness": "Efficacité",
+        "discipline": "Discipline",
+        "productivity": "Productivité",
+        "collaboration": "Collaboration"
+      },
+      "kindsInText": {
+        "absence": "l’absence",
+        "effectiveness": "l’efficacité",
+        "discipline": "la discipline de parti",
+        "productivity": "la productivité",
+        "collaboration": "la collaboration"
+      },
+      "levels": {
+        "LOW": "Faible",
+        "MEDIUM": "Moyen",
+        "HIGH": "Élevé"
+      },
+      "members": "Députés",
+      "noParty": "Sans parti ({{count}} députés)",
+      "noPartyOne": "Sans parti (1 député)",
+      "figure": {
+        "high": "Députés à risque élevé, sur {{members}} (en fonction et suppléants)",
+        "medium": "Députés à risque moyen",
+        "commonKind": "Alertes pour {{kindInText}} chez les députés en fonction (un député peut en avoir plusieurs), le signal le plus fréquent",
+        "highestParty": "Score moyen de {{party}}, le plus élevé des partis"
+      },
+      "note": "Score de risque moyen par parti, de 0 à 100, sur les députés en fonction et les suppléants. Il n’existe pas d’historique des scores pour comparer avec la législature précédente.",
+      "ranges": "Les niveaux sont ceux de l’export ; dans ces données, {{ranges}}.",
+      "range": {
+        "LOW": "faible va de {{from}} à {{to}}",
+        "MEDIUM": "moyen de {{from}} à {{to}}",
+        "HIGH": "élevé de {{from}} à {{to}}"
+      },
+      "source": "Source : l’export des risques des députés (view_politician_risk_summary_sample : risk_score, risk_level, status).",
+      "table": {
+        "caption": "Score de risque moyen et députés à chaque niveau, par parti"
+      },
+      "drill": {
+        "title": "députés aux scores les plus élevés",
+        "what": "les députés",
+        "more": "{{members}} députés : {{low}} faible, {{medium}} moyen, {{high}} élevé. Scores les plus élevés d’abord ; ce qui a fait monter chaque score :",
+        "member": "{{name}} ({{party}})",
+        "independent": "sans parti",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "Comment les scores sont construits, par type de signal d’alerte"
+      },
+      "raised": {
+        "absenceAndDiscipline": "absence et discipline de parti",
+        "mostlyAbsence": "surtout l’absence",
+        "absence": "absence",
+        "discipline": "discipline de parti",
+        "other": "autres alertes",
+        "none": "aucune alerte"
+      },
+      "method": {
+        "title": "Comment les scores sont construits",
+        "prompt": "Un score de risque invite à regarder de plus près ; ce n’est pas un jugement. Les scores viennent de l’export des risques des députés de la Citizen Intelligence Agency, qui note chaque membre du Riksdag et chaque suppléant de 0 à 100.",
+        "build": "Un score additionne les alertes du dossier d’un député, par type, avec son absence et ses votes au cours de la dernière année.",
+        "levels": "Le niveau de chaque député, faible, moyen ou élevé, est celui de l’export et est montré tel quel. Les scores que couvre chaque niveau dans les données actuelles figurent sous le graphique.",
+        "kindsLead": "L’export nomme cinq types de signaux d’alerte :",
+        "kinds": {
+          "absence": "Absence : votes manqués dans l’hémicycle.",
+          "discipline": "Discipline : votes contre son propre parti.",
+          "others": "Efficacité, productivité et collaboration : l’export nomme ces types sans les décrire. Certaines alertes relèvent d’un type que l’export ne nomme pas."
+        }
+      },
+      "youGet": {
+        "summary": "Les partis dont les députés ont les scores moyens les plus élevés, le nombre de députés à risque élevé et les signaux d’alerte les plus fréquents.",
+        "figures": "Les députés à risque élevé et moyen, le signal d’alerte le plus fréquent et la moyenne de parti la plus élevée, avec date et source.",
+        "comparison": "Le score de risque moyen de chaque parti, avec ses députés à chaque niveau.",
+        "drill": "Les députés de chaque parti aux scores les plus élevés et ce qui les a fait monter, avec un lien vers leur profil."
+      }
+    },
+    "riskKinds": {
+      "title": "Quels signaux d’alerte sont les plus fréquents ?",
+      "lead": "Alertes par type : absence, efficacité, discipline, productivité, collaboration.",
+      "kind": "Type de signal d’alerte",
+      "warnings": "Alertes",
+      "explainer": "Alertes enregistrées pour les députés en fonction, par type ; un député peut en avoir plusieurs.",
+      "unnamed": "{{count}} alertes de plus relèvent d’un type que l’export ne nomme pas.",
+      "unnamedOne": "1 alerte de plus relève d’un type que l’export ne nomme pas.",
+      "source": "Source : l’export des risques des députés (view_politician_risk_summary_sample : absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Alertes enregistrées pour les députés en fonction, par type"
+      }
+    },
+    "riskLevels": {
+      "title": "Comment les députés se répartissent-ils entre les niveaux de risque ?",
+      "lead": "Faible, moyen et élevé, par parti.",
+      "explainer": "Députés, en fonction et suppléants, à chaque niveau de risque donné par l’export, par parti : {{count}} députés.",
+      "source": "Source : l’export des risques des députés (view_politician_risk_summary_sample : risk_level, party).",
+      "table": {
+        "caption": "Députés à chaque niveau de risque, par parti"
+      }
     },
     "politician": {
       "name": "Députés",

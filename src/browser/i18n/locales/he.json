@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>ציוני סיכון מחושבים באמצעות 45 כללי שקיפות ב-4 תחומים (פוליטיקאי, מפלגה, ועדה, משרד). זיהוי אנומליות משתמש בספים סטטיסטיים P90 (אזהרה) ו-P99 (קריטי).</em>",
       "more_dashboards": "⚠️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a>",
-      "page_title": "⚠️ הערכת סיכון וזיהוי אנומליות | Riksdagsmonitor"
+      "page_title": "סיכון: סימני אזהרה ברשומות החברים, לפי מפלגה | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "סיכון",
+      "lede": "סימני אזהרה ברשומות החברים, כמו היעדרות, מסוכמים לפי מפלגה.",
       "title": "ציון סיכון ממוצע לפי מפלגה",
-      "finding": "לחברי {{party}} יש את ציון הסיכון הממוצע הגבוה ביותר: {{score}}",
-      "explainer": "ציון הסיכון הממוצע של חברי כל מפלגה, משוקלל לפי מספר החברים. חברים ללא מפלגה אינם נספרים. חברים שנספרו: {{members}}."
+      "summary": {
+        "prompt": "ציון סיכון הוא הזמנה לבדוק מקרוב, לא שיפוט.",
+        "signs": "הוא מסכם את סימני האזהרה ברשומה של חבר, בעיקר {{kind}}.",
+        "parties": "מבין המפלגות, לחברי {{highest}} הממוצע הגבוה ביותר, {{high}}; ולחברי {{lowest}} הנמוך ביותר, {{low}}.",
+        "high": "{{high}} מתוך {{members}} חברים בסיכון גבוה.",
+        "highOne": "חבר אחד מתוך {{members}} בסיכון גבוה.",
+        "highNone": "אף אחד מ־{{members}} החברים אינו בסיכון גבוה."
+      },
+      "finding": "לחברי {{party}} הציונים הגבוהים ביותר, בעיקר בשל {{kind}}",
+      "kinds": {
+        "absence": "היעדרות",
+        "effectiveness": "אפקטיביות",
+        "discipline": "משמעת",
+        "productivity": "פרודוקטיביות",
+        "collaboration": "שיתוף פעולה"
+      },
+      "kindsInText": {
+        "absence": "היעדרות",
+        "effectiveness": "אפקטיביות",
+        "discipline": "משמעת מפלגתית",
+        "productivity": "פרודוקטיביות",
+        "collaboration": "שיתוף פעולה"
+      },
+      "levels": {
+        "LOW": "נמוך",
+        "MEDIUM": "בינוני",
+        "HIGH": "גבוה"
+      },
+      "members": "חברים",
+      "noParty": "ללא מפלגה ({{count}} חברים)",
+      "noPartyOne": "ללא מפלגה (חבר אחד)",
+      "figure": {
+        "high": "חברים בסיכון גבוה, מתוך {{members}} (מכהנים וממלאי מקום)",
+        "medium": "חברים בסיכון בינוני",
+        "commonKind": "אזהרות {{kindInText}} שנרשמו לחברים מכהנים (לחבר יכולות להיות כמה), הסימן הנפוץ ביותר",
+        "highestParty": "ציון ממוצע ב־{{party}}, הגבוה מבין המפלגות"
+      },
+      "note": "ציון סיכון ממוצע לפי מפלגה, 0–100, על פני חברים מכהנים וממלאי מקום. אין היסטוריית ציונים להשוואה עם הקדנציה הקודמת.",
+      "ranges": "הרמות הן של הייצוא עצמו; בנתונים אלה {{ranges}}.",
+      "range": {
+        "LOW": "נמוך נע בין {{from}} ל־{{to}}",
+        "MEDIUM": "בינוני בין {{from}} ל־{{to}}",
+        "HIGH": "גבוה בין {{from}} ל־{{to}}"
+      },
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "ציון סיכון ממוצע וחברים בכל רמה, לפי מפלגה"
+      },
+      "drill": {
+        "title": "החברים עם הציונים הגבוהים ביותר",
+        "what": "החברים",
+        "more": "{{members}} חברים: {{low}} נמוך, {{medium}} בינוני, {{high}} גבוה. הציונים הגבוהים ראשונים; מה העלה כל ציון:",
+        "member": "{{name}} ({{party}})",
+        "independent": "עצמאי",
+        "detail": "ציון {{score}} · {{raised}}",
+        "link": "איך נבנים הציונים, לפי סוג סימן האזהרה"
+      },
+      "raised": {
+        "absenceAndDiscipline": "היעדרות ומשמעת מפלגתית",
+        "mostlyAbsence": "בעיקר היעדרות",
+        "absence": "היעדרות",
+        "discipline": "משמעת מפלגתית",
+        "other": "אזהרות אחרות",
+        "none": "אין אזהרות"
+      },
+      "method": {
+        "title": "איך נבנים הציונים",
+        "prompt": "ציון סיכון הוא הזמנה לבדוק מקרוב, לא שיפוט. הציונים מגיעים מייצוא הסיכון של החברים של Citizen Intelligence Agency, שנותן לכל חבר Riksdag ולכל ממלא מקום ציון בין 0 ל־100.",
+        "build": "ציון מסכם את האזהרות ברשומה של חבר לפי סוג, יחד עם ההיעדרות וההצבעות של החבר בשנה האחרונה.",
+        "levels": "הרמה של כל חבר, נמוכה, בינונית או גבוהה, היא של הייצוא ומוצגת כפי שהיא. הציונים שכל רמה מכסה בנתונים הנוכחיים מופיעים מתחת לתרשים.",
+        "kindsLead": "הייצוא מציין חמישה סוגים של סימני אזהרה:",
+        "kinds": {
+          "absence": "היעדרות: הצבעות שהוחמצו במליאה.",
+          "discipline": "משמעת: הצבעה נגד המפלגה של החבר עצמו.",
+          "others": "אפקטיביות, פרודוקטיביות ושיתוף פעולה: הייצוא מציין סוגים אלה אך אינו מתאר אותם. חלק מהאזהרות הן מסוג שהייצוא אינו מציין."
+        }
+      },
+      "youGet": {
+        "summary": "לחברי אילו מפלגות הציון הממוצע הגבוה ביותר, כמה חברים בסיכון גבוה ואילו סימני אזהרה הנפוצים ביותר.",
+        "figures": "חברים בסיכון גבוה ובינוני, סימן האזהרה הנפוץ ביותר והממוצע המפלגתי הגבוה ביותר, עם תאריך ומקור.",
+        "comparison": "ציון הסיכון הממוצע של כל מפלגה, עם חבריה בכל רמה.",
+        "drill": "החברים בכל מפלגה עם הציונים הגבוהים ביותר ומה העלה אותם, עם קישור לפרופילים שלהם."
+      }
+    },
+    "riskKinds": {
+      "title": "אילו סימני אזהרה הנפוצים ביותר?",
+      "lead": "אזהרות לפי סוג: היעדרות, אפקטיביות, משמעת, פרודוקטיביות, שיתוף פעולה.",
+      "kind": "סוג סימן האזהרה",
+      "warnings": "אזהרות",
+      "explainer": "אזהרות שנרשמו לחברים מכהנים, לפי סוג; לחבר יכולות להיות כמה.",
+      "unnamed": "עוד {{count}} אזהרות הן מסוג שהייצוא אינו מציין.",
+      "unnamedOne": "עוד אזהרה אחת היא מסוג שהייצוא אינו מציין.",
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "אזהרות שנרשמו לחברים מכהנים, לפי סוג"
+      }
+    },
+    "riskLevels": {
+      "title": "איך מתחלקים החברים בין רמות הסיכון?",
+      "lead": "נמוך, בינוני וגבוה, לפי מפלגה.",
+      "explainer": "חברים, מכהנים וממלאי מקום, בכל רמת סיכון שהייצוא נותן, לפי מפלגה: {{count}} חברים.",
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "חברים בכל רמת סיכון, לפי מפלגה"
+      }
     },
     "politician": {
       "name": "פוליטיקאי",

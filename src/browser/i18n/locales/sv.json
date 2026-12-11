@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Riskpoäng beräknas med 45 transparensregler inom 4 domäner (politiker, parti, utskott, departement). Avvikelsedetektering använder P90 (varning) och P99 (kritisk) statistiska tröskelvärden.</em>",
       "more_dashboards": "⚠️ Fler paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valcykelunderrättelser (1994-2034)</span></a> <a href=\"parties_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiprestanda och effektivitet</span></a> <a href=\"committees_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utskottsprestanda och nätverksanalys</span></a> <a href=\"coalitions_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- och röstmönsteranalys</span></a> <a href=\"seasonal-patterns_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Säsongsbetonade aktivitetsmönster (2002-2025)</span></a> <a href=\"pre-election_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Förvalspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Avvikelsedetektering och system för tidiga varningar</span></a> <a href=\"ministers_sv.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministersrisk och inflytande</span></a>",
-      "page_title": "⚠️ Riskbedömning & avvikelsedetektering | Riksdagsmonitor"
+      "page_title": "Risk: varningssignaler i ledamöternas register, per parti | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risk",
+      "lede": "Varningssignaler i ledamöternas register, som frånvaro, summerade per parti.",
       "title": "Genomsnittlig riskpoäng per parti",
-      "finding": "Ledamöter från {{party}} har högst genomsnittlig riskpoäng: {{score}}",
-      "explainer": "Den genomsnittliga riskpoängen för varje partis ledamöter, viktad efter antalet ledamöter. Ledamöter utan parti räknas inte. Räknade ledamöter: {{members}}."
+      "summary": {
+        "prompt": "En riskpoäng är en uppmaning att titta närmare, inte ett omdöme.",
+        "signs": "Den summerar varningssignaler i en ledamots register, mest {{kind}}.",
+        "parties": "Bland partierna har ledamöterna i {{highest}} högst genomsnitt, {{high}}; i {{lowest}} lägst, {{low}}.",
+        "high": "{{high}} av {{members}} ledamöter har hög risk.",
+        "highOne": "1 av {{members}} ledamöter har hög risk.",
+        "highNone": "Ingen av de {{members}} ledamöterna har hög risk."
+      },
+      "finding": "Ledamöterna i {{party}} har högst poäng, mest på grund av {{kind}}",
+      "kinds": {
+        "absence": "Frånvaro",
+        "effectiveness": "Effektivitet",
+        "discipline": "Disciplin",
+        "productivity": "Produktivitet",
+        "collaboration": "Samarbete"
+      },
+      "kindsInText": {
+        "absence": "frånvaro",
+        "effectiveness": "effektivitet",
+        "discipline": "partidisciplin",
+        "productivity": "produktivitet",
+        "collaboration": "samarbete"
+      },
+      "levels": {
+        "LOW": "Låg",
+        "MEDIUM": "Medel",
+        "HIGH": "Hög"
+      },
+      "members": "Ledamöter",
+      "noParty": "Utan parti ({{count}} ledamöter)",
+      "noPartyOne": "Utan parti (1 ledamot)",
+      "figure": {
+        "high": "Ledamöter med hög risk, av {{members}} (tjänstgörande och ersättare)",
+        "medium": "Ledamöter med medelhög risk",
+        "commonKind": "Varningar för {{kindInText}} hos tjänstgörande ledamöter (en ledamot kan ha flera), den vanligaste signalen",
+        "highestParty": "Genomsnittlig poäng i {{party}}, högst av partierna"
+      },
+      "note": "Genomsnittlig riskpoäng per parti, 0–100, för tjänstgörande ledamöter och ersättare. Det finns ingen poänghistorik att jämföra med förra mandatperioden.",
+      "ranges": "Nivåerna är exportens egna; i dessa data går {{ranges}}.",
+      "range": {
+        "LOW": "låg från {{from}} till {{to}}",
+        "MEDIUM": "medel från {{from}} till {{to}}",
+        "HIGH": "hög från {{from}} till {{to}}"
+      },
+      "source": "Källa: ledamöternas riskexport (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Genomsnittlig riskpoäng och ledamöter på varje nivå, per parti"
+      },
+      "drill": {
+        "title": "ledamöterna med högst poäng",
+        "what": "ledamöterna",
+        "more": "{{members}} ledamöter: {{low}} låg, {{medium}} medel, {{high}} hög. Högst poäng först; vad som höjde varje poäng:",
+        "member": "{{name}} ({{party}})",
+        "independent": "partilös",
+        "detail": "poäng {{score}} · {{raised}}",
+        "link": "Hur poängen räknas fram, per slag av varningssignal"
+      },
+      "raised": {
+        "absenceAndDiscipline": "frånvaro och partidisciplin",
+        "mostlyAbsence": "mest frånvaro",
+        "absence": "frånvaro",
+        "discipline": "partidisciplin",
+        "other": "andra varningar",
+        "none": "inga varningar"
+      },
+      "method": {
+        "title": "Hur poängen räknas fram",
+        "prompt": "En riskpoäng är en uppmaning att titta närmare, inte ett omdöme. Poängen kommer från ledamöternas riskexport från Citizen Intelligence Agency, som ger varje riksdagsledamot och varje ersättare en poäng från 0 till 100.",
+        "build": "En poäng summerar varningarna i en ledamots register, per slag, tillsammans med ledamotens frånvaro och röstande under det senaste året.",
+        "levels": "Varje ledamots nivå, låg, medel eller hög, är exportens egen och visas som den är. Vilka poäng varje nivå omfattar i dagens data står under diagrammet.",
+        "kindsLead": "Exporten anger fem slags varningssignaler:",
+        "kinds": {
+          "absence": "Frånvaro: missade omröstningar i kammaren.",
+          "discipline": "Disciplin: röster mot ledamotens eget parti.",
+          "others": "Effektivitet, produktivitet och samarbete: exporten anger dessa slag men beskriver dem inte. En del varningar är av ett slag som exporten inte anger."
+        }
+      },
+      "youGet": {
+        "summary": "Vilka partiers ledamöter som har högst poäng i genomsnitt, hur många ledamöter som har hög risk och vilka varningssignaler som är vanligast.",
+        "figures": "Ledamöter med hög och medelhög risk, den vanligaste varningssignalen och partiets högsta genomsnitt, med datum och källa.",
+        "comparison": "Varje partis genomsnittliga riskpoäng, med dess ledamöter på varje nivå.",
+        "drill": "Varje partis ledamöter med högst poäng och vad som höjde deras poäng, med länk till deras profiler."
+      }
+    },
+    "riskKinds": {
+      "title": "Vilka varningssignaler är vanligast?",
+      "lead": "Varningar per slag: frånvaro, effektivitet, disciplin, produktivitet, samarbete.",
+      "kind": "Slag av varningssignal",
+      "warnings": "Varningar",
+      "explainer": "Varningar för tjänstgörande ledamöter, per slag; en ledamot kan ha flera.",
+      "unnamed": "Ytterligare {{count}} varningar är av ett slag som exporten inte anger.",
+      "unnamedOne": "Ytterligare 1 varning är av ett slag som exporten inte anger.",
+      "source": "Källa: ledamöternas riskexport (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Varningar för tjänstgörande ledamöter, per slag"
+      }
+    },
+    "riskLevels": {
+      "title": "Hur fördelar sig ledamöterna på risknivåer?",
+      "lead": "Låg, medel och hög, per parti.",
+      "explainer": "Ledamöter, tjänstgörande och ersättare, på varje risknivå som exporten anger, per parti: {{count}} ledamöter.",
+      "source": "Källa: ledamöternas riskexport (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Ledamöter på varje risknivå, per parti"
+      }
     },
     "politician": {
       "name": "Politiker",

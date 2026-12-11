@@ -109,8 +109,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadFrameworkView(() => import('./dashboard-views/pages/ministers.js')),
   },
   {
+    // US-0106 U17: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'risk-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/risk-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/risk.js')),
   },
   {
     // US-0106 U12: the main view, its 2 band charts and the member lookup, all on the framework.

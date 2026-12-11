@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Las puntuaciones de riesgo se calculan usando 45 reglas de transparencia en 4 dominios (político, partido, comisión, ministerio). La detección de anomalías utiliza umbrales estadísticos P90 (advertencia) y P99 (crítico).</em>",
       "more_dashboards": "⚠️ Más paneles",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Inteligencia de ciclos electorales (1994-2034)</span></a> <a href=\"parties_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Rendimiento y efectividad de partidos</span></a> <a href=\"committees_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Rendimiento de comisiones y analítica de redes</span></a> <a href=\"coalitions_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Análisis de coaliciones y patrones de votación</span></a> <a href=\"seasonal-patterns_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Patrones estacionales de actividad (2002-2025)</span></a> <a href=\"pre-election_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Panel de monitoreo preelectoral (T4 2023-2025)</span></a> <a href=\"anomaly-detection_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Detección de anomalías y sistema de alerta temprana</span></a> <a href=\"ministers_es.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Riesgo e influencia de ministros del gobierno</span></a>",
-      "page_title": "⚠️ Evaluación de riesgo y detección de anomalías | Riksdagsmonitor"
+      "page_title": "Riesgo: señales de alerta en el historial de los diputados, por partido | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Saltar al contenido principal",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Riesgo",
+      "lede": "Señales de alerta en el historial de los diputados, como la ausencia, sumadas por partido.",
       "title": "Puntuación de riesgo media por partido",
-      "finding": "Los diputados de {{party}} tienen la puntuación de riesgo media más alta: {{score}}",
-      "explainer": "La puntuación de riesgo media de los diputados de cada partido, ponderada por el número de diputados. No se cuentan los diputados sin partido. Diputados contados: {{members}}."
+      "summary": {
+        "prompt": "Una puntuación de riesgo es una invitación a mirar más de cerca, no un juicio.",
+        "signs": "Suma las señales de alerta del historial de un diputado, sobre todo {{kind}}.",
+        "parties": "Entre los partidos, los diputados de {{highest}} tienen la media más alta, {{high}}; los de {{lowest}} la más baja, {{low}}.",
+        "high": "{{high}} de {{members}} diputados tienen un riesgo alto.",
+        "highOne": "1 de {{members}} diputados tiene un riesgo alto.",
+        "highNone": "Ninguno de los {{members}} diputados tiene un riesgo alto."
+      },
+      "finding": "Los diputados de {{party}} tienen las puntuaciones más altas, sobre todo por {{kind}}",
+      "kinds": {
+        "absence": "Ausencia",
+        "effectiveness": "Eficacia",
+        "discipline": "Disciplina",
+        "productivity": "Productividad",
+        "collaboration": "Colaboración"
+      },
+      "kindsInText": {
+        "absence": "ausencia",
+        "effectiveness": "eficacia",
+        "discipline": "disciplina de partido",
+        "productivity": "productividad",
+        "collaboration": "colaboración"
+      },
+      "levels": {
+        "LOW": "Bajo",
+        "MEDIUM": "Medio",
+        "HIGH": "Alto"
+      },
+      "members": "Diputados",
+      "noParty": "Sin partido ({{count}} diputados)",
+      "noPartyOne": "Sin partido (1 diputado)",
+      "figure": {
+        "high": "Diputados con riesgo alto, de {{members}} (en ejercicio y suplentes)",
+        "medium": "Diputados con riesgo medio",
+        "commonKind": "Alertas por {{kindInText}} de diputados en ejercicio (un diputado puede tener varias), la señal más común",
+        "highestParty": "Puntuación media de {{party}}, la más alta de los partidos"
+      },
+      "note": "Puntuación de riesgo media por partido, de 0 a 100, de diputados en ejercicio y suplentes. No hay historial de puntuaciones para comparar con la legislatura anterior.",
+      "ranges": "Los niveles son los del propio export; en estos datos, {{ranges}}.",
+      "range": {
+        "LOW": "bajo va de {{from}} a {{to}}",
+        "MEDIUM": "medio de {{from}} a {{to}}",
+        "HIGH": "alto de {{from}} a {{to}}"
+      },
+      "source": "Fuente: el export de riesgo de los diputados (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Puntuación de riesgo media y diputados en cada nivel, por partido"
+      },
+      "drill": {
+        "title": "diputados con las puntuaciones más altas",
+        "what": "los diputados",
+        "more": "{{members}} diputados: {{low}} bajo, {{medium}} medio, {{high}} alto. Primero las puntuaciones más altas; qué elevó cada puntuación:",
+        "member": "{{name}} ({{party}})",
+        "independent": "sin partido",
+        "detail": "puntuación {{score}} · {{raised}}",
+        "link": "Cómo se construyen las puntuaciones, por tipo de señal de alerta"
+      },
+      "raised": {
+        "absenceAndDiscipline": "ausencia y disciplina de partido",
+        "mostlyAbsence": "sobre todo ausencia",
+        "absence": "ausencia",
+        "discipline": "disciplina de partido",
+        "other": "otras alertas",
+        "none": "ninguna alerta"
+      },
+      "method": {
+        "title": "Cómo se construyen las puntuaciones",
+        "prompt": "Una puntuación de riesgo es una invitación a mirar más de cerca, no un juicio. Las puntuaciones proceden del export de riesgo de los diputados de la Citizen Intelligence Agency, que puntúa a cada miembro del Riksdag y a cada suplente de 0 a 100.",
+        "build": "Una puntuación suma las alertas del historial de un diputado, por tipo, junto con su ausencia y sus votos en el último año.",
+        "levels": "El nivel de cada diputado, bajo, medio o alto, es el del propio export y se muestra tal cual. Las puntuaciones que abarca cada nivel en los datos actuales figuran bajo el gráfico.",
+        "kindsLead": "El export nombra cinco tipos de señal de alerta:",
+        "kinds": {
+          "absence": "Ausencia: votaciones perdidas en el pleno.",
+          "discipline": "Disciplina: votos en contra del propio partido.",
+          "others": "Eficacia, productividad y colaboración: el export nombra estos tipos, pero no los describe. Algunas alertas son de un tipo que el export no nombra."
+        }
+      },
+      "youGet": {
+        "summary": "Qué partidos tienen diputados con las puntuaciones medias más altas, cuántos diputados tienen un riesgo alto y qué señales de alerta son más comunes.",
+        "figures": "Diputados con riesgo alto y medio, la señal de alerta más común y la media de partido más alta, con fecha y fuente.",
+        "comparison": "La puntuación de riesgo media de cada partido, con sus diputados en cada nivel.",
+        "drill": "Los diputados de cada partido con las puntuaciones más altas y qué las elevó, con enlace a sus perfiles."
+      }
+    },
+    "riskKinds": {
+      "title": "¿Qué señales de alerta son más comunes?",
+      "lead": "Alertas por tipo: ausencia, eficacia, disciplina, productividad, colaboración.",
+      "kind": "Tipo de señal de alerta",
+      "warnings": "Alertas",
+      "explainer": "Alertas registradas para diputados en ejercicio, por tipo; un diputado puede tener varias.",
+      "unnamed": "{{count}} alertas más son de un tipo que el export no nombra.",
+      "unnamedOne": "1 alerta más es de un tipo que el export no nombra.",
+      "source": "Fuente: el export de riesgo de los diputados (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Alertas registradas para diputados en ejercicio, por tipo"
+      }
+    },
+    "riskLevels": {
+      "title": "¿Cómo se reparten los diputados entre los niveles de riesgo?",
+      "lead": "Bajo, medio y alto, por partido.",
+      "explainer": "Diputados, en ejercicio y suplentes, en cada nivel de riesgo que da el export, por partido: {{count}} diputados.",
+      "source": "Fuente: el export de riesgo de los diputados (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Diputados en cada nivel de riesgo, por partido"
+      }
     },
     "politician": {
       "name": "Diputados",

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.risk.page_title">⚠️ Risk Assessment &amp; Anomaly Detection | Riksdagsmonitor</title>
+<title data-i18n="dashboards.risk.page_title">Risk: warning signs in members’ records, per party | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/risk.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/risk.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).">
-<meta name="keywords" content="risk assessment, 45 risk rules, anomaly detection, MP risk scoring, parliamentary risk analytics, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="The average risk score of each party’s members of the Riksdag, from warning signs in their records such as absence and votes against their own party; how many members are at low, medium and high risk; the most common warning signs; and each party’s highest-scoring members.">
+<meta name="keywords" content="Riksdag members, risk score, warning signs, absence, party discipline, risk levels per party, Swedish parliament, Riksdag, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/risk.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="⚠️ Risk Assessment &amp; Anomaly Detection | Riksdagsmonitor">
-<meta property="og:description" content="Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).">
+<meta property="og:title" content="Risk | Riksdagsmonitor">
+<meta property="og:description" content="Warning signs in members’ records, such as absence, added up per party.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="⚠️ Risk Assessment &amp; Anomaly Detection | Riksdagsmonitor">
+<meta property="og:image:alt" content="Risk | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="⚠️ Risk Assessment &amp; Anomaly Detection | Riksdagsmonitor">
-<meta name="twitter:description" content="Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).">
+<meta name="twitter:title" content="Risk | Riksdagsmonitor">
+<meta name="twitter:description" content="Warning signs in members’ records, such as absence, added up per party.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="⚠️ Risk Assessment &amp; Anomaly Detection | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Risk | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/risk.html#webpage",
-      "name": "⚠️ Risk Assessment & Anomaly Detection | Riksdagsmonitor",
-      "description": "Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).",
+      "name": "Risk | Riksdagsmonitor",
+      "description": "Warning signs in members’ records, such as absence, added up per party.",
       "url": "https://riksdagsmonitor.com/dashboards/risk.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -95,8 +95,7 @@
       },
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
-        { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "⚠️ Risk Assessment & Anomaly Detection" }
+        { "@type": "Thing", "name": "Members of the Riksdag" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +114,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "⚠️ Risk Assessment & Anomaly Detection", "item": "https://riksdagsmonitor.com/dashboards/risk.html" }
+        { "@type": "ListItem", "position": 3, "name": "Risk", "item": "https://riksdagsmonitor.com/dashboards/risk.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "⚠️ Risk Assessment & Anomaly Detection",
-      "description": "Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).",
+      "name": "Risk",
+      "description": "The risk score, risk level and warnings by kind of every member of the Riksdag and every substitute, from the member risk export, averaged per party.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "risk assessment, 45 risk rules, anomaly detection, MP risk scoring, parliamentary risk analytics, Swedish Riksdag, OSINT, parliament"
+      "keywords": "Riksdag members, risk score, warning signs, absence, party discipline, Swedish parliament"
     }
   ]
 }
@@ -158,8 +157,8 @@
 </nav>
 
 <section class="rm-gate" data-rm-gate="risk" aria-labelledby="risk-name">
-<h1 id="risk-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.risk">Risk indicators</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.risk">Signs such as long absences or frequent rebel votes, explained one by one.</p>
+<h1 id="risk-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardViews.risk.name">Risk</h1>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.risk.lede">Warning signs in members’ records, such as absence, added up per party.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
@@ -169,92 +168,41 @@
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="risk-dashboard" class="dashboard-container" aria-labelledby="risk-more-charts">
-<h2 id="risk-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p class="dashboard-description" data-i18n="dashboards.risk.comprehensive_intelligence_analysis_using_45">Comprehensive intelligence analysis using 45 risk rules across 349 MPs with statistical anomaly detection (P90/P99 thresholds). Historical analysis includes 2494 politicians (1971-2024).</p>
-
-<div class="alert-banner" id="earlyWarnings" role="alert" aria-live="polite" aria-atomic="true">
-  <!-- Alerts populated by JavaScript -->
-</div>
-
-<div class="dashboard-grid">
-  <div class="chart-card full-width">
-    <h3 data-i18n="dashboards.risk.risk_level_heat_map_45">Risk Level Heat Map (45 Rules × 349 MPs)</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.interactive_heat_map_showing_risk">Interactive heat map showing risk scores for each MP across all 45 transparency rules. Click cells for details.</p>
-    <div class="controls">
-      <label class="control-label">
-        <input type="checkbox" id="filterHighRisk" aria-label="Show only high-risk MPs (score ≥6.0)" aria-describedby="filterHighRiskDesc" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_show_only_high">
-        <span id="filterHighRiskDesc" data-i18n="dashboards.risk.show_only_high_risk_6">Show only high-risk (≥6.0)</span>
-      </label>
-      <label class="control-label">
-        <span data-i18n="dashboards.risk.filter_by_rule">Filter by rule:</span>
-        <select id="riskRuleFilter" aria-label="Filter by risk rule">
-          <option value="">All Rules</option>
-        </select>
-      </label>
-      <button id="resetZoom" class="btn btn-sm" aria-label="Reset zoom" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_reset_zoom">Reset Zoom</button>
-    </div>
-    <div id="riskHeatMap" role="group" aria-label="Risk assessment heat map showing 45 rules by 349 MPs" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_risk_assessment_heat"></div>
-    <div id="heatMapLegend" class="legend" role="img" aria-label="Heat map color legend" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_heat_map_color"></div>
-  </div>
-  
-  <div class="chart-card">
-    <h3 data-i18n="dashboards.risk.risk_distribution">Risk Distribution</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.distribution_of_risk_scores_across">Distribution of risk scores across all MPs</p>
-    <canvas id="riskDistributionChart" role="img" aria-label="Bar chart showing risk score distribution"></canvas>
-  </div>
-  
-  <!-- The next four cards had no real source and stay hidden (US-0106 U3, AC2.1.3). -->
-  <div class="chart-card" hidden>
-    <h3 data-i18n="dashboards.risk.anomaly_detection_p90_p99">Anomaly Detection (P90/P99)</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.voting_anomalies_with_statistical_thresholds">Voting anomalies with statistical thresholds at 90th and 99th percentiles</p>
-    <canvas id="anomalyDetectionChart" role="img" aria-label="Scatter plot showing voting anomalies"></canvas>
-  </div>
-  
-  <div class="chart-card" hidden>
-    <h3 data-i18n="dashboards.risk.crisis_resilience_indicators">Crisis Resilience Indicators</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.resilience_scores_by_party_and">Resilience scores by party and government stability metrics</p>
-    <canvas id="crisisResilienceChart" role="img" aria-label="Radar chart showing crisis resilience indicators"></canvas>
-  </div>
-  
-  <div class="chart-card" hidden>
-    <h3 data-i18n="dashboards.risk.risk_evolution_timeline_2020_2026">Risk Evolution Timeline (2020-2026)</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.historical_trends_of_risk_categories">Historical trends of risk categories over time</p>
-    <canvas id="riskEvolutionChart" role="img" aria-label="Line chart showing risk evolution over time"></canvas>
-  </div>
-  
-  <div class="chart-card" hidden>
-    <h3 data-i18n="dashboards.risk.top_10_ethics_concerns">Top 10 Ethics Concerns</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.mps_with_highest_ethics_risk">MPs with highest ethics risk scores</p>
-    <ol id="ethicsConcernsList" aria-label="Top 10 ethics concerns list" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_top_10_ethics">
-      <!-- Populated by JavaScript -->
-    </ol>
-  </div>
-  
-  <div class="chart-card">
-    <h3 data-i18n="dashboards.risk.electoral_risk_mps_at_risk">Electoral Risk (MPs at Risk)</h3>
-    <p class="chart-description" data-i18n="dashboards.risk.mps_with_highest_electoral_vulnerability">MPs with highest electoral vulnerability for 2026 election</p>
-    <ol id="electoralRiskList" aria-label="Top 10 MPs at electoral risk" data-i18n-attr="aria-label:dashboards.risk.attr.aria_label_top_10_mps">
-      <!-- Populated by JavaScript -->
-    </ol>
-  </div>
-</div>
-
-<div class="data-attribution">
-  <p><strong data-i18n="dashboards.risk.data_source">Data Source:</strong> <a href="https://www.hack23.com/cia" target="_blank" rel="noopener noreferrer" data-i18n="dashboards.risk.citizen_intelligence_agency">Citizen Intelligence Agency</a><span hidden> | <strong data-i18n="dashboards.risk.last_updated">Last Updated:</strong> <span id="lastUpdated">Loading...</span></span></p>
-  <p class="methodology-note" data-i18n-html="dashboards.risk.risk_scores_calculated_using_45"><em>Risk scores calculated using 45 transparency rules across 4 domains (politician, party, committee, ministry). Anomaly detection uses P90 (warning) and P99 (critical) statistical thresholds.</em></p>
-</div>
+<section id="risk-dashboard" aria-labelledby="risk-more-charts-heading">
+<h2 id="risk-more-charts-heading" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
+<section id="risk-kinds" class="rm-dashboard" data-rm-dashboard-view="risk-kinds" aria-labelledby="risk-kinds-title" aria-busy="true">
+<h2 id="risk-kinds-title" data-rm-part="heading" data-i18n="dashboardViews.riskKinds.title">Which warning signs are most common?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.riskKinds.lead">Warnings by kind: absence, effectiveness, discipline, productivity, collaboration.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="risk-levels" class="rm-dashboard" data-rm-dashboard-view="risk-levels" aria-labelledby="risk-levels-title" aria-busy="true">
+<h2 id="risk-levels-title" data-rm-part="heading" data-i18n="dashboardViews.riskLevels.title">How are members spread across risk levels?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.riskLevels.lead">Low, medium and high, per party.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="risk-explainer" aria-labelledby="risk-explainer-title">
+<h2 id="risk-explainer-title" data-i18n="dashboardViews.risk.method.title">How the scores are built</h2>
+<p data-i18n="dashboardViews.risk.method.prompt">A risk score is a prompt to look closer, not a judgement. The scores come from the member risk export of the Citizen Intelligence Agency, which scores every member of the Riksdag and every substitute from 0 to 100.</p>
+<p data-i18n="dashboardViews.risk.method.build">A score adds up the warnings in a member’s record, by kind, together with the member’s absence and voting record over the last year.</p>
+<p data-i18n="dashboardViews.risk.method.levels">Each member’s level, low, medium or high, is the export’s own and is shown as it is. The scores each level covers in the current data are given under the chart.</p>
+<p data-i18n="dashboardViews.risk.method.kindsLead">The export names five kinds of warning sign:</p>
+<ul role="list">
+<li data-i18n="dashboardViews.risk.method.kinds.absence">Absence: missing votes in the chamber.</li>
+<li data-i18n="dashboardViews.risk.method.kinds.discipline">Discipline: voting against the member’s own party.</li>
+<li data-i18n="dashboardViews.risk.method.kinds.others">Effectiveness, productivity and collaboration: the export names these kinds but does not describe them. Some warnings are of a kind it does not name.</li>
+</ul>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.risk">Signs such as long absences or frequent rebel votes, explained one by one.</p>
+<p data-i18n="dashboardViews.risk.lede">Warning signs in members’ records, such as absence, added up per party.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.risk.youGet.summary">Which parties’ members score highest on average, how many members are at high risk, and which warning signs are most common.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.risk.youGet.figures">Members at high and medium risk, the most common warning sign and the highest party average, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.risk.youGet.comparison">The average risk score of every party, with its members at each level.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.risk.youGet.drill">Each party’s highest-scoring members and what raised their scores, linked to their profiles.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -263,14 +211,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
+<li><a href="../politician-dashboard.html" data-rm-dashboard-slug="politician" data-testid="dashboard-related-link-politician" data-i18n="dashboardHub.names.politician">Members</a></li>
 <li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
-<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
-<li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
+<li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
 </ul>
 </aside>
 </main>

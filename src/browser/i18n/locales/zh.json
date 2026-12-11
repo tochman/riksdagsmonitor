@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>风险评分基于 4 个领域（政治人物、政党、委员会、部委）的 45 条透明度规则计算。异常检测采用 P90（预警）与 P99（严重）统计阈值。</em>",
       "more_dashboards": "⚠️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a>",
-      "page_title": "⚠️ 风险评估与异常检测 | Riksdagsmonitor"
+      "page_title": "风险：议员记录中的警示信号（按政党） | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "跳转到主要内容",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "风险",
+      "lede": "议员记录中的警示信号（如缺席），按政党汇总。",
       "title": "各党的平均风险分数",
-      "finding": "平均风险分数最高的是{{party}}的议员：{{score}}",
-      "explainer": "各党议员的平均风险分数，按议员人数加权。无党派议员不计入。统计的议员：{{members}}。"
+      "summary": {
+        "prompt": "风险分数提示需要仔细查看，而不是一种评判。",
+        "signs": "它汇总议员记录中的警示信号，主要是{{kind}}。",
+        "parties": "在各政党中，{{highest}}议员的平均分最高，为{{high}}；{{lowest}}最低，为{{low}}。",
+        "high": "{{members}}名议员中有{{high}}名处于高风险。",
+        "highOne": "{{members}}名议员中有1名处于高风险。",
+        "highNone": "{{members}}名议员中没有人处于高风险。"
+      },
+      "finding": "{{party}}议员的分数最高，主要原因是{{kind}}",
+      "kinds": {
+        "absence": "缺席",
+        "effectiveness": "有效性",
+        "discipline": "纪律",
+        "productivity": "生产力",
+        "collaboration": "协作"
+      },
+      "kindsInText": {
+        "absence": "缺席",
+        "effectiveness": "有效性",
+        "discipline": "党纪",
+        "productivity": "生产力",
+        "collaboration": "协作"
+      },
+      "levels": {
+        "LOW": "低",
+        "MEDIUM": "中",
+        "HIGH": "高"
+      },
+      "members": "议员",
+      "noParty": "无党派（{{count}}名）",
+      "noPartyOne": "无党派（1名）",
+      "figure": {
+        "high": "高风险议员，共{{members}}名（在任议员和候补议员）",
+        "medium": "中风险议员",
+        "commonKind": "在任议员记录的{{kindInText}}警示（一名议员可能有多条），最常见的信号",
+        "highestParty": "{{party}}的平均分，各政党中最高"
+      },
+      "note": "各党平均风险分数（0–100），涵盖在任议员和候补议员。没有可与上一届比较的分数记录。",
+      "ranges": "风险等级来自导出数据本身；在这些数据中，{{ranges}}。",
+      "range": {
+        "LOW": "低为{{from}}至{{to}}",
+        "MEDIUM": "中为{{from}}至{{to}}",
+        "HIGH": "高为{{from}}至{{to}}"
+      },
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：risk_score, risk_level, status）。",
+      "table": {
+        "caption": "各党平均风险分数及各等级议员人数"
+      },
+      "drill": {
+        "title": "分数最高的议员",
+        "what": "议员",
+        "more": "{{members}}名议员：低{{low}}，中{{medium}}，高{{high}}。分数从高到低；每个分数的提高原因：",
+        "member": "{{name}}（{{party}}）",
+        "independent": "无党派",
+        "detail": "分数{{score}} · {{raised}}",
+        "link": "分数如何计算（按警示信号类型）"
+      },
+      "raised": {
+        "absenceAndDiscipline": "缺席和党纪",
+        "mostlyAbsence": "主要是缺席",
+        "absence": "缺席",
+        "discipline": "党纪",
+        "other": "其他警示",
+        "none": "没有警示"
+      },
+      "method": {
+        "title": "分数如何计算",
+        "prompt": "风险分数提示需要仔细查看，而不是一种评判。分数来自Citizen Intelligence Agency的议员风险导出数据，它为Riksdag的每位议员和每位候补议员给出0至100的分数。",
+        "build": "分数按类型汇总议员记录中的警示，并结合该议员过去一年的缺席和投票记录。",
+        "levels": "每位议员的等级（低、中或高）来自导出数据本身，按原样显示。当前数据中各等级涵盖的分数列在图表下方。",
+        "kindsLead": "导出数据列出五类警示信号：",
+        "kinds": {
+          "absence": "缺席：在全体会议上错过投票。",
+          "discipline": "纪律：投票反对议员自己的政党。",
+          "others": "有效性、生产力和协作：导出数据列出了这些类型，但没有说明。部分警示属于导出数据未列出的类型。"
+        }
+      },
+      "youGet": {
+        "summary": "哪些政党的议员平均分最高，有多少议员处于高风险，以及哪些警示信号最常见。",
+        "figures": "高风险和中风险议员、最常见的警示信号和最高的政党平均分，附日期和来源。",
+        "comparison": "每个政党的平均风险分数及其各等级议员人数。",
+        "drill": "每个政党分数最高的议员及其原因，并链接到他们的个人资料。"
+      }
+    },
+    "riskKinds": {
+      "title": "哪些警示信号最常见？",
+      "lead": "按类型的警示：缺席、有效性、纪律、生产力、协作。",
+      "kind": "警示信号类型",
+      "warnings": "警示",
+      "explainer": "在任议员记录的警示，按类型；一名议员可能有多条。",
+      "unnamed": "另有{{count}}条警示属于导出数据未列出的类型。",
+      "unnamedOne": "另有1条警示属于导出数据未列出的类型。",
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations）。",
+      "table": {
+        "caption": "在任议员记录的警示，按类型"
+      }
+    },
+    "riskLevels": {
+      "title": "议员在各风险等级中如何分布？",
+      "lead": "各党的低、中、高。",
+      "explainer": "导出数据给出的各风险等级的议员（在任和候补），按政党：共{{count}}名。",
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：risk_level, party）。",
+      "table": {
+        "caption": "各党各风险等级的议员人数"
+      }
     },
     "politician": {
       "name": "议员",

@@ -225,6 +225,18 @@ export function copyPoliticianFixtures(ciaDir: string): void {
   }
 }
 
+/**
+ * Copy the Risk builder's member risk summary (US-0106 U17) into `ciaDir`,
+ * over the one the Politician fixtures place: the same person and row, plus
+ * the export's warning counts, risk score and risk level. Every module that
+ * reads this export gets the same records.
+ */
+export function copyRiskFixtures(ciaDir: string): void {
+  const path = join(ciaDir, PROFILE_EXPORTS.risk);
+  mkdirSync(dirname(path), { recursive: true });
+  copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', 'politician-risk-summary-full.csv'), path);
+}
+
 /** The same tables with every row removed (header-only files). */
 export function emptyTables(keys: readonly string[]): LoadedTables {
   return Object.fromEntries(keys.map((key) => [key, []]));

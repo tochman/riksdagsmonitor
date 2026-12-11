@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risicoscores worden berekend met 45 transparantieregels over 4 domeinen (politicus, partij, commissie, ministerie). Anomaliedetectie gebruikt statistische drempels van P90 (waarschuwing) en P99 (kritiek).</em>",
       "more_dashboards": "⚠️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a>",
-      "page_title": "⚠️ Risicobeoordeling en anomaliedetectie | Riksdagsmonitor"
+      "page_title": "Risico: waarschuwingssignalen in het dossier van leden, per partij | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risico",
+      "lede": "Waarschuwingssignalen in het dossier van leden, zoals afwezigheid, opgeteld per partij.",
       "title": "Gemiddelde risicoscore per partij",
-      "finding": "Leden van {{party}} hebben de hoogste gemiddelde risicoscore: {{score}}",
-      "explainer": "De gemiddelde risicoscore van de leden van elke partij, gewogen naar het aantal leden. Leden zonder partij tellen niet mee. Getelde leden: {{members}}."
+      "summary": {
+        "prompt": "Een risicoscore is een aanleiding om beter te kijken, geen oordeel.",
+        "signs": "Hij telt de waarschuwingssignalen in het dossier van een lid op, vooral {{kind}}.",
+        "parties": "Van de partijen hebben de leden van {{highest}} gemiddeld de hoogste score, {{high}}; die van {{lowest}} de laagste, {{low}}.",
+        "high": "{{high}} van de {{members}} leden hebben een hoog risico.",
+        "highOne": "1 van de {{members}} leden heeft een hoog risico.",
+        "highNone": "Geen van de {{members}} leden heeft een hoog risico."
+      },
+      "finding": "De leden van {{party}} hebben de hoogste scores, vooral door {{kind}}",
+      "kinds": {
+        "absence": "Afwezigheid",
+        "effectiveness": "Doeltreffendheid",
+        "discipline": "Discipline",
+        "productivity": "Productiviteit",
+        "collaboration": "Samenwerking"
+      },
+      "kindsInText": {
+        "absence": "afwezigheid",
+        "effectiveness": "doeltreffendheid",
+        "discipline": "partijdiscipline",
+        "productivity": "productiviteit",
+        "collaboration": "samenwerking"
+      },
+      "levels": {
+        "LOW": "Laag",
+        "MEDIUM": "Gemiddeld",
+        "HIGH": "Hoog"
+      },
+      "members": "Leden",
+      "noParty": "Zonder partij ({{count}} leden)",
+      "noPartyOne": "Zonder partij (1 lid)",
+      "figure": {
+        "high": "Leden met een hoog risico, van {{members}} (zittende leden en plaatsvervangers)",
+        "medium": "Leden met een gemiddeld risico",
+        "commonKind": "Waarschuwingen voor {{kindInText}} bij zittende leden (een lid kan er meerdere hebben), het meest voorkomende signaal",
+        "highestParty": "Gemiddelde score bij {{party}}, de hoogste van de partijen"
+      },
+      "note": "Gemiddelde risicoscore per partij, 0–100, over zittende leden en plaatsvervangers. Er is geen scoregeschiedenis om met de vorige zittingsperiode te vergelijken.",
+      "ranges": "De niveaus zijn die van de export zelf; in deze gegevens loopt {{ranges}}.",
+      "range": {
+        "LOW": "laag van {{from}} tot {{to}}",
+        "MEDIUM": "gemiddeld van {{from}} tot {{to}}",
+        "HIGH": "hoog van {{from}} tot {{to}}"
+      },
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Gemiddelde risicoscore en leden per niveau, per partij"
+      },
+      "drill": {
+        "title": "leden met de hoogste scores",
+        "what": "de leden",
+        "more": "{{members}} leden: {{low}} laag, {{medium}} gemiddeld, {{high}} hoog. Hoogste scores eerst; wat elke score verhoogde:",
+        "member": "{{name}} ({{party}})",
+        "independent": "partijloos",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "Hoe de scores tot stand komen, per soort waarschuwingssignaal"
+      },
+      "raised": {
+        "absenceAndDiscipline": "afwezigheid en partijdiscipline",
+        "mostlyAbsence": "vooral afwezigheid",
+        "absence": "afwezigheid",
+        "discipline": "partijdiscipline",
+        "other": "andere waarschuwingen",
+        "none": "geen waarschuwingen"
+      },
+      "method": {
+        "title": "Hoe de scores tot stand komen",
+        "prompt": "Een risicoscore is een aanleiding om beter te kijken, geen oordeel. De scores komen uit de risico-export van de leden van de Citizen Intelligence Agency, die elk lid van de Riksdag en elke plaatsvervanger een score van 0 tot 100 geeft.",
+        "build": "Een score telt de waarschuwingen in het dossier van een lid per soort op, samen met de afwezigheid en het stemgedrag van het lid in het afgelopen jaar.",
+        "levels": "Het niveau van elk lid, laag, gemiddeld of hoog, komt uit de export en wordt getoond zoals het is. Welke scores elk niveau in de huidige gegevens omvat, staat onder de grafiek.",
+        "kindsLead": "De export noemt vijf soorten waarschuwingssignalen:",
+        "kinds": {
+          "absence": "Afwezigheid: gemiste stemmingen in de plenaire zaal.",
+          "discipline": "Discipline: stemmen tegen de eigen partij.",
+          "others": "Doeltreffendheid, productiviteit en samenwerking: de export noemt deze soorten, maar beschrijft ze niet. Sommige waarschuwingen horen bij een soort die de export niet noemt."
+        }
+      },
+      "youGet": {
+        "summary": "Welke partijen leden met de hoogste gemiddelde scores hebben, hoeveel leden een hoog risico hebben en welke waarschuwingssignalen het vaakst voorkomen.",
+        "figures": "Leden met een hoog en gemiddeld risico, het meest voorkomende waarschuwingssignaal en het hoogste partijgemiddelde, met datum en bron.",
+        "comparison": "De gemiddelde risicoscore van elke partij, met haar leden per niveau.",
+        "drill": "De leden van elke partij met de hoogste scores en wat die verhoogde, met een link naar hun profiel."
+      }
+    },
+    "riskKinds": {
+      "title": "Welke waarschuwingssignalen komen het vaakst voor?",
+      "lead": "Waarschuwingen per soort: afwezigheid, doeltreffendheid, discipline, productiviteit, samenwerking.",
+      "kind": "Soort waarschuwingssignaal",
+      "warnings": "Waarschuwingen",
+      "explainer": "Waarschuwingen voor zittende leden, per soort; een lid kan er meerdere hebben.",
+      "unnamed": "Nog {{count}} waarschuwingen horen bij een soort die de export niet noemt.",
+      "unnamedOne": "Nog 1 waarschuwing hoort bij een soort die de export niet noemt.",
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Waarschuwingen voor zittende leden, per soort"
+      }
+    },
+    "riskLevels": {
+      "title": "Hoe zijn de leden over de risiconiveaus verdeeld?",
+      "lead": "Laag, gemiddeld en hoog, per partij.",
+      "explainer": "Leden, zittend en plaatsvervangend, op elk risiconiveau dat de export geeft, per partij: {{count}} leden.",
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Leden per risiconiveau, per partij"
+      }
     },
     "politician": {
       "name": "Politicus",

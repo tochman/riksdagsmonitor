@@ -53,10 +53,13 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'risk-dashboard': {
-    module: 'src/browser/dashboards/risk-dashboard.ts',
+  // The Risk page reads the builder's prepared file (US-0106 U17); the
+  // builder's risk module reads these exports.
+  'risk-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/risk.ts',
     csvFiles: [
-      'politician/view_politician_risk_summary_sample.csv'
+      'risk/view_politician_risk_summary_sample.csv',
+      'view_riksdagen_politician_sample.csv'
     ]
   },
 
@@ -282,8 +285,10 @@ describe('Dashboard-CSV Data Integrity', () => {
         columns: ['ministry_name', 'year', 'propositions', 'earliest_document', 'latest_document', 'detail', 'role_code',
           'person_id', 'from_date', 'to_date', 'active', 'documents_last_year', 'total_propositions', 'committee', 'doc_count'],
       },
-      'risk-dashboard': {
-        columns: ['party'],
+      'risk-summary': {
+        columns: ['person_id', 'first_name', 'last_name', 'party', 'status', 'latest_violation_date', 'total_violations',
+          'absenteeism_violations', 'effectiveness_violations', 'discipline_violations', 'productivity_violations',
+          'collaboration_violations', 'risk_score', 'risk_level', 'active_parliament'],
       },
       'politician-summary': {
         columns: ['person_id', 'first_name', 'last_name', 'party', 'total_days_served_parliament', 'active_parliament',

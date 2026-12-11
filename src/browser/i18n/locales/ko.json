@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>위험 점수는 4개 영역(정치인, 정당, 위원회, 부처)의 45개 투명성 규칙으로 계산합니다. 이상 탐지는 P90(경고)·P99(심각) 통계 임계값을 사용합니다.</em>",
       "more_dashboards": "⚠️ 더 많은 대시보드",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 선거 주기 인텔리전스 (1994-2034)</span></a> <a href=\"parties_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 정당 성과 및 효과성</span></a> <a href=\"committees_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 위원회 성과 및 네트워크 분석</span></a> <a href=\"coalitions_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 연정 및 투표 패턴 분석</span></a> <a href=\"seasonal-patterns_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 계절별 활동 패턴(2002-2025)</span></a> <a href=\"pre-election_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 선거 전 모니터링 대시보드 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 이상 탐지 및 조기 경보 시스템</span></a> <a href=\"ministers_ko.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 정부 장관 위험 및 영향력</span></a>",
-      "page_title": "⚠️ 위험 평가 및 이상 탐지 | Riksdagsmonitor"
+      "page_title": "위험: 의원 기록의 경고 신호, 정당별 | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "본문으로 건너뛰기",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "위험",
+      "lede": "결석 등 의원 기록에 있는 경고 신호를 정당별로 합산합니다.",
       "title": "정당별 평균 위험 점수",
-      "finding": "평균 위험 점수가 가장 높은 정당은 {{party}}: {{score}}",
-      "explainer": "각 정당 의원의 평균 위험 점수로, 의원 수로 가중했습니다. 무소속 의원은 집계하지 않습니다. 집계된 의원: {{members}}."
+      "summary": {
+        "prompt": "위험 점수는 더 자세히 살펴보라는 신호이지, 판단이 아닙니다.",
+        "signs": "의원 기록의 경고 신호를 합산한 것으로, 대부분 {{kind}}입니다.",
+        "parties": "정당 중 평균이 가장 높은 곳은 {{highest}} 의원들로 {{high}}, 가장 낮은 곳은 {{lowest}}로 {{low}}입니다.",
+        "high": "{{members}}명 중 {{high}}명이 고위험입니다.",
+        "highOne": "{{members}}명 중 1명이 고위험입니다.",
+        "highNone": "{{members}}명 중 고위험인 의원은 없습니다."
+      },
+      "finding": "{{party}} 의원들의 점수가 가장 높으며, 주된 원인은 {{kind}}",
+      "kinds": {
+        "absence": "결석",
+        "effectiveness": "효과성",
+        "discipline": "규율",
+        "productivity": "생산성",
+        "collaboration": "협력"
+      },
+      "kindsInText": {
+        "absence": "결석",
+        "effectiveness": "효과성",
+        "discipline": "당 규율",
+        "productivity": "생산성",
+        "collaboration": "협력"
+      },
+      "levels": {
+        "LOW": "낮음",
+        "MEDIUM": "중간",
+        "HIGH": "높음"
+      },
+      "members": "의원",
+      "noParty": "무소속 ({{count}}명)",
+      "noPartyOne": "무소속 (1명)",
+      "figure": {
+        "high": "고위험 의원, {{members}}명 중 (재직 의원과 대리 의원)",
+        "medium": "중위험 의원",
+        "commonKind": "재직 의원에게 기록된 {{kindInText}} 경고 (한 의원이 여러 개를 가질 수 있음), 가장 흔한 신호",
+        "highestParty": "{{party}}의 평균 점수, 정당 중 최고"
+      },
+      "note": "정당별 평균 위험 점수(0–100), 재직 의원과 대리 의원 대상. 지난 임기와 비교할 점수 기록은 없습니다.",
+      "ranges": "수준은 내보내기 자체의 것입니다. 이 데이터에서 {{ranges}}.",
+      "range": {
+        "LOW": "낮음은 {{from}}–{{to}}",
+        "MEDIUM": "중간은 {{from}}–{{to}}",
+        "HIGH": "높음은 {{from}}–{{to}}"
+      },
+      "source": "출처: 의원 위험 내보내기 (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "정당별 평균 위험 점수와 각 수준의 의원 수"
+      },
+      "drill": {
+        "title": "점수가 가장 높은 의원",
+        "what": "의원",
+        "more": "{{members}}명: 낮음 {{low}}, 중간 {{medium}}, 높음 {{high}}. 높은 점수부터; 각 점수를 높인 요인:",
+        "member": "{{name}} ({{party}})",
+        "independent": "무소속",
+        "detail": "점수 {{score}} · {{raised}}",
+        "link": "점수 산출 방식, 경고 신호 종류별"
+      },
+      "raised": {
+        "absenceAndDiscipline": "결석과 당 규율",
+        "mostlyAbsence": "주로 결석",
+        "absence": "결석",
+        "discipline": "당 규율",
+        "other": "기타 경고",
+        "none": "경고 없음"
+      },
+      "method": {
+        "title": "점수 산출 방식",
+        "prompt": "위험 점수는 더 자세히 살펴보라는 신호이지, 판단이 아닙니다. 점수는 Citizen Intelligence Agency의 의원 위험 내보내기에서 나오며, Riksdag의 모든 의원과 대리 의원에게 0–100의 점수를 매깁니다.",
+        "build": "점수는 의원 기록의 경고를 종류별로 합산하고, 지난 1년간의 결석 및 투표 기록을 함께 반영합니다.",
+        "levels": "각 의원의 수준(낮음, 중간, 높음)은 내보내기 자체의 것이며 그대로 표시합니다. 현재 데이터에서 각 수준이 포함하는 점수는 차트 아래에 있습니다.",
+        "kindsLead": "내보내기는 다섯 가지 경고 신호를 제시합니다:",
+        "kinds": {
+          "absence": "결석: 본회의 표결에 빠진 경우.",
+          "discipline": "규율: 자기 정당에 반대하는 투표.",
+          "others": "효과성, 생산성, 협력: 내보내기는 이 종류들을 제시하지만 설명하지는 않습니다. 일부 경고는 내보내기가 제시하지 않은 종류입니다."
+        }
+      },
+      "youGet": {
+        "summary": "평균 점수가 가장 높은 정당, 고위험 의원 수, 가장 흔한 경고 신호.",
+        "figures": "고위험 및 중위험 의원, 가장 흔한 경고 신호, 가장 높은 정당 평균, 날짜와 출처 포함.",
+        "comparison": "모든 정당의 평균 위험 점수와 각 수준의 의원 수.",
+        "drill": "각 정당에서 점수가 가장 높은 의원과 그 요인, 프로필 링크 포함."
+      }
+    },
+    "riskKinds": {
+      "title": "가장 흔한 경고 신호는 무엇인가요?",
+      "lead": "종류별 경고: 결석, 효과성, 규율, 생산성, 협력.",
+      "kind": "경고 신호의 종류",
+      "warnings": "경고",
+      "explainer": "재직 의원에게 기록된 경고를 종류별로; 한 의원이 여러 개를 가질 수 있습니다.",
+      "unnamed": "추가로 {{count}}건의 경고는 내보내기가 제시하지 않은 종류입니다.",
+      "unnamedOne": "추가로 1건의 경고는 내보내기가 제시하지 않은 종류입니다.",
+      "source": "출처: 의원 위험 내보내기 (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "재직 의원에게 기록된 종류별 경고"
+      }
+    },
+    "riskLevels": {
+      "title": "의원들은 위험 수준별로 어떻게 나뉘나요?",
+      "lead": "정당별 낮음, 중간, 높음.",
+      "explainer": "내보내기가 제시한 각 위험 수준의 의원(재직 의원과 대리 의원), 정당별: {{count}}명.",
+      "source": "출처: 의원 위험 내보내기 (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "정당별 각 위험 수준의 의원 수"
+      }
     },
     "politician": {
       "name": "의원",

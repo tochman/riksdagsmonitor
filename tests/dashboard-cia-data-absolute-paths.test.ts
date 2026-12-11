@@ -21,9 +21,10 @@ const ROOT = process.cwd();
 /** Modules whose source must not contain a bare `'cia-data/...'` literal. */
 const DASHBOARD_MODULES = [
   'src/browser/dashboards/stats-loader.ts',
-  'src/browser/dashboards/risk-dashboard.ts',
   // US-0106 U12: the Politician page reads its prepared file through the framework (summaries/politician.ts).
   'src/browser/dashboard-views/summaries/politician.ts',
+  // US-0106 U17: the Risk page likewise (summaries/risk.ts), in place of the old Risk module.
+  'src/browser/dashboard-views/summaries/risk.ts',
   'src/browser/cia/data-loader.ts',
 ];
 

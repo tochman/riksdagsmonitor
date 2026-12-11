@@ -2,7 +2,8 @@
  * @file tests/dashboard-views/existing.test.ts
  * @description The view definitions of the hub and the dashboards not yet
  * rebuilt (U5, US4.1–US4.4); the Politician view moved to its own test in
- * US-0106 U12 (`politician.test.ts`). Each one turns its dashboard's main
+ * US-0106 U12 (`politician.test.ts`), and the Risk view in US-0106 U17
+ * (`risk.test.ts`). Each one turns its dashboard's main
  * CSV (a small fixture here) into the finding, the key figures, the main
  * chart and table, names the CSV it loads (the download), and is empty
  * without data.
@@ -15,7 +16,6 @@ import { describe, expect, it } from 'vitest';
 
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
-import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
 
 const CONTEXT = { text: echoText, lang: 'en' };
@@ -84,27 +84,5 @@ describe('hubView — seats in the Riksdag', () => {
 
 // The Ministers view moved to its own tests (US-0106 U11): tests/dashboard-views/ministers.test.ts.
 
-describe('riskView — average risk score per party', () => {
-  const { build, periods, empty } = setUp(riskView, 'risk-by-party.csv');
-
-  it('loads the risk by party', () => {
-    expect(Object.values(riskView.sources)[0]?.path).toBe('/cia-data/distribution_risk_by_party.csv');
-  });
-
-  it('has one period', () => {
-    expect(periods()).toEqual(['all']);
-  });
-
-  it('finds the party whose members have the highest average score, weighting by members', () => {
-    expect(build('all').finding).toBe('dashboardViews.risk.finding party=V score=30.7');
-  });
-
-  it('gives the highest, lowest and members counted as figures', () => {
-    expect(figures(build('all'))).toEqual([['highest', 30.7], ['lowest', 21.5], ['members', 157]]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});
+// The Risk view moved to its own tests (US-0106 U17): tests/dashboard-views/risk.test.ts.
 

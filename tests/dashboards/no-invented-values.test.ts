@@ -88,6 +88,13 @@ describe('Dashboards invent no values (US2.1, FR2.1)', () => {
     for (const view of politician) expect(view.code, view.file).not.toMatch(/new Date\(\s*\)|Date\.now\(|Math\.random\(/);
   });
 
+  it('the Risk views show no date built from the current date, and the old module is gone (US-0106 U17)', () => {
+    expect(modules.find((m) => m.file.endsWith('dashboards/risk-dashboard.ts'))).toBeUndefined();
+    const risk = modules.filter((m) => /dashboard-views\/(existing|summaries|pages)\/risk[\w-]*\.ts$/.test(m.file));
+    expect(risk.length).toBeGreaterThanOrEqual(5);
+    for (const view of risk) expect(view.code, view.file).not.toMatch(/new Date\(\s*\)|Date\.now\(|Math\.random\(/);
+  });
+
   it('no dashboard module passes a synthetic or mock source to the disclaimer', () => {
     const offenders = modules
       .filter((m) => m.code.includes('showDataSourceDisclaimer('))

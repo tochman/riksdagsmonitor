@@ -60,6 +60,7 @@ import { PARTIES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules
 import { COALITIONS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/coalitions.js';
 import { MINISTERS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/ministers.js';
 import { POLITICIAN_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/politician.js';
+import { RISK_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/risk.js';
 import {
   copyAnomalyDetectionFixtures,
   copyAttendanceFixtures,
@@ -68,6 +69,7 @@ import {
   copyMinistersFixtures,
   copyPartiesFixtures,
   copyPoliticianFixtures,
+  copyRiskFixtures,
   copyPreElectionFixtures,
   copyProfilesFixtures,
   fixtureRows,
@@ -83,7 +85,7 @@ const ALL_OUTPUTS = [
   ...Object.values(SUMMARY_OUTPUTS), ...Object.values(COMMITTEES_OUTPUTS), ...Object.values(ELECTION_CYCLE_OUTPUTS),
   ...Object.values(PRE_ELECTION_OUTPUTS), ...Object.values(SEASONAL_PATTERNS_OUTPUTS), ...Object.values(ANOMALY_DETECTION_OUTPUTS),
   ...Object.values(PROFILES_OUTPUTS), ...Object.values(PARTIES_OUTPUTS), ...Object.values(COALITIONS_OUTPUTS),
-  ...Object.values(MINISTERS_OUTPUTS), ...Object.values(POLITICIAN_OUTPUTS),
+  ...Object.values(MINISTERS_OUTPUTS), ...Object.values(POLITICIAN_OUTPUTS), ...Object.values(RISK_OUTPUTS),
 ].sort();
 
 const FIXTURES = join(import.meta.dirname, '..', 'fixtures', 'analytics');
@@ -135,6 +137,8 @@ beforeEach(() => {
   copyMinistersFixtures(ciaDir);
   // US-0106 U12: the member export and risk summary with the Politician module's document and rebel columns.
   copyPoliticianFixtures(ciaDir);
+  // US-0106 U17: the member risk summary with the Risk module's warning, score and level columns.
+  copyRiskFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -146,7 +150,8 @@ describe('dashboard data builder', () => {
   it('finds one module per prepared file in modules/ by file pattern and runs each', () => {
     expect(SUMMARY_MODULES.map((m) => m.id).sort()).toEqual([
       'anomaly-detection', 'attendance', 'attendance-members', 'close-votes', 'coalitions', 'committee-workload', 'committees',
-      'election-cycle', 'government-alignment', 'ministers', 'parties', 'politician', 'pre-election', 'profiles', 'seasonal-patterns',
+      'election-cycle', 'government-alignment', 'ministers', 'parties', 'politician', 'pre-election', 'profiles', 'risk',
+      'seasonal-patterns',
     ]);
     const written = buildDashboardSummaries({ ciaDir, outDir, now: NOW });
     expect(written.map((w) => w.file).sort()).toEqual(ALL_OUTPUTS);

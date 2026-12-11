@@ -30,6 +30,7 @@ import { PARTIES_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules
 import { COALITIONS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/coalitions.js';
 import { MINISTERS_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/ministers.js';
 import { POLITICIAN_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/politician.js';
+import { RISK_OUTPUTS } from '../../scripts/build-dashboard-summaries/modules/risk.js';
 import {
   copyAnomalyDetectionFixtures,
   copyAttendanceFixtures,
@@ -38,6 +39,7 @@ import {
   copyMinistersFixtures,
   copyPartiesFixtures,
   copyPoliticianFixtures,
+  copyRiskFixtures,
   copyPreElectionFixtures,
   copyProfilesFixtures,
 } from '../dashboard-framework/helpers.js';
@@ -82,6 +84,8 @@ beforeEach(() => {
   copyMinistersFixtures(ciaDir);
   // US-0106 U12: the member export and risk summary with the Politician module's document and rebel columns.
   copyPoliticianFixtures(ciaDir);
+  // US-0106 U17: the member risk summary with the Risk module's warning, score and level columns.
+  copyRiskFixtures(ciaDir);
 });
 
 afterEach(() => {
@@ -169,19 +173,21 @@ describe('build-dashboard-summaries', () => {
     // One line per prepared file, the Committees module's four (U10), the Election cycle module's two (U13)
     // the Pre-election module's two (U14), the Seasonal patterns module's one (U15) and the Anomaly detection
     // module's two (U16) included, the profiles module's two (U2), the Parties module's two (U8), the
-    // Coalitions module's three (U9), the Ministers module's three (U11) and the Politician module's one (U12).
+    // Coalitions module's three (U9), the Ministers module's three (U11), the Politician module's one (U12)
+    // and the Risk module's one (U17).
     // The Seasonal patterns module reads the same quarterly export the Pre-election fixtures already copy.
     expect(Object.values(PROFILES_OUTPUTS)).toHaveLength(2);
     expect(Object.values(PARTIES_OUTPUTS)).toHaveLength(2);
     expect(Object.values(COALITIONS_OUTPUTS)).toHaveLength(3);
     expect(Object.values(MINISTERS_OUTPUTS)).toHaveLength(3);
     expect(Object.values(POLITICIAN_OUTPUTS)).toHaveLength(1);
+    expect(Object.values(RISK_OUTPUTS)).toHaveLength(1);
     expect(info).toHaveBeenCalledTimes(Object.values(SUMMARY_OUTPUTS).length + Object.values(COMMITTEES_OUTPUTS).length
       + Object.values(ELECTION_CYCLE_OUTPUTS).length + Object.values(PRE_ELECTION_OUTPUTS).length
       + Object.values(SEASONAL_PATTERNS_OUTPUTS).length + Object.values(ANOMALY_DETECTION_OUTPUTS).length
       + Object.values(PROFILES_OUTPUTS).length + Object.values(PARTIES_OUTPUTS).length
       + Object.values(COALITIONS_OUTPUTS).length + Object.values(MINISTERS_OUTPUTS).length
-      + Object.values(POLITICIAN_OUTPUTS).length);
+      + Object.values(POLITICIAN_OUTPUTS).length + Object.values(RISK_OUTPUTS).length);
     info.mockRestore();
   });
 

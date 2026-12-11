@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Riskipisteet lasketaan 45 läpinäkyvyyssäännön perusteella 4 osa-alueella (poliitikko, puolue, valiokunta, ministeriö). Anomaliatunnistus käyttää P90- (varoitus) ja P99- (kriittinen) tilastokynnyksiä.</em>",
       "more_dashboards": "⚠️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a>",
-      "page_title": "⚠️ Riskiarviointi ja anomaliatunnistus | Riksdagsmonitor"
+      "page_title": "Riski: varoitusmerkit jäsenten tiedoissa, puolueittain | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Riski",
+      "lede": "Varoitusmerkit jäsenten tiedoissa, kuten poissaolot, laskettuna yhteen puolueittain.",
       "title": "Keskimääräinen riskipistemäärä puolueittain",
-      "finding": "Puolueen {{party}} jäsenillä on korkein keskimääräinen riskipistemäärä: {{score}}",
-      "explainer": "Kunkin puolueen jäsenten keskimääräinen riskipistemäärä jäsenmäärällä painotettuna. Puolueettomia jäseniä ei lasketa. Lasketut jäsenet: {{members}}."
+      "summary": {
+        "prompt": "Riskipistemäärä on kehotus katsoa tarkemmin, ei tuomio.",
+        "signs": "Se laskee yhteen jäsenen tietojen varoitusmerkit, enimmäkseen {{kind}}.",
+        "parties": "Puolueista jäsenten keskiarvo on korkein puolueessa {{highest}}, {{high}}, ja matalin puolueessa {{lowest}}, {{low}}.",
+        "high": "{{high}} jäsentä {{members}} jäsenestä on korkeassa riskissä.",
+        "highOne": "1 jäsen {{members}} jäsenestä on korkeassa riskissä.",
+        "highNone": "Kukaan {{members}} jäsenestä ei ole korkeassa riskissä."
+      },
+      "finding": "Puolueen {{party}} jäsenillä on korkeimmat pisteet, enimmäkseen syynä {{kind}}",
+      "kinds": {
+        "absence": "Poissaolot",
+        "effectiveness": "Tuloksellisuus",
+        "discipline": "Kurinalaisuus",
+        "productivity": "Tuottavuus",
+        "collaboration": "Yhteistyö"
+      },
+      "kindsInText": {
+        "absence": "poissaolot",
+        "effectiveness": "tuloksellisuus",
+        "discipline": "puoluekuri",
+        "productivity": "tuottavuus",
+        "collaboration": "yhteistyö"
+      },
+      "levels": {
+        "LOW": "Matala",
+        "MEDIUM": "Keskitaso",
+        "HIGH": "Korkea"
+      },
+      "members": "Jäsenet",
+      "noParty": "Ei puoluetta ({{count}} jäsentä)",
+      "noPartyOne": "Ei puoluetta (1 jäsen)",
+      "figure": {
+        "high": "Korkeassa riskissä olevat jäsenet, {{members}} jäsenestä (palvelevat ja varajäsenet)",
+        "medium": "Keskitason riskissä olevat jäsenet",
+        "commonKind": "Palvelevien jäsenten varoitukset, aihe {{kindInText}} (jäsenellä voi olla useita), yleisin merkki",
+        "highestParty": "Keskimääräiset pisteet puolueessa {{party}}, puolueista korkein"
+      },
+      "note": "Keskimääräinen riskipistemäärä puolueittain, 0–100, palvelevista jäsenistä ja varajäsenistä. Pistehistoriaa ei ole verrattavaksi edelliseen vaalikauteen.",
+      "ranges": "Tasot ovat viennin omia; näissä tiedoissa {{ranges}}.",
+      "range": {
+        "LOW": "matala ulottuu {{from}}–{{to}}",
+        "MEDIUM": "keskitaso {{from}}–{{to}}",
+        "HIGH": "korkea {{from}}–{{to}}"
+      },
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Keskimääräinen riskipistemäärä ja jäsenet kullakin tasolla, puolueittain"
+      },
+      "drill": {
+        "title": "jäsenet, joilla on korkeimmat pisteet",
+        "what": "jäsenet",
+        "more": "{{members}} jäsentä: {{low}} matala, {{medium}} keskitaso, {{high}} korkea. Korkeimmat pisteet ensin; mikä nosti kunkin pisteitä:",
+        "member": "{{name}} ({{party}})",
+        "independent": "sitoutumaton",
+        "detail": "pisteet {{score}} · {{raised}}",
+        "link": "Miten pisteet muodostuvat, varoitusmerkin lajeittain"
+      },
+      "raised": {
+        "absenceAndDiscipline": "poissaolot ja puoluekuri",
+        "mostlyAbsence": "enimmäkseen poissaolot",
+        "absence": "poissaolot",
+        "discipline": "puoluekuri",
+        "other": "muut varoitukset",
+        "none": "ei varoituksia"
+      },
+      "method": {
+        "title": "Miten pisteet muodostuvat",
+        "prompt": "Riskipistemäärä on kehotus katsoa tarkemmin, ei tuomio. Pisteet tulevat Citizen Intelligence Agencyn jäsenten riskiviennistä, joka pisteyttää jokaisen Riksdagin jäsenen ja varajäsenen asteikolla 0–100.",
+        "build": "Pisteet laskevat yhteen jäsenen tietojen varoitukset lajeittain sekä jäsenen poissaolot ja äänestämisen viimeisen vuoden ajalta.",
+        "levels": "Jokaisen jäsenen taso, matala, keskitaso tai korkea, on viennin oma ja näytetään sellaisenaan. Kunkin tason pisteet nykyisissä tiedoissa kerrotaan kaavion alla.",
+        "kindsLead": "Vienti nimeää viisi varoitusmerkin lajia:",
+        "kinds": {
+          "absence": "Poissaolot: puuttuvat äänet täysistunnossa.",
+          "discipline": "Kurinalaisuus: äänestäminen jäsenen omaa puoluetta vastaan.",
+          "others": "Tuloksellisuus, tuottavuus ja yhteistyö: vienti nimeää nämä lajit mutta ei kuvaa niitä. Osa varoituksista on lajia, jota vienti ei nimeä."
+        }
+      },
+      "youGet": {
+        "summary": "Minkä puolueiden jäsenillä on keskimäärin korkeimmat pisteet, kuinka moni jäsen on korkeassa riskissä ja mitkä varoitusmerkit ovat yleisimpiä.",
+        "figures": "Korkeassa ja keskitason riskissä olevat jäsenet, yleisin varoitusmerkki ja korkein puoluekeskiarvo, päiväyksen ja lähteen kanssa.",
+        "comparison": "Jokaisen puolueen keskimääräinen riskipistemäärä ja sen jäsenet kullakin tasolla.",
+        "drill": "Kunkin puolueen korkeimmat pisteet saaneet jäsenet ja mikä nosti heidän pisteitään, linkitettynä heidän profiileihinsa."
+      }
+    },
+    "riskKinds": {
+      "title": "Mitkä varoitusmerkit ovat yleisimpiä?",
+      "lead": "Varoitukset lajeittain: poissaolot, tuloksellisuus, kurinalaisuus, tuottavuus, yhteistyö.",
+      "kind": "Varoitusmerkin laji",
+      "warnings": "Varoitukset",
+      "explainer": "Palvelevien jäsenten varoitukset lajeittain; jäsenellä voi olla useita.",
+      "unnamed": "{{count}} varoitusta lisää on lajia, jota vienti ei nimeä.",
+      "unnamedOne": "1 varoitus lisää on lajia, jota vienti ei nimeä.",
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Palvelevien jäsenten varoitukset lajeittain"
+      }
+    },
+    "riskLevels": {
+      "title": "Miten jäsenet jakautuvat riskitasoille?",
+      "lead": "Matala, keskitaso ja korkea, puolueittain.",
+      "explainer": "Jäsenet, palvelevat ja varajäsenet, kullakin viennin antamalla riskitasolla, puolueittain: {{count}} jäsentä.",
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Jäsenet kullakin riskitasolla, puolueittain"
+      }
     },
     "politician": {
       "name": "Poliitikko",

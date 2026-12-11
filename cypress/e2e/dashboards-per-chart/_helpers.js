@@ -21,7 +21,8 @@
  *      `anomaly-detection.cy.js` tests it directly, not through this inventory)
  *   9. /dashboards/ministers.html (on the framework since US-0106 U11;
  *      `ministers.cy.js` tests it directly, not through this inventory)
- *  10. /dashboards/risk.html
+ *  10. /dashboards/risk.html (on the framework since US-0106 U17;
+ *      `risk.cy.js` tests it directly, not through this inventory)
  *
  * The Politician page (/politician-dashboard.html) is on the framework since
  * US-0106 U12; `politician.cy.js` tests it directly, not through this
@@ -75,20 +76,6 @@ export const DASHBOARDS = Object.freeze([
       { id: 'network-visualization', minTextLength: 20 },
     ],
     d3Containers: [],
-  },
-  {
-    name: 'Risk Dashboard',
-    slug: 'risk',
-    path: '/dashboards/risk.html',
-    containerId: 'risk-dashboard',
-    charts: [
-      // The anomaly, crisis resilience and risk evolution charts had no real
-      // source and are hidden, not drawn (US-0106 U3, AC2.1.3).
-      { id: 'riskDistributionChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'riskHeatMap', minChildren: 1 },
-    ],
   },
 ]);
 

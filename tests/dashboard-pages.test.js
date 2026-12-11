@@ -57,6 +57,8 @@ const RELATED_ON_BOARD = {
   'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
   'seasonal-patterns': ['election-cycle', 'anomaly-detection', 'pre-election'],
   'anomaly-detection': ['seasonal-patterns', 'election-cycle', 'attendance'],
+  // US-0106 U17: Risk lists Politician, Parties and Attendance, as its board does.
+  risk: ['politician', 'parties', 'attendance'],
 };
 
 /** A related dashboard that is not under `dashboards/`: the Members (politician) dashboard sits at the site root. */
@@ -267,10 +269,10 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['ministers', 'bills per ministry'],
   ['ministers', 'ministers and their bills'],
   ['ministers', 'ministry bills since 2015'],
-  // risk
-  ['risk', '45 risk rules'],
-  ['risk', 'MP risk scoring'],
-  ['risk', 'parliamentary risk analytics'],
+  // risk (US-0106 U17: rebuilt on its board; no "45 risk rules" any more)
+  ['risk', 'risk score'],
+  ['risk', 'warning signs'],
+  ['risk', 'party discipline'],
 ];
 
 // ---------------------------------------------------------------------------
@@ -446,17 +448,14 @@ describe('U5 existing dashboards on the framework', () => {
   });
 });
 
-// D3 charts whose nodes, bars or cells are focusable are groups, not images:
-// an image may not hold interactive controls (WCAG 2.1 4.1.2, axe
-// nested-interactive), found by the U5 whole-page axe check. The Coalitions
-// network went with the old Coalitions module (US-0106 U9), the ministry
-// risk heat map with the old Ministers module (US-0106 U11).
-describe('U5 interactive D3 containers are groups', () => {
-  const containers = [
-    ['dashboards/risk.html', 'riskHeatMap'],
-  ];
-  it.each(containers)('%s #%s has role="group"', (file, id) => {
-    expect(readPage(file)).toMatch(new RegExp(`<div id="${id}" role="group" aria-label="`));
+// D3 charts whose nodes, bars or cells were focusable had to be groups, not
+// images (WCAG 2.1 4.1.2, axe nested-interactive), found by the U5 whole-page
+// axe check. They went with their old modules: the Coalitions network
+// (US-0106 U9), the ministry risk heat map (U11) and the member risk heat map
+// (U17).
+describe('U5 interactive D3 containers', () => {
+  it('none is left on the dashboard pages (US-0106 U17)', () => {
+    for (const { slug } of DASHBOARDS) expect(readPage(`dashboards/${slug}.html`)).not.toMatch(/<div id="riskHeatMap"/);
   });
 });
 

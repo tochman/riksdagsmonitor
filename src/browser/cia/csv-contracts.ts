@@ -401,11 +401,36 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   // --------------------------------------------------------------
-  // /dashboards/risk.html
+  // /dashboards/risk.html (US-0106 U17): the member risk export the
+  // Risk summary builder reads, with the member export (listed under
+  // politician). The page itself reads only the prepared file
+  // /cia-data/summaries/risk-members.csv.
   // --------------------------------------------------------------
   {
-    path: '/cia-data/politician/view_politician_risk_summary_sample.csv',
+    path: '/cia-data/risk/view_politician_risk_summary_sample.csv',
     dashboard: 'risk',
+    requiredColumns: [
+      'person_id',
+      'first_name',
+      'last_name',
+      'party',
+      'status',
+      'latest_violation_date',
+      'total_violations',
+      'absenteeism_violations',
+      'effectiveness_violations',
+      'discipline_violations',
+      'productivity_violations',
+      'collaboration_violations',
+      'risk_score',
+      'risk_level',
+    ],
+  },
+  {
+    // The hub's top-10 loader reads this copy (`cia/sources.ts`); the old
+    // Risk module (removed in US-0106 U17) did too.
+    path: '/cia-data/politician/view_politician_risk_summary_sample.csv',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'person_id',
       'first_name',

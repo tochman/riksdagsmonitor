@@ -87,4 +87,9 @@ describe('main.ts lazy registry', () => {
     expect(main).toMatch(/containerId: 'politician-dashboard',\s*loader: \(\) => loadFrameworkView\(\(\) => import\('\.\/dashboard-views\/pages\/politician\.js'\)\)/);
     expect(main).not.toMatch(/dashboards\/politician-dashboard\.js/);
   });
+
+  it('loads the Risk page on the framework, and no longer the old module (US-0106 U17)', () => {
+    expect(main).toMatch(/containerId: 'risk-dashboard',\s*loader: \(\) => loadFrameworkView\(\(\) => import\('\.\/dashboard-views\/pages\/risk\.js'\)\)/);
+    expect(main).not.toMatch(/dashboards\/risk-dashboard\.js/);
+  });
 });

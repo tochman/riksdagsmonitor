@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risikowerte werden anhand von 45 Transparenzregeln in 4 Domänen berechnet (Politiker, Partei, Ausschuss, Ministerium). Die Anomalieerkennung verwendet statistische Schwellen P90 (Warnung) und P99 (kritisch).</em>",
       "more_dashboards": "⚠️ Weitere Dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Wahlzyklus-Intelligence (1994-2034)</span></a> <a href=\"parties_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Parteileistung &amp; Wirksamkeit</span></a> <a href=\"committees_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Ausschussleistung &amp; Netzwerkanalyse</span></a> <a href=\"coalitions_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- &amp; Abstimmungsmusteranalyse</span></a> <a href=\"seasonal-patterns_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Saisonale Aktivitätsmuster (2002-2025)</span></a> <a href=\"pre-election_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Monitoring-Dashboard vor der Wahl (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalieerkennung &amp; Frühwarnsystem</span></a> <a href=\"ministers_de.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko &amp; Einfluss von Regierungsministern</span></a>",
-      "page_title": "⚠️ Risikobewertung & Anomalieerkennung | Riksdagsmonitor"
+      "page_title": "Risiko: Warnzeichen in den Akten der Abgeordneten, pro Partei | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risiko",
+      "lede": "Warnzeichen in den Akten der Abgeordneten, etwa Abwesenheit, pro Partei zusammengezählt.",
       "title": "Durchschnittlicher Risikowert pro Partei",
-      "finding": "Abgeordnete von {{party}} haben den höchsten durchschnittlichen Risikowert: {{score}}",
-      "explainer": "Der durchschnittliche Risikowert der Abgeordneten jeder Partei, gewichtet nach der Zahl der Abgeordneten. Abgeordnete ohne Partei zählen nicht. Gezählte Abgeordnete: {{members}}."
+      "summary": {
+        "prompt": "Ein Risikowert ist ein Anlass, genauer hinzusehen, kein Urteil.",
+        "signs": "Er zählt Warnzeichen in der Akte eines Abgeordneten zusammen, vor allem {{kind}}.",
+        "parties": "Unter den Parteien haben die Abgeordneten von {{highest}} im Schnitt den höchsten Wert, {{high}}; die von {{lowest}} den niedrigsten, {{low}}.",
+        "high": "{{high}} von {{members}} Abgeordneten haben ein hohes Risiko.",
+        "highOne": "1 von {{members}} Abgeordneten hat ein hohes Risiko.",
+        "highNone": "Keiner der {{members}} Abgeordneten hat ein hohes Risiko."
+      },
+      "finding": "Die Abgeordneten von {{party}} haben die höchsten Werte, vor allem wegen {{kind}}",
+      "kinds": {
+        "absence": "Abwesenheit",
+        "effectiveness": "Wirksamkeit",
+        "discipline": "Disziplin",
+        "productivity": "Produktivität",
+        "collaboration": "Zusammenarbeit"
+      },
+      "kindsInText": {
+        "absence": "Abwesenheit",
+        "effectiveness": "Wirksamkeit",
+        "discipline": "Parteidisziplin",
+        "productivity": "Produktivität",
+        "collaboration": "Zusammenarbeit"
+      },
+      "levels": {
+        "LOW": "Niedrig",
+        "MEDIUM": "Mittel",
+        "HIGH": "Hoch"
+      },
+      "members": "Abgeordnete",
+      "noParty": "Ohne Partei ({{count}} Abgeordnete)",
+      "noPartyOne": "Ohne Partei (1 Abgeordneter)",
+      "figure": {
+        "high": "Abgeordnete mit hohem Risiko, von {{members}} (amtierende und Stellvertreter)",
+        "medium": "Abgeordnete mit mittlerem Risiko",
+        "commonKind": "Warnungen wegen {{kindInText}} bei amtierenden Abgeordneten (eine Person kann mehrere haben), das häufigste Zeichen",
+        "highestParty": "Durchschnittlicher Wert bei {{party}}, der höchste der Parteien"
+      },
+      "note": "Durchschnittlicher Risikowert pro Partei, 0–100, über amtierende Abgeordnete und Stellvertreter. Es gibt keine Werte aus der letzten Wahlperiode zum Vergleich.",
+      "ranges": "Die Stufen stammen aus dem Export selbst; in diesen Daten reicht {{ranges}}.",
+      "range": {
+        "LOW": "niedrig von {{from}} bis {{to}}",
+        "MEDIUM": "mittel von {{from}} bis {{to}}",
+        "HIGH": "hoch von {{from}} bis {{to}}"
+      },
+      "source": "Quelle: der Risikoexport der Abgeordneten (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Durchschnittlicher Risikowert und Abgeordnete je Stufe, pro Partei"
+      },
+      "drill": {
+        "title": "Abgeordnete mit den höchsten Werten",
+        "what": "die Abgeordneten",
+        "more": "{{members}} Abgeordnete: {{low}} niedrig, {{medium}} mittel, {{high}} hoch. Höchste Werte zuerst; was jeden Wert erhöht hat:",
+        "member": "{{name}} ({{party}})",
+        "independent": "parteilos",
+        "detail": "Wert {{score}} · {{raised}}",
+        "link": "Wie die Werte entstehen, nach Art des Warnzeichens"
+      },
+      "raised": {
+        "absenceAndDiscipline": "Abwesenheit und Parteidisziplin",
+        "mostlyAbsence": "vor allem Abwesenheit",
+        "absence": "Abwesenheit",
+        "discipline": "Parteidisziplin",
+        "other": "andere Warnungen",
+        "none": "keine Warnungen"
+      },
+      "method": {
+        "title": "Wie die Werte entstehen",
+        "prompt": "Ein Risikowert ist ein Anlass, genauer hinzusehen, kein Urteil. Die Werte stammen aus dem Risikoexport der Citizen Intelligence Agency, der jedem Mitglied des Riksdag und jedem Stellvertreter einen Wert von 0 bis 100 gibt.",
+        "build": "Ein Wert zählt die Warnungen in der Akte eines Abgeordneten nach Art zusammen, zusammen mit Abwesenheit und Abstimmungsverhalten im letzten Jahr.",
+        "levels": "Die Stufe jedes Abgeordneten, niedrig, mittel oder hoch, stammt aus dem Export und wird unverändert gezeigt. Welche Werte jede Stufe in den aktuellen Daten umfasst, steht unter dem Diagramm.",
+        "kindsLead": "Der Export nennt fünf Arten von Warnzeichen:",
+        "kinds": {
+          "absence": "Abwesenheit: verpasste Abstimmungen im Plenum.",
+          "discipline": "Disziplin: Stimmen gegen die eigene Partei.",
+          "others": "Wirksamkeit, Produktivität und Zusammenarbeit: Der Export nennt diese Arten, beschreibt sie aber nicht. Manche Warnungen gehören zu keiner Art, die der Export nennt."
+        }
+      },
+      "youGet": {
+        "summary": "Welche Parteien im Schnitt die höchsten Werte haben, wie viele Abgeordnete ein hohes Risiko haben und welche Warnzeichen am häufigsten sind.",
+        "figures": "Abgeordnete mit hohem und mittlerem Risiko, das häufigste Warnzeichen und der höchste Parteidurchschnitt, mit Datum und Quelle.",
+        "comparison": "Der durchschnittliche Risikowert jeder Partei, mit ihren Abgeordneten je Stufe.",
+        "drill": "Die Abgeordneten jeder Partei mit den höchsten Werten und was diese erhöht hat, mit Link zu ihren Profilen."
+      }
+    },
+    "riskKinds": {
+      "title": "Welche Warnzeichen sind am häufigsten?",
+      "lead": "Warnungen nach Art: Abwesenheit, Wirksamkeit, Disziplin, Produktivität, Zusammenarbeit.",
+      "kind": "Art des Warnzeichens",
+      "warnings": "Warnungen",
+      "explainer": "Warnungen für amtierende Abgeordnete, nach Art; eine Person kann mehrere haben.",
+      "unnamed": "Weitere {{count}} Warnungen gehören zu einer Art, die der Export nicht nennt.",
+      "unnamedOne": "1 weitere Warnung gehört zu einer Art, die der Export nicht nennt.",
+      "source": "Quelle: der Risikoexport der Abgeordneten (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Warnungen für amtierende Abgeordnete, nach Art"
+      }
+    },
+    "riskLevels": {
+      "title": "Wie verteilen sich die Abgeordneten auf die Risikostufen?",
+      "lead": "Niedrig, mittel und hoch, pro Partei.",
+      "explainer": "Abgeordnete, amtierende und Stellvertreter, auf jeder Risikostufe des Exports, pro Partei: {{count}} Abgeordnete.",
+      "source": "Quelle: der Risikoexport der Abgeordneten (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Abgeordnete je Risikostufe, pro Partei"
+      }
     },
     "politician": {
       "name": "Abgeordnete",

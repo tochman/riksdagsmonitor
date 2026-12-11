@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>تُحسب درجات المخاطر باستخدام 45 قاعدة شفافية عبر 4 مجالات (السياسي، الحزب، اللجنة، الوزارة). يستخدم كشف الشذوذ عتبات إحصائية عند P90 (تحذير) وP99 (حرج).</em>",
       "more_dashboards": "⚠️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a>",
-      "page_title": "⚠️ تقييم المخاطر وكشف الشذوذ | Riksdagsmonitor"
+      "page_title": "المخاطر: علامات التحذير في سجلات الأعضاء، لكل حزب | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "المخاطر",
+      "lede": "علامات التحذير في سجلات الأعضاء، مثل الغياب، مجموعةً لكل حزب.",
       "title": "متوسط درجة المخاطر لكل حزب",
-      "finding": "لدى أعضاء {{party}} أعلى متوسط لدرجة المخاطر: {{score}}",
-      "explainer": "متوسط درجة المخاطر لأعضاء كل حزب، مرجّحًا بعدد الأعضاء. لا يُحسب الأعضاء بلا حزب. الأعضاء المحسوبون: {{members}}."
+      "summary": {
+        "prompt": "درجة المخاطر دعوة إلى النظر عن كثب، وليست حكمًا.",
+        "signs": "تجمع علامات التحذير في سجل العضو، وأغلبها {{kind}}.",
+        "parties": "بين الأحزاب، أعلى متوسط لأعضاء {{highest}}، {{high}}؛ وأدناه لأعضاء {{lowest}}، {{low}}.",
+        "high": "{{high}} من أصل {{members}} عضوًا في مستوى مخاطر مرتفع.",
+        "highOne": "عضو واحد من أصل {{members}} في مستوى مخاطر مرتفع.",
+        "highNone": "لا أحد من الأعضاء الـ{{members}} في مستوى مخاطر مرتفع."
+      },
+      "finding": "أعضاء {{party}} لديهم أعلى الدرجات، وأغلب السبب {{kind}}",
+      "kinds": {
+        "absence": "الغياب",
+        "effectiveness": "الفعالية",
+        "discipline": "الانضباط",
+        "productivity": "الإنتاجية",
+        "collaboration": "التعاون"
+      },
+      "kindsInText": {
+        "absence": "الغياب",
+        "effectiveness": "الفعالية",
+        "discipline": "الانضباط الحزبي",
+        "productivity": "الإنتاجية",
+        "collaboration": "التعاون"
+      },
+      "levels": {
+        "LOW": "منخفض",
+        "MEDIUM": "متوسط",
+        "HIGH": "مرتفع"
+      },
+      "members": "الأعضاء",
+      "noParty": "بلا حزب ({{count}} أعضاء)",
+      "noPartyOne": "بلا حزب (عضو واحد)",
+      "figure": {
+        "high": "أعضاء في مستوى مخاطر مرتفع، من أصل {{members}} (عاملون وبدلاء)",
+        "medium": "أعضاء في مستوى مخاطر متوسط",
+        "commonKind": "تحذيرات {{kindInText}} المسجلة للأعضاء العاملين (قد يكون للعضو أكثر من تحذير)، وهي العلامة الأكثر شيوعًا",
+        "highestParty": "متوسط الدرجة في {{party}}، الأعلى بين الأحزاب"
+      },
+      "note": "متوسط درجة المخاطر لكل حزب، من 0 إلى 100، للأعضاء العاملين والبدلاء. لا يوجد سجل للدرجات للمقارنة بالدورة البرلمانية السابقة.",
+      "ranges": "المستويات من التصدير نفسه؛ في هذه البيانات {{ranges}}.",
+      "range": {
+        "LOW": "المنخفض من {{from}} إلى {{to}}",
+        "MEDIUM": "المتوسط من {{from}} إلى {{to}}",
+        "HIGH": "المرتفع من {{from}} إلى {{to}}"
+      },
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "متوسط درجة المخاطر والأعضاء في كل مستوى، لكل حزب"
+      },
+      "drill": {
+        "title": "الأعضاء أصحاب أعلى الدرجات",
+        "what": "الأعضاء",
+        "more": "{{members}} عضوًا: {{low}} منخفض، {{medium}} متوسط، {{high}} مرتفع. أعلى الدرجات أولًا؛ وما رفع كل درجة:",
+        "member": "{{name}} ({{party}})",
+        "independent": "مستقل",
+        "detail": "الدرجة {{score}} · {{raised}}",
+        "link": "كيف تُبنى الدرجات، حسب نوع علامة التحذير"
+      },
+      "raised": {
+        "absenceAndDiscipline": "الغياب والانضباط الحزبي",
+        "mostlyAbsence": "الغياب في الغالب",
+        "absence": "الغياب",
+        "discipline": "الانضباط الحزبي",
+        "other": "تحذيرات أخرى",
+        "none": "لا تحذيرات"
+      },
+      "method": {
+        "title": "كيف تُبنى الدرجات",
+        "prompt": "درجة المخاطر دعوة إلى النظر عن كثب، وليست حكمًا. تأتي الدرجات من تصدير مخاطر الأعضاء الصادر عن Citizen Intelligence Agency، الذي يمنح كل عضو في Riksdag وكل بديل درجة من 0 إلى 100.",
+        "build": "تجمع الدرجة تحذيرات سجل العضو حسب النوع، مع غياب العضو وتصويته خلال العام الماضي.",
+        "levels": "مستوى كل عضو، منخفض أو متوسط أو مرتفع، مأخوذ من التصدير ويُعرض كما هو. الدرجات التي يشملها كل مستوى في البيانات الحالية مذكورة تحت الرسم البياني.",
+        "kindsLead": "يذكر التصدير خمسة أنواع من علامات التحذير:",
+        "kinds": {
+          "absence": "الغياب: تفويت التصويت في القاعة.",
+          "discipline": "الانضباط: التصويت ضد حزب العضو نفسه.",
+          "others": "الفعالية والإنتاجية والتعاون: يذكر التصدير هذه الأنواع ولا يصفها. بعض التحذيرات من نوع لا يذكره التصدير."
+        }
+      },
+      "youGet": {
+        "summary": "أي الأحزاب لأعضائها أعلى متوسط درجات، وكم عضوًا في مستوى مخاطر مرتفع، وأي علامات التحذير أكثر شيوعًا.",
+        "figures": "الأعضاء في مستوى المخاطر المرتفع والمتوسط، وأكثر علامات التحذير شيوعًا، وأعلى متوسط حزبي، مع التاريخ والمصدر.",
+        "comparison": "متوسط درجة المخاطر لكل حزب، مع أعضائه في كل مستوى.",
+        "drill": "أعضاء كل حزب أصحاب أعلى الدرجات وما رفعها، مع روابط إلى ملفاتهم."
+      }
+    },
+    "riskKinds": {
+      "title": "ما علامات التحذير الأكثر شيوعًا؟",
+      "lead": "التحذيرات حسب النوع: الغياب، الفعالية، الانضباط، الإنتاجية، التعاون.",
+      "kind": "نوع علامة التحذير",
+      "warnings": "التحذيرات",
+      "explainer": "التحذيرات المسجلة للأعضاء العاملين حسب النوع؛ قد يكون للعضو أكثر من تحذير.",
+      "unnamed": "{{count}} تحذيرات أخرى من نوع لا يذكره التصدير.",
+      "unnamedOne": "تحذير واحد آخر من نوع لا يذكره التصدير.",
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "التحذيرات المسجلة للأعضاء العاملين حسب النوع"
+      }
+    },
+    "riskLevels": {
+      "title": "كيف يتوزع الأعضاء على مستويات المخاطر؟",
+      "lead": "منخفض ومتوسط ومرتفع، لكل حزب.",
+      "explainer": "الأعضاء، العاملون والبدلاء، في كل مستوى مخاطر يحدده التصدير، لكل حزب: {{count}} عضوًا.",
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "الأعضاء في كل مستوى مخاطر، لكل حزب"
+      }
     },
     "politician": {
       "name": "السياسي",

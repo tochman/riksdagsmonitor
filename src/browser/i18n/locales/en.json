@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risk scores calculated using 45 transparency rules across 4 domains (politician, party, committee, ministry). Anomaly detection uses P90 (warning) and P99 (critical) statistical thresholds.</em>",
       "more_dashboards": "⚠️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a>",
-      "page_title": "⚠️ Risk Assessment & Anomaly Detection | Riksdagsmonitor"
+      "page_title": "Risk: warning signs in members’ records, per party | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Skip to main content",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risk",
+      "lede": "Warning signs in members’ records, such as absence, added up per party.",
       "title": "Average risk score per party",
-      "finding": "{{party}} members have the highest average risk score: {{score}}",
-      "explainer": "The average risk score of each party's members, weighted by the number of members. Members outside a party are left out. Members counted: {{members}}."
+      "summary": {
+        "prompt": "A risk score is a prompt to look closer, not a judgement.",
+        "signs": "It adds up warning signs in a member’s record, mostly {{kind}}.",
+        "parties": "Of the parties, {{highest}} members score highest on average, {{high}}; {{lowest}} lowest, {{low}}.",
+        "high": "{{high}} of {{members}} members are at high risk.",
+        "highOne": "1 of {{members}} members is at high risk.",
+        "highNone": "None of the {{members}} members is at high risk."
+      },
+      "finding": "{{party}} members carry the highest scores, mostly from {{kind}}",
+      "kinds": {
+        "absence": "Absence",
+        "effectiveness": "Effectiveness",
+        "discipline": "Discipline",
+        "productivity": "Productivity",
+        "collaboration": "Collaboration"
+      },
+      "kindsInText": {
+        "absence": "absence",
+        "effectiveness": "effectiveness",
+        "discipline": "party discipline",
+        "productivity": "productivity",
+        "collaboration": "collaboration"
+      },
+      "levels": {
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High"
+      },
+      "members": "Members",
+      "noParty": "No party ({{count}} members)",
+      "noPartyOne": "No party (1 member)",
+      "figure": {
+        "high": "Members at high risk, of {{members}} (serving and substitutes)",
+        "medium": "Members at medium risk",
+        "commonKind": "{{kind}} warnings recorded for serving members (one member can have several), the most common sign",
+        "highestParty": "Average score in the {{party}}, the highest of the parties"
+      },
+      "note": "Average risk score per party, 0–100, over serving members and substitutes. There is no score history to compare with last term.",
+      "ranges": "The levels are the export’s own; in this data, {{ranges}}.",
+      "range": {
+        "LOW": "low runs from {{from}} to {{to}}",
+        "MEDIUM": "medium from {{from}} to {{to}}",
+        "HIGH": "high from {{from}} to {{to}}"
+      },
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Average risk score and members at each level, per party"
+      },
+      "drill": {
+        "title": "members with the highest scores",
+        "what": "the members",
+        "more": "{{members}} members: {{low}} low, {{medium}} medium, {{high}} high. Highest scores first; what raised each score:",
+        "member": "{{name}} ({{party}})",
+        "independent": "independent",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "How the scores are built, by kind of warning sign"
+      },
+      "raised": {
+        "absenceAndDiscipline": "absence and party discipline",
+        "mostlyAbsence": "mostly absence",
+        "absence": "absence",
+        "discipline": "party discipline",
+        "other": "other warnings",
+        "none": "no warnings"
+      },
+      "method": {
+        "title": "How the scores are built",
+        "prompt": "A risk score is a prompt to look closer, not a judgement. The scores come from the member risk export of the Citizen Intelligence Agency, which scores every member of the Riksdag and every substitute from 0 to 100.",
+        "build": "A score adds up the warnings in a member’s record, by kind, together with the member’s absence and voting record over the last year.",
+        "levels": "Each member’s level, low, medium or high, is the export’s own and is shown as it is. The scores each level covers in the current data are given under the chart.",
+        "kindsLead": "The export names five kinds of warning sign:",
+        "kinds": {
+          "absence": "Absence: missing votes in the chamber.",
+          "discipline": "Discipline: voting against the member’s own party.",
+          "others": "Effectiveness, productivity and collaboration: the export names these kinds but does not describe them. Some warnings are of a kind it does not name."
+        }
+      },
+      "youGet": {
+        "summary": "Which parties’ members score highest on average, how many members are at high risk, and which warning signs are most common.",
+        "figures": "Members at high and medium risk, the most common warning sign and the highest party average, with date and source.",
+        "comparison": "The average risk score of every party, with its members at each level.",
+        "drill": "Each party’s highest-scoring members and what raised their scores, linked to their profiles."
+      }
+    },
+    "riskKinds": {
+      "title": "Which warning signs are most common?",
+      "lead": "Warnings by kind: absence, effectiveness, discipline, productivity, collaboration.",
+      "kind": "Kind of warning sign",
+      "warnings": "Warnings",
+      "explainer": "Warnings recorded for serving members, by kind; one member can have several.",
+      "unnamed": "{{count}} more warnings are of a kind the export does not name.",
+      "unnamedOne": "1 more warning is of a kind the export does not name.",
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Warnings recorded for serving members, by kind"
+      }
+    },
+    "riskLevels": {
+      "title": "How are members spread across risk levels?",
+      "lead": "Low, medium and high, per party.",
+      "explainer": "Members, serving and substitutes, at each risk level the export gives, per party: {{count}} members.",
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Members at each risk level, per party"
+      }
     },
     "politician": {
       "name": "Politician",

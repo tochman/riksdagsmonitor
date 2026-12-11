@@ -678,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risikoscore beregnes med 45 åpenhetsregler i 4 domener (politiker, parti, utvalg, departement). Anomalideteksjon bruker P90 (varsel) og P99 (kritisk) statistiske terskler.</em>",
       "more_dashboards": "⚠️ Flere dashbord",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgsyklus-etterretning (1994-2034)</span></a> <a href=\"parties_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiytelse og effektivitet</span></a> <a href=\"committees_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Utvalgsytelse og nettverksanalyse</span></a> <a href=\"coalitions_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalisjons- og stemmemønsteranalyse</span></a> <a href=\"seasonal-patterns_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sesongmønstre i aktivitet (2002-2025)</span></a> <a href=\"pre-election_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Overvåkingsdashboard før valget (K4 2023-2025)</span></a> <a href=\"anomaly-detection_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalideteksjon og tidlig varslingssystem</span></a> <a href=\"ministers_no.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risiko og innflytelse for regjeringsministre</span></a>",
-      "page_title": "⚠️ Risikovurdering og anomalideteksjon | Riksdagsmonitor"
+      "page_title": "Risiko: varselsignaler i medlemmenes registre, per parti | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Hopp til hovedinnhold",
@@ -1680,9 +1680,114 @@
       }
     },
     "risk": {
+      "name": "Risiko",
+      "lede": "Varselsignaler i medlemmenes registre, som fravær, lagt sammen per parti.",
       "title": "Gjennomsnittlig risikopoeng per parti",
-      "finding": "Medlemmer fra {{party}} har høyest gjennomsnittlig risikopoeng: {{score}}",
-      "explainer": "Gjennomsnittlig risikopoeng for hvert partis medlemmer, vektet etter antall medlemmer. Medlemmer uten parti telles ikke. Telte medlemmer: {{members}}."
+      "summary": {
+        "prompt": "En risikopoengsum er en oppfordring til å se nærmere etter, ikke en dom.",
+        "signs": "Den legger sammen varselsignaler i et medlems register, mest {{kind}}.",
+        "parties": "Blant partiene har medlemmene i {{highest}} høyest gjennomsnitt, {{high}}; i {{lowest}} lavest, {{low}}.",
+        "high": "{{high}} av {{members}} medlemmer har høy risiko.",
+        "highOne": "1 av {{members}} medlemmer har høy risiko.",
+        "highNone": "Ingen av de {{members}} medlemmene har høy risiko."
+      },
+      "finding": "Medlemmene i {{party}} har høyest poeng, mest på grunn av {{kind}}",
+      "kinds": {
+        "absence": "Fravær",
+        "effectiveness": "Effektivitet",
+        "discipline": "Disiplin",
+        "productivity": "Produktivitet",
+        "collaboration": "Samarbeid"
+      },
+      "kindsInText": {
+        "absence": "fravær",
+        "effectiveness": "effektivitet",
+        "discipline": "partidisiplin",
+        "productivity": "produktivitet",
+        "collaboration": "samarbeid"
+      },
+      "levels": {
+        "LOW": "Lav",
+        "MEDIUM": "Middels",
+        "HIGH": "Høy"
+      },
+      "members": "Medlemmer",
+      "noParty": "Uten parti ({{count}} medlemmer)",
+      "noPartyOne": "Uten parti (1 medlem)",
+      "figure": {
+        "high": "Medlemmer med høy risiko, av {{members}} (tjenestegjørende og vararepresentanter)",
+        "medium": "Medlemmer med middels risiko",
+        "commonKind": "Varsler om {{kindInText}} for tjenestegjørende medlemmer (et medlem kan ha flere), det vanligste signalet",
+        "highestParty": "Gjennomsnittlig poengsum i {{party}}, høyest blant partiene"
+      },
+      "note": "Gjennomsnittlig risikopoeng per parti, 0–100, for tjenestegjørende medlemmer og vararepresentanter. Det finnes ingen poenghistorikk å sammenligne med forrige valgperiode.",
+      "ranges": "Nivåene er eksportens egne; i disse dataene går {{ranges}}.",
+      "range": {
+        "LOW": "lav fra {{from}} til {{to}}",
+        "MEDIUM": "middels fra {{from}} til {{to}}",
+        "HIGH": "høy fra {{from}} til {{to}}"
+      },
+      "source": "Kilde: medlemmenes risikoeksport (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Gjennomsnittlig risikopoeng og medlemmer på hvert nivå, per parti"
+      },
+      "drill": {
+        "title": "medlemmene med høyest poeng",
+        "what": "medlemmene",
+        "more": "{{members}} medlemmer: {{low}} lav, {{medium}} middels, {{high}} høy. Høyest poeng først; hva som økte hver poengsum:",
+        "member": "{{name}} ({{party}})",
+        "independent": "uten parti",
+        "detail": "poeng {{score}} · {{raised}}",
+        "link": "Slik beregnes poengene, etter slag varselsignal"
+      },
+      "raised": {
+        "absenceAndDiscipline": "fravær og partidisiplin",
+        "mostlyAbsence": "mest fravær",
+        "absence": "fravær",
+        "discipline": "partidisiplin",
+        "other": "andre varsler",
+        "none": "ingen varsler"
+      },
+      "method": {
+        "title": "Slik beregnes poengene",
+        "prompt": "En risikopoengsum er en oppfordring til å se nærmere etter, ikke en dom. Poengene kommer fra medlemmenes risikoeksport fra Citizen Intelligence Agency, som gir hvert medlem av Riksdagen og hver vararepresentant en poengsum fra 0 til 100.",
+        "build": "En poengsum legger sammen varslene i et medlems register etter slag, sammen med medlemmets fravær og stemmegivning det siste året.",
+        "levels": "Hvert medlems nivå, lav, middels eller høy, er eksportens eget og vises som det er. Hvilke poeng hvert nivå dekker i dagens data, står under diagrammet.",
+        "kindsLead": "Eksporten nevner fem slag varselsignaler:",
+        "kinds": {
+          "absence": "Fravær: manglende stemmer i salen.",
+          "discipline": "Disiplin: stemmer mot medlemmets eget parti.",
+          "others": "Effektivitet, produktivitet og samarbeid: eksporten nevner disse slagene, men beskriver dem ikke. Noen varsler er av et slag eksporten ikke nevner."
+        }
+      },
+      "youGet": {
+        "summary": "Hvilke partiers medlemmer som i gjennomsnitt har høyest poeng, hvor mange medlemmer som har høy risiko, og hvilke varselsignaler som er vanligst.",
+        "figures": "Medlemmer med høy og middels risiko, det vanligste varselsignalet og det høyeste partigjennomsnittet, med dato og kilde.",
+        "comparison": "Hvert partis gjennomsnittlige risikopoeng, med medlemmene på hvert nivå.",
+        "drill": "Hvert partis medlemmer med høyest poeng og hva som økte poengene, med lenke til profilene deres."
+      }
+    },
+    "riskKinds": {
+      "title": "Hvilke varselsignaler er vanligst?",
+      "lead": "Varsler etter slag: fravær, effektivitet, disiplin, produktivitet, samarbeid.",
+      "kind": "Slag varselsignal",
+      "warnings": "Varsler",
+      "explainer": "Varsler for tjenestegjørende medlemmer, etter slag; et medlem kan ha flere.",
+      "unnamed": "{{count}} varsler til er av et slag eksporten ikke nevner.",
+      "unnamedOne": "1 varsel til er av et slag eksporten ikke nevner.",
+      "source": "Kilde: medlemmenes risikoeksport (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Varsler for tjenestegjørende medlemmer, etter slag"
+      }
+    },
+    "riskLevels": {
+      "title": "Hvordan fordeler medlemmene seg på risikonivåer?",
+      "lead": "Lav, middels og høy, per parti.",
+      "explainer": "Medlemmer, tjenestegjørende og vararepresentanter, på hvert risikonivå eksporten oppgir, per parti: {{count}} medlemmer.",
+      "source": "Kilde: medlemmenes risikoeksport (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Medlemmer på hvert risikonivå, per parti"
+      }
     },
     "politician": {
       "name": "Politiker",
