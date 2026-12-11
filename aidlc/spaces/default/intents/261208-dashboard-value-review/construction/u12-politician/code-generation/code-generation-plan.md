@@ -173,11 +173,11 @@ The plan follows the contract's TDD order for the layers that apply. There is no
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts tests/profiles/profile-view.test.ts` plus the existing Attendance lookup and Parties view tests, and record the baseline. Stories: US11.1, US11.2.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts tests/profiles/profile-view.test.ts` plus the existing Attendance lookup and Parties view tests, and record the baseline. Stories: US11.1, US11.2.
 
 ### Data access: the politician builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/politician-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/politician-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its one file.
   - `politician-members.csv` holds serving members only (`active_parliament = t`), with documents from the politician export and votes, absence and rebel rate from the risk summary.
   - A serving member missing from the risk summary has empty vote fields and `in_risk_summary = no`; the risk summary's own `documents_last_year` is not read.
@@ -189,8 +189,8 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - `data-dates.json` gets the file's date (the risk summary's newest record).
 
   Update `tests/dashboard-summaries/data-builder.test.ts` and `build-script.test.ts` (one more prepared file). Stories: US11.1 (AC11.1.1, AC11.1.2), US11.2 (AC11.2.2, AC11.2.6).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/politician.ts` with its sources in `src/browser/dashboard-views/summaries/politician.ts`. Stories: US11.1, US11.2.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare with the board and the research figures:
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/politician.ts` with its sources in `src/browser/dashboard-views/summaries/politician.ts`. Stories: US11.1, US11.2.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare with the board and the research figures:
   - the ten bars for each measure, and the four key figures (22, 68, 10, 349);
   - the drill-down for the first member (205, 1,881, 3.6 %, 971);
   - the two band charts (experience 119, 109, 71, 25, 25);
@@ -200,7 +200,7 @@ The plan follows the contract's TDD order for the layers that apply. There is no
 
 ### Business logic: the views and the profile figures
 
-- [ ] **Step 5: Red.** Move the Politician cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/politician.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Move the Politician cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/politician.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The measure switch offers Documents, Votes cast and Absence, Documents first, and no comparison bar.
   - The bars: the ten highest on the measure, most first, ties in name order, "(independent)" for no party.
   - The summary sentences, the finding and the four key figures are built from the numbers (median, half of all documents, 100 or more, serving members).
@@ -211,14 +211,14 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - A failed load gives the failed state, never invented values; empty data gives the empty result.
 
   Stories: US11.1 (AC11.1.1–AC11.1.3).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/politician-more-charts.test.ts` (9 tests, 3 per view) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/politician-more-charts.test.ts` (9 tests, 3 per view) and record the failing output:
   - Documents bands: members counted in each band, bands in order, and its table.
   - Lookup: suggestions from the members' names; a match shows party and documents and links to the profile; no match says so.
   - Experience bands: members counted by years in the Riksdag, and its table.
   - Each has the board's title and line, and empty data gives the empty result.
 
   Story: US11.1 (AC11.1.5).
-- [ ] **Step 7: Red.** Extend the profile-view tests (7 tests) for member profiles, and record the failing output. The tests check:
+- [x] **Step 7: Red.** Extend the profile-view tests (7 tests) for member profiles, and record the failing output. The tests check:
   - The summary, the four key figures and the attendance bars (member, party 2025, chamber 2025) are built from the member's row and `attendance.csv`, through locale keys.
   - The rebel figure is a rate in the last year (open point 5).
   - A member not in the risk summary shows "n/a" with its reason.
@@ -228,19 +228,19 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - Minister profiles are unchanged.
 
   Story: US11.2 (AC11.2.2, AC11.2.3).
-- [ ] **Step 8: Red.** Extend the Attendance lookup and Parties view tests (4 tests) and record the failing output: a member with a profile is a link to it; a former member without one stays plain text (AC11.2.5). Story: US11.2 (AC11.2.5).
-- [ ] **Step 9: Green.**
+- [x] **Step 8: Red.** Extend the Attendance lookup and Parties view tests (4 tests) and record the failing output: a member with a profile is a link to it; a former member without one stays plain text (AC11.2.5). Story: US11.2 (AC11.2.5).
+- [x] **Step 9: Green.**
   - Rewrite `src/browser/dashboard-views/existing/politician.ts`, and add the three "More charts" views beside it.
   - Add `src/browser/profiles/member-figures.ts` and change `src/browser/profiles/profile-view.ts` for member profiles.
   - Add the links in `attendance-member.ts` and `existing/parties.ts`.
   - Add every new text key (description, summary, figures, finding, notes per measure, drill-down, the three charts, `youGet.*`, and the member profile summary, figures and bars) in all 14 locale files. Remove the keys only the old module and the risk-level view used, and the demo-banner key. Update `i18n/text-rules.json`.
 
   Stories: US11.1, US11.2.
-- [ ] **Step 10: Refactor.** Remove duplication with the tests green (the member and minister figure builders share their formatting helpers). ESLint and `tsc` must be clean. Stories: US11.1, US11.2.
+- [x] **Step 10: Refactor.** Remove duplication with the tests green (the member and minister figure builders share their formatting helpers). ESLint and `tsc` must be clean. Stories: US11.1, US11.2.
 
 ### Frontend behaviour: the page and the profile
 
-- [ ] **Step 11: Red.** Write `tests/public-pages/politician-page.test.ts` (7 tests) and `tests/dashboard-views/politician-page-entry.test.ts` (3 tests). Update the Politician cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-framework/chart-globals.test.ts`, `tests/dashboards/no-invented-values.test.ts` and the member profile's locked-list check. Record the failing output. The page tests check:
+- [x] **Step 11: Red.** Write `tests/public-pages/politician-page.test.ts` (7 tests) and `tests/dashboard-views/politician-page-entry.test.ts` (3 tests). Update the Politician cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-cia-data-absolute-paths.test.ts`, `tests/dashboard-framework/chart-globals.test.ts`, `tests/dashboards/no-invented-values.test.ts` and the member profile's locked-list check. Record the failing output. The page tests check:
   - The page has the board's name and description inside the gate.
   - It has the framework section and 3 "More charts" sections with question titles, inside the gate's area.
   - The "Work In Progress - Demo Data" banner is gone (AC11.1.5).
@@ -250,7 +250,7 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - None of the old charts' elements remain.
 
   The page entry test checks that it mounts the main view and the three section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Stories: US11.1 (AC11.1.1, AC11.1.4, AC11.1.5), US11.2 (AC11.2.2).
-- [ ] **Step 12: Red.** Rewrite the Politician Cypress spec in `cypress/e2e/dashboards-per-chart/` for the new page, as `ministers.cy.js` was. Update the Politician entries in `_helpers.js` and `all-dashboards.cy.js`. Extend `cypress/e2e/profiles.cy.js` with a member profile check: a subscriber sees the four figures and the attendance bars, and a free visitor the free figure only. Add a check that a Parties drill-down member links to a profile page that exists. The tests check:
+- [x] **Step 12: Red.** Rewrite the Politician Cypress spec in `cypress/e2e/dashboards-per-chart/` for the new page, as `ministers.cy.js` was. Update the Politician entries in `_helpers.js` and `all-dashboards.cy.js`. Extend `cypress/e2e/profiles.cy.js` with a member profile check: a subscriber sees the four figures and the attendance bars, and a free visitor the free figure only. Add a check that a Parties drill-down member links to a profile page that exists. The tests check:
   - A free visitor sees the locked view only.
   - A subscriber sees the summary, the four figures, the ten bars and the measure switch; picking Absence changes the bars.
   - Opening a bar shows the member's figures and a profile link to a page that exists.
@@ -258,20 +258,20 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 13 against the existing build. Stories: US11.1, US11.2.
-- [ ] **Step 13: Green.**
+- [x] **Step 13: Green.**
   - Update `politician-dashboard.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the description; remove the demo banner; the framework section and three "More charts" sections inside `#politician-dashboard`; the locked-view list; and the related list.
   - Update the member profile's locked list in `scripts/generate-content-pages/profiles.ts` ("How often they vote against the party line" in place of "Every vote against the party line").
   - Add `src/browser/dashboard-views/pages/politician.ts` and point the Politician page line in `main.ts` at it.
   - Delete `src/browser/dashboards/politician-dashboard.ts`, its tests and fixtures that only it uses, and update the CSV contracts.
 
   Stories: US11.1 (AC11.1.1, AC11.1.5), US11.2.
-- [ ] **Step 14: Refactor.** Run HTMLHint on `politician-dashboard.html` and `npm run check:interface-text`, then tidy. Stories: US11.1, US11.2.
+- [x] **Step 14: Refactor.** Run HTMLHint on `politician-dashboard.html` and `npm run check:interface-text`, then tidy. Stories: US11.1, US11.2.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 15: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Check each acceptance criterion against `inception/user-stories/stories.md`. Stories: US11.1, US11.2.
-- [ ] **Step 16: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes). Check the build reports 349 member profile pages and stays well within the 90-minute CI timeout (AC11.2.1). Then run the Politician spec, `cypress/e2e/dashboard-framework.cy.js`, `cypress/e2e/all-dashboards.cy.js` and `cypress/e2e/profiles.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Stories: US11.1, US11.2.
-- [ ] **Step 17: Maintainer review and story records (FR4.3).**
+- [x] **Step 15: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Check each acceptance criterion against `inception/user-stories/stories.md`. Stories: US11.1, US11.2.
+- [x] **Step 16: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes). Check the build reports 349 member profile pages and stays well within the 90-minute CI timeout (AC11.2.1). Then run the Politician spec, `cypress/e2e/dashboard-framework.cy.js`, `cypress/e2e/all-dashboards.cy.js` and `cypress/e2e/profiles.cy.js` against the preview, and record the green run. The Risk page's known failure (until U17) is noted. Stop the preview when done. Stories: US11.1, US11.2.
+- [x] **Step 17: Maintainer review and story records (FR4.3).**
   - Show the dashboard and one member profile to the maintainer on the local subscriber preview (port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval.
   - Then mark Politician approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. US-0106 stays 🚧 In progress until all 14 dashboards are approved.
   - Add the criteria settled in the review to US11.1 and US11.2 ([Q3]).

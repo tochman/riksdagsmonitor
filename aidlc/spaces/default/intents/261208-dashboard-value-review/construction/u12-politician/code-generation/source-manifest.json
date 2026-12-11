@@ -1,0 +1,229 @@
+{
+  "stage": "code-generation",
+  "unit": "u12-politician",
+  "version": 1,
+  "writes": [
+    {
+      "path": ".github/workflows/release.yml"
+    },
+    {
+      "path": ".github/workflows/test-dashboard.yml"
+    },
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cia-data/summaries/politician-members.csv"
+    },
+    {
+      "path": "cypress/e2e/all-dashboards.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/_helpers.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/parties.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/politician.cy.js"
+    },
+    {
+      "path": "cypress/e2e/politician-dashboard.cy.js"
+    },
+    {
+      "path": "cypress/e2e/profiles.cy.js"
+    },
+    {
+      "path": "cypress/e2e/static-pages-direction-a.cy.js"
+    },
+    {
+      "path": "cypress/fixtures/csv-contracts.json"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "politician-dashboard.html"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/politician.ts"
+    },
+    {
+      "path": "src/browser/cia/csv-contracts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-framework/parts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/attendance-member.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/parties.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/politician-documents.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/politician-experience.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/politician-lookup.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/politician.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/politician.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/politician.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/profiles.ts"
+    },
+    {
+      "path": "src/browser/dashboards/politician-dashboard.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "src/browser/main.ts"
+    },
+    {
+      "path": "src/browser/profiles/member-figures.ts"
+    },
+    {
+      "path": "src/browser/profiles/minister-figures.ts"
+    },
+    {
+      "path": "src/browser/profiles/profile-view.ts"
+    },
+    {
+      "path": "tests/dashboard-cia-data-absolute-paths.test.ts"
+    },
+    {
+      "path": "tests/dashboard-csv-integrity.test.js"
+    },
+    {
+      "path": "tests/dashboard-framework/chart-globals.test.ts"
+    },
+    {
+      "path": "tests/dashboard-framework/contract-parts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-framework/helpers.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/politician-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/attendance-member.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/attendance.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/existing.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/parties.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/politician-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/politician-page-entry.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/politician.test.ts"
+    },
+    {
+      "path": "tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "path": "tests/fixtures/analytics/politician-risk-summary-rebels.csv"
+    },
+    {
+      "path": "tests/fixtures/analytics/politicians-documents.csv"
+    },
+    {
+      "path": "tests/fixtures/dashboard-views/politician-risk.csv"
+    },
+    {
+      "path": "tests/generate-content-pages/profiles.test.ts"
+    },
+    {
+      "path": "tests/profiles/fixtures.ts"
+    },
+    {
+      "path": "tests/profiles/profile-view.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-direction-a.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "tests/public-pages/no-board-pages.test.ts"
+    },
+    {
+      "path": "tests/public-pages/politician-page.test.ts"
+    },
+    {
+      "path": "tests/public-pages/static-pages-hooks.json"
+    }
+  ]
+}

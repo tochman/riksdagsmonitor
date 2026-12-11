@@ -19948,3 +19948,755 @@
 **Options**: ["Approve Plan","Request Changes","I'll edit the files"]
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-10T20:55:36Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-10T20:55:56Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-35bfc812-4369-487d-bf4a-3c9a53bd3a88.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: b502643a39b951d91df21605cf32284d7fc12da0a2dd203a9a9401cb3723cf49
+**Current**: 2b56b6e4d5f9838ade92bc28594e8f73bd9956c99b2f0e5e6aaa071ebb9c04d8
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-35bfc812-4369-487d-bf4a-3c9a53bd3a88.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u12-politician now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-10T20:56:00Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T20:57:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:04:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:05:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:06:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:08:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-10T21:09:05Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:09:36Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T21:09:53Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a651fca97f5ec6b13
+**Message**: <analysis>\nI'm a subagent building U12 Politician by following the approved plan's steps 1 to 16. Steps 1–5 are done and ticked, and I'm partway into Step 6. The additional instruction says to drop fi
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:12:09Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:12:51Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:32:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:33:12Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-10T21:34:51Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T21:35:35Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0d1720b557dd2e4e
+**Message**: <analysis>\nThe session continued U12 Politician from Step 6. Steps 6–10 are now done and ticked. Step 11 Red has started: two new test files are written and three existing tests have been updated. Con
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:35:56Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:46:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:48:02Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:48:14Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:49:46Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T21:50:09Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a838ee5527d2fabed
+**Message**: The build is running in the background. I'm waiting for it to finish before running Cypress.
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T21:50:14Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T21:56:13Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a838ee5527d2fabed
+**Message**: Cypress is running the Politician and profiles specs. I'm waiting for the result.
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T21:57:05Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a838ee5527d2fabed
+**Message**: I'm waiting for these three specs to finish.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-10T21:59:29Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-10T22:00:02Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-10T22:00:02Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: a838ee5527d2fabed
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T07:40:55Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 53d0d246
+**Open Questions**: debee5f4
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-questions.md","entries":{"Plan Approval":"3732114c4561246b"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-11T07:40:56Z
+**Event**: QUESTION_REPLIED
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question**: You've seen the Politician dashboard and the Liljeberg member profile on the preview, free and subscribed. Do you approve them?
+**Reply**: Approve
+**Options**: ["Approve","Request changes"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:41:04Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/user-stories/stories.md
+**Context**: inception > user-stories > stories.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:41:07Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/user-stories/stories.md
+**Context**: inception > user-stories > stories.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:41:24Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Context**: construction > u12-politician > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:42:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+**Context**: construction > u12-politician > code-generation > code-summary.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:42:21Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/traceability.json
+**Context**: construction > u12-politician > code-generation > traceability.json
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T07:42:31Z
+**Event**: SENSOR_FIRED
+**Fire id**: f9f9b45e
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T07:42:31Z
+**Event**: SENSOR_PASSED
+**Fire id**: f9f9b45e
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md
+**Duration ms**: 189
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T07:42:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: d96305a8
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T07:42:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: d96305a8
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/unit-test-instructions.md
+**Duration ms**: 195
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T07:42:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: 1e6ba89a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T07:42:32Z
+**Event**: SENSOR_PASSED
+**Fire id**: 1e6ba89a
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+**Duration ms**: 222
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T07:42:32Z
+**Event**: SENSOR_FIRED
+**Fire id**: 48c8fcb3
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T07:42:33Z
+**Event**: SENSOR_PASSED
+**Fire id**: 48c8fcb3
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/traceability.json
+**Duration ms**: 191
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T07:42:33Z
+**Event**: SENSOR_FIRED
+**Fire id**: fa487ca3
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T07:42:33Z
+**Event**: SENSOR_PASSED
+**Fire id**: fa487ca3
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u12-politician
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/traceability.json
+**Duration ms**: 196
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u11-ministers
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u11-ministers/code-generation/code-summary.md
+**Recorded**: sha256:91b50391028a555b21e6d3836e45230042c033b70dcd68f2132432dd5998a69a
+**Current**: sha256:6fb2970192d49282862140cd77f793fbf9eed05852c0992b31f705f3157d4252
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u11-ministers/code-generation/code-summary.md changed after the ministers Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u11-ministers
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/profiles.cy.js, cypress/fixtures/csv-contracts.json, i18n/text-rules.json, src/browser/cia/csv-contracts.ts, src/browser/dashboard-views/summaries/profiles.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json (and 28 more)
+**Recorded**: sha256:a6579c6bff7d0a4014937f6a510c12757762fd485baecba5482bd026ceaae2f2
+**Current**: sha256:71cdd84453cea2d308f020c209180cd91d4d2235efc7b45b0cf3719c7513dd47
+**Details**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/profiles.cy.js, cypress/fixtures/csv-contracts.json, i18n/text-rules.json, src/browser/cia/csv-contracts.ts, src/browser/dashboard-views/summaries/profiles.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json (and 28 more) changed after the ministers Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u8-parties
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/dashboards-direction-a.cy.js, cypress/e2e/dashboards-per-chart/parties.cy.js, src/browser/dashboard-views/existing/parties.ts, tests/dashboard-views/parties.test.ts
+**Recorded**: sha256:03ad92e05240dad5f2956e23dae481f9d0dec415ac59833d24f55ed84532b70a
+**Current**: sha256:106ca68c5ad91643625460e9e56b25f1a415fc1f7677f67061c69cab6172c7c3
+**Details**: cypress/e2e/dashboards-direction-a.cy.js, cypress/e2e/dashboards-per-chart/parties.cy.js, src/browser/dashboard-views/existing/parties.ts, tests/dashboard-views/parties.test.ts changed after the parties Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u4-attendance
+**Checkpoint**: review-receipt
+**Changed**: src/browser/dashboard-views/attendance-member.ts, tests/dashboard-views/attendance-member.test.ts, tests/dashboard-views/attendance.test.ts
+**Recorded**: sha256:4113cd225d99e5658d2192741b59379a644ecc0e3614a7376f8d5d00177af39d
+**Current**: sha256:8d688b34e56aae972337cfed8c42c88e277e0c1378403b22d5a44b607a90fa29
+**Details**: src/browser/dashboard-views/attendance-member.ts, tests/dashboard-views/attendance-member.test.ts, tests/dashboard-views/attendance.test.ts changed after the attendance Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cia-data/summaries/profile-index.csv, cypress/e2e/profiles.cy.js, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html (and 399 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:b8aabc72d078d98c5daaf03c0261126714ae6fd76a28e0955c8e22072357ae4a
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:4bf15cce55949bed4d2d292aa196991f957269679ea65f6c87db3da235305a8d
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u10-committees
+**Checkpoint**: review-receipt
+**Changed**: tests/public-pages/dashboard-pages-direction-a.test.ts
+**Recorded**: sha256:e7ba230538b632e340b585525f855d2f85044e40a58b0773a9018840002ce4b8
+**Current**: sha256:b98e9b31874ba41ff18df83fb741e739eda009502e99e40c44a445b1bf3b0a75
+**Details**: tests/public-pages/dashboard-pages-direction-a.test.ts changed after the committees Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, src/browser/dashboards/anomaly-detection.ts, src/browser/dashboards/coalition-dashboard.ts, src/browser/dashboards/party-dashboard.ts, tests/anomaly-detection.test.ts, tests/coalition-dashboard.test.js, tests/dashboards/no-invented-values.test.ts, tests/party-dashboard.test.js, tests/public-pages/dashboard-pages-hooks.json
+**Recorded**: sha256:b4bc9eecaf7cbfa88d599b4c2bfde4788a98c720e65c6ce74fe7e6adc958c323
+**Current**: sha256:5e34905e2b73424cc53d0ec035d8b0dacaf71d7746446fc4859c8bcd2ec9b0ca
+**Details**: The honest data Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:42:39Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: politician-dashboard.html, scripts/build-dashboard-summaries/modules/politician.ts, src/browser/dashboard-framework/parts.ts, src/browser/dashboard-views/summaries/politician.ts, tests/dashboard-framework/contract-parts.test.ts
+**Recorded**: sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8
+**Current**: sha256:b01457427a69b23ac628d484d21f276c8fc78eb90205e2c54527f5a70b5b103d
+**Details**: politician-dashboard.html, scripts/build-dashboard-summaries/modules/politician.ts, src/browser/dashboard-framework/parts.ts, src/browser/dashboard-views/summaries/politician.ts, tests/dashboard-framework/contract-parts.test.ts changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-11T07:42:42Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u12-politician
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:1801fb260d31bb27e4f5fe9bf6c4b322ac1ea367ee07c51358e024e960ccc562
+**Request Id**: review:8308808464aa7e9b037a14e323231ddf
+**Source Fingerprint**: e15010e987db101ecfa61d3dd92cd7bc5ae95673a6172a20ad0df771ce1ca6d4
+**Unit Source Fingerprint**: sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7
+**Review File**: .aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.8308808464aa7e9b037a14e323231ddf.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:42:47Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-11T07:42:59Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-11T07:43:02Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T07:43:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a37d316ed1d41978d
+**Message**: <analysis>\nThe session resumed the AI-DLC workflow with `/aidlc --resume`. The intent is 261208-dashboard-value-review (US-0106), the scope is ui-redesign, and Construction runs one unit at a time in 
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:43:45Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.8308808464aa7e9b037a14e323231ddf.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u12-politician > 858c4a0a7942071d > 1.8308808464aa7e9b037a14e323231ddf.review.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T07:43:48Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: ad1623931c50dab4a
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.8308808464aa7e9b037a14e323231ddf.review.md=43a5d0be837da6e3cf1317e7e04b8b4decf05e0b0eed173d9bbe4bbcfd3254c4
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T07:43:50Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-11T07:43:57Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u12-politician
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:1801fb260d31bb27e4f5fe9bf6c4b322ac1ea367ee07c51358e024e960ccc562
+**Artifact Fingerprint**: sha256:1801fb260d31bb27e4f5fe9bf6c4b322ac1ea367ee07c51358e024e960ccc562
+**Request Id**: review:8308808464aa7e9b037a14e323231ddf
+**Request Source Fingerprint**: e15010e987db101ecfa61d3dd92cd7bc5ae95673a6172a20ad0df771ce1ca6d4
+**Source Fingerprint**: e15010e987db101ecfa61d3dd92cd7bc5ae95673a6172a20ad0df771ce1ca6d4
+**Unit Source Fingerprint**: sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.json
+**Review Record Digest**: sha256:88550e26bf9029cc8377c6202f8bd8449e353736483928065ecbca9316fb79a0
+**Testing Contract**: sha256:f31f6343e5c0639cfb8301f1398c71abc9ae4a094f6f1a171b970088bb0cba77
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-11T07:44:46Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-11T07:44:53Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:45:24Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Checkpoint**: review-receipt
+**Changed**: politician-dashboard.html
+**Recorded**: sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7
+**Current**: sha256:482d074d65f2336d9f73ca993321331928ee7bedcf7c8eb683f1cba86eb6b027
+**Details**: politician-dashboard.html changed after the politician Unit was reviewed; carrying on.
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-11T07:45:58Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u12-politician
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: 326096bf-929d-465e-a06f-a4d40df67a5d
+**Fingerprint**: sha256:bc0ca1fdba95c2c6cbf5ebddf0d3c4cca7a25f1f618b48b14e1fe09e01b236a6
+**Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-11T07:46:18Z
+**Event**: GATE_APPROVED
+**Unit**: u12-politician
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:bc0ca1fdba95c2c6cbf5ebddf0d3c4cca7a25f1f618b48b14e1fe09e01b236a6
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Verification Id**: 326096bf-929d-465e-a06f-a4d40df67a5d
+**Approved Evidence**: {"code-generation":["sha256:1801fb260d31bb27e4f5fe9bf6c4b322ac1ea367ee07c51358e024e960ccc562","sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7"]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:0e5e7e96b3963f3a5516a998507c2dd59700851d35d9fd69dc07f3dddba0a783","status":"Changed after review","decided_at_severity":"Major","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.json","digest":"sha256:88550e26bf9029cc8377c6202f8bd8449e353736483928065ecbca9316fb79a0"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:6ef1cd8b21c2243d6eeb8b8419f1175cfaa436cc7557bc71427412096c24ddcb","status":"Changed after review","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u12-politician/858c4a0a7942071d/1.json","digest":"sha256:88550e26bf9029cc8377c6202f8bd8449e353736483928065ecbca9316fb79a0"}}]}
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T07:46:33Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: review-freeze
+**Authority**: instruction
+**Grant**: none
+**Actor**: main
+**Stage**: code-generation
+**Tool**: Edit
+**Details**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:46:34Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+**Context**: construction > u12-politician > code-generation > code-summary.md
+
+---
