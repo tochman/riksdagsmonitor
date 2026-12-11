@@ -361,11 +361,33 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     dashboard: 'ministers',
     requiredColumns: ['name', 'year', 'earliest_document', 'latest_document'],
   },
+  // --------------------------------------------------------------
+  // /politician-dashboard.html (US-0106 U12): the CIA member export the
+  // Politician summary builder reads besides the risk summary (listed
+  // under risk). The page itself reads only the prepared file
+  // /cia-data/summaries/politician-members.csv.
+  // --------------------------------------------------------------
   {
-    // The Politician dashboard reads it; the old Ministry module (removed in
+    path: '/cia-data/view_riksdagen_politician_sample.csv',
+    dashboard: 'politician',
+    requiredColumns: [
+      'person_id',
+      'first_name',
+      'last_name',
+      'party',
+      'total_days_served_parliament',
+      'active_parliament',
+      'total_documents',
+      'documents_last_year',
+      'last_document_date',
+    ],
+  },
+  {
+    // The hub's top-10 loader reads it (`cia/sources.ts`); the old Politician
+    // module (removed in US-0106 U12) and the old Ministry module (removed in
     // US-0106 U11) did too.
     path: '/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv',
-    dashboard: 'politician',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'person_id',
       'first_name',

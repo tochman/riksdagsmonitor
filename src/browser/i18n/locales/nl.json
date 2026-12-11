@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Ga naar hoofdinhoud",
-    "politician_career_productivity_analytics": "👤 Politici carrière- en productiviteitsanalyse",
-    "comprehensive_analysis_of_sweden_s": "Uitgebreide analyse van de 349 Zweedse parlementsleden.",
-    "work_in_progress_demo_data": "⚠️ In ontwikkeling – Demogegevens",
-    "this_dashboard_is_currently_under": "Dit dashboard is in ontwikkeling en toont <strong>voorbeeld-/plaatshoudergegevens</strong>.",
-    "real_cia_csv_data_integration": "Integratie van echte CIA CSV-gegevens is in behandeling. Gebruik deze visualisaties niet voor besluitvorming.",
-    "top_10_most_productive": "📊 Top 10 meest productief",
-    "loading_data": "Gegevens laden...",
-    "top_10_most_influential": "🌟 Top 10 meest invloedrijk",
-    "top_10_rising_stars": "⭐ Top 10 rijzende sterren",
-    "top_10_most_controversial": "⚡ Top 10 meest controversieel",
-    "career_trajectory_analysis": "📈 Carrièretrajectanalyse",
-    "productivity_vs_influence": "💼 Productiviteit vs. Invloed",
-    "experience_distribution": "🎓 Ervaringsverdeling",
-    "page_title": "Politici carrière- en productiviteitsanalyse | Riksdagsmonitor"
+    "page_title": "Politicus: wat elk lid van de Riksdag doet | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -1699,13 +1685,106 @@
       "explainer": "De gemiddelde risicoscore van de leden van elke partij, gewogen naar het aantal leden. Leden zonder partij tellen niet mee. Getelde leden: {{members}}."
     },
     "politician": {
-      "title": "Leden per risiconiveau",
-      "finding": "Risiconiveau van de meeste leden: {{level}} ({{count}} van {{total}})",
-      "explainer": "Hoeveel leden een laag, gemiddeld of hoog risiconiveau hebben. Getelde leden: {{total}}.",
-      "levels": {
-        "low": "Laag",
-        "medium": "Gemiddeld",
-        "high": "Hoog"
+      "name": "Politicus",
+      "lede": "Wat elk lid van de Riksdag doet: documenten, stemmen en aanwezigheid.",
+      "title": "De leden die vorig jaar de meeste documenten schreven",
+      "measure": "Maatstaf",
+      "measures": {
+        "documents": "Documenten",
+        "votes": "Uitgebrachte stemmen",
+        "absence": "Afwezigheid"
+      },
+      "member": "Lid",
+      "label": "{{name}} ({{party}})",
+      "independent": "onafhankelijk",
+      "summary": {
+        "concentration": "Een paar leden schrijven de meeste documenten van de Riksdag. Het afgelopen jaar schreven {{half}} van de {{members}} leden de helft ervan, en het typische lid schreef er {{median}}.",
+        "topParty": "Van de tien die het meest schreven, zijn er {{count}} van {{party}}.",
+        "pick": "Kies een lid om het jaar in cijfers te zien en het profiel te openen."
+      },
+      "finding": {
+        "documents": "Tien leden schreven vorig jaar {{share}} van de documenten van de Riksdag",
+        "documentsFew": "{{count}} leden schreven vorig jaar {{share}} van de documenten van de Riksdag",
+        "votes": "{{count}} leden brachten het afgelopen jaar {{votes}} stemmen uit, het meest van alle leden",
+        "votesOne": "{{name}} bracht het afgelopen jaar de meeste stemmen uit: {{votes}}",
+        "absence": "{{name}} miste het afgelopen jaar de meeste stemmingen: {{share}}"
+      },
+      "figure": {
+        "median": "Documenten die het typische lid vorig jaar schreef",
+        "half": "Leden die de helft van alle documenten schreven",
+        "hundred": "Leden die er 100 of meer schreven",
+        "serving": "Zittende leden"
+      },
+      "note": {
+        "documents": "Documenten (moties, vragen en andere stukken) die het afgelopen jaar zijn geschreven, zoals de ledenexport ze telt, nieuwste document {{date}}.",
+        "documentsNoDate": "Documenten (moties, vragen en andere stukken) die het afgelopen jaar zijn geschreven, zoals de ledenexport ze telt.",
+        "votes": "Uitgebrachte stemmen in de kamer het afgelopen jaar.",
+        "absence": "Aandeel van de stemmingen in de kamer dat elk lid het afgelopen jaar miste."
+      },
+      "notInRisk": "{{count}} zittende leden staan niet in het risico-overzicht van de leden, dus ze hebben geen stemcijfers.",
+      "notInRiskOne": "1 zittend lid staat niet in het risico-overzicht van de leden, dus het heeft geen stemcijfers.",
+      "source": "De tien zittende leden die het hoogst scoren op de maatstaf. Bronnen: de ledenexport (view_riksdagen_politician_sample: documents_last_year, total_documents) en het risico-overzicht van de leden (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Documenten die de tien actiefste leden vorig jaar schreven",
+          "votes": "Uitgebrachte stemmen het afgelopen jaar van de tien leden met de meeste",
+          "absence": "Aandeel gemiste stemmingen het afgelopen jaar van de tien leden die de meeste misten"
+        }
+      },
+      "drill": {
+        "title": "het afgelopen jaar in cijfers",
+        "what": "het jaar van het lid",
+        "more": "Het volledige overzicht staat op het profiel.",
+        "documents": "Documenten vorig jaar",
+        "documentsTotal": "Documenten in totaal",
+        "absence": "Afwezig bij stemmingen het afgelopen jaar",
+        "votes": "Stemmen het afgelopen jaar",
+        "profile": "Open het profiel van dit lid",
+        "notInRisk": "n.v.t.: niet in het risico-overzicht van de leden",
+        "none": "n.v.t.: niet in de gegevens"
+      },
+      "youGet": {
+        "summary": "Hoe geconcentreerd het schrijven in de Riksdag is: hoeveel leden de helft van alle documenten schrijven, en wat het typische lid schrijft.",
+        "figures": "De documenten van het typische lid, de leden die de helft schreven, die met 100 of meer en de zittende leden, met datum en bron.",
+        "comparison": "De tien leden die het hoogst scoren op documenten, uitgebrachte stemmen of afwezigheid het afgelopen jaar.",
+        "drill": "Het afgelopen jaar van elk lid in cijfers, met een link naar het profiel."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Hoeveel documenten schrijven de meeste leden?",
+      "lead": "Leden naar aantal documenten vorig jaar.",
+      "documents": "Documenten vorig jaar",
+      "members": "Leden",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} of meer",
+      "explainer": "Zittende leden geteld naar de documenten (moties, vragen en andere stukken) die ze het afgelopen jaar schreven: {{count}} zittende leden.",
+      "source": "Bron: de ledenexport (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Zittende leden naar documenten geschreven vorig jaar"
+      }
+    },
+    "politicianLookup": {
+      "title": "Een lid opzoeken",
+      "lead": "Vind een zittend lid op naam en open het profiel.",
+      "lookupLabel": "Naam van het lid",
+      "lookupButton": "Opzoeken",
+      "answer": "{{member}} schreef vorig jaar {{documents}} documenten. Open het profiel voor het volledige overzicht.",
+      "noDocuments": "De gegevens hebben geen aantal documenten voor {{member}}. Open het profiel voor het volledige overzicht.",
+      "unknown": "Geen zittend lid met die naam. Kies een naam uit de lijst."
+    },
+    "politicianExperience": {
+      "title": "Hoe ervaren is de kamer?",
+      "lead": "Leden naar jaren in de Riksdag.",
+      "years": "Jaren in de Riksdag",
+      "members": "Leden",
+      "band": "{{from}}–{{to}} jaar",
+      "bandOne": "{{from}} jaar",
+      "bandUp": "{{from}} jaar of meer",
+      "explainer": "Zittende leden geteld naar hele jaren in de Riksdag, op basis van al hun dagen in de Riksdag: {{count}} zittende leden.",
+      "source": "Bron: de ledenexport (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Zittende leden naar jaren in de Riksdag"
       }
     },
     "related": "Meer overzichten",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "Kruimelpad",
-    "member": { "role": "Lid van de Riksdag" },
+    "member": {
+      "role": "Lid van de Riksdag",
+      "failed": "De cijfers van het lid konden niet worden geladen. Het gratis cijfer hierboven blijft gelden.",
+      "forParty": "{{party}}",
+      "noParty": "geen partij",
+      "summary": {
+        "lead": "{{name}} zit voor {{party}} en zit al {{years}} jaar in de Riksdag.",
+        "leadOne": "{{name}} zit voor {{party}} en zit al 1 jaar in de Riksdag.",
+        "leadNoDays": "{{name}} zit voor {{party}}.",
+        "present": "Het lid was het afgelopen jaar aanwezig bij {{present}} van de stemmingen, {{comparison}}.",
+        "presentAlone": "Het lid was het afgelopen jaar aanwezig bij {{present}} van de stemmingen.",
+        "rebelNone": "Het lid stemde het afgelopen jaar niet tegen de partijlijn.",
+        "rebel": "Het lid stemde het afgelopen jaar in {{rate}} van zijn stemmen tegen de partijlijn.",
+        "notInRisk": "Het risico-overzicht van de leden heeft geen stemmen van dit lid van het afgelopen jaar.",
+        "documents": "Het lid schreef vorig jaar {{documents}} documenten; het typische lid schreef er {{median}}."
+      },
+      "compare": {
+        "more-more": "vaker dan de partij en de kamer",
+        "less-less": "minder vaak dan de partij en de kamer",
+        "same-same": "even vaak als de partij en de kamer",
+        "more-less": "vaker dan de partij maar minder vaak dan de kamer",
+        "less-more": "minder vaak dan de partij maar vaker dan de kamer",
+        "more-same": "vaker dan de partij en even vaak als de kamer",
+        "less-same": "minder vaak dan de partij en even vaak als de kamer",
+        "same-more": "even vaak als de partij en vaker dan de kamer",
+        "same-less": "even vaak als de partij en minder vaak dan de kamer",
+        "chamber": { "more": "vaker dan de kamer", "less": "minder vaak dan de kamer", "same": "even vaak als de kamer" }
+      },
+      "figure": {
+        "present": "Stemmingen aanwezig bij het afgelopen jaar",
+        "rebel": "Stemmen tegen de partijlijn het afgelopen jaar",
+        "votes": "Stemmen in de kamer het afgelopen jaar",
+        "documents": "Documenten geschreven vorig jaar; het typische lid schreef er {{median}}",
+        "documentsAlone": "Documenten geschreven vorig jaar"
+      },
+      "na": {
+        "notInRisk": "Niet beschikbaar: dit lid staat niet in het overzicht met de aanwezigheid van het afgelopen jaar.",
+        "noParty": "Niet van toepassing: dit lid zit voor geen enkele partij.",
+        "documents": "De gegevens hebben geen aantal documenten voor dit lid."
+      },
+      "bars": {
+        "title": "Aanwezigheid: {{name}}, de partij en de kamer",
+        "titleChamber": "Aanwezigheid: {{name}} en de kamer",
+        "note": "Aandeel stemmingen aanwezig: {{name}} het afgelopen jaar, {{party}} en de hele kamer in {{year}}.",
+        "noteChamber": "Aandeel stemmingen aanwezig: {{name}} het afgelopen jaar en de hele kamer in {{year}}.",
+        "chamber": "De kamer"
+      }
+    },
     "minister": {
       "summary": "{{name}} is sinds {{since}} {{title}} voor {{party}} en heeft als minister {{count}} wetsvoorstellen bij de Riksdag ingediend.",
       "ministry": "Het {{ministry}} stuurde in {{year}} {{bills}} wetsvoorstellen, het {{rank}} hoogste aantal.",
@@ -2179,7 +2305,7 @@
       "title": "Cijfers en stemgedrag zijn voor abonnees",
       "leadMember": "Alles hierboven is gratis. Abonnees zien voor dit lid ook:",
       "leadMinister": "Alles hierboven is gratis. Abonnees zien voor deze minister ook:",
-      "member": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe de aanwezigheid zich verhoudt tot de partij en de kamer", "votes": "Het stemgedrag, stemming voor stemming", "against": "Elke stem tegen de partijlijn" },
+      "member": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe de aanwezigheid zich verhoudt tot de partij en de kamer", "votes": "Het stemgedrag, stemming voor stemming", "against": "Hoe vaak het lid tegen de partijlijn stemt" },
       "minister": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe het ministerie zich verhoudt tot de andere", "posts": "Elke functie die ze hebben bekleed" },
       "subscribe": "Abonneer je om het hele profiel te zien",
       "signIn": "Al abonnee? Log in"

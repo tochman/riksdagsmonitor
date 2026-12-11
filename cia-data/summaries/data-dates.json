@@ -115,6 +115,11 @@
       "source": "voting/view_riksdagen_voting_anomaly_detection_sample.csv",
       "rule": "export-refreshed"
     },
+    "politician-members.csv": {
+      "asOf": "2026-08-29",
+      "source": "risk/view_politician_risk_summary_sample.csv",
+      "rule": "newest-record"
+    },
     "pre-election-autumns.csv": {
       "asOf": "2025-12-31",
       "source": "pre-election/view_riksdagen_q4_election_year_comparison_sample.csv",

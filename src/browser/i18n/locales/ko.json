@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "본문으로 건너뛰기",
-    "politician_career_productivity_analytics": "👤 정치인 경력 및 생산성 분석",
-    "comprehensive_analysis_of_sweden_s": "스웨덴 349명 국회의원의 종합 분석.",
-    "work_in_progress_demo_data": "⚠️ 개발 중 – 데모 데이터",
-    "this_dashboard_is_currently_under": "이 대시보드는 개발 중이며 <strong>데모 데이터</strong>를 표시합니다.",
-    "real_cia_csv_data_integration": "실제 CIA CSV 데이터 통합이 보류 중입니다. 의사 결정에 이러한 시각화를 사용하지 마십시오.",
-    "top_10_most_productive": "📊 가장 생산적인 상위 10명",
-    "loading_data": "데이터 로딩 중...",
-    "top_10_most_influential": "🌟 가장 영향력 있는 상위 10명",
-    "top_10_rising_stars": "⭐ 떠오르는 스타 상위 10명",
-    "top_10_most_controversial": "⚡ 가장 논란이 많은 상위 10명",
-    "career_trajectory_analysis": "📈 경력 궤적 분석",
-    "productivity_vs_influence": "💼 생산성 vs. 영향력",
-    "experience_distribution": "🎓 경험 분포",
-    "page_title": "정치인 경력 및 생산성 분석 | Riksdagsmonitor"
+    "page_title": "의원: 의회의 각 의원이 하는 일 | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "본문으로 건너뛰기",
@@ -1699,13 +1685,106 @@
       "explainer": "각 정당 의원의 평균 위험 점수로, 의원 수로 가중했습니다. 무소속 의원은 집계하지 않습니다. 집계된 의원: {{members}}."
     },
     "politician": {
-      "title": "위험 수준별 의원",
-      "finding": "가장 많은 의원의 위험 수준: {{level}} ({{total}}명 중 {{count}}명)",
-      "explainer": "위험 수준이 낮음, 중간, 높음인 의원 수입니다. 집계된 의원: {{total}}.",
-      "levels": {
-        "low": "낮음",
-        "medium": "중간",
-        "high": "높음"
+      "name": "의원",
+      "lede": "의회의 각 의원이 하는 일: 문서, 투표, 출석.",
+      "title": "지난 1년 동안 가장 많은 문서를 쓴 의원",
+      "measure": "지표",
+      "measures": {
+        "documents": "문서",
+        "votes": "투표 수",
+        "absence": "불참"
+      },
+      "member": "의원",
+      "label": "{{name}} ({{party}})",
+      "independent": "무소속",
+      "summary": {
+        "concentration": "소수의 의원이 의회 문서의 대부분을 씁니다. 지난 1년 동안 {{members}}명 중 {{half}}명이 절반을 썼고, 전형적인 의원은 {{median}}건을 썼습니다.",
+        "topParty": "가장 많이 쓴 10명 중 {{count}}명이 {{party}} 소속입니다.",
+        "pick": "의원을 선택하면 그 1년을 숫자로 보고 프로필을 열 수 있습니다."
+      },
+      "finding": {
+        "documents": "지난 1년 동안 10명의 의원이 의회 문서의 {{share}}를 썼습니다",
+        "documentsFew": "지난 1년 동안 {{count}}명의 의원이 의회 문서의 {{share}}를 썼습니다",
+        "votes": "지난 1년 동안 {{count}}명의 의원이 {{votes}}표를 던져 모든 의원 중 가장 많았습니다",
+        "votesOne": "지난 1년 동안 가장 많이 투표한 의원은 {{name}}: {{votes}}표",
+        "absence": "지난 1년 동안 가장 많이 표결에 불참한 의원은 {{name}}: {{share}}"
+      },
+      "figure": {
+        "median": "전형적인 의원이 지난 1년 동안 쓴 문서",
+        "half": "전체 문서의 절반을 쓴 의원",
+        "hundred": "100건 이상 쓴 의원",
+        "serving": "현직 의원"
+      },
+      "note": {
+        "documents": "의원 내보내기 기준으로 지난 1년 동안 쓴 문서(발의안, 질의 및 기타 서류), 최신 문서 {{date}}.",
+        "documentsNoDate": "의원 내보내기 기준으로 지난 1년 동안 쓴 문서(발의안, 질의 및 기타 서류).",
+        "votes": "지난 1년 동안 본회의에서 던진 표.",
+        "absence": "지난 1년 동안 각 의원이 불참한 본회의 표결의 비율."
+      },
+      "notInRisk": "현직 의원 {{count}}명은 의원 위험 요약에 없어 투표 수치가 없습니다.",
+      "notInRiskOne": "현직 의원 1명은 의원 위험 요약에 없어 투표 수치가 없습니다.",
+      "source": "지표에서 가장 높은 현직 의원 10명. 출처: 의원 내보내기(view_riksdagen_politician_sample: documents_last_year, total_documents)와 의원 위험 요약(view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "가장 활발한 의원 10명이 지난 1년 동안 쓴 문서",
+          "votes": "가장 많이 투표한 의원 10명의 지난 1년 투표 수",
+          "absence": "가장 많이 불참한 의원 10명의 지난 1년 불참 비율"
+        }
+      },
+      "drill": {
+        "title": "지난 1년의 숫자",
+        "what": "의원의 1년",
+        "more": "전체 기록은 프로필에 있습니다.",
+        "documents": "지난 1년 문서",
+        "documentsTotal": "전체 문서",
+        "absence": "지난 1년 표결 불참",
+        "votes": "지난 1년 투표",
+        "profile": "이 의원의 프로필 열기",
+        "notInRisk": "해당 없음: 의원 위험 요약에 없음",
+        "none": "해당 없음: 데이터에 없음"
+      },
+      "youGet": {
+        "summary": "의회의 문서 작성이 얼마나 집중되어 있는지: 몇 명의 의원이 전체 문서의 절반을 쓰는지, 전형적인 의원은 얼마나 쓰는지.",
+        "figures": "전형적인 의원의 문서, 절반을 쓴 의원, 100건 이상 쓴 의원, 현직 의원을 날짜와 출처와 함께.",
+        "comparison": "지난 1년 동안 문서, 투표 수 또는 불참에서 가장 높은 의원 10명.",
+        "drill": "각 의원의 지난 1년을 숫자로, 프로필 링크와 함께."
+      }
+    },
+    "politicianDocuments": {
+      "title": "대부분의 의원은 문서를 몇 건 쓰나요?",
+      "lead": "지난 1년 문서 수별 의원.",
+      "documents": "지난 1년 문서",
+      "members": "의원",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} 이상",
+      "explainer": "지난 1년 동안 쓴 문서(발의안, 질의 및 기타 서류) 수로 센 현직 의원: 현직 의원 {{count}}명.",
+      "source": "출처: 의원 내보내기(view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "지난 1년 동안 쓴 문서 수별 현직 의원"
+      }
+    },
+    "politicianLookup": {
+      "title": "의원 찾기",
+      "lead": "현직 의원을 이름으로 찾아 프로필을 여세요.",
+      "lookupLabel": "의원 이름",
+      "lookupButton": "찾기",
+      "answer": "{{member}}은(는) 지난 1년 동안 문서 {{documents}}건을 썼습니다. 전체 기록은 프로필을 여세요.",
+      "noDocuments": "{{member}}의 문서 수가 데이터에 없습니다. 전체 기록은 프로필을 여세요.",
+      "unknown": "그 이름의 현직 의원이 없습니다. 목록에서 이름을 선택하세요."
+    },
+    "politicianExperience": {
+      "title": "본회의의 경험은 어느 정도인가요?",
+      "lead": "의회 재직 연수별 의원.",
+      "years": "의회 재직 연수",
+      "members": "의원",
+      "band": "{{from}}–{{to}}년",
+      "bandOne": "{{from}}년",
+      "bandUp": "{{from}}년 이상",
+      "explainer": "의회에서 보낸 전체 일수로 계산한 만 연수로 센 현직 의원: 현직 의원 {{count}}명.",
+      "source": "출처: 의원 내보내기(view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "의회 재직 연수별 현직 의원"
       }
     },
     "related": "다른 대시보드",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "이동 경로",
-    "member": { "role": "의회 의원" },
+    "member": {
+      "role": "의회 의원",
+      "failed": "의원의 수치를 불러올 수 없습니다. 위의 무료 수치는 여전히 유효합니다.",
+      "forParty": "{{party}}",
+      "noParty": "무소속",
+      "summary": {
+        "lead": "{{name}}은(는) {{party}} 소속이며 의회에서 {{years}}년을 보냈습니다.",
+        "leadOne": "{{name}}은(는) {{party}} 소속이며 의회에서 1년을 보냈습니다.",
+        "leadNoDays": "{{name}}은(는) {{party}} 소속입니다.",
+        "present": "지난 1년 동안 표결의 {{present}}에 출석했으며, {{comparison}}.",
+        "presentAlone": "지난 1년 동안 표결의 {{present}}에 출석했습니다.",
+        "rebelNone": "지난 1년 동안 당 노선에 반해 투표하지 않았습니다.",
+        "rebel": "지난 1년 동안 자신의 표 중 {{rate}}에서 당 노선에 반해 투표했습니다.",
+        "notInRisk": "의원 위험 요약에는 지난 1년 동안 이 의원의 투표가 없습니다.",
+        "documents": "지난 1년 동안 문서 {{documents}}건을 썼습니다. 전형적인 의원은 {{median}}건을 썼습니다."
+      },
+      "compare": {
+        "more-more": "정당과 본회의보다 자주 출석했습니다",
+        "less-less": "정당과 본회의보다 덜 출석했습니다",
+        "same-same": "정당 및 본회의와 비슷하게 출석했습니다",
+        "more-less": "정당보다는 자주, 본회의보다는 덜 출석했습니다",
+        "less-more": "정당보다는 덜, 본회의보다는 자주 출석했습니다",
+        "more-same": "정당보다 자주, 본회의와 비슷하게 출석했습니다",
+        "less-same": "정당보다 덜, 본회의와 비슷하게 출석했습니다",
+        "same-more": "정당과 비슷하게, 본회의보다 자주 출석했습니다",
+        "same-less": "정당과 비슷하게, 본회의보다 덜 출석했습니다",
+        "chamber": { "more": "본회의보다 자주 출석했습니다", "less": "본회의보다 덜 출석했습니다", "same": "본회의와 비슷하게 출석했습니다" }
+      },
+      "figure": {
+        "present": "지난 1년 동안 출석한 표결",
+        "rebel": "지난 1년 동안 당 노선에 반한 표",
+        "votes": "지난 1년 동안 본회의에서의 표",
+        "documents": "지난 1년 동안 쓴 문서. 전형적인 의원은 {{median}}건",
+        "documentsAlone": "지난 1년 동안 쓴 문서"
+      },
+      "na": {
+        "notInRisk": "사용할 수 없음: 이 의원은 지난 1년 출석이 담긴 요약에 없습니다.",
+        "noParty": "해당 없음: 이 의원은 무소속입니다.",
+        "documents": "이 의원의 문서 수가 데이터에 없습니다."
+      },
+      "bars": {
+        "title": "출석: {{name}}, 정당, 본회의",
+        "titleChamber": "출석: {{name}}와(과) 본회의",
+        "note": "출석한 표결의 비율: {{name}}은(는) 지난 1년, {{party}}와(과) 본회의 전체는 {{year}}년.",
+        "noteChamber": "출석한 표결의 비율: {{name}}은(는) 지난 1년, 본회의 전체는 {{year}}년.",
+        "chamber": "본회의"
+      }
+    },
     "minister": {
       "summary": "{{name}}은(는) {{since}}부터 {{party}} 소속 {{title}}을(를) 맡고 있으며, 장관으로서 의회에 법안 {{count}}건을 제출했습니다.",
       "ministry": "{{ministry}}는 {{year}}년에 법안 {{bills}}건을 제출해 {{rank}}로 많았습니다.",
@@ -2179,7 +2305,7 @@
       "title": "수치와 투표 기록은 구독자용입니다",
       "leadMember": "위의 내용은 모두 무료입니다. 구독자는 이 의원에 대해 다음도 볼 수 있습니다:",
       "leadMinister": "위의 내용은 모두 무료입니다. 구독자는 이 장관에 대해 다음도 볼 수 있습니다:",
-      "member": { "figures": "복사하고 인용할 수 있는 주요 수치", "comparison": "출석이 정당 및 본회의와 비교해 어떤지", "votes": "표결별 투표 기록", "against": "당 노선에 반한 모든 투표" },
+      "member": { "figures": "복사하고 인용할 수 있는 주요 수치", "comparison": "출석이 정당 및 본회의와 비교해 어떤지", "votes": "표결별 투표 기록", "against": "당 노선에 반해 투표하는 빈도" },
       "minister": { "figures": "복사하고 인용할 수 있는 주요 수치", "comparison": "부처가 다른 부처와 비교해 어떤지", "posts": "지금까지 맡은 모든 직책" },
       "subscribe": "구독하고 전체 프로필 보기",
       "signIn": "이미 구독 중이신가요? 로그인"

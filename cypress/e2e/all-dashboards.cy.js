@@ -46,6 +46,8 @@ describe('All Dashboards - Comprehensive Coverage', () => {
     // dashboards-per-chart/anomaly-detection.cy.js.
     // Ministers (US-0106 U11) is on the framework now; its spec is
     // dashboards-per-chart/ministers.cy.js.
+    // Politician (US-0106 U12), at /politician-dashboard.html, is on the
+    // framework now; its spec is dashboards-per-chart/politician.cy.js.
     {
       id: 'risk-dashboard',
       slug: 'risk',

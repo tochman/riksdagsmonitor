@@ -125,4 +125,8 @@ describe('copy and citation text', () => {
       + 'riksdagsmonitor.com/dashboards/parties.html',
     );
   });
+
+  it('quotes the Politician page at the site root, where it lives (US-0106 U12)', () => {
+    expect(dashboardUrl('politician')).toBe('riksdagsmonitor.com/politician-dashboard.html');
+  });
 });

@@ -3,8 +3,9 @@
  * @description The profile page as the generator writes it (US-0106 U2),
  * for the ProfileView and gate tests: the fixture index and roles rows are
  * rendered with the real `renderProfileBody`, so the browser code is tested
- * against the markup the pages ship. Plus a person figure file and voting
- * records, and a `fetch` stub that answers each address.
+ * against the markup the pages ship. Plus the prepared files the member and
+ * minister figures are built from (US-0106 U11, U12), voting records, and a
+ * `fetch` stub that answers each address.
  */
 import { vi } from 'vitest';
 
@@ -39,26 +40,49 @@ export function loadProfile(profile: ProfileIndexRow = MEMBER): void {
   document.body.replaceChildren(...new DOMParser().parseFromString(`<main>${html}</main>`, 'text/html').body.childNodes);
 }
 
-/** A person figure file, with text that would be markup if it were ever written as HTML. */
-export const PERSON_FILE = {
-  asOf: '2026-08-29',
-  summary: 'Member Eight was present for 94 % of votes in the last year. <img src=x onerror=alert(1)>',
-  figures: [
-    { key: 'present', label: 'Votes present for in the last year', value: 94, unit: 'percent' },
-    { key: 'documents', label: 'Documents written last year <b>bold</b>', value: 56, unit: 'count' },
-  ],
-  comparison: {
-    title: 'Member Eight turns up more often than the party and the chamber',
-    note: 'Share of votes present for: the member in the last year, the party and the chamber in 2025.',
-    asOf: '2025-12-31',
-    unit: 'percent',
-    bars: [
-      { label: 'Member Eight', value: 94 },
-      { label: 'Social Democrats', value: 87 },
-      { label: 'The chamber', value: 85 },
-    ],
+/**
+ * The files a member profile reads its figures from (US-0106 U12): the
+ * Politician file, with the member above (present for 94 % of votes, never
+ * against the party line), a member who votes against the party line and turns
+ * up less often, one who is not in the member risk summary, one who sits for no
+ * party and one more, so the typical member wrote 22 documents; and the real
+ * 2025 party votes, with a 2024 row to show the newest year is used.
+ */
+export const REBEL_MEMBER_ID = '0100000000802';
+export const MISSING_MEMBER_ID = '0100000000803';
+export const INDEPENDENT_MEMBER_ID = '0100000000804';
+
+export const POLITICIAN_MEMBERS_CSV = [
+  'person_id,name,party,days,documents_last_year,documents_total,last_document,votes_last_year,absence_rate,rebel_rate,in_risk_summary,profile',
+  `${MEMBER_ID},Member Eight,S,1434,56,300,2026-06-01,971,5.8,0,yes,yes`,
+  `${REBEL_MEMBER_ID},Member Rebel,M,2000,10,50,,900,20,3.5,yes,yes`,
+  `${MISSING_MEMBER_ID},Member Missing,KD,300,4,4,,,,,no,yes`,
+  `${INDEPENDENT_MEMBER_ID},Member Free,-,3000,184,564,2026-07-03,971,24.1,0,yes,yes`,
+  '0100000000805,Member Five,S,100,22,22,,971,10,0,yes,yes',
+].join('\n');
+
+export const ATTENDANCE_CSV = [
+  'year,party,votes,absent,present_share',
+  '2024,S,40000,8000,80',
+  '2025,C,10848,1729,84.0616',
+  '2025,KD,8588,1472,82.8598',
+  '2025,L,7232,1373,81.0149',
+  '2025,M,30736,4097,86.6704',
+  '2025,MP,8136,1461,82.0428',
+  '2025,S,47912,6384,86.6756',
+  '2025,SD,32544,4452,86.3201',
+  '2025,V,10751,1890,82.4202',
+].join('\n');
+
+export const MEMBER_DATES = {
+  files: {
+    'politician-members.csv': { asOf: '2026-08-29', source: 'risk/view_politician_risk_summary_sample.csv', rule: 'newest-record' },
+    'attendance.csv': { asOf: '2025-12-31', source: 'party/distribution_annual_party_votes.csv', rule: 'newest-full-year' },
   },
 };
+
+/** A member profile page for another person id (same name and party as the fixture member). */
+export const memberAt = (personId: string): ProfileIndexRow => ({ ...MEMBER, personId, path: `profiles/members/${personId}.html` });
 
 /**
  * The Ministers files a minister profile reads its figures from (US-0106

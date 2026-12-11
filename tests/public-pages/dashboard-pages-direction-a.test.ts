@@ -113,8 +113,11 @@ describe('dashboard pages, Direction A (AC1.8.2)', () => {
     expect(banners).toEqual([]);
     const h1s = doc.querySelectorAll('h1');
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]!.getAttribute('data-i18n')).toBe(`dashboardHub.names.${camel(page.slug)}`);
-    expect(h1s[0]!.textContent?.trim()).toBe(HUB.names?.[camel(page.slug)]);
+    // The hub's name, or, on a page whose board renames it (US-0106 U12:
+    // Politician), the page's own `dashboardViews.<view>.name`.
+    const key = h1s[0]!.getAttribute('data-i18n') ?? '';
+    expect([`dashboardHub.names.${camel(page.slug)}`, `dashboardViews.${camel(page.slug)}.name`]).toContain(key);
+    expect(h1s[0]!.textContent?.trim()).toBe(key.startsWith('dashboardHub.') ? HUB.names?.[camel(page.slug)] : english(key));
   });
 
   it.each(PAGES)('$file runs back link, name, summary, dashboard area, related dashboards', (page) => {

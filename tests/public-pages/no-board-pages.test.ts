@@ -104,6 +104,9 @@ describe('pages with no board (AC1.10.2, FR3.7)', () => {
     for (const id of recorded.ids) expect(POLITICIAN.getElementById(id), id).not.toBeNull();
     const keys = new Set([...POLITICIAN.querySelectorAll('[data-i18n]')].map((el) => el.getAttribute('data-i18n')));
     expect(recorded.i18nKeys.filter((key) => !keys.has(key))).toEqual([]);
+    // Re-recorded for US-0106 U12: the page was rebuilt on its board, so the
+    // demo charts' ids and texts, and the old JSON-LD, gave way to the
+    // framework sections and the board's head text.
     // `recorded.mainInnerHtmlSha256` froze <main> as U5's area while U8 ran.
     // U5 has since laid out that area on purpose (back link, name, gate,
     // related dashboards); its chart markup is guarded by the container hash

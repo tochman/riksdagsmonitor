@@ -79,10 +79,9 @@ const CIA_FILES = [
   'party/distribution_party_momentum.csv',
   'party/distribution_coalition_alignment.csv',
   'voting/distribution_annual_party_votes.csv',
-  'politician/view_politician_risk_summary_sample.csv',
-  'politician/view_riksdagen_politician_influence_metrics_sample.csv',
-  'politician/view_politician_behavioral_trends_sample.csv',
-  'politician/distribution_experience_levels.csv',
+  // US-0106 U12: the Politician page reads one prepared file, and the lookup the profile index.
+  'summaries/politician-members.csv',
+  'summaries/profile-index.csv',
 ];
 
 /** Their contents, read once per run; and any CSV a page asked for that is not listed. */

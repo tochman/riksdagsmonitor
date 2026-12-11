@@ -269,24 +269,22 @@
       "slug": "politician",
       "frameworkId": "politician-framework",
       "containerId": "politician-dashboard",
-      "canvasIds": ["career-trajectory-chart", "productivity-influence-chart", "experience-distribution-chart"],
+      "note": "Re-recorded 2026-12-10 for US-0106 U12 (US11.1, AC11.1.5): the page was rebuilt on its board. The 4 demo top-10 lists, the 3 demo charts and their texts are gone, and the container now holds the 3 \"More charts\" sections (two band charts and the member lookup) as framework views.",
+      "canvasIds": [],
       "csvLinks": [],
       "i18nKeys": [
         "dashboardFramework.loading",
         "dashboardFramework.moreCharts",
         "dashboardViews.politician.title",
-        "politicians.career_trajectory_analysis",
-        "politicians.comprehensive_analysis_of_sweden_s",
-        "politicians.experience_distribution",
-        "politicians.loading_data",
-        "politicians.productivity_vs_influence",
-        "politicians.top_10_most_controversial",
-        "politicians.top_10_most_influential",
-        "politicians.top_10_most_productive",
-        "politicians.top_10_rising_stars"
+        "dashboardViews.politicianDocuments.lead",
+        "dashboardViews.politicianDocuments.title",
+        "dashboardViews.politicianExperience.lead",
+        "dashboardViews.politicianExperience.title",
+        "dashboardViews.politicianLookup.lead",
+        "dashboardViews.politicianLookup.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "8f97a01574e8edba32c986cb4de49d702dae69b80ead73129dfea4bb100a55cf"
+      "containerHash": "04b8c468b2d29a2cf12614fb13657dd3faadd9b859bf6334565bb633c38607b8"
     }
   ],
   "hub": {

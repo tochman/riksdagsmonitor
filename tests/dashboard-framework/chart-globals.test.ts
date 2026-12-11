@@ -82,4 +82,9 @@ describe('main.ts lazy registry', () => {
   it('loads the Ministers page on the framework (US-0106 U11)', () => {
     expect(main).toMatch(/containerId: 'ministry-dashboard',\s*loader: \(\) => loadFrameworkView\(\(\) => import\('\.\/dashboard-views\/pages\/ministers\.js'\)\)/);
   });
+
+  it('loads the Politician page on the framework, and no longer the old module (US-0106 U12)', () => {
+    expect(main).toMatch(/containerId: 'politician-dashboard',\s*loader: \(\) => loadFrameworkView\(\(\) => import\('\.\/dashboard-views\/pages\/politician\.js'\)\)/);
+    expect(main).not.toMatch(/dashboards\/politician-dashboard\.js/);
+  });
 });

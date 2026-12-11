@@ -60,15 +60,13 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'politician-dashboard': {
-    module: 'src/browser/dashboards/politician-dashboard.ts',
+  // The Politician page reads the builder's prepared file (US-0106 U12); the
+  // builder's politician module reads these exports.
+  'politician-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/politician.ts',
     csvFiles: [
-      'politician/view_politician_risk_summary_sample.csv',
-      'politician/view_riksdagen_politician_influence_metrics_sample.csv',
-      'politician/view_politician_behavioral_trends_sample.csv',
-      'politician/distribution_experience_levels.csv',
-      'politician/distribution_influence_buckets.csv',
-      'politician/distribution_assignment_roles.csv'
+      'view_riksdagen_politician_sample.csv',
+      'risk/view_politician_risk_summary_sample.csv'
     ]
   },
 
@@ -287,9 +285,10 @@ describe('Dashboard-CSV Data Integrity', () => {
       'risk-dashboard': {
         columns: ['party'],
       },
-      'politician-dashboard': {
-        columns: ['person_id', 'first_name', 'last_name', 'risk_level', 'risk_score',
-          'experience_level', 'politician_count', 'influence_classification'],
+      'politician-summary': {
+        columns: ['person_id', 'first_name', 'last_name', 'party', 'total_days_served_parliament', 'active_parliament',
+          'total_documents', 'documents_last_year', 'last_document_date',
+          'latest_violation_date', 'annual_absence_rate', 'annual_rebel_rate', 'annual_vote_count'],
       },
       'cia-dashboard': {
         columns: ['party', 'year', 'risk_level', 'politician_count', 'status',

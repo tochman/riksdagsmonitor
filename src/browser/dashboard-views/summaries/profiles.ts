@@ -24,6 +24,7 @@
  * @license Apache-2.0
  */
 
+import type { CsvSource } from '../../dashboard-framework/types.js';
 import type { CsvRow, ParseResult } from '../../shared/analytics/records.js';
 import type { SummaryTable } from './common.js';
 
@@ -32,6 +33,11 @@ export const PROFILE_FILES = {
   index: 'summaries/profile-index.csv',
   roles: 'summaries/profile-roles.csv',
 } as const;
+
+/** The profile index as a page reads it (US-0106 U12: dashboards link a member to their profile). */
+export const PROFILE_SOURCES = {
+  index: { path: `/cia-data/${PROFILE_FILES.index}` },
+} as const satisfies Record<string, CsvSource>;
 
 /** The CIA exports the builder reads, relative to the CIA data directory. */
 export const PROFILE_EXPORTS = {

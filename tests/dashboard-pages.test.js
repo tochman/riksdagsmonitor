@@ -471,6 +471,14 @@ describe('U5 framework sections start busy', () => {
   it.each(pages)('$file marks its framework section aria-busy="true"', ({ file, view }) => {
     expect(readPage(file)).toMatch(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"[^>]*aria-busy="true"`));
   });
+
+  // US-0106 U12: the Politician page's 3 "More charts" sections start busy too.
+  it.each(['politician-documents', 'politician-lookup', 'politician-experience'])(
+    'politician-dashboard.html marks its "%s" section aria-busy="true"',
+    (view) => {
+      expect(readPage('politician-dashboard.html')).toMatch(new RegExp(`<section\\b[^>]*data-rm-dashboard-view="${view}"[^>]*aria-busy="true"`));
+    },
+  );
 });
 
 // Step 17b (NFR2, AC1.7.1): the finding heading is in the page's HTML before

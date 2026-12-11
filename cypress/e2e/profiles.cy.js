@@ -8,9 +8,12 @@
  *    section is shown.
  *  - Subscribed (`/api/subscription-status` and `/api/members-file`
  *    stubbed): the locked panel is gone and, for the member, the Votes tab
- *    lists the stubbed votes, newest first; for the minister, the four key
- *    figures and the ministry bars, from the Ministers files (US-0106 U11,
- *    US10.2), take the place of the free figure.
+ *    lists the stubbed votes, newest first, and the four key figures and the
+ *    attendance bars, from the Politician files (US-0106 U12, US11.2), take
+ *    the place of the free figure; for the minister, the four key figures
+ *    and the ministry bars, from the Ministers files (US-0106 U11, US10.2).
+ *    A member named in a Parties drill-down links to a profile page that
+ *    exists (AC11.2.5).
  *  - axe finds no WCAG 2.1 AA issue in the light and dark themes; Arabic
  *    lays the page out right to left; at 360 px nothing scrolls sideways.
  *
@@ -52,7 +55,7 @@ function emulateScheme(value) {
   }), { log: false });
 }
 
-/** Stub the account calls, the member figure files (none yet: U12 writes them) and the voting record. */
+/** Stub the account calls, the old per-person figure files (never asked for since U12) and the voting record. */
 function stubAccount(subscribed) {
   cy.intercept('GET', '/api/session', { statusCode: 200, body: { signedIn: subscribed } });
   cy.intercept('GET', '/api/subscription-status', { statusCode: 200, body: subscribed ? ACTIVE : SIGNED_OUT }).as('status');
@@ -138,9 +141,38 @@ describe('Profile pages, subscribed (AC1.5.3, NFR7)', () => {
     cy.get('[data-testid="profile-tab-votes"]').should('have.attr', 'aria-pressed', 'true');
     cy.get('[data-testid="profile-vote"]', { timeout: LOAD_TIMEOUT }).should('have.length', 2);
     cy.get('[data-testid="profile-vote"]').first().should('contain.text', 'Newest test vote').and('contain.text', 'voted yes');
-    // No figure file yet: the free figure stays, with nothing empty in its place.
-    cy.get('[data-testid="profile-free-value"]').should('be.visible');
-    cy.get('#profile-view').children().should('have.length', 0);
+  });
+
+  it('a member page shows the four key figures and the attendance bars in place of the free figure, from the Politician files (US-0106 U12, US11.2)', () => {
+    stubAccount(true);
+    visit(PAGES.member);
+    gateSettled('subscribed');
+    cy.get('#profile-view [data-rm-part="figures"] .rm-dashboard-figure', { timeout: LOAD_TIMEOUT }).should('have.length', 4);
+    cy.get('[data-testid="profile-figure-present"] .rm-dashboard-figure-value').should('have.text', '85%');
+    cy.get('[data-testid="profile-figure-rebel"] .rm-dashboard-figure-value').should('have.text', '0.2%');
+    cy.get('[data-testid="profile-figure-votes"] .rm-dashboard-figure-value').should('have.text', '971');
+    cy.get('[data-testid="profile-figure-documents"] .rm-dashboard-figure-value').should('have.text', '30');
+    cy.get('#profile-view [data-rm-part="summary"]').invoke('text')
+      .should('contain', 'Ulrika Liljeberg sits for the Centre Party')
+      .and('contain', 'more than the party and as often as the chamber');
+    cy.get('[data-rm-profile-bars]').should('be.visible');
+    cy.get('[data-rm-profile-bars] h2').should('have.text', 'Attendance: Ulrika Liljeberg, the party and the chamber');
+    cy.get('[data-rm-profile-bars] .rm-value-bar-item').should('have.length', 3).eq(1).should('contain.text', 'Centre Party').and('contain.text', '84%');
+    cy.get('[data-rm-profile-free]').should('not.be.visible');
+    cy.get('@personFile.all').should('have.length', 0);
+  });
+
+  it('a member named in a Parties drill-down links to a profile page that exists (AC11.2.5)', () => {
+    cy.stubSubscriber();
+    cy.visit('/dashboards/parties.html');
+    cy.get('[data-rm-dashboard="parties"]', { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
+    // The Sweden Democrats' top three are all serving members, so each has a profile.
+    cy.contains('[data-rm-dashboard="parties"] [data-testid="dashboard-bar"]', '(SD)').click();
+    cy.get('[data-rm-dashboard="parties"] [data-rm-part="drill"]', { timeout: LOAD_TIMEOUT }).should('have.attr', 'aria-busy', 'false');
+    cy.get('[data-rm-dashboard="parties"] [data-testid="dashboard-drill-items"] li a').should('have.length.at.least', 1).first().invoke('attr', 'href').then((href) => {
+      expect(href).to.match(/^\.\.\/profiles\/members\/0\d+\.html$/);
+      cy.request({ url: new URL(href, `${Cypress.config('baseUrl')}/dashboards/parties.html`).pathname, method: 'HEAD' }).its('status').should('eq', 200);
+    });
   });
 
   it('a minister page shows the four key figures and the ministry bars in place of the free figure, and asks for no voting record (US10.2)', () => {

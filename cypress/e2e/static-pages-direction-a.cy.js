@@ -152,9 +152,9 @@ describe('Direction A static pages (US-0405 U8)', () => {
           cy.stubSubscriber();
           visit(PAGES.politician, theme);
           cy.get('[data-rm-dashboard="politician"] [data-rm-part="heading"]').should('be.visible');
+          // Since US-0106 U12 the "More charts" are framework views.
           cy.get('#politician-dashboard').scrollIntoView();
-          cy.window().its('Chart').should('exist');
-          cy.get('#career-trajectory-chart').should('exist');
+          cy.get('[data-rm-dashboard-view="politician-documents"] [data-rm-part="chart"]', { timeout: 60000 }).should('exist');
         });
 
         it('has no WCAG 2.1 AA issue for axe on every page, and on open data in Arabic (NFR2)', () => {

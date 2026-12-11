@@ -207,6 +207,24 @@ export function copyMinistersFixtures(ciaDir: string): void {
   }
 }
 
+/**
+ * Copy the Politician builder's two exports (US-0106 U12) into `ciaDir`, over
+ * the ones `politicians.csv` and the profiles fixtures place: the same people
+ * and rows, plus the member export's document columns and the risk summary's
+ * rebel rate. Every module that reads these exports gets the same records.
+ */
+export function copyPoliticianFixtures(ciaDir: string): void {
+  const fixtures: readonly (readonly [string, string])[] = [
+    ['politicians-documents.csv', PROFILE_EXPORTS.members],
+    ['politician-risk-summary-rebels.csv', PROFILE_EXPORTS.risk],
+  ];
+  for (const [fixture, target] of fixtures) {
+    const path = join(ciaDir, target);
+    mkdirSync(dirname(path), { recursive: true });
+    copyFileSync(join(ROOT, 'tests', 'fixtures', 'analytics', fixture), path);
+  }
+}
+
 /** The same tables with every row removed (header-only files). */
 export function emptyTables(keys: readonly string[]): LoadedTables {
   return Object.fromEntries(keys.map((key) => [key, []]));

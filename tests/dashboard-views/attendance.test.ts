@@ -138,7 +138,8 @@ describe('attendanceView — the free Attendance board', () => {
     const paths = (sources: Readonly<Record<string, { path: string }>>): string[] => Object.values(sources).map((s) => s.path);
     expect(paths(attendanceView.sources)).toEqual(['/cia-data/summaries/attendance.csv']);
     expect(paths(attendanceYearsView.sources)).toEqual(['/cia-data/summaries/attendance.csv']);
-    expect(paths(attendanceMemberView.sources)).toEqual(['/cia-data/summaries/attendance-members.csv']);
+    // US-0106 U12: the lookup also reads the profile index, to link a member to their profile.
+    expect(paths(attendanceMemberView.sources)).toEqual(['/cia-data/summaries/attendance-members.csv', '/cia-data/summaries/profile-index.csv']);
     expect(attendanceView.fullSource?.path).toBe('/cia-data/party/distribution_annual_party_votes.csv');
   });
 });

@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Skip to main content",
-    "politician_career_productivity_analytics": "👤 Politician Career & Productivity Analytics",
-    "comprehensive_analysis_of_sweden_s": "Comprehensive analysis of Sweden's 349 Members of Parliament: career trajectories, productivity metrics, and influence rankings based on CIA intelligence data.",
-    "work_in_progress_demo_data": "⚠️ Work In Progress - Demo Data",
-    "this_dashboard_is_currently_under": "This dashboard is currently under development and displays <strong>placeholder/sample data</strong> for demonstration purposes.",
-    "real_cia_csv_data_integration": "Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.",
-    "top_10_most_productive": "📊 Top 10 Most Productive",
-    "loading_data": "Loading data...",
-    "top_10_most_influential": "🌟 Top 10 Most Influential",
-    "top_10_rising_stars": "⭐ Top 10 Rising Stars",
-    "top_10_most_controversial": "⚡ Top 10 Most Controversial",
-    "career_trajectory_analysis": "📈 Career Trajectory Analysis",
-    "productivity_vs_influence": "💼 Productivity vs. Influence",
-    "experience_distribution": "🎓 Experience Distribution",
-    "page_title": "Politician Career & Productivity Analytics | Riksdagsmonitor"
+    "page_title": "Politician: what each member of the Riksdag does | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Skip to main content",
@@ -1699,13 +1685,106 @@
       "explainer": "The average risk score of each party's members, weighted by the number of members. Members outside a party are left out. Members counted: {{members}}."
     },
     "politician": {
-      "title": "Members per risk level",
-      "finding": "Risk level held by most members: {{level}} ({{count}} of {{total}})",
-      "explainer": "How many members have a low, medium or high risk level. Members counted: {{total}}.",
-      "levels": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+      "name": "Politician",
+      "lede": "What each member of the Riksdag does: documents, votes and attendance.",
+      "title": "Members who wrote the most documents last year",
+      "measure": "Measure",
+      "measures": {
+        "documents": "Documents",
+        "votes": "Votes cast",
+        "absence": "Absence"
+      },
+      "member": "Member",
+      "label": "{{name}} ({{party}})",
+      "independent": "independent",
+      "summary": {
+        "concentration": "A few members write most of the Riksdag’s documents. In the last year, {{half}} of {{members}} members wrote half of them, and the typical member wrote {{median}}.",
+        "topParty": "Of the ten most active writers, {{count}} are {{party}} members.",
+        "pick": "Pick a member to see their year in figures and open their profile."
+      },
+      "finding": {
+        "documents": "Ten members wrote {{share}} of the Riksdag’s documents last year",
+        "documentsFew": "{{count}} members wrote {{share}} of the Riksdag’s documents last year",
+        "votes": "{{count}} members cast {{votes}} votes in the last year, the most of any member",
+        "votesOne": "{{name}} cast the most votes in the last year: {{votes}}",
+        "absence": "{{name}} missed the most votes in the last year: {{share}}"
+      },
+      "figure": {
+        "median": "Documents the typical member wrote last year",
+        "half": "Members who wrote half of all documents",
+        "hundred": "Members who wrote 100 or more",
+        "serving": "Members serving now"
+      },
+      "note": {
+        "documents": "Documents (motions, questions and other papers) written in the last year, as counted in the member export, newest document {{date}}.",
+        "documentsNoDate": "Documents (motions, questions and other papers) written in the last year, as counted in the member export.",
+        "votes": "Votes cast in the chamber in the last year.",
+        "absence": "Share of the chamber’s votes each member missed in the last year."
+      },
+      "notInRisk": "{{count}} serving members are not in the member risk summary, so they have no vote figures.",
+      "notInRiskOne": "1 serving member is not in the member risk summary, so they have no vote figures.",
+      "source": "The ten serving members highest on the measure. Sources: the member export (view_riksdagen_politician_sample: documents_last_year, total_documents) and the member risk summary (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Documents written last year by the ten most active members",
+          "votes": "Votes cast in the last year by the ten members with the most",
+          "absence": "Share of votes missed in the last year by the ten members who missed the most"
+        }
+      },
+      "drill": {
+        "title": "the last year in figures",
+        "what": "the member’s year",
+        "more": "The full record is on the profile.",
+        "documents": "Documents last year",
+        "documentsTotal": "Documents in all",
+        "absence": "Absent from votes in the last year",
+        "votes": "Votes in the last year",
+        "profile": "Open this member’s profile",
+        "notInRisk": "n/a: not in the member risk summary",
+        "none": "n/a: not in the data"
+      },
+      "youGet": {
+        "summary": "How concentrated the Riksdag’s writing is: how many members write half of all documents, and what the typical member writes.",
+        "figures": "The typical member’s documents, the members who wrote half of them, those with 100 or more and the members serving now, with date and source.",
+        "comparison": "The ten members highest on documents, votes cast or absence in the last year.",
+        "drill": "Each member’s last year in figures, linked to their profile."
+      }
+    },
+    "politicianDocuments": {
+      "title": "How many documents do most members write?",
+      "lead": "Members by number of documents last year.",
+      "documents": "Documents last year",
+      "members": "Members",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} or more",
+      "explainer": "Serving members counted by the documents (motions, questions and other papers) they wrote in the last year: {{count}} serving members.",
+      "source": "Source: the member export (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Serving members by documents written last year"
+      }
+    },
+    "politicianLookup": {
+      "title": "Look up a member",
+      "lead": "Find any serving member by name and open their profile.",
+      "lookupLabel": "Member’s name",
+      "lookupButton": "Look up",
+      "answer": "{{member}} wrote {{documents}} documents last year. Open the profile for the full record.",
+      "noDocuments": "The data has no documents count for {{member}}. Open the profile for the full record.",
+      "unknown": "No serving member by that name. Pick a name from the list."
+    },
+    "politicianExperience": {
+      "title": "How experienced is the chamber?",
+      "lead": "Members by years in the Riksdag.",
+      "years": "Years in the Riksdag",
+      "members": "Members",
+      "band": "{{from}}–{{to}} years",
+      "bandOne": "{{from}} years",
+      "bandUp": "{{from}} years or more",
+      "explainer": "Serving members counted by whole years in the Riksdag, from their days in the Riksdag in all: {{count}} serving members.",
+      "source": "Source: the member export (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Serving members by years in the Riksdag"
       }
     },
     "related": "More dashboards",
@@ -2124,7 +2203,56 @@
   "profiles": {
     "crumbLabel": "Breadcrumb",
     "member": {
-      "role": "Member of the Riksdag"
+      "role": "Member of the Riksdag",
+      "failed": "The member’s figures could not be loaded. The free figure above still holds.",
+      "forParty": "the {{party}}",
+      "noParty": "no party",
+      "summary": {
+        "lead": "{{name}} sits for {{party}} and has spent {{years}} years in the Riksdag.",
+        "leadOne": "{{name}} sits for {{party}} and has spent 1 year in the Riksdag.",
+        "leadNoDays": "{{name}} sits for {{party}}.",
+        "present": "They were present for {{present}} of votes in the last year, {{comparison}}.",
+        "presentAlone": "They were present for {{present}} of votes in the last year.",
+        "rebelNone": "They did not vote against the party line in the last year.",
+        "rebel": "They voted against the party line in {{rate}} of their votes in the last year.",
+        "notInRisk": "The member risk summary has no votes for them in the last year.",
+        "documents": "They wrote {{documents}} documents last year; the typical member wrote {{median}}."
+      },
+      "compare": {
+        "more-more": "more than the party and the chamber",
+        "less-less": "less than the party and the chamber",
+        "same-same": "as often as the party and the chamber",
+        "more-less": "more than the party but less than the chamber",
+        "less-more": "less than the party but more than the chamber",
+        "more-same": "more than the party and as often as the chamber",
+        "less-same": "less than the party and as often as the chamber",
+        "same-more": "as often as the party and more than the chamber",
+        "same-less": "as often as the party and less than the chamber",
+        "chamber": {
+          "more": "more than the chamber",
+          "less": "less than the chamber",
+          "same": "as often as the chamber"
+        }
+      },
+      "figure": {
+        "present": "Votes present for in the last year",
+        "rebel": "Votes against the party line in the last year",
+        "votes": "Votes in the chamber in the last year",
+        "documents": "Documents written last year; the typical member wrote {{median}}",
+        "documentsAlone": "Documents written last year"
+      },
+      "na": {
+        "notInRisk": "Not available: this member is not in the summary that holds attendance for the last year.",
+        "noParty": "Not applicable: this member sits for no party.",
+        "documents": "The data has no documents count for this member."
+      },
+      "bars": {
+        "title": "Attendance: {{name}}, the party and the chamber",
+        "titleChamber": "Attendance: {{name}} and the chamber",
+        "note": "Share of votes present for: {{name}} in the last year, {{party}} and the whole chamber in {{year}}.",
+        "noteChamber": "Share of votes present for: {{name}} in the last year and the whole chamber in {{year}}.",
+        "chamber": "The chamber"
+      }
     },
     "minister": {
       "summary": "{{name}} has been {{title}} for the {{party}} since {{since}} and has put {{count}} bills to the Riksdag as a minister.",
@@ -2273,7 +2401,7 @@
         "figures": "Key figures, ready to copy and cite",
         "comparison": "How their attendance compares with the party and the chamber",
         "votes": "Their voting record, vote by vote",
-        "against": "Every vote against the party line"
+        "against": "How often they vote against the party line"
       },
       "minister": {
         "figures": "Key figures, ready to copy and cite",

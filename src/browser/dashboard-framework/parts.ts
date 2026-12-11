@@ -18,9 +18,12 @@ import { alertIcon, el, fileName, placeholder } from './dom.js';
 import { figureDisplay, formatChange, type ResolvedFigure } from './model.js';
 import type { CsvSource, Figure, ViewContext } from './types.js';
 
+/** Dashboard pages that sit at the site root rather than under `dashboards/`. */
+const ROOT_PAGES: Readonly<Record<string, string>> = { politician: 'politician-dashboard.html' };
+
 /** The address of a dashboard page, as quoted in copy and citation texts. */
 export function dashboardUrl(slug: string): string {
-  return `riksdagsmonitor.com/dashboards/${slug}.html`;
+  return `riksdagsmonitor.com/${ROOT_PAGES[slug] ?? `dashboards/${slug}.html`}`;
 }
 
 /** Where a quoted text points, and the data date it gives (`null`: left out). */

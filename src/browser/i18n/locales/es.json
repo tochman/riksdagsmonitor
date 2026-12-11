@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Saltar al contenido principal",
-    "politician_career_productivity_analytics": "👤 Carrera política y análisis de productividad",
-    "comprehensive_analysis_of_sweden_s": "Análisis completo de los 349 parlamentarios suecos.",
-    "work_in_progress_demo_data": "⚠️ En desarrollo – Datos de demostración",
-    "this_dashboard_is_currently_under": "Este panel está en desarrollo y muestra <strong>datos de demostración</strong>.",
-    "real_cia_csv_data_integration": "La integración de datos CSV CIA reales está pendiente. No utilice estas visualizaciones para la toma de decisiones.",
-    "top_10_most_productive": "📊 Top 10 más productivos",
-    "loading_data": "Cargando datos...",
-    "top_10_most_influential": "🌟 Top 10 más influyentes",
-    "top_10_rising_stars": "⭐ Top 10 estrellas emergentes",
-    "top_10_most_controversial": "⚡ Top 10 más controversiales",
-    "career_trajectory_analysis": "📈 Análisis de trayectoria profesional",
-    "productivity_vs_influence": "💼 Productividad vs. Influencia",
-    "experience_distribution": "🎓 Distribución de experiencia",
-    "page_title": "Carrera política y análisis de productividad | Riksdagsmonitor"
+    "page_title": "Diputados: lo que hace cada miembro del Riksdag | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Saltar al contenido principal",
@@ -1699,13 +1685,106 @@
       "explainer": "La puntuación de riesgo media de los diputados de cada partido, ponderada por el número de diputados. No se cuentan los diputados sin partido. Diputados contados: {{members}}."
     },
     "politician": {
-      "title": "Diputados por nivel de riesgo",
-      "finding": "Nivel de riesgo de la mayoría de los diputados: {{level}} ({{count}} de {{total}})",
-      "explainer": "Cuántos diputados tienen un nivel de riesgo bajo, medio o alto. Diputados contados: {{total}}.",
-      "levels": {
-        "low": "Bajo",
-        "medium": "Medio",
-        "high": "Alto"
+      "name": "Diputados",
+      "lede": "Lo que hace cada miembro del Riksdag: documentos, votos y asistencia.",
+      "title": "Los diputados que más documentos escribieron el último año",
+      "measure": "Medida",
+      "measures": {
+        "documents": "Documentos",
+        "votes": "Votos emitidos",
+        "absence": "Ausencia"
+      },
+      "member": "Diputado",
+      "label": "{{name}} ({{party}})",
+      "independent": "independiente",
+      "summary": {
+        "concentration": "Unos pocos diputados escriben la mayoría de los documentos del Riksdag. En el último año, {{half}} de {{members}} diputados escribieron la mitad, y el diputado típico escribió {{median}}.",
+        "topParty": "De los diez que más escribieron, {{count}} son de {{party}}.",
+        "pick": "Elija un diputado para ver su año en cifras y abrir su perfil."
+      },
+      "finding": {
+        "documents": "Diez diputados escribieron el {{share}} de los documentos del Riksdag el último año",
+        "documentsFew": "{{count}} diputados escribieron el {{share}} de los documentos del Riksdag el último año",
+        "votes": "{{count}} diputados emitieron {{votes}} votos el último año, la mayor cifra de todos",
+        "votesOne": "{{name}} emitió más votos que nadie el último año: {{votes}}",
+        "absence": "{{name}} faltó a más votaciones que nadie el último año: {{share}}"
+      },
+      "figure": {
+        "median": "Documentos que escribió el diputado típico el último año",
+        "half": "Diputados que escribieron la mitad de todos los documentos",
+        "hundred": "Diputados que escribieron 100 o más",
+        "serving": "Diputados en ejercicio"
+      },
+      "note": {
+        "documents": "Documentos (mociones, preguntas y otros escritos) del último año, según la exportación de diputados, documento más reciente {{date}}.",
+        "documentsNoDate": "Documentos (mociones, preguntas y otros escritos) del último año, según la exportación de diputados.",
+        "votes": "Votos emitidos en la cámara el último año.",
+        "absence": "Proporción de votaciones de la cámara a las que faltó cada diputado el último año."
+      },
+      "notInRisk": "{{count}} diputados en ejercicio no figuran en el resumen de riesgos de los diputados, así que no tienen cifras de votos.",
+      "notInRiskOne": "1 diputado en ejercicio no figura en el resumen de riesgos de los diputados, así que no tiene cifras de votos.",
+      "source": "Los diez diputados en ejercicio más altos en la medida. Fuentes: la exportación de diputados (view_riksdagen_politician_sample: documents_last_year, total_documents) y el resumen de riesgos de los diputados (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Documentos escritos el último año por los diez diputados más activos",
+          "votes": "Votos emitidos el último año por los diez diputados con más",
+          "absence": "Proporción de votaciones perdidas el último año por los diez diputados que más faltaron"
+        }
+      },
+      "drill": {
+        "title": "el último año en cifras",
+        "what": "el año del diputado",
+        "more": "El historial completo está en el perfil.",
+        "documents": "Documentos el último año",
+        "documentsTotal": "Documentos en total",
+        "absence": "Ausente de votaciones el último año",
+        "votes": "Votos el último año",
+        "profile": "Abrir el perfil de este diputado",
+        "notInRisk": "n/d: no figura en el resumen de riesgos de los diputados",
+        "none": "n/d: no figura en los datos"
+      },
+      "youGet": {
+        "summary": "Lo concentrada que está la escritura en el Riksdag: cuántos diputados escriben la mitad de los documentos y cuánto escribe el diputado típico.",
+        "figures": "Los documentos del diputado típico, los diputados que escribieron la mitad, los que escribieron 100 o más y los diputados en ejercicio, con fecha y fuente.",
+        "comparison": "Los diez diputados más altos en documentos, votos emitidos o ausencia el último año.",
+        "drill": "El último año de cada diputado en cifras, con enlace a su perfil."
+      }
+    },
+    "politicianDocuments": {
+      "title": "¿Cuántos documentos escriben la mayoría de los diputados?",
+      "lead": "Diputados según el número de documentos del último año.",
+      "documents": "Documentos el último año",
+      "members": "Diputados",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} o más",
+      "explainer": "Diputados en ejercicio contados según los documentos (mociones, preguntas y otros escritos) que escribieron el último año: {{count}} diputados en ejercicio.",
+      "source": "Fuente: la exportación de diputados (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Diputados en ejercicio según los documentos escritos el último año"
+      }
+    },
+    "politicianLookup": {
+      "title": "Buscar un diputado",
+      "lead": "Encuentre a un diputado en ejercicio por su nombre y abra su perfil.",
+      "lookupLabel": "Nombre del diputado",
+      "lookupButton": "Buscar",
+      "answer": "{{member}} escribió {{documents}} documentos el último año. Abra el perfil para ver el historial completo.",
+      "noDocuments": "Los datos no tienen número de documentos para {{member}}. Abra el perfil para ver el historial completo.",
+      "unknown": "Ningún diputado en ejercicio con ese nombre. Elija un nombre de la lista."
+    },
+    "politicianExperience": {
+      "title": "¿Qué experiencia tiene la cámara?",
+      "lead": "Diputados según sus años en el Riksdag.",
+      "years": "Años en el Riksdag",
+      "members": "Diputados",
+      "band": "{{from}}–{{to}} años",
+      "bandOne": "{{from}} años",
+      "bandUp": "{{from}} años o más",
+      "explainer": "Diputados en ejercicio contados por años completos en el Riksdag, a partir de todos sus días en el Riksdag: {{count}} diputados en ejercicio.",
+      "source": "Fuente: la exportación de diputados (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Diputados en ejercicio según sus años en el Riksdag"
       }
     },
     "related": "Más paneles",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "Ruta de navegación",
-    "member": { "role": "Miembro del Riksdag" },
+    "member": {
+      "role": "Miembro del Riksdag",
+      "failed": "No se pudieron cargar las cifras del diputado. La cifra gratuita de arriba sigue siendo válida.",
+      "forParty": "{{party}}",
+      "noParty": "ningún partido",
+      "summary": {
+        "lead": "{{name}} representa a {{party}} y lleva {{years}} años en el Riksdag.",
+        "leadOne": "{{name}} representa a {{party}} y lleva 1 año en el Riksdag.",
+        "leadNoDays": "{{name}} representa a {{party}}.",
+        "present": "Estuvo presente en el {{present}} de las votaciones el último año, {{comparison}}.",
+        "presentAlone": "Estuvo presente en el {{present}} de las votaciones el último año.",
+        "rebelNone": "No votó contra la línea del partido el último año.",
+        "rebel": "Votó contra la línea del partido en el {{rate}} de sus votos el último año.",
+        "notInRisk": "El resumen de riesgos de los diputados no tiene votos suyos del último año.",
+        "documents": "Escribió {{documents}} documentos el último año; el diputado típico escribió {{median}}."
+      },
+      "compare": {
+        "more-more": "más que el partido y la cámara",
+        "less-less": "menos que el partido y la cámara",
+        "same-same": "tanto como el partido y la cámara",
+        "more-less": "más que el partido pero menos que la cámara",
+        "less-more": "menos que el partido pero más que la cámara",
+        "more-same": "más que el partido y tanto como la cámara",
+        "less-same": "menos que el partido y tanto como la cámara",
+        "same-more": "tanto como el partido y más que la cámara",
+        "same-less": "tanto como el partido y menos que la cámara",
+        "chamber": { "more": "más que la cámara", "less": "menos que la cámara", "same": "tanto como la cámara" }
+      },
+      "figure": {
+        "present": "Votaciones en las que estuvo presente el último año",
+        "rebel": "Votos contra la línea del partido el último año",
+        "votes": "Votos en la cámara el último año",
+        "documents": "Documentos escritos el último año; el diputado típico escribió {{median}}",
+        "documentsAlone": "Documentos escritos el último año"
+      },
+      "na": {
+        "notInRisk": "No disponible: este diputado no figura en el resumen que contiene la asistencia del último año.",
+        "noParty": "No aplicable: este diputado no representa a ningún partido.",
+        "documents": "Los datos no tienen número de documentos para este diputado."
+      },
+      "bars": {
+        "title": "Asistencia: {{name}}, el partido y la cámara",
+        "titleChamber": "Asistencia: {{name}} y la cámara",
+        "note": "Proporción de votaciones con presencia: {{name}} el último año, {{party}} y toda la cámara en {{year}}.",
+        "noteChamber": "Proporción de votaciones con presencia: {{name}} el último año y toda la cámara en {{year}}.",
+        "chamber": "La cámara"
+      }
+    },
     "minister": {
       "summary": "{{name}} es {{title}} por {{party}} desde el {{since}} y ha presentado {{count}} proyectos de ley al Riksdag como ministro.",
       "ministry": "{{ministry}} envió {{bills}} proyectos de ley en {{year}}, el {{rank}} mayor número.",
@@ -2179,7 +2305,7 @@
       "title": "Las cifras y el historial de votaciones son para suscriptores",
       "leadMember": "Todo lo anterior es gratis. Los suscriptores también ven, para este miembro:",
       "leadMinister": "Todo lo anterior es gratis. Los suscriptores también ven, para este ministro:",
-      "member": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara su asistencia con la del partido y la cámara", "votes": "Su historial de votaciones, votación a votación", "against": "Cada voto en contra de la línea del partido" },
+      "member": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara su asistencia con la del partido y la cámara", "votes": "Su historial de votaciones, votación a votación", "against": "Con qué frecuencia vota en contra de la línea del partido" },
       "minister": { "figures": "Cifras clave, listas para copiar y citar", "comparison": "Cómo se compara el ministerio con los demás", "posts": "Cada cargo que ha ocupado" },
       "subscribe": "Suscríbete para ver el perfil completo",
       "signIn": "¿Ya eres suscriptor? Inicia sesión"

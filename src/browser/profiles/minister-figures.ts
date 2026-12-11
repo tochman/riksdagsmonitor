@@ -52,14 +52,15 @@ function csvRows(body: string): CSVRow[] {
   return parsed.data;
 }
 
-async function readCsv(fetchFn: BillingFetch, path: string): Promise<CSVRow[]> {
+/** Read a prepared CSV; fails on an HTTP error or a parse error. Shared with the member figures (U12). */
+export async function readCsv(fetchFn: BillingFetch, path: string): Promise<CSVRow[]> {
   const response = await fetchFn(path, { ...REQUEST, headers: { Accept: 'text/csv' } });
   if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
   return csvRows(await response.text());
 }
 
 /** The data dates; `null` when they cannot be read (the figures then go without a date). */
-async function readDates(fetchFn: BillingFetch): Promise<DataDates | null> {
+export async function readDates(fetchFn: BillingFetch): Promise<DataDates | null> {
   try {
     const response = await fetchFn(DATA_DATES_FILE, { ...REQUEST, headers: { Accept: 'application/json' } });
     return response.ok ? parseDataDates(await response.json()) : null;

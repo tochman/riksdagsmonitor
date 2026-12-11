@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Hoppa till huvudinnehåll",
-    "politician_career_productivity_analytics": "👤 Politikers karriär och produktivitetsanalys",
-    "comprehensive_analysis_of_sweden_s": "Omfattande analys av Sveriges 349 riksdagsledamöter: karriärbanor, produktivitetsmått och inflytanderankningar baserade på CIA-underrättelseplattformens data.",
-    "work_in_progress_demo_data": "⚠️ Under utveckling – Demodata",
-    "this_dashboard_is_currently_under": "Denna instrumentpanel är under utveckling och visar <strong>platshållar-/exempeldata</strong> i demonstrationssyfte.",
-    "real_cia_csv_data_integration": "Integration av riktiga CIA CSV-data pågår. Använd inte dessa visualiseringar för beslutsfattande.",
-    "top_10_most_productive": "📊 Topp 10 mest produktiva",
-    "loading_data": "Laddar data...",
-    "top_10_most_influential": "🌟 Topp 10 mest inflytelserika",
-    "top_10_rising_stars": "⭐ Topp 10 stigande stjärnor",
-    "top_10_most_controversial": "⚡ Topp 10 mest kontroversiella",
-    "career_trajectory_analysis": "📈 Karriärbaneanalys",
-    "productivity_vs_influence": "💼 Produktivitet vs. Inflytande",
-    "experience_distribution": "🎓 Erfarenhetsfördelning",
-    "page_title": "Politikers karriär och produktivitetsanalys | Riksdagsmonitor"
+    "page_title": "Politiker: vad varje riksdagsledamot gör | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Hoppa till huvudinnehåll",
@@ -1699,13 +1685,106 @@
       "explainer": "Den genomsnittliga riskpoängen för varje partis ledamöter, viktad efter antalet ledamöter. Ledamöter utan parti räknas inte. Räknade ledamöter: {{members}}."
     },
     "politician": {
-      "title": "Ledamöter per risknivå",
-      "finding": "Risknivån som flest ledamöter har: {{level}} ({{count}} av {{total}})",
-      "explainer": "Hur många ledamöter som har låg, medel eller hög risknivå. Räknade ledamöter: {{total}}.",
-      "levels": {
-        "low": "Låg",
-        "medium": "Medel",
-        "high": "Hög"
+      "name": "Politiker",
+      "lede": "Vad varje riksdagsledamot gör: dokument, omröstningar och närvaro.",
+      "title": "Ledamöterna som skrev flest dokument det senaste året",
+      "measure": "Mått",
+      "measures": {
+        "documents": "Dokument",
+        "votes": "Avgivna röster",
+        "absence": "Frånvaro"
+      },
+      "member": "Ledamot",
+      "label": "{{name}} ({{party}})",
+      "independent": "partilös",
+      "summary": {
+        "concentration": "Ett fåtal ledamöter skriver de flesta av riksdagens dokument. Under det senaste året skrev {{half}} av {{members}} ledamöter hälften av dem, och den typiska ledamoten skrev {{median}}.",
+        "topParty": "Av de tio som skrev mest kommer {{count}} från {{party}}.",
+        "pick": "Välj en ledamot för att se ledamotens år i siffror och öppna profilen."
+      },
+      "finding": {
+        "documents": "Tio ledamöter skrev {{share}} av riksdagens dokument det senaste året",
+        "documentsFew": "{{count}} ledamöter skrev {{share}} av riksdagens dokument det senaste året",
+        "votes": "{{count}} ledamöter avgav {{votes}} röster det senaste året, flest av alla ledamöter",
+        "votesOne": "{{name}} avgav flest röster det senaste året: {{votes}}",
+        "absence": "{{name}} missade flest omröstningar det senaste året: {{share}}"
+      },
+      "figure": {
+        "median": "Dokument som den typiska ledamoten skrev det senaste året",
+        "half": "Ledamöter som skrev hälften av alla dokument",
+        "hundred": "Ledamöter som skrev 100 eller fler",
+        "serving": "Sittande ledamöter"
+      },
+      "note": {
+        "documents": "Dokument (motioner, frågor och andra handlingar) skrivna det senaste året, räknade i ledamotsexporten, senaste dokument {{date}}.",
+        "documentsNoDate": "Dokument (motioner, frågor och andra handlingar) skrivna det senaste året, räknade i ledamotsexporten.",
+        "votes": "Avgivna röster i kammaren det senaste året.",
+        "absence": "Andel av kammarens omröstningar som varje ledamot missade det senaste året."
+      },
+      "notInRisk": "{{count}} sittande ledamöter finns inte i ledamöternas risksammanställning och har därför inga röstsiffror.",
+      "notInRiskOne": "1 sittande ledamot finns inte i ledamöternas risksammanställning och har därför inga röstsiffror.",
+      "source": "De tio sittande ledamöter som ligger högst på måttet. Källor: ledamotsexporten (view_riksdagen_politician_sample: documents_last_year, total_documents) och ledamöternas risksammanställning (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Dokument skrivna det senaste året av de tio mest aktiva ledamöterna",
+          "votes": "Avgivna röster det senaste året för de tio ledamöter som avgav flest",
+          "absence": "Andel missade omröstningar det senaste året för de tio ledamöter som missade flest"
+        }
+      },
+      "drill": {
+        "title": "det senaste året i siffror",
+        "what": "ledamotens år",
+        "more": "Hela historiken finns på profilen.",
+        "documents": "Dokument det senaste året",
+        "documentsTotal": "Dokument totalt",
+        "absence": "Frånvarande vid omröstningar det senaste året",
+        "votes": "Röster det senaste året",
+        "profile": "Öppna ledamotens profil",
+        "notInRisk": "saknas: finns inte i ledamöternas risksammanställning",
+        "none": "saknas: finns inte i datan"
+      },
+      "youGet": {
+        "summary": "Hur koncentrerat riksdagens skrivande är: hur många ledamöter som skriver hälften av alla dokument, och vad den typiska ledamoten skriver.",
+        "figures": "Den typiska ledamotens dokument, ledamöterna som skrev hälften av dem, de med 100 eller fler och de sittande ledamöterna, med datum och källa.",
+        "comparison": "De tio ledamöter som ligger högst på dokument, avgivna röster eller frånvaro det senaste året.",
+        "drill": "Varje ledamots senaste år i siffror, med länk till profilen."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Hur många dokument skriver de flesta ledamöter?",
+      "lead": "Ledamöter efter antal dokument det senaste året.",
+      "documents": "Dokument det senaste året",
+      "members": "Ledamöter",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} eller fler",
+      "explainer": "Sittande ledamöter räknade efter de dokument (motioner, frågor och andra handlingar) de skrev det senaste året: {{count}} sittande ledamöter.",
+      "source": "Källa: ledamotsexporten (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Sittande ledamöter efter dokument skrivna det senaste året"
+      }
+    },
+    "politicianLookup": {
+      "title": "Slå upp en ledamot",
+      "lead": "Hitta en sittande ledamot efter namn och öppna profilen.",
+      "lookupLabel": "Ledamotens namn",
+      "lookupButton": "Slå upp",
+      "answer": "{{member}} skrev {{documents}} dokument det senaste året. Öppna profilen för hela historiken.",
+      "noDocuments": "Datan har inget antal dokument för {{member}}. Öppna profilen för hela historiken.",
+      "unknown": "Ingen sittande ledamot med det namnet. Välj ett namn i listan."
+    },
+    "politicianExperience": {
+      "title": "Hur erfaren är kammaren?",
+      "lead": "Ledamöter efter år i riksdagen.",
+      "years": "År i riksdagen",
+      "members": "Ledamöter",
+      "band": "{{from}}–{{to}} år",
+      "bandOne": "{{from}} år",
+      "bandUp": "{{from}} år eller mer",
+      "explainer": "Sittande ledamöter räknade efter hela år i riksdagen, utifrån deras totala antal dagar i riksdagen: {{count}} sittande ledamöter.",
+      "source": "Källa: ledamotsexporten (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Sittande ledamöter efter år i riksdagen"
       }
     },
     "related": "Fler översikter",
@@ -2124,7 +2203,56 @@
   "profiles": {
     "crumbLabel": "Brödsmulor",
     "member": {
-      "role": "Riksdagsledamot"
+      "role": "Riksdagsledamot",
+      "failed": "Ledamotens siffror kunde inte laddas. Gratissiffran ovan gäller fortfarande.",
+      "forParty": "{{party}}",
+      "noParty": "inget parti",
+      "summary": {
+        "lead": "{{name}} sitter för {{party}} och har varit {{years}} år i riksdagen.",
+        "leadOne": "{{name}} sitter för {{party}} och har varit 1 år i riksdagen.",
+        "leadNoDays": "{{name}} sitter för {{party}}.",
+        "present": "Ledamoten var närvarande vid {{present}} av omröstningarna det senaste året, {{comparison}}.",
+        "presentAlone": "Ledamoten var närvarande vid {{present}} av omröstningarna det senaste året.",
+        "rebelNone": "Ledamoten röstade inte mot partilinjen det senaste året.",
+        "rebel": "Ledamoten röstade mot partilinjen i {{rate}} av sina röster det senaste året.",
+        "notInRisk": "Ledamöternas risksammanställning har inga omröstningar för ledamoten det senaste året.",
+        "documents": "Ledamoten skrev {{documents}} dokument det senaste året; den typiska ledamoten skrev {{median}}."
+      },
+      "compare": {
+        "more-more": "oftare än partiet och kammaren",
+        "less-less": "mer sällan än partiet och kammaren",
+        "same-same": "lika ofta som partiet och kammaren",
+        "more-less": "oftare än partiet men mer sällan än kammaren",
+        "less-more": "mer sällan än partiet men oftare än kammaren",
+        "more-same": "oftare än partiet och lika ofta som kammaren",
+        "less-same": "mer sällan än partiet och lika ofta som kammaren",
+        "same-more": "lika ofta som partiet och oftare än kammaren",
+        "same-less": "lika ofta som partiet och mer sällan än kammaren",
+        "chamber": {
+          "more": "oftare än kammaren",
+          "less": "mer sällan än kammaren",
+          "same": "lika ofta som kammaren"
+        }
+      },
+      "figure": {
+        "present": "Omröstningar närvarande vid det senaste året",
+        "rebel": "Röster mot partilinjen det senaste året",
+        "votes": "Röster i kammaren det senaste året",
+        "documents": "Dokument skrivna det senaste året; den typiska ledamoten skrev {{median}}",
+        "documentsAlone": "Dokument skrivna det senaste året"
+      },
+      "na": {
+        "notInRisk": "Saknas: ledamoten finns inte i sammanställningen som har närvaron för det senaste året.",
+        "noParty": "Gäller inte: ledamoten sitter inte för något parti.",
+        "documents": "Datan har inget antal dokument för ledamoten."
+      },
+      "bars": {
+        "title": "Närvaro: {{name}}, partiet och kammaren",
+        "titleChamber": "Närvaro: {{name}} och kammaren",
+        "note": "Andel omröstningar närvarande vid: {{name}} det senaste året, {{party}} och hela kammaren {{year}}.",
+        "noteChamber": "Andel omröstningar närvarande vid: {{name}} det senaste året och hela kammaren {{year}}.",
+        "chamber": "Kammaren"
+      }
     },
     "minister": {
       "summary": "{{name}} har varit {{title}} för {{party}} sedan {{since}} och har lämnat {{count}} propositioner till riksdagen som statsråd.",
@@ -2273,7 +2401,7 @@
         "figures": "Nyckeltal, klara att kopiera och citera",
         "comparison": "Hur närvaron står sig mot partiet och kammaren",
         "votes": "Röstningshistoriken, omröstning för omröstning",
-        "against": "Varje röst mot partilinjen"
+        "against": "Hur ofta ledamoten röstar mot partilinjen"
       },
       "minister": {
         "figures": "Nyckeltal, klara att kopiera och citera",

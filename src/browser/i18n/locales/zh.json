@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "跳转到主要内容",
-    "politician_career_productivity_analytics": "👤 政治家职业与生产力分析",
-    "comprehensive_analysis_of_sweden_s": "瑞典349名国会议员的综合分析。",
-    "work_in_progress_demo_data": "⚠️ 开发中 – 演示数据",
-    "this_dashboard_is_currently_under": "此仪表板正在开发中，显示<strong>演示数据</strong>。",
-    "real_cia_csv_data_integration": "真实CIA CSV数据集成待定。请勿将这些可视化用于决策。",
-    "top_10_most_productive": "📊 生产力最高的前10名",
-    "loading_data": "正在加载数据...",
-    "top_10_most_influential": "🌟 最具影响力的前10名",
-    "top_10_rising_stars": "⭐ 冉冉升起的新星前10名",
-    "top_10_most_controversial": "⚡ 最具争议的前10名",
-    "career_trajectory_analysis": "📈 职业轨迹分析",
-    "productivity_vs_influence": "💼 生产力 vs. 影响力",
-    "experience_distribution": "🎓 经验分布",
-    "page_title": "政治家职业与生产力分析 | Riksdagsmonitor"
+    "page_title": "议员：议会每位议员在做什么 | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "跳转到主要内容",
@@ -1699,13 +1685,106 @@
       "explainer": "各党议员的平均风险分数，按议员人数加权。无党派议员不计入。统计的议员：{{members}}。"
     },
     "politician": {
-      "title": "各风险等级的议员",
-      "finding": "大多数议员的风险等级：{{level}}（{{total}}人中的{{count}}人）",
-      "explainer": "风险等级为低、中、高的议员人数。统计的议员：{{total}}。",
-      "levels": {
-        "low": "低",
-        "medium": "中",
-        "high": "高"
+      "name": "议员",
+      "lede": "议会每位议员在做什么：文件、投票和出席。",
+      "title": "过去一年撰写文件最多的议员",
+      "measure": "指标",
+      "measures": {
+        "documents": "文件",
+        "votes": "投票数",
+        "absence": "缺席"
+      },
+      "member": "议员",
+      "label": "{{name}}（{{party}}）",
+      "independent": "无党派",
+      "summary": {
+        "concentration": "少数议员撰写了议会的大部分文件。过去一年，{{members}}名议员中有{{half}}名撰写了其中一半，典型议员撰写了{{median}}份。",
+        "topParty": "在撰写最多的十人中，有{{count}}人来自{{party}}。",
+        "pick": "选择一位议员，查看其一年的数字并打开其简介。"
+      },
+      "finding": {
+        "documents": "过去一年，十名议员撰写了议会{{share}}的文件",
+        "documentsFew": "过去一年，{{count}}名议员撰写了议会{{share}}的文件",
+        "votes": "过去一年，{{count}}名议员投出{{votes}}票，是所有议员中最多的",
+        "votesOne": "过去一年投票最多的是{{name}}：{{votes}}票",
+        "absence": "过去一年缺席表决最多的是{{name}}：{{share}}"
+      },
+      "figure": {
+        "median": "典型议员过去一年撰写的文件",
+        "half": "撰写全部文件一半的议员",
+        "hundred": "撰写100份或以上的议员",
+        "serving": "现任议员"
+      },
+      "note": {
+        "documents": "按议员导出数据统计的过去一年撰写的文件（动议、质询及其他文件），最新文件{{date}}。",
+        "documentsNoDate": "按议员导出数据统计的过去一年撰写的文件（动议、质询及其他文件）。",
+        "votes": "过去一年在全体会议上投出的票。",
+        "absence": "过去一年每位议员缺席的全体会议表决比例。"
+      },
+      "notInRisk": "{{count}}名现任议员不在议员风险摘要中，因此没有投票数字。",
+      "notInRiskOne": "1名现任议员不在议员风险摘要中，因此没有投票数字。",
+      "source": "该指标最高的十名现任议员。来源：议员导出数据（view_riksdagen_politician_sample: documents_last_year, total_documents）和议员风险摘要（view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate）。",
+      "table": {
+        "caption": {
+          "documents": "最活跃的十名议员过去一年撰写的文件",
+          "votes": "投票最多的十名议员过去一年的投票数",
+          "absence": "缺席最多的十名议员过去一年的缺席比例"
+        }
+      },
+      "drill": {
+        "title": "过去一年的数字",
+        "what": "议员的一年",
+        "more": "完整记录在简介中。",
+        "documents": "过去一年的文件",
+        "documentsTotal": "文件总数",
+        "absence": "过去一年缺席表决",
+        "votes": "过去一年的投票",
+        "profile": "打开该议员的简介",
+        "notInRisk": "不适用：不在议员风险摘要中",
+        "none": "不适用：不在数据中"
+      },
+      "youGet": {
+        "summary": "议会的撰写有多集中：多少议员撰写了全部文件的一半，典型议员撰写多少。",
+        "figures": "典型议员的文件、撰写一半的议员、撰写100份或以上的议员和现任议员，附日期和来源。",
+        "comparison": "过去一年在文件、投票数或缺席方面最高的十名议员。",
+        "drill": "每位议员过去一年的数字，并链接到其简介。"
+      }
+    },
+    "politicianDocuments": {
+      "title": "大多数议员撰写多少文件？",
+      "lead": "按过去一年文件数量划分的议员。",
+      "documents": "过去一年的文件",
+      "members": "议员",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}}或以上",
+      "explainer": "按过去一年撰写的文件（动议、质询及其他文件）统计的现任议员：{{count}}名现任议员。",
+      "source": "来源：议员导出数据（view_riksdagen_politician_sample: documents_last_year）。",
+      "table": {
+        "caption": "按过去一年撰写文件数划分的现任议员"
+      }
+    },
+    "politicianLookup": {
+      "title": "查找议员",
+      "lead": "按姓名查找任何现任议员并打开其简介。",
+      "lookupLabel": "议员姓名",
+      "lookupButton": "查找",
+      "answer": "{{member}}过去一年撰写了{{documents}}份文件。打开简介查看完整记录。",
+      "noDocuments": "数据中没有{{member}}的文件数量。打开简介查看完整记录。",
+      "unknown": "没有该姓名的现任议员。请从列表中选择姓名。"
+    },
+    "politicianExperience": {
+      "title": "全体会议的经验如何？",
+      "lead": "按在议会年数划分的议员。",
+      "years": "在议会的年数",
+      "members": "议员",
+      "band": "{{from}}–{{to}}年",
+      "bandOne": "{{from}}年",
+      "bandUp": "{{from}}年或以上",
+      "explainer": "按在议会的全部天数换算的整年数统计的现任议员：{{count}}名现任议员。",
+      "source": "来源：议员导出数据（view_riksdagen_politician_sample: total_days_served_parliament）。",
+      "table": {
+        "caption": "按在议会年数划分的现任议员"
       }
     },
     "related": "更多仪表板",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "面包屑导航",
-    "member": { "role": "议会议员" },
+    "member": {
+      "role": "议会议员",
+      "failed": "无法加载该议员的数字。上方的免费数字仍然有效。",
+      "forParty": "{{party}}",
+      "noParty": "无党派",
+      "summary": {
+        "lead": "{{name}}代表{{party}}，已在议会任职{{years}}年。",
+        "leadOne": "{{name}}代表{{party}}，已在议会任职1年。",
+        "leadNoDays": "{{name}}代表{{party}}。",
+        "present": "过去一年出席了{{present}}的表决，{{comparison}}。",
+        "presentAlone": "过去一年出席了{{present}}的表决。",
+        "rebelNone": "过去一年没有违背党的路线投票。",
+        "rebel": "过去一年在{{rate}}的投票中违背了党的路线。",
+        "notInRisk": "议员风险摘要中没有该议员过去一年的投票。",
+        "documents": "过去一年撰写了{{documents}}份文件；典型议员撰写了{{median}}份。"
+      },
+      "compare": {
+        "more-more": "多于政党和全体会议",
+        "less-less": "少于政党和全体会议",
+        "same-same": "与政党和全体会议相当",
+        "more-less": "多于政党但少于全体会议",
+        "less-more": "少于政党但多于全体会议",
+        "more-same": "多于政党，与全体会议相当",
+        "less-same": "少于政党，与全体会议相当",
+        "same-more": "与政党相当，多于全体会议",
+        "same-less": "与政党相当，少于全体会议",
+        "chamber": { "more": "多于全体会议", "less": "少于全体会议", "same": "与全体会议相当" }
+      },
+      "figure": {
+        "present": "过去一年出席的表决",
+        "rebel": "过去一年违背党的路线的投票",
+        "votes": "过去一年在全体会议上的投票",
+        "documents": "过去一年撰写的文件；典型议员撰写了{{median}}份",
+        "documentsAlone": "过去一年撰写的文件"
+      },
+      "na": {
+        "notInRisk": "不可用：该议员不在包含过去一年出席情况的摘要中。",
+        "noParty": "不适用：该议员不属于任何政党。",
+        "documents": "数据中没有该议员的文件数量。"
+      },
+      "bars": {
+        "title": "出席：{{name}}、政党和全体会议",
+        "titleChamber": "出席：{{name}}和全体会议",
+        "note": "出席表决的比例：{{name}}为过去一年，{{party}}和整个全体会议为{{year}}年。",
+        "noteChamber": "出席表决的比例：{{name}}为过去一年，整个全体会议为{{year}}年。",
+        "chamber": "全体会议"
+      }
+    },
     "minister": {
       "summary": "{{name}}自{{since}}起代表{{party}}担任{{title}}，以大臣身份向议会提交了{{count}}项法案。",
       "ministry": "{{ministry}}在{{year}}年提交了{{bills}}项法案，数量排名{{rank}}。",
@@ -2179,7 +2305,7 @@
       "title": "数据和投票记录仅供订阅者查看",
       "leadMember": "以上内容全部免费。订阅者还能看到该议员的：",
       "leadMinister": "以上内容全部免费。订阅者还能看到该大臣的：",
-      "member": { "figures": "可直接复制和引用的关键数据", "comparison": "出席情况与政党和议会相比如何", "votes": "逐次表决的投票记录", "against": "每一次违背党的路线的投票" },
+      "member": { "figures": "可直接复制和引用的关键数据", "comparison": "出席情况与政党和议会相比如何", "votes": "逐次表决的投票记录", "against": "违背党的路线投票的频率" },
       "minister": { "figures": "可直接复制和引用的关键数据", "comparison": "该部与其他部相比如何", "posts": "担任过的每一个职位" },
       "subscribe": "订阅以查看完整资料",
       "signIn": "已经订阅？登录"

@@ -17,6 +17,11 @@
  * data date is the file's: the newest `latest_violation_date`, as on the
  * profile.
  *
+ * US-0106 U12 (AC11.2.5): the lookup also reads `profile-index.csv`, and a
+ * member who has a member profile page is named in the result as a link to
+ * it; anyone else stays plain text. The section renderer is shared with the
+ * Politician page's member lookup ({@link renderLookup}).
+ *
  * @author Hack23 AB
  * @license Apache-2.0
  */
@@ -26,32 +31,59 @@ import { el, findLead, replaceAfterHeading } from '../dashboard-framework/dom.js
 import { downloadPath, loadTables } from '../dashboard-framework/load.js';
 import { failedBox, loadingBars } from '../dashboard-framework/parts.js';
 import type { CsvSource, EmptyResult, LoadedTables, LoadResult, Translate, ViewContext } from '../dashboard-framework/types.js';
+import type { CSVRow } from '../shared/types.js';
 import { partyLabel } from './existing/common.js';
-import { show, viewKey } from './shared.js';
+import { cellText, show, viewKey } from './shared.js';
 import { SUMMARY_SOURCES, parseAttendanceMembersSummary, type AttendanceMember } from './summaries.js';
+import { PROFILE_SOURCES, isPersonId, profilePath } from './summaries/profiles.js';
 
 const ID = 'attendance-member';
 const key = (name: string): string => viewKey(ID, name);
 
-/** The members, sorted by last name, then first name. */
+/** The members, sorted by last name, then first name, and the person ids that have a member profile page. */
 export interface MemberData {
   readonly members: readonly AttendanceMember[];
+  readonly profiles: ReadonlySet<string>;
 }
 
-/** What the lookup offers: every member's name as a suggestion, and the answer for a name. */
+/** A link from a lookup's result to a member's profile: the name it wraps and where it goes. */
+export interface ProfileLink {
+  readonly name: string;
+  readonly href: string;
+}
+
+/** What a lookup offers: every member's name as a suggestion, the answer for a name, and the profile link for it. */
 export interface MemberLookup {
   readonly empty?: false;
   readonly suggestions: readonly string[];
   lookUp(query: string): string;
+  /** The profile link for the name's member; `null` when the member has no profile page or the name is unknown. */
+  profileOf?(query: string): ProfileLink | null;
 }
 
-/** The lookup's definition: its file, how the file is read and what it offers. */
-export interface MemberLookupView {
+/** A lookup's definition: its file, how the file is read and what it offers. Its texts live under its view id. */
+export interface LookupView<D> {
   readonly id: string;
   readonly slug: string;
   readonly sources: Readonly<Record<string, CsvSource>>;
-  prepare(tables: LoadedTables): MemberData;
-  build(data: MemberData, context: ViewContext): MemberLookup | EmptyResult;
+  prepare(tables: LoadedTables): D;
+  build(data: D, context: ViewContext): MemberLookup | EmptyResult;
+}
+
+/** The Attendance member lookup's definition. */
+export type MemberLookupView = LookupView<MemberData>;
+
+/** The person ids of the member profile pages in `profile-index.csv` rows. */
+export function memberProfiles(rows: readonly CSVRow[]): Set<string> {
+  return new Set(rows.flatMap((row) => {
+    const personId = cellText(row, 'person_id');
+    return cellText(row, 'kind') === 'member' && isPersonId(personId) ? [personId] : [];
+  }));
+}
+
+/** The link from a page under `dashboards/` to a member's profile page. */
+export function memberProfileHref(personId: string): string {
+  return `../${profilePath('member', personId)}`;
 }
 
 function fullName(member: AttendanceMember): string {
@@ -63,16 +95,15 @@ export function memberLabel(member: AttendanceMember, text: Translate): string {
   return member.party ? `${fullName(member)} (${partyLabel(member.party, text)})` : fullName(member);
 }
 
-function normalise(value: string): string {
+/** A name as the lookups compare it: trimmed, single-spaced, lower case. Shared with the Politician lookup. */
+export function normalise(value: string): string {
   return value.trim().replace(/\s+/g, ' ').toLocaleLowerCase('sv');
 }
 
 /** What the lookup says for a name: the member's attendance in the last year, no recorded votes, or pick from the list. */
 export function lookUpMember(data: MemberData, query: string, context: ViewContext): string {
   const { text } = context;
-  const wanted = normalise(query);
-  const member = wanted === '' ? undefined
-    : data.members.find((m) => normalise(memberLabel(m, text)) === wanted || normalise(fullName(m)) === wanted);
+  const member = findMember(data, query, text);
   if (!member) return text(key('memberUnknown'));
   if (member.presentShare === null || member.votes === null || member.votes <= 0) {
     return text(key('memberNone'), { name: fullName(member) });
@@ -84,10 +115,17 @@ export function lookUpMember(data: MemberData, query: string, context: ViewConte
   });
 }
 
+/** The member a name means: by "First Last (Party)" or by "First Last", ignoring case and spacing. */
+function findMember(data: MemberData, query: string, text: Translate): AttendanceMember | undefined {
+  const wanted = normalise(query);
+  return wanted === '' ? undefined
+    : data.members.find((m) => normalise(memberLabel(m, text)) === wanted || normalise(fullName(m)) === wanted);
+}
+
 function prepare(tables: LoadedTables): MemberData {
   const members = parseAttendanceMembersSummary(tables.members ?? [])
     .sort((a, b) => a.lastName.localeCompare(b.lastName, 'sv') || a.firstName.localeCompare(b.firstName, 'sv'));
-  return { members };
+  return { members, profiles: memberProfiles(tables.profiles ?? []) };
 }
 
 function build(data: MemberData, context: ViewContext): MemberLookup | EmptyResult {
@@ -95,6 +133,10 @@ function build(data: MemberData, context: ViewContext): MemberLookup | EmptyResu
   return {
     suggestions: data.members.map((m) => memberLabel(m, context.text)),
     lookUp: (query) => lookUpMember(data, query, context),
+    profileOf: (query) => {
+      const member = findMember(data, query, context.text);
+      return member && data.profiles.has(member.personId) ? { name: fullName(member), href: memberProfileHref(member.personId) } : null;
+    },
   };
 }
 
@@ -102,27 +144,51 @@ function build(data: MemberData, context: ViewContext): MemberLookup | EmptyResu
 export const attendanceMemberView: MemberLookupView = {
   id: ID,
   slug: 'attendance',
-  sources: { members: SUMMARY_SOURCES.attendanceMembers },
+  sources: { members: SUMMARY_SOURCES.attendanceMembers, profiles: PROFILE_SOURCES.index },
   prepare,
   build,
 };
 
+/** The element ids and `data-testid` prefix of one lookup's form. */
+export interface LookupIds {
+  /** `data-testid` prefix: `<prefix>-form`, `-input`, `-submit`, `-result`, `-profile-link`. */
+  readonly testid: string;
+  readonly input: string;
+  readonly list: string;
+}
+
+const ATTENDANCE_IDS: LookupIds = { testid: 'attendance-member', input: 'rm-attendance-member', list: 'rm-attendance-members' };
+
+/** Write `answer` into the result line, with the member's name as a link to the profile when there is one. */
+function showAnswer(output: HTMLElement, answer: string, link: ProfileLink | null, testid: string): void {
+  const at = link ? answer.indexOf(link.name) : -1;
+  if (!link || at < 0) {
+    output.textContent = answer;
+    return;
+  }
+  output.replaceChildren(
+    answer.slice(0, at),
+    el('a', { href: link.href, 'data-testid': `${testid}-profile-link` }, link.name),
+    answer.slice(at + link.name.length),
+  );
+}
+
 /** The lookup form: label, text field with the suggestions, button and live result line. */
-function lookupForm(lookup: MemberLookup, text: Translate): HTMLElement {
-  const form = el('form', { class: 'rm-dashboard-lookup', 'data-testid': 'attendance-member-form' });
+function lookupForm(lookup: MemberLookup, text: Translate, viewId: string, ids: LookupIds): HTMLElement {
+  const form = el('form', { class: 'rm-dashboard-lookup', 'data-testid': `${ids.testid}-form` });
   const input = el('input', {
-    id: 'rm-attendance-member', type: 'text', autocomplete: 'off', list: 'rm-attendance-members', 'data-testid': 'attendance-member-input',
+    id: ids.input, type: 'text', autocomplete: 'off', list: ids.list, 'data-testid': `${ids.testid}-input`,
   });
-  const button = el('button', { type: 'submit', 'data-testid': 'attendance-member-submit' }, text(key('lookupButton')));
-  const list = el('datalist', { id: 'rm-attendance-members' });
+  const button = el('button', { type: 'submit', 'data-testid': `${ids.testid}-submit` }, text(viewKey(viewId, 'lookupButton')));
+  const list = el('datalist', { id: ids.list });
   for (const name of lookup.suggestions) list.append(el('option', { value: name }));
-  const output = el('p', { class: 'rm-dashboard-lookup-result', 'aria-live': 'polite', 'data-testid': 'attendance-member-result' });
+  const output = el('p', { class: 'rm-dashboard-lookup-result', 'aria-live': 'polite', 'data-testid': `${ids.testid}-result` });
   const row = el('div', { class: 'rm-dashboard-lookup-row' });
   row.append(input, button);
-  form.append(el('label', { for: input.id }, text(key('lookupLabel'))), row, list, output);
+  form.append(el('label', { for: input.id }, text(viewKey(viewId, 'lookupLabel'))), row, list, output);
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    output.textContent = lookup.lookUp(input.value);
+    showAnswer(output, lookup.lookUp(input.value), lookup.profileOf?.(input.value) ?? null, ids.testid);
   });
   return form;
 }
@@ -143,10 +209,18 @@ export interface MemberLookupOptions {
  * failed state with Try again, and the data date under it in every state.
  */
 export async function renderMemberLookup(container: HTMLElement, options: MemberLookupOptions): Promise<void> {
+  await renderLookup(attendanceMemberView, ATTENDANCE_IDS, container, options);
+}
+
+/**
+ * Draw a lookup into its section: the Attendance member lookup and the
+ * Politician page's member lookup share this renderer.
+ */
+export async function renderLookup<D>(view: LookupView<D>, ids: LookupIds, container: HTMLElement, options: MemberLookupOptions): Promise<void> {
   const { text, lang } = options;
   const context: ViewContext = { text, lang };
-  const view = attendanceMemberView;
-  const heading = container.querySelector<HTMLElement>('[data-rm-part="heading"]') ?? el('h2', { 'data-rm-part': 'heading' }, text(key('title')));
+  const heading = container.querySelector<HTMLElement>('[data-rm-part="heading"]')
+    ?? el('h2', { 'data-rm-part': 'heading' }, text(viewKey(view.id, 'title')));
   const lead = findLead(container);
   const status = el('p', { class: 'rm-dashboard-status', 'data-rm-part': 'status', 'aria-live': 'polite', role: 'status' });
   const dateLine = el('p', { class: 'rm-dashboard-date', 'data-rm-part': 'data-date' });
@@ -157,7 +231,7 @@ export async function renderMemberLookup(container: HTMLElement, options: Member
     const date = dataDateFor(dates, downloadPath(view.sources));
     dateLine.hidden = date === null;
     dateLine.textContent = date === null ? '' : text('dashboardFramework.asOf.chart', { date: formatDataDate(date, lang) });
-  }, (error: unknown) => console.warn('Attendance member lookup: data dates not read:', error));
+  }, (error: unknown) => console.warn(`${view.id} lookup: data dates not read:`, error));
 
   const start = async (): Promise<void> => {
     container.setAttribute('aria-busy', 'true');
@@ -177,7 +251,7 @@ export async function renderMemberLookup(container: HTMLElement, options: Member
     }
     const lookup = view.build(view.prepare(outcome.tables), context);
     status.textContent = lookup.empty ? text('dashboardFramework.noData') : '';
-    display(status, ...(lookup.empty ? [] : [lookupForm(lookup, text)]));
+    display(status, ...(lookup.empty ? [] : [lookupForm(lookup, text, view.id, ids)]));
   };
   await start();
 }

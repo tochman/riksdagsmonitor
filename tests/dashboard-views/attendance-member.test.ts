@@ -42,6 +42,15 @@ const TABLES: LoadedTables = {
   ]),
 };
 
+/**
+ * The profile index (US-0106 U12): Anna has a member profile; Bo is in it only
+ * as a minister, so he has no member profile; Cecilia is not in it.
+ */
+const PROFILES = rows('kind,person_id,path,name,party,role_code,ministry_code,since,days,free_value,free_reason,free_as_of', [
+  'member,0100000000001,profiles/members/0100000000001.html,Anna Andersson,S,,,,1434,89.19,,2026-08-29',
+  'minister,0100000000002,profiles/ministers/0100000000002.html,Bo Ågren,M,Statsråd,Finansdepartementet,2025-09-09,355,5,,2026-08-30',
+]);
+
 const data = attendanceMemberView.prepare(TABLES);
 
 function lookup(): MemberLookup {
@@ -113,6 +122,24 @@ describe('attendanceMemberView — how often was one member present', () => {
     const retry = section.querySelector<HTMLButtonElement>('[data-testid="dashboard-retry"]')!;
     expect(retry).not.toBeNull();
     expect(attendanceMemberView.build(attendanceMemberView.prepare({ members: [] }), CONTEXT)).toEqual({ empty: true });
+  });
+
+  it('names a member who has a profile page as a link to it (AC11.2.5)', async () => {
+    const section = await render(async () => ({ ok: true, tables: { ...TABLES, profiles: PROFILES } }));
+    expect(ask(section, 'Anna Andersson (S)')).toBe('Anna Andersson (S) was present for 89% of votes in the last year.');
+    const link = section.querySelector<HTMLAnchorElement>('[data-testid="attendance-member-result"] a');
+    expect(link?.textContent).toBe('Anna Andersson');
+    expect(link?.getAttribute('href')).toBe('../profiles/members/0100000000001.html');
+    expect(link?.getAttribute('data-testid')).toBe('attendance-member-profile-link');
+  });
+
+  it('keeps a member without a profile page (a former member) as plain text, and a minister\'s page is not a member profile', async () => {
+    const section = await render(async () => ({ ok: true, tables: { ...TABLES, profiles: PROFILES } }));
+    expect(ask(section, 'Bo Ågren (M)')).toBe('Bo Ågren (M) was present for 80% of votes in the last year.');
+    expect(section.querySelector('[data-testid="attendance-member-result"] a')).toBeNull();
+    const noIndex = await render();
+    ask(noIndex, 'Anna Andersson (S)');
+    expect(noIndex.querySelector('[data-testid="attendance-member-result"] a')).toBeNull();
   });
 
   it('dates the section with the file\'s data date', async () => {

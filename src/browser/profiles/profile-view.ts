@@ -4,17 +4,17 @@
  * ProfileView, US1.5, AC1.5.3), mounted into `#profile-view` by the page
  * entry only after the subscriber gate says "subscribed" (ADR-002).
  *
- * For a member, from the person's figure file
- * (`/cia-data/summaries/people/members/<id>.json`, written by U12); for a
- * minister, from the Ministers dashboard's prepared files, built with text
- * keys by `minister-figures.ts` (US-0106 U11, open point 10; a file that does
- * not load gives a failed line and keeps the free figure). It renders, with the dashboard
- * framework's parts and in the board's order: "In short"; the key figures,
- * each with Copy; "Data as of" and the citation line with Copy citation;
- * the comparison bars beside the roles; and, for a member, Latest activity
- * with the Votes tab. The key figures take the place of the free figure.
- * Without a member's figure file (a 404 until U12 writes them) none of those
- * sections is shown, so nothing appears empty or with placeholder numbers
+ * For a member, from the Politician dashboard's prepared file and the
+ * Attendance party file, built with text keys by `member-figures.ts`
+ * (US-0106 U12); for a minister, from the Ministers dashboard's prepared
+ * files, built by `minister-figures.ts` (US-0106 U11, open point 10). A file
+ * that does not load gives a failed line and keeps the free figure. It
+ * renders, with the dashboard framework's parts and in the board's order:
+ * "In short"; the key figures, each with Copy; "Data as of" and the citation
+ * line with Copy citation; the comparison bars beside the roles; and, for a
+ * member, Latest activity with the Votes tab. The key figures take the place
+ * of the free figure. A person who is not in the prepared files gets none of
+ * those sections, so nothing appears empty or with placeholder numbers
  * (AC2.1.3); a member still gets Latest activity with the Votes tab.
  *
  * The bars and Latest activity go into the page's own empty slots
@@ -36,15 +36,11 @@ import { figureCopyText, renderSummary, type QuoteSource } from '../dashboard-fr
 import type { Figure, ValueUnit, ViewContext } from '../dashboard-framework/types.js';
 import type { ProfileKind } from '../dashboard-views/summaries/profiles.js';
 import { currentLanguage, t } from '../i18n/index.js';
+import { readMemberFigures } from './member-figures.js';
 import { readMinisterFigures } from './minister-figures.js';
 import { loadVotes } from './votes-tab.js';
 
-/** The site address of a person's figure file. */
-export function personFilePath(kind: ProfileKind, personId: string): string {
-  return `/cia-data/summaries/people/${kind === 'member' ? 'members' : 'ministers'}/${personId}.json`;
-}
-
-/** The comparison bars of a person figure file. */
+/** The comparison bars of a profile's figures. */
 export interface PersonComparison {
   readonly title: string;
   readonly note: string;
@@ -54,45 +50,12 @@ export interface PersonComparison {
   readonly bars: ReadonlyArray<{ readonly label: string; readonly value: number | null }>;
 }
 
-/** A person figure file: the summary, key figures and comparison of one profile. */
+/** A profile's figures: the summary, key figures and comparison, as the member and minister figures build them. */
 export interface PersonFile {
   readonly asOf: string | null;
   readonly summary: string;
   readonly figures: readonly Figure[];
   readonly comparison: PersonComparison | null;
-}
-
-const UNITS: readonly ValueUnit[] = ['count', 'percent', 'score'];
-const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-const textOf = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
-const numberOf = (value: unknown): number | null => (typeof value === 'number' && Number.isFinite(value) ? value : null);
-const unitOf = (value: unknown): ValueUnit => (UNITS.find((unit) => unit === value) ?? 'count');
-const dayOf = (value: unknown): string | null => (typeof value === 'string' && ISO_DAY.test(value) ? value : null);
-
-/** Read a person figure file; `null` when it is not one. Figures without a key or label are left out. */
-export function parsePersonFile(body: unknown): PersonFile | null {
-  if (!isRecord(body)) return null;
-  const figures: Figure[] = (Array.isArray(body.figures) ? body.figures : []).filter(isRecord)
-    .map((figure) => {
-      const reason = textOf(figure.reason);
-      return { key: textOf(figure.key), label: textOf(figure.label), value: numberOf(figure.value), unit: unitOf(figure.unit), previous: null, ...(reason ? { reason } : {}) };
-    })
-    .filter((figure) => figure.key !== '' && figure.label !== '');
-  const raw = isRecord(body.comparison) ? body.comparison : null;
-  const bars = raw && Array.isArray(raw.bars)
-    ? raw.bars.filter(isRecord).map((bar) => ({ label: textOf(bar.label), value: numberOf(bar.value) })).filter((bar) => bar.label !== '')
-    : [];
-  const comparison = raw && bars.length > 0
-    ? { title: textOf(raw.title), note: textOf(raw.note), asOf: dayOf(raw.asOf), unit: unitOf(raw.unit), bars }
-    : null;
-  const summary = textOf(body.summary);
-  if (summary === '' && figures.length === 0 && !comparison) return null;
-  return { asOf: dayOf(body.asOf), summary, figures, comparison };
 }
 
 export interface ProfileViewOptions {
@@ -107,18 +70,6 @@ export interface ProfileViewOptions {
   readonly context?: ViewContext;
   /** Where sign-in comes back to; the page by default. */
   readonly returnTo?: string;
-}
-
-async function readPersonFile(fetchFn: BillingFetch, kind: ProfileKind, personId: string): Promise<PersonFile | null> {
-  try {
-    const response = await fetchFn(personFilePath(kind, personId), { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-    if (!response.ok) return null;
-    return parsePersonFile(await response.json());
-  } catch (error) {
-    // No figure file yet, or it cannot be read: the profile shows its free basics only.
-    console.warn(`Profile figures for ${personId} could not be read:`, error);
-    return null;
-  }
 }
 
 /** The page part a slot belongs to: the profile page around the container. */
@@ -214,21 +165,18 @@ function showActivity(target: HTMLElement, options: ProfileViewOptions, context:
   void loadVotes({ panel, personId: options.personId, context, fetchFn: options.fetchFn, returnTo: options.returnTo ?? options.path });
 }
 
-/** Mount ProfileView into its container; resolves when the figure file has been read and drawn. */
+/** Mount ProfileView into its container; resolves when the figures have been read and drawn. */
 export async function mountProfileView(options: ProfileViewOptions): Promise<void> {
   const context: ViewContext = options.context ?? { text: (key, values) => t(key, values), lang: currentLanguage() };
   const fetchFn = options.fetchFn ?? defaultFetch;
   const { container } = options;
   container.setAttribute('aria-busy', 'true');
   const parts: HTMLElement[] = [];
-  let file: PersonFile | null;
-  if (options.kind === 'minister') {
-    const read = await readMinisterFigures(fetchFn, options.personId, context);
-    file = read.ok ? read.file : null;
-    if (!read.ok) parts.push(el('p', { class: 'rm-profile-failed', role: 'alert' }, context.text('profiles.minister.failed')));
-  } else {
-    file = await readPersonFile(fetchFn, options.kind, options.personId);
-  }
+  const read = options.kind === 'minister'
+    ? await readMinisterFigures(fetchFn, options.personId, context)
+    : await readMemberFigures(fetchFn, options.personId, context);
+  const file = read.ok ? read.file : null;
+  if (!read.ok) parts.push(el('p', { class: 'rm-profile-failed', role: 'alert' }, context.text(`profiles.${options.kind}.failed`)));
   if (file) {
     if (file.summary) parts.push(renderSummary(file.summary, context, 'profile-summary-heading'));
     if (file.figures.length > 0) parts.push(keyFigures(file, options, context));

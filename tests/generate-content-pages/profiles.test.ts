@@ -167,7 +167,8 @@ describe('the profile page generator (US1.5)', () => {
       'Key figures, ready to copy and cite',
       'How their attendance compares with the party and the chamber',
       'Their voting record, vote by vote',
-      'Every vote against the party line',
+      // US-0106 U12: the profile gives a rate in the last year, not every vote (open point 5).
+      'How often they vote against the party line',
     ]);
     expect(locked?.querySelector('[data-testid="profile-subscribe-link"]')?.getAttribute('href')).toBe('/subscribe/');
     expect(locked?.querySelector('[data-testid="profile-sign-in-link"]')?.hasAttribute('data-rm-gate-locked-sign-in')).toBe(true);

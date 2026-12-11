@@ -113,8 +113,9 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadDashboard(() => import('./dashboards/risk-dashboard.js')),
   },
   {
+    // US-0106 U12: the main view, its 2 band charts and the member lookup, all on the framework.
     containerId: 'politician-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/politician-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/politician.js')),
   },
   // The four views built on the shared dashboard framework (U5).
   {

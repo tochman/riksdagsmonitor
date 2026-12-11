@@ -23,6 +23,10 @@
  *      `ministers.cy.js` tests it directly, not through this inventory)
  *  10. /dashboards/risk.html
  *
+ * The Politician page (/politician-dashboard.html) is on the framework since
+ * US-0106 U12; `politician.cy.js` tests it directly, not through this
+ * inventory.
+ *
  * Each chart entry drives a strict per-chart Cypress test asserting:
  *   - canvas / svg container exists
  *   - the chart bundle initialised window.Chart / window.d3

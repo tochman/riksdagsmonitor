@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:20:44.072Z",
+  "generatedAt": "2026-12-10T21:51:41.341Z",
   "contracts": [
     {
       "dashboard": "parties",
@@ -344,6 +344,22 @@
     },
     {
       "dashboard": "politician",
+      "path": "/cia-data/view_riksdagen_politician_sample.csv",
+      "requiredColumns": [
+        "person_id",
+        "first_name",
+        "last_name",
+        "party",
+        "total_days_served_parliament",
+        "active_parliament",
+        "total_documents",
+        "documents_last_year",
+        "last_document_date"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "cia-hub",
       "path": "/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv",
       "requiredColumns": [
         "person_id",

@@ -149,7 +149,7 @@ describe('partiesView — the Parties dashboard', () => {
     expect(build('2023').comparison?.data.every((v) => v === null)).toBe(true);
   });
 
-  it('opens a party\'s members who voted against the party line: the count, the top 3, plain-text names and the Politician link (AC7.1.4)', async () => {
+  it('opens a party\'s members who voted against the party line: the count, the top 3, profile links and the Politician link (AC7.1.4, AC11.2.5)', async () => {
     const drill = build('2025').drill!;
     expect(drill.title).toBe('members who voted against the party line');
     expect(drill.what).toBe('the members');
@@ -160,13 +160,19 @@ describe('partiesView — the Parties dashboard', () => {
       + 'All-time totals from the voting anomaly export, which gives no date.');
     expect(items.items).toEqual([
       { name: 'Anna Ek (M)', detail: '57 votes against the party · former member, no profile' },
-      { name: 'Bo Lind (M)', detail: '47 votes against the party' },
+      { name: 'Bo Lind (M)', detail: '47 votes against the party', href: '../profiles/members/0100000000002.html' },
       { name: 'Carl Berg (M)', detail: '42 votes against the party · former member, no profile' },
     ]);
-    for (const item of items.items) expect(item).not.toHaveProperty('href');
     const one = await drill.load({ index: 7, label: 'Green Party (MP)' });
     expect(one.more).toMatch(/^1 member, current or former, has voted against the party line at least once\./);
-    expect(one.items).toEqual([{ name: 'Dora Sand (MP)', detail: '1 vote against the party' }]);
+    expect(one.items).toEqual([{ name: 'Dora Sand (MP)', detail: '1 vote against the party', href: '../profiles/members/0100000000004.html' }]);
+  });
+
+  it('keeps a former member without a profile as plain text, with the note, never a broken link (AC11.2.5)', async () => {
+    const items = await build('2025').drill!.load({ index: 0, label: 'Moderates (M)' });
+    const former = items.items.filter((item) => item.detail.includes('former member, no profile'));
+    expect(former.map((item) => item.name)).toEqual(['Anna Ek (M)', 'Carl Berg (M)']);
+    for (const item of former) expect(item).not.toHaveProperty('href');
   });
 
   it('loads the members file only when a bar is picked, once for every bar, and gives a party without members the empty state', async () => {

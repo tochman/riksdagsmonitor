@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Siirry pääsisältöön",
-    "politician_career_productivity_analytics": "👤 Poliitikon ura- ja tuottavuusanalyysi",
-    "comprehensive_analysis_of_sweden_s": "Kattava analyysi Ruotsin 349 kansanedustajasta.",
-    "work_in_progress_demo_data": "⚠️ Kehitteillä – Esimerkkidata",
-    "this_dashboard_is_currently_under": "Tämä kojelauta on kehitteillä ja näyttää <strong>esimerkkidataa</strong>.",
-    "real_cia_csv_data_integration": "Todellisten CIA CSV-tietojen integrointi on kesken. Älä käytä näitä visualisointeja päätöksentekoon.",
-    "top_10_most_productive": "📊 Top 10 tuottavinta",
-    "loading_data": "Ladataan tietoja...",
-    "top_10_most_influential": "🌟 Top 10 vaikutusvaltaisinta",
-    "top_10_rising_stars": "⭐ Top 10 nousevia tähtiä",
-    "top_10_most_controversial": "⚡ Top 10 kiistanalaisinta",
-    "career_trajectory_analysis": "📈 Urapolkuanalyysi",
-    "productivity_vs_influence": "💼 Tuottavuus vs. Vaikutusvalta",
-    "experience_distribution": "🎓 Kokemusjakauma",
-    "page_title": "Poliitikon ura- ja tuottavuusanalyysi | Riksdagsmonitor"
+    "page_title": "Poliitikko: mitä kukin valtiopäivien jäsen tekee | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Siirry pääsisältöön",
@@ -1699,13 +1685,106 @@
       "explainer": "Kunkin puolueen jäsenten keskimääräinen riskipistemäärä jäsenmäärällä painotettuna. Puolueettomia jäseniä ei lasketa. Lasketut jäsenet: {{members}}."
     },
     "politician": {
-      "title": "Jäsenet riskitasoittain",
-      "finding": "Useimpien jäsenten riskitaso: {{level}} ({{count}}/{{total}})",
-      "explainer": "Kuinka monella jäsenellä on matala, keskitason tai korkea riskitaso. Lasketut jäsenet: {{total}}.",
-      "levels": {
-        "low": "Matala",
-        "medium": "Keskitaso",
-        "high": "Korkea"
+      "name": "Poliitikko",
+      "lede": "Mitä kukin valtiopäivien jäsen tekee: asiakirjat, äänet ja läsnäolo.",
+      "title": "Eniten asiakirjoja viime vuonna kirjoittaneet jäsenet",
+      "measure": "Mittari",
+      "measures": {
+        "documents": "Asiakirjat",
+        "votes": "Annetut äänet",
+        "absence": "Poissaolo"
+      },
+      "member": "Jäsen",
+      "label": "{{name}} ({{party}})",
+      "independent": "sitoutumaton",
+      "summary": {
+        "concentration": "Harvat jäsenet kirjoittavat suurimman osan valtiopäivien asiakirjoista. Viime vuonna {{half}} jäsentä {{members}} jäsenestä kirjoitti niistä puolet, ja tyypillinen jäsen kirjoitti {{median}}.",
+        "topParty": "Kymmenestä eniten kirjoittaneesta {{count}} on puolueesta {{party}}.",
+        "pick": "Valitse jäsen nähdäksesi hänen vuotensa lukuina ja avataksesi profiilin."
+      },
+      "finding": {
+        "documents": "Kymmenen jäsentä kirjoitti {{share}} valtiopäivien asiakirjoista viime vuonna",
+        "documentsFew": "{{count}} jäsentä kirjoitti {{share}} valtiopäivien asiakirjoista viime vuonna",
+        "votes": "{{count}} jäsentä antoi {{votes}} ääntä viime vuonna, eniten kaikista jäsenistä",
+        "votesOne": "{{name}} antoi eniten ääniä viime vuonna: {{votes}}",
+        "absence": "{{name}} jäi pois useimmista äänestyksistä viime vuonna: {{share}}"
+      },
+      "figure": {
+        "median": "Tyypillisen jäsenen viime vuonna kirjoittamat asiakirjat",
+        "half": "Jäsenet, jotka kirjoittivat puolet kaikista asiakirjoista",
+        "hundred": "Jäsenet, jotka kirjoittivat vähintään 100",
+        "serving": "Nykyiset jäsenet"
+      },
+      "note": {
+        "documents": "Viime vuonna kirjoitetut asiakirjat (aloitteet, kysymykset ja muut paperit) jäsenviennin mukaan, uusin asiakirja {{date}}.",
+        "documentsNoDate": "Viime vuonna kirjoitetut asiakirjat (aloitteet, kysymykset ja muut paperit) jäsenviennin mukaan.",
+        "votes": "Täysistunnossa annetut äänet viime vuonna.",
+        "absence": "Osuus täysistunnon äänestyksistä, joista kukin jäsen oli poissa viime vuonna."
+      },
+      "notInRisk": "{{count}} nykyistä jäsentä ei ole jäsenten riskiyhteenvedossa, joten heillä ei ole äänilukuja.",
+      "notInRiskOne": "1 nykyinen jäsen ei ole jäsenten riskiyhteenvedossa, joten hänellä ei ole äänilukuja.",
+      "source": "Ne kymmenen nykyistä jäsentä, jotka ovat mittarilla korkeimmalla. Lähteet: jäsenvienti (view_riksdagen_politician_sample: documents_last_year, total_documents) ja jäsenten riskiyhteenveto (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Kymmenen aktiivisimman jäsenen viime vuonna kirjoittamat asiakirjat",
+          "votes": "Viime vuonna annetut äänet kymmenellä eniten äänestäneellä jäsenellä",
+          "absence": "Poissaolojen osuus viime vuonna kymmenellä eniten poissa olleella jäsenellä"
+        }
+      },
+      "drill": {
+        "title": "viime vuosi lukuina",
+        "what": "jäsenen vuosi",
+        "more": "Koko historia on profiilissa.",
+        "documents": "Asiakirjat viime vuonna",
+        "documentsTotal": "Asiakirjat yhteensä",
+        "absence": "Poissa äänestyksistä viime vuonna",
+        "votes": "Äänet viime vuonna",
+        "profile": "Avaa jäsenen profiili",
+        "notInRisk": "ei tietoa: ei jäsenten riskiyhteenvedossa",
+        "none": "ei tietoa: ei aineistossa"
+      },
+      "youGet": {
+        "summary": "Kuinka keskittynyttä valtiopäivien kirjoittaminen on: kuinka moni jäsen kirjoittaa puolet kaikista asiakirjoista ja mitä tyypillinen jäsen kirjoittaa.",
+        "figures": "Tyypillisen jäsenen asiakirjat, puolet kirjoittaneet jäsenet, vähintään 100 kirjoittaneet ja nykyiset jäsenet, päivämäärän ja lähteen kanssa.",
+        "comparison": "Ne kymmenen jäsentä, jotka ovat korkeimmalla asiakirjoissa, annetuissa äänissä tai poissaoloissa viime vuonna.",
+        "drill": "Kunkin jäsenen viime vuosi lukuina, linkki profiiliin."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Kuinka monta asiakirjaa useimmat jäsenet kirjoittavat?",
+      "lead": "Jäsenet viime vuoden asiakirjojen määrän mukaan.",
+      "documents": "Asiakirjat viime vuonna",
+      "members": "Jäsenet",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} tai enemmän",
+      "explainer": "Nykyiset jäsenet laskettuna viime vuonna kirjoittamiensa asiakirjojen (aloitteet, kysymykset ja muut paperit) mukaan: {{count}} nykyistä jäsentä.",
+      "source": "Lähde: jäsenvienti (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Nykyiset jäsenet viime vuonna kirjoitettujen asiakirjojen mukaan"
+      }
+    },
+    "politicianLookup": {
+      "title": "Hae jäsentä",
+      "lead": "Etsi nykyinen jäsen nimellä ja avaa profiili.",
+      "lookupLabel": "Jäsenen nimi",
+      "lookupButton": "Hae",
+      "answer": "{{member}} kirjoitti {{documents}} asiakirjaa viime vuonna. Avaa profiili nähdäksesi koko historian.",
+      "noDocuments": "Aineistossa ei ole asiakirjojen määrää jäsenelle {{member}}. Avaa profiili nähdäksesi koko historian.",
+      "unknown": "Tällä nimellä ei ole nykyistä jäsentä. Valitse nimi luettelosta."
+    },
+    "politicianExperience": {
+      "title": "Kuinka kokenut täysistunto on?",
+      "lead": "Jäsenet valtiopäivillä vietettyjen vuosien mukaan.",
+      "years": "Vuodet valtiopäivillä",
+      "members": "Jäsenet",
+      "band": "{{from}}–{{to}} vuotta",
+      "bandOne": "{{from}} vuotta",
+      "bandUp": "{{from}} vuotta tai enemmän",
+      "explainer": "Nykyiset jäsenet laskettuna kokonaisina vuosina valtiopäivillä, kaikista heidän päivistään valtiopäivillä: {{count}} nykyistä jäsentä.",
+      "source": "Lähde: jäsenvienti (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Nykyiset jäsenet valtiopäivillä vietettyjen vuosien mukaan"
       }
     },
     "related": "Lisää näkymiä",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "Murupolku",
-    "member": { "role": "Valtiopäivien jäsen" },
+    "member": {
+      "role": "Valtiopäivien jäsen",
+      "failed": "Jäsenen lukuja ei voitu ladata. Yllä oleva maksuton luku pätee edelleen.",
+      "forParty": "{{party}}",
+      "noParty": "ei puoluetta",
+      "summary": {
+        "lead": "{{name}} edustaa: {{party}}, ja on ollut valtiopäivillä {{years}} vuotta.",
+        "leadOne": "{{name}} edustaa: {{party}}, ja on ollut valtiopäivillä 1 vuoden.",
+        "leadNoDays": "{{name}} edustaa: {{party}}.",
+        "present": "Jäsen oli läsnä {{present}} äänestyksistä viime vuonna, {{comparison}}.",
+        "presentAlone": "Jäsen oli läsnä {{present}} äänestyksistä viime vuonna.",
+        "rebelNone": "Jäsen ei äänestänyt puoluelinjaa vastaan viime vuonna.",
+        "rebel": "Jäsen äänesti puoluelinjaa vastaan {{rate}} äänistään viime vuonna.",
+        "notInRisk": "Jäsenten riskiyhteenvedossa ei ole jäsenen ääniä viime vuodelta.",
+        "documents": "Jäsen kirjoitti {{documents}} asiakirjaa viime vuonna; tyypillinen jäsen kirjoitti {{median}}."
+      },
+      "compare": {
+        "more-more": "useammin kuin puolue ja täysistunto",
+        "less-less": "harvemmin kuin puolue ja täysistunto",
+        "same-same": "yhtä usein kuin puolue ja täysistunto",
+        "more-less": "useammin kuin puolue mutta harvemmin kuin täysistunto",
+        "less-more": "harvemmin kuin puolue mutta useammin kuin täysistunto",
+        "more-same": "useammin kuin puolue ja yhtä usein kuin täysistunto",
+        "less-same": "harvemmin kuin puolue ja yhtä usein kuin täysistunto",
+        "same-more": "yhtä usein kuin puolue ja useammin kuin täysistunto",
+        "same-less": "yhtä usein kuin puolue ja harvemmin kuin täysistunto",
+        "chamber": { "more": "useammin kuin täysistunto", "less": "harvemmin kuin täysistunto", "same": "yhtä usein kuin täysistunto" }
+      },
+      "figure": {
+        "present": "Äänestykset, joissa läsnä viime vuonna",
+        "rebel": "Äänet puoluelinjaa vastaan viime vuonna",
+        "votes": "Äänet täysistunnossa viime vuonna",
+        "documents": "Viime vuonna kirjoitetut asiakirjat; tyypillinen jäsen kirjoitti {{median}}",
+        "documentsAlone": "Viime vuonna kirjoitetut asiakirjat"
+      },
+      "na": {
+        "notInRisk": "Ei saatavilla: jäsen ei ole yhteenvedossa, jossa on viime vuoden läsnäolo.",
+        "noParty": "Ei sovellu: jäsen ei edusta mitään puoluetta.",
+        "documents": "Aineistossa ei ole tämän jäsenen asiakirjojen määrää."
+      },
+      "bars": {
+        "title": "Läsnäolo: {{name}}, puolue ja täysistunto",
+        "titleChamber": "Läsnäolo: {{name}} ja täysistunto",
+        "note": "Osuus äänestyksistä, joissa läsnä: {{name}} viime vuonna, {{party}} ja koko täysistunto vuonna {{year}}.",
+        "noteChamber": "Osuus äänestyksistä, joissa läsnä: {{name}} viime vuonna ja koko täysistunto vuonna {{year}}.",
+        "chamber": "Täysistunto"
+      }
+    },
     "minister": {
       "summary": "{{name}} on ollut {{title}} ({{party}}) {{since}} alkaen ja on antanut valtiopäiville {{count}} esitystä ministerinä.",
       "ministry": "{{ministry}} antoi {{bills}} esitystä vuonna {{year}}, {{rank}} eniten.",
@@ -2179,7 +2305,7 @@
       "title": "Luvut ja äänestyshistoria ovat tilaajille",
       "leadMember": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä jäsenestä myös:",
       "leadMinister": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä ministeristä myös:",
-      "member": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten läsnäolo vertautuu puolueeseen ja kamariin", "votes": "Äänestyshistoria äänestys kerrallaan", "against": "Jokainen ääni puoluelinjaa vastaan" },
+      "member": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten läsnäolo vertautuu puolueeseen ja kamariin", "votes": "Äänestyshistoria äänestys kerrallaan", "against": "Kuinka usein jäsen äänestää puoluelinjaa vastaan" },
       "minister": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten ministeriö vertautuu muihin", "posts": "Jokainen ministerin hoitama tehtävä" },
       "subscribe": "Tilaa nähdäksesi koko profiilin",
       "signIn": "Oletko jo tilaaja? Kirjaudu sisään"

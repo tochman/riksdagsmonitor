@@ -375,7 +375,7 @@ jobs:
           - name: dashboards
             specs: "cypress/e2e/dashboard-page.cy.js,cypress/e2e/dashboards.cy.js,cypress/e2e/dashboards-no-scroll.cy.js"
           - name: dashboards-extra
-            specs: "cypress/e2e/all-dashboards.cy.js,cypress/e2e/politician-dashboard.cy.js"
+            specs: "cypress/e2e/all-dashboards.cy.js,cypress/e2e/dashboards-per-chart/politician.cy.js"
           - name: news
             specs: "cypress/e2e/news-page.cy.js,cypress/e2e/news-articles.cy.js"
           - name: i18n

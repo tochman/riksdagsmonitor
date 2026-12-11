@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Spring til hovedindhold",
-    "politician_career_productivity_analytics": "👤 Politikerkarriere og produktivitetsanalyse",
-    "comprehensive_analysis_of_sweden_s": "Omfattende analyse af Sveriges 349 parlamentsmedlemmer.",
-    "work_in_progress_demo_data": "⚠️ Under udvikling – Demodata",
-    "this_dashboard_is_currently_under": "Dette dashboard er under udvikling og viser <strong>pladsholder-/eksempeldata</strong>.",
-    "real_cia_csv_data_integration": "Integration med rigtige CIA CSV-data afventer. Brug ikke disse visualiseringer til beslutningstagning.",
-    "top_10_most_productive": "📊 Top 10 mest produktive",
-    "loading_data": "Indlæser data...",
-    "top_10_most_influential": "🌟 Top 10 mest indflydelsesrige",
-    "top_10_rising_stars": "⭐ Top 10 stigende stjerner",
-    "top_10_most_controversial": "⚡ Top 10 mest kontroversielle",
-    "career_trajectory_analysis": "📈 Karriereforløbsanalyse",
-    "productivity_vs_influence": "💼 Produktivitet vs. Indflydelse",
-    "experience_distribution": "🎓 Erfaringsfordeling",
-    "page_title": "Politikerkarriere og produktivitetsanalyse | Riksdagsmonitor"
+    "page_title": "Politiker: hvad hvert medlem af Riksdagen laver | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Spring til hovedindhold",
@@ -1699,13 +1685,106 @@
       "explainer": "Den gennemsnitlige risikoscore for hvert partis medlemmer, vægtet efter antallet af medlemmer. Medlemmer uden parti tælles ikke. Talte medlemmer: {{members}}."
     },
     "politician": {
-      "title": "Medlemmer pr. risikoniveau",
-      "finding": "Risikoniveau for flest medlemmer: {{level}} ({{count}} af {{total}})",
-      "explainer": "Hvor mange medlemmer der har lavt, middel eller højt risikoniveau. Talte medlemmer: {{total}}.",
-      "levels": {
-        "low": "Lav",
-        "medium": "Middel",
-        "high": "Høj"
+      "name": "Politiker",
+      "lede": "Hvad hvert medlem af Riksdagen laver: dokumenter, stemmer og fremmøde.",
+      "title": "Medlemmerne, der skrev flest dokumenter det seneste år",
+      "measure": "Mål",
+      "measures": {
+        "documents": "Dokumenter",
+        "votes": "Afgivne stemmer",
+        "absence": "Fravær"
+      },
+      "member": "Medlem",
+      "label": "{{name}} ({{party}})",
+      "independent": "løsgænger",
+      "summary": {
+        "concentration": "Nogle få medlemmer skriver de fleste af Riksdagens dokumenter. Det seneste år skrev {{half}} af {{members}} medlemmer halvdelen af dem, og det typiske medlem skrev {{median}}.",
+        "topParty": "Af de ti, der skrev mest, er {{count}} fra {{party}}.",
+        "pick": "Vælg et medlem for at se året i tal og åbne profilen."
+      },
+      "finding": {
+        "documents": "Ti medlemmer skrev {{share}} af Riksdagens dokumenter det seneste år",
+        "documentsFew": "{{count}} medlemmer skrev {{share}} af Riksdagens dokumenter det seneste år",
+        "votes": "{{count}} medlemmer afgav {{votes}} stemmer det seneste år, flest af alle medlemmer",
+        "votesOne": "{{name}} afgav flest stemmer det seneste år: {{votes}}",
+        "absence": "{{name}} missede flest afstemninger det seneste år: {{share}}"
+      },
+      "figure": {
+        "median": "Dokumenter, det typiske medlem skrev det seneste år",
+        "half": "Medlemmer, der skrev halvdelen af alle dokumenter",
+        "hundred": "Medlemmer, der skrev 100 eller flere",
+        "serving": "Siddende medlemmer"
+      },
+      "note": {
+        "documents": "Dokumenter (forslag, spørgsmål og andre papirer) skrevet det seneste år, som medlemseksporten tæller dem, nyeste dokument {{date}}.",
+        "documentsNoDate": "Dokumenter (forslag, spørgsmål og andre papirer) skrevet det seneste år, som medlemseksporten tæller dem.",
+        "votes": "Afgivne stemmer i kammeret det seneste år.",
+        "absence": "Andel af kammerets afstemninger, hvert medlem missede det seneste år."
+      },
+      "notInRisk": "{{count}} siddende medlemmer er ikke med i medlemmernes risikooversigt, så de har ingen stemmetal.",
+      "notInRiskOne": "1 siddende medlem er ikke med i medlemmernes risikooversigt, så det har ingen stemmetal.",
+      "source": "De ti siddende medlemmer, der ligger højest på målet. Kilder: medlemseksporten (view_riksdagen_politician_sample: documents_last_year, total_documents) og medlemmernes risikooversigt (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Dokumenter skrevet det seneste år af de ti mest aktive medlemmer",
+          "votes": "Afgivne stemmer det seneste år for de ti medlemmer med flest",
+          "absence": "Andel missede afstemninger det seneste år for de ti medlemmer, der missede flest"
+        }
+      },
+      "drill": {
+        "title": "det seneste år i tal",
+        "what": "medlemmets år",
+        "more": "Hele historikken står på profilen.",
+        "documents": "Dokumenter det seneste år",
+        "documentsTotal": "Dokumenter i alt",
+        "absence": "Fravær fra afstemninger det seneste år",
+        "votes": "Stemmer det seneste år",
+        "profile": "Åbn medlemmets profil",
+        "notInRisk": "i/r: ikke med i medlemmernes risikooversigt",
+        "none": "i/r: ikke i dataene"
+      },
+      "youGet": {
+        "summary": "Hvor koncentreret skrivningen i Riksdagen er: hvor mange medlemmer der skriver halvdelen af alle dokumenter, og hvad det typiske medlem skriver.",
+        "figures": "Det typiske medlems dokumenter, medlemmerne der skrev halvdelen, dem med 100 eller flere og de siddende medlemmer, med dato og kilde.",
+        "comparison": "De ti medlemmer, der ligger højest på dokumenter, afgivne stemmer eller fravær det seneste år.",
+        "drill": "Hvert medlems seneste år i tal, med link til profilen."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Hvor mange dokumenter skriver de fleste medlemmer?",
+      "lead": "Medlemmer efter antal dokumenter det seneste år.",
+      "documents": "Dokumenter det seneste år",
+      "members": "Medlemmer",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} eller flere",
+      "explainer": "Siddende medlemmer talt efter de dokumenter (forslag, spørgsmål og andre papirer), de skrev det seneste år: {{count}} siddende medlemmer.",
+      "source": "Kilde: medlemseksporten (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Siddende medlemmer efter dokumenter skrevet det seneste år"
+      }
+    },
+    "politicianLookup": {
+      "title": "Slå et medlem op",
+      "lead": "Find et siddende medlem efter navn og åbn profilen.",
+      "lookupLabel": "Medlemmets navn",
+      "lookupButton": "Slå op",
+      "answer": "{{member}} skrev {{documents}} dokumenter det seneste år. Åbn profilen for hele historikken.",
+      "noDocuments": "Dataene har ikke antal dokumenter for {{member}}. Åbn profilen for hele historikken.",
+      "unknown": "Intet siddende medlem med det navn. Vælg et navn fra listen."
+    },
+    "politicianExperience": {
+      "title": "Hvor erfarent er kammeret?",
+      "lead": "Medlemmer efter år i Riksdagen.",
+      "years": "År i Riksdagen",
+      "members": "Medlemmer",
+      "band": "{{from}}–{{to}} år",
+      "bandOne": "{{from}} år",
+      "bandUp": "{{from}} år eller mere",
+      "explainer": "Siddende medlemmer talt efter hele år i Riksdagen, ud fra alle deres dage i Riksdagen: {{count}} siddende medlemmer.",
+      "source": "Kilde: medlemseksporten (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Siddende medlemmer efter år i Riksdagen"
       }
     },
     "related": "Flere oversigter",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "Brødkrummer",
-    "member": { "role": "Medlem af Riksdagen" },
+    "member": {
+      "role": "Medlem af Riksdagen",
+      "failed": "Medlemmets tal kunne ikke indlæses. Gratistallet ovenfor gælder stadig.",
+      "forParty": "{{party}}",
+      "noParty": "intet parti",
+      "summary": {
+        "lead": "{{name}} sidder for {{party}} og har været {{years}} år i Riksdagen.",
+        "leadOne": "{{name}} sidder for {{party}} og har været 1 år i Riksdagen.",
+        "leadNoDays": "{{name}} sidder for {{party}}.",
+        "present": "Medlemmet var til stede ved {{present}} af afstemningerne det seneste år, {{comparison}}.",
+        "presentAlone": "Medlemmet var til stede ved {{present}} af afstemningerne det seneste år.",
+        "rebelNone": "Medlemmet stemte ikke imod partilinjen det seneste år.",
+        "rebel": "Medlemmet stemte imod partilinjen i {{rate}} af sine stemmer det seneste år.",
+        "notInRisk": "Medlemmernes risikooversigt har ingen stemmer for medlemmet det seneste år.",
+        "documents": "Medlemmet skrev {{documents}} dokumenter det seneste år; det typiske medlem skrev {{median}}."
+      },
+      "compare": {
+        "more-more": "oftere end partiet og kammeret",
+        "less-less": "sjældnere end partiet og kammeret",
+        "same-same": "lige så ofte som partiet og kammeret",
+        "more-less": "oftere end partiet, men sjældnere end kammeret",
+        "less-more": "sjældnere end partiet, men oftere end kammeret",
+        "more-same": "oftere end partiet og lige så ofte som kammeret",
+        "less-same": "sjældnere end partiet og lige så ofte som kammeret",
+        "same-more": "lige så ofte som partiet og oftere end kammeret",
+        "same-less": "lige så ofte som partiet og sjældnere end kammeret",
+        "chamber": { "more": "oftere end kammeret", "less": "sjældnere end kammeret", "same": "lige så ofte som kammeret" }
+      },
+      "figure": {
+        "present": "Afstemninger til stede ved det seneste år",
+        "rebel": "Stemmer imod partilinjen det seneste år",
+        "votes": "Stemmer i kammeret det seneste år",
+        "documents": "Dokumenter skrevet det seneste år; det typiske medlem skrev {{median}}",
+        "documentsAlone": "Dokumenter skrevet det seneste år"
+      },
+      "na": {
+        "notInRisk": "Ikke tilgængelig: medlemmet er ikke med i oversigten, der har fremmødet for det seneste år.",
+        "noParty": "Gælder ikke: medlemmet sidder ikke for noget parti.",
+        "documents": "Dataene har ikke antal dokumenter for dette medlem."
+      },
+      "bars": {
+        "title": "Fremmøde: {{name}}, partiet og kammeret",
+        "titleChamber": "Fremmøde: {{name}} og kammeret",
+        "note": "Andel afstemninger til stede ved: {{name}} det seneste år, {{party}} og hele kammeret i {{year}}.",
+        "noteChamber": "Andel afstemninger til stede ved: {{name}} det seneste år og hele kammeret i {{year}}.",
+        "chamber": "Kammeret"
+      }
+    },
     "minister": {
       "summary": "{{name}} har været {{title}} for {{party}} siden {{since}} og har fremsat {{count}} lovforslag for Riksdagen som minister.",
       "ministry": "{{ministry}} sendte {{bills}} lovforslag i {{year}}, det {{rank}} højeste antal.",
@@ -2179,7 +2305,7 @@
       "title": "Tal og afstemningshistorik er for abonnenter",
       "leadMember": "Alt ovenfor er gratis. Abonnenter ser også, for dette medlem:",
       "leadMinister": "Alt ovenfor er gratis. Abonnenter ser også, for denne minister:",
-      "member": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan fremmødet ligger i forhold til partiet og kammeret", "votes": "Afstemningshistorikken, afstemning for afstemning", "against": "Hver stemme imod partilinjen" },
+      "member": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan fremmødet ligger i forhold til partiet og kammeret", "votes": "Afstemningshistorikken, afstemning for afstemning", "against": "Hvor ofte de stemmer imod partilinjen" },
       "minister": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan ministeriet ligger i forhold til de andre", "posts": "Hver post, ministeren har haft" },
       "subscribe": "Abonnér for at se hele profilen",
       "signIn": "Allerede abonnent? Log ind"

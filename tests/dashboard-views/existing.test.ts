@@ -1,7 +1,8 @@
 /**
  * @file tests/dashboard-views/existing.test.ts
- * @description The view definitions of the hub, the nine dashboards and the
- * politician dashboard (U5, US4.1–US4.4). Each one turns its dashboard's main
+ * @description The view definitions of the hub and the dashboards not yet
+ * rebuilt (U5, US4.1–US4.4); the Politician view moved to its own test in
+ * US-0106 U12 (`politician.test.ts`). Each one turns its dashboard's main
  * CSV (a small fixture here) into the finding, the key figures, the main
  * chart and table, names the CSV it loads (the download), and is empty
  * without data.
@@ -14,7 +15,6 @@ import { describe, expect, it } from 'vitest';
 
 import type { DashboardView, LoadedTables, ViewResult } from '../../src/browser/dashboard-framework/types.js';
 import { hubView } from '../../src/browser/dashboard-views/existing/hub.js';
-import { politicianView } from '../../src/browser/dashboard-views/existing/politician.js';
 import { riskView } from '../../src/browser/dashboard-views/existing/risk.js';
 import { echoText, emptyTables, fixtureTables } from '../dashboard-framework/helpers.js';
 
@@ -108,28 +108,3 @@ describe('riskView — average risk score per party', () => {
   });
 });
 
-describe('politicianView — members per risk level', () => {
-  const { build, periods, empty } = setUp(politicianView, 'politician-risk.csv');
-
-  it('loads the politician risk summary', () => {
-    expect(Object.values(politicianView.sources)[0]?.path).toBe('/cia-data/politician/view_politician_risk_summary_sample.csv');
-  });
-
-  it('has one period', () => {
-    expect(periods()).toEqual(['all']);
-  });
-
-  it('finds the most common risk level', () => {
-    expect(build('all').finding).toBe('dashboardViews.politician.finding level=dashboardViews.politician.levels.low count=3 total=5');
-  });
-
-  it('gives the members and the high-risk members as figures, and charts low, medium and high', () => {
-    const result = build('all');
-    expect(figures(result)).toEqual([['members', 5], ['high', 1]]);
-    expect(result.chart.series[0]?.data).toEqual([3, 1, 1]);
-  });
-
-  it('is empty without data', () => {
-    expect(empty()).toEqual({ periods: [], result: { empty: true } });
-  });
-});

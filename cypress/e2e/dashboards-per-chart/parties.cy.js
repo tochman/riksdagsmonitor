@@ -8,7 +8,8 @@
  *    bars each with its thin bar for the same year last term, and the year
  *    picker;
  *  - a party's drill-down opened by keyboard lists the members who voted
- *    against the party line, names as plain text with no link;
+ *    against the party line, each linked to their profile, or marked as a
+ *    former member with no profile (US-0106 U12, AC11.2.5);
  *  - the 3 "More charts" views, each with its question title and chart;
  *  - no WCAG 2.1 AA issue in the light and dark themes with the drill-down
  *    open, the Arabic page right to left, and no page scroll at 360 px.
@@ -85,7 +86,7 @@ describe('Parties dashboard (US7.1)', () => {
     cy.assertNoConsoleErrors();
   });
 
-  it('opens a party’s members who voted against the party line by keyboard, names as plain text (AC7.1.4)', () => {
+  it('opens a party’s members who voted against the party line by keyboard, each linked to their profile or marked as a former member (AC7.1.4, AC11.2.5)', () => {
     visitParties();
     cy.get(`${MAIN} [data-testid="dashboard-bar"]`).first().focus().type('{enter}');
     cy.get(`${MAIN} [data-testid="dashboard-bar"]`).first().should('have.attr', 'aria-pressed', 'true');
@@ -94,7 +95,12 @@ describe('Parties dashboard (US7.1)', () => {
     cy.get(`${MAIN} [data-rm-part="drill"]`).invoke('text')
       .should('match', /\d+ members, current and former, have voted against the party line at least once\./);
     cy.get(`${MAIN} [data-testid="dashboard-drill-items"] li`).should('have.length.within', 1, 3);
-    cy.get(`${MAIN} [data-testid="dashboard-drill-items"] li a`).should('not.exist');
+    // US-0106 U12 (AC11.2.5): a member with a profile links to it; a former member stays plain text.
+    cy.get(`${MAIN} [data-testid="dashboard-drill-items"] li`).each(($li) => {
+      const link = $li.find('a');
+      if (link.length > 0) expect(link.attr('href')).to.match(/^\.\.\/profiles\/members\/0\d+\.html$/);
+      else expect($li.text()).to.contain('former member, no profile');
+    });
     cy.get(`${MAIN} [data-testid="dashboard-drill-items"] li .rm-drill-detail`).first().invoke('text')
       .should('match', /votes? against the party/);
     cy.get(`${MAIN} [data-rm-part="drill"] .rm-drill-link a`).should('have.attr', 'href', '/politician-dashboard.html');

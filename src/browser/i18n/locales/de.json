@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Zum Hauptinhalt springen",
-    "politician_career_productivity_analytics": "👤 Politikerkarriere- und Produktivitätsanalyse",
-    "comprehensive_analysis_of_sweden_s": "Umfassende Analyse der 349 schwedischen Parlamentsabgeordneten.",
-    "work_in_progress_demo_data": "⚠️ In Entwicklung – Demodaten",
-    "this_dashboard_is_currently_under": "Dieses Dashboard befindet sich in Entwicklung und zeigt <strong>Platzhalter-/Beispieldaten</strong>.",
-    "real_cia_csv_data_integration": "Integration echter CIA-CSV-Daten steht aus. Verwenden Sie diese Visualisierungen nicht für Entscheidungen.",
-    "top_10_most_productive": "📊 Top 10 der produktivsten",
-    "loading_data": "Daten werden geladen...",
-    "top_10_most_influential": "🌟 Top 10 der einflussreichsten",
-    "top_10_rising_stars": "⭐ Top 10 aufsteigende Sterne",
-    "top_10_most_controversial": "⚡ Top 10 der kontroversesten",
-    "career_trajectory_analysis": "📈 Karriereverlaufsanalyse",
-    "productivity_vs_influence": "💼 Produktivität vs. Einfluss",
-    "experience_distribution": "🎓 Erfahrungsverteilung",
-    "page_title": "Politikerkarriere- und Produktivitätsanalyse | Riksdagsmonitor"
+    "page_title": "Abgeordnete: was jedes Mitglied des Reichstags tut | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Zum Hauptinhalt springen",
@@ -1699,13 +1685,106 @@
       "explainer": "Der durchschnittliche Risikowert der Abgeordneten jeder Partei, gewichtet nach der Zahl der Abgeordneten. Abgeordnete ohne Partei zählen nicht. Gezählte Abgeordnete: {{members}}."
     },
     "politician": {
-      "title": "Abgeordnete pro Risikostufe",
-      "finding": "Risikostufe der meisten Abgeordneten: {{level}} ({{count}} von {{total}})",
-      "explainer": "Wie viele Abgeordnete eine niedrige, mittlere oder hohe Risikostufe haben. Gezählte Abgeordnete: {{total}}.",
-      "levels": {
-        "low": "Niedrig",
-        "medium": "Mittel",
-        "high": "Hoch"
+      "name": "Abgeordnete",
+      "lede": "Was jedes Mitglied des Reichstags tut: Dokumente, Stimmen und Anwesenheit.",
+      "title": "Die Abgeordneten, die im letzten Jahr die meisten Dokumente schrieben",
+      "measure": "Maß",
+      "measures": {
+        "documents": "Dokumente",
+        "votes": "Abgegebene Stimmen",
+        "absence": "Abwesenheit"
+      },
+      "member": "Abgeordnete(r)",
+      "label": "{{name}} ({{party}})",
+      "independent": "fraktionslos",
+      "summary": {
+        "concentration": "Wenige Abgeordnete schreiben die meisten Dokumente des Reichstags. Im letzten Jahr schrieben {{half}} von {{members}} Abgeordneten die Hälfte davon, und der typische Abgeordnete schrieb {{median}}.",
+        "topParty": "Von den zehn, die am meisten schrieben, gehören {{count}} zu {{party}}.",
+        "pick": "Wählen Sie eine Person, um ihr Jahr in Zahlen zu sehen und ihr Profil zu öffnen."
+      },
+      "finding": {
+        "documents": "Zehn Abgeordnete schrieben im letzten Jahr {{share}} der Dokumente des Reichstags",
+        "documentsFew": "{{count}} Abgeordnete schrieben im letzten Jahr {{share}} der Dokumente des Reichstags",
+        "votes": "{{count}} Abgeordnete gaben im letzten Jahr {{votes}} Stimmen ab, die meisten aller Abgeordneten",
+        "votesOne": "{{name}} gab im letzten Jahr die meisten Stimmen ab: {{votes}}",
+        "absence": "{{name}} verpasste im letzten Jahr die meisten Abstimmungen: {{share}}"
+      },
+      "figure": {
+        "median": "Dokumente, die der typische Abgeordnete im letzten Jahr schrieb",
+        "half": "Abgeordnete, die die Hälfte aller Dokumente schrieben",
+        "hundred": "Abgeordnete, die 100 oder mehr schrieben",
+        "serving": "Derzeitige Abgeordnete"
+      },
+      "note": {
+        "documents": "Im letzten Jahr geschriebene Dokumente (Anträge, Anfragen und andere Papiere), wie der Abgeordnetenexport sie zählt, neuestes Dokument {{date}}.",
+        "documentsNoDate": "Im letzten Jahr geschriebene Dokumente (Anträge, Anfragen und andere Papiere), wie der Abgeordnetenexport sie zählt.",
+        "votes": "Im letzten Jahr in der Kammer abgegebene Stimmen.",
+        "absence": "Anteil der Abstimmungen der Kammer, die jede Person im letzten Jahr verpasste."
+      },
+      "notInRisk": "{{count}} derzeitige Abgeordnete sind nicht in der Risikoübersicht der Abgeordneten, daher haben sie keine Stimmzahlen.",
+      "notInRiskOne": "1 derzeitige(r) Abgeordnete(r) ist nicht in der Risikoübersicht der Abgeordneten, daher gibt es keine Stimmzahlen.",
+      "source": "Die zehn derzeitigen Abgeordneten mit dem höchsten Wert. Quellen: der Abgeordnetenexport (view_riksdagen_politician_sample: documents_last_year, total_documents) und die Risikoübersicht der Abgeordneten (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Im letzten Jahr geschriebene Dokumente der zehn aktivsten Abgeordneten",
+          "votes": "Im letzten Jahr abgegebene Stimmen der zehn Abgeordneten mit den meisten",
+          "absence": "Anteil verpasster Abstimmungen im letzten Jahr der zehn Abgeordneten, die die meisten verpassten"
+        }
+      },
+      "drill": {
+        "title": "das letzte Jahr in Zahlen",
+        "what": "das Jahr der Person",
+        "more": "Die vollständige Bilanz steht im Profil.",
+        "documents": "Dokumente im letzten Jahr",
+        "documentsTotal": "Dokumente insgesamt",
+        "absence": "Bei Abstimmungen im letzten Jahr abwesend",
+        "votes": "Stimmen im letzten Jahr",
+        "profile": "Profil dieser Person öffnen",
+        "notInRisk": "k. A.: nicht in der Risikoübersicht der Abgeordneten",
+        "none": "k. A.: nicht in den Daten"
+      },
+      "youGet": {
+        "summary": "Wie konzentriert das Schreiben im Reichstag ist: wie viele Abgeordnete die Hälfte aller Dokumente schreiben und was der typische Abgeordnete schreibt.",
+        "figures": "Die Dokumente des typischen Abgeordneten, die Abgeordneten, die die Hälfte schrieben, die mit 100 oder mehr und die derzeitigen Abgeordneten, mit Datum und Quelle.",
+        "comparison": "Die zehn Abgeordneten mit den meisten Dokumenten, abgegebenen Stimmen oder der höchsten Abwesenheit im letzten Jahr.",
+        "drill": "Das letzte Jahr jeder Person in Zahlen, mit Link zum Profil."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Wie viele Dokumente schreiben die meisten Abgeordneten?",
+      "lead": "Abgeordnete nach Zahl der Dokumente im letzten Jahr.",
+      "documents": "Dokumente im letzten Jahr",
+      "members": "Abgeordnete",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} oder mehr",
+      "explainer": "Derzeitige Abgeordnete, gezählt nach den Dokumenten (Anträge, Anfragen und andere Papiere), die sie im letzten Jahr schrieben: {{count}} derzeitige Abgeordnete.",
+      "source": "Quelle: der Abgeordnetenexport (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Derzeitige Abgeordnete nach im letzten Jahr geschriebenen Dokumenten"
+      }
+    },
+    "politicianLookup": {
+      "title": "Abgeordnete nachschlagen",
+      "lead": "Finden Sie derzeitige Abgeordnete nach Namen und öffnen Sie das Profil.",
+      "lookupLabel": "Name",
+      "lookupButton": "Nachschlagen",
+      "answer": "{{member}} schrieb im letzten Jahr {{documents}} Dokumente. Öffnen Sie das Profil für die vollständige Bilanz.",
+      "noDocuments": "Die Daten haben keine Dokumentenzahl für {{member}}. Öffnen Sie das Profil für die vollständige Bilanz.",
+      "unknown": "Keine derzeitigen Abgeordneten mit diesem Namen. Wählen Sie einen Namen aus der Liste."
+    },
+    "politicianExperience": {
+      "title": "Wie erfahren ist die Kammer?",
+      "lead": "Abgeordnete nach Jahren im Reichstag.",
+      "years": "Jahre im Reichstag",
+      "members": "Abgeordnete",
+      "band": "{{from}}–{{to}} Jahre",
+      "bandOne": "{{from}} Jahre",
+      "bandUp": "{{from}} Jahre oder mehr",
+      "explainer": "Derzeitige Abgeordnete, gezählt nach ganzen Jahren im Reichstag, aus all ihren Tagen im Reichstag: {{count}} derzeitige Abgeordnete.",
+      "source": "Quelle: der Abgeordnetenexport (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Derzeitige Abgeordnete nach Jahren im Reichstag"
       }
     },
     "related": "Weitere Übersichten",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "Brotkrumen",
-    "member": { "role": "Mitglied des Reichstags" },
+    "member": {
+      "role": "Mitglied des Reichstags",
+      "failed": "Die Zahlen dieser Person konnten nicht geladen werden. Die kostenlose Zahl oben gilt weiterhin.",
+      "forParty": "{{party}}",
+      "noParty": "keine Partei",
+      "summary": {
+        "lead": "{{name}} sitzt für {{party}} und ist seit {{years}} Jahren im Reichstag.",
+        "leadOne": "{{name}} sitzt für {{party}} und ist seit 1 Jahr im Reichstag.",
+        "leadNoDays": "{{name}} sitzt für {{party}}.",
+        "present": "Die Person war im letzten Jahr bei {{present}} der Abstimmungen anwesend, {{comparison}}.",
+        "presentAlone": "Die Person war im letzten Jahr bei {{present}} der Abstimmungen anwesend.",
+        "rebelNone": "Die Person stimmte im letzten Jahr nicht gegen die Parteilinie.",
+        "rebel": "Die Person stimmte im letzten Jahr bei {{rate}} ihrer Stimmen gegen die Parteilinie.",
+        "notInRisk": "Die Risikoübersicht der Abgeordneten hat für das letzte Jahr keine Stimmen dieser Person.",
+        "documents": "Die Person schrieb im letzten Jahr {{documents}} Dokumente; der typische Abgeordnete schrieb {{median}}."
+      },
+      "compare": {
+        "more-more": "öfter als die Partei und die Kammer",
+        "less-less": "seltener als die Partei und die Kammer",
+        "same-same": "so oft wie die Partei und die Kammer",
+        "more-less": "öfter als die Partei, aber seltener als die Kammer",
+        "less-more": "seltener als die Partei, aber öfter als die Kammer",
+        "more-same": "öfter als die Partei und so oft wie die Kammer",
+        "less-same": "seltener als die Partei und so oft wie die Kammer",
+        "same-more": "so oft wie die Partei und öfter als die Kammer",
+        "same-less": "so oft wie die Partei und seltener als die Kammer",
+        "chamber": { "more": "öfter als die Kammer", "less": "seltener als die Kammer", "same": "so oft wie die Kammer" }
+      },
+      "figure": {
+        "present": "Abstimmungen mit Anwesenheit im letzten Jahr",
+        "rebel": "Stimmen gegen die Parteilinie im letzten Jahr",
+        "votes": "Stimmen in der Kammer im letzten Jahr",
+        "documents": "Im letzten Jahr geschriebene Dokumente; der typische Abgeordnete schrieb {{median}}",
+        "documentsAlone": "Im letzten Jahr geschriebene Dokumente"
+      },
+      "na": {
+        "notInRisk": "Nicht verfügbar: Diese Person ist nicht in der Übersicht, die die Anwesenheit des letzten Jahres enthält.",
+        "noParty": "Nicht zutreffend: Diese Person sitzt für keine Partei.",
+        "documents": "Die Daten haben keine Dokumentenzahl für diese Person."
+      },
+      "bars": {
+        "title": "Anwesenheit: {{name}}, die Partei und die Kammer",
+        "titleChamber": "Anwesenheit: {{name}} und die Kammer",
+        "note": "Anteil der Abstimmungen mit Anwesenheit: {{name}} im letzten Jahr, {{party}} und die ganze Kammer {{year}}.",
+        "noteChamber": "Anteil der Abstimmungen mit Anwesenheit: {{name}} im letzten Jahr und die ganze Kammer {{year}}.",
+        "chamber": "Die Kammer"
+      }
+    },
     "minister": {
       "summary": "{{name}} ist seit {{since}} {{title}} für {{party}} und hat dem Reichstag als Minister {{count}} Vorlagen vorgelegt.",
       "ministry": "Das {{ministry}} legte {{year}} {{bills}} Vorlagen vor, die {{rank}} meisten.",
@@ -2179,7 +2305,7 @@
       "title": "Zahlen und Abstimmungsverhalten sind für Abonnenten",
       "leadMember": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Mitglied außerdem:",
       "leadMinister": "Alles oben ist kostenlos. Abonnenten sehen zu diesem Regierungsmitglied außerdem:",
-      "member": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie die Anwesenheit im Vergleich zu Partei und Kammer abschneidet", "votes": "Das Abstimmungsverhalten, Abstimmung für Abstimmung", "against": "Jede Stimme gegen die Parteilinie" },
+      "member": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie die Anwesenheit im Vergleich zu Partei und Kammer abschneidet", "votes": "Das Abstimmungsverhalten, Abstimmung für Abstimmung", "against": "Wie oft die Person gegen die Parteilinie stimmt" },
       "minister": { "figures": "Kennzahlen, bereit zum Kopieren und Zitieren", "comparison": "Wie das Ministerium im Vergleich zu den anderen abschneidet", "posts": "Jedes Amt, das sie innehatten" },
       "subscribe": "Abonnieren, um das ganze Profil zu sehen",
       "signIn": "Schon Abonnent? Anmelden"

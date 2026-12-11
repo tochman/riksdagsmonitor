@@ -52,6 +52,7 @@ import {
   type PartyPerformance,
   type RebelRow,
 } from '../summaries/parties.js';
+import { isPersonId, profilePath } from '../summaries/profiles.js';
 import { oneDecimal } from './common.js';
 
 const ID = 'parties';
@@ -244,10 +245,11 @@ export function drillItems(party: string, rows: readonly RebelRow[], context: Vi
     more: `${line} ${text(key('drill.note'))}`,
     items: members.map((m) => {
       const votes = votesText(m.votesAgainst, context);
-      return {
-        name: text(key('drill.item'), { name: m.name, party }),
-        detail: m.hasProfile ? votes : text(key('drill.noProfile'), { detail: votes }),
-      };
+      const name = text(key('drill.item'), { name: m.name, party });
+      // US-0106 U12 (AC11.2.5): a member with a profile page links to it; a former member stays plain text.
+      return m.hasProfile && isPersonId(m.personId)
+        ? { name, detail: votes, href: `../${profilePath('member', m.personId)}` }
+        : { name, detail: text(key('drill.noProfile'), { detail: votes }) };
     }),
   };
 }

@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "メインコンテンツへスキップ",
-    "politician_career_productivity_analytics": "👤 政治家のキャリアと生産性分析",
-    "comprehensive_analysis_of_sweden_s": "スウェーデンの349名の国会議員の包括的分析。",
-    "work_in_progress_demo_data": "⚠️ 開発中 – デモデータ",
-    "this_dashboard_is_currently_under": "このダッシュボードは開発中で、<strong>デモ用のデータ</strong>を表示しています。",
-    "real_cia_csv_data_integration": "実際のCIA CSVデータの統合は保留中です。これらの可視化を意思決定に使用しないでください。",
-    "top_10_most_productive": "📊 最も生産的なトップ10",
-    "loading_data": "データ読み込み中...",
-    "top_10_most_influential": "🌟 最も影響力のあるトップ10",
-    "top_10_rising_stars": "⭐ 注目の新星トップ10",
-    "top_10_most_controversial": "⚡ 最も物議を醸すトップ10",
-    "career_trajectory_analysis": "📈 キャリア軌跡分析",
-    "productivity_vs_influence": "💼 生産性 vs. 影響力",
-    "experience_distribution": "🎓 経験分布",
-    "page_title": "政治家のキャリアと生産性分析 | Riksdagsmonitor"
+    "page_title": "議員：国会の各議員が何をしているか | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "メインコンテンツへスキップ",
@@ -1699,13 +1685,106 @@
       "explainer": "各党の議員の平均リスクスコア（議員数で加重）。無所属の議員は数えません。数えた議員：{{members}}。"
     },
     "politician": {
-      "title": "リスクレベル別の議員",
-      "finding": "最も多くの議員のリスクレベル：{{level}}（{{total}}人中{{count}}人）",
-      "explainer": "リスクレベルが低、中、高の議員の数。数えた議員：{{total}}。",
-      "levels": {
-        "low": "低",
-        "medium": "中",
-        "high": "高"
+      "name": "議員",
+      "lede": "国会の各議員が何をしているか：文書、投票、出席。",
+      "title": "過去1年に最も多くの文書を書いた議員",
+      "measure": "指標",
+      "measures": {
+        "documents": "文書",
+        "votes": "投票数",
+        "absence": "欠席"
+      },
+      "member": "議員",
+      "label": "{{name}}（{{party}}）",
+      "independent": "無所属",
+      "summary": {
+        "concentration": "国会の文書の大半は少数の議員が書いています。過去1年に、{{members}}人中{{half}}人の議員が半分を書き、典型的な議員は{{median}}件を書きました。",
+        "topParty": "最も多く書いた10人のうち、{{count}}人が{{party}}の議員です。",
+        "pick": "議員を選ぶと、その1年を数字で見て、プロフィールを開けます。"
+      },
+      "finding": {
+        "documents": "過去1年に10人の議員が国会の文書の{{share}}を書いた",
+        "documentsFew": "過去1年に{{count}}人の議員が国会の文書の{{share}}を書いた",
+        "votes": "過去1年に{{count}}人の議員が{{votes}}票を投じ、全議員で最多",
+        "votesOne": "過去1年に最も多く投票したのは{{name}}：{{votes}}票",
+        "absence": "過去1年に最も多く採決を欠席したのは{{name}}：{{share}}"
+      },
+      "figure": {
+        "median": "典型的な議員が過去1年に書いた文書",
+        "half": "全文書の半分を書いた議員",
+        "hundred": "100件以上書いた議員",
+        "serving": "現職の議員"
+      },
+      "note": {
+        "documents": "議員エクスポートが数えた、過去1年に書かれた文書（動議、質問、その他の書類）。最新の文書は{{date}}。",
+        "documentsNoDate": "議員エクスポートが数えた、過去1年に書かれた文書（動議、質問、その他の書類）。",
+        "votes": "過去1年に本会議で投じた票。",
+        "absence": "過去1年に各議員が欠席した本会議の採決の割合。"
+      },
+      "notInRisk": "現職の議員{{count}}人は議員のリスク概要に含まれていないため、投票の数値がありません。",
+      "notInRiskOne": "現職の議員1人は議員のリスク概要に含まれていないため、投票の数値がありません。",
+      "source": "指標で上位の現職議員10人。出典：議員エクスポート（view_riksdagen_politician_sample: documents_last_year, total_documents）と議員のリスク概要（view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate）。",
+      "table": {
+        "caption": {
+          "documents": "最も活発な10人の議員が過去1年に書いた文書",
+          "votes": "最も多く投票した10人の議員の過去1年の投票数",
+          "absence": "最も多く欠席した10人の議員の過去1年の欠席率"
+        }
+      },
+      "drill": {
+        "title": "過去1年の数字",
+        "what": "議員の1年",
+        "more": "全記録はプロフィールにあります。",
+        "documents": "過去1年の文書",
+        "documentsTotal": "文書の合計",
+        "absence": "過去1年の採決欠席",
+        "votes": "過去1年の投票",
+        "profile": "この議員のプロフィールを開く",
+        "notInRisk": "該当なし：議員のリスク概要に含まれていません",
+        "none": "該当なし：データにありません"
+      },
+      "youGet": {
+        "summary": "国会での執筆がどれほど集中しているか：全文書の半分を何人の議員が書き、典型的な議員が何件書くか。",
+        "figures": "典型的な議員の文書、半分を書いた議員、100件以上の議員、現職の議員を、日付と出典付きで。",
+        "comparison": "過去1年の文書、投票数、欠席で上位の議員10人。",
+        "drill": "各議員の過去1年を数字で、プロフィールへのリンク付き。"
+      }
+    },
+    "politicianDocuments": {
+      "title": "大半の議員は何件の文書を書いているか？",
+      "lead": "過去1年の文書数別の議員。",
+      "documents": "過去1年の文書",
+      "members": "議員",
+      "band": "{{from}}～{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}}以上",
+      "explainer": "過去1年に書いた文書（動議、質問、その他の書類）の数で数えた現職議員：現職議員{{count}}人。",
+      "source": "出典：議員エクスポート（view_riksdagen_politician_sample: documents_last_year）。",
+      "table": {
+        "caption": "過去1年に書いた文書数別の現職議員"
+      }
+    },
+    "politicianLookup": {
+      "title": "議員を調べる",
+      "lead": "現職議員を名前で探し、プロフィールを開きます。",
+      "lookupLabel": "議員の名前",
+      "lookupButton": "調べる",
+      "answer": "{{member}}は過去1年に{{documents}}件の文書を書きました。全記録はプロフィールを開いてください。",
+      "noDocuments": "{{member}}の文書数はデータにありません。全記録はプロフィールを開いてください。",
+      "unknown": "その名前の現職議員はいません。一覧から名前を選んでください。"
+    },
+    "politicianExperience": {
+      "title": "本会議の経験はどれくらいか？",
+      "lead": "国会での年数別の議員。",
+      "years": "国会での年数",
+      "members": "議員",
+      "band": "{{from}}～{{to}}年",
+      "bandOne": "{{from}}年",
+      "bandUp": "{{from}}年以上",
+      "explainer": "国会での全日数から求めた満年数で数えた現職議員：現職議員{{count}}人。",
+      "source": "出典：議員エクスポート（view_riksdagen_politician_sample: total_days_served_parliament）。",
+      "table": {
+        "caption": "国会での年数別の現職議員"
       }
     },
     "related": "その他のダッシュボード",
@@ -2123,7 +2202,54 @@
   },
   "profiles": {
     "crumbLabel": "パンくずリスト",
-    "member": { "role": "国会議員" },
+    "member": {
+      "role": "国会議員",
+      "failed": "議員の数値を読み込めませんでした。上の無料の数値は引き続き有効です。",
+      "forParty": "{{party}}",
+      "noParty": "無所属",
+      "summary": {
+        "lead": "{{name}}は{{party}}の議員で、国会に{{years}}年在籍しています。",
+        "leadOne": "{{name}}は{{party}}の議員で、国会に1年在籍しています。",
+        "leadNoDays": "{{name}}は{{party}}の議員です。",
+        "present": "過去1年に採決の{{present}}に出席し、{{comparison}}。",
+        "presentAlone": "過去1年に採決の{{present}}に出席しました。",
+        "rebelNone": "過去1年に党の方針に反して投票したことはありません。",
+        "rebel": "過去1年に自分の票の{{rate}}で党の方針に反して投票しました。",
+        "notInRisk": "議員のリスク概要には、この議員の過去1年の投票がありません。",
+        "documents": "過去1年に{{documents}}件の文書を書きました。典型的な議員は{{median}}件でした。"
+      },
+      "compare": {
+        "more-more": "政党と本会議より多く出席しました",
+        "less-less": "政党と本会議より出席が少なかった",
+        "same-same": "政党と本会議と同程度に出席しました",
+        "more-less": "政党より多く、本会議より少なく出席しました",
+        "less-more": "政党より少なく、本会議より多く出席しました",
+        "more-same": "政党より多く、本会議と同程度に出席しました",
+        "less-same": "政党より少なく、本会議と同程度に出席しました",
+        "same-more": "政党と同程度、本会議より多く出席しました",
+        "same-less": "政党と同程度、本会議より少なく出席しました",
+        "chamber": { "more": "本会議より多く出席しました", "less": "本会議より出席が少なかった", "same": "本会議と同程度に出席しました" }
+      },
+      "figure": {
+        "present": "過去1年に出席した採決",
+        "rebel": "過去1年の党の方針に反した票",
+        "votes": "過去1年の本会議での票",
+        "documents": "過去1年に書いた文書。典型的な議員は{{median}}件",
+        "documentsAlone": "過去1年に書いた文書"
+      },
+      "na": {
+        "notInRisk": "利用不可：この議員は過去1年の出席を含む概要に含まれていません。",
+        "noParty": "該当しません：この議員は無所属です。",
+        "documents": "この議員の文書数はデータにありません。"
+      },
+      "bars": {
+        "title": "出席：{{name}}、政党、本会議",
+        "titleChamber": "出席：{{name}}と本会議",
+        "note": "出席した採決の割合：{{name}}は過去1年、{{party}}と本会議全体は{{year}}年。",
+        "noteChamber": "出席した採決の割合：{{name}}は過去1年、本会議全体は{{year}}年。",
+        "chamber": "本会議"
+      }
+    },
     "minister": {
       "summary": "{{name}}は{{since}}から{{party}}の{{title}}を務め、大臣として国会に{{count}}件の法案を提出しています。",
       "ministry": "{{ministry}}は{{year}}年に{{bills}}件の法案を提出し、{{rank}}に多い数でした。",
@@ -2179,7 +2305,7 @@
       "title": "数値と投票履歴は購読者向けです",
       "leadMember": "ここまではすべて無料です。購読者はこの議員について、さらに次の情報も見られます：",
       "leadMinister": "ここまではすべて無料です。購読者はこの大臣について、さらに次の情報も見られます：",
-      "member": { "figures": "コピーと引用ができる主要な数値", "comparison": "出席が政党や本会議と比べてどうか", "votes": "採決ごとの投票履歴", "against": "党の方針に反したすべての投票" },
+      "member": { "figures": "コピーと引用ができる主要な数値", "comparison": "出席が政党や本会議と比べてどうか", "votes": "採決ごとの投票履歴", "against": "党の方針に反して投票する頻度" },
       "minister": { "figures": "コピーと引用ができる主要な数値", "comparison": "省が他の省と比べてどうか", "posts": "これまでに務めたすべての役職" },
       "subscribe": "購読してプロフィール全体を見る",
       "signIn": "すでに購読中ですか？ログイン"

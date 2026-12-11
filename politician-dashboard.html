@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title data-i18n="politicians.page_title">Politician Career & Productivity Analytics | Riksdagsmonitor</title>
+<title data-i18n="politicians.page_title">Politician: what each member of the Riksdag does | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -23,63 +23,20 @@
 <link rel="alternate" hreflang="ko" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=ko">
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/politician-dashboard.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/politician-dashboard.html">
-<meta name="description" content="Comprehensive politician career and productivity dashboard: Top 10 rankings, career trajectories, productivity metrics, and experience analysis for Sweden's 349 MPs.">
-<meta name="keywords" content="politician analytics, MP productivity, career trajectory, riksdag politicians, Swedish parliament, legislative output, committee activity">
+<meta name="description" content="What each of the 349 members of the Riksdag does: the documents they wrote last year, the votes they cast, their attendance, and their years in the chamber.">
+<meta name="keywords" content="riksdag members, Swedish parliament, member documents, motions, votes, attendance, absence, years in the Riksdag, member profiles">
 <meta name="robots" content="index, follow">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Politician Career & Productivity Analytics">
-<meta property="og:description" content="Interactive dashboard tracking career trajectories and productivity metrics for Sweden's 349 MPs">
+<meta property="og:title" content="Politician | Riksdagsmonitor">
+<meta property="og:description" content="What each member of the Riksdag does: documents, votes and attendance.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/politician-dashboard.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 
-<!-- Fonts -->
-<style>
-.chart-card-spacing {
-  margin-top: 2rem;
-}
-
-.chart-wrapper {
-  position: relative;
-  height: 400px;
-  margin-top: 1rem;
-}
-
-.wip-banner {
-  background: var(--rm-color-info-ground);
-  border-inline-start: 4px solid var(--rm-color-info-rule);
-  padding: var(--rm-space-5);
-  margin-bottom: var(--rm-space-6);
-}
-
-.wip-banner h2 {
-  color: var(--rm-color-ink);
-  font-family: var(--rm-font-heading);
-  font-size: var(--rm-font-size-lg);
-  margin: 0 0 var(--rm-space-2);
-}
-
-.wip-banner p {
-  color: var(--rm-color-ink);
-  margin: var(--rm-space-2) 0 0 0;
-}
-
-.top10-list {
-  list-style: none;
-  padding: 0;
-  margin: 1rem 0;
-}
-
-@media (max-width: 768px) {
-  .chart-wrapper {
-    height: 300px;
-  }
-}
-</style>
 <!-- Favicons -->
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
@@ -90,10 +47,10 @@
 <!-- Anti-flash: apply saved theme before first paint -->
 <script>(function(){var key='riksdagsmonitor-theme';var t=null;try{t=localStorage.getItem(key);}catch(_e){}if(t!=='dark' && t!=='light'){if(t!==null){try{localStorage.removeItem(key);}catch(_e){}}t=(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)? 'dark' : 'light';}document.documentElement.setAttribute('data-theme',t);}());</script>
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Politician Career &amp; Productivity Analytics | Riksdagsmonitor">
-<meta name="twitter:description" content="Comprehensive politician career and productivity dashboard: Top 10 rankings, career trajectories, productivity metrics, and experience analysis for Sweden">
+<meta name="twitter:title" content="Politician | Riksdagsmonitor">
+<meta name="twitter:description" content="What each member of the Riksdag does: documents, votes and attendance.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="Politician Career &amp; Productivity Analytics | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Politician | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 <meta name="twitter:domain" content="riksdagsmonitor.com">
@@ -131,7 +88,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Politician Dashboard",
+          "name": "Politician",
           "item": "https://riksdagsmonitor.com/politician-dashboard.html"
         }
       ]
@@ -140,8 +97,8 @@
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/politician-dashboard.html#webpage",
       "url": "https://riksdagsmonitor.com/politician-dashboard.html",
-      "name": "Politician Career & Productivity Analytics | Riksdagsmonitor",
-      "description": "Comprehensive politician career and productivity dashboard: Top 10 rankings, career trajectories, productivity metrics, and experience analysis for Sweden",
+      "name": "Politician | Riksdagsmonitor",
+      "description": "What each member of the Riksdag does: documents, votes and attendance.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://riksdagsmonitor.com/#website"
@@ -151,7 +108,7 @@
       },
       "about": {
         "@type": "Thing",
-        "name": "Politician career and productivity analytics"
+        "name": "Members of the Riksdag: documents, votes and attendance"
       },
       "speakable": {
         "@type": "SpeakableSpecification",
@@ -185,103 +142,50 @@
     </header>
 
 <main id="main-content" class="rm-page rm-page--dashboard">
-<!-- WIP Banner: the page shows demo data; it stays above everything else (U5). -->
-<div class="wip-banner" role="alert">
-<h2 data-i18n="politicians.work_in_progress_demo_data">⚠️ Work In Progress - Demo Data</h2>
-<p data-i18n-html="politicians.this_dashboard_is_currently_under">This dashboard is currently under development and displays <strong>placeholder/sample data</strong> for demonstration purposes.</p>
-<p data-i18n="politicians.real_cia_csv_data_integration">Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.</p>
-</div>
-
 <nav class="dashboard-page-back" aria-label="Dashboards" data-i18n-attr="aria-label:dashboardHub.title">
 <a href="dashboard/index.html" class="back-link" data-testid="dashboard-back-link"><span aria-hidden="true">←</span> <span data-i18n="dashboardViews.allDashboards">All dashboards</span></a>
 </nav>
 
 <section class="rm-gate" data-rm-gate="politician" aria-labelledby="politician-name">
-<h1 id="politician-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.politician">Members</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.politician">One member at a time: their committees, votes and proposals.</p>
+<h1 id="politician-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardViews.politician.name">Politician</h1>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.politician.lede">What each member of the Riksdag does: documents, votes and attendance.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="politician-framework" class="rm-dashboard" data-rm-dashboard="politician" aria-labelledby="politician-title" aria-busy="true">
-<h2 id="politician-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.politician.title">Members per risk level</h2>
+<h2 id="politician-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.politician.title">Members who wrote the most documents last year</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<div class="dashboard-container" id="politician-dashboard">
-<div class="dashboard-header">
+<section id="politician-dashboard" aria-labelledby="politician-more-charts">
 <h2 id="politician-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p data-i18n="politicians.comprehensive_analysis_of_sweden_s">Comprehensive analysis of Sweden's 349 Members of Parliament: career trajectories, productivity metrics, and influence rankings based on CIA intelligence data.</p>
-</div>
-
-<div class="dashboard-grid">
-<!-- Top 10 Most Productive -->
-<div class="chart-card">
-<h2 data-i18n="politicians.top_10_most_productive">📊 Top 10 Most Productive</h2>
-<div id="top10-productive-container">
-<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
-</div>
-</div>
-
-<!-- Top 10 Most Influential -->
-<div class="chart-card">
-<h2 data-i18n="politicians.top_10_most_influential">🌟 Top 10 Most Influential</h2>
-<div id="top10-influential-container">
-<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
-</div>
-</div>
-
-<!-- Top 10 Rising Stars -->
-<div class="chart-card">
-<h2 data-i18n="politicians.top_10_rising_stars">⭐ Top 10 Rising Stars</h2>
-<div id="top10-rising-stars-container">
-<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
-</div>
-</div>
-
-<!-- Top 10 Most Controversial -->
-<div class="chart-card">
-<h2 data-i18n="politicians.top_10_most_controversial">⚡ Top 10 Most Controversial</h2>
-<div id="top10-controversial-container">
-<div class="loading-spinner" data-i18n="politicians.loading_data">Loading data...</div>
-</div>
-</div>
-</div>
-
-<!-- Career Trajectory Chart -->
-<div class="chart-card chart-card-spacing">
-<h2 data-i18n="politicians.career_trajectory_analysis">📈 Career Trajectory Analysis</h2>
-<div class="chart-wrapper">
-<canvas id="career-trajectory-chart" role="img" aria-label="Career trajectory timeline chart showing MP career progression"></canvas>
-</div>
-</div>
-
-<!-- Productivity vs Influence -->
-<div class="chart-card chart-card-spacing">
-<h2 data-i18n="politicians.productivity_vs_influence">💼 Productivity vs. Influence</h2>
-<div class="chart-wrapper">
-<canvas id="productivity-influence-chart" role="img" aria-label="Scatter plot showing relationship between MP productivity and influence"></canvas>
-</div>
-</div>
-
-<!-- Experience Distribution -->
-<div class="chart-card chart-card-spacing">
-<h2 data-i18n="politicians.experience_distribution">🎓 Experience Distribution</h2>
-<div class="chart-wrapper">
-<canvas id="experience-distribution-chart" role="img" aria-label="Bar chart showing distribution of MP experience levels"></canvas>
-</div>
-</div>
-</div>
+<section id="politician-documents" class="rm-dashboard" data-rm-dashboard-view="politician-documents" aria-labelledby="politician-documents-title" aria-busy="true">
+<h2 id="politician-documents-title" data-rm-part="heading" data-i18n="dashboardViews.politicianDocuments.title">How many documents do most members write?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.politicianDocuments.lead">Members by number of documents last year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="politician-lookup" class="rm-dashboard" data-rm-dashboard-view="politician-lookup" aria-labelledby="politician-lookup-title" aria-busy="true">
+<h2 id="politician-lookup-title" data-rm-part="heading" data-i18n="dashboardViews.politicianLookup.title">Look up a member</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.politicianLookup.lead">Find any serving member by name and open their profile.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="politician-experience" class="rm-dashboard" data-rm-dashboard-view="politician-experience" aria-labelledby="politician-experience-title" aria-busy="true">
+<h2 id="politician-experience-title" data-rm-part="heading" data-i18n="dashboardViews.politicianExperience.title">How experienced is the chamber?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.politicianExperience.lead">Members by years in the Riksdag.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+</section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.politician">One member at a time: their committees, votes and proposals.</p>
+<p data-i18n="dashboardViews.politician.lede">What each member of the Riksdag does: documents, votes and attendance.</p>
 <p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
 <ul class="rm-gate-parts" data-rm-gate-parts role="list">
-<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardGate.youGet.summary.text">Two or three sentences on what the data shows and what has changed.</span></li>
-<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardGate.youGet.figures.text">Figures you can copy with their date and source, and a citation line.</span></li>
-<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardGate.youGet.comparison.text">How the figures compare with an earlier period or with each other.</span></li>
-<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardGate.youGet.drill.text">Pick a bar to see the details behind it.</span></li>
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.politician.youGet.summary">How concentrated the Riksdag’s writing is: how many members write half of all documents, and what the typical member writes.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.politician.youGet.figures">The typical member’s documents, the members who wrote half of them, those with 100 or more and the members serving now, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.politician.youGet.comparison">The ten members highest on documents, votes cast or absence in the last year.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.politician.youGet.drill">Each member’s last year in figures, linked to their profile.</span></li>
 </ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
@@ -290,11 +194,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="dashboards/attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
 <li><a href="dashboards/parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="dashboards/committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="dashboards/ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
 <li><a href="dashboards/risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="dashboards/ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
 </ul>
 </aside>
 </main>
@@ -333,7 +235,7 @@
       </div>
     </footer>
 
-    <!-- Politician Dashboard entry point -->
+    <!-- Politician page entry point -->
     <script type="module" src="/src/browser/main.ts"></script>
     <!-- Mermaid + back-to-top + theme toggle bootstrap.
          Imperatively assembled so Vite's HTML transformer does not try to
