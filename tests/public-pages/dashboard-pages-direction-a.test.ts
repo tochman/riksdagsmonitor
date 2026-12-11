@@ -48,6 +48,24 @@ interface HubTexts {
 }
 const HUB: HubTexts = (en as { dashboardHub?: HubTexts }).dashboardHub ?? {};
 
+/** The English text at a dotted key, or `undefined`. */
+function english(key: string): string | undefined {
+  let node: unknown = en;
+  for (const part of key.split('.')) node = (node as Record<string, unknown> | undefined)?.[part];
+  return typeof node === 'string' ? node : undefined;
+}
+
+/**
+ * A page's description is the hub's sentence, or, once the page is rebuilt
+ * on its refined board (US-0106, Committees first), the page's own
+ * `dashboardViews.<view>.lede`. Either way it shows the English text of its key.
+ */
+function expectDescription(element: Element, slug: string): void {
+  const key = element.getAttribute('data-i18n') ?? '';
+  expect([`dashboardHub.shows.${camel(slug)}`, `dashboardViews.${camel(slug)}.lede`]).toContain(key);
+  expect(element.textContent?.trim()).toBe(english(key));
+}
+
 const docs = new Map<string, Document>();
 function load(file: string): Document {
   let doc = docs.get(file);
@@ -95,8 +113,11 @@ describe('dashboard pages, Direction A (AC1.8.2)', () => {
     expect(banners).toEqual([]);
     const h1s = doc.querySelectorAll('h1');
     expect(h1s).toHaveLength(1);
-    expect(h1s[0]!.getAttribute('data-i18n')).toBe(`dashboardHub.names.${camel(page.slug)}`);
-    expect(h1s[0]!.textContent?.trim()).toBe(HUB.names?.[camel(page.slug)]);
+    // The hub's name, or, on a page whose board renames it (US-0106 U12:
+    // Politician), the page's own `dashboardViews.<view>.name`.
+    const key = h1s[0]!.getAttribute('data-i18n') ?? '';
+    expect([`dashboardHub.names.${camel(page.slug)}`, `dashboardViews.${camel(page.slug)}.name`]).toContain(key);
+    expect(h1s[0]!.textContent?.trim()).toBe(key.startsWith('dashboardHub.') ? HUB.names?.[camel(page.slug)] : english(key));
   });
 
   it.each(PAGES)('$file runs back link, name, summary, dashboard area, related dashboards', (page) => {
@@ -109,8 +130,7 @@ describe('dashboard pages, Direction A (AC1.8.2)', () => {
     const rel = related(doc);
     for (const [label, el] of Object.entries({ back, name, summary, area, rel })) expect(el, label).not.toBeNull();
     expect(back!.getAttribute('href')).toBe(page.file === 'politician-dashboard.html' ? 'dashboard/index.html' : '../dashboard/index.html');
-    expect(summary!.getAttribute('data-i18n')).toBe(`dashboardHub.shows.${camel(page.slug)}`);
-    expect(summary!.textContent?.trim()).toBe(HUB.shows?.[camel(page.slug)]);
+    expectDescription(summary!, page.slug);
     expect(before(back!, name!) && before(name!, summary!) && before(summary!, area!) && before(area!, rel!)).toBe(true);
   });
 
@@ -193,7 +213,8 @@ describe('dashboard pages, Direction A (AC1.8.2)', () => {
       expect(el.closest('[hidden]')).toBeNull();
     }
     expect(offer!.querySelector('h2')?.getAttribute('data-i18n')).toBe('dashboardGate.whatYouGet');
-    const sentence = offer!.querySelector(`[data-i18n="dashboardHub.shows.${camel(page.slug)}"]`);
-    expect(sentence?.textContent?.trim()).toBe(HUB.shows?.[camel(page.slug)]);
+    const sentence = offer!.querySelector(`h2 + p[data-i18n]`);
+    expect(sentence).not.toBeNull();
+    expectDescription(sentence!, page.slug);
   });
 });

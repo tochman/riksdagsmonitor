@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "דלג לתוכן הראשי",
-    "politician_career_productivity_analytics": "👤 ניתוח קריירה ופרודוקטיביות של פוליטיקאים",
-    "comprehensive_analysis_of_sweden_s": "ניתוח מקיף של 349 חברי הפרלמנט השוודי.",
-    "work_in_progress_demo_data": "⚠️ בפיתוח – נתוני הדגמה",
-    "this_dashboard_is_currently_under": "לוח מחוונים זה בפיתוח ומציג <strong>נתוני הדגמה</strong>.",
-    "real_cia_csv_data_integration": "שילוב נתוני CIA CSV אמיתיים ממתין. אל תשתמשו בתצוגות אלו לקבלת החלטות.",
-    "top_10_most_productive": "📊 10 הפרודוקטיביים ביותר",
-    "loading_data": "טוען נתונים...",
-    "top_10_most_influential": "🌟 10 המשפיעים ביותר",
-    "top_10_rising_stars": "⭐ 10 כוכבים עולים",
-    "top_10_most_controversial": "⚡ 10 השנויים במחלוקת ביותר",
-    "career_trajectory_analysis": "📈 ניתוח מסלול קריירה",
-    "productivity_vs_influence": "💼 פרודוקטיביות מול השפעה",
-    "experience_distribution": "🎓 התפלגות ניסיון",
-    "page_title": "ניתוח קריירה ופרודוקטיביות של פוליטיקאים | Riksdagsmonitor"
+    "page_title": "פוליטיקאי: מה עושה כל חבר ריקסדאג | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "דלג לתוכן הראשי",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "האנומליות העדכניות ביותר עם פרטים",
       "more_dashboards": "🚨 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🚨 זיהוי אנומליות ומערכת התרעה מוקדמת | Riksdagsmonitor"
+      "page_title": "פעילות חריגה: הרבעונים שהתרחקו מהדפוס הרגיל של הריקסדאג מאז 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>ייחוס נתונים:</strong> הדמיות המופעלות על ידי יצוא מודיעין של פלטפורמת CIA. עדכוני נתונים מדי שבוע מממשקי API של נתונים פתוחים של הפרלמנט השוודי.",
       "more_dashboards": "🤝 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🤝 ניתוח קואליציה ודפוסי הצבעה | Riksdagsmonitor"
+      "page_title": "קואליציות: אילו מפלגות מצביעות באותו אופן, ובאיזו תדירות | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>נתונים מפלטפורמת Citizen Intelligence Agency</strong> | מעודכן מנתוני דוגמה ב-GitHub | קאשינג ל-24 שעות",
       "more_dashboards": "🗳️ לוחות מחוונים נוספים",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ מודיעין מחזורי בחירות (1994-2034) | Riksdagsmonitor"
+      "page_title": "מחזור הבחירות: הצבעות ומסמכים לאורך ארבע שנות הקדנציה | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "הצג נתונים כטבלה נגישה",
       "more_dashboards": "🎖️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🎖️ סיכון והשפעה של שרי ממשלה | Riksdagsmonitor"
+      "page_title": "שרים: מה כל משרד שלח לריקסדאג, ומי עומד בראשו | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "תרשים דונאט המציג ציוני מחווני מומנטום לכל מפלגה עם מדדי אחוזונים.",
       "more_dashboards": "🏛️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ ביצועי מפלגות ואפקטיביות | Riksdagsmonitor"
+      "page_title": "מפלגות: איך כל מפלגה הצביעה וכמה הצבעות ניצחה, בכנס הזה ובקודם | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | מתעדכן מדי יום",
       "more_dashboards": "⚠️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "לפני הבחירות: הצבעות ומסמכים בסתווי בחירות בהשוואה לסתיו רגיל | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>ציוני סיכון מחושבים באמצעות 45 כללי שקיפות ב-4 תחומים (פוליטיקאי, מפלגה, ועדה, משרד). זיהוי אנומליות משתמש בספים סטטיסטיים P90 (אזהרה) ו-P99 (קריטי).</em>",
       "more_dashboards": "⚠️ לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"seasonal-patterns_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 דפוסי פעילות עונתיים (2002-2025)</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a>",
-      "page_title": "⚠️ הערכת סיכון וזיהוי אנומליות | Riksdagsmonitor"
+      "page_title": "סיכון: סימני אזהרה ברשומות החברים, לפי מפלגה | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "דלג לתוכן הראשי",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 נתונים על ידי פלטפורמת CIA | מתעדכן מדי יום",
       "more_dashboards": "📅 לוחות מחוונים נוספים",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ מודיעין מחזורי בחירות (1994-2034)</span></a> <a href=\"parties_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ ביצועי מפלגות ואפקטיביות</span></a> <a href=\"committees_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ ביצועי ועדות וניתוח רשת</span></a> <a href=\"coalitions_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 ניתוח קואליציה ודפוסי הצבעה</span></a> <a href=\"pre-election_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ לוח מחוונים לניטור טרום-בחירות (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 זיהוי אנומליות ומערכת התרעה מוקדמת</span></a> <a href=\"ministers_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ סיכון והשפעה של שרי ממשלה</span></a> <a href=\"risk_he.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ הערכת סיכון וזיהוי אנומליות</span></a>",
-      "page_title": "📅 דפוסי פעילות עונתיים (2002-2025) | Riksdagsmonitor"
+      "page_title": "דפוסים עונתיים: הצבעות ומסמכים לפי רבעון לעומת הממוצע מאז 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "זוגות מפלגות שהושוו",
       "votesHeld": "הצבעות שהתקיימו",
       "perYear": "הצבעות בשנה",
-      "unusualQuarters": "רבעונים חריגים",
-      "criticalQuarters": "רבעונים חריגים מאוד",
       "bills": "הצעות חוק של הממשלה",
       "members": "חברים שנספרו",
       "highest": "הגבוה ביותר: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "הצבעות שהתקיימו",
       "quarter": "רבעון {{quarter}}",
       "quarterHeading": "רבעון",
-      "kind": "סוג",
       "bills": "הצעות חוק של הממשלה",
       "riskScore": "ציון סיכון ממוצע",
       "riskLevel": "רמת סיכון",
@@ -874,7 +857,53 @@
     "retry": "נסו שוב",
     "loading": "טוען את הנתונים…",
     "moreCharts": "תרשימים נוספים",
-    "showValues": "הצגת הערכים"
+    "showValues": "הצגת הערכים",
+    "inShort": "בקצרה",
+    "keyFigures": "נתונים מרכזיים",
+    "na": {
+      "value": "אין נתון",
+      "reason": "אין מה לספור בתקופה הזו.",
+      "noVotes": "לא התקיימו הצבעות בתקופה הזו."
+    },
+    "asOf": {
+      "figures": "נתונים נכון ל-{{date}}. מקור: הנתונים הפתוחים של CIA, המבוססים על רישומי הפרלמנט השוודי.",
+      "chart": "נתונים נכון ל-{{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, נתונים נכון ל-{{date}}. מקור: הנתונים הפתוחים של CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. מקור: הנתונים הפתוחים של CIA, {{url}}"
+    },
+    "cite": {
+      "line": "כך מצטטים: Riksdagsmonitor, לוח „{{name}}”, נתונים נכון ל-{{date}}, {{url}}",
+      "noDate": "כך מצטטים: Riksdagsmonitor, לוח „{{name}}”, {{url}}"
+    },
+    "copy": {
+      "button": "העתקה",
+      "done": "הועתק",
+      "citation": "העתקת הציטוט",
+      "label": "העתקת הנתון עם התאריך והמקור: {{value}}, {{label}}",
+      "copiedFigure": "הועתק: {{text}}",
+      "copiedCitation": "הציטוט הועתק.",
+      "fallback": "אי אפשר להעתיק כאן. הטקסט מסומן: העתיקו אותו עם Ctrl+C או Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "בחרו עמודה כדי לראות את {{what}} שמאחוריה.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "סגירה",
+      "loading": "טוען {{what}}…",
+      "failedTitle": "לא ניתן היה לטעון את הפרטים האלה.",
+      "failedBody": "התרשים ושאר הדף עדיין פועלים.",
+      "openData": "נתונים פתוחים",
+      "emptyTitle": "אין דבר מאחורי הערך הזה.",
+      "emptyWhy": "בנתונים אין דבר מאחורי הערך הזה."
+    },
+    "failed": {
+      "hint": "שאר הדף עדיין פועל. אם הכשל נמשך, קובץ ה-CSV הגולמי נמצא בדף הנתונים הפתוחים.",
+      "openData": "דף הנתונים הפתוחים"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "המושבים שבידי חברי כל מפלגה בריקסדאג כעת. מושבים שנספרו: {{total}}."
     },
     "parties": {
-      "title": "קולות רשומים לפי מפלגה",
-      "finding": "{{period}}: לחברי {{party}} היו הכי הרבה קולות רשומים ({{count}})",
-      "explainer": "הקולות הרשומים של כל מפלגה בשנה: בעד, נגד, נמנע ונעדר. למפלגות גדולות יש יותר קולות. קולות רשומים: {{total}}."
+      "title": "מפלגות",
+      "lede": "איך כל מפלגה הצביעה וכמה הצבעות ניצחה, בכנס הזה ובקודם.",
+      "comparison": "{{year}} (הכנס הקודם)",
+      "finding": {
+        "government": "צד הממשלה מנצח כמעט בכל הצבעה; הכי הרבה קרקע איבדו: {{parties}}",
+        "governmentOnly": "צד הממשלה מנצח כמעט בכל הצבעה",
+        "top": "הכי הרבה בצד המנצח: {{party}}; הכי הרבה קרקע איבדו: {{parties}}",
+        "topOnly": "הכי הרבה בצד המנצח: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}}: בצד המנצח ב-{{share}} מההצבעות ב-{{year}}, ו{{next}}: ב-{{nextShare}}.",
+        "topOnly": "{{parties}}: בצד המנצח ב-{{share}} מההצבעות ב-{{year}}.",
+        "leftGovernment": "{{parties}} היו בממשלה ב-{{compareYear}} וניצחו אז ב{{then}} הצבעות; עכשיו הן באופוזיציה ומנצחות ב{{now}}.",
+        "leftGovernmentPercent": "{{parties}} היו בממשלה ב-{{compareYear}} וניצחו אז ב-{{then}} מההצבעות; עכשיו הן באופוזיציה ומנצחות ב-{{now}}.",
+        "fall": "הכי הרבה קרקע מאז {{compareYear}} איבדה {{party}}: מ-{{then}} מההצבעות ל-{{now}}.",
+        "pick": "בחרו מפלגה כדי לראות אילו מחבריה הצביעו נגד קו המפלגה."
+      },
+      "share": {
+        "quarter": "אחת מכל ארבע",
+        "third": "אחת מכל שלוש",
+        "half": "כמחצית",
+        "twoThirds": "שתיים מכל שלוש",
+        "threeQuarters": "שלוש מכל ארבע",
+        "nineTenths": "תשע מכל עשר",
+        "orFewer": "{{share}} או פחות"
+      },
+      "figure": {
+        "topShare": "הצבעות ב-{{year}} שבהן {{party}} סיימה בצד המנצח",
+        "votesHeld": "הצבעות במליאה ב-{{year}}",
+        "largestFall": "ירידה בשיעור הניצחונות מאז {{compareYear}}: {{party}}, בנקודות אחוז",
+        "largestFallNone": "הירידה הגדולה ביותר בשיעור הניצחונות של מפלגה מאז {{compareYear}}, בנקודות אחוז",
+        "presence": "שיעור הצבעות המליאה שבהן החברים נכחו ב-{{year}}"
+      },
+      "na": {
+        "noCompare": "בנתונים אין שיעורי ניצחון מלפני ארבע שנים.",
+        "noFall": "אף מפלגה לא ניצחה בשיעור קטן יותר של הצבעות מאשר לפני ארבע שנים.",
+        "noPresence": "בנתוני הנוכחות אין הצבעות לשנה זו."
+      },
+      "explainer": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח. עמודה עבה {{year}}, עמודה דקה {{compareYear}}, אותה שנה בכנס הקודם.",
+      "source": "מקור: קובץ ביצועי המפלגות, הצבעות שנוצחו (ballots_won) מתוך הצבעות שנערכו (total_ballots); נוכחות מקובץ הקולות השנתי של המפלגות (vote_count, absent).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח ב-{{year}} וב-{{compareYear}}",
+        "change": "שינוי (נקודות)",
+        "won": "הצבעות שנוצחו ב-{{year}}"
+      },
+      "drill": {
+        "title": "חברים שהצביעו נגד קו המפלגה",
+        "what": "החברים",
+        "link": "לפתוח את החברים האלה בלוח חברי פרלמנט",
+        "more": "{{count}} חברים, נוכחיים ולשעבר, הצביעו נגד קו המפלגה לפחות פעם אחת.",
+        "moreOne": "חבר אחד, נוכחי או לשעבר, הצביע נגד קו המפלגה לפחות פעם אחת.",
+        "note": "סכומים לכל השנים מקובץ ההצבעות החריגות, שאין בו תאריך.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} קולות נגד המפלגה",
+        "votesOne": "קול אחד נגד המפלגה",
+        "noProfile": "{{detail}} · חבר לשעבר, אין פרופיל",
+        "none": "אף חבר במפלגה זו לא הצביע נגד קו המפלגה בנתונים."
+      },
+      "youGet": {
+        "summary": "אילו מפלגות מנצחות ברוב ההצבעות השנה, ואילו איבדו קרקע מאז הכנס הקודם.",
+        "figures": "שיעור הניצחון הגבוה ביותר, ההצבעות שנערכו, הירידה הגדולה ביותר והנוכחות במליאה, עם תאריך ומקור.",
+        "comparison": "שיעור ההצבעות שכל מפלגה ניצחה בהן, השנה מול אותה שנה בכנס הקודם.",
+        "drill": "החברים שהצביעו נגד מפלגתם, מפלגה אחר מפלגה."
+      }
+    },
+    "partiesHistory": {
+      "title": "איך הצליחה כל מפלגה מאז 2002?",
+      "lead": "שיעור הניצחון לכל מפלגה, שנה אחר שנה.",
+      "explainer": "שיעור ההצבעות שבהן כל מפלגה הייתה בצד המנצח, {{first}} עד {{last}}. שנה בלי נתונים למפלגה היא פער. מקור: קובץ ביצועי המפלגות (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "באיזו תדירות כל מפלגה נוכחת?",
+      "lead": "נוכחות לכל מפלגה, שנה אחר שנה.",
+      "explainer": "שיעור ההצבעות שבהן חברי כל מפלגה נכחו, {{first}} עד {{last}}. מקור: קובץ הקולות השנתי של המפלגות (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "מי מתחזק?",
+      "lead": "השינוי בשיעור הניצחון של כל מפלגה בשלוש השנים האחרונות.",
+      "series": "שינוי {{from}} עד {{to}}, בנקודות אחוז",
+      "explainer": "השינוי בשיעור ההצבעות שכל מפלגה ניצחה בהן מ-{{from}} עד {{to}}, בנקודות אחוז. מפלגות בלי שיעור בשתי השנים לא נכללות. מקור: קובץ ביצועי המפלגות (ballots_won, total_ballots).",
+      "table": {
+        "caption": "שיעור ההצבעות שכל מפלגה ניצחה בהן ב-{{from}} וב-{{to}}, והשינוי",
+        "change": "שינוי (נקודות)"
+      }
     },
     "committees": {
-      "title": "מסמכים לפי ועדה",
-      "finding": "{{period}}: {{committee}} טיפלה בהכי הרבה מסמכים ({{count}})",
-      "explainer": "המסמכים שכל ועדה טיפלה בהם בשנה. מסמכים שנספרו: {{total}}."
+      "title": "ועדות",
+      "lede": "במה מטפלת כל ועדה, ואיך המליאה מחליטה על הדוחות שלה.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} מטפלת בהכי הרבה מסמכים; רוב הוועדות מטפלות בפחות מאשר לפני ארבע שנים",
+      "findingMore": "{{committee}} מטפלת בהכי הרבה מסמכים; רוב הוועדות מטפלות ביותר מאשר לפני ארבע שנים",
+      "findingPlain": "{{committee}} מטפלת בהכי הרבה מסמכים",
+      "summary": {
+        "busiestFewer": "{{committee}} טיפלה בהכי הרבה מסמכים ב-{{year}}, {{count}}, אך פחות מאשר ב-{{compareYear}}.",
+        "busiestMore": "{{committee}} טיפלה בהכי הרבה מסמכים ב-{{year}}, {{count}}, יותר מאשר ב-{{compareYear}}.",
+        "busiestSame": "{{committee}} טיפלה בהכי הרבה מסמכים ב-{{year}}, {{count}}, כמו ב-{{compareYear}}.",
+        "busiestOnly": "{{committee}} טיפלה בהכי הרבה מסמכים ב-{{year}}, {{count}}.",
+        "trendMostFewer": "רוב הוועדות טיפלו בפחות מאשר לפני ארבע שנים; {{risers}} טיפלו ביותר.",
+        "trendAllFewer": "כל הוועדות טיפלו בפחות מאשר לפני ארבע שנים.",
+        "trendCount": "{{fell}} מתוך {{total}} ועדות טיפלו בפחות מאשר לפני ארבע שנים.",
+        "decisionsAll": "המליאה תמכה בוועדה בכל החלטה; {{share}} הוכרעו בהצבעה.",
+        "decisionsNearly": "המליאה תמכה בוועדה כמעט בכל החלטה; {{share}} הוכרעו בהצבעה.",
+        "decisionsShare": "המליאה תמכה בוועדה ב-{{won}} מההחלטות; {{share}} הוכרעו בהצבעה."
+      },
+      "figure": {
+        "busiest": "מסמכים ש{{committee}} טיפלה בהם ב-{{year}}, הכי הרבה",
+        "reports": "דוחות ועדה שהמליאה החליטה עליהם ב-{{year}}",
+        "byVote": "החלטות ב-{{year}} שהוכרעו בהצבעה ולא בקריאה",
+        "largestFall": "ירידה במסמכים של {{committee}} מאז {{compareYear}}, הגדולה ביותר",
+        "largestFallNone": "הירידה הגדולה ביותר במסמכים של ועדה מאז {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "בנתונים אין דוחות ועדה שהוחלט עליהם בשנה זו.",
+        "noFall": "אף ועדה לא טיפלה בפחות מסמכים מאשר ארבע שנים קודם.",
+        "noCompare": "בנתונים אין מסמכים מלפני ארבע שנים."
+      },
+      "explainer": "מסמכים שכל ועדה טיפלה בהם. עמודה עבה {{year}}, עמודה דקה {{compareYear}}. {{shown}} הגדולות מתוך {{total}} ועדות. ועדות משותפות אינן כלולות.",
+      "explainerAll": "מסמכים שכל ועדה טיפלה בהם. עמודה עבה {{year}}, עמודה דקה {{compareYear}}. ועדות משותפות אינן כלולות.",
+      "table": {
+        "caption": "מסמכים שכל ועדה טיפלה בהם ב-{{year}} וב-{{compareYear}}"
+      },
+      "drill": {
+        "title": "הדוחות האחרונים ואיך המליאה החליטה",
+        "what": "הדוחות האחרונים",
+        "link": "פתחו את כל דוחות הוועדות באתר הריקסדאג",
+        "item": "{{title}} ({{report}})",
+        "more": "{{count}} הדוחות החדשים ביותר שהמליאה החליטה עליהם.",
+        "moreOne": "הדוח החדש ביותר שהמליאה החליטה עליו.",
+        "none": "המליאה לא החליטה על אף אחד מדוחות הוועדה בנתונים.",
+        "acclamationWon": "{{date}} · בקריאה, הצעת הוועדה התקבלה",
+        "acclamationLost": "{{date}} · בקריאה, הצעת הוועדה לא התקבלה בכל סעיף",
+        "voteWon": "{{date}} · בהצבעה, הצעת הוועדה התקבלה",
+        "voteLost": "{{date}} · בהצבעה, הצעת הוועדה לא התקבלה בכל סעיף"
+      },
+      "youGet": {
+        "summary": "איזו ועדה הייתה העמוסה ביותר, ואיך המליאה החליטה על הדוחות.",
+        "figures": "מסמכים, דוחות שהוחלט עליהם ושיעור ההכרעות בהצבעה, עם תאריך ומקור.",
+        "comparison": "הוועדות העמוסות ביותר, לעומת לפני ארבע שנים.",
+        "drill": "הדוחות החדשים ביותר מאחורי ועדה, ואיך הוחלט עליהם."
+      },
+      "names": {
+        "au": "ועדת שוק העבודה",
+        "bou": "ועדת הדיור",
+        "cu": "ועדת העניינים האזרחיים",
+        "fiu": "ועדת הכספים",
+        "fou": "ועדת הביטחון",
+        "juu": "ועדת המשפטים",
+        "kru": "ועדת התרבות",
+        "ku": "ועדת החוקה",
+        "lu": "ועדת החקיקה",
+        "mju": "ועדת הסביבה והחקלאות",
+        "nu": "ועדת התעשייה והמסחר",
+        "sfu": "ועדת הביטוח הסוציאלי",
+        "sku": "ועדת המסים",
+        "sou": "ועדת הבריאות והרווחה",
+        "tu": "ועדת התחבורה והתקשורת",
+        "ubu": "ועדת החינוך",
+        "ufou": "הוועדה המשותפת לחוץ ולביטחון",
+        "uu": "ועדת החוץ"
+      }
+    },
+    "committeesYearly": {
+      "title": "כמה מספקת כל ועדה, שנה אחר שנה?",
+      "lead": "מסמכים לפי ועדה מאז 2002.",
+      "explainer": "מסמכים שכל ועדה טיפלה בהם בכל שנה, {{first}} עד {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "מתי הוועדות עמוסות ביותר?",
+      "lead": "דוחות לפי ועדה ולפי רבעון.",
+      "explainer": "דוחות לפי ועדה בכל רבעון של {{year}}, לפי תאריך יצירת כל דוח. דוחות שנספרו: {{total}}."
     },
     "coalitions": {
-      "title": "באיזו תדירות מפלגות מצביעות באותו אופן",
-      "finding": "{{pair}} הצביעו באותו אופן הכי הרבה: ב-{{share}} מההצבעות שבהן השתתפו שתיהן",
-      "explainer": "לכל זוג מפלגות, שיעור ההצבעות שבהן שתיהן הצביעו באותו אופן. חברים ללא מפלגה אינם נספרים. זוגות שהושוו: {{pairs}}."
+      "title": "קואליציות",
+      "lede": "אילו מפלגות מצביעות באותו אופן, ובאיזו תדירות.",
+      "pairLabel": "{{one}} ו-{{two}}",
+      "finding": {
+        "group": "כל זוג מבין {{parties}} מצביע באותו אופן ב-{{share}} מההצבעות; אף זוג בשמאל אינו מתקרב לכך",
+        "groupClose": "כל זוג מבין {{parties}} מצביע באותו אופן ב-{{share}} מההצבעות; הזוג הקרוב ביותר בשמאל, {{otherPair}}, ב-{{otherShare}}",
+        "pair": "{{pair}} מצביעות באותו אופן ב-{{share}} מההצבעות; אף זוג בשמאל אינו מתקרב לכך",
+        "pairClose": "{{pair}} מצביעות באותו אופן ב-{{share}} מההצבעות; הזוג הקרוב ביותר בשמאל, {{otherPair}}, ב-{{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "כל זוג מבין {{parties}} הצביע באותו אופן ב-{{share}} מההצבעות, הזוגות הקרובים ביותר במליאה, בספירה על פני כל השנים בנתונים.",
+        "closePair": "{{first}} ו-{{second}} הצביעו באותו אופן ב-{{share}} מההצבעות, הזוג הקרוב ביותר במליאה, בספירה על פני כל השנים בנתונים.",
+        "otherSide": "בצד השני, השותפה הקרובה ביותר של {{party}} היא {{partner}}, לפני {{third}}.",
+        "pick": "בחרו זוג כדי לראות היכן הצביע אחרת."
+      },
+      "figure": {
+        "closest": "הצבעות שבהן {{first}} ו-{{second}} הצביעו באותו אופן",
+        "left": "הזוג הקרוב ביותר בשמאל: {{first}} ו-{{second}}",
+        "leftNone": "הזוג הקרוב ביותר בשמאל",
+        "newcomer": "{{other}} ו-{{party}}, הזוג הקרוב ביותר עם {{code}}",
+        "compared": "הצבעות שהושוו לכל זוג",
+        "comparedFewer": "הצבעות שהושוו לכל זוג ({{count}} לזוגות עם {{party}})",
+        "comparedSince": "הצבעות שהושוו לכל זוג ({{count}} לזוגות עם {{party}}, שנכנסה לפרלמנט ב-{{year}})"
+      },
+      "na": {
+        "noOther": "כל זוג בנתונים כולל אחת מהמפלגות הקרובות ביותר."
+      },
+      "note": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד. {{shown}} העליונים מתוך {{total}} זוגות.",
+      "noteAll": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד. כל {{total}} הזוגות.",
+      "dated": "תאריך הנתונים הוא העדכון האחרון של הייצוא: הייצוא מסכם את כל השנים ואין בו עמודת תאריך.",
+      "source": "מקור: ייצוא ההתאמה בין המפלגות, קולות תואמים (aligned_votes) מתוך הצבעות משותפות (shared_votes); ההצבעות מאחורי כל זוג מייצוא ההצבעות (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, {{shown}} הזוגות הקרובים ביותר",
+        "agreed": "קולות תואמים"
+      },
+      "drill": {
+        "title": "הצבעות שבהן הזוג הצביע אחרת, {{session}}",
+        "titleAll": "הצבעות שבהן הזוג הצביע אחרת",
+        "what": "ההצבעות",
+        "link": "פתחו את כל ההצבעות שבהן הזוג הזה הצביע אחרת",
+        "allYears": "על פני כל השנים: מתוך {{shared}} הצבעות משותפות הן הצביעו באותו אופן ב-{{agreed}}.",
+        "session": "ההצבעות להלן הן ממושב {{session}}, החדש ביותר עם נתונים לכל הצבעה: {{votes}} הצבעות, האחרונה ב-{{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "בעד",
+        "no": "נגד",
+        "none": "הן הצביעו באותו אופן בכל {{votes}} ההצבעות של {{session}}.",
+        "noVotes": "שתי המפלגות לא הצביעו שתיהן ב-{{session}}.",
+        "newest": "הפעם האחרונה שהצביעו אחרת בנתונים הייתה ב-{{date}} ({{report}}).",
+        "never": "הן מעולם לא נקטו עמדות מנוגדות בנתונים."
+      },
+      "youGet": {
+        "summary": "אילו זוגות מפלגות מצביעים באותו אופן לעתים קרובות ביותר, ואיך הצד השני משתווה.",
+        "figures": "הזוגות הקרובים ביותר, בשמאל ועם SD, ומספר ההצבעות שהושוו, עם תאריך ומקור.",
+        "comparison": "באיזו תדירות כל זוג מפלגות מצביע באותו אופן, עשרת הקרובים זה לצד זה.",
+        "drill": "ההצבעות שבהן זוג הצביע אחרת, כל אחת עם קישור להצבעה."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "אילו מפלגות מצביעות באותו אופן, בכל זוג?",
+      "lead": "כל זוג מפלגות, כל השנים יחד.",
+      "explainer": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל השנים יחד, לכל {{total}} הזוגות. מקור: ייצוא ההתאמה בין המפלגות (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "שיעור ההצבעות שבהן שתי המפלגות הצביעו באותו אופן, כל {{total}} הזוגות"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "אילו גושים נשארים מלוכדים?",
+      "lead": "הסכמה בתוך הממשלה ובתוך האופוזיציה, לפי מושב.",
+      "session": "מושב",
+      "government": "מפלגות הממשלה",
+      "opposition": "מפלגות האופוזיציה",
+      "explainer": "ההסכמה הממוצעת בין כל זוג מפלגות באותו צד, מ-{{first}} עד {{last}}: בכל הצבעה מושווה כל זוג מפלגות ממשלה ששתיהן נקטו עמדה, וכל זוג מפלגות אופוזיציה; הקו הוא שיעור ההשוואות שבהן שתי המפלגות הצביעו באותו אופן. הממשלה היא כל מפלגה עם שר ביום ההצבעה. למושב עם ממשלה של מפלגה אחת אין ערך לממשלה. מקור: ייצוא ההצבעות (party_yes_votes, party_no_votes) וייצוא התפקידים הממשלתיים.",
+      "table": {
+        "caption": "הסכמה בתוך מפלגות הממשלה ובתוך מפלגות האופוזיציה, לפי מושב",
+        "government": "הסכמה בין מפלגות הממשלה",
+        "opposition": "הסכמה בין מפלגות האופוזיציה"
+      }
     },
     "electionCycle": {
-      "title": "הצבעות בכל שנה בקדנציה",
-      "finding": "{{period}}: הכי הרבה הצבעות התקיימו ב-{{year}} ({{count}})",
-      "explainer": "ההצבעות בכל שנה של הקדנציה. שנה נספרת בקדנציה שבה היא מתחילה. שנים שנספרו: {{years}}."
+      "title": "מחזור הבחירות",
+      "lede": "איך עבודת הריקסדאג עולה ויורדת בארבע השנים שבין הבחירות.",
+      "termThis": "הקדנציה הנוכחית",
+      "termNamed": "קדנציית {{years}}",
+      "series": {
+        "this": "הקדנציה הנוכחית ({{years}})",
+        "last": "הקדנציה הקודמת ({{years}})",
+        "term": "קדנציית {{years}}",
+        "before": "הקדנציה שלפניה ({{years}})"
+      },
+      "yearLabel": "שנה {{n}} ({{year}})",
+      "yearPart": "שנה {{n}} ({{year}}, ינואר–{{month}} בלבד)",
+      "periodPart": "{{year}} (ינואר–{{month}})",
+      "findingRoseBelow": "מספר ההצבעות עלה בכל שנה מלאה של {{term}}, אך נשאר מתחת לקדנציה הקודמת",
+      "findingRoseAbove": "מספר ההצבעות עלה בכל שנה מלאה של {{term}} ונשאר מעל הקדנציה הקודמת",
+      "findingRose": "מספר ההצבעות עלה בכל שנה מלאה של {{term}}",
+      "findingBelow": "ההצבעות ב{{term}} נשארו מתחת לקדנציה הקודמת",
+      "findingAbove": "ההצבעות ב{{term}} נשארו מעל הקדנציה הקודמת",
+      "findingPlain": "הצבעות בכל שנה של {{term}} לעומת הקדנציה הקודמת",
+      "summary": {
+        "roseBelow": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}, אך פחות מאשר באותן שנים בקדנציה הקודמת.",
+        "roseAbove": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}, ויותר מאשר באותן שנים בקדנציה הקודמת.",
+        "rose": "המליאה קיימה יותר הצבעות בכל שנה מלאה של {{term}}, מ-{{first}} ב-{{firstYear}} ל-{{last}} ב-{{lastYear}}.",
+        "heldBelow": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}, פחות מאשר באותן שנים בקדנציה הקודמת.",
+        "heldAbove": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}, יותר מאשר באותן שנים בקדנציה הקודמת.",
+        "held": "המליאה קיימה {{first}} הצבעות ב-{{firstYear}} ו-{{last}} ב-{{lastYear}}.",
+        "single": "המליאה קיימה {{count}} הצבעות ב-{{year}}.",
+        "singleCompare": "המליאה קיימה {{count}} הצבעות ב-{{year}}, לעומת {{compare}} ב-{{compareYear}}, אותה שנה בקדנציה הקודמת.",
+        "documents": "ב-{{year}} היו {{count}} מסמכים.",
+        "documentsSince": "ב-{{year}} היו {{count}} מסמכים, הכי הרבה בשנה אחת מאז {{since}}.",
+        "documentsMost": "ב-{{year}} היו {{count}} מסמכים, הכי הרבה מכל השנים מאז {{first}}.",
+        "documentsPart": "ב-{{year}} היו {{count}} מסמכים עד סוף {{month}}.",
+        "pick": "בחרו שנה כדי להשוות אותה לקדנציה הקודמת."
+      },
+      "ordinal": {
+        "1": "השנה הראשונה של הקדנציה",
+        "2": "השנה השנייה של הקדנציה",
+        "3": "השנה השלישית של הקדנציה",
+        "4": "השנה הרביעית של הקדנציה"
+      },
+      "figure": {
+        "votes": "הצבעות ב-{{year}}, {{ordinal}}",
+        "votesPart": "הצבעות ב-{{year}} עד סוף {{month}}, {{ordinal}}",
+        "documents": "מסמכים ב-{{year}}",
+        "documentsSince": "מסמכים ב-{{year}}, הכי הרבה מאז {{since}}",
+        "documentsMost": "מסמכים ב-{{year}}, הכי הרבה מכל השנים מאז {{first}}",
+        "documentsPart": "מסמכים ב-{{year}} עד סוף {{month}}",
+        "attendance": "חברים שנכחו בהצבעות ב-{{year}}",
+        "lastTerm": "הצבעות ב-{{compareYear}}, שנה {{n}} של הקדנציה הקודמת"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לשנה זו.",
+        "noCompare": "בנתונים אין הצבעות לאותה שנה בקדנציה הקודמת."
+      },
+      "explainer": "הצבעות במליאה בכל שנה של הקדנציה. עמודה רחבה {{term}}, עמודה צרה אותה שנה בקדנציה הקודמת.",
+      "explainerSpring": "{{year}} כוללת את האביב בלבד; הסתיו שאחרי הבחירות עדיין אינו בנתונים.",
+      "explainerPart": "{{year}} כוללת רק את ינואר–{{month}}; שאר השנה עדיין אינה בנתונים.",
+      "pandemic": "הנוכחות הייתה נמוכה ב-2020 וב-2021: בזמן מגפת הקורונה הסכימו המפלגות שפחות חברים ישתתפו בהצבעות.",
+      "table": {
+        "caption": "הצבעות בכל שנה של הקדנציה, {{years}} לעומת {{compareYears}}",
+        "yearOfTerm": "שנת הקדנציה"
+      },
+      "drill": {
+        "title": "השנה במספרים",
+        "what": "השנה במספרים",
+        "link": "פתחו את כל השנים מאז {{first}}",
+        "more": "{{year}} לעומת {{compareYear}}, אותה שנה בקדנציה הקודמת.",
+        "none": "בנתונים אין מספרים לשנה זו.",
+        "votes": "הצבעות",
+        "votesWas": "{{count}} (היו {{compare}})",
+        "documents": "מסמכים",
+        "motions": "הצעות",
+        "bills": "הצעות חוק ממשלתיות",
+        "attendance": "נוכחות"
+      },
+      "youGet": {
+        "summary": "איך ההצבעות התפתחו במהלך הקדנציה, והשנה שבה היו הכי הרבה מסמכים.",
+        "figures": "הצבעות, מסמכים ונוכחות בשנה, עם תאריך ומקור.",
+        "comparison": "כל שנה של הקדנציה לעומת אותה שנה בקדנציה הקודמת.",
+        "drill": "השנה במספרים: הצבעות, מסמכים, הצעות, הצעות חוק ונוכחות."
+      }
+    },
+    "electionCycleParties": {
+      "title": "איך כל מפלגה מתנהגת לאורך הקדנציה?",
+      "lead": "שיעור ההצבעות שכל מפלגה ניצחה בהן, חצי שנה אחר חצי שנה.",
+      "half": "{{year}} מחצית {{half}}",
+      "halfOneQuarter": "{{year}} מחצית {{half}} (רבעון אחד)",
+      "halfHeading": "חצי שנה",
+      "firstHalf": "המחצית הראשונה של {{year}}",
+      "secondHalf": "המחצית השנייה של {{year}}",
+      "explainer": "שיעור ההצבעות שכל מפלגה ניצחה בהן, חצי שנה אחר חצי שנה, מ{{first}} עד {{last}}. הנתונים נותנים את השיעור לפי רבעון בלבד, ולכן כל חצי שנה הוא הממוצע הפשוט של הרבעונים שלו; הנתונים מכסים רק את הקדנציה הנוכחית. ערכים חריגים, כמו 0%, מוצגים כפי שהם בנתונים."
+    },
+    "electionCycleTerms": {
+      "title": "האם הקדנציה הנוכחית דומה לקודמות?",
+      "lead": "הצבעות ומסמכים בכל שנה של הקדנציה, מאז 2002.",
+      "yearN": "שנה {{n}}",
+      "yearHeading": "שנת הקדנציה",
+      "termPartial": "{{term}} ({{years}} בלבד)",
+      "termPartYear": "{{term}} ({{year}}: ינואר–{{month}})",
+      "explainer": "הצבעות במליאה בכל שנה של הקדנציה, קו אחד לכל קדנציה מאז {{first}}. הטבלה מציגה גם את המסמכים של כל שנה. שנה נספרת בקדנציה שבה היא מתחילה.",
+      "explainerPartial": "קדנציית {{term}} מתחילה לפני הנתונים, ולכן הקו שלה מציג רק את השנים שבנתונים.",
+      "table": {
+        "caption": "הצבעות ומסמכים בכל שנה של כל קדנציה",
+        "term": "קדנציה",
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      }
     },
     "seasonalPatterns": {
       "title": "הצבעות לפי רבעון",
-      "finding": "{{period}}: הרבעון העמוס ביותר היה {{quarter}} ({{count}} הצבעות)",
-      "explainer": "ההצבעות בכל רבעון של השנה. הצבעות שנספרו: {{total}}."
+      "lede": "מתי בשנה הריקסדאג מצביע, ומתי הוא כותב.",
+      "quarters": {
+        "short": { "1": "ינו׳–מרץ", "2": "אפר׳–יוני", "3": "יולי–ספט׳", "4": "אוק׳–דצמ׳" },
+        "long": { "1": "ינואר–מרץ", "2": "אפריל–יוני", "3": "יולי–ספטמבר", "4": "אוקטובר–דצמבר" },
+        "words": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" },
+        "from": { "1": "ינואר", "2": "אפריל", "3": "יולי", "4": "אוקטובר" },
+        "to": { "1": "מרץ", "2": "יוני", "3": "ספטמבר", "4": "דצמבר" },
+        "note": { "3": "פגרת הקיץ", "4": "תקופת ההצעות" },
+        "peak": { "1": "בינואר עד מרץ", "2": "לפני פגרת הקיץ", "3": "ביולי עד ספטמבר", "4": "באוקטובר עד דצמבר" },
+        "peakWords": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני, לפני פגרת הקיץ", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" }
+      },
+      "series": {
+        "average": "ממוצע {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו יותר מהרגיל",
+        "fewer": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו פחות מהרגיל",
+        "same": "ההצבעות מגיעות לשיאן {{when}}; ב־{{year}} היו כרגיל",
+        "plain": "ההצבעות מגיעות לשיאן {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו יותר מהרגיל: {{count}} לעומת ממוצע של {{average}}.",
+          "fewer": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו פחות מהרגיל: {{count}} לעומת ממוצע של {{average}}.",
+          "same": "רוב ההצבעות נערכות ב{{quarter}}, וב־{{year}} היו כרגיל: {{count}}.",
+          "plain": "רוב ההצבעות נערכות ב{{quarter}}: בממוצע {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "ינואר עד מרץ מביאים את רוב המסמכים של השנה.",
+            "2": "אפריל עד יוני מביאים את רוב המסמכים של השנה.",
+            "3": "יולי עד ספטמבר מביאים את רוב המסמכים של השנה.",
+            "4": "הסתיו הוא זמן הכתיבה: אוקטובר עד דצמבר מביאים את רוב המסמכים של השנה."
+          },
+          "top": "ב־{{year}}, {{quarter}} הביאו יותר מסמכים מכל רבעון אחר."
+        },
+        "pick": "בחרו רבעון כדי לראות את נתוניו."
+      },
+      "figure": {
+        "votes": "הצבעות ב{{quarter}} {{year}}",
+        "votesNoted": "הצבעות ב{{quarter}} {{year}}, {{note}}",
+        "average": "הצבעות ב{{quarter}} ממוצע מאז {{first}}",
+        "documents": "מסמכים ב{{quarter}} {{year}}",
+        "documentsNoted": "מסמכים ב{{quarter}} {{year}}, {{note}}",
+        "documentsNone": "מסמכים ברבעון העמוס ביותר של {{year}}"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לרבעון הזה."
+      },
+      "explainer": {
+        "main": "הצבעות במליאה לפי רבעון. עמודה רחבה {{year}}, עמודה צרה הממוצע מאז {{first}}.",
+        "fullYear": "הנתונים מגיעים עד סוף {{year}}, השנה המלאה האחרונה.",
+        "fullYearPartial": "הנתונים מגיעים עד סוף {{year}}, השנה המלאה האחרונה ({{partial}} כוללת {{months}}).",
+        "average": "כל ממוצע מתייחס לשנים שיש להן שורה לרבעון; ל{{quarter}} יש שורה ב־{{count}} מהשנים {{from}}–{{to}}.",
+        "averageAll": "כל ממוצע מתייחס לשנים {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "הצבעות לפי רבעון ב־{{year}} ובממוצע מאז {{first}}",
+        "quarter": "רבעון"
+      },
+      "drill": {
+        "title": "הרבעון במספרים",
+        "what": "הרבעון במספרים",
+        "link": "פתחו את כל הרבעונים מאז {{first}}",
+        "more": "{{quarter}} {{year}} לעומת הממוצע מאז {{first}}.",
+        "none": "בנתונים אין מספרים לרבעון הזה.",
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "withAverage": "{{count}} (ממוצע {{average}})"
+      },
+      "youGet": {
+        "summary": "מתי בשנה מגיעות ההצבעות והמסמכים, ואיך השנה האחרונה משתווה.",
+        "figures": "הצבעות ברבעון העמוס ביותר וברגוע ביותר, הממוצע ומסמכים בתקופת ההצעות, עם תאריך ומקור.",
+        "comparison": "כל רבעון בשנה האחרונה לעומת הממוצע מאז 2002.",
+        "drill": "הרבעון במספרים: הצבעות ומסמכים לעומת הממוצע."
+      }
     },
     "preElection": {
-      "title": "הרבעון האחרון של כל שנה לפני הבחירות",
-      "finding": "הצבעות ברבעון האחרון של {{year}}: {{count}}",
-      "explainer": "רבעון אוקטובר עד דצמבר של כל שנה לפני הבחירות, בהשוואה לשנה הקודמת. שנים שנספרו: {{years}}."
+      "title": "לפני הבחירות",
+      "lede": "כיצד הריקסדאג עובד בסתיו של שנת בחירות, בהשוואה לסתווים אחרים.",
+      "measure": "מדד",
+      "measures": {
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      },
+      "series": {
+        "election": "סתיו בחירות",
+        "usual": "סתיו רגיל"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "מאז {{year}} היו בסתווי הבחירות הרבה פחות הצבעות מהרגיל",
+          "since": "מאז {{year}} היו בסתווי הבחירות פחות הצבעות מהרגיל",
+          "below": "בסתיו הבחירות {{year}} היו פחות הצבעות מהרגיל",
+          "above": "בסתיו הבחירות {{year}} היו יותר הצבעות מהרגיל",
+          "plain": "הצבעות בכל סתיו בחירות בהשוואה לסתיו רגיל"
+        },
+        "documents": {
+          "sinceFar": "מאז {{year}} הניבו סתווי הבחירות הרבה פחות מסמכים מהרגיל",
+          "since": "מאז {{year}} הניבו סתווי הבחירות פחות מסמכים מהרגיל",
+          "below": "סתיו הבחירות {{year}} הניב פחות מסמכים מהרגיל",
+          "above": "סתיו הבחירות {{year}} הניב יותר מסמכים מהרגיל",
+          "plain": "מסמכים בכל סתיו בחירות בהשוואה לסתיו רגיל"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "מאז {{since}} קיים המליאה בסתווי הבחירות הרבה פחות הצבעות מאשר בסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "since": "מאז {{since}} קיים המליאה בסתווי הבחירות פחות הצבעות מאשר בסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "below": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות, פחות מ-{{usual}} של סתיו רגיל.",
+          "above": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות, יותר מ-{{usual}} של סתיו רגיל.",
+          "plain": "בסתיו הבחירות {{year}} קיימה המליאה {{count}} הצבעות; בסתיו רגיל יש {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "מאז {{since}} הניבו סתווי הבחירות הרבה פחות מסמכים מסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "since": "מאז {{since}} הניבו סתווי הבחירות פחות מסמכים מסתיו רגיל: {{count}} ב-{{year}} לעומת {{usual}}.",
+          "below": "סתיו הבחירות {{year}} הניב {{count}} מסמכים, פחות מ-{{usual}} של סתיו רגיל.",
+          "above": "סתיו הבחירות {{year}} הניב {{count}} מסמכים, יותר מ-{{usual}} של סתיו רגיל.",
+          "plain": "סתיו הבחירות {{year}} הניב {{count}} מסמכים; סתיו רגיל מניב {{usual}}."
+        },
+        "documentsHoldUp": "המסמכים מחזיקים מעמד טוב יותר.",
+        "bothChanges": "ב-{{year}} השתנו ההצבעות ב-{{votes}} והמסמכים ב-{{documents}} בהשוואה לסתיו רגיל.",
+        "notYet": "סתיו {{year}} עדיין אינו בנתונים.",
+        "pick": "בחרו בחירות כדי לראות כיצד הסתיו שלהן השתווה."
+      },
+      "figure": {
+        "votes": "הצבעות באוקטובר–דצמבר {{year}}, סתיו הבחירות האחרון",
+        "usual": "הצבעות באוקטובר–דצמבר רגיל",
+        "change": "{{year}} בהשוואה לסתיו רגיל",
+        "attendance": "חברים שנכחו בהצבעות בסתיו {{year}}"
+      },
+      "na": {
+        "noValue": "בנתונים אין ערך לסתיו זה."
+      },
+      "explainer": {
+        "votes": "הצבעות במליאה באוקטובר–דצמבר של כל שנת בחירות. עמודה רחבה סתיו הבחירות, עמודה צרה סתיו רגיל.",
+        "documents": "מסמכים באוקטובר–דצמבר של כל שנת בחירות. עמודה רחבה סתיו הבחירות, עמודה צרה סתיו רגיל."
+      },
+      "usualNote": "סתיו רגיל: הממוצע של אוקטובר–דצמבר בשנים ללא בחירות, {{from}}–{{to}}.",
+      "notYetNote": "אוקטובר–דצמבר {{year}} עדיין אינו בנתונים.",
+      "unusualNote": "\"עד כמה חריג\" הוא הסיווג של הנתונים עצמם.",
+      "unusual": {
+        "NORMAL": "רגיל",
+        "ELEVATED": "מוגבר",
+        "NOTABLE": "בולט"
+      },
+      "table": {
+        "caption": {
+          "votes": "הצבעות באוקטובר–דצמבר של כל שנת בחירות בהשוואה לסתיו רגיל",
+          "documents": "מסמכים באוקטובר–דצמבר של כל שנת בחירות בהשוואה לסתיו רגיל"
+        },
+        "year": "שנת בחירות",
+        "change": "בהשוואה לרגיל"
+      },
+      "drill": {
+        "title": "אותו סתיו בהשוואה לסתיו רגיל",
+        "what": "אותו סתיו במספרים",
+        "link": "פתחו את כל הסתווים מאז {{first}}",
+        "more": "אוקטובר–דצמבר {{year}} בהשוואה לסתיו הממוצע.",
+        "none": "בנתונים אין מספרים לסתיו זה.",
+        "votes": "הצבעות",
+        "votesChange": "{{count}} ({{change}} בהשוואה לרגיל)",
+        "documents": "מסמכים",
+        "attendance": "נוכחות",
+        "unusual": "עד כמה חריג"
+      },
+      "youGet": {
+        "summary": "כיצד סתווי בחירות משתווים לסתיו רגיל, בהצבעות ובמסמכים.",
+        "figures": "הצבעות בסתיו הבחירות האחרון ובסתיו רגיל, השינוי והנוכחות, עם תאריך ומקור.",
+        "comparison": "כל סתיו בחירות מאז 2002 בהשוואה לסתיו רגיל.",
+        "drill": "אותו סתיו במספרים: הצבעות, מסמכים, נוכחות ועד כמה היה חריג."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "מה קורה בשנה האחרונה לפני בחירות?",
+      "lead": "הצבעות ומסמכים לפי רבעון בכל שנת בחירות.",
+      "yearPart": "{{year}} ({{span}} בלבד)",
+      "explainer": "הצבעות במליאה לפי רבעון בכל שנת בחירות מאז {{first}}; הטבלה מציגה גם את המסמכים.",
+      "explainerGap": "בנתונים אין מספרים ליולי–ספטמבר באף שנת בחירות, ולכן רבעון זה ריק.",
+      "explainerFirst": "{{year}} כוללת את {{span}} בלבד.",
+      "explainerLast": "{{year}} נמשכת עד {{month}}.",
+      "explainerBoth": "{{first}} כוללת את {{span}} בלבד, ו-{{last}} נמשכת עד {{month}}.",
+      "table": {
+        "caption": "הצבעות ומסמכים לפי רבעון בכל שנת בחירות",
+        "year": "שנת בחירות",
+        "quarter": "רבעון",
+        "votes": "הצבעות",
+        "documents": "מסמכים"
+      }
     },
     "anomalyDetection": {
       "title": "רבעונים חריגים",
-      "finding": "הנפוץ ביותר: {{type}} ({{count}} מתוך {{total}} רבעונים חריגים)",
-      "explainer": "רבעונים שבהם ההצבעות, הנוכחות או המסמכים היו רחוקים מהרגיל לאותה עונה. רבעונים חריגים: {{total}}.",
-      "types": {
-        "attendance": "נוכחות חריגה",
-        "votes": "מספר הצבעות חריג",
-        "document": "מספר מסמכים חריג",
-        "votesAndAttendance": "הצבעות ונוכחות חריגות"
+      "lede": "רבעונים שבהם פעילות הריקסדאג התרחקה מאוד מהדפוס הרגיל שלה.",
+      "periods": {
+        "since": "מאז {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "ינו׳–מרץ", "2": "אפר׳–יוני", "3": "יולי–ספט׳", "4": "אוק׳–דצמ׳" },
+        "long": { "1": "ינואר–מרץ", "2": "אפריל–יוני", "3": "יולי–ספטמבר", "4": "אוקטובר–דצמבר" },
+        "words": { "1": "ינואר עד מרץ", "2": "אפריל עד יוני", "3": "יולי עד ספטמבר", "4": "אוקטובר עד דצמבר" }
+      },
+      "countWords": {
+        "1": "אחד", "2": "שניים", "3": "שלושה", "4": "ארבעה", "5": "חמישה", "6": "שישה", "7": "שבעה", "8": "שמונה", "9": "תשעה", "10": "עשרה",
+        "11": "אחד עשר", "12": "שנים עשר", "13": "שלושה עשר", "14": "ארבעה עשר", "15": "חמישה עשר", "16": "שישה עשר", "17": "שבעה עשר", "18": "שמונה עשר", "19": "תשעה עשר", "20": "עשרים"
+      },
+      "measure": {
+        "votes": "ההצבעות",
+        "documents": "המסמכים",
+        "attendance": "הנוכחות"
+      },
+      "when": {
+        "1": "תחילת {{year}}",
+        "2": "אביב {{year}}",
+        "3": "קיץ {{year}}",
+        "4": "סוף {{year}}"
+      },
+      "what": {
+        "votes": { "high": "ההצבעות הרבות", "low": "ההצבעות המעטות" },
+        "documents": { "high": "המסמכים הרבים", "low": "המסמכים המעטים" },
+        "attendance": { "high": "הנוכחות הגבוהה", "low": "הנוכחות הנמוכה" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "רוב הרבעונים החריגים מאז {{year}} נבעו מהמגפה",
+        "most": "רוב הרבעונים החריגים מאז {{year}} נבעו מ{{measure}}",
+        "often": "הרבעונים החריגים מאז {{year}} נבעו לרוב מ{{measure}}",
+        "newest": "{{when}} בלט בזכות {{what}}"
+      },
+      "summary": {
+        "countOne": "רבעון {{count}} מאז {{year}} בלט.",
+        "countMany": "{{count}} רבעונים מאז {{year}} בלטו.",
+        "pandemic": "{{count}} מהם נבעו מהמגפה, כשהנוכחות ירדה ל־{{attendance}}.",
+        "attendanceOne": "{{count}} מהם נבע מהנוכחות.",
+        "attendanceMany": "{{count}} מהם נבעו מהנוכחות.",
+        "attendanceMoreOne": "{{count}} נוסף נבע מהנוכחות.",
+        "attendanceMoreMany": "{{count}} נוספים נבעו מהנוכחות.",
+        "newest": {
+          "votes": "האחרון, {{quarter}} {{year}}, היו בו {{count}} הצבעות לעומת {{usual}} בדרך כלל.",
+          "votesPlain": "האחרון, {{quarter}} {{year}}, היו בו {{count}} הצבעות.",
+          "documents": {
+            "high": "האחרון, {{quarter}} {{year}}, היו בו {{value}} מסמכים, {{distance}} סטיות תקן מעל הרגיל.",
+            "low": "האחרון, {{quarter}} {{year}}, היו בו {{value}} מסמכים, {{distance}} סטיות תקן מתחת לרגיל."
+          },
+          "attendance": {
+            "high": "האחרון, {{quarter}} {{year}}, הנוכחות בו הייתה {{value}}, {{distance}} סטיות תקן מעל הרגיל.",
+            "low": "האחרון, {{quarter}} {{year}}, הנוכחות בו הייתה {{value}}, {{distance}} סטיות תקן מתחת לרגיל."
+          }
+        },
+        "pick": "בחרו רבעון כדי לראות מה עמד מאחוריו."
+      },
+      "figure": {
+        "unusual": "רבעונים חריגים מאז {{year}}",
+        "attendancePandemic": "נוכחות ברבעוני המגפה, לעומת {{usual}} בדרך כלל",
+        "attendanceDriven": "נוכחות ברבעונים שנבעו מהנוכחות, לעומת {{usual}} בדרך כלל",
+        "newest": {
+          "votes": "הצבעות ב{{quarter}} {{year}}, לעומת {{usual}} בדרך כלל",
+          "votesPlain": "הצבעות ב{{quarter}} {{year}}",
+          "documents": "מסמכים ב{{quarter}} {{year}}",
+          "attendance": "נוכחות ב{{quarter}} {{year}}"
+        },
+        "largest": "המרחק הגדול ביותר מהרגיל, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "אין בנתונים ערך לרבעון זה.",
+        "noAttendance": "אף רבעון בתקופה זו לא נבע מהנוכחות."
+      },
+      "series": {
+        "largest": "המרחק הגדול ביותר מהרגיל"
+      },
+      "explainer": {
+        "main": "כמה רחוק מהרגיל היה כל רבעון חריג, בסטיות תקן (2 ומעלה נחשב חריג).",
+        "usual": "הנוכחות הרגילה, {{usual}}, היא הממוצע של הרבעונים מאז {{first}} שלא נבעו מהנוכחות.",
+        "pandemic": "רבעוני המגפה הם הרבעונים מאפריל 2020 עד יוני 2021 שנבעו מהנוכחות.",
+        "newest": "הרבעון האחרון בייצוא הוא {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "רבעון"
+      },
+      "drill": {
+        "title": "מה עמד מאחוריו",
+        "what": "מה עמד מאחוריו",
+        "link": "פתחו את כל הרבעונים מאז {{first}}",
+        "none": "אין בנתונים מספרים לרבעון זה.",
+        "driven": {
+          "votes": "נבע מההצבעות. כל מדד לעומת הרגיל לאותו רבעון:",
+          "documents": "נבע מהמסמכים. כל מדד לעומת הרגיל לאותו רבעון:",
+          "attendance": "נבע מהנוכחות. כל מדד לעומת הרגיל לאותו רבעון:",
+          "votesAttendance": "נבע מההצבעות ומהנוכחות. כל מדד לעומת הרגיל לאותו רבעון:"
+        },
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "attendance": "נוכחות",
+        "votesUsual": "{{count}} לעומת {{usual}} בדרך כלל",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "אילו רבעונים בלטו, ומה עמד מאחורי האחרון שבהם.",
+        "figures": "הרבעונים החריגים, הנוכחות ברבעוני המגפה, הרבעון החריג האחרון והמרחק הגדול ביותר מהרגיל, עם תאריך ומקור.",
+        "comparison": "כל רבעון חריג מאז 2002 וכמה רחוק היה מהרגיל.",
+        "drill": "מה עמד מאחוריו: הצבעות, מסמכים ונוכחות לעומת הרגיל לאותו רבעון."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "אילו רבעונים היו חריגים מאז 2002?",
+      "lead": "המרחק של כל רבעון מהרגיל, כציר זמן.",
+      "series": {
+        "largest": "המרחק הגדול ביותר מהרגיל",
+        "line": "חריג החל מ־{{from}}"
+      },
+      "explainer": "המרחק הגדול ביותר של כל רבעון מהרגיל מאז {{first}}, ללא קשר לכיוון, בסטיות תקן. הקו ב־2.0 מסמן מתי רבעון נחשב חריג. הטבלה מציגה את שלושת המרחקים של כל רבעון; מרחק שלילי הוא מתחת לרגיל.",
+      "table": {
+        "caption": "שלושת המרחקים של כל רבעון מהרגיל מאז {{first}}",
+        "quarter": "רבעון",
+        "votes": "הצבעות",
+        "documents": "מסמכים",
+        "attendance": "נוכחות"
       }
     },
     "ministers": {
-      "title": "תפוקת המשרדים",
-      "finding": "{{period}}: {{ministry}} הפיק הכי הרבה מסמכים ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} הפיק {{count}} מסמכים",
-      "explainer": "המסמכים והצעות החוק של הממשלה שהופקו בכל רבעון של השנה. משרדים בנתונים: {{ministries}}."
+      "title": "שרים",
+      "lede": "מה כל משרד שלח לריקסדאג, ומי עומד בראשו.",
+      "summary": {
+        "top": "{{ministry}} שלח הכי הרבה הצעות חוק לריקסדאג ב-{{year}}, {{count}} מתוך {{total}}, לפני {{second}} עם {{secondCount}}.",
+        "only": "{{ministry}} שלח את כל {{count}} הצעות החוק הממשלתיות לריקסדאג ב-{{year}}.",
+        "half": "יחד הם שלחו מחצית מכל הצעות החוק הממשלתיות.",
+        "share": "יחד הם שלחו {{share}} מכל הצעות החוק הממשלתיות.",
+        "pick": "בחרו משרד כדי לראות את השרים שלו ואת הצעות החוק שלהם."
+      },
+      "finding": {
+        "half": "{{first}} ו{{second}} שלחו מחצית מהצעות החוק של הממשלה ב-{{year}}",
+        "share": "{{first}} ו{{second}} שלחו {{share}} מהצעות החוק של הממשלה ב-{{year}}",
+        "only": "{{first}} שלח את כל הצעות החוק של הממשלה ב-{{year}}"
+      },
+      "figure": {
+        "total": "הצעות חוק ממשלתיות שנשלחו לריקסדאג ב-{{year}}",
+        "top": "הצעות חוק של {{ministry}}, הכי הרבה מכל המשרדים",
+        "second": "הצעות חוק של {{ministry}}, במקום השני",
+        "secondNone": "הצעות חוק של המשרד השני",
+        "ministers": "שרים בממשלה"
+      },
+      "na": {
+        "oneMinistry": "רק משרד אחד שלח הצעות חוק השנה."
+      },
+      "note": "הצעות חוק ממשלתיות (propositions) שכל משרד שלח לריקסדאג ב-{{year}}.",
+      "source": "מקור: ייצוא הפריון של המשרדים (propositions); השרים והצעות החוק שלהם מייצוא תפקידי הממשלה (total_propositions).",
+      "table": {
+        "caption": "הצעות חוק ממשלתיות לפי משרד ב-{{year}}",
+        "share": "חלק מהצעות החוק של השנה"
+      },
+      "drill": {
+        "title": "שרים והצעות החוק שלהם",
+        "what": "השרים",
+        "link": "לפתוח את כל השרים במשרד הזה",
+        "more": "השרים במשרד הזה ב-{{year}}, והצעות החוק שכל אחד מהם הגיש לריקסדאג כשר, בכל משרד.",
+        "dated": "נתונים נכון ל-{{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} הצעות חוק כשר · בתפקיד הזה מאז {{date}}",
+        "detailNoCount": "אין מספר הצעות חוק בנתונים · בתפקיד הזה מאז {{date}}",
+        "none": "אף שר בנתונים לא כיהן במשרד הזה ב-{{year}}."
+      },
+      "youGet": {
+        "summary": "אילו משרדים שולחים הכי הרבה הצעות חוק לריקסדאג, וכמה שני הראשונים שולחים יחד.",
+        "figures": "הצעות החוק של השנה, שני המשרדים הפעילים ביותר והשרים בממשלה, עם תאריך ומקור.",
+        "comparison": "הצעות החוק של כל משרד בכל שנה מלאה, ושל כל משרד מאז 2015.",
+        "drill": "השרים של כל משרד והצעות החוק שלהם, כל אחד עם קישור לפרופיל שלו."
+      },
+      "short": {
+        "statsradsberedningen": "משרד ראש הממשלה",
+        "arbetsmarknadsdepartementet": "עבודה",
+        "finansdepartementet": "אוצר",
+        "forsvarsdepartementet": "ביטחון",
+        "justitiedepartementet": "משפטים",
+        "klimatOchNaringslivsdepartementet": "אקלים ועסקים",
+        "kulturdepartementet": "תרבות",
+        "landsbygdsOchInfrastrukturdepartementet": "פריפריה כפרית ותשתיות",
+        "socialdepartementet": "בריאות ורווחה",
+        "utbildningsdepartementet": "חינוך ומחקר",
+        "utrikesdepartementet": "חוץ",
+        "infrastrukturdepartementet": "תשתיות",
+        "miljodepartementet": "סביבה",
+        "miljoOchEnergidepartementet": "סביבה ואנרגיה",
+        "naringsdepartementet": "כלכלה"
+      }
+    },
+    "ministersHistory": {
+      "title": "כמה הצעות חוק שלח כל משרד מאז 2015?",
+      "lead": "הצעות חוק ממשלתיות לפי משרד, שנה אחר שנה.",
+      "explainer": "הצעות חוק ממשלתיות שכל משרד שלח בכל שנה, {{first}} עד {{last}}, בשם שהיה למשרד אז.",
+      "source": "מקור: ייצוא המסמכים השנתיים (doc_count), שורות המשרדים בלבד."
+    },
+    "ministersTop": {
+      "title": "אילו שרים הגישו הכי הרבה הצעות חוק לריקסדאג?",
+      "lead": "השרים המכהנים עם הכי הרבה הצעות חוק כשרים.",
+      "label": "{{name}} ({{party}})",
+      "minister": "שר",
+      "bills": "הצעות חוק ממשלתיות כשר",
+      "explainer": "הצעות חוק ממשלתיות שכל שר מכהן הגיש לריקסדאג כשר, בכל התפקידים שמילא.",
+      "note": "{{shown}} השרים עם הכי הרבה מתוך {{total}} שרים מכהנים.",
+      "noteTie": "{{shown}} השרים עם הכי הרבה מתוך {{total}} שרים מכהנים; כל השרים שחולקים את המקום העשירי מוצגים.",
+      "noteAll": "כל {{total}} השרים המכהנים.",
+      "source": "מקור: ייצוא תפקידי הממשלה (total_propositions).",
+      "table": {
+        "caption": "הצעות חוק ממשלתיות כשר, {{shown}} השרים המכהנים עם הכי הרבה"
+      }
     },
     "risk": {
+      "name": "סיכון",
+      "lede": "סימני אזהרה ברשומות החברים, כמו היעדרות, מסוכמים לפי מפלגה.",
       "title": "ציון סיכון ממוצע לפי מפלגה",
-      "finding": "לחברי {{party}} יש את ציון הסיכון הממוצע הגבוה ביותר: {{score}}",
-      "explainer": "ציון הסיכון הממוצע של חברי כל מפלגה, משוקלל לפי מספר החברים. חברים ללא מפלגה אינם נספרים. חברים שנספרו: {{members}}."
+      "summary": {
+        "prompt": "ציון סיכון הוא הזמנה לבדוק מקרוב, לא שיפוט.",
+        "signs": "הוא מסכם את סימני האזהרה ברשומה של חבר, בעיקר {{kind}}.",
+        "parties": "מבין המפלגות, לחברי {{highest}} הממוצע הגבוה ביותר, {{high}}; ולחברי {{lowest}} הנמוך ביותר, {{low}}.",
+        "high": "{{high}} מתוך {{members}} חברים בסיכון גבוה.",
+        "highOne": "חבר אחד מתוך {{members}} בסיכון גבוה.",
+        "highNone": "אף אחד מ־{{members}} החברים אינו בסיכון גבוה."
+      },
+      "finding": "לחברי {{party}} הציונים הגבוהים ביותר, בעיקר בשל {{kind}}",
+      "kinds": {
+        "absence": "היעדרות",
+        "effectiveness": "אפקטיביות",
+        "discipline": "משמעת",
+        "productivity": "פרודוקטיביות",
+        "collaboration": "שיתוף פעולה"
+      },
+      "kindsInText": {
+        "absence": "היעדרות",
+        "effectiveness": "אפקטיביות",
+        "discipline": "משמעת מפלגתית",
+        "productivity": "פרודוקטיביות",
+        "collaboration": "שיתוף פעולה"
+      },
+      "levels": {
+        "LOW": "נמוך",
+        "MEDIUM": "בינוני",
+        "HIGH": "גבוה"
+      },
+      "members": "חברים",
+      "noParty": "ללא מפלגה ({{count}} חברים)",
+      "noPartyOne": "ללא מפלגה (חבר אחד)",
+      "figure": {
+        "high": "חברים בסיכון גבוה, מתוך {{members}} (מכהנים וממלאי מקום)",
+        "medium": "חברים בסיכון בינוני",
+        "commonKind": "אזהרות {{kindInText}} שנרשמו לחברים מכהנים (לחבר יכולות להיות כמה), הסימן הנפוץ ביותר",
+        "highestParty": "ציון ממוצע ב־{{party}}, הגבוה מבין המפלגות"
+      },
+      "note": "ציון סיכון ממוצע לפי מפלגה, 0–100, על פני חברים מכהנים וממלאי מקום. אין היסטוריית ציונים להשוואה עם הקדנציה הקודמת.",
+      "ranges": "הרמות הן של הייצוא עצמו; בנתונים אלה {{ranges}}.",
+      "range": {
+        "LOW": "נמוך נע בין {{from}} ל־{{to}}",
+        "MEDIUM": "בינוני בין {{from}} ל־{{to}}",
+        "HIGH": "גבוה בין {{from}} ל־{{to}}"
+      },
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "ציון סיכון ממוצע וחברים בכל רמה, לפי מפלגה"
+      },
+      "drill": {
+        "title": "החברים עם הציונים הגבוהים ביותר",
+        "what": "החברים",
+        "more": "{{members}} חברים: {{low}} נמוך, {{medium}} בינוני, {{high}} גבוה. הציונים הגבוהים ראשונים; מה העלה כל ציון:",
+        "member": "{{name}} ({{party}})",
+        "independent": "עצמאי",
+        "detail": "ציון {{score}} · {{raised}}",
+        "link": "איך נבנים הציונים, לפי סוג סימן האזהרה"
+      },
+      "raised": {
+        "absenceAndDiscipline": "היעדרות ומשמעת מפלגתית",
+        "mostlyAbsence": "בעיקר היעדרות",
+        "absence": "היעדרות",
+        "discipline": "משמעת מפלגתית",
+        "other": "אזהרות אחרות",
+        "none": "אין אזהרות"
+      },
+      "method": {
+        "title": "איך נבנים הציונים",
+        "prompt": "ציון סיכון הוא הזמנה לבדוק מקרוב, לא שיפוט. הציונים מגיעים מייצוא הסיכון של החברים של Citizen Intelligence Agency, שנותן לכל חבר Riksdag ולכל ממלא מקום ציון בין 0 ל־100.",
+        "build": "ציון מסכם את האזהרות ברשומה של חבר לפי סוג, יחד עם ההיעדרות וההצבעות של החבר בשנה האחרונה.",
+        "levels": "הרמה של כל חבר, נמוכה, בינונית או גבוהה, היא של הייצוא ומוצגת כפי שהיא. הציונים שכל רמה מכסה בנתונים הנוכחיים מופיעים מתחת לתרשים.",
+        "kindsLead": "הייצוא מציין חמישה סוגים של סימני אזהרה:",
+        "kinds": {
+          "absence": "היעדרות: הצבעות שהוחמצו במליאה.",
+          "discipline": "משמעת: הצבעה נגד המפלגה של החבר עצמו.",
+          "others": "אפקטיביות, פרודוקטיביות ושיתוף פעולה: הייצוא מציין סוגים אלה אך אינו מתאר אותם. חלק מהאזהרות הן מסוג שהייצוא אינו מציין."
+        }
+      },
+      "youGet": {
+        "summary": "לחברי אילו מפלגות הציון הממוצע הגבוה ביותר, כמה חברים בסיכון גבוה ואילו סימני אזהרה הנפוצים ביותר.",
+        "figures": "חברים בסיכון גבוה ובינוני, סימן האזהרה הנפוץ ביותר והממוצע המפלגתי הגבוה ביותר, עם תאריך ומקור.",
+        "comparison": "ציון הסיכון הממוצע של כל מפלגה, עם חבריה בכל רמה.",
+        "drill": "החברים בכל מפלגה עם הציונים הגבוהים ביותר ומה העלה אותם, עם קישור לפרופילים שלהם."
+      }
+    },
+    "riskKinds": {
+      "title": "אילו סימני אזהרה הנפוצים ביותר?",
+      "lead": "אזהרות לפי סוג: היעדרות, אפקטיביות, משמעת, פרודוקטיביות, שיתוף פעולה.",
+      "kind": "סוג סימן האזהרה",
+      "warnings": "אזהרות",
+      "explainer": "אזהרות שנרשמו לחברים מכהנים, לפי סוג; לחבר יכולות להיות כמה.",
+      "unnamed": "עוד {{count}} אזהרות הן מסוג שהייצוא אינו מציין.",
+      "unnamedOne": "עוד אזהרה אחת היא מסוג שהייצוא אינו מציין.",
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "אזהרות שנרשמו לחברים מכהנים, לפי סוג"
+      }
+    },
+    "riskLevels": {
+      "title": "איך מתחלקים החברים בין רמות הסיכון?",
+      "lead": "נמוך, בינוני וגבוה, לפי מפלגה.",
+      "explainer": "חברים, מכהנים וממלאי מקום, בכל רמת סיכון שהייצוא נותן, לפי מפלגה: {{count}} חברים.",
+      "source": "מקור: ייצוא הסיכון של החברים (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "חברים בכל רמת סיכון, לפי מפלגה"
+      }
     },
     "politician": {
-      "title": "חברים לפי רמת סיכון",
-      "finding": "רמת הסיכון של רוב החברים: {{level}} ({{count}} מתוך {{total}})",
-      "explainer": "כמה חברים יש להם רמת סיכון נמוכה, בינונית או גבוהה. חברים שנספרו: {{total}}.",
-      "levels": {
-        "low": "נמוכה",
-        "medium": "בינונית",
-        "high": "גבוהה"
+      "name": "פוליטיקאי",
+      "lede": "מה עושה כל חבר ריקסדאג: מסמכים, הצבעות ונוכחות.",
+      "title": "החברים שכתבו הכי הרבה מסמכים בשנה האחרונה",
+      "measure": "מדד",
+      "measures": {
+        "documents": "מסמכים",
+        "votes": "קולות שניתנו",
+        "absence": "היעדרות"
+      },
+      "member": "חבר",
+      "label": "{{name}} ({{party}})",
+      "independent": "עצמאי",
+      "summary": {
+        "concentration": "מעט חברים כותבים את רוב המסמכים של הריקסדאג. בשנה האחרונה {{half}} מתוך {{members}} חברים כתבו מחציתם, והחבר הטיפוסי כתב {{median}}.",
+        "topParty": "מבין העשרה שכתבו הכי הרבה, {{count}} מ{{party}}.",
+        "pick": "בחרו חבר כדי לראות את השנה שלו במספרים ולפתוח את הפרופיל."
+      },
+      "finding": {
+        "documents": "עשרה חברים כתבו {{share}} ממסמכי הריקסדאג בשנה האחרונה",
+        "documentsFew": "{{count}} חברים כתבו {{share}} ממסמכי הריקסדאג בשנה האחרונה",
+        "votes": "{{count}} חברים נתנו {{votes}} קולות בשנה האחרונה, הכי הרבה מכל החברים",
+        "votesOne": "{{name}} נתן הכי הרבה קולות בשנה האחרונה: {{votes}}",
+        "absence": "{{name}} החמיץ הכי הרבה הצבעות בשנה האחרונה: {{share}}"
+      },
+      "figure": {
+        "median": "מסמכים שהחבר הטיפוסי כתב בשנה האחרונה",
+        "half": "חברים שכתבו מחצית מכל המסמכים",
+        "hundred": "חברים שכתבו 100 או יותר",
+        "serving": "חברים מכהנים"
+      },
+      "note": {
+        "documents": "מסמכים (הצעות, שאלות וניירות אחרים) שנכתבו בשנה האחרונה, כפי שייצוא החברים סופר אותם, המסמך האחרון {{date}}.",
+        "documentsNoDate": "מסמכים (הצעות, שאלות וניירות אחרים) שנכתבו בשנה האחרונה, כפי שייצוא החברים סופר אותם.",
+        "votes": "קולות שניתנו במליאה בשנה האחרונה.",
+        "absence": "שיעור ההצבעות במליאה שכל חבר החמיץ בשנה האחרונה."
+      },
+      "notInRisk": "{{count}} חברים מכהנים אינם בסיכום הסיכון של החברים, ולכן אין להם נתוני הצבעה.",
+      "notInRiskOne": "חבר מכהן אחד אינו בסיכום הסיכון של החברים, ולכן אין לו נתוני הצבעה.",
+      "source": "עשרת החברים המכהנים הגבוהים ביותר במדד. מקורות: ייצוא החברים (view_riksdagen_politician_sample: documents_last_year, total_documents) וסיכום הסיכון של החברים (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "מסמכים שכתבו עשרת החברים הפעילים ביותר בשנה האחרונה",
+          "votes": "קולות שניתנו בשנה האחרונה על ידי עשרת החברים עם הכי הרבה",
+          "absence": "שיעור ההצבעות שהוחמצו בשנה האחרונה בקרב עשרת החברים שהחמיצו הכי הרבה"
+        }
+      },
+      "drill": {
+        "title": "השנה האחרונה במספרים",
+        "what": "השנה של החבר",
+        "more": "הרשומה המלאה נמצאת בפרופיל.",
+        "documents": "מסמכים בשנה האחרונה",
+        "documentsTotal": "מסמכים בסך הכול",
+        "absence": "נעדר מהצבעות בשנה האחרונה",
+        "votes": "קולות בשנה האחרונה",
+        "profile": "פתחו את הפרופיל של החבר",
+        "notInRisk": "לא זמין: לא בסיכום הסיכון של החברים",
+        "none": "לא זמין: לא בנתונים"
+      },
+      "youGet": {
+        "summary": "עד כמה הכתיבה בריקסדאג מרוכזת: כמה חברים כותבים מחצית מכל המסמכים, ומה כותב החבר הטיפוסי.",
+        "figures": "המסמכים של החבר הטיפוסי, החברים שכתבו מחציתם, אלה שכתבו 100 או יותר והחברים המכהנים, עם תאריך ומקור.",
+        "comparison": "עשרת החברים הגבוהים ביותר במסמכים, בקולות שניתנו או בהיעדרות בשנה האחרונה.",
+        "drill": "השנה האחרונה של כל חבר במספרים, עם קישור לפרופיל."
+      }
+    },
+    "politicianDocuments": {
+      "title": "כמה מסמכים כותבים רוב החברים?",
+      "lead": "חברים לפי מספר המסמכים בשנה האחרונה.",
+      "documents": "מסמכים בשנה האחרונה",
+      "members": "חברים",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} או יותר",
+      "explainer": "חברים מכהנים שנספרו לפי המסמכים (הצעות, שאלות וניירות אחרים) שכתבו בשנה האחרונה: {{count}} חברים מכהנים.",
+      "source": "מקור: ייצוא החברים (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "חברים מכהנים לפי מסמכים שנכתבו בשנה האחרונה"
+      }
+    },
+    "politicianLookup": {
+      "title": "חיפוש חבר",
+      "lead": "מצאו חבר מכהן לפי שם ופתחו את הפרופיל.",
+      "lookupLabel": "שם החבר",
+      "lookupButton": "חיפוש",
+      "answer": "{{member}} כתב {{documents}} מסמכים בשנה האחרונה. פתחו את הפרופיל לרשומה המלאה.",
+      "noDocuments": "בנתונים אין מספר מסמכים עבור {{member}}. פתחו את הפרופיל לרשומה המלאה.",
+      "unknown": "אין חבר מכהן בשם זה. בחרו שם מהרשימה."
+    },
+    "politicianExperience": {
+      "title": "כמה מנוסה המליאה?",
+      "lead": "חברים לפי שנים בריקסדאג.",
+      "years": "שנים בריקסדאג",
+      "members": "חברים",
+      "band": "{{from}}–{{to}} שנים",
+      "bandOne": "{{from}} שנים",
+      "bandUp": "{{from}} שנים או יותר",
+      "explainer": "חברים מכהנים שנספרו לפי שנים שלמות בריקסדאג, מכל ימיהם בריקסדאג: {{count}} חברים מכהנים.",
+      "source": "מקור: ייצוא החברים (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "חברים מכהנים לפי שנים בריקסדאג"
       }
     },
     "related": "לוחות נוספים",
     "allDashboards": "כל הלוחות",
     "newViews": "הצבעות, נוכחות וועדות",
     "governmentAlignment": {
-      "title": "הצבעות עם הממשלה",
-      "pageTitle": "הצבעות עם הממשלה | Riksdagsmonitor",
-      "lead": "באיזו תדירות כל מפלגה מצביעה כמו הממשלה.",
-      "finding": "{{period}}: {{party}} הצביעה עם הממשלה ב-{{share}} מההצבעות",
-      "explainer": "שיעור ההצבעות שבהן כל מפלגה הצביעה כמו מפלגות הממשלה. הצבעות שנספרו: {{votes}}. כשיש מעט הצבעות, הצבעה אחת יכולה לשנות שיעור הרבה."
+      "title": "התאמה לממשלה",
+      "pageTitle": "התאמה לממשלה | Riksdagsmonitor",
+      "lede": "באיזו תדירות כל מפלגה הצביעה כמו מפלגות הממשלה.",
+      "finding": {
+        "compare": "במושב {{session}} {{top}} הצביעו עם הממשלה לעיתים קרובות יותר מ{{largest}}",
+        "most": "במושב {{session}} {{party}} הצביעו עם הממשלה לעיתים הקרובות ביותר מבין מפלגות האופוזיציה"
+      },
+      "series": "הצבעות עם הממשלה ב-{{session}}",
+      "note": "שיעור ההצבעות במושב {{session}} שבהן כל מפלגה הצביעה עם מפלגות הממשלה ({{parties}}). זהו המושב האחרון עם רישום מלא של כל הצבעה.",
+      "dataNote": "תאריך הנתונים הוא ההצבעה האחרונה במושב {{session}} ({{votes}} הצבעות). במושבים מאוחרים יותר יש מעט מדי הצבעות רשומות כדי לספור אותן.",
+      "table": {
+        "caption": "ההצבעות של כל מפלגה עם הממשלה במושב {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "כיצד השתנתה ההצבעה של כל מפלגה עם הממשלה מכהונה לכהונה?",
+      "lead": "שיעור ההצבעות עם הממשלה, לפי כהונה מאז 2002.",
+      "explainer": "שיעור ההצבעות של כל מפלגה עם הממשלה בכל כהונה, מ-{{first}} עד {{last}}: הכהונות עם רישום מלא של כל הצבעה ({{min}} הצבעות שנספרו או יותר). בכהונות מאוחרות יותר יש מעט מדי הצבעות שנספרו והן הושמטו. מפלגות הממשלה: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} לבדה ב-{{years}}",
+        "many": "{{parties}} ב-{{years}}"
+      },
+      "table": {
+        "caption": "שיעור ההצבעות של כל מפלגה עם הממשלה לפי כהונה, {{first}} עד {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "ההצבעות הצמודות ביותר",
-      "pageTitle": "ההצבעות הצמודות ביותר | Riksdagsmonitor",
-      "lead": "ההצבעות בריקסדאג עם הפער הקטן ביותר בין בעד לנגד.",
-      "finding": "{{period}}: ההצבעה הצמודה ביותר הייתה על {{matter}}, בפער של {{margin}}",
-      "narrow": "פער של {{margin}} או פחות",
-      "explainer": "הפער בין בעד לנגד במליאה בכל הצבעה, הקטן ביותר ראשון. הצבעות בתקופה: {{votes}}. כל נושא מקושר לכתבה עליו או להצבעה באתר data.riksdagen.se."
+      "title": "הצבעות צמודות",
+      "pageTitle": "הצבעות צמודות | Riksdagsmonitor",
+      "lede": "ההצבעות במליאה שהוכרעו בפערים הקטנים ביותר.",
+      "finding": {
+        "one": "במושב {{session}} הוכרעה הצבעה אחת בקול אחד",
+        "many": "במושב {{session}} הוכרעו {{count}} הצבעות בקול אחד",
+        "closest": "במושב {{session}} ההצבעה הצמודה ביותר הוכרעה בפער של {{margin}} קולות"
+      },
+      "countWords": { "2": "שתי", "3": "שלוש", "4": "ארבע", "5": "חמש", "6": "שש", "7": "שבע", "8": "שמונה", "9": "תשע", "10": "עשר" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "בעד {{yes}}, נגד {{no}}",
+      "note": "ההצבעות הצמודות ביותר במושב {{session}}, המושב האחרון עם רישום מלא של כל הצבעה, הפער הקטן ביותר ראשון. כל עמודה היא הפער; בעד מול נגד מופיע לידה. בפערים שווים, האחרונה מופיעה ראשונה.",
+      "leftOut": "הצבעות שבהן פחות ממחצית החברים הצביעו בעד או נגד הושמטו ({{count}} במושב זה); הצמודה שבהן, {{report}} ({{yes}}–{{no}}), כללה {{abstain}} נמנעים.",
+      "dataNote": "תאריך הנתונים הוא ההצבעה האחרונה במושב {{session}}. במושבים מאוחרים יותר יש מעט מדי הצבעות רשומות כדי לדרג אותן.",
+      "table": {
+        "caption": "ההצבעות הצמודות ביותר במושב {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "כמה הצבעות היו צמודות בכל מושב?",
+      "lead": "הצבעות שהוכרעו בפחות מ-10 קולות, מושב אחר מושב מאז 2002/03.",
+      "series": "הצבעות צמודות",
+      "explainer": "מספר ההצבעות שהוכרעו בפחות מ-{{margin}} קולות בכל מושב מ-{{first}} עד {{last}}, המושבים עם רישום מלא של כל הצבעה ({{min}} הצבעות רשומות או יותר). הצבעה שבה פחות ממחצית המושבים הצביעו בעד או נגד אינה נספרת כצמודה.",
+      "table": {
+        "caption": "הצבעות והצבעות צמודות בכל מושב, {{first}} עד {{last}}",
+        "session": "מושב",
+        "votes": "הצבעות",
+        "close": "הצבעות צמודות",
+        "share": "שיעור הצמודות"
+      }
     },
     "attendance": {
       "title": "נוכחות",
       "pageTitle": "נוכחות | Riksdagsmonitor",
-      "lead": "באיזו תדירות חברי כל מפלגה נכחו בהצבעות בריקסדאג.",
-      "finding": "{{period}}: ל-{{party}} הייתה הנוכחות הטובה ביותר, נוכחות ב-{{share}} מההצבעות",
-      "explainer": "שיעור ההצבעות של כל מפלגה שבהן חבריה היו נוכחים. הצבעות שנספרו: {{votes}}. חפשו חבר פרלמנט למטה.",
+      "lede": "באיזו תדירות חברי כל מפלגה נכחו כשהמליאה הצביעה.",
+      "finding": "כל מפלגה נכחה בלפחות {{share}} מהצבעות המליאה ב-{{year}}",
+      "series": "נוכחות ב-{{year}}",
+      "note": "שיעור הקולות של חברי הפרלמנט שניתנו ולא הוחמצו, לפי מפלגה, ב-{{year}}. מתוך ייצוא CIA של קולות המפלגות השנתיים.",
+      "fullYear": "{{year}} היא השנה המלאה האחרונה בנתונים ({{next}} עדיין לא הסתיימה).",
+      "table": {
+        "caption": "שיעור הנוכחות של כל מפלגה בהצבעות ב-{{year}}",
+        "present": "נוכחות"
+      }
+    },
+    "attendanceMember": {
+      "title": "באיזו תדירות חבר פרלמנט אחד נכח?",
+      "lead": "חפשו כל חבר פרלמנט לפי שם וראו את הנוכחות שלו בשנה האחרונה.",
       "lookupLabel": "חיפוש חבר פרלמנט",
       "lookupButton": "הצגת נוכחות",
-      "member": "{{name}} נכח ב-{{share}} מההצבעות בתקופה זו.",
-      "memberNone": "אין הצבעות רשומות עבור {{name}} בתקופה זו.",
+      "member": "{{name}} ({{party}}) נכח ב-{{share}} מההצבעות בשנה האחרונה.",
+      "memberNone": "אין הצבעות רשומות עבור {{name}} בשנה האחרונה.",
       "memberUnknown": "אין חבר פרלמנט בשם הזה. בחרו שם מהרשימה."
+    },
+    "attendanceYears": {
+      "title": "איך השתנתה הנוכחות של כל מפלגה מאז 2002?",
+      "lead": "קו אחד לכל מפלגה, שנה אחר שנה; ירידה ב-2020–21 בתקופת הסכם הקיזוז בזמן המגפה.",
+      "explainer": "שיעור הנוכחות של כל מפלגה בהצבעות, שנה אחר שנה מ-{{first}} עד {{last}}, בספרה עשרונית אחת. מתוך ייצוא CIA של קולות המפלגות השנתיים. פער פירושו שלמפלגה לא היו קולות באותה שנה.",
+      "table": {
+        "caption": "נוכחות כל מפלגה לפי שנה, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "עומס העבודה של הוועדות",
       "pageTitle": "עומס העבודה של הוועדות | Riksdagsmonitor",
-      "lead": "העניינים שכל ועדה בריקסדאג קיבלה והדוחות שהגישה.",
-      "finding": "{{period}}: {{committee}} קיבלה הכי הרבה עניינים ({{count}})",
-      "explainer": "העניינים שכל ועדה קיבלה והדוחות שהגישה בשנה. עניינים שהתקבלו: {{received}}. דוחות שהוגשו: {{reported}}."
+      "lede": "כמה דוחות הגישה כל ועדה למליאה.",
+      "finding": "{{committee}} הגישה הכי הרבה דוחות ב־{{year}}: {{count}}",
+      "series": "דוחות שהוגשו ב־{{year}}",
+      "note": "דוחות ועדה שפורסמו ב־{{year}}, לפי ועדה, כפי שהם רשומים בייצוא החלטות הוועדות של CIA.",
+      "dataNote": "תאריך הנתונים הוא הדוח האחרון של {{year}}, השנה המלאה האחרונה בנתונים ({{next}} עדיין לא הסתיימה).",
+      "table": {
+        "caption": "הדוחות שכל ועדה הגישה ב־{{year}}"
+      },
+      "formalNames": {
+        "au": "ועדת שוק העבודה",
+        "bou": "ועדת הדיור",
+        "cu": "ועדת העניינים האזרחיים",
+        "fiu": "ועדת הכספים",
+        "fou": "ועדת הביטחון",
+        "juu": "ועדת המשפטים",
+        "kru": "ועדת התרבות",
+        "ku": "ועדת החוקה",
+        "lu": "ועדת החקיקה",
+        "mju": "ועדת הסביבה והחקלאות",
+        "nu": "ועדת התעשייה והמסחר",
+        "sfu": "ועדת הביטוח הסוציאלי",
+        "sku": "ועדת המסים",
+        "sou": "ועדת הבריאות והרווחה",
+        "tu": "ועדת התחבורה והתקשורת",
+        "ubu": "ועדת החינוך",
+        "uu": "ועדת החוץ"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "כמה כל ועדה מקבלת, וכמה היא מגישה?",
+      "lead": "מסמכים שהתקבלו מול דוחות שהוגשו, לפי ועדה ולפי שנה.",
+      "series": "מסמכים שהתקבלו ב־{{year}}",
+      "detail": {
+        "one": "{{count}} דוח הוגש",
+        "other": "{{count}} דוחות הוגשו"
+      },
+      "explainer": "המסמכים שכל ועדה קבועה קיבלה ב־{{year}}, מהייצוא השנתי של מסמכי הוועדות של CIA, והדוחות שהגישה, כפי שהם רשומים בייצוא החלטות הוועדות של CIA. הוועדות המשותפות אינן כלולות.",
+      "table": {
+        "caption": "מסמכים שהתקבלו ודוחות שהוגשו לפי ועדה ב־{{year}}",
+        "received": "מסמכים שהתקבלו"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "הרשמה למינוי",
     "signIn": "התחברות",
     "whatYouGet": "מה מקבלים עם הלוח הזה",
+    "youGet": {
+      "lead": "מנויים רואים גם:",
+      "summary": { "title": "בקצרה", "text": "שניים או שלושה משפטים על מה שהנתונים מראים ומה השתנה." },
+      "figures": { "title": "נתונים מרכזיים", "text": "נתונים שאפשר להעתיק עם התאריך והמקור, ושורת ציטוט." },
+      "comparison": { "title": "ההשוואה", "text": "איך הנתונים עומדים מול תקופה קודמת או זה מול זה." },
+      "drill": { "title": "מה עומד מאחורי מספר", "text": "בחרו עמודה כדי לראות את הפרטים שמאחוריה." }
+    },
     "freeLead": "הלוחות החינמיים פתוחים לכולם:",
     "freeNames": {
       "attendance": "נוכחות",
       "closeVotes": "הצבעות צמודות",
-      "governmentAlignment": "הצבעות עם הממשלה",
+      "governmentAlignment": "התאמה לממשלה",
       "committeeWorkload": "עומס העבודה של הוועדות"
     },
     "ended": "המנוי שלך הסתיים. יש לחדש אותו כדי לפתוח שוב את הלוח הזה.",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "נוכחות",
       "closeVotes": "הצבעות צמודות",
-      "governmentAlignment": "הצבעות עם הממשלה",
+      "governmentAlignment": "התאמה לממשלה",
       "committeeWorkload": "עומס העבודה של הוועדות",
       "parties": "מפלגות",
       "coalitions": "קואליציות",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "מתי בשנה הריקסדאג מצביע, מתווכח ומחליט הכי הרבה.",
       "anomalyDetection": "הצבעות ודפוסים שרחוקים מאוד מהרגיל, ולמה הם בולטים.",
       "risk": "סימנים כמו היעדרויות ארוכות או הצבעות מורדות תכופות, מוסברים אחד אחד."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "פירורי לחם",
+    "member": {
+      "role": "חבר הריקסדאג",
+      "failed": "לא ניתן היה לטעון את נתוני החבר. הנתון החינמי שלמעלה עדיין תקף.",
+      "forParty": "{{party}}",
+      "noParty": "ללא מפלגה",
+      "summary": {
+        "lead": "{{name}} מכהן מטעם {{party}} ונמצא בריקסדאג {{years}} שנים.",
+        "leadOne": "{{name}} מכהן מטעם {{party}} ונמצא בריקסדאג שנה אחת.",
+        "leadNoDays": "{{name}} מכהן מטעם {{party}}.",
+        "present": "החבר נכח ב־{{present}} מההצבעות בשנה האחרונה, {{comparison}}.",
+        "presentAlone": "החבר נכח ב־{{present}} מההצבעות בשנה האחרונה.",
+        "rebelNone": "החבר לא הצביע נגד קו המפלגה בשנה האחרונה.",
+        "rebel": "החבר הצביע נגד קו המפלגה ב־{{rate}} מהקולות שלו בשנה האחרונה.",
+        "notInRisk": "בסיכום הסיכון של החברים אין הצבעות של החבר בשנה האחרונה.",
+        "documents": "החבר כתב {{documents}} מסמכים בשנה האחרונה; החבר הטיפוסי כתב {{median}}."
+      },
+      "compare": {
+        "more-more": "יותר מהמפלגה ומהמליאה",
+        "less-less": "פחות מהמפלגה ומהמליאה",
+        "same-same": "כמו המפלגה והמליאה",
+        "more-less": "יותר מהמפלגה אבל פחות מהמליאה",
+        "less-more": "פחות מהמפלגה אבל יותר מהמליאה",
+        "more-same": "יותר מהמפלגה וכמו המליאה",
+        "less-same": "פחות מהמפלגה וכמו המליאה",
+        "same-more": "כמו המפלגה ויותר מהמליאה",
+        "same-less": "כמו המפלגה ופחות מהמליאה",
+        "chamber": { "more": "יותר מהמליאה", "less": "פחות מהמליאה", "same": "כמו המליאה" }
+      },
+      "figure": {
+        "present": "הצבעות שבהן נכח בשנה האחרונה",
+        "rebel": "קולות נגד קו המפלגה בשנה האחרונה",
+        "votes": "קולות במליאה בשנה האחרונה",
+        "documents": "מסמכים שנכתבו בשנה האחרונה; החבר הטיפוסי כתב {{median}}",
+        "documentsAlone": "מסמכים שנכתבו בשנה האחרונה"
+      },
+      "na": {
+        "notInRisk": "לא זמין: החבר אינו בסיכום שמכיל את הנוכחות לשנה האחרונה.",
+        "noParty": "לא רלוונטי: החבר אינו מכהן מטעם מפלגה.",
+        "documents": "בנתונים אין מספר מסמכים עבור החבר."
+      },
+      "bars": {
+        "title": "נוכחות: {{name}}, המפלגה והמליאה",
+        "titleChamber": "נוכחות: {{name}} והמליאה",
+        "note": "שיעור ההצבעות שבהן נכח: {{name}} בשנה האחרונה, {{party}} וכל המליאה ב־{{year}}.",
+        "noteChamber": "שיעור ההצבעות שבהן נכח: {{name}} בשנה האחרונה וכל המליאה ב־{{year}}.",
+        "chamber": "המליאה"
+      }
+    },
+    "minister": {
+      "summary": "{{name}} מכהן כ{{title}} מטעם {{party}} מאז {{since}} והגיש {{count}} הצעות חוק לריקסדאג כשר.",
+      "ministry": "{{ministry}} שלח {{bills}} הצעות חוק ב-{{year}}, המספר ה{{rank}} בגודלו.",
+      "ministryTop": "{{ministry}} שלח {{bills}} הצעות חוק ב-{{year}}, הכי הרבה מכל המשרדים.",
+      "figure": { "bills": "הצעות חוק ממשלתיות שהוגשו לריקסדאג כשר", "documents": "מסמכים בשנה האחרונה", "days": "ימים בתפקיד הנוכחי", "ministry": "הצעות חוק של {{ministry}} ב-{{year}}" },
+      "bars": { "title": "המשרד שלח את המספר ה{{rank}} בגודלו של הצעות חוק ב-{{year}}", "titleTop": "המשרד שלח הכי הרבה הצעות חוק ב-{{year}}", "titleNone": "המשרדים ששלחו הכי הרבה הצעות חוק ב-{{year}}", "note": "הצעות חוק ממשלתיות שכל משרד שלח לריקסדאג ב-{{year}}: חמשת המשרדים עם הכי הרבה, והמשרד הזה.", "own": "{{ministry}} (המשרד הזה)" },
+      "ordinals": { "2": "שני", "3": "שלישי", "4": "רביעי", "5": "חמישי", "6": "שישי", "7": "שביעי", "8": "שמיני", "9": "תשיעי", "10": "עשירי", "11": "אחד עשר" },
+      "na": { "bills": "בנתונים אין מספר הצעות חוק לשר הזה.", "documents": "בנתונים אין מספר מסמכים לשר הזה.", "days": "בנתונים אין ימים בתפקיד לשר הזה.", "ministry": "המשרד לא שלח הצעות חוק בשנה החדשה ביותר בנתונים." },
+      "failed": "לא ניתן היה לטעון את הנתונים של השר. הנתון החינמי למעלה עדיין תקף."
+    },
+    "facts": { "party": "מפלגה", "daysInRiksdag": "ימים בריקסדאג", "ministerSince": "שר מאז", "daysInOffice": "ימים בתפקיד" },
+    "parties": { "independent": "עצמאי" },
+    "free": {
+      "member": { "title": "חינם: נוכחות בשנה האחרונה", "label": "שיעור ההצבעות במליאה שבהן חבר זה נכח ב-12 החודשים עד תאריך הנתונים" },
+      "minister": { "title": "חינם: הצעות חוק כשר", "label": "הצעות חוק ממשלתיות שהשר הגיש לריקסדאג כשר, בכל תפקידיו, עד תאריך הנתונים" }
+    },
+    "asOf": "נתונים נכון ל-",
+    "source": "מקור: הנתונים הפתוחים של CIA, המבוססים על רשומות הריקסדאג.",
+    "reasons": {
+      "notInRiskSummary": "לא זמין: חבר זה אינו בסיכום שמכיל את הנוכחות לשנה האחרונה.",
+      "noAbsenceRate": "לא זמין: בסיכום אין נתון נוכחות לחבר זה.",
+      "noBillCount": "לא זמין: בנתונים אין מספר הצעות חוק לשר הזה."
+    },
+    "roles": { "memberTitle": "ועדות ותפקידים", "ministerTitle": "תפקידים", "noDates": "התאריכים אינם בנתונים, ולכן כל תפקיד מציג את סך הימים שלו, קודמים ונוכחיים יחד.", "daysInTotal": "ימים בסך הכול", "since": "מאז" },
+    "roleNames": {
+      "ledamot": "חבר", "suppleant": "ממלא מקום", "extraSuppleant": "ממלא מקום נוסף", "deputerad": "נציג", "ordforande": "יושב ראש",
+      "viceOrdforande": "סגן יושב ראש", "forsteViceOrdforande": "סגן ראשון ליושב ראש", "andreViceOrdforande": "סגן שני ליושב ראש", "tredjeViceOrdforande": "סגן שלישי ליושב ראש",
+      "ersattare": "מחליף", "personligSuppleant": "ממלא מקום אישי", "personligErsattare": "מחליף אישי", "revisor": "מבקר חשבונות", "revisorssuppleant": "מבקר חשבונות מחליף",
+      "kvittningsperson": "איש קשר לקיזוז", "gruppledare": "יושב ראש הסיעה", "forsteViceGruppledare": "סגן ראשון ליושב ראש הסיעה", "andreViceGruppledare": "סגן שני ליושב ראש הסיעה",
+      "partiledare": "יושב ראש המפלגה", "partisekreterare": "מזכיר המפלגה", "tillforordnadPartisekreterare": "מזכיר המפלגה בפועל", "sprakror": "דובר המפלגה"
+    },
+    "titles": {
+      "statsminister": "ראש הממשלה", "statsrad": "שר", "arbetsmarknadsminister": "שר העבודה",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "שר העבודה ומ\"מ שר האקלים והסביבה",
+      "bistandsOchUtrikeshandelsminister": "שר לשיתוף פעולה בינלאומי לפיתוח ולסחר חוץ", "civilminister": "שר המינהל הציבורי",
+      "energiOchNaringsminister": "שר האנרגיה, העסקים והתעשייה", "euMinister": "השר לענייני האיחוד האירופי", "finansmarknadsminister": "שר השווקים הפיננסיים",
+      "finansminister": "שר האוצר", "forsvarsminister": "שר הביטחון", "gymnasieHogskoleOchForskningsminister": "שר החינוך העל-יסודי, ההשכלה הגבוהה והמחקר",
+      "infrastrukturOchBostadsminister": "שר התשתיות והשיכון", "jamstalldhetsminister": "שר השוויון המגדרי", "justitieminister": "שר המשפטים",
+      "klimatOchMiljominister": "שר האקלים והסביבה", "kulturminister": "שר התרבות", "landsbygdsminister": "שר הפריפריה הכפרית",
+      "migrationsminister": "שר ההגירה", "ministerForCiviltForsvar": "השר להגנה אזרחית", "sjukvardsminister": "שר הבריאות",
+      "socialminister": "שר הרווחה", "socialtjanstminister": "שר השירותים החברתיים", "utbildningsOchIntegrationsminister": "שר החינוך והשילוב",
+      "utrikesminister": "שר החוץ", "aldreOchSocialforsakringsminister": "השר לאזרחים ותיקים ולביטוח לאומי"
+    },
+    "ministries": {
+      "statsradsberedningen": "משרד ראש הממשלה", "arbetsmarknadsdepartementet": "משרד העבודה", "finansdepartementet": "משרד האוצר",
+      "forsvarsdepartementet": "משרד הביטחון", "infrastrukturdepartementet": "משרד התשתיות", "justitiedepartementet": "משרד המשפטים",
+      "klimatOchNaringslivsdepartementet": "משרד האקלים והעסקים", "kulturdepartementet": "משרד התרבות",
+      "landsbygdsOchInfrastrukturdepartementet": "משרד הפריפריה הכפרית והתשתיות", "miljodepartementet": "משרד הסביבה", "miljoOchEnergidepartementet": "משרד הסביבה והאנרגיה",
+      "naringsdepartementet": "משרד הכלכלה", "socialdepartementet": "משרד הבריאות והרווחה", "utbildningsdepartementet": "משרד החינוך והמחקר",
+      "utrikesdepartementet": "משרד החוץ"
+    },
+    "locked": {
+      "title": "הנתונים והיסטוריית ההצבעות מיועדים למנויים",
+      "leadMember": "כל מה שלמעלה חינם. מנויים רואים גם, על חבר זה:",
+      "leadMinister": "כל מה שלמעלה חינם. מנויים רואים גם, על שר זה:",
+      "member": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך הנוכחות משתווה למפלגה ולמליאה", "votes": "היסטוריית ההצבעות, הצבעה אחר הצבעה", "against": "כמה פעמים החבר מצביע נגד קו המפלגה" },
+      "minister": { "figures": "נתוני מפתח, מוכנים להעתקה ולציטוט", "comparison": "איך המשרד משתווה לאחרים", "posts": "כל תפקיד שמילא" },
+      "subscribe": "הירשמו כמנויים כדי לראות את הפרופיל המלא",
+      "signIn": "כבר מנויים? התחברו"
+    },
+    "related": "בלוחות נתונים אחרים",
+    "gate": {
+      "ended": "המנוי שלך הסתיים. חדש אותו כדי לראות שוב את הפרופיל המלא.",
+      "unavailable": "איננו יכולים לבדוק את המנוי שלך כרגע, ולכן מוצג רק החלק החינמי של הפרופיל. נסו שוב מאוחר יותר."
+    },
+    "view": {
+      "cite": "כך מצטטים: Riksdagsmonitor, פרופיל של {{name}}, נתונים נכון ל-{{date}}, {{url}}",
+      "citeNoDate": "כך מצטטים: Riksdagsmonitor, פרופיל של {{name}}, {{url}}",
+      "activity": "פעילות אחרונה",
+      "show": "הצג",
+      "tabs": { "votes": "הצבעות" },
+      "votes": {
+        "note": "כל הצבעה בקדנציה, החדשה ביותר ראשונה.",
+        "loading": "טוען את היסטוריית ההצבעות…",
+        "failed": "לא ניתן היה לטעון את היסטוריית ההצבעות.",
+        "retry": "נסו שוב",
+        "empty": "לא נרשמו הצבעות לחבר זה בקדנציה.",
+        "missing": "עדיין אין היסטוריית הצבעות לחבר זה. היא תתווסף אחרי העדכון הלילי הבא.",
+        "yes": "הצביע בעד", "no": "הצביע נגד", "abstain": "נמנע", "absent": "נעדר"
+      }
     }
   }
 }

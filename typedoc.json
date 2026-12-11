@@ -51,11 +51,7 @@
     "**/node_modules/**",
     "**/*.test.*",
     "**/*.spec.*",
-    "**/*.d.ts",
-    "**/coalition-dashboard.ts",
-    "**/coalition-dashboard/**",
-    "**/committees-dashboard.ts",
-    "**/committees-dashboard/**"
+    "**/*.d.ts"
   ],
   "blockTags": [
     "@author",

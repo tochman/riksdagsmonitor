@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
-    "politician_career_productivity_analytics": "👤 تحليل مسيرة وإنتاجية السياسيين",
-    "comprehensive_analysis_of_sweden_s": "تحليل شامل لـ 349 عضو برلمان سويدي.",
-    "work_in_progress_demo_data": "⚠️ قيد التطوير – بيانات تجريبية",
-    "this_dashboard_is_currently_under": "لوحة القيادة هذه قيد التطوير وتعرض <strong>بيانات عرض تجريبية</strong>.",
-    "real_cia_csv_data_integration": "تكامل بيانات CIA CSV الحقيقية قيد الانتظار. لا تستخدم هذه التصورات لاتخاذ القرارات.",
-    "top_10_most_productive": "📊 أكثر 10 إنتاجية",
-    "loading_data": "جاري تحميل البيانات...",
-    "top_10_most_influential": "🌟 أكثر 10 تأثيراً",
-    "top_10_rising_stars": "⭐ أفضل 10 نجوم صاعدة",
-    "top_10_most_controversial": "⚡ أكثر 10 إثارة للجدل",
-    "career_trajectory_analysis": "📈 تحليل المسار المهني",
-    "productivity_vs_influence": "💼 الإنتاجية مقابل التأثير",
-    "experience_distribution": "🎓 توزيع الخبرة",
-    "page_title": "تحليل مسيرة وإنتاجية السياسيين | Riksdagsmonitor"
+    "page_title": "السياسي: ماذا يفعل كل عضو في الريكسداغ | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "أحدث الشذوذات مع التفاصيل",
       "more_dashboards": "🚨 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🚨 كشف الشذوذ ونظام الإنذار المبكر | Riksdagsmonitor"
+      "page_title": "نشاط غير معتاد: الأرباع التي ابتعدت عن النمط المعتاد للبرلمان السويدي منذ 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>نسبة البيانات:</strong> التصورات مدعومة بصادرات استخبارات منصة CIA. تُحدَّث البيانات أسبوعياً من واجهات بيانات البرلمان السويدي المفتوحة.",
       "more_dashboards": "🤝 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🤝 تحليل الائتلاف وأنماط التصويت | Riksdagsmonitor"
+      "page_title": "الائتلافات: أي الأحزاب تصوّت بالطريقة نفسها، وكم مرة | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>البيانات من منصة وكالة استخبارات المواطنين</strong> | تم التحديث من بيانات GitHub التجريبية | تخزين مؤقت لمدة 24 ساعة",
       "more_dashboards": "🗳️ مزيد من اللوحات",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ استخبارات الدورات الانتخابية (1994-2034) | Riksdagsmonitor"
+      "page_title": "الدورة الانتخابية: عمليات التصويت والوثائق خلال السنوات الأربع للدورة | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "عرض البيانات كجدول قابل للوصول",
       "more_dashboards": "🎖️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🎖️ مخاطر وتأثير وزراء الحكومة | Riksdagsmonitor"
+      "page_title": "الوزراء: ما أرسلته كل وزارة إلى الريكسداغ، ومن يقودها | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "مخطط دائري حلقي يعرض درجات مؤشر الزخم لكل حزب مع المعايير المئينية.",
       "more_dashboards": "🏛️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ أداء الأحزاب وفعاليتها | Riksdagsmonitor"
+      "page_title": "الأحزاب: كيف صوّت كل حزب وكم عملية تصويت ربح، في هذه الدورة والدورة السابقة | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 البيانات من منصة CIA | تحديث يومي",
       "more_dashboards": "⚠️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025) | Riksdagsmonitor"
+      "page_title": "قبل الانتخابات: عمليات التصويت والوثائق في فصول خريف الانتخابات مقارنة بخريف معتاد | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>تُحسب درجات المخاطر باستخدام 45 قاعدة شفافية عبر 4 مجالات (السياسي، الحزب، اللجنة، الوزارة). يستخدم كشف الشذوذ عتبات إحصائية عند P90 (تحذير) وP99 (حرج).</em>",
       "more_dashboards": "⚠️ مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"seasonal-patterns_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 أنماط النشاط الموسمية (2002-2025)</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a>",
-      "page_title": "⚠️ تقييم المخاطر وكشف الشذوذ | Riksdagsmonitor"
+      "page_title": "المخاطر: علامات التحذير في سجلات الأعضاء، لكل حزب | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "الانتقال إلى المحتوى الرئيسي",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 البيانات من منصة CIA | تحديث يومي",
       "more_dashboards": "📅 مزيد من اللوحات",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ استخبارات الدورات الانتخابية (1994-2034)</span></a> <a href=\"parties_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ أداء الأحزاب وفعاليتها</span></a> <a href=\"committees_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ أداء اللجان وتحليلات الشبكة</span></a> <a href=\"coalitions_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 تحليل الائتلاف وأنماط التصويت</span></a> <a href=\"pre-election_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ لوحة مراقبة ما قبل الانتخابات (الربع 4 2023-2025)</span></a> <a href=\"anomaly-detection_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 كشف الشذوذ ونظام الإنذار المبكر</span></a> <a href=\"ministers_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ مخاطر وتأثير وزراء الحكومة</span></a> <a href=\"risk_ar.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ تقييم المخاطر وكشف الشذوذ</span></a>",
-      "page_title": "📅 أنماط النشاط الموسمية (2002-2025) | Riksdagsmonitor"
+      "page_title": "الأنماط الموسمية: عمليات التصويت والوثائق لكل ربع مقارنة بالمتوسط منذ 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "أزواج الأحزاب المقارنة",
       "votesHeld": "عمليات التصويت",
       "perYear": "عمليات التصويت في السنة",
-      "unusualQuarters": "أرباع غير عادية",
-      "criticalQuarters": "أرباع غير عادية جدًا",
       "bills": "مشاريع قوانين الحكومة",
       "members": "الأعضاء المحسوبون",
       "highest": "الأعلى: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "عمليات التصويت",
       "quarter": "الربع {{quarter}}",
       "quarterHeading": "الربع",
-      "kind": "النوع",
       "bills": "مشاريع قوانين الحكومة",
       "riskScore": "متوسط درجة المخاطر",
       "riskLevel": "مستوى المخاطر",
@@ -874,7 +857,53 @@
     "retry": "حاول مرة أخرى",
     "loading": "جارٍ تحميل البيانات…",
     "moreCharts": "مزيد من الرسوم البيانية",
-    "showValues": "إظهار القيم"
+    "showValues": "إظهار القيم",
+    "inShort": "باختصار",
+    "keyFigures": "أرقام رئيسية",
+    "na": {
+      "value": "غير متاح",
+      "reason": "لا يوجد ما يُحسب في هذه الفترة.",
+      "noVotes": "لم تُجرَ أي عمليات تصويت في هذه الفترة."
+    },
+    "asOf": {
+      "figures": "البيانات حتى {{date}}. المصدر: البيانات المفتوحة من CIA، المبنية على سجلات البرلمان السويدي.",
+      "chart": "البيانات حتى {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}، البيانات حتى {{date}}. المصدر: البيانات المفتوحة من CIA، {{url}}",
+      "noDate": "{{value}} {{label}}. المصدر: البيانات المفتوحة من CIA، {{url}}"
+    },
+    "cite": {
+      "line": "طريقة الاستشهاد: Riksdagsmonitor، لوحة «{{name}}»، البيانات حتى {{date}}، {{url}}",
+      "noDate": "طريقة الاستشهاد: Riksdagsmonitor، لوحة «{{name}}»، {{url}}"
+    },
+    "copy": {
+      "button": "نسخ",
+      "done": "تم النسخ",
+      "citation": "نسخ الاستشهاد",
+      "label": "انسخ هذا الرقم مع تاريخه ومصدره: {{value}}، {{label}}",
+      "copiedFigure": "تم النسخ: {{text}}",
+      "copiedCitation": "تم نسخ الاستشهاد.",
+      "fallback": "النسخ غير متاح هنا. النص محدد: انسخه باستخدام Ctrl+C أو Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "اختر شريطًا لترى {{what}} وراءه.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "إغلاق",
+      "loading": "جارٍ تحميل {{what}}…",
+      "failedTitle": "تعذّر تحميل هذه التفاصيل.",
+      "failedBody": "الرسم البياني وبقية الصفحة لا يزالان يعملان.",
+      "openData": "البيانات المفتوحة",
+      "emptyTitle": "لا يوجد شيء وراء هذه القيمة.",
+      "emptyWhy": "لا يوجد في البيانات شيء وراء هذه القيمة."
+    },
+    "failed": {
+      "hint": "بقية الصفحة لا تزال تعمل. إذا استمر الفشل، فملف CSV الخام موجود في صفحة البيانات المفتوحة.",
+      "openData": "صفحة البيانات المفتوحة"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "المقاعد التي يشغلها الآن أعضاء كل حزب في الريكسداغ. المقاعد المحسوبة: {{total}}."
     },
     "parties": {
-      "title": "الأصوات المسجلة لكل حزب",
-      "finding": "{{period}}: كان لأعضاء {{party}} أكبر عدد من الأصوات المسجلة ({{count}})",
-      "explainer": "الأصوات المسجلة لكل حزب خلال السنة: نعم ولا وامتناع وغياب. الأحزاب الأكبر تسجل أصواتًا أكثر. الأصوات المسجلة: {{total}}."
+      "title": "الأحزاب",
+      "lede": "كيف صوّت كل حزب وكم عملية تصويت ربح، في هذه الدورة والدورة السابقة.",
+      "comparison": "{{year}} (الدورة السابقة)",
+      "finding": {
+        "government": "جانب الحكومة يربح كل عملية تصويت تقريبًا؛ الأكثر خسارة للأرض: {{parties}}",
+        "governmentOnly": "جانب الحكومة يربح كل عملية تصويت تقريبًا",
+        "top": "الأكثر وجودًا في الجانب الفائز: {{party}}؛ الأكثر خسارة للأرض: {{parties}}",
+        "topOnly": "الأكثر وجودًا في الجانب الفائز: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}}: في الجانب الفائز في {{share}} من عمليات التصويت في {{year}}، و{{next}}: في {{nextShare}}.",
+        "topOnly": "{{parties}}: في الجانب الفائز في {{share}} من عمليات التصويت في {{year}}.",
+        "leftGovernment": "{{parties}} كانت في الحكومة في {{compareYear}} وربحت آنذاك {{then}} عمليات التصويت، وهي الآن في المعارضة وتربح {{now}}.",
+        "leftGovernmentPercent": "{{parties}} كانت في الحكومة في {{compareYear}} وربحت آنذاك {{then}} من عمليات التصويت، وهي الآن في المعارضة وتربح {{now}}.",
+        "fall": "الأكثر خسارة للأرض منذ {{compareYear}}: {{party}}، من {{then}} من عمليات التصويت إلى {{now}}.",
+        "pick": "اختر حزبًا لترى أيّ أعضائه خرجوا عن خط الحزب."
+      },
+      "share": {
+        "quarter": "واحدة من كل أربع",
+        "third": "واحدة من كل ثلاث",
+        "half": "نحو النصف",
+        "twoThirds": "اثنتين من كل ثلاث",
+        "threeQuarters": "ثلاثًا من كل أربع",
+        "nineTenths": "تسعًا من كل عشر",
+        "orFewer": "{{share}} أو أقل"
+      },
+      "figure": {
+        "topShare": "عمليات التصويت في {{year}} التي انتهى فيها {{party}} في الجانب الفائز",
+        "votesHeld": "عمليات التصويت في المجلس في {{year}}",
+        "largestFall": "تراجع حصة الفوز منذ {{compareYear}}: {{party}}، بالنقاط المئوية",
+        "largestFallNone": "أكبر تراجع في حصة فوز حزب منذ {{compareYear}}، بالنقاط المئوية",
+        "presence": "نسبة عمليات التصويت في المجلس التي حضرها النواب في {{year}}"
+      },
+      "na": {
+        "noCompare": "لا تحتوي البيانات على حصص فوز قبل أربع سنوات.",
+        "noFall": "لم يربح أي حزب حصة أصغر من عمليات التصويت مما قبل أربع سنوات.",
+        "noPresence": "لا تحتوي بيانات الحضور على عمليات تصويت لهذه السنة."
+      },
+      "explainer": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز. العمود السميك {{year}}، والعمود الرفيع {{compareYear}}، السنة نفسها من الدورة السابقة.",
+      "source": "المصدر: ملف نتائج الأحزاب، عمليات التصويت المربوحة (ballots_won) من عمليات التصويت المعقودة (total_ballots)؛ الحضور من ملف أصوات الأحزاب السنوي (vote_count, absent).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز في {{year}} و{{compareYear}}",
+        "change": "التغيّر (نقاط)",
+        "won": "عمليات التصويت المربوحة في {{year}}"
+      },
+      "drill": {
+        "title": "النواب الذين صوّتوا ضد خط الحزب",
+        "what": "النواب",
+        "link": "افتح هؤلاء النواب في لوحة النواب",
+        "more": "صوّت {{count}} نائبًا، حاليًا وسابقًا، ضد خط الحزب مرة واحدة على الأقل.",
+        "moreOne": "صوّت نائب واحد، حالي أو سابق، ضد خط الحزب مرة واحدة على الأقل.",
+        "note": "مجاميع لكل السنوات من ملف التصويت المخالف، الذي لا يذكر تاريخًا.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} صوتًا ضد الحزب",
+        "votesOne": "صوت واحد ضد الحزب",
+        "noProfile": "{{detail}} · نائب سابق، بلا ملف شخصي",
+        "none": "لم يصوّت أي عضو في هذا الحزب ضد خط الحزب في البيانات."
+      },
+      "youGet": {
+        "summary": "أيّ الأحزاب تربح أكثر عمليات التصويت هذا العام، وأيّها خسر أرضًا منذ الدورة السابقة.",
+        "figures": "أعلى حصة فوز، وعمليات التصويت المعقودة، وأكبر تراجع، وحضور المجلس، مع التاريخ والمصدر.",
+        "comparison": "حصة كل حزب من عمليات التصويت المربوحة، هذا العام مقابل السنة نفسها من الدورة السابقة.",
+        "drill": "النواب الذين صوّتوا ضد حزبهم، حزبًا حزبًا."
+      }
+    },
+    "partiesHistory": {
+      "title": "كيف كان أداء كل حزب منذ 2002؟",
+      "lead": "حصة الفوز لكل حزب، سنة بعد سنة.",
+      "explainer": "نسبة عمليات التصويت التي كان فيها كل حزب في الجانب الفائز، من {{first}} إلى {{last}}. السنة التي لا بيانات فيها لحزب تظهر فجوة. المصدر: ملف نتائج الأحزاب (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "كم مرة يحضر كل حزب؟",
+      "lead": "الحضور لكل حزب، سنة بعد سنة.",
+      "explainer": "نسبة عمليات التصويت التي حضرها نواب كل حزب، من {{first}} إلى {{last}}. المصدر: ملف أصوات الأحزاب السنوي (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "من يكسب أرضًا؟",
+      "lead": "التغيّر في حصة فوز كل حزب خلال السنوات الثلاث الأخيرة.",
+      "series": "التغيّر من {{from}} إلى {{to}}، بالنقاط المئوية",
+      "explainer": "التغيّر في حصة كل حزب من عمليات التصويت المربوحة من {{from}} إلى {{to}}، بالنقاط المئوية. تُستبعد الأحزاب التي ليست لها حصة في السنتين. المصدر: ملف نتائج الأحزاب (ballots_won, total_ballots).",
+      "table": {
+        "caption": "حصة كل حزب من عمليات التصويت المربوحة في {{from}} و{{to}}، والتغيّر",
+        "change": "التغيّر (نقاط)"
+      }
     },
     "committees": {
-      "title": "الوثائق لكل لجنة",
-      "finding": "{{period}}: عالجت {{committee}} أكبر عدد من الوثائق ({{count}})",
-      "explainer": "الوثائق التي عالجتها كل لجنة خلال السنة. الوثائق المحسوبة: {{total}}."
+      "title": "اللجان",
+      "lede": "ما تعالجه كل لجنة، وكيف يقرر المجلس بشأن تقاريرها.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} تعالج أكبر عدد من الوثائق؛ معظم اللجان تعالج أقل مما كانت قبل أربع سنوات",
+      "findingMore": "{{committee}} تعالج أكبر عدد من الوثائق؛ معظم اللجان تعالج أكثر مما كانت قبل أربع سنوات",
+      "findingPlain": "{{committee}} تعالج أكبر عدد من الوثائق",
+      "summary": {
+        "busiestFewer": "عالجت {{committee}} أكبر عدد من الوثائق في {{year}}، {{count}}، لكن أقل مما في {{compareYear}}.",
+        "busiestMore": "عالجت {{committee}} أكبر عدد من الوثائق في {{year}}، {{count}}، أكثر مما في {{compareYear}}.",
+        "busiestSame": "عالجت {{committee}} أكبر عدد من الوثائق في {{year}}، {{count}}، بقدر ما في {{compareYear}}.",
+        "busiestOnly": "عالجت {{committee}} أكبر عدد من الوثائق في {{year}}، {{count}}.",
+        "trendMostFewer": "عالجت معظم اللجان أقل مما قبل أربع سنوات؛ وعالجت {{risers}} أكثر.",
+        "trendAllFewer": "عالجت كل اللجان أقل مما قبل أربع سنوات.",
+        "trendCount": "عالجت {{fell}} من {{total}} لجنة أقل مما قبل أربع سنوات.",
+        "decisionsAll": "أيّد المجلس اللجنة في كل قرار؛ وحُسم {{share}} منها بالتصويت.",
+        "decisionsNearly": "أيّد المجلس اللجنة في كل قرار تقريبًا؛ وحُسم {{share}} منها بالتصويت.",
+        "decisionsShare": "أيّد المجلس اللجنة في {{won}} من القرارات؛ وحُسم {{share}} منها بالتصويت."
+      },
+      "figure": {
+        "busiest": "الوثائق التي عالجتها {{committee}} في {{year}}، الأكثر",
+        "reports": "تقارير اللجان التي قرر المجلس بشأنها في {{year}}",
+        "byVote": "قرارات {{year}} التي حُسمت بالتصويت بدلًا من التزكية",
+        "largestFall": "انخفاض وثائق {{committee}} منذ {{compareYear}}، الأكبر",
+        "largestFallNone": "أكبر انخفاض في وثائق لجنة منذ {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "لا تتضمن البيانات تقارير لجان صدر بشأنها قرار في هذه السنة.",
+        "noFall": "لم تعالج أي لجنة وثائق أقل مما قبل أربع سنوات.",
+        "noCompare": "لا تتضمن البيانات وثائق لما قبل أربع سنوات."
+      },
+      "explainer": "الوثائق التي عالجتها كل لجنة. العمود السميك {{year}}، والعمود الرفيع {{compareYear}}. أكبر {{shown}} من {{total}} لجنة. اللجان المشتركة غير مشمولة.",
+      "explainerAll": "الوثائق التي عالجتها كل لجنة. العمود السميك {{year}}، والعمود الرفيع {{compareYear}}. اللجان المشتركة غير مشمولة.",
+      "table": {
+        "caption": "الوثائق التي عالجتها كل لجنة في {{year}} و{{compareYear}}"
+      },
+      "drill": {
+        "title": "أحدث التقارير وكيف قرر المجلس",
+        "what": "أحدث التقارير",
+        "link": "افتح كل تقارير اللجان على موقع البرلمان السويدي",
+        "item": "{{title}} ({{report}})",
+        "more": "أحدث {{count}} تقارير قرر المجلس بشأنها.",
+        "moreOne": "أحدث تقرير قرر المجلس بشأنه.",
+        "none": "لم يقرر المجلس بشأن أي من تقارير هذه اللجنة في البيانات.",
+        "acclamationWon": "{{date}} · بالتزكية، فاز اقتراح اللجنة",
+        "acclamationLost": "{{date}} · بالتزكية، لم يفز اقتراح اللجنة في كل نقطة",
+        "voteWon": "{{date}} · بالتصويت، فاز اقتراح اللجنة",
+        "voteLost": "{{date}} · بالتصويت، لم يفز اقتراح اللجنة في كل نقطة"
+      },
+      "youGet": {
+        "summary": "أي لجنة كانت الأكثر انشغالًا، وكيف قرر المجلس بشأن التقارير.",
+        "figures": "الوثائق والتقارير التي صدر بشأنها قرار ونسبة ما حُسم بالتصويت، مع التاريخ والمصدر.",
+        "comparison": "أكثر اللجان انشغالًا، مقارنة بما قبل أربع سنوات.",
+        "drill": "أحدث التقارير وراء لجنة، وكيف تقرر بشأنها."
+      },
+      "names": {
+        "au": "لجنة سوق العمل",
+        "bou": "لجنة الإسكان",
+        "cu": "لجنة الشؤون المدنية",
+        "fiu": "لجنة المالية",
+        "fou": "لجنة الدفاع",
+        "juu": "لجنة العدل",
+        "kru": "لجنة الشؤون الثقافية",
+        "ku": "اللجنة الدستورية",
+        "lu": "لجنة القانون",
+        "mju": "لجنة البيئة والزراعة",
+        "nu": "لجنة الصناعة والتجارة",
+        "sfu": "لجنة التأمين الاجتماعي",
+        "sku": "لجنة الضرائب",
+        "sou": "لجنة الصحة والرعاية الاجتماعية",
+        "tu": "لجنة النقل والاتصالات",
+        "ubu": "لجنة التعليم",
+        "ufou": "اللجنة المشتركة للشؤون الخارجية والدفاع",
+        "uu": "لجنة الشؤون الخارجية"
+      }
+    },
+    "committeesYearly": {
+      "title": "كم تنجز كل لجنة، سنة بعد سنة؟",
+      "lead": "الوثائق لكل لجنة منذ 2002.",
+      "explainer": "الوثائق التي عالجتها كل لجنة في كل سنة، من {{first}} إلى {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "متى تكون اللجان أكثر انشغالًا؟",
+      "lead": "التقارير لكل لجنة حسب الربع.",
+      "explainer": "التقارير لكل لجنة في كل ربع من {{year}}، حسب تاريخ إنشاء كل تقرير. التقارير المحسوبة: {{total}}."
     },
     "coalitions": {
-      "title": "كم مرة تصوّت الأحزاب بالطريقة نفسها",
-      "finding": "صوّت {{pair}} بالطريقة نفسها أكثر من غيرهما: في {{share}} من عمليات التصويت التي شارك فيها الاثنان",
-      "explainer": "لكل زوج من الأحزاب، نسبة عمليات التصويت التي صوّت فيها الاثنان بالطريقة نفسها. لا يُحسب الأعضاء بلا حزب. الأزواج المقارنة: {{pairs}}."
+      "title": "الائتلافات",
+      "lede": "أي الأحزاب تصوّت بالطريقة نفسها، وكم مرة.",
+      "pairLabel": "{{one}} و{{two}}",
+      "finding": {
+        "group": "كل زوج من {{parties}} يصوّت بالطريقة نفسها في {{share}} من عمليات التصويت؛ لا يقترب أي زوج من اليسار من ذلك",
+        "groupClose": "كل زوج من {{parties}} يصوّت بالطريقة نفسها في {{share}} من عمليات التصويت؛ وأقرب زوج في اليسار، {{otherPair}}، في {{otherShare}}",
+        "pair": "{{pair}} يصوّتان بالطريقة نفسها في {{share}} من عمليات التصويت؛ لا يقترب أي زوج من اليسار من ذلك",
+        "pairClose": "{{pair}} يصوّتان بالطريقة نفسها في {{share}} من عمليات التصويت؛ وأقرب زوج في اليسار، {{otherPair}}، في {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "صوّت كل زوج من {{parties}} بالطريقة نفسها في {{share}} من عمليات التصويت، وهي أقرب الأزواج في المجلس، محسوبة على جميع السنوات في البيانات.",
+        "closePair": "صوّت {{first}} و{{second}} بالطريقة نفسها في {{share}} من عمليات التصويت، وهما أقرب زوج في المجلس، محسوبة على جميع السنوات في البيانات.",
+        "otherSide": "على الجانب الآخر، أقرب شريك لـ{{party}} هو {{partner}}، يليه {{third}}.",
+        "pick": "اختر زوجًا لترى أين اختلف تصويته."
+      },
+      "figure": {
+        "closest": "عمليات التصويت التي صوّت فيها {{first}} و{{second}} بالطريقة نفسها",
+        "left": "أقرب زوج في اليسار: {{first}} و{{second}}",
+        "leftNone": "أقرب زوج في اليسار",
+        "newcomer": "{{other}} و{{party}}، أقرب زوج مع {{code}}",
+        "compared": "عمليات التصويت المقارنة لكل زوج",
+        "comparedFewer": "عمليات التصويت المقارنة لكل زوج ({{count}} للأزواج مع {{party}})",
+        "comparedSince": "عمليات التصويت المقارنة لكل زوج ({{count}} للأزواج مع {{party}}، الذي دخل البرلمان عام {{year}})"
+      },
+      "na": {
+        "noOther": "كل زوج في البيانات يضم أحد أقرب الأحزاب."
+      },
+      "note": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا. أعلى {{shown}} من {{total}} زوجًا.",
+      "noteAll": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا. جميع الأزواج الـ{{total}}.",
+      "dated": "تاريخ البيانات هو آخر تحديث للتصدير: يجمع التصدير كل السنوات ولا يحتوي على عمود للتاريخ.",
+      "source": "المصدر: تصدير توافق الأحزاب، الأصوات المتطابقة (aligned_votes) من عمليات التصويت المشتركة (shared_votes)؛ وعمليات التصويت وراء كل زوج من تصدير عمليات التصويت (party_yes_votes، party_no_votes).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، أقرب {{shown}} أزواج",
+        "agreed": "أصوات متطابقة"
+      },
+      "drill": {
+        "title": "عمليات التصويت التي اختلف فيها الزوج، {{session}}",
+        "titleAll": "عمليات التصويت التي اختلف فيها الزوج",
+        "what": "عمليات التصويت",
+        "link": "افتح كل عمليات التصويت التي اختلف فيها هذا الزوج",
+        "allYears": "على مدى كل السنوات: من {{shared}} عملية تصويت مشتركة صوّتا بالطريقة نفسها في {{agreed}}.",
+        "session": "عمليات التصويت أدناه من الدورة {{session}}، أحدث دورة ببيانات لكل عملية تصويت: {{votes}} عملية تصويت، آخرها في {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}، {{two}} {{twoSide}}",
+        "yes": "نعم",
+        "no": "لا",
+        "none": "صوّتا بالطريقة نفسها في جميع عمليات التصويت الـ{{votes}} في {{session}}.",
+        "noVotes": "لم يصوّت الحزبان كلاهما في {{session}}.",
+        "newest": "آخر اختلاف بينهما في البيانات كان في {{date}} ({{report}}).",
+        "never": "لم يتخذا قط موقفين متعارضين في البيانات."
+      },
+      "youGet": {
+        "summary": "أي أزواج الأحزاب تصوّت بالطريقة نفسها أكثر، وكيف يبدو الجانب الآخر.",
+        "figures": "أقرب الأزواج، في اليسار ومع SD، وعدد عمليات التصويت المقارنة، مع التاريخ والمصدر.",
+        "comparison": "كم مرة يصوّت كل زوج من الأحزاب بالطريقة نفسها، أقرب عشرة جنبًا إلى جنب.",
+        "drill": "عمليات التصويت التي اختلف فيها زوج، كل منها مع رابط إلى التصويت."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "أي الأحزاب تصوّت بالطريقة نفسها، في كل زوج؟",
+      "lead": "كل زوج من الأحزاب، جميع السنوات معًا.",
+      "explainer": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع السنوات معًا، لجميع الأزواج الـ{{total}}. المصدر: تصدير توافق الأحزاب (aligned_votes، shared_votes).",
+      "table": {
+        "caption": "نسبة عمليات التصويت التي صوّت فيها الحزبان بالطريقة نفسها، جميع الأزواج الـ{{total}}"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "أي الكتل تبقى متماسكة؟",
+      "lead": "التوافق داخل الحكومة وداخل المعارضة، لكل دورة.",
+      "session": "الدورة",
+      "government": "أحزاب الحكومة",
+      "opposition": "أحزاب المعارضة",
+      "explainer": "متوسط التوافق بين كل زوج من الأحزاب في الجانب نفسه، من {{first}} إلى {{last}}: في كل عملية تصويت يُقارن كل زوج من أحزاب الحكومة اتخذ كلاهما موقفًا، وكل زوج من أحزاب المعارضة؛ والخط هو نسبة تلك المقارنات التي صوّت فيها الحزبان بالطريقة نفسها. الحكومة هي كل حزب له وزير في يوم التصويت. الدورة ذات حكومة الحزب الواحد ليس لها قيمة للحكومة. المصدر: تصدير عمليات التصويت (party_yes_votes، party_no_votes) وتصدير المناصب الحكومية.",
+      "table": {
+        "caption": "التوافق داخل أحزاب الحكومة وداخل أحزاب المعارضة، لكل دورة",
+        "government": "التوافق بين أحزاب الحكومة",
+        "opposition": "التوافق بين أحزاب المعارضة"
+      }
     },
     "electionCycle": {
-      "title": "عمليات التصويت في كل سنة من الدورة البرلمانية",
-      "finding": "{{period}}: جرى أكبر عدد من عمليات التصويت في {{year}} ({{count}})",
-      "explainer": "عمليات التصويت في كل سنة من الدورة البرلمانية. تُحسب السنة في الدورة التي تبدأ فيها. السنوات المحسوبة: {{years}}."
+      "title": "الدورة الانتخابية",
+      "lede": "كيف يرتفع عمل الريكسداغ وينخفض خلال السنوات الأربع بين الانتخابات.",
+      "termThis": "هذه الدورة",
+      "termNamed": "دورة {{years}}",
+      "series": {
+        "this": "هذه الدورة ({{years}})",
+        "last": "الدورة السابقة ({{years}})",
+        "term": "دورة {{years}}",
+        "before": "الدورة التي قبلها ({{years}})"
+      },
+      "yearLabel": "السنة {{n}} ({{year}})",
+      "yearPart": "السنة {{n}} ({{year}}، من يناير إلى {{month}} فقط)",
+      "periodPart": "{{year}} (من يناير إلى {{month}})",
+      "findingRoseBelow": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}}، لكنه بقي دون الدورة السابقة",
+      "findingRoseAbove": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}} وبقي فوق الدورة السابقة",
+      "findingRose": "ارتفع عدد عمليات التصويت في كل سنة كاملة من {{term}}",
+      "findingBelow": "بقيت عمليات التصويت في {{term}} دون الدورة السابقة",
+      "findingAbove": "بقيت عمليات التصويت في {{term}} فوق الدورة السابقة",
+      "findingPlain": "عمليات التصويت في كل سنة من {{term}} مقارنة بالدورة السابقة",
+      "summary": {
+        "roseBelow": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}، لكن أقل من السنوات نفسها في الدورة السابقة.",
+        "roseAbove": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}، وأكثر من السنوات نفسها في الدورة السابقة.",
+        "rose": "أجرى المجلس عمليات تصويت أكثر في كل سنة كاملة من {{term}}، من {{first}} في {{firstYear}} إلى {{last}} في {{lastYear}}.",
+        "heldBelow": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}، أقل من السنوات نفسها في الدورة السابقة.",
+        "heldAbove": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}، أكثر من السنوات نفسها في الدورة السابقة.",
+        "held": "أجرى المجلس {{first}} عملية تصويت في {{firstYear}} و{{last}} في {{lastYear}}.",
+        "single": "أجرى المجلس {{count}} عملية تصويت في {{year}}.",
+        "singleCompare": "أجرى المجلس {{count}} عملية تصويت في {{year}}، مقابل {{compare}} في {{compareYear}}، السنة نفسها من الدورة السابقة.",
+        "documents": "شهد عام {{year}} {{count}} وثيقة.",
+        "documentsSince": "شهد عام {{year}} {{count}} وثيقة، وهو الأكثر في سنة واحدة منذ {{since}}.",
+        "documentsMost": "شهد عام {{year}} {{count}} وثيقة، وهو الأكثر بين جميع السنوات منذ {{first}}.",
+        "documentsPart": "شهد عام {{year}} {{count}} وثيقة حتى نهاية {{month}}.",
+        "pick": "اختر سنة لمقارنتها بالدورة السابقة."
+      },
+      "ordinal": {
+        "1": "السنة الأولى من الدورة",
+        "2": "السنة الثانية من الدورة",
+        "3": "السنة الثالثة من الدورة",
+        "4": "السنة الرابعة من الدورة"
+      },
+      "figure": {
+        "votes": "عمليات التصويت في {{year}}، {{ordinal}}",
+        "votesPart": "عمليات التصويت في {{year}} حتى نهاية {{month}}، {{ordinal}}",
+        "documents": "الوثائق في {{year}}",
+        "documentsSince": "الوثائق في {{year}}، الأكثر منذ {{since}}",
+        "documentsMost": "الوثائق في {{year}}، الأكثر بين جميع السنوات منذ {{first}}",
+        "documentsPart": "الوثائق في {{year}} حتى نهاية {{month}}",
+        "attendance": "الأعضاء الحاضرون في عمليات التصويت في {{year}}",
+        "lastTerm": "عمليات التصويت في {{compareYear}}، السنة {{n}} من الدورة السابقة"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذه السنة.",
+        "noCompare": "لا تتضمن البيانات عمليات تصويت للسنة نفسها من الدورة السابقة."
+      },
+      "explainer": "عمليات التصويت في المجلس في كل سنة من الدورة. العمود العريض {{term}}، والعمود الضيق السنة نفسها من الدورة السابقة.",
+      "explainerSpring": "تشمل سنة {{year}} الربيع فقط؛ الخريف الذي يلي الانتخابات ليس في البيانات بعد.",
+      "explainerPart": "تشمل سنة {{year}} الفترة من يناير إلى {{month}} فقط؛ بقية السنة ليست في البيانات بعد.",
+      "pandemic": "كان الحضور منخفضًا في 2020 و2021: خلال جائحة كوفيد-19 اتفقت الأحزاب على أن يشارك عدد أقل من الأعضاء في عمليات التصويت.",
+      "table": {
+        "caption": "عمليات التصويت في كل سنة من الدورة، {{years}} مقابل {{compareYears}}",
+        "yearOfTerm": "سنة الدورة"
+      },
+      "drill": {
+        "title": "السنة بالأرقام",
+        "what": "السنة بالأرقام",
+        "link": "افتح كل السنوات منذ {{first}}",
+        "more": "{{year}} مقابل {{compareYear}}، السنة نفسها من الدورة السابقة.",
+        "none": "لا تتضمن البيانات أرقامًا لهذه السنة.",
+        "votes": "عمليات التصويت",
+        "votesWas": "{{count}} (كانت {{compare}})",
+        "documents": "الوثائق",
+        "motions": "المقترحات",
+        "bills": "مشروعات القوانين الحكومية",
+        "attendance": "الحضور"
+      },
+      "youGet": {
+        "summary": "كيف تطورت عمليات التصويت خلال الدورة، والسنة التي شهدت أكبر عدد من الوثائق.",
+        "figures": "عمليات التصويت والوثائق والحضور في السنة، مع التاريخ والمصدر.",
+        "comparison": "كل سنة من الدورة مقابل السنة نفسها من الدورة السابقة.",
+        "drill": "السنة بالأرقام: عمليات التصويت والوثائق والمقترحات ومشروعات القوانين والحضور."
+      }
+    },
+    "electionCycleParties": {
+      "title": "كيف يتصرف كل حزب خلال الدورة؟",
+      "lead": "نسبة عمليات التصويت التي فاز بها كل حزب، نصف سنة بعد نصف سنة.",
+      "half": "{{year}} النصف {{half}}",
+      "halfOneQuarter": "{{year}} النصف {{half}} (ربع واحد)",
+      "halfHeading": "نصف السنة",
+      "firstHalf": "النصف الأول من {{year}}",
+      "secondHalf": "النصف الثاني من {{year}}",
+      "explainer": "نسبة عمليات التصويت التي فاز بها كل حزب، نصف سنة بعد نصف سنة، من {{first}} إلى {{last}}. تقدم البيانات النسبة لكل ربع سنة فقط، لذا فإن كل نصف سنة هو المتوسط البسيط لأرباعه؛ وتغطي البيانات هذه الدورة فقط. تُعرض القيم غير المعتادة، مثل 0٪، كما تقدمها البيانات."
+    },
+    "electionCycleTerms": {
+      "title": "هل تشبه هذه الدورة الدورات السابقة؟",
+      "lead": "عمليات التصويت والوثائق في كل سنة من الدورة، منذ 2002.",
+      "yearN": "السنة {{n}}",
+      "yearHeading": "سنة الدورة",
+      "termPartial": "{{term}} ({{years}} فقط)",
+      "termPartYear": "{{term}} ({{year}}: من يناير إلى {{month}})",
+      "explainer": "عمليات التصويت في المجلس في كل سنة من الدورة، خط واحد لكل دورة منذ {{first}}. يذكر الجدول أيضًا وثائق كل سنة. تُحسب السنة في الدورة التي تبدأ فيها.",
+      "explainerPartial": "تبدأ دورة {{term}} قبل بداية البيانات، لذا لا يعرض خطها إلا السنوات الموجودة في البيانات.",
+      "table": {
+        "caption": "عمليات التصويت والوثائق في كل سنة من كل دورة",
+        "term": "الدورة",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      }
     },
     "seasonalPatterns": {
       "title": "عمليات التصويت لكل ربع",
-      "finding": "{{period}}: كان الربع الأكثر نشاطًا {{quarter}} ({{count}} عملية تصويت)",
-      "explainer": "عمليات التصويت في كل ربع من السنة. عمليات التصويت المحسوبة: {{total}}."
+      "lede": "متى يصوّت البرلمان السويدي خلال العام، ومتى يكتب.",
+      "quarters": {
+        "short": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "long": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "words": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" },
+        "from": { "1": "يناير", "2": "أبريل", "3": "يوليو", "4": "أكتوبر" },
+        "to": { "1": "مارس", "2": "يونيو", "3": "سبتمبر", "4": "ديسمبر" },
+        "note": { "3": "العطلة الصيفية", "4": "فترة المقترحات" },
+        "peak": { "1": "من يناير إلى مارس", "2": "قبل العطلة الصيفية", "3": "من يوليو إلى سبتمبر", "4": "من أكتوبر إلى ديسمبر" },
+        "peakWords": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو، قبل العطلة الصيفية", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" }
+      },
+      "series": {
+        "average": "المتوسط {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} أكثر من المعتاد",
+        "fewer": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} أقل من المعتاد",
+        "same": "تبلغ عمليات التصويت ذروتها {{when}}؛ وشهد عام {{year}} القدر المعتاد",
+        "plain": "تبلغ عمليات التصويت ذروتها {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} أكثر من المعتاد: {{count}} مقابل متوسط {{average}}.",
+          "fewer": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} أقل من المعتاد: {{count}} مقابل متوسط {{average}}.",
+          "same": "تقع معظم عمليات التصويت في الفترة من {{quarter}}، وشهد عام {{year}} القدر المعتاد: {{count}}.",
+          "plain": "تقع معظم عمليات التصويت في الفترة من {{quarter}}: بمتوسط {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "تأتي الفترة من يناير إلى مارس بمعظم وثائق العام.",
+            "2": "تأتي الفترة من أبريل إلى يونيو بمعظم وثائق العام.",
+            "3": "تأتي الفترة من يوليو إلى سبتمبر بمعظم وثائق العام.",
+            "4": "الخريف وقت الكتابة: تأتي الفترة من أكتوبر إلى ديسمبر بمعظم وثائق العام."
+          },
+          "top": "في عام {{year}}، جاءت الفترة من {{quarter}} بوثائق أكثر من أي ربع آخر."
+        },
+        "pick": "اختر ربعًا لترى أرقامه."
+      },
+      "figure": {
+        "votes": "عمليات التصويت في {{quarter}} {{year}}",
+        "votesNoted": "عمليات التصويت في {{quarter}} {{year}}، {{note}}",
+        "average": "عمليات التصويت في {{quarter}} متوسط منذ {{first}}",
+        "documents": "الوثائق في {{quarter}} {{year}}",
+        "documentsNoted": "الوثائق في {{quarter}} {{year}}، {{note}}",
+        "documentsNone": "الوثائق في أكثر أرباع عام {{year}} نشاطًا"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الربع."
+      },
+      "explainer": {
+        "main": "عمليات التصويت في القاعة لكل ربع. العمود العريض {{year}}، والعمود الضيق المتوسط منذ {{first}}.",
+        "fullYear": "تمتد الأرقام حتى نهاية {{year}}، أحدث عام كامل.",
+        "fullYearPartial": "تمتد الأرقام حتى نهاية {{year}}، أحدث عام كامل (يشمل {{partial}} الفترة {{months}}).",
+        "average": "يشمل كل متوسط السنوات التي لها صف لهذا الربع؛ للفترة {{quarter}} صف في {{count}} من السنوات {{from}}–{{to}}.",
+        "averageAll": "يشمل كل متوسط السنوات {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "عمليات التصويت لكل ربع في {{year}} وفي المتوسط منذ {{first}}",
+        "quarter": "الربع"
+      },
+      "drill": {
+        "title": "الربع بالأرقام",
+        "what": "الربع بالأرقام",
+        "link": "افتح كل الأرباع منذ {{first}}",
+        "more": "{{quarter}} {{year}} مقارنة بالمتوسط منذ {{first}}.",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الربع.",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "withAverage": "{{count}} (المتوسط {{average}})"
+      },
+      "youGet": {
+        "summary": "متى تأتي عمليات التصويت والوثائق خلال العام، وكيف يقارن أحدث عام.",
+        "figures": "عمليات التصويت في أكثر الأرباع نشاطًا وأهدئها، والمتوسط، والوثائق في فترة المقترحات، مع التاريخ والمصدر.",
+        "comparison": "كل ربع من أحدث عام مقارنة بالمتوسط منذ 2002.",
+        "drill": "الربع بالأرقام: عمليات التصويت والوثائق مقارنة بالمتوسط."
+      }
     },
     "preElection": {
-      "title": "الربع الأخير من كل سنة قبل الانتخابات",
-      "finding": "عمليات التصويت في الربع الأخير من {{year}}: {{count}}",
-      "explainer": "ربع أكتوبر إلى ديسمبر من كل سنة قبل الانتخابات، مقارنة بالسنة السابقة. السنوات المحسوبة: {{years}}."
+      "title": "قبل الانتخابات",
+      "lede": "كيف يعمل الريكسداغ في خريف سنة الانتخابات، مقارنة بفصول الخريف الأخرى.",
+      "measure": "المقياس",
+      "measures": {
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      },
+      "series": {
+        "election": "خريف الانتخابات",
+        "usual": "خريف معتاد"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "منذ {{year}} شهدت فصول خريف الانتخابات عمليات تصويت أقل بكثير من المعتاد",
+          "since": "منذ {{year}} شهدت فصول خريف الانتخابات عمليات تصويت أقل من المعتاد",
+          "below": "شهد خريف الانتخابات {{year}} عمليات تصويت أقل من المعتاد",
+          "above": "شهد خريف الانتخابات {{year}} عمليات تصويت أكثر من المعتاد",
+          "plain": "عمليات التصويت في كل خريف انتخابات مقارنة بخريف معتاد"
+        },
+        "documents": {
+          "sinceFar": "منذ {{year}} أنتجت فصول خريف الانتخابات وثائق أقل بكثير من المعتاد",
+          "since": "منذ {{year}} أنتجت فصول خريف الانتخابات وثائق أقل من المعتاد",
+          "below": "أنتج خريف الانتخابات {{year}} وثائق أقل من المعتاد",
+          "above": "أنتج خريف الانتخابات {{year}} وثائق أكثر من المعتاد",
+          "plain": "الوثائق في كل خريف انتخابات مقارنة بخريف معتاد"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "منذ {{since}} أجرى المجلس في فصول خريف الانتخابات عمليات تصويت أقل بكثير مما في خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "since": "منذ {{since}} أجرى المجلس في فصول خريف الانتخابات عمليات تصويت أقل مما في خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "below": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت، أقل من {{usual}} في خريف معتاد.",
+          "above": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت، أكثر من {{usual}} في خريف معتاد.",
+          "plain": "في خريف الانتخابات {{year}} أجرى المجلس {{count}} عملية تصويت؛ وفي الخريف المعتاد {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "منذ {{since}} أنتجت فصول خريف الانتخابات وثائق أقل بكثير من خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "since": "منذ {{since}} أنتجت فصول خريف الانتخابات وثائق أقل من خريف معتاد: {{count}} في {{year}} مقابل {{usual}}.",
+          "below": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة، أقل من {{usual}} في خريف معتاد.",
+          "above": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة، أكثر من {{usual}} في خريف معتاد.",
+          "plain": "أنتج خريف الانتخابات {{year}} عدد {{count}} وثيقة؛ وينتج الخريف المعتاد {{usual}}."
+        },
+        "documentsHoldUp": "تصمد الوثائق بشكل أفضل.",
+        "bothChanges": "في {{year}} تغيرت عمليات التصويت بنسبة {{votes}} والوثائق بنسبة {{documents}} مقارنة بخريف معتاد.",
+        "notYet": "خريف {{year}} ليس في البيانات بعد.",
+        "pick": "اختر انتخابات لترى كيف كان خريفها مقارنة بالمعتاد."
+      },
+      "figure": {
+        "votes": "عمليات التصويت في أكتوبر–ديسمبر {{year}}، آخر خريف انتخابات",
+        "usual": "عمليات التصويت في أكتوبر–ديسمبر معتاد",
+        "change": "{{year}} مقارنة بخريف معتاد",
+        "attendance": "الأعضاء الحاضرون في عمليات التصويت في خريف {{year}}"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الخريف."
+      },
+      "explainer": {
+        "votes": "عمليات التصويت في المجلس في أكتوبر–ديسمبر من كل سنة انتخابات. العمود العريض خريف الانتخابات، والعمود الضيق خريف معتاد.",
+        "documents": "الوثائق في أكتوبر–ديسمبر من كل سنة انتخابات. العمود العريض خريف الانتخابات، والعمود الضيق خريف معتاد."
+      },
+      "usualNote": "الخريف المعتاد: متوسط أكتوبر–ديسمبر في السنوات التي لا انتخابات فيها، {{from}}–{{to}}.",
+      "notYetNote": "أكتوبر–ديسمبر {{year}} ليس في البيانات بعد.",
+      "unusualNote": "«مدى الغرابة» هو تصنيف البيانات نفسها.",
+      "unusual": {
+        "NORMAL": "عادي",
+        "ELEVATED": "مرتفع",
+        "NOTABLE": "لافت"
+      },
+      "table": {
+        "caption": {
+          "votes": "عمليات التصويت في أكتوبر–ديسمبر من كل سنة انتخابات مقارنة بخريف معتاد",
+          "documents": "الوثائق في أكتوبر–ديسمبر من كل سنة انتخابات مقارنة بخريف معتاد"
+        },
+        "year": "سنة الانتخابات",
+        "change": "مقارنة بالمعتاد"
+      },
+      "drill": {
+        "title": "ذلك الخريف مقارنة بخريف معتاد",
+        "what": "ذلك الخريف بالأرقام",
+        "link": "افتح كل فصول الخريف منذ {{first}}",
+        "more": "أكتوبر–ديسمبر {{year}} مقارنة بالخريف المتوسط.",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الخريف.",
+        "votes": "عمليات التصويت",
+        "votesChange": "{{count}} ({{change}} مقارنة بالمعتاد)",
+        "documents": "الوثائق",
+        "attendance": "الحضور",
+        "unusual": "مدى الغرابة"
+      },
+      "youGet": {
+        "summary": "كيف تقارن فصول خريف الانتخابات بخريف معتاد، في عمليات التصويت والوثائق.",
+        "figures": "عمليات التصويت في آخر خريف انتخابات وفي خريف معتاد، والتغير والحضور، مع التاريخ والمصدر.",
+        "comparison": "كل خريف انتخابات منذ 2002 مقارنة بخريف معتاد.",
+        "drill": "ذلك الخريف بالأرقام: عمليات التصويت والوثائق والحضور ومدى غرابته."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "ماذا يحدث في السنة الأخيرة قبل الانتخابات؟",
+      "lead": "عمليات التصويت والوثائق لكل ربع في كل سنة انتخابات.",
+      "yearPart": "{{year}} ({{span}} فقط)",
+      "explainer": "عمليات التصويت في المجلس لكل ربع في كل سنة انتخابات منذ {{first}}؛ ويذكر الجدول الوثائق أيضًا.",
+      "explainerGap": "لا تتضمن البيانات أرقامًا ليوليو–سبتمبر في أي سنة انتخابات، لذلك يبقى ذلك الربع فارغًا.",
+      "explainerFirst": "تشمل سنة {{year}} {{span}} فقط.",
+      "explainerLast": "تمتد سنة {{year}} حتى {{month}}.",
+      "explainerBoth": "تشمل سنة {{first}} {{span}} فقط، وتمتد سنة {{last}} حتى {{month}}.",
+      "table": {
+        "caption": "عمليات التصويت والوثائق لكل ربع في كل سنة انتخابات",
+        "year": "سنة الانتخابات",
+        "quarter": "الربع",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق"
+      }
     },
     "anomalyDetection": {
       "title": "أرباع غير عادية",
-      "finding": "الأكثر شيوعًا: {{type}} ({{count}} من {{total}} أرباع غير عادية)",
-      "explainer": "أرباع كانت فيها عمليات التصويت أو الحضور أو الوثائق بعيدة عن المعتاد في ذلك الوقت من السنة. الأرباع غير العادية: {{total}}.",
-      "types": {
-        "attendance": "حضور غير عادي",
-        "votes": "عدد غير عادي من عمليات التصويت",
-        "document": "عدد غير عادي من الوثائق",
-        "votesAndAttendance": "تصويت وحضور غير عاديين"
+      "lede": "أرباع ابتعد فيها نشاط البرلمان السويدي كثيرًا عن نمطه المعتاد.",
+      "periods": {
+        "since": "منذ {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "long": { "1": "يناير–مارس", "2": "أبريل–يونيو", "3": "يوليو–سبتمبر", "4": "أكتوبر–ديسمبر" },
+        "words": { "1": "يناير إلى مارس", "2": "أبريل إلى يونيو", "3": "يوليو إلى سبتمبر", "4": "أكتوبر إلى ديسمبر" }
+      },
+      "countWords": {
+        "1": "واحد", "2": "اثنان", "3": "ثلاثة", "4": "أربعة", "5": "خمسة", "6": "ستة", "7": "سبعة", "8": "ثمانية", "9": "تسعة", "10": "عشرة",
+        "11": "أحد عشر", "12": "اثنا عشر", "13": "ثلاثة عشر", "14": "أربعة عشر", "15": "خمسة عشر", "16": "ستة عشر", "17": "سبعة عشر", "18": "ثمانية عشر", "19": "تسعة عشر", "20": "عشرون"
+      },
+      "measure": {
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور"
+      },
+      "when": {
+        "1": "بداية {{year}}",
+        "2": "ربيع {{year}}",
+        "3": "صيف {{year}}",
+        "4": "نهاية {{year}}"
+      },
+      "what": {
+        "votes": { "high": "كثرة عمليات التصويت فيه", "low": "قلة عمليات التصويت فيه" },
+        "documents": { "high": "كثرة الوثائق فيه", "low": "قلة الوثائق فيه" },
+        "attendance": { "high": "ارتفاع الحضور فيه", "low": "انخفاض الحضور فيه" }
+      },
+      "finding": {
+        "join": "{{first}}؛ {{then}}",
+        "pandemic": "معظم الأرباع غير العادية منذ {{year}} جاءت من الجائحة",
+        "most": "معظم الأرباع غير العادية منذ {{year}} كان وراءها {{measure}}",
+        "often": "كان وراء الأرباع غير العادية منذ {{year}} في الغالب {{measure}}",
+        "newest": "تميّز {{when}} بـ{{what}}"
+      },
+      "summary": {
+        "countOne": "تميّز ربع {{count}} منذ {{year}}.",
+        "countMany": "تميّز {{count}} أرباع منذ {{year}}.",
+        "pandemic": "{{count}} منها جاءت من الجائحة، حين انخفض الحضور إلى {{attendance}}.",
+        "attendanceOne": "{{count}} منها كان وراءه الحضور.",
+        "attendanceMany": "{{count}} منها كان وراءها الحضور.",
+        "attendanceMoreOne": "{{count}} آخر كان وراءه الحضور.",
+        "attendanceMoreMany": "{{count}} أخرى كان وراءها الحضور.",
+        "newest": {
+          "votes": "الأحدث، {{quarter}} {{year}}، شهد {{count}} عملية تصويت مقابل {{usual}} في العادة.",
+          "votesPlain": "الأحدث، {{quarter}} {{year}}، شهد {{count}} عملية تصويت.",
+          "documents": {
+            "high": "الأحدث، {{quarter}} {{year}}، شهد {{value}} وثيقة، أي {{distance}} انحرافات معيارية فوق المعتاد.",
+            "low": "الأحدث، {{quarter}} {{year}}، شهد {{value}} وثيقة، أي {{distance}} انحرافات معيارية دون المعتاد."
+          },
+          "attendance": {
+            "high": "الأحدث، {{quarter}} {{year}}، شهد حضورًا بنسبة {{value}}، أي {{distance}} انحرافات معيارية فوق المعتاد.",
+            "low": "الأحدث، {{quarter}} {{year}}، شهد حضورًا بنسبة {{value}}، أي {{distance}} انحرافات معيارية دون المعتاد."
+          }
+        },
+        "pick": "اختر ربعًا لترى ما الذي كان وراءه."
+      },
+      "figure": {
+        "unusual": "الأرباع غير العادية منذ {{year}}",
+        "attendancePandemic": "الحضور في أرباع الجائحة، مقابل {{usual}} في العادة",
+        "attendanceDriven": "الحضور في الأرباع التي كان وراءها الحضور، مقابل {{usual}} في العادة",
+        "newest": {
+          "votes": "عمليات التصويت في {{quarter}} {{year}}، مقابل {{usual}} في العادة",
+          "votesPlain": "عمليات التصويت في {{quarter}} {{year}}",
+          "documents": "الوثائق في {{quarter}} {{year}}",
+          "attendance": "الحضور في {{quarter}} {{year}}"
+        },
+        "largest": "أكبر بُعد عن المعتاد، {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "لا تتضمن البيانات قيمة لهذا الربع.",
+        "noAttendance": "لم يكن الحضور وراء أي ربع في هذه الفترة."
+      },
+      "series": {
+        "largest": "أكبر بُعد عن المعتاد"
+      },
+      "explainer": {
+        "main": "مدى بُعد كل ربع غير عادي عن المعتاد، بالانحرافات المعيارية (2 فأكثر يُعد غير عادي).",
+        "usual": "الحضور المعتاد، {{usual}}، هو متوسط الأرباع منذ {{first}} التي لم يكن وراءها الحضور.",
+        "pandemic": "أرباع الجائحة هي الأرباع من أبريل 2020 إلى يونيو 2021 التي كان وراءها الحضور.",
+        "newest": "أحدث ربع في البيانات المصدّرة هو {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "الربع"
+      },
+      "drill": {
+        "title": "ما الذي كان وراءه",
+        "what": "ما الذي كان وراءه",
+        "link": "افتح كل الأرباع منذ {{first}}",
+        "none": "لا تتضمن البيانات أرقامًا لهذا الربع.",
+        "driven": {
+          "votes": "وراءه عمليات التصويت. كل مقياس مقابل المعتاد لذلك الربع:",
+          "documents": "وراءه الوثائق. كل مقياس مقابل المعتاد لذلك الربع:",
+          "attendance": "وراءه الحضور. كل مقياس مقابل المعتاد لذلك الربع:",
+          "votesAttendance": "وراءه عمليات التصويت والحضور. كل مقياس مقابل المعتاد لذلك الربع:"
+        },
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور",
+        "votesUsual": "{{count}} مقابل {{usual}} في العادة",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "الأرباع التي تميّزت، وما الذي كان وراء أحدثها.",
+        "figures": "الأرباع غير العادية، والحضور في أرباع الجائحة، وأحدث ربع غير عادي، وأكبر بُعد عن المعتاد، مع التاريخ والمصدر.",
+        "comparison": "كل ربع غير عادي منذ 2002 ومدى بُعده عن المعتاد.",
+        "drill": "ما الذي كان وراءه: عمليات التصويت والوثائق والحضور مقابل المعتاد لذلك الربع."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "أي الأرباع كانت غير عادية منذ 2002؟",
+      "lead": "بُعد كل ربع عن المعتاد، على خط زمني.",
+      "series": {
+        "largest": "أكبر بُعد عن المعتاد",
+        "line": "غير عادي ابتداءً من {{from}}"
+      },
+      "explainer": "أكبر بُعد لكل ربع عن المعتاد منذ {{first}}، بصرف النظر عن الاتجاه، بالانحرافات المعيارية. يحدد الخط عند 2.0 متى يُعد الربع غير عادي. يعرض الجدول الأبعاد الثلاثة لكل ربع؛ البُعد السالب دون المعتاد.",
+      "table": {
+        "caption": "الأبعاد الثلاثة لكل ربع عن المعتاد منذ {{first}}",
+        "quarter": "الربع",
+        "votes": "عمليات التصويت",
+        "documents": "الوثائق",
+        "attendance": "الحضور"
       }
     },
     "ministers": {
-      "title": "إنتاج الوزارات",
-      "finding": "{{period}}: أنتجت {{ministry}} أكبر عدد من الوثائق ({{count}})",
-      "findingOne": "{{period}}: أنتجت {{ministry}} {{count}} وثيقة",
-      "explainer": "الوثائق ومشاريع القوانين الحكومية التي أُنتجت في كل ربع من السنة. الوزارات في البيانات: {{ministries}}."
+      "title": "الوزراء",
+      "lede": "ما أرسلته كل وزارة إلى الريكسداغ، ومن يقودها.",
+      "summary": {
+        "top": "أرسلت {{ministry}} أكبر عدد من مشاريع القوانين إلى الريكسداغ في {{year}}، {{count}} من {{total}}، متقدمة على {{second}} بـ {{secondCount}}.",
+        "only": "أرسلت {{ministry}} جميع مشاريع القوانين الحكومية البالغة {{count}} إلى الريكسداغ في {{year}}.",
+        "half": "أرسلتا معًا نصف جميع مشاريع القوانين الحكومية.",
+        "share": "أرسلتا معًا {{share}} من جميع مشاريع القوانين الحكومية.",
+        "pick": "اختر وزارة لترى وزراءها ومشاريع قوانينهم."
+      },
+      "finding": {
+        "half": "أرسلت {{first}} و{{second}} نصف مشاريع القوانين الحكومية في {{year}}",
+        "share": "أرسلت {{first}} و{{second}} {{share}} من مشاريع القوانين الحكومية في {{year}}",
+        "only": "أرسلت {{first}} جميع مشاريع القوانين الحكومية في {{year}}"
+      },
+      "figure": {
+        "total": "مشاريع القوانين الحكومية المرسلة إلى الريكسداغ في {{year}}",
+        "top": "مشاريع قوانين {{ministry}}، الأكثر بين جميع الوزارات",
+        "second": "مشاريع قوانين {{ministry}}، في المرتبة الثانية",
+        "secondNone": "مشاريع قوانين الوزارة الثانية",
+        "ministers": "الوزراء في الحكومة"
+      },
+      "na": {
+        "oneMinistry": "أرسلت وزارة واحدة فقط مشاريع قوانين هذا العام."
+      },
+      "note": "مشاريع القوانين الحكومية (propositions) التي أرسلتها كل وزارة إلى الريكسداغ في {{year}}.",
+      "source": "المصدر: تصدير إنتاجية الوزارات (propositions)؛ الوزراء ومشاريع قوانينهم من تصدير المناصب الحكومية (total_propositions).",
+      "table": {
+        "caption": "مشاريع القوانين الحكومية لكل وزارة في {{year}}",
+        "share": "الحصة من مشاريع قوانين العام"
+      },
+      "drill": {
+        "title": "الوزراء ومشاريع قوانينهم",
+        "what": "الوزراء",
+        "link": "افتح جميع وزراء هذه الوزارة",
+        "more": "وزراء هذه الوزارة في {{year}}، ومشاريع القوانين التي قدمها كل منهم إلى الريكسداغ بصفته وزيرًا، في أي وزارة.",
+        "dated": "البيانات حتى {{date}}.",
+        "item": "{{name}}، {{title}} ({{party}})",
+        "detail": "{{count}} مشروع قانون بصفته وزيرًا · في هذا المنصب منذ {{date}}",
+        "detailNoCount": "لا يوجد عدد مشاريع القوانين في البيانات · في هذا المنصب منذ {{date}}",
+        "none": "لم يشغل أي وزير في البيانات منصبًا في هذه الوزارة في {{year}}."
+      },
+      "youGet": {
+        "summary": "الوزارات التي ترسل أكبر عدد من مشاريع القوانين إلى الريكسداغ، وكم ترسل الوزارتان الأوليان معًا.",
+        "figures": "مشاريع قوانين العام، والوزارتان الأكثر نشاطًا، والوزراء في الحكومة، مع التاريخ والمصدر.",
+        "comparison": "مشاريع قوانين كل وزارة لكل عام كامل، ولكل وزارة منذ 2015.",
+        "drill": "وزراء كل وزارة ومشاريع قوانينهم، مع رابط إلى ملف كل منهم."
+      },
+      "short": {
+        "statsradsberedningen": "مكتب رئيس الوزراء",
+        "arbetsmarknadsdepartementet": "العمل",
+        "finansdepartementet": "المالية",
+        "forsvarsdepartementet": "الدفاع",
+        "justitiedepartementet": "العدل",
+        "klimatOchNaringslivsdepartementet": "المناخ والأعمال",
+        "kulturdepartementet": "الثقافة",
+        "landsbygdsOchInfrastrukturdepartementet": "الشؤون الريفية والبنية التحتية",
+        "socialdepartementet": "الصحة والشؤون الاجتماعية",
+        "utbildningsdepartementet": "التعليم والبحث العلمي",
+        "utrikesdepartementet": "الخارجية",
+        "infrastrukturdepartementet": "البنية التحتية",
+        "miljodepartementet": "البيئة",
+        "miljoOchEnergidepartementet": "البيئة والطاقة",
+        "naringsdepartementet": "الأعمال"
+      }
+    },
+    "ministersHistory": {
+      "title": "كم عدد مشاريع القوانين التي أرسلتها كل وزارة منذ 2015؟",
+      "lead": "مشاريع القوانين الحكومية لكل وزارة، عامًا بعد عام.",
+      "explainer": "مشاريع القوانين الحكومية التي أرسلتها كل وزارة سنويًا، من {{first}} إلى {{last}}، بالاسم الذي كانت تحمله الوزارة آنذاك.",
+      "source": "المصدر: تصدير الوثائق السنوية (doc_count)، صفوف الوزارات فقط."
+    },
+    "ministersTop": {
+      "title": "أي الوزراء قدموا أكبر عدد من مشاريع القوانين إلى الريكسداغ؟",
+      "lead": "الوزراء الحاليون الذين قدموا أكبر عدد من مشاريع القوانين بصفتهم وزراء.",
+      "label": "{{name}} ({{party}})",
+      "minister": "الوزير",
+      "bills": "مشاريع القوانين الحكومية بصفته وزيرًا",
+      "explainer": "مشاريع القوانين الحكومية التي قدمها كل وزير حالي إلى الريكسداغ بصفته وزيرًا، في جميع المناصب التي شغلها.",
+      "note": "الـ {{shown}} الأكثر من بين {{total}} وزيرًا حاليًا.",
+      "noteTie": "الـ {{shown}} الأكثر من بين {{total}} وزيرًا حاليًا؛ يُعرض جميع الوزراء المتعادلين في المركز العاشر.",
+      "noteAll": "جميع الوزراء الحاليين البالغ عددهم {{total}}.",
+      "source": "المصدر: تصدير المناصب الحكومية (total_propositions).",
+      "table": {
+        "caption": "مشاريع القوانين الحكومية بصفتهم وزراء، الـ {{shown}} وزيرًا حاليًا الأكثر"
+      }
     },
     "risk": {
+      "name": "المخاطر",
+      "lede": "علامات التحذير في سجلات الأعضاء، مثل الغياب، مجموعةً لكل حزب.",
       "title": "متوسط درجة المخاطر لكل حزب",
-      "finding": "لدى أعضاء {{party}} أعلى متوسط لدرجة المخاطر: {{score}}",
-      "explainer": "متوسط درجة المخاطر لأعضاء كل حزب، مرجّحًا بعدد الأعضاء. لا يُحسب الأعضاء بلا حزب. الأعضاء المحسوبون: {{members}}."
+      "summary": {
+        "prompt": "درجة المخاطر دعوة إلى النظر عن كثب، وليست حكمًا.",
+        "signs": "تجمع علامات التحذير في سجل العضو، وأغلبها {{kind}}.",
+        "parties": "بين الأحزاب، أعلى متوسط لأعضاء {{highest}}، {{high}}؛ وأدناه لأعضاء {{lowest}}، {{low}}.",
+        "high": "{{high}} من أصل {{members}} عضوًا في مستوى مخاطر مرتفع.",
+        "highOne": "عضو واحد من أصل {{members}} في مستوى مخاطر مرتفع.",
+        "highNone": "لا أحد من الأعضاء الـ{{members}} في مستوى مخاطر مرتفع."
+      },
+      "finding": "أعضاء {{party}} لديهم أعلى الدرجات، وأغلب السبب {{kind}}",
+      "kinds": {
+        "absence": "الغياب",
+        "effectiveness": "الفعالية",
+        "discipline": "الانضباط",
+        "productivity": "الإنتاجية",
+        "collaboration": "التعاون"
+      },
+      "kindsInText": {
+        "absence": "الغياب",
+        "effectiveness": "الفعالية",
+        "discipline": "الانضباط الحزبي",
+        "productivity": "الإنتاجية",
+        "collaboration": "التعاون"
+      },
+      "levels": {
+        "LOW": "منخفض",
+        "MEDIUM": "متوسط",
+        "HIGH": "مرتفع"
+      },
+      "members": "الأعضاء",
+      "noParty": "بلا حزب ({{count}} أعضاء)",
+      "noPartyOne": "بلا حزب (عضو واحد)",
+      "figure": {
+        "high": "أعضاء في مستوى مخاطر مرتفع، من أصل {{members}} (عاملون وبدلاء)",
+        "medium": "أعضاء في مستوى مخاطر متوسط",
+        "commonKind": "تحذيرات {{kindInText}} المسجلة للأعضاء العاملين (قد يكون للعضو أكثر من تحذير)، وهي العلامة الأكثر شيوعًا",
+        "highestParty": "متوسط الدرجة في {{party}}، الأعلى بين الأحزاب"
+      },
+      "note": "متوسط درجة المخاطر لكل حزب، من 0 إلى 100، للأعضاء العاملين والبدلاء. لا يوجد سجل للدرجات للمقارنة بالدورة البرلمانية السابقة.",
+      "ranges": "المستويات من التصدير نفسه؛ في هذه البيانات {{ranges}}.",
+      "range": {
+        "LOW": "المنخفض من {{from}} إلى {{to}}",
+        "MEDIUM": "المتوسط من {{from}} إلى {{to}}",
+        "HIGH": "المرتفع من {{from}} إلى {{to}}"
+      },
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "متوسط درجة المخاطر والأعضاء في كل مستوى، لكل حزب"
+      },
+      "drill": {
+        "title": "الأعضاء أصحاب أعلى الدرجات",
+        "what": "الأعضاء",
+        "more": "{{members}} عضوًا: {{low}} منخفض، {{medium}} متوسط، {{high}} مرتفع. أعلى الدرجات أولًا؛ وما رفع كل درجة:",
+        "member": "{{name}} ({{party}})",
+        "independent": "مستقل",
+        "detail": "الدرجة {{score}} · {{raised}}",
+        "link": "كيف تُبنى الدرجات، حسب نوع علامة التحذير"
+      },
+      "raised": {
+        "absenceAndDiscipline": "الغياب والانضباط الحزبي",
+        "mostlyAbsence": "الغياب في الغالب",
+        "absence": "الغياب",
+        "discipline": "الانضباط الحزبي",
+        "other": "تحذيرات أخرى",
+        "none": "لا تحذيرات"
+      },
+      "method": {
+        "title": "كيف تُبنى الدرجات",
+        "prompt": "درجة المخاطر دعوة إلى النظر عن كثب، وليست حكمًا. تأتي الدرجات من تصدير مخاطر الأعضاء الصادر عن Citizen Intelligence Agency، الذي يمنح كل عضو في Riksdag وكل بديل درجة من 0 إلى 100.",
+        "build": "تجمع الدرجة تحذيرات سجل العضو حسب النوع، مع غياب العضو وتصويته خلال العام الماضي.",
+        "levels": "مستوى كل عضو، منخفض أو متوسط أو مرتفع، مأخوذ من التصدير ويُعرض كما هو. الدرجات التي يشملها كل مستوى في البيانات الحالية مذكورة تحت الرسم البياني.",
+        "kindsLead": "يذكر التصدير خمسة أنواع من علامات التحذير:",
+        "kinds": {
+          "absence": "الغياب: تفويت التصويت في القاعة.",
+          "discipline": "الانضباط: التصويت ضد حزب العضو نفسه.",
+          "others": "الفعالية والإنتاجية والتعاون: يذكر التصدير هذه الأنواع ولا يصفها. بعض التحذيرات من نوع لا يذكره التصدير."
+        }
+      },
+      "youGet": {
+        "summary": "أي الأحزاب لأعضائها أعلى متوسط درجات، وكم عضوًا في مستوى مخاطر مرتفع، وأي علامات التحذير أكثر شيوعًا.",
+        "figures": "الأعضاء في مستوى المخاطر المرتفع والمتوسط، وأكثر علامات التحذير شيوعًا، وأعلى متوسط حزبي، مع التاريخ والمصدر.",
+        "comparison": "متوسط درجة المخاطر لكل حزب، مع أعضائه في كل مستوى.",
+        "drill": "أعضاء كل حزب أصحاب أعلى الدرجات وما رفعها، مع روابط إلى ملفاتهم."
+      }
+    },
+    "riskKinds": {
+      "title": "ما علامات التحذير الأكثر شيوعًا؟",
+      "lead": "التحذيرات حسب النوع: الغياب، الفعالية، الانضباط، الإنتاجية، التعاون.",
+      "kind": "نوع علامة التحذير",
+      "warnings": "التحذيرات",
+      "explainer": "التحذيرات المسجلة للأعضاء العاملين حسب النوع؛ قد يكون للعضو أكثر من تحذير.",
+      "unnamed": "{{count}} تحذيرات أخرى من نوع لا يذكره التصدير.",
+      "unnamedOne": "تحذير واحد آخر من نوع لا يذكره التصدير.",
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "التحذيرات المسجلة للأعضاء العاملين حسب النوع"
+      }
+    },
+    "riskLevels": {
+      "title": "كيف يتوزع الأعضاء على مستويات المخاطر؟",
+      "lead": "منخفض ومتوسط ومرتفع، لكل حزب.",
+      "explainer": "الأعضاء، العاملون والبدلاء، في كل مستوى مخاطر يحدده التصدير، لكل حزب: {{count}} عضوًا.",
+      "source": "المصدر: تصدير مخاطر الأعضاء (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "الأعضاء في كل مستوى مخاطر، لكل حزب"
+      }
     },
     "politician": {
-      "title": "الأعضاء حسب مستوى المخاطر",
-      "finding": "مستوى المخاطر لدى معظم الأعضاء: {{level}} ({{count}} من {{total}})",
-      "explainer": "كم عضوًا لديه مستوى مخاطر منخفض أو متوسط أو مرتفع. الأعضاء المحسوبون: {{total}}.",
-      "levels": {
-        "low": "منخفض",
-        "medium": "متوسط",
-        "high": "مرتفع"
+      "name": "السياسي",
+      "lede": "ماذا يفعل كل عضو في الريكسداغ: الوثائق والأصوات والحضور.",
+      "title": "الأعضاء الذين كتبوا أكثر الوثائق في العام الماضي",
+      "measure": "المقياس",
+      "measures": {
+        "documents": "الوثائق",
+        "votes": "الأصوات المُدلى بها",
+        "absence": "الغياب"
+      },
+      "member": "العضو",
+      "label": "{{name}} ({{party}})",
+      "independent": "مستقل",
+      "summary": {
+        "concentration": "يكتب عدد قليل من الأعضاء معظم وثائق الريكسداغ. في العام الماضي كتب {{half}} من أصل {{members}} عضوًا نصفها، وكتب العضو النموذجي {{median}}.",
+        "topParty": "من بين العشرة الأكثر كتابة، {{count}} من {{party}}.",
+        "pick": "اختر عضوًا لترى عامه بالأرقام وتفتح ملفه الشخصي."
+      },
+      "finding": {
+        "documents": "كتب عشرة أعضاء {{share}} من وثائق الريكسداغ في العام الماضي",
+        "documentsFew": "كتب {{count}} أعضاء {{share}} من وثائق الريكسداغ في العام الماضي",
+        "votes": "أدلى {{count}} عضوًا بـ {{votes}} صوتًا في العام الماضي، وهو الأكثر بين جميع الأعضاء",
+        "votesOne": "أدلى {{name}} بأكثر الأصوات في العام الماضي: {{votes}}",
+        "absence": "غاب {{name}} عن أكثر عمليات التصويت في العام الماضي: {{share}}"
+      },
+      "figure": {
+        "median": "الوثائق التي كتبها العضو النموذجي في العام الماضي",
+        "half": "الأعضاء الذين كتبوا نصف جميع الوثائق",
+        "hundred": "الأعضاء الذين كتبوا 100 أو أكثر",
+        "serving": "الأعضاء الحاليون"
+      },
+      "note": {
+        "documents": "الوثائق (المقترحات والأسئلة وغيرها) المكتوبة في العام الماضي كما يحصيها تصدير الأعضاء، أحدث وثيقة {{date}}.",
+        "documentsNoDate": "الوثائق (المقترحات والأسئلة وغيرها) المكتوبة في العام الماضي كما يحصيها تصدير الأعضاء.",
+        "votes": "الأصوات المُدلى بها في المجلس في العام الماضي.",
+        "absence": "نسبة عمليات التصويت في المجلس التي غاب عنها كل عضو في العام الماضي."
+      },
+      "notInRisk": "{{count}} من الأعضاء الحاليين غير موجودين في ملخص مخاطر الأعضاء، لذا ليست لديهم أرقام تصويت.",
+      "notInRiskOne": "عضو حالي واحد غير موجود في ملخص مخاطر الأعضاء، لذا ليست لديه أرقام تصويت.",
+      "source": "الأعضاء الحاليون العشرة الأعلى في المقياس. المصادر: تصدير الأعضاء (view_riksdagen_politician_sample: documents_last_year, total_documents) وملخص مخاطر الأعضاء (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "الوثائق التي كتبها الأعضاء العشرة الأكثر نشاطًا في العام الماضي",
+          "votes": "الأصوات المُدلى بها في العام الماضي للأعضاء العشرة الأكثر تصويتًا",
+          "absence": "نسبة عمليات التصويت الفائتة في العام الماضي للأعضاء العشرة الأكثر غيابًا"
+        }
+      },
+      "drill": {
+        "title": "العام الماضي بالأرقام",
+        "what": "عام العضو",
+        "more": "السجل الكامل موجود في الملف الشخصي.",
+        "documents": "الوثائق في العام الماضي",
+        "documentsTotal": "إجمالي الوثائق",
+        "absence": "الغياب عن التصويت في العام الماضي",
+        "votes": "الأصوات في العام الماضي",
+        "profile": "افتح الملف الشخصي لهذا العضو",
+        "notInRisk": "غير متاح: غير موجود في ملخص مخاطر الأعضاء",
+        "none": "غير متاح: غير موجود في البيانات"
+      },
+      "youGet": {
+        "summary": "مدى تركّز الكتابة في الريكسداغ: كم عضوًا يكتب نصف جميع الوثائق، وماذا يكتب العضو النموذجي.",
+        "figures": "وثائق العضو النموذجي، والأعضاء الذين كتبوا نصفها، ومن كتبوا 100 أو أكثر، والأعضاء الحاليون، مع التاريخ والمصدر.",
+        "comparison": "الأعضاء العشرة الأعلى في الوثائق أو الأصوات المُدلى بها أو الغياب في العام الماضي.",
+        "drill": "العام الماضي لكل عضو بالأرقام، مع رابط إلى ملفه الشخصي."
+      }
+    },
+    "politicianDocuments": {
+      "title": "كم وثيقة يكتب معظم الأعضاء؟",
+      "lead": "الأعضاء حسب عدد الوثائق في العام الماضي.",
+      "documents": "الوثائق في العام الماضي",
+      "members": "الأعضاء",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} أو أكثر",
+      "explainer": "الأعضاء الحاليون مصنفون حسب الوثائق (المقترحات والأسئلة وغيرها) التي كتبوها في العام الماضي: {{count}} من الأعضاء الحاليين.",
+      "source": "المصدر: تصدير الأعضاء (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "الأعضاء الحاليون حسب الوثائق المكتوبة في العام الماضي"
+      }
+    },
+    "politicianLookup": {
+      "title": "ابحث عن عضو",
+      "lead": "ابحث عن أي عضو حالي بالاسم وافتح ملفه الشخصي.",
+      "lookupLabel": "اسم العضو",
+      "lookupButton": "ابحث",
+      "answer": "كتب {{member}} {{documents}} وثيقة في العام الماضي. افتح الملف الشخصي للاطلاع على السجل الكامل.",
+      "noDocuments": "لا تتضمن البيانات عدد الوثائق لـ {{member}}. افتح الملف الشخصي للاطلاع على السجل الكامل.",
+      "unknown": "لا يوجد عضو حالي بهذا الاسم. اختر اسمًا من القائمة."
+    },
+    "politicianExperience": {
+      "title": "ما مدى خبرة المجلس؟",
+      "lead": "الأعضاء حسب سنواتهم في الريكسداغ.",
+      "years": "السنوات في الريكسداغ",
+      "members": "الأعضاء",
+      "band": "{{from}}–{{to}} سنوات",
+      "bandOne": "{{from}} سنوات",
+      "bandUp": "{{from}} سنة أو أكثر",
+      "explainer": "الأعضاء الحاليون مصنفون حسب السنوات الكاملة في الريكسداغ، من مجموع أيامهم فيه: {{count}} من الأعضاء الحاليين.",
+      "source": "المصدر: تصدير الأعضاء (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "الأعضاء الحاليون حسب سنواتهم في الريكسداغ"
       }
     },
     "related": "لوحات أخرى",
     "allDashboards": "كل اللوحات",
     "newViews": "التصويت والحضور واللجان",
     "governmentAlignment": {
-      "title": "التصويت مع الحكومة",
-      "pageTitle": "التصويت مع الحكومة | Riksdagsmonitor",
-      "lead": "كم مرة يصوّت كل حزب مثل الحكومة.",
-      "finding": "{{period}}: صوّت {{party}} مع الحكومة في {{share}} من عمليات التصويت",
-      "explainer": "نسبة عمليات التصويت التي صوّت فيها كل حزب مثل أحزاب الحكومة. عمليات التصويت المحسوبة: {{votes}}. عندما تكون عمليات التصويت قليلة، قد يغيّر تصويت واحد النسبة كثيرًا."
+      "title": "التوافق مع الحكومة",
+      "pageTitle": "التوافق مع الحكومة | Riksdagsmonitor",
+      "lede": "كم مرة صوّت كل حزب مثل أحزاب الحكومة.",
+      "finding": {
+        "compare": "في الدورة {{session}} صوّت {{top}} مع الحكومة أكثر من {{largest}}",
+        "most": "في الدورة {{session}} كان {{party}} أكثر أحزاب المعارضة تصويتًا مع الحكومة"
+      },
+      "series": "التصويت مع الحكومة في {{session}}",
+      "note": "نسبة عمليات التصويت في الدورة {{session}} التي صوّت فيها كل حزب مع أحزاب الحكومة ({{parties}}). هذه أحدث دورة تتوفر فيها سجلات كاملة لكل تصويت.",
+      "dataNote": "تاريخ البيانات هو آخر تصويت في الدورة {{session}} ({{votes}} تصويتًا). الدورات اللاحقة فيها عدد قليل جدًا من عمليات التصويت المسجلة لحسابها.",
+      "table": {
+        "caption": "تصويت كل حزب مع الحكومة في الدورة {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "كيف تغيّر تصويت كل حزب مع الحكومة من ولاية إلى أخرى؟",
+      "lead": "نسبة التصويت مع الحكومة، لكل ولاية منذ 2002.",
+      "explainer": "نسبة تصويت كل حزب مع الحكومة لكل ولاية، من {{first}} إلى {{last}}: الولايات التي تتوفر فيها سجلات كاملة لكل تصويت ({{min}} تصويتًا محسوبًا أو أكثر). الولايات اللاحقة فيها عدد قليل جدًا من عمليات التصويت المحسوبة فاستُبعدت. أحزاب الحكومة: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} وحده في {{years}}",
+        "many": "{{parties}} في {{years}}"
+      },
+      "table": {
+        "caption": "نسبة تصويت كل حزب مع الحكومة لكل ولاية، من {{first}} إلى {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "أقرب عمليات التصويت",
-      "pageTitle": "أقرب عمليات التصويت | Riksdagsmonitor",
-      "lead": "عمليات التصويت في البرلمان السويدي بأصغر فارق بين نعم ولا.",
-      "finding": "{{period}}: كان أقرب تصويت حول {{matter}}، بفارق {{margin}}",
-      "narrow": "فارق {{margin}} أو أقل",
-      "explainer": "الفرق بين نعم ولا في القاعة في كل تصويت، الأصغر أولًا. عمليات التصويت في الفترة: {{votes}}. يرتبط كل موضوع بالمقال الذي يتناوله أو بالتصويت على data.riksdagen.se."
+      "title": "عمليات التصويت المتقاربة",
+      "pageTitle": "عمليات التصويت المتقاربة | Riksdagsmonitor",
+      "lede": "عمليات التصويت في المجلس التي حُسمت بأصغر الفوارق.",
+      "finding": {
+        "one": "في الدورة {{session}}، حُسم تصويت واحد بصوت واحد",
+        "many": "في الدورة {{session}}، حُسمت {{count}} عمليات تصويت بصوت واحد",
+        "closest": "في الدورة {{session}}، حُسم أقرب تصويت بفارق {{margin}} أصوات"
+      },
+      "countWords": { "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}، {{date}}",
+      "detail": "نعم {{yes}}، لا {{no}}",
+      "note": "أقرب عمليات التصويت في الدورة {{session}}، أحدث دورة تتوفر فيها سجلات كاملة لكل تصويت، الأصغر فارقًا أولًا. كل شريط هو الفارق؛ ونعم مقابل لا بجانبه. الفوارق المتساوية مرتبة من الأحدث.",
+      "leftOut": "تُستبعد التصويتات التي صوّت فيها أقل من نصف الأعضاء بنعم أو لا ({{count}} في هذه الدورة)؛ وأقربها، {{report}} ({{yes}}–{{no}})، امتنع فيه {{abstain}} عضوًا.",
+      "dataNote": "تاريخ البيانات هو آخر تصويت في الدورة {{session}}. الدورات اللاحقة فيها عدد قليل جدًا من عمليات التصويت المسجلة لترتيبها.",
+      "table": {
+        "caption": "أقرب عمليات التصويت في الدورة {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "كم عدد عمليات التصويت المتقاربة في كل دورة؟",
+      "lead": "عمليات التصويت التي فازت بأقل من 10 أصوات، دورة بعد دورة منذ 2002/03.",
+      "series": "عمليات التصويت المتقاربة",
+      "explainer": "عدد عمليات التصويت التي فازت بأقل من {{margin}} أصوات في كل دورة من {{first}} إلى {{last}}، وهي الدورات التي تتوفر فيها سجلات كاملة لكل تصويت ({{min}} تصويتًا مسجلًا أو أكثر). لا يُحسب متقاربًا التصويت الذي صوّت فيه بنعم أو لا أقل من نصف المقاعد.",
+      "table": {
+        "caption": "عمليات التصويت والمتقاربة منها في كل دورة، من {{first}} إلى {{last}}",
+        "session": "الدورة",
+        "votes": "عمليات التصويت",
+        "close": "عمليات التصويت المتقاربة",
+        "share": "نسبة المتقاربة"
+      }
     },
     "attendance": {
       "title": "الحضور",
       "pageTitle": "الحضور | Riksdagsmonitor",
-      "lead": "كم مرة حضر أعضاء كل حزب عمليات التصويت في البرلمان السويدي.",
-      "finding": "{{period}}: كان لدى {{party}} أفضل حضور، حاضرًا في {{share}} من عمليات التصويت",
-      "explainer": "نسبة أصوات كل حزب التي كان فيها أعضاؤه حاضرين. عمليات التصويت المحسوبة: {{votes}}. ابحث عن عضو أدناه.",
+      "lede": "كم مرة حضر أعضاء كل حزب عندما صوّت المجلس.",
+      "finding": "حضر كل حزب ما لا يقل عن {{share}} من عمليات تصويت المجلس في {{year}}",
+      "series": "الحضور في {{year}}",
+      "note": "نسبة أصوات الأعضاء التي أُدلي بها بدلًا من تفويتها، لكل حزب، في {{year}}. من تصدير CIA للأصوات السنوية للأحزاب.",
+      "fullYear": "{{year}} هي أحدث سنة كاملة في البيانات ({{next}} لم تكتمل بعد).",
+      "table": {
+        "caption": "نسبة حضور كل حزب في عمليات التصويت في {{year}}",
+        "present": "حاضر"
+      }
+    },
+    "attendanceMember": {
+      "title": "كم مرة حضر عضو واحد؟",
+      "lead": "ابحث عن أي عضو بالاسم واطّلع على حضوره في السنة الأخيرة.",
       "lookupLabel": "البحث عن عضو",
       "lookupButton": "إظهار الحضور",
-      "member": "كان {{name}} حاضرًا في {{share}} من عمليات التصويت في هذه الفترة.",
-      "memberNone": "لا توجد عمليات تصويت مسجلة لـ {{name}} في هذه الفترة.",
+      "member": "كان {{name}} ({{party}}) حاضرًا في {{share}} من عمليات التصويت في السنة الأخيرة.",
+      "memberNone": "لا توجد عمليات تصويت مسجلة لـ {{name}} في السنة الأخيرة.",
       "memberUnknown": "لا يوجد عضو بهذا الاسم. اختر اسمًا من القائمة."
+    },
+    "attendanceYears": {
+      "title": "كيف تغيّر حضور كل حزب منذ 2002؟",
+      "lead": "خط واحد لكل حزب، سنة بعد سنة؛ تراجع في 2020–21 خلال اتفاق المزاوجة أثناء الجائحة.",
+      "explainer": "نسبة حضور كل حزب في عمليات التصويت، سنة بعد سنة من {{first}} إلى {{last}}، بمنزلة عشرية واحدة. من تصدير CIA للأصوات السنوية للأحزاب. تعني الفجوة أن الحزب لم تكن له أصوات في تلك السنة.",
+      "table": {
+        "caption": "حضور كل حزب حسب السنة، {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "عبء عمل اللجان",
       "pageTitle": "عبء عمل اللجان | Riksdagsmonitor",
-      "lead": "المسائل التي تلقتها كل لجنة في البرلمان السويدي والتقارير التي قدمتها.",
-      "finding": "{{period}}: تلقت {{committee}} أكبر عدد من المسائل ({{count}})",
-      "explainer": "المسائل التي تلقتها كل لجنة والتقارير التي قدمتها خلال السنة. المسائل الواردة: {{received}}. التقارير المقدمة: {{reported}}."
+      "lede": "عدد التقارير التي قدمتها كل لجنة إلى المجلس.",
+      "finding": "قدمت {{committee}} أكبر عدد من التقارير في {{year}}: {{count}}",
+      "series": "التقارير المقدمة في {{year}}",
+      "note": "تقارير اللجان المنشورة في {{year}}، لكل لجنة، كما وردت في تصدير قرارات اللجان من CIA.",
+      "dataNote": "تاريخ البيانات هو تاريخ أحدث تقرير في {{year}}، وهي أحدث سنة كاملة في البيانات ({{next}} لم تكتمل بعد).",
+      "table": {
+        "caption": "التقارير التي قدمتها كل لجنة في {{year}}"
+      },
+      "formalNames": {
+        "au": "لجنة سوق العمل",
+        "bou": "لجنة الإسكان",
+        "cu": "لجنة الشؤون المدنية",
+        "fiu": "لجنة المالية",
+        "fou": "لجنة الدفاع",
+        "juu": "لجنة العدل",
+        "kru": "لجنة الشؤون الثقافية",
+        "ku": "اللجنة الدستورية",
+        "lu": "لجنة القانون",
+        "mju": "لجنة البيئة والزراعة",
+        "nu": "لجنة الصناعة والتجارة",
+        "sfu": "لجنة التأمين الاجتماعي",
+        "sku": "لجنة الضرائب",
+        "sou": "لجنة الصحة والرعاية الاجتماعية",
+        "tu": "لجنة النقل والاتصالات",
+        "ubu": "لجنة التعليم",
+        "uu": "لجنة الشؤون الخارجية"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "كم تتلقى كل لجنة، وكم تقدم؟",
+      "lead": "الوثائق الواردة مقابل التقارير المقدمة، لكل لجنة وكل سنة.",
+      "series": "الوثائق الواردة في {{year}}",
+      "detail": {
+        "one": "{{count}} تقرير مقدم",
+        "other": "{{count}} تقارير مقدمة"
+      },
+      "explainer": "الوثائق التي تلقتها كل لجنة دائمة في {{year}}، من التصدير السنوي لوثائق اللجان من CIA، والتقارير التي قدمتها، كما وردت في تصدير قرارات اللجان من CIA. اللجان المشتركة غير مشمولة.",
+      "table": {
+        "caption": "الوثائق الواردة والتقارير المقدمة لكل لجنة في {{year}}",
+        "received": "الوثائق الواردة"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "اشترك",
     "signIn": "تسجيل الدخول",
     "whatYouGet": "ما تحصل عليه مع هذه اللوحة",
+    "youGet": {
+      "lead": "يرى المشتركون أيضًا:",
+      "summary": { "title": "باختصار", "text": "جملتان أو ثلاث عمّا تُظهره البيانات وما الذي تغيّر." },
+      "figures": { "title": "أرقام رئيسية", "text": "أرقام يمكنك نسخها مع تاريخها ومصدرها، وسطر للاستشهاد." },
+      "comparison": { "title": "المقارنة", "text": "كيف تُقارن الأرقام بفترة سابقة أو ببعضها." },
+      "drill": { "title": "ما وراء الرقم", "text": "اختر شريطًا لترى التفاصيل التي وراءه." }
+    },
     "freeLead": "تبقى اللوحات المجانية مفتوحة للجميع:",
     "freeNames": {
       "attendance": "الحضور",
       "closeVotes": "عمليات التصويت المتقاربة",
-      "governmentAlignment": "التصويت مع الحكومة",
+      "governmentAlignment": "التوافق مع الحكومة",
       "committeeWorkload": "عبء عمل اللجان"
     },
     "ended": "انتهى اشتراكك. جدّده لفتح هذه اللوحة مرة أخرى.",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "الحضور",
       "closeVotes": "عمليات التصويت المتقاربة",
-      "governmentAlignment": "التصويت مع الحكومة",
+      "governmentAlignment": "التوافق مع الحكومة",
       "committeeWorkload": "عبء عمل اللجان",
       "parties": "الأحزاب",
       "coalitions": "التحالفات",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "متى يكثر البرلمان السويدي من التصويت والنقاش واتخاذ القرار خلال العام.",
       "anomalyDetection": "عمليات تصويت وأنماط تبتعد كثيرًا عن المعتاد، وسبب تميّزها.",
       "risk": "علامات مثل الغياب الطويل أو التصويت المخالف المتكرر، مشروحة واحدة تلو الأخرى."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "مسار التنقل",
+    "member": {
+      "role": "عضو في الريكسداغ",
+      "failed": "تعذّر تحميل أرقام العضو. الرقم المجاني أعلاه لا يزال صالحًا.",
+      "forParty": "{{party}}",
+      "noParty": "لا حزب",
+      "summary": {
+        "lead": "يمثّل {{name}} {{party}} وقضى {{years}} سنوات في الريكسداغ.",
+        "leadOne": "يمثّل {{name}} {{party}} وقضى سنة واحدة في الريكسداغ.",
+        "leadNoDays": "يمثّل {{name}} {{party}}.",
+        "present": "حضر العضو {{present}} من عمليات التصويت في العام الماضي، {{comparison}}.",
+        "presentAlone": "حضر العضو {{present}} من عمليات التصويت في العام الماضي.",
+        "rebelNone": "لم يصوّت العضو ضد خط الحزب في العام الماضي.",
+        "rebel": "صوّت العضو ضد خط الحزب في {{rate}} من أصواته في العام الماضي.",
+        "notInRisk": "لا يتضمن ملخص مخاطر الأعضاء أي أصوات لهذا العضو في العام الماضي.",
+        "documents": "كتب العضو {{documents}} وثيقة في العام الماضي؛ وكتب العضو النموذجي {{median}}."
+      },
+      "compare": {
+        "more-more": "أكثر من الحزب والمجلس",
+        "less-less": "أقل من الحزب والمجلس",
+        "same-same": "بقدر الحزب والمجلس",
+        "more-less": "أكثر من الحزب لكن أقل من المجلس",
+        "less-more": "أقل من الحزب لكن أكثر من المجلس",
+        "more-same": "أكثر من الحزب وبقدر المجلس",
+        "less-same": "أقل من الحزب وبقدر المجلس",
+        "same-more": "بقدر الحزب وأكثر من المجلس",
+        "same-less": "بقدر الحزب وأقل من المجلس",
+        "chamber": { "more": "أكثر من المجلس", "less": "أقل من المجلس", "same": "بقدر المجلس" }
+      },
+      "figure": {
+        "present": "عمليات التصويت التي حضرها في العام الماضي",
+        "rebel": "الأصوات ضد خط الحزب في العام الماضي",
+        "votes": "الأصوات في المجلس في العام الماضي",
+        "documents": "الوثائق المكتوبة في العام الماضي؛ كتب العضو النموذجي {{median}}",
+        "documentsAlone": "الوثائق المكتوبة في العام الماضي"
+      },
+      "na": {
+        "notInRisk": "غير متاح: هذا العضو غير موجود في الملخص الذي يتضمن الحضور للعام الماضي.",
+        "noParty": "لا ينطبق: هذا العضو لا يمثّل أي حزب.",
+        "documents": "لا تتضمن البيانات عدد الوثائق لهذا العضو."
+      },
+      "bars": {
+        "title": "الحضور: {{name}} والحزب والمجلس",
+        "titleChamber": "الحضور: {{name}} والمجلس",
+        "note": "نسبة عمليات التصويت التي حضرها: {{name}} في العام الماضي، و{{party}} والمجلس كله في {{year}}.",
+        "noteChamber": "نسبة عمليات التصويت التي حضرها: {{name}} في العام الماضي والمجلس كله في {{year}}.",
+        "chamber": "المجلس"
+      }
+    },
+    "minister": {
+      "summary": "يشغل {{name}} منصب {{title}} عن {{party}} منذ {{since}}، وقدم {{count}} مشروع قانون إلى الريكسداغ بصفته وزيرًا.",
+      "ministry": "أرسلت {{ministry}} {{bills}} مشروع قانون في {{year}}، وهو {{rank}} أعلى عدد.",
+      "ministryTop": "أرسلت {{ministry}} {{bills}} مشروع قانون في {{year}}، وهو الأعلى بين جميع الوزارات.",
+      "figure": { "bills": "مشاريع القوانين الحكومية المقدمة إلى الريكسداغ بصفته وزيرًا", "documents": "الوثائق في العام الأخير", "days": "الأيام في المنصب الحالي", "ministry": "مشاريع قوانين {{ministry}} في {{year}}" },
+      "bars": { "title": "أرسلت الوزارة {{rank}} أعلى عدد من مشاريع القوانين في {{year}}", "titleTop": "أرسلت الوزارة أكبر عدد من مشاريع القوانين في {{year}}", "titleNone": "الوزارات التي أرسلت أكبر عدد من مشاريع القوانين في {{year}}", "note": "مشاريع القوانين الحكومية التي أرسلتها كل وزارة إلى الريكسداغ في {{year}}: الخمس الأكثر، وهذه الوزارة.", "own": "{{ministry}} (هذه الوزارة)" },
+      "ordinals": { "2": "ثاني", "3": "ثالث", "4": "رابع", "5": "خامس", "6": "سادس", "7": "سابع", "8": "ثامن", "9": "تاسع", "10": "عاشر", "11": "حادي عشر" },
+      "na": { "bills": "لا تتضمن البيانات عدد مشاريع القوانين لهذا الوزير.", "documents": "لا تتضمن البيانات عدد الوثائق لهذا الوزير.", "days": "لا تتضمن البيانات أيام المنصب لهذا الوزير.", "ministry": "لم ترسل الوزارة أي مشاريع قوانين في أحدث عام في البيانات." },
+      "failed": "تعذر تحميل أرقام الوزير. الرقم المجاني أعلاه لا يزال قائمًا."
+    },
+    "facts": { "party": "الحزب", "daysInRiksdag": "أيام في الريكسداغ", "ministerSince": "وزير منذ", "daysInOffice": "أيام في المنصب" },
+    "parties": { "independent": "مستقل" },
+    "free": {
+      "member": { "title": "مجاني: الحضور خلال العام الماضي", "label": "نسبة تصويتات المجلس التي حضرها هذا العضو خلال الأشهر الاثني عشر حتى تاريخ البيانات" },
+      "minister": { "title": "مجاني: مشاريع القوانين بصفته وزيرًا", "label": "مشاريع القوانين الحكومية التي قدمها هذا الوزير إلى الريكسداغ بصفته وزيرًا، في جميع مناصبه، حتى تاريخ البيانات" }
+    },
+    "asOf": "البيانات حتى",
+    "source": "المصدر: البيانات المفتوحة لمشروع CIA، المبنية على سجلات الريكسداغ.",
+    "reasons": {
+      "notInRiskSummary": "غير متاح: هذا العضو ليس في الملخص الذي يتضمن الحضور للعام الماضي.",
+      "noAbsenceRate": "غير متاح: لا يتضمن الملخص رقم حضور لهذا العضو.",
+      "noBillCount": "غير متاح: لا تتضمن البيانات عدد مشاريع القوانين لهذا الوزير."
+    },
+    "roles": { "memberTitle": "اللجان والمهام", "ministerTitle": "المناصب", "noDates": "التواريخ غير موجودة في البيانات، لذا تعرض كل مهمة مجموع أيامها، السابقة والحالية معًا.", "daysInTotal": "يومًا إجمالًا", "since": "منذ" },
+    "roleNames": {
+      "ledamot": "عضو", "suppleant": "عضو مناوب", "extraSuppleant": "عضو مناوب إضافي", "deputerad": "مندوب", "ordforande": "رئيس",
+      "viceOrdforande": "نائب الرئيس", "forsteViceOrdforande": "النائب الأول للرئيس", "andreViceOrdforande": "النائب الثاني للرئيس", "tredjeViceOrdforande": "النائب الثالث للرئيس",
+      "ersattare": "بديل", "personligSuppleant": "عضو مناوب شخصي", "personligErsattare": "بديل شخصي", "revisor": "مدقق حسابات", "revisorssuppleant": "مدقق حسابات مناوب",
+      "kvittningsperson": "مسؤول الاقتران", "gruppledare": "رئيس الكتلة", "forsteViceGruppledare": "النائب الأول لرئيس الكتلة", "andreViceGruppledare": "النائب الثاني لرئيس الكتلة",
+      "partiledare": "زعيم الحزب", "partisekreterare": "أمين عام الحزب", "tillforordnadPartisekreterare": "أمين عام الحزب بالنيابة", "sprakror": "متحدث باسم الحزب"
+    },
+    "titles": {
+      "statsminister": "رئيس الوزراء", "statsrad": "وزير", "arbetsmarknadsminister": "وزير العمل",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "وزير العمل ووزير المناخ والبيئة بالنيابة",
+      "bistandsOchUtrikeshandelsminister": "وزير التعاون الإنمائي الدولي والتجارة الخارجية", "civilminister": "وزير الإدارة العامة",
+      "energiOchNaringsminister": "وزير الطاقة والأعمال والصناعة", "euMinister": "وزير شؤون الاتحاد الأوروبي", "finansmarknadsminister": "وزير الأسواق المالية",
+      "finansminister": "وزير المالية", "forsvarsminister": "وزير الدفاع", "gymnasieHogskoleOchForskningsminister": "وزير التعليم الثانوي والتعليم العالي والبحث العلمي",
+      "infrastrukturOchBostadsminister": "وزير البنية التحتية والإسكان", "jamstalldhetsminister": "وزير المساواة بين الجنسين", "justitieminister": "وزير العدل",
+      "klimatOchMiljominister": "وزير المناخ والبيئة", "kulturminister": "وزير الثقافة", "landsbygdsminister": "وزير الشؤون الريفية",
+      "migrationsminister": "وزير الهجرة", "ministerForCiviltForsvar": "وزير الدفاع المدني", "sjukvardsminister": "وزير الرعاية الصحية",
+      "socialminister": "وزير الشؤون الاجتماعية", "socialtjanstminister": "وزير الخدمات الاجتماعية", "utbildningsOchIntegrationsminister": "وزير التعليم والاندماج",
+      "utrikesminister": "وزير الخارجية", "aldreOchSocialforsakringsminister": "وزير شؤون كبار السن والتأمين الاجتماعي"
+    },
+    "ministries": {
+      "statsradsberedningen": "مكتب رئيس الوزراء", "arbetsmarknadsdepartementet": "وزارة العمل", "finansdepartementet": "وزارة المالية",
+      "forsvarsdepartementet": "وزارة الدفاع", "infrastrukturdepartementet": "وزارة البنية التحتية", "justitiedepartementet": "وزارة العدل",
+      "klimatOchNaringslivsdepartementet": "وزارة المناخ والأعمال", "kulturdepartementet": "وزارة الثقافة",
+      "landsbygdsOchInfrastrukturdepartementet": "وزارة الشؤون الريفية والبنية التحتية", "miljodepartementet": "وزارة البيئة", "miljoOchEnergidepartementet": "وزارة البيئة والطاقة",
+      "naringsdepartementet": "وزارة الأعمال", "socialdepartementet": "وزارة الصحة والشؤون الاجتماعية", "utbildningsdepartementet": "وزارة التعليم والبحث العلمي",
+      "utrikesdepartementet": "وزارة الخارجية"
+    },
+    "locked": {
+      "title": "الأرقام وسجل التصويت للمشتركين",
+      "leadMember": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا العضو:",
+      "leadMinister": "كل ما سبق مجاني. يرى المشتركون أيضًا عن هذا الوزير:",
+      "member": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف يقارن الحضور بالحزب والمجلس", "votes": "سجل التصويت، تصويتًا تلو الآخر", "against": "كم مرة يصوّت ضد خط الحزب" },
+      "minister": { "figures": "الأرقام الرئيسية، جاهزة للنسخ والاقتباس", "comparison": "كيف تقارن الوزارة بالوزارات الأخرى", "posts": "كل منصب شغله" },
+      "subscribe": "اشترك لرؤية الملف الكامل",
+      "signIn": "مشترك بالفعل؟ سجّل الدخول"
+    },
+    "related": "في لوحات بيانات أخرى",
+    "gate": {
+      "ended": "انتهى اشتراكك. جدّده لرؤية الملف الكامل مرة أخرى.",
+      "unavailable": "لا يمكننا التحقق من اشتراكك الآن، لذا يُعرض الجزء المجاني فقط من هذا الملف. حاول مرة أخرى لاحقًا."
+    },
+    "view": {
+      "cite": "طريقة الاقتباس: Riksdagsmonitor، ملف {{name}}، البيانات حتى {{date}}، {{url}}",
+      "citeNoDate": "طريقة الاقتباس: Riksdagsmonitor، ملف {{name}}، {{url}}",
+      "activity": "آخر نشاط",
+      "show": "عرض",
+      "tabs": { "votes": "التصويتات" },
+      "votes": {
+        "note": "كل تصويت في الدورة البرلمانية، الأحدث أولًا.",
+        "loading": "جارٍ تحميل سجل التصويت…",
+        "failed": "تعذّر تحميل سجل التصويت.",
+        "retry": "حاول مرة أخرى",
+        "empty": "لا توجد تصويتات مسجلة لهذا العضو في الدورة البرلمانية.",
+        "missing": "لا يوجد سجل تصويت لهذا العضو بعد. سيُضاف بعد التحديث الليلي القادم.",
+        "yes": "صوّت بنعم", "no": "صوّت بلا", "abstain": "امتنع", "absent": "غائب"
+      }
     }
   }
 }

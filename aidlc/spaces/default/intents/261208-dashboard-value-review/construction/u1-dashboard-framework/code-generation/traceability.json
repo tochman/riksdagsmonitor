@@ -1,0 +1,27 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-dashboard-framework",
+  "upstream_ids": ["AC1.1.1", "AC1.1.2", "AC1.1.3", "AC1.1.4", "AC1.2.1", "AC1.2.5", "AC1.2.2", "AC1.2.3", "AC1.2.4", "AC1.3.1", "AC1.3.2", "AC1.3.3", "AC1.3.4", "AC1.4.1", "AC1.4.2", "AC1.4.3", "AC1.4.4", "AC1.6.1", "AC1.6.2", "AC1.6.3"],
+  "coverage": [
+    { "id": "AC1.1.1", "status": "OK", "target": "src/browser/dashboard-framework/parts.ts" },
+    { "id": "AC1.1.2", "status": "OK", "target": "tests/dashboard-framework/render-parts.test.ts" },
+    { "id": "AC1.1.3", "status": "OK", "target": "scripts/build-dashboard-summaries/dates.ts" },
+    { "id": "AC1.1.4", "status": "OK", "target": "tests/dashboard-framework/render-parts.test.ts" },
+    { "id": "AC1.2.1", "status": "OK", "target": "src/browser/dashboard-framework/drill.ts" },
+    { "id": "AC1.2.5", "status": "OK", "target": "src/browser/dashboard-framework/drill.ts" },
+    { "id": "AC1.2.2", "status": "OK", "target": "tests/dashboard-framework/drill-panel.test.ts" },
+    { "id": "AC1.2.3", "status": "OK", "target": "src/browser/dashboard-framework/drill.ts" },
+    { "id": "AC1.2.4", "status": "OK", "target": "scripts/build-dashboard-summaries/build.ts" },
+    { "id": "AC1.3.1", "status": "OK", "target": "src/browser/dashboard-framework/dom.ts" },
+    { "id": "AC1.3.2", "status": "OK", "target": "src/browser/dashboard-framework/render.ts" },
+    { "id": "AC1.3.3", "status": "OK", "target": "src/browser/dashboard-framework/render.ts" },
+    { "id": "AC1.3.4", "status": "OK", "target": "tests/dashboard-framework/render-parts.test.ts" },
+    { "id": "AC1.4.1", "status": "OK", "target": "src/browser/dashboard-framework/render.ts" },
+    { "id": "AC1.4.2", "status": "OK", "target": "tests/dashboard-framework/mount.test.ts" },
+    { "id": "AC1.4.3", "status": "OK", "target": "src/browser/dashboard-framework/model.ts" },
+    { "id": "AC1.4.4", "status": "OK", "target": "scripts/build-dashboard-summaries/sources.ts" },
+    { "id": "AC1.6.1", "status": "N/A", "target": "Process step, not code: each dashboard is shown on the existing local subscriber preview and marked done only after the maintainer approves it; U1 adds no code for it" },
+    { "id": "AC1.6.2", "status": "N/A", "target": "Process step, not code: US-0106 is already 🚧 In progress in its status marker, epic line and FEATURES.md row, and stays so until all 14 dashboards are approved" },
+    { "id": "AC1.6.3", "status": "N/A", "target": "Process rule, not code: each dashboard review shows any change real data forces before it is built (FR4.2)" }
+  ]
+}

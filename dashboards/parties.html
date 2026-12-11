@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.parties.page_title">🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor</title>
+<title data-i18n="dashboards.parties.page_title">Parties: how each party has voted and won votes, this term and the last | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/parties.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/parties.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.">
-<meta name="keywords" content="party performance, party effectiveness, coalition alignment, momentum indicators, 8 Swedish parties, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="How often each party in the Riksdag was on the winning side of the chamber’s votes in 2025, the newest full year, against 2021 in the last term; how each party’s share and presence have moved since 2002; and the members who voted against their party line.">
+<meta name="keywords" content="Swedish parties, votes won, winning side, government parties, opposition parties, party presence, voting against the party, Riksdag votes, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/parties.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor">
-<meta property="og:description" content="Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.">
+<meta property="og:title" content="Parties | Riksdagsmonitor">
+<meta property="og:description" content="How each party has voted and won votes, this term and the last.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor">
+<meta property="og:image:alt" content="Parties | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor">
-<meta name="twitter:description" content="Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.">
+<meta name="twitter:title" content="Parties | Riksdagsmonitor">
+<meta name="twitter:description" content="How each party has voted and won votes, this term and the last.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="🗳️ Party Performance &amp; Effectiveness | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Parties | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/parties.html#webpage",
-      "name": "🗳️ Party Performance & Effectiveness | Riksdagsmonitor",
-      "description": "Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.",
+      "name": "Parties | Riksdagsmonitor",
+      "description": "How each party has voted and won votes, this term and the last.",
       "url": "https://riksdagsmonitor.com/dashboards/parties.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -95,8 +95,7 @@
       },
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
-        { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "🗳️ Party Performance & Effectiveness" }
+        { "@type": "Thing", "name": "Swedish political parties" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +114,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "🗳️ Party Performance & Effectiveness", "item": "https://riksdagsmonitor.com/dashboards/parties.html" }
+        { "@type": "ListItem", "position": 3, "name": "Parties", "item": "https://riksdagsmonitor.com/dashboards/parties.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "🗳️ Party Performance & Effectiveness",
-      "description": "Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.",
+      "name": "Parties",
+      "description": "Each Riksdag party's share of the chamber's votes on the winning side per year since 2002, with the votes held and won and whether the party was in government, each party's presence per year, and the members with the most votes against their party line.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "party performance, party effectiveness, coalition alignment, momentum indicators, 8 Swedish parties, Swedish Riksdag, OSINT, parliament"
+      "keywords": "Swedish parties, votes won, winning side, government parties, party presence, voting against the party, Swedish Riksdag"
     }
   ]
 }
@@ -159,54 +158,45 @@
 
 <section class="rm-gate" data-rm-gate="parties" aria-labelledby="parties-name">
 <h1 id="parties-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.parties">Parties</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.parties">How each party has voted, proposed and won votes over time.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.parties.lede">How each party has voted and won votes, this term and the last.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="parties-framework" class="rm-dashboard" data-rm-dashboard="parties" aria-labelledby="parties-title" aria-busy="true">
-<h2 id="parties-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.parties.title">Votes recorded per party</h2>
+<h2 id="parties-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.parties.title">Parties</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="party-dashboard" class="dashboard-container" aria-labelledby="party-more-charts">
+<section id="party-dashboard" aria-labelledby="party-more-charts">
 <h2 id="party-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p data-i18n="dashboards.parties.comprehensive_analysis_of_swedish_political">Comprehensive analysis of Swedish political parties using 50+ years of CIA platform data. Track effectiveness trends, coalition dynamics, and momentum indicators across 8 parties.</p>
-
-<div class="dashboard-grid">
-<div class="chart-card">
-<h3 data-i18n="dashboards.parties.effectiveness_trends_1990_2026">Effectiveness Trends (1990-2026)</h3>
-<p data-i18n="dashboards.parties.historical_party_effectiveness_scores_showing">Historical party effectiveness scores showing legislative productivity, voting consistency, and policy impact over time.</p>
-<canvas id="partyEffectivenessChart" role="img" aria-label="Party effectiveness line chart showing trends from 1990 to 2026 for all 8 Swedish political parties"></canvas>
-<span class="sr-only" data-i18n="dashboards.parties.line_chart_displaying_effectiveness_scores">Line chart displaying effectiveness scores for Social Democrats, Moderates, Sweden Democrats, Centre Party, Left Party, Christian Democrats, Liberals, and Green Party from 1990 to 2026.</span>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.parties.party_comparison_current_period">Party Comparison (Current Period)</h3>
-<p data-i18n="dashboards.parties.comparative_analysis_of_party_performance">Comparative analysis of party performance metrics for the current legislative period.</p>
-<canvas id="partyComparisonChart" role="img" aria-label="Bar chart comparing current performance scores across all 8 Swedish political parties"></canvas>
-<span class="sr-only" data-i18n="dashboards.parties.horizontal_bar_chart_showing_comparative">Horizontal bar chart showing comparative performance scores for all parties in the current legislative period, sorted by score.</span>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.parties.coalition_alignment">Coalition Alignment</h3>
-<p data-i18n="dashboards.parties.coalition_patterns_and_inter_party">Coalition patterns and inter-party collaboration networks.</p>
-<div id="coalitionAlignmentChart" role="region" aria-label="Coalition alignment visualization showing collaboration strength between political parties" data-i18n-attr="aria-label:dashboards.parties.attr.aria_label_coalition_alignment_visualization"></div>
-<span class="sr-only" data-i18n="dashboards.parties.visual_representation_of_coalition_patterns">Visual representation of coalition patterns showing collaboration strength percentages between different party combinations.</span>
-</div>
-
-<div class="chart-card">
-<h3 data-i18n="dashboards.parties.momentum_indicators">Momentum Indicators</h3>
-<p data-i18n="dashboards.parties.party_momentum_scores_with_percentile">Party momentum scores with percentile benchmarks (P50, P90) indicating electoral trajectory.</p>
-<canvas id="partyMomentumChart" role="img" aria-label="Doughnut chart showing momentum scores for all 8 Swedish political parties"></canvas>
-<span class="sr-only" data-i18n="dashboards.parties.doughnut_chart_displaying_momentum_indicator">Doughnut chart displaying momentum indicator scores for each party with percentile benchmarks.</span>
-</div>
-</div>
+<section id="parties-history" class="rm-dashboard" data-rm-dashboard-view="parties-history" aria-labelledby="parties-history-title" aria-busy="true">
+<h2 id="parties-history-title" data-rm-part="heading" data-i18n="dashboardViews.partiesHistory.title">How has each party done since 2002?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.partiesHistory.lead">Winning-side share per party, year by year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="parties-presence" class="rm-dashboard" data-rm-dashboard-view="parties-presence" aria-labelledby="parties-presence-title" aria-busy="true">
+<h2 id="parties-presence-title" data-rm-part="heading" data-i18n="dashboardViews.partiesPresence.title">How often is each party present?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.partiesPresence.lead">Attendance per party, year by year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+<section id="parties-gaining" class="rm-dashboard" data-rm-dashboard-view="parties-gaining" aria-labelledby="parties-gaining-title" aria-busy="true">
+<h2 id="parties-gaining-title" data-rm-part="heading" data-i18n="dashboardViews.partiesGaining.title">Who is gaining ground?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.partiesGaining.lead">Change in each party’s winning share over the last three years.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.parties">How each party has voted, proposed and won votes over time.</p>
+<p data-i18n="dashboardViews.parties.lede">How each party has voted and won votes, this term and the last.</p>
+<p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
+<ul class="rm-gate-parts" data-rm-gate-parts role="list">
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.parties.youGet.summary">Which parties win the most votes this year, and which have lost ground since the last term.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.parties.youGet.figures">The top winning share, votes held, the largest fall and the chamber’s presence, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.parties.youGet.comparison">Each party’s share of votes won, this year against the same year last term.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.parties.youGet.drill">The members who voted against their party, party by party.</span></li>
+</ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
 </section>
@@ -214,14 +204,9 @@
 <aside class="dashboard-related" aria-labelledby="related-dashboards-heading">
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
 <li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
-<li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="pre-election.html" data-rm-dashboard-slug="pre-election" data-testid="dashboard-related-link-pre-election" data-i18n="dashboardHub.names.preElection">Before the election</a></li>
-<li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
+<li><a href="../politician-dashboard.html" data-rm-dashboard-slug="politician" data-testid="dashboard-related-link-politician" data-i18n="dashboardHub.names.politician">Members</a></li>
 </ul>
 </aside>
 </main>

@@ -114,6 +114,29 @@ html[data-theme="light"] {
   --rm-color-info-ground: #eef2fb;
   --rm-color-error: #a4161a;
   --rm-color-error-ground: #fbeeee;
+  /* US-0106: loading placeholder bars and the thin comparison bar (3.3:1). */
+  --rm-color-placeholder: #dfe3ea;
+  --rm-color-compare: #858e9b;
+
+  /* US-0106: one colour per party, the same in both themes, with the
+     initials ink chosen for at least 4.5:1. The party name or letter is
+     always in the text; colour is never the only cue. */
+  --rm-party-s: #e8112d;
+  --rm-party-s-ink: #ffffff;
+  --rm-party-m: #52bdec;
+  --rm-party-m-ink: #15191f;
+  --rm-party-sd: #dddd00;
+  --rm-party-sd-ink: #15191f;
+  --rm-party-c: #009933;
+  --rm-party-c-ink: #15191f;
+  --rm-party-v: #da291c;
+  --rm-party-v-ink: #ffffff;
+  --rm-party-kd: #000077;
+  --rm-party-kd-ink: #ffffff;
+  --rm-party-l: #006ab3;
+  --rm-party-l-ink: #ffffff;
+  --rm-party-mp: #83cf39;
+  --rm-party-mp-ink: #15191f;
 
   /* Type: Source Serif 4 headings, Public Sans text. */
   --rm-font-heading: 'Source Serif 4', 'Source Serif 4 Fallback', 'Source Serif 4 Fallback Times', Georgia, serif;
@@ -191,4 +214,6 @@ html[data-theme="dark"] {
   --rm-color-info-ground: #1b2333;
   --rm-color-error: #ff8a8a;
   --rm-color-error-ground: #2e1a1c;
+  --rm-color-placeholder: #2a313b;
+  --rm-color-compare: #6b7482;
 }

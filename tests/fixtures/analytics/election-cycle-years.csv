@@ -1,0 +1,3 @@
+year,is_election_year,total_ballots,active_politicians,attendance_rate,avg_yes_rate,avg_no_rate,avg_abstain_rate,documents_produced,motions_filed,proposals_filed,election_median_ballots,election_avg_ballots,election_stddev_ballots,midterm_avg_ballots,election_median_docs,election_avg_docs,midterm_avg_docs,election_median_motions,election_avg_motions,midterm_avg_motions,election_avg_attendance,midterm_avg_attendance,ballot_z_score,document_z_score,motion_z_score,attendance_z_score,nearest_election_year,years_from_election,election_proximity,rank_by_ballots,rank_by_documents,rank_by_attendance
+2025,f,452,359,85.29,,,,4617,4020,217,,,,,,,,,,,,,,,,,2026,1,PRE_ELECTION,,,
+2026,t,455,349,89.37,,,,785,334,208,,,,,,,,,,,,,,,,,2026,0,ELECTION_YEAR,,,

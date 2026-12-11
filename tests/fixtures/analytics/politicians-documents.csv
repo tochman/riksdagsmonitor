@@ -1,0 +1,6 @@
+person_id,first_name,last_name,party,born_year,gender,first_assignment_date,last_assignment_date,active,total_days_served_parliament,active_parliament,total_documents,documents_last_year,last_document_date
+0100000000001,Anna,Andersson,S,1970,KVINNA,2010-10-04,2026-09-28,t,1434,t,320,41,2026-07-03
+0100000000002,Bo,Ågren,M,1965,MAN,2014-09-29,2026-09-28,t,524,t,96,12,2026-06-30
+0100000000003,Örjan,Lindqvist,SD,1960,MAN,2006-10-02,2018-01-31,f,3000,f,210,0,2018-01-15
+0100000000004,Eva,Öberg,KD,1975,KVINNA,2014-09-29,2022-10-01,f,2000,f,88,0,2022-09-20
+,No,Id,C,1980,KVINNA,2018-09-24,2022-09-26,f,100,f,3,0,

@@ -9,7 +9,10 @@
  *    the page edges, and no banner image;
  *  - the hub table ruled at 1600 px and stacked with labels at 360 px, the
  *    lock marking subscriber rows, and nothing scrolling sideways;
- *  - the free dashboard draws its charts with no status request;
+ *  - the free dashboard draws its charts with no status request, and so
+ *    does Close votes, with its seven bars and no axe issue (US-0106 U5),
+ *    and Government alignment, with its eight party bars (US-0106 U6),
+ *    and Committee workload, with its fifteen committee bars (US-0106 U7);
  *  - signed out, parties shows "For subscribers" with Subscribe, Sign in and
  *    the free links; subscribed, it draws its charts and its CSV download
  *    answers;
@@ -38,6 +41,13 @@ const PAGES = {
   politician: '/politician-dashboard.html',
 };
 
+// US-0106 U5: the free Close votes board, checked on its own (not one of the four page kinds).
+const CLOSE_VOTES = '/dashboards/close-votes.html';
+// US-0106 U6: the free Government alignment board, likewise.
+const GOVERNMENT_ALIGNMENT = '/dashboards/government-alignment.html';
+// US-0106 U7: the free Committee workload board, likewise.
+const COMMITTEE_WORKLOAD = '/dashboards/committee-workload.html';
+
 const ACTIVE = { available: true, signedIn: true, plan: 'monthly', status: 'active', active: true, currentPeriodEnd: '2027-01-05T12:00:00.000Z', cancelAtPeriodEnd: false, message: null };
 const SIGNED_OUT = { available: true, signedIn: false, active: false };
 
@@ -56,16 +66,22 @@ function emulateScheme(value) {
 const CIA_FILES = [
   'summaries/attendance.csv',
   'summaries/attendance-members.csv',
+  'summaries/close-votes.csv',
+  'summaries/close-votes-sessions.csv',
+  'summaries/government-alignment.csv',
+  'summaries/government-alignment-terms.csv',
+  'summaries/committee-workload.csv',
+  'summaries/parties-performance.csv',
+  'summaries/parties-rebels.csv',
   'view_riksdagen_party_summary_sample.csv',
   'party/distribution_party_performance.csv',
   'party/distribution_party_effectiveness_trends.csv',
   'party/distribution_party_momentum.csv',
   'party/distribution_coalition_alignment.csv',
   'voting/distribution_annual_party_votes.csv',
-  'politician/view_politician_risk_summary_sample.csv',
-  'politician/view_riksdagen_politician_influence_metrics_sample.csv',
-  'politician/view_politician_behavioral_trends_sample.csv',
-  'politician/distribution_experience_levels.csv',
+  // US-0106 U12: the Politician page reads one prepared file, and the lookup the profile index.
+  'summaries/politician-members.csv',
+  'summaries/profile-index.csv',
 ];
 
 /** Their contents, read once per run; and any CSV a page asked for that is not listed. */
@@ -120,13 +136,10 @@ function waitForDashboard() {
   cy.get('[data-rm-dashboard]', { timeout: LOAD_TIMEOUT }).should('not.have.attr', 'aria-busy');
 }
 
-/** The framework's chart has drawn: its canvas carries a description and has a size. */
-function expectChartDrawn() {
-  cy.get('[data-rm-dashboard] [data-rm-part="chart"] canvas[role="img"]', { timeout: LOAD_TIMEOUT })
-    .should(($canvas) => {
-      expect($canvas[0].getAttribute('aria-label'), 'chart description').to.match(/\S/);
-      expect($canvas[0].width, 'canvas width').to.be.greaterThan(0);
-    });
+/** Wait until every "More charts" section has finished loading (US-0106 U4: Attendance has 2). */
+function waitForMoreCharts() {
+  cy.get('[data-rm-dashboard-view]', { timeout: LOAD_TIMEOUT }).should('have.length.at.least', 1)
+    .each(($view) => cy.wrap($view).should('not.have.attr', 'aria-busy'));
 }
 
 const font = (el) => el.ownerDocument.defaultView.getComputedStyle(el).fontFamily;
@@ -218,13 +231,90 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           });
         });
 
-        it('draws the free dashboard with no status request (ADR-002)', () => {
+        it('draws the free dashboard with no status request: 8 bars with values beside them, no period picker, and the year-by-year chart (ADR-002, US-0106 U4)', () => {
           stubAccount(false);
           visit(PAGES.attendance, theme);
           waitForDashboard();
-          expectChartDrawn();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 8)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'party').to.match(/\([A-Z]{1,2}\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'value beside the bar').to.match(/^\d{2}\s?%$/);
+            });
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="attendance-years"] [data-rm-part="chart"] canvas[role="img"]')
+            .should(($canvas) => expect($canvas[0].width, 'year-by-year canvas width').to.be.greaterThan(0));
+          cy.get('[data-testid="attendance-member-input"]').should('be.visible');
           cy.get('@status.all').should('have.length', 0);
           cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+        });
+
+        it('draws Close votes free: 7 bars with the margin and yes and no beside them, no period picker, the sessions chart, no sideways scroll and no axe issue (US-0106 U5)', () => {
+          stubAccount(false);
+          visit(CLOSE_VOTES, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 7)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-value').text(), 'margin beside the bar').to.match(/^\d+$/);
+              expect($row.find('.rm-value-bar-detail').text(), 'yes and no beside the margin').to.match(/^yes \d+, no \d+$/);
+            });
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="close-votes-sessions"] [data-testid="dashboard-value-bars"] .rm-value-bar-row')
+            .should('have.length', 12);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
+        });
+
+        it('draws Government alignment free: 8 party bars with the whole percent beside them, no period picker, the finding, the term chart, no sideways scroll and no axe issue (US-0106 U6)', () => {
+          stubAccount(false);
+          visit(GOVERNMENT_ALIGNMENT, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 8)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'party').to.match(/\([A-Z]{1,2}\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'value beside the bar').to.match(/^\d{2,3}\s?%$/);
+            });
+          cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+            .should('have.text', 'In 2013/14 the Sweden Democrats sided with the government more often than the Social Democrats did');
+          cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of June 25, 2014.');
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="chart"] canvas[role="img"]')
+            .should(($canvas) => expect($canvas[0].width, 'term chart canvas width').to.be.greaterThan(0));
+          cy.get('[data-rm-dashboard-view="government-alignment-terms"] [data-rm-part="table"] tbody tr').should('have.length', 22);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
+        });
+
+        it('draws Committee workload free: 15 committee bars with the reports beside them, no UFöU, no period picker, the finding and date, the "More charts" bars with their year picker, no sideways scroll and no axe issue (US-0106 U7)', () => {
+          stubAccount(false);
+          visit(COMMITTEE_WORKLOAD, theme);
+          waitForDashboard();
+          waitForMoreCharts();
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row').should('have.length', 15)
+            .each(($row) => {
+              expect($row.find('.rm-value-bar-label').text(), 'committee').to.match(/\((AU|CU|FiU|FöU|JuU|KrU|KU|MJU|NU|SfU|SkU|SoU|TU|UbU|UU)\)$/);
+              expect($row.find('.rm-value-bar-value').text(), 'reports beside the bar').to.match(/^\d+$/);
+            });
+          cy.get('[data-rm-dashboard]').should('not.contain.text', 'UFöU');
+          cy.get('[data-rm-dashboard] [data-rm-part="heading"]')
+            .should('have.text', 'The Committee on the Constitution delivered the most reports in 2025: 37');
+          cy.get('[data-rm-dashboard] [data-rm-part="data-date"]').should('have.text', 'Data as of December 29, 2025.');
+          cy.get('[data-rm-dashboard] select').should('not.exist');
+          cy.get('[data-rm-dashboard] [data-rm-part="figures"]').should('not.exist');
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] select[data-testid="dashboard-period-select"]').should('have.value', '2025');
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] [data-testid="dashboard-value-bars"] .rm-value-bar-detail')
+            .should('have.length', 15);
+          cy.get('[data-rm-dashboard-view="committee-workload-years"] [data-rm-part="table"] tbody tr').should('have.length', 15);
+          cy.get('@status.all').should('have.length', 0);
+          cy.document().its('documentElement.scrollWidth').should('be.at.most', width);
+          cy.checkPageA11y();
         });
 
         it('signed out, shows "For subscribers" on parties; subscribed, draws its charts and its CSV download answers (ADR-002)', () => {
@@ -243,7 +333,8 @@ describe('Direction A dashboards (US-0405 U5)', () => {
           cy.get('[data-rm-gate-dashboard]').should('be.visible');
           cy.get('[data-rm-gate-notice]').should('not.be.visible');
           waitForDashboard();
-          expectChartDrawn();
+          // US-0106 U8: Parties draws eight value bars, not a canvas.
+          cy.get('[data-rm-dashboard] [data-testid="dashboard-value-bars"] .rm-value-bar-row', { timeout: LOAD_TIMEOUT }).should('have.length', 8);
           cy.get('a[data-testid="dashboard-download"]', { timeout: LOAD_TIMEOUT }).should('have.attr', 'download');
           cy.get('a[data-testid="dashboard-download"]').invoke('attr', 'href').then((href) => {
             expect(href).to.match(/\.csv$/);
@@ -267,6 +358,7 @@ describe('Direction A dashboards (US-0405 U5)', () => {
         it('has no WCAG 2.1 AA issue for axe, contrast, tables and landmarks included (NFR2)', () => {
           eachPage(theme, (_doc, name) => {
             if (name !== 'hub') waitForDashboard();
+            if (name === 'attendance') waitForMoreCharts();
             cy.checkPageA11y();
           });
         });

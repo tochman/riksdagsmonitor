@@ -1,8 +1,8 @@
-role_id,detail,role_code,first_name,last_name,from_date,to_date,person_id,party,active
-1,Finansdepartementet,Statsråd,Test,Ett,2014-10-03,2022-10-17,0100000000011,S,f
-2,Miljödepartementet,Statsråd,Test,Två,2014-10-03,2021-11-30,0100000000012,MP,f
-3,Statsrådsberedningen,Statsminister,Test,Tre,2022-10-18,,0100000000013,M,t
-4,Finansdepartementet,Finansminister,Test,Fyra,2022-10-18,2025-09-09,0100000000014,KD,f
-5,Utbildningsdepartementet,Statsråd,Test,Fem,2022-10-18,2022-12-31,0100000000015,L,f
-6,Näringsdepartementet,Statssekreterare,Test,Sex,2022-10-18,2025-09-09,0100000000016,C,f
-7,Justitiedepartementet,Statsråd,Test,Sju,someday,2025-09-09,0100000000017,S,f
+role_id,detail,role_code,first_name,last_name,from_date,to_date,person_id,party,active,total_days_served,documents_last_year,total_propositions
+1,Finansdepartementet,Statsråd,Test,Ett,2014-10-03,2022-10-17,0100000000011,S,f,2936,0,40
+2,Miljödepartementet,Statsråd,Test,Två,2014-10-03,2021-11-30,0100000000012,MP,f,2615,0,12
+3,Statsrådsberedningen,Statsminister,Test,Tre,2022-10-18,,0100000000013,M,t,1412,185,563
+4,Finansdepartementet,Finansminister,Test,Fyra,2022-10-18,2025-09-09,0100000000014,KD,f,1057,0,150
+5,Utbildningsdepartementet,Statsråd,Test,Fem,2022-10-18,2022-12-31,0100000000015,L,f,74,0,1
+6,Näringsdepartementet,Statssekreterare,Test,Sex,2022-10-18,2025-09-09,0100000000016,C,f,1057,0,0
+7,Justitiedepartementet,Statsråd,Test,Sju,someday,2025-09-09,0100000000017,S,f,0,0,3

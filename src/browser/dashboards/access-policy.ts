@@ -55,9 +55,21 @@ export const DASHBOARD_ACCESS: readonly DashboardAccess[] = Object.freeze([
  */
 export const NON_DASHBOARD_CONTRACT_SLUGS: readonly string[] = Object.freeze(['cia-hub']);
 
-/** The access entry for `slug`; throws naming the slug when it is not a dashboard. */
+/**
+ * The two kinds of profile page (US-0106 U2, US1.5, NFR7), beside the
+ * dashboards and not among them: a member's and a minister's profile. The
+ * basics are free in the page's HTML; the gate hands `#profile-view` to
+ * ProfileView only for subscribers. The voting record behind it is checked
+ * on the server as well (the members' file API). Frozen.
+ */
+export const PROFILE_ACCESS: readonly DashboardAccess[] = Object.freeze([
+  entry('profile-member', 'subscribers', 'profile-view'),
+  entry('profile-minister', 'subscribers', 'profile-view'),
+]);
+
+/** The access entry for `slug`, a dashboard or a profile kind; throws naming the slug when it is neither. */
 export function accessOf(slug: string): DashboardAccess {
-  const found = DASHBOARD_ACCESS.find((item) => item.slug === slug);
+  const found = DASHBOARD_ACCESS.find((item) => item.slug === slug) ?? PROFILE_ACCESS.find((item) => item.slug === slug);
   if (!found) throw new Error(`Unknown dashboard slug "${slug}": add it to DASHBOARD_ACCESS in src/browser/dashboards/access-policy.ts`);
   return found;
 }

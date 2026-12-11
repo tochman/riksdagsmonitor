@@ -1,0 +1,109 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-committee-workload",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cypress/e2e/dashboard-framework.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "path": "dashboards/committee-workload.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/committee-workload.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/committee-workload.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/committee-workload.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "tests/dashboard-framework/data-dates.test.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/committee-workload.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/committees-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/committees.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/pages.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "src/browser/dashboard-views/committee-workload-years.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/committee-workload-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/committee-workload-years.test.ts"
+    },
+    {
+      "path": "tests/public-pages/committee-workload-page.test.ts"
+    }
+  ]
+}

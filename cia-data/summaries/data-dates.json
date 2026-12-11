@@ -1,0 +1,154 @@
+{
+  "files": {
+    "anomaly-quarters.csv": {
+      "asOf": "2026-03-31",
+      "source": "seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv",
+      "rule": "newest-record"
+    },
+    "anomaly-timeline.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
+    "attendance-members.csv": {
+      "asOf": "2026-08-29",
+      "source": "risk/view_politician_risk_summary_sample.csv",
+      "rule": "newest-record"
+    },
+    "attendance.csv": {
+      "asOf": "2025-12-31",
+      "source": "party/distribution_annual_party_votes.csv",
+      "rule": "newest-full-year"
+    },
+    "close-votes-sessions.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "close-votes.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "coalitions-blocs.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "coalitions-pairs.csv": {
+      "asOf": "2026-06-30",
+      "source": "party/distribution_coalition_alignment.csv",
+      "rule": "export-refreshed"
+    },
+    "coalitions-splits.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "committee-workload.csv": {
+      "asOf": "2025-12-29",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
+    },
+    "committees-decisions.csv": {
+      "asOf": "2026-05-25",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
+    },
+    "committees-documents.csv": {
+      "asOf": "2025-12-31",
+      "source": "distribution_annual_committee_documents.csv",
+      "rule": "newest-full-year"
+    },
+    "committees-latest.csv": {
+      "asOf": "2026-05-25",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-record"
+    },
+    "committees-quarters.csv": {
+      "asOf": "2025-12-31",
+      "source": "view_riksdagen_committee_decisions.csv",
+      "rule": "newest-full-year"
+    },
+    "election-cycle-party-halves.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
+    "election-cycle-years.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
+    "government-alignment-terms.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "government-alignment.csv": {
+      "asOf": "2014-06-25",
+      "source": "view_riksdagen_committee_ballot_decision_party_summary.csv",
+      "rule": "newest-record"
+    },
+    "ministers-bills.csv": {
+      "asOf": "2025-12-31",
+      "source": "ministry/distribution_ministry_productivity_matrix.csv",
+      "rule": "newest-full-year"
+    },
+    "ministers-history.csv": {
+      "asOf": "2025-12-31",
+      "source": "distribution_annual_committee_documents.csv",
+      "rule": "newest-full-year"
+    },
+    "ministers-people.csv": {
+      "asOf": "2026-08-30",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "days-served"
+    },
+    "parties-performance.csv": {
+      "asOf": "2025-12-31",
+      "source": "party/view_riksdagen_party_longitudinal_performance_sample.csv",
+      "rule": "newest-full-year"
+    },
+    "parties-rebels.csv": {
+      "asOf": "2026-08-30",
+      "source": "voting/view_riksdagen_voting_anomaly_detection_sample.csv",
+      "rule": "export-refreshed"
+    },
+    "politician-members.csv": {
+      "asOf": "2026-08-29",
+      "source": "risk/view_politician_risk_summary_sample.csv",
+      "rule": "newest-record"
+    },
+    "pre-election-autumns.csv": {
+      "asOf": "2025-12-31",
+      "source": "pre-election/view_riksdagen_q4_election_year_comparison_sample.csv",
+      "rule": "newest-record"
+    },
+    "pre-election-quarters.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    },
+    "profile-index.csv": {
+      "asOf": "2026-08-30",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "newest-record"
+    },
+    "profile-roles.csv": {
+      "asOf": "2026-10-02",
+      "source": "view_riksdagen_goverment_role_member_sample.csv",
+      "rule": "newest-record"
+    },
+    "risk-members.csv": {
+      "asOf": "2026-08-29",
+      "source": "risk/view_politician_risk_summary_sample.csv",
+      "rule": "newest-record"
+    },
+    "seasonal-quarters.csv": {
+      "asOf": "2026-06-30",
+      "source": "seasonal/view_riksdagen_seasonal_quarterly_activity_sample.csv",
+      "rule": "newest-record"
+    }
+  }
+}

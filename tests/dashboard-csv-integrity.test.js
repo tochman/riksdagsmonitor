@@ -41,101 +41,35 @@ const DASHBOARD_CSV_DEPENDENCIES = {
     ]
   },
 
-  'party-dashboard': {
-    module: 'src/browser/dashboards/party-dashboard.ts',
+  // The Ministers page reads the builder's prepared files (US-0106 U11); the
+  // builder's ministers module reads these exports.
+  'ministers-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/ministers.ts',
     csvFiles: [
-      'party/distribution_party_performance.csv',
-      'party/distribution_party_effectiveness_trends.csv',
-      'party/distribution_party_momentum.csv',
-      'party/distribution_coalition_alignment.csv',
-      'party/distribution_annual_party_members.csv',
-      'party/distribution_annual_party_votes.csv'
-    ]
-  },
-
-  'election-cycle': {
-    module: 'src/browser/dashboards/election-cycle.ts',
-    csvFiles: [
-      'election-cycle/view_election_cycle_comparative_analysis_sample.csv',
-      'election-cycle/view_election_cycle_decision_intelligence_sample.csv',
-      'election-cycle/view_election_cycle_predictive_intelligence_sample.csv',
-      'election-cycle/view_election_cycle_temporal_trends_sample.csv'
-    ]
-  },
-
-  'committees-dashboard': {
-    module: 'src/browser/dashboards/committees-dashboard.ts',
-    csvFiles: [
-      'distribution_committee_productivity_matrix.csv',
-      'view_riksdagen_committee_decisions.csv',
-      'distribution_annual_committee_documents.csv',
-      'view_riksdagen_committee_ballot_decision_party_summary.csv',
-      'percentile_seasonal_activity_patterns.csv'
-    ]
-  },
-
-  'coalition-dashboard': {
-    module: 'src/browser/dashboards/coalition-dashboard.ts',
-    csvFiles: [
-      'party/distribution_coalition_alignment.csv',
-      'parties/distribution_behavioral_patterns_by_party.csv',
-      'parties/distribution_decision_patterns_by_party.csv',
-      'anomaly/distribution_anomaly_by_party.csv',
-      'voting/distribution_annual_party_votes.csv',
-      'voting/distribution_decision_trends.csv',
-      'distribution_party_momentum.csv'
-    ]
-  },
-
-  'seasonal-patterns': {
-    module: 'src/browser/dashboards/seasonal-patterns.ts',
-    csvFiles: [
-      'seasonal/view_riksdagen_seasonal_activity_patterns_sample.csv'
-    ]
-  },
-
-  'pre-election': {
-    module: 'src/browser/dashboards/pre-election.ts',
-    csvFiles: [
-      'pre-election/view_riksdagen_pre_election_quarterly_activity_sample.csv',
-      'pre-election/view_riksdagen_q4_election_year_comparison_sample.csv'
-    ]
-  },
-
-  'anomaly-detection': {
-    module: 'src/browser/dashboards/anomaly-detection.ts',
-    csvFiles: [
-      'seasonal/view_riksdagen_seasonal_anomaly_detection_sample.csv'
-    ]
-  },
-
-  'ministry-dashboard': {
-    module: 'src/browser/dashboards/ministry-dashboard.ts',
-    csvFiles: [
-      'ministry/distribution_ministry_risk_levels.csv',
       'ministry/distribution_ministry_productivity_matrix.csv',
-      'ministry/distribution_ministry_decision_impact.csv',
-      'ministry/distribution_ministry_effectiveness.csv',
-      'ministry/distribution_ministry_risk_quarterly.csv'
+      'ministry/view_ministry_productivity_matrix_sample.csv',
+      'view_riksdagen_goverment_role_member_sample.csv',
+      'distribution_annual_committee_documents.csv'
     ]
   },
 
-  'risk-dashboard': {
-    module: 'src/browser/dashboards/risk-dashboard.ts',
+  // The Risk page reads the builder's prepared file (US-0106 U17); the
+  // builder's risk module reads these exports.
+  'risk-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/risk.ts',
     csvFiles: [
-      'politician/view_politician_risk_summary_sample.csv'
+      'risk/view_politician_risk_summary_sample.csv',
+      'view_riksdagen_politician_sample.csv'
     ]
   },
 
-  'politician-dashboard': {
-    module: 'src/browser/dashboards/politician-dashboard.ts',
+  // The Politician page reads the builder's prepared file (US-0106 U12); the
+  // builder's politician module reads these exports.
+  'politician-summary': {
+    module: 'scripts/build-dashboard-summaries/modules/politician.ts',
     csvFiles: [
-      'politician/view_politician_risk_summary_sample.csv',
-      'politician/view_riksdagen_politician_influence_metrics_sample.csv',
-      'politician/view_politician_behavioral_trends_sample.csv',
-      'politician/distribution_experience_levels.csv',
-      'politician/distribution_influence_buckets.csv',
-      'politician/distribution_assignment_roles.csv'
+      'view_riksdagen_politician_sample.csv',
+      'risk/view_politician_risk_summary_sample.csv'
     ]
   },
 
@@ -347,41 +281,19 @@ describe('Dashboard-CSV Data Integrity', () => {
       'stats-loader': {
         columns: ['object_name', 'row_count', 'status'],
       },
-      'party-dashboard': {
-        columns: ['party', 'year', 'momentum', 'alignment_rate', 'party1', 'party2'],
+      'ministers-summary': {
+        columns: ['ministry_name', 'year', 'propositions', 'earliest_document', 'latest_document', 'detail', 'role_code',
+          'person_id', 'from_date', 'to_date', 'active', 'documents_last_year', 'total_propositions', 'committee', 'doc_count'],
       },
-      'election-cycle': {
-        columns: ['election_cycle_id', 'party', 'cycle_year', 'overall_performance_score', 'avg_approval_rate',
-          'forecast_confidence', 'semester', 'total_ballots', 'is_pre_election_semester'],
+      'risk-summary': {
+        columns: ['person_id', 'first_name', 'last_name', 'party', 'status', 'latest_violation_date', 'total_violations',
+          'absenteeism_violations', 'effectiveness_violations', 'discipline_violations', 'productivity_violations',
+          'collaboration_violations', 'risk_score', 'risk_level', 'active_parliament'],
       },
-      'committees-dashboard': {
-        columns: ['year', 'committee', 'committee_code', 'productivity_level', 'quarter'],
-      },
-      'coalition-dashboard': {
-        columns: ['party', 'party1', 'party2', 'alignment_rate', 'behavioral_assessment',
-          'anomaly_classification', 'avg_rebellions', 'politician_count', 'vote_count', 'year'],
-      },
-      'seasonal-patterns': {
-        columns: ['quarter', 'total_ballots', 'attendance_rate', 'documents_produced',
-          'ballot_z_score', 'doc_z_score', 'year', 'is_election_year', 'seasonal_pattern_classification'],
-      },
-      'pre-election': {
-        columns: ['year', 'total_ballots', 'total_documents', 'is_election_year',
-          'avg_party_win_rate', 'avg_party_absence_rate'],
-      },
-      'anomaly-detection': {
-        columns: ['quarter', 'year', 'anomaly_severity', 'anomaly_type', 'max_z_score'],
-      },
-      'ministry-dashboard': {
-        columns: ['ministry_name', 'documents_produced', 'risk_level', 'year',
-          'ministry_code', 'committee', 'approval_rate', 'total_proposals'],
-      },
-      'risk-dashboard': {
-        columns: ['party'],
-      },
-      'politician-dashboard': {
-        columns: ['person_id', 'first_name', 'last_name', 'risk_level', 'risk_score',
-          'experience_level', 'politician_count', 'influence_classification'],
+      'politician-summary': {
+        columns: ['person_id', 'first_name', 'last_name', 'party', 'total_days_served_parliament', 'active_parliament',
+          'total_documents', 'documents_last_year', 'last_document_date',
+          'latest_violation_date', 'annual_absence_rate', 'annual_rebel_rate', 'annual_vote_count'],
       },
       'cia-dashboard': {
         columns: ['party', 'year', 'risk_level', 'politician_count', 'status',

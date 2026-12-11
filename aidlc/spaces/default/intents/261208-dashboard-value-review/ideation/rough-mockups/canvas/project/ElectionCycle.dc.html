@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Election cycle dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = (topic, n) => ({ name: topic, detail: n + ' votes' });
+    return { d: {
+      name: 'Election cycle', slug: 'election-cycle', access: 'Subscribers', free: false,
+      lede: 'How activity in the Riksdag rises and falls across each four-year term.',
+      summary: 'Every term follows the same curve: a slow first year, a peak in year three, and a drop before the election. This term’s third year was the busiest since 2010. Pick a year to see which subjects took the most votes.',
+      figures: [
+        { value: '1,206', label: 'Votes in 2025, the busiest year since 2010' },
+        { value: '−31 %', label: 'Typical drop in votes in an election year' },
+        { value: 'Year 3', label: 'The busiest year in four of the last four terms' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'The third year of a term is always the busiest; 2025 set a new high',
+      chartNote: 'Votes per year. Wide bar this term, narrow bar the same year of the term before. Sample figures.',
+      kind: 'columns',
+      series: { a: 'This term (2023–2026)', b: 'Same year last term (2019–2022)' },
+      drill: true, drillWhat: 'the subjects', drillTitle: 'subjects with the most votes', drillLink: 'Open every vote from this year', openIndex: 2,
+      rows: [
+        { label: 'Year 1 (2023)', value: 812, display: '812', cmp: 790, cmpDisplay: 'was 790', more: '812 votes in 2023.', items: [v('Justice', 141), v('Finance', 118)] },
+        { label: 'Year 2 (2024)', value: 1034, display: '1,034', cmp: 980, cmpDisplay: 'was 980', more: '1,034 votes in 2024.', items: [v('Justice', 176), v('Social insurance', 131)] },
+        { label: 'Year 3 (2025)', value: 1206, display: '1,206', cmp: 1101, cmpDisplay: 'was 1,101', more: '1,206 votes in 2025, the four subjects with the most.', items: [v('Justice', 214), v('Finance', 167), v('Migration', 139), v('Defence', 112)] },
+        { label: 'Year 4 (2026)', value: 833, display: '833', cmp: 760, cmpDisplay: 'was 760', more: '833 votes in 2026 so far.', items: [v('Finance', 120), v('Justice', 115)] }
+      ],
+      moreCharts: [
+        { title: 'How did each term compare, since 2002?', shows: 'Votes per year across every term, on one timeline.' },
+        { title: 'Do decisions change late in a term?', shows: 'Share of reports passed as proposed, by year of the term.' },
+        { title: 'Which parties are most active before an election?', shows: 'Motions per party in each year of the term.' }
+      ],
+      related: ['Pre-election', 'Seasonal patterns', 'Parties']
+    } };
+  }
+}
+</script>
+</body>
+</html>

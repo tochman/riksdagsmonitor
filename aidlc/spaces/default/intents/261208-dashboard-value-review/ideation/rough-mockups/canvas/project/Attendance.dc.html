@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { d: {
+      name: 'Attendance', slug: 'attendance', access: 'Free', free: true,
+      lede: 'How often each party’s members were present when the chamber voted, this session.',
+      asOf: '7 December 2026',
+      finding: 'Most parties were present for nine votes in ten; two fell below that',
+      chartNote: 'Share of votes this session at which a party’s members were present. 349 members, sample figures.',
+      kind: 'bars',
+      rows: [
+        { label: 'Social Democrats (S)', value: 93, display: '93 %' },
+        { label: 'Moderates (M)', value: 92, display: '92 %' },
+        { label: 'Sweden Democrats (SD)', value: 91, display: '91 %' },
+        { label: 'Centre Party (C)', value: 90, display: '90 %' },
+        { label: 'Left Party (V)', value: 90, display: '90 %' },
+        { label: 'Christian Democrats (KD)', value: 89, display: '89 %' },
+        { label: 'Liberals (L)', value: 87, display: '87 %' },
+        { label: 'Green Party (MP)', value: 86, display: '86 %' }
+      ],
+      moreCharts: [
+        { title: 'Look up one member’s attendance', shows: 'Type a name to see how often that member was present, vote by vote.' },
+        { title: 'Who was absent most often?', shows: 'The members with the lowest attendance this session, with their party.' }
+      ],
+      related: ['Close votes', 'Government alignment', 'Parties']
+    } };
+  }
+}
+</script>
+</body>
+</html>

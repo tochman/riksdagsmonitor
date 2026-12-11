@@ -39,9 +39,6 @@ export type { AlignmentResult, AlignmentShare } from './alignment.js';
 export { closestVotes } from './close-votes.js';
 export type { CloseVote, CloseVoteOptions } from './close-votes.js';
 
-export { memberAttendance, partyAttendance } from './attendance.js';
-export type { PartyAttendance } from './attendance.js';
-
 export { committeeWorkload } from './workload.js';
 export type { CommitteeWorkload } from './workload.js';
 

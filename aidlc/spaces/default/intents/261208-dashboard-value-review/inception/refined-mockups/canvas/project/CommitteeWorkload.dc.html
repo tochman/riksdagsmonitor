@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Committee workload dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,1700px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Committee workload",
+ "slug": "committee-workload",
+ "access": "Free",
+ "free": true,
+ "lede": "How many reports each committee delivered to the chamber.",
+ "finding": "The Committee on the Constitution delivered the most reports in 2025: 37",
+ "chartNote": "Committee reports with a decision in 2025, per committee. From the CIA committee decisions export.",
+ "asOf": "2025 (full year)",
+ "chartAsOf": "the end of 2025, the newest full year (2026 data runs to 28 May).",
+ "kind": "bars",
+ "drill": false,
+ "rows": [
+  {
+   "label": "Constitution (KU)",
+   "value": 37,
+   "display": "37"
+  },
+  {
+   "label": "Justice (JuU)",
+   "value": 32,
+   "display": "32"
+  },
+  {
+   "label": "Health and Welfare (SoU)",
+   "value": 30,
+   "display": "30"
+  },
+  {
+   "label": "Finance (FiU)",
+   "value": 29,
+   "display": "29"
+  },
+  {
+   "label": "Environment and Agriculture (MJU)",
+   "value": 29,
+   "display": "29"
+  },
+  {
+   "label": "Education (UbU)",
+   "value": 27,
+   "display": "27"
+  },
+  {
+   "label": "Taxation (SkU)",
+   "value": 24,
+   "display": "24"
+  },
+  {
+   "label": "Civil Affairs (CU)",
+   "value": 23,
+   "display": "23"
+  },
+  {
+   "label": "Industry and Trade (NU)",
+   "value": 21,
+   "display": "21"
+  },
+  {
+   "label": "Social Insurance (SfU)",
+   "value": 18,
+   "display": "18"
+  },
+  {
+   "label": "Transport and Communications (TU)",
+   "value": 17,
+   "display": "17"
+  },
+  {
+   "label": "Foreign Affairs (UU)",
+   "value": 16,
+   "display": "16"
+  },
+  {
+   "label": "Defence (FöU)",
+   "value": 12,
+   "display": "12"
+  },
+  {
+   "label": "Labour Market (AU)",
+   "value": 10,
+   "display": "10"
+  },
+  {
+   "label": "Cultural Affairs (KrU)",
+   "value": 10,
+   "display": "10"
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How much does each committee receive, and deliver?",
+   "shows": "Documents received against reports delivered, per committee, by year."
+  }
+ ],
+ "related": [
+  "Committees",
+  "Attendance",
+  "Close votes"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

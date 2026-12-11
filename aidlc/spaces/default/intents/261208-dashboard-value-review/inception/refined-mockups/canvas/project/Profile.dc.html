@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shared profile pattern, refined</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rm a{color:var(--rm-link)}.rm a:hover{color:var(--rm-link-hover)}
+.rm a:focus-visible,.rm button:focus-visible,.rm select:focus-visible{outline:3px solid var(--rm-focus);outline-offset:2px}
+</style>
+</helmet>
+<div class="rm" dir="{{dir}}" lang="{{lang}}" style="--rm-link: {{c.link}}; --rm-link-hover: {{c.linkHover}}; --rm-focus: {{c.accent}}; font-family: {{fontText}}; color: {{c.ink}}; background: {{c.ground}}; font-size: 17px; line-height: 1.55">
+<header style="border-bottom: 1px solid {{c.rule}}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px">
+<div style="display: grid">
+<a href="#" style="font-family: {{fontHead}}; font-weight: 700; font-size: 26px; line-height: 1.15; color: {{c.ink}}; text-decoration: none">Riksdagsmonitor</a>
+<span style="font-size: 14px; color: {{c.label}}">{{t.tagline}}</span>
+</div>
+<nav aria-label="{{t.mainNav}}" style="display: flex; flex-wrap: wrap; gap: 4px 24px; flex: 1 1 260px">
+<a href="#" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0">{{t.news}}</a>
+<a href="#" aria-current="page" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0; border-bottom: 3px solid {{c.accent}}; font-weight: 600">{{t.dashboards}}</a>
+<a href="#" style="color: {{c.ink}}; text-decoration: none; padding: 10px 0">{{t.learn}}</a>
+</nav>
+<label style="display: flex; align-items: center; gap: 8px; font-size: 15px">{{t.language}}
+<select style="font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid {{c.input}}; background: {{c.ground}}; color: {{c.ink}}"><option>{{t.langName}}</option></select>
+</label>
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; color: {{c.ink}}; text-decoration: none; padding: 6px 0; font-weight: 600"><span aria-hidden="true" style="display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: {{c.infoGround}}; color: {{c.accent}}; font-size: 14px">AL</span>{{t.account}}</a>
+</sc-if>
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<a href="#" style="background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; padding: 11px 18px; font-weight: 600">{{t.subscribe}}</a>
+</sc-if>
+</div>
+</header>
+
+<main id="main" style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 64px">
+<nav aria-label="{{t.crumbNav}}" style="font-size: 15px; color: {{c.label}}"><a href="#">{{t.dashboards}}</a> <span aria-hidden="true">/</span> <a href="#">{{p.parent}}</a> <span aria-hidden="true">/</span> {{p.name}}</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px 28px; align-items: flex-start; margin-top: 18px">
+<div aria-hidden="true" style="flex: none; width: 112px; height: 136px; background: {{p.partyColor}}; color: {{p.partyInk}}; display: grid; place-items: center; font-family: 'Source Serif 4', Georgia, serif; font-size: 44px; font-weight: 600">{{p.initials}}</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<h1 style="font-family: {{fontHead}}; font-weight: 600; font-size: 46px; line-height: 1.1; margin: 0">{{p.name}}</h1>
+<p style="margin: 8px 0 0; font-size: 19px">{{p.role}}</p>
+<dl style="margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 15px">
+<sc-for list="{{p.facts}}" as="f" hint-placeholder-count="3">
+<div style="display: flex; gap: 6px"><dt style="color: {{c.label}}">{{f.k}}</dt><dd style="margin: 0; font-weight: 600">{{f.v}}</dd></div>
+</sc-for>
+</dl>
+</div>
+</div>
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="free-h" style="margin-top: 28px; border-top: 1px solid {{c.ink}}; padding-top: 14px; max-width: 820px">
+<h2 id="free-h" style="font-size: 15px; font-weight: 600; margin: 0; color: {{c.sec}}">{{p.freeFigure.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 4px">
+<span style="font-family: {{fontHead}}; font-size: 40px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums">{{p.freeFigure.value}}</span>
+<span style="font-size: 15px; color: {{c.sec}}; max-width: 46ch">{{p.freeFigure.label}}</span>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; color: {{c.label}}">{{asOfLine}}</p>
+</section>
+</sc-if>
+
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="sum-h" style="margin-top: 28px; border-top: 4px solid {{c.ink}}; border-bottom: 1px solid {{c.rule}}; padding: 16px 0 20px; max-width: 820px">
+<h2 id="sum-h" style="font-size: 15px; font-weight: 600; margin: 0 0 6px; color: {{c.sec}}">{{t.inShort}}</h2>
+<p style="margin: 0; font-family: {{fontHead}}; font-size: 21px; line-height: 1.5">{{p.summary}}</p>
+</section>
+
+<section aria-labelledby="fig-h" style="margin-top: 28px">
+<h2 id="fig-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 24px; margin: 0 0 12px">{{t.keyFigures}}</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border-top: 1px solid {{c.ink}}">
+<sc-for list="{{figures}}" as="f" hint-placeholder-count="4">
+<div style="padding: 16px 0 14px; padding-inline-end: 20px; border-bottom: 1px solid {{c.rule}}; display: grid; gap: 4px; align-content: start">
+<div style="font-family: {{fontHead}}; font-size: 40px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums">{{f.value}}</div>
+<div style="font-size: 15px; color: {{c.sec}}; max-width: 30ch">{{f.label}}</div>
+<button type="button" onClick="{{f.copy}}" aria-label="{{f.copyLabel}}" style="justify-self: start; display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; margin-top: 6px; padding: 8px 12px; min-height: 44px; border: 1px solid {{c.input}}; background: {{c.ground}}; color: {{c.ink}}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12"></rect><path d="M16 8V4H4v12h4"></path></svg>{{f.copyText}}</button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 12px 0 0; font-size: 15px; color: {{c.sec}}">{{asOfLine}}</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 6px">
+<p style="margin: 0; font-size: 15px; color: {{c.sec}}; flex: 1 1 520px">{{citeLine}}</p>
+<button type="button" onClick="{{copyCite}}" style="display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 14px; font-weight: 600; padding: 8px 14px; min-height: 44px; border: 1px solid {{c.ink}}; background: {{c.ground}}; color: {{c.ink}}; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12"></rect><path d="M16 8V4H4v12h4"></path></svg>{{citeBtn}}</button>
+</div>
+<p role="status" style="margin: 6px 0 0; font-size: 14px; color: {{c.label}}; min-height: 22px">{{copiedMsg}}</p>
+</section>
+</sc-if>
+
+<div style="display: flex; flex-wrap: wrap; gap: 40px 56px; margin-top: 36px">
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="bars-h" style="flex: 999 1 520px; min-width: 0">
+<h2 id="bars-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 26px; line-height: 1.25; margin: 0">{{p.barsTitle}}</h2>
+<p style="margin: 6px 0 0; font-size: 15px; color: {{c.label}}">{{p.barsNote}}</p>
+<div style="margin-top: 14px; border-top: 1px solid {{c.ink}}; padding-top: 6px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(100px, 190px) minmax(0, 1fr) 72px; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid {{c.band}}">
+<span style="font-size: 16px">{{b.label}}</span>
+<span style="display: block; height: 16px; width: {{b.w}}; background: {{c.accent}}"></span>
+<span style="font-size: 16px; text-align: end; font-variant-numeric: tabular-nums">{{b.display}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px; color: {{c.label}}">{{chartAsOf}}</p>
+</section>
+</sc-if>
+
+<section aria-labelledby="roles-h" style="flex: 1 1 300px; min-width: 0; max-width: 720px">
+<h2 id="roles-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 22px; margin: 0">{{p.rolesTitle}}</h2>
+<ul style="list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid {{c.ink}}">
+<sc-for list="{{p.roles}}" as="r" hint-placeholder-count="4">
+<li style="padding: 10px 0; border-bottom: 1px solid {{c.rule}}"><span style="display: block; font-weight: 600">{{r.what}}</span><span style="font-size: 15px; color: {{c.sec}}">{{r.when}}</span></li>
+</sc-for>
+</ul>
+</section>
+</div>
+
+<sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="lock-h" style="margin-top: 40px; border-top: 4px solid {{c.accent}}; background: {{c.infoGround}}; padding: 22px 24px 24px; max-width: 820px">
+<h2 id="lock-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 26px; line-height: 1.25; margin: 0">{{t.lockTitle}}</h2>
+<p style="margin: 8px 0 0; color: {{c.sec}}">{{lockLead}}</p>
+<ul style="margin: 12px 0 0; padding-inline-start: 22px; display: grid; gap: 6px">
+<sc-for list="{{p.lockedList}}" as="li" hint-placeholder-count="4"><li>{{li}}</li></sc-for>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 20px">
+<a href="#" style="background: {{c.accent}}; color: {{c.onAccent}}; text-decoration: none; padding: 12px 20px; font-weight: 600">{{t.lockSubscribe}}</a>
+<a href="#" style="font-size: 16px">{{t.lockSignIn}}</a>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{subs}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="act-h" style="margin-top: 40px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px 20px">
+<h2 id="act-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 26px; margin: 0">{{t.activity}}</h2>
+<div role="group" aria-label="{{t.show}}" style="display: flex; flex-wrap: wrap; border: 1px solid {{c.ink}}">
+<sc-for list="{{tabs}}" as="o" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{o.pressed}}" onClick="{{o.pick}}" style="font: inherit; font-size: 15px; padding: 10px 16px; border: 0; border-inline-end: 1px solid {{c.ink}}; background: {{o.bg}}; color: {{o.fg}}; cursor: pointer; min-height: 44px">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<ul style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid {{c.ink}}">
+<sc-for list="{{activity}}" as="a" hint-placeholder-count="5">
+<li style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid {{c.rule}}">
+<sc-if value="{{a.isLink}}" hint-placeholder-val="{{ true }}"><a href="#" style="font-weight: 600">{{a.title}}</a></sc-if>
+<sc-if value="{{a.isText}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 600">{{a.title}}</span></sc-if>
+<span style="font-size: 15px; color: {{c.sec}}">{{a.meta}}</span>
+</li>
+</sc-for>
+</ul>
+<p style="margin: 10px 0 0; font-size: 14px; color: {{c.label}}">{{activityNote}}</p>
+</section>
+</sc-if>
+
+<section aria-labelledby="rel-h" style="margin-top: 40px">
+<h2 id="rel-h" style="font-family: {{fontHead}}; font-weight: 600; font-size: 22px; margin: 0 0 10px">{{t.related}}</h2>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 28px">
+<sc-for list="{{p.related}}" as="rl" hint-placeholder-count="3"><li><a href="#">{{rl}}</a></li></sc-for>
+</ul>
+</section>
+</main>
+
+<footer style="border-top: 1px solid {{c.rule}}">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px 24px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 15px; color: {{c.label}}">
+<span>{{t.footer}}</span>
+<a href="#">{{t.about}}</a><a href="#">{{t.openData}}</a><a href="#">{{t.privacy}}</a><a href="#">{{t.a11y}}</a><a href="#">{{t.source}}</a>
+</div>
+</footer>
+<p style="max-width: 1200px; margin: 0 auto; padding: 0 24px 24px; font-size: 13px; color: {{c.label}}">{{t.note}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"p":{"editor":null},"t":{"editor":null},"locked":{"editor":"boolean","default":false},"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const EN = {
+      tagline: 'Sweden’s parliament, explained. Open source.', mainNav: 'Main', crumbNav: 'Breadcrumb',
+      news: 'News', dashboards: 'Dashboards', learn: 'Learn', language: 'Language', langName: 'English',
+      account: 'Your account', subscribe: 'Subscribe', inShort: 'In short', keyFigures: 'Key figures',
+      copy: 'Copy', copied: 'Copied', copyCite: 'Copy citation', copiedFigure: 'Copied: {v} {l}, data as of {date}.', copiedCite: 'Citation copied.',
+      copyLabel: 'Copy this figure with its date and source: {v}, {l}',
+      asOf: 'Data as of {date}. Source: CIA open data, built from the Riksdag’s records.',
+      cite: 'How to cite this: Riksdagsmonitor, profile of {name}, data as of {date}, riksdagsmonitor.com/{path}',
+      chartAsOf: 'Data as of {date}.', activity: 'Latest activity', show: 'Show', related: 'On other dashboards',
+      lockTitle: 'Stats and voting record are for subscribers', lockLead: 'Everything above is free. Subscribers also see, for {name}:',
+      lockSubscribe: 'Subscribe to see the full profile', lockSignIn: 'Already a subscriber? Sign in',
+      footer: 'Riksdagsmonitor is open source. Data from the Riksdag and the Citizen Intelligence Agency.',
+      about: 'About', openData: 'Open data', privacy: 'Privacy', a11y: 'Accessibility', source: 'Source code',
+      note: 'Refined mockup for the dashboard review (US-0106). Figures are from the CIA exports; names are placeholders.'
+    };
+    const p = this.props.p ?? {
+      name: 'Member name', initials: 'MN', partyColor: '#006AB3', partyInk: '#ffffff', parent: 'Politician', path: 'profiles/member', role: 'Member of the Riksdag',
+      facts: [{ k: 'Party', v: '[Party]' }, { k: 'In the Riksdag since', v: '[Year]' }],
+      freeFigure: { title: 'Free: attendance in the last year', value: '[NN] %', label: 'Share of the chamber’s votes this member was present for' },
+      summary: 'Two or three sentences on what this person works on and how they vote, in plain words.',
+      figures: [{ value: '[NN] %', label: 'Votes present for' }, { value: '[NN]', label: 'Documents last year' }],
+      asOf: '[date]', barsTitle: 'A finding written as one sentence', barsNote: 'What the bars count, and from which export.',
+      bars: [{ label: 'Item A', value: 90, display: '90 %' }, { label: 'Item B', value: 70, display: '70 %' }],
+      rolesTitle: 'Committees and roles', roles: [{ what: 'Committee', when: 'Since [year]' }],
+      tabs: [{ label: 'Votes', note: '', items: [{ title: 'Item', meta: 'date', href: true }] }], related: ['Politician'],
+      lockedList: ['Key figures', 'Voting record', 'Latest activity']
+    };
+    const t = { ...EN, ...(this.props.t || {}) };
+    const dark = (this.props.theme ?? 'light') === 'dark';
+    const c = dark ? {
+      ground: '#15191f', ink: '#eef0f3', sec: '#c3cad4', label: '#aab3bf', link: '#8fb0ff', linkHover: '#b5caff', band: '#1c222b', rule: '#353c47',
+      input: '#6b7482', accent: '#8fb0ff', onAccent: '#15191f', infoGround: '#1b2333'
+    } : {
+      ground: '#ffffff', ink: '#15191f', sec: '#3d4654', label: '#4a5361', link: '#1f45b5', linkHover: '#15318a', band: '#eef1f6', rule: '#d9dde3',
+      input: '#858e9b', accent: '#1f45b5', onAccent: '#ffffff', infoGround: '#eef2fb'
+    };
+    const rtl = !!(this.props.t && this.props.t.dir === 'rtl');
+    const fill = (s, o) => String(s).replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined ? o[k] : m));
+    const s = this.state || {};
+    const tab = s.tab ?? 0;
+    let max = 0;
+    p.bars.forEach((b) => { max = Math.max(max, b.value); });
+    const bars = p.bars.map((b) => ({ ...b, w: (max ? Math.max(1, Math.round((b.value / max) * 100)) : 0) + '%' }));
+    const tabs = p.tabs.map((o, i) => ({
+      label: o.label, pressed: String(i === tab), bg: i === tab ? c.ink : c.ground, fg: i === tab ? c.ground : c.ink,
+      pick: () => this.setState({ tab: i })
+    }));
+    const cur = p.tabs[tab] || p.tabs[0];
+    const figures = (p.figures || []).map((f, i) => ({
+      ...f, copyText: s.copied === i ? t.copied : t.copy, copyLabel: fill(t.copyLabel, { v: f.value, l: f.label }),
+      copy: () => this.setState({ copied: i })
+    }));
+    const copiedMsg = s.copied === 'cite' ? t.copiedCite : (typeof s.copied === 'number' && figures[s.copied] ? fill(t.copiedFigure, { v: figures[s.copied].value, l: figures[s.copied].label, date: p.asOf }) : '');
+    const locked = !!(this.props.locked ?? p.locked ?? false);
+    return {
+      p, t, c, bars, tabs, figures, locked, subs: !locked,
+      activity: cur.items.map((a) => ({ ...a, isLink: !!a.href, isText: !a.href })), activityNote: cur.note || '',
+      dir: rtl ? 'rtl' : 'ltr', lang: (this.props.t && this.props.t.lang) || 'en',
+      fontText: rtl ? '\'Noto Sans Arabic\', \'Public Sans\', system-ui, sans-serif' : '\'Public Sans\', system-ui, sans-serif',
+      fontHead: rtl ? '\'Noto Naskh Arabic\', \'Source Serif 4\', Georgia, serif' : '\'Source Serif 4\', Georgia, serif',
+      asOfLine: fill(t.asOf, { date: p.asOf }), citeLine: fill(t.cite, { name: p.name, date: p.asOf, path: p.path }),
+      chartAsOf: fill(t.chartAsOf, { date: p.chartAsOf || p.asOf }), lockLead: fill(t.lockLead, { name: p.name }),
+      citeBtn: s.copied === 'cite' ? t.copied : t.copyCite, copyCite: () => this.setState({ copied: 'cite' }), copiedMsg
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -94,11 +94,13 @@ export default defineConfig({
         'js/chart-init.js',
         'js/theme-init.js',
         'js/theme-toggle.js',
-        // Browser-only TS dashboards loaded via `<script>` in HTML
-        // (each one is the migrated replacement for a deleted legacy
-        // `js/*.js` IIFE and is exercised by `cypress/e2e/all-dashboards.cy.js`
-        // and per-dashboard E2E specs, not by unit tests).
-        'src/browser/dashboards/**',
+        // Browser-only dashboard loaders, exercised by
+        // `cypress/e2e/all-dashboards.cy.js` and per-dashboard E2E specs.
+        // US-0106 removed the old dashboard modules and brings the files it
+        // changed (`gate.ts`, `access-policy.ts`) into coverage (NFR5), so
+        // only the two untouched loaders stay excluded.
+        'src/browser/dashboards/coalition-loader.ts',
+        'src/browser/dashboards/stats-loader.ts',
         'src/browser/ui/**',
         'src/browser/cia/dashboard-init.ts',
         'src/browser/cia/election-predictions.ts',
@@ -118,11 +120,7 @@ export default defineConfig({
         // `dom-utils.ts` is exercised by dashboard E2E tests (DOM helpers).
         'src/browser/shared/dom-utils.ts',
         // Browser-only TS scripts loaded via `<script>` in HTML.
-        'scripts/coalition-dashboard.ts',
-        'scripts/committees-dashboard.ts',
         'scripts/back-to-top.ts',
-        'scripts/coalition-dashboard/**',
-        'scripts/committees-dashboard/**',
         // CLI-only scripts not importable in test environment
         // (process.argv parsing, top-level await, file I/O on import).
         'scripts/sync-cia-schemas.ts',

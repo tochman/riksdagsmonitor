@@ -1,0 +1,8 @@
+election_cycle_id,cycle_year,calendar_year,semester,party,total_ballots,participation_rate,win_rate,total_votes,ballots_won,active_members
+2018-2021,4,2021,autumn,S,500,23.54,90.00,5000,450,100
+2018-2021,4,2021,autumn,M,500,23.17,56.00,3500,280,70
+2018-2021,4,2021,autumn,-,500,42.52,50.00,100,250,2
+2022-2025,4,2025,autumn,S,400,86.68,52.00,4800,208,106
+2022-2025,4,2025,autumn,M,400,86.67,99.00,3000,396,68
+2022-2025,4,2025,autumn,-,400,78.72,40.00,100,160,2
+2026-2029,1,2026,autumn,M,455,90.09,100.00,3000,455,67

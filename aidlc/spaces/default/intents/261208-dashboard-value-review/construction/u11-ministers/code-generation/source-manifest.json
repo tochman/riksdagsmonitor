@@ -1,0 +1,205 @@
+{
+  "stage": "code-generation",
+  "unit": "u11-ministers",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cia-data/summaries/ministers-bills.csv"
+    },
+    {
+      "path": "cia-data/summaries/ministers-history.csv"
+    },
+    {
+      "path": "cia-data/summaries/ministers-people.csv"
+    },
+    {
+      "path": "cia-data/summaries/profile-index.csv"
+    },
+    {
+      "path": "cypress/e2e/all-dashboards.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/_helpers.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/ministers.cy.js"
+    },
+    {
+      "path": "cypress/e2e/profiles.cy.js"
+    },
+    {
+      "path": "cypress/fixtures/csv-contracts.json"
+    },
+    {
+      "path": "dashboards/ministers.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/dates.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/module-api.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/ministers.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/profiles.ts"
+    },
+    {
+      "path": "scripts/generate-content-pages/profiles.ts"
+    },
+    {
+      "path": "src/browser/cia/csv-contracts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/ministers-history.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/ministers-top.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/ministers.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/ministers.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/ministers.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/profiles.ts"
+    },
+    {
+      "path": "src/browser/dashboards/ministry-dashboard.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "src/browser/main.ts"
+    },
+    {
+      "path": "src/browser/profiles/minister-figures.ts"
+    },
+    {
+      "path": "src/browser/profiles/profile-view.ts"
+    },
+    {
+      "path": "tests/dashboard-cia-data-absolute-paths.test.ts"
+    },
+    {
+      "path": "tests/dashboard-csv-integrity.test.js"
+    },
+    {
+      "path": "tests/dashboard-framework/chart-globals.test.ts"
+    },
+    {
+      "path": "tests/dashboard-framework/helpers.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/ministers-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/profiles-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/existing.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/ministers-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/ministers-page-entry.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/ministers.test.ts"
+    },
+    {
+      "path": "tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "path": "tests/fixtures/analytics/government-roles.csv"
+    },
+    {
+      "path": "tests/fixtures/analytics/ministry-productivity-matrix.csv"
+    },
+    {
+      "path": "tests/fixtures/analytics/ministry-productivity-sample.csv"
+    },
+    {
+      "path": "tests/fixtures/dashboard-views/ministry-effectiveness.csv"
+    },
+    {
+      "path": "tests/fixtures/public-pages/profiles/profile-index.csv"
+    },
+    {
+      "path": "tests/generate-content-pages/profiles.test.ts"
+    },
+    {
+      "path": "tests/profiles/fixtures.ts"
+    },
+    {
+      "path": "tests/profiles/profile-view.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "tests/public-pages/ministers-page.test.ts"
+    }
+  ]
+}

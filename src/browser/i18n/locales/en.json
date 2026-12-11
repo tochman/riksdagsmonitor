@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Skip to main content",
-    "politician_career_productivity_analytics": "👤 Politician Career & Productivity Analytics",
-    "comprehensive_analysis_of_sweden_s": "Comprehensive analysis of Sweden's 349 Members of Parliament: career trajectories, productivity metrics, and influence rankings based on CIA intelligence data.",
-    "work_in_progress_demo_data": "⚠️ Work In Progress - Demo Data",
-    "this_dashboard_is_currently_under": "This dashboard is currently under development and displays <strong>placeholder/sample data</strong> for demonstration purposes.",
-    "real_cia_csv_data_integration": "Real CIA CSV data integration is pending. Do not use these visualizations for decision-making.",
-    "top_10_most_productive": "📊 Top 10 Most Productive",
-    "loading_data": "Loading data...",
-    "top_10_most_influential": "🌟 Top 10 Most Influential",
-    "top_10_rising_stars": "⭐ Top 10 Rising Stars",
-    "top_10_most_controversial": "⚡ Top 10 Most Controversial",
-    "career_trajectory_analysis": "📈 Career Trajectory Analysis",
-    "productivity_vs_influence": "💼 Productivity vs. Influence",
-    "experience_distribution": "🎓 Experience Distribution",
-    "page_title": "Politician Career & Productivity Analytics | Riksdagsmonitor"
+    "page_title": "Politician: what each member of the Riksdag does | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Skip to main content",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "Most recent anomalies with details",
       "more_dashboards": "🚨 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🚨 Anomaly Detection & Early Warning System | Riksdagsmonitor"
+      "page_title": "Unusual activity: the quarters that stood far from the Riksdag’s usual pattern since 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Skip to main content",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Data Attribution:</strong> Visualizations powered by CIA Platform intelligence exports. Data updates weekly from Swedish Parliament open data APIs.",
       "more_dashboards": "🤝 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🤝 Coalition & Voting Pattern Analysis | Riksdagsmonitor"
+      "page_title": "Coalitions: which parties vote alike, and how often | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Skip to main content",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data by Citizen Intelligence Agency Platform</strong> | Updated from GitHub sample data | 24-hour caching",
       "more_dashboards": "🗳️ More dashboards",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Election Cycle Intelligence (1994-2034) | Riksdagsmonitor"
+      "page_title": "Election cycle: votes and documents through the four-year term | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Skip to main content",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "View data as accessible table",
       "more_dashboards": "🎖️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🎖️ Government Minister Risk & Influence | Riksdagsmonitor"
+      "page_title": "Ministers: what each ministry has sent to the Riksdag, and who leads it | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Skip to main content",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Doughnut chart displaying momentum indicator scores for each party with percentile benchmarks.",
       "more_dashboards": "🏛️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Party Performance & Effectiveness | Riksdagsmonitor"
+      "page_title": "Parties: how each party has voted and won votes, this term and the last | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Skip to main content",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | Updated Daily",
       "more_dashboards": "⚠️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Skip to main content",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risk scores calculated using 45 transparency rules across 4 domains (politician, party, committee, ministry). Anomaly detection uses P90 (warning) and P99 (critical) statistical thresholds.</em>",
       "more_dashboards": "⚠️ More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"seasonal-patterns.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seasonal Activity Patterns (2002-2025)</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a>",
-      "page_title": "⚠️ Risk Assessment & Anomaly Detection | Riksdagsmonitor"
+      "page_title": "Risk: warning signs in members’ records, per party | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Skip to main content",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | Updated Daily",
       "more_dashboards": "📅 More dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Election Cycle Intelligence (1994-2034)</span></a> <a href=\"parties.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Party Performance &amp; Effectiveness</span></a> <a href=\"committees.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Committee Performance &amp; Network Analytics</span></a> <a href=\"coalitions.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalition &amp; Voting Pattern Analysis</span></a> <a href=\"pre-election.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)</span></a> <a href=\"anomaly-detection.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaly Detection &amp; Early Warning System</span></a> <a href=\"ministers.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Government Minister Risk &amp; Influence</span></a> <a href=\"risk.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risk Assessment &amp; Anomaly Detection</span></a>",
-      "page_title": "📅 Seasonal Activity Patterns (2002-2025) | Riksdagsmonitor"
+      "page_title": "Seasonal patterns: votes and documents per quarter against the average since 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "Pairs of parties compared",
       "votesHeld": "Votes held",
       "perYear": "Votes per year",
-      "unusualQuarters": "Unusual quarters",
-      "criticalQuarters": "Very unusual quarters",
       "bills": "Government bills",
       "members": "Members counted",
       "highest": "Highest: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "Votes held",
       "quarter": "Quarter {{quarter}}",
       "quarterHeading": "Quarter",
-      "kind": "Kind",
       "bills": "Government bills",
       "riskScore": "Average risk score",
       "riskLevel": "Risk level",
@@ -874,7 +857,53 @@
     "retry": "Try again",
     "loading": "Loading the data…",
     "moreCharts": "More charts",
-    "showValues": "Show the values"
+    "showValues": "Show the values",
+    "inShort": "In short",
+    "keyFigures": "Key figures",
+    "na": {
+      "value": "n/a",
+      "reason": "Nothing to count in this period.",
+      "noVotes": "No votes were held in this period."
+    },
+    "asOf": {
+      "figures": "Data as of {{date}}. Source: CIA open data, built from the Riksdag’s records.",
+      "chart": "Data as of {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, data as of {{date}}. Source: CIA open data, {{url}}",
+      "noDate": "{{value}} {{label}}. Source: CIA open data, {{url}}"
+    },
+    "cite": {
+      "line": "How to cite this: Riksdagsmonitor, “{{name}}” dashboard, data as of {{date}}, {{url}}",
+      "noDate": "How to cite this: Riksdagsmonitor, “{{name}}” dashboard, {{url}}"
+    },
+    "copy": {
+      "button": "Copy",
+      "done": "Copied",
+      "citation": "Copy citation",
+      "label": "Copy this figure with its date and source: {{value}}, {{label}}",
+      "copiedFigure": "Copied: {{text}}",
+      "copiedCitation": "Citation copied.",
+      "fallback": "Copying is not available here. The text is selected: copy it with Ctrl+C or Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Pick a bar to see {{what}} behind it.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Close",
+      "loading": "Loading {{what}}…",
+      "failedTitle": "These details didn’t load.",
+      "failedBody": "The chart and the rest of the page still work.",
+      "openData": "Open data",
+      "emptyTitle": "Nothing behind this value.",
+      "emptyWhy": "There is nothing behind this value in the data."
+    },
+    "failed": {
+      "hint": "The rest of the page still works. If it keeps failing, the raw CSV is on the open data page.",
+      "openData": "Open data page"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "The seats held now by each party's members serving in the Riksdag. Seats counted: {{total}}."
     },
     "parties": {
-      "title": "Votes recorded per party",
-      "finding": "{{period}}: {{party}} members had the most recorded votes ({{count}})",
-      "explainer": "Each party's recorded votes in the year: yes, no, abstain and absent. Bigger parties record more votes. Votes recorded: {{total}}."
+      "title": "Parties",
+      "lede": "How each party has voted and won votes, this term and the last.",
+      "comparison": "{{year}} (last term)",
+      "finding": {
+        "government": "The government side wins nearly every vote; the {{parties}} have lost the most ground",
+        "governmentOnly": "The government side wins nearly every vote",
+        "top": "The {{party}} were on the winning side most often; the {{parties}} have lost the most ground",
+        "topOnly": "The {{party}} were on the winning side most often"
+      },
+      "summary": {
+        "top": "The {{parties}} were on the winning side of {{share}} of votes in {{year}}, and the {{next}} of {{nextShare}}.",
+        "topOnly": "The {{parties}} were on the winning side of {{share}} of votes in {{year}}.",
+        "leftGovernment": "The {{parties}}, in government in {{compareYear}} and winning {{then}} votes then, are in opposition now and win {{now}}.",
+        "leftGovernmentPercent": "The {{parties}}, in government in {{compareYear}} and winning {{then}} of votes then, are in opposition now and win {{now}}.",
+        "fall": "The {{party}} lost the most ground since {{compareYear}}, from {{then}} of votes to {{now}}.",
+        "pick": "Pick a party to see which of its members have broken ranks."
+      },
+      "share": {
+        "quarter": "one in four",
+        "third": "one in three",
+        "half": "about half",
+        "twoThirds": "two in three",
+        "threeQuarters": "three in four",
+        "nineTenths": "nine in ten",
+        "orFewer": "{{share}} or fewer"
+      },
+      "figure": {
+        "topShare": "Votes in {{year}} the {{party}} ended on the winning side of",
+        "votesHeld": "Votes held in the chamber in {{year}}",
+        "largestFall": "Fall in the {{party}}’s winning share since {{compareYear}}, in percentage points",
+        "largestFallNone": "Largest fall in a party’s winning share since {{compareYear}}, in percentage points",
+        "presence": "Share of the chamber’s votes members were present for in {{year}}"
+      },
+      "na": {
+        "noCompare": "The data has no winning shares for four years earlier.",
+        "noFall": "No party won a smaller share of votes than four years earlier.",
+        "noPresence": "The attendance data has no votes for this year."
+      },
+      "explainer": "Share of votes each party was on the winning side of. Thick bar {{year}}, thin bar {{compareYear}}, the same year of the last term.",
+      "source": "Source: the party performance export, votes won (ballots_won) out of votes held (total_ballots); presence from the yearly party votes export (vote_count, absent).",
+      "table": {
+        "caption": "Share of votes each party was on the winning side of in {{year}} and {{compareYear}}",
+        "change": "Change (points)",
+        "won": "Votes won in {{year}}"
+      },
+      "drill": {
+        "title": "members who voted against the party line",
+        "what": "the members",
+        "link": "Open these members in the Politician dashboard",
+        "more": "{{count}} members, current and former, have voted against the party line at least once.",
+        "moreOne": "1 member, current or former, has voted against the party line at least once.",
+        "note": "All-time totals from the voting anomaly export, which gives no date.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} votes against the party",
+        "votesOne": "1 vote against the party",
+        "noProfile": "{{detail}} · former member, no profile",
+        "none": "No member of this party has voted against the party line in the data."
+      },
+      "youGet": {
+        "summary": "Which parties win the most votes this year, and which have lost ground since the last term.",
+        "figures": "The top winning share, votes held, the largest fall and the chamber’s presence, with date and source.",
+        "comparison": "Each party’s share of votes won, this year against the same year last term.",
+        "drill": "The members who voted against their party, party by party."
+      }
+    },
+    "partiesHistory": {
+      "title": "How has each party done since 2002?",
+      "lead": "Winning-side share per party, year by year.",
+      "explainer": "Share of votes each party was on the winning side of, {{first}} to {{last}}. A year with no data for a party is a gap. Source: the party performance export (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "How often is each party present?",
+      "lead": "Attendance per party, year by year.",
+      "explainer": "Share of the votes each party’s members were present for, {{first}} to {{last}}. Source: the yearly party votes export (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Who is gaining ground?",
+      "lead": "Change in each party’s winning share over the last three years.",
+      "series": "Change {{from}} to {{to}}, in percentage points",
+      "explainer": "Change in each party’s share of votes won from {{from}} to {{to}}, in percentage points. Parties without a share in both years are left out. Source: the party performance export (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Each party’s share of votes won in {{from}} and {{to}}, and the change",
+        "change": "Change (points)"
+      }
     },
     "committees": {
-      "title": "Documents per committee",
-      "finding": "{{period}}: {{committee}} handled the most documents ({{count}})",
-      "explainer": "The documents each committee handled in the year. Documents counted: {{total}}."
+      "title": "Committees",
+      "lede": "What each committee handles, and how the chamber decides on its reports.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} handles the most documents; most committees handle fewer than four years ago",
+      "findingMore": "{{committee}} handles the most documents; most committees handle more than four years ago",
+      "findingPlain": "{{committee}} handles the most documents",
+      "summary": {
+        "busiestFewer": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, though fewer than in {{compareYear}}.",
+        "busiestMore": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, more than in {{compareYear}}.",
+        "busiestSame": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}, as many as in {{compareYear}}.",
+        "busiestOnly": "The {{committee}} Committee handled the most documents in {{year}}, {{count}}.",
+        "trendMostFewer": "Most committees handled less than four years ago; {{risers}} handled more.",
+        "trendAllFewer": "Every committee handled less than four years ago.",
+        "trendCount": "{{fell}} of {{total}} committees handled less than four years ago.",
+        "decisionsAll": "The chamber backed the committee in every decision; {{share}} were settled by a vote.",
+        "decisionsNearly": "The chamber backed the committee in nearly every decision; {{share}} were settled by a vote.",
+        "decisionsShare": "The chamber backed the committee in {{won}} of decisions; {{share}} were settled by a vote."
+      },
+      "figure": {
+        "busiest": "Documents the {{committee}} Committee handled in {{year}}, the most",
+        "reports": "Committee reports the chamber decided in {{year}}",
+        "byVote": "Decisions in {{year}} settled by a vote rather than acclamation",
+        "largestFall": "Fall in the {{committee}} Committee’s documents since {{compareYear}}, the largest",
+        "largestFallNone": "Largest fall in a committee’s documents since {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "The data has no decided committee reports for this year.",
+        "noFall": "No committee handled fewer documents than four years earlier.",
+        "noCompare": "The data has no documents for four years earlier."
+      },
+      "explainer": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Top {{shown}} of {{total}} committees. Joint committees are not included.",
+      "explainerAll": "Documents each committee handled. Thick bar {{year}}, thin bar {{compareYear}}. Joint committees are not included.",
+      "table": {
+        "caption": "Documents each committee handled in {{year}} and {{compareYear}}"
+      },
+      "drill": {
+        "title": "latest reports and how the chamber decided",
+        "what": "the latest reports",
+        "link": "Open every committee report on the Riksdag’s site",
+        "item": "{{title}} ({{report}})",
+        "more": "The {{count}} newest reports the chamber has decided.",
+        "moreOne": "The newest report the chamber has decided.",
+        "none": "The chamber has not decided any of this committee’s reports in the data.",
+        "acclamationWon": "{{date}} · by acclamation, the committee’s proposal won",
+        "acclamationLost": "{{date}} · by acclamation, the committee’s proposal did not win every point",
+        "voteWon": "{{date}} · by vote, the committee’s proposal won",
+        "voteLost": "{{date}} · by vote, the committee’s proposal did not win every point"
+      },
+      "youGet": {
+        "summary": "Which committee was busiest, and how the chamber decided on the reports.",
+        "figures": "Documents, reports decided and the share settled by a vote, with date and source.",
+        "comparison": "The busiest committees, against four years earlier.",
+        "drill": "The newest reports behind a committee, and how they were decided."
+      },
+      "names": {
+        "au": "Labour Market",
+        "bou": "Housing",
+        "cu": "Civil Affairs",
+        "fiu": "Finance",
+        "fou": "Defence",
+        "juu": "Justice",
+        "kru": "Cultural Affairs",
+        "ku": "Constitution",
+        "lu": "Law",
+        "mju": "Environment and Agriculture",
+        "nu": "Industry and Trade",
+        "sfu": "Social Insurance",
+        "sku": "Taxation",
+        "sou": "Health and Welfare",
+        "tu": "Transport and Communications",
+        "ubu": "Education",
+        "ufou": "Foreign Affairs and Defence",
+        "uu": "Foreign Affairs"
+      }
+    },
+    "committeesYearly": {
+      "title": "How much does each committee deliver, year by year?",
+      "lead": "Documents per committee since 2002.",
+      "explainer": "Documents each committee handled per year, {{first}} to {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "When are committees busiest?",
+      "lead": "Reports per committee by quarter.",
+      "explainer": "Reports per committee in each quarter of {{year}}, by the date each report was created. Reports counted: {{total}}."
     },
     "coalitions": {
-      "title": "How often parties vote alike",
-      "finding": "{{pair}} voted the same way most often: in {{share}} of the votes both took part in",
-      "explainer": "For each pair of parties, the share of votes where both voted the same way. Members outside a party are left out. Pairs compared: {{pairs}}."
+      "title": "Coalitions",
+      "lede": "Which parties vote alike, and how often.",
+      "pairLabel": "{{one}} and {{two}}",
+      "finding": {
+        "group": "Each pair among {{parties}} agrees in {{share}} of votes; no pair on the left comes close",
+        "groupClose": "Each pair among {{parties}} agrees in {{share}} of votes; the closest pair on the left, {{otherPair}}, agrees in {{otherShare}}",
+        "pair": "{{pair}} agree in {{share}} of votes; no pair on the left comes close",
+        "pairClose": "{{pair}} agree in {{share}} of votes; the closest pair on the left, {{otherPair}}, agrees in {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Each pair among the {{parties}} voted the same way in {{share}} of votes, the closest pairs in the chamber, counted over all years in the data.",
+        "closePair": "The {{first}} and {{second}} voted the same way in {{share}} of votes, the closest pair in the chamber, counted over all years in the data.",
+        "otherSide": "On the other side, the closest partner of the {{party}} is the {{partner}}, ahead of the {{third}}.",
+        "pick": "Pick a pair to see where it split."
+      },
+      "figure": {
+        "closest": "Votes where the {{first}} and {{second}} voted alike",
+        "left": "The closest pair on the left: {{first}} and {{second}}",
+        "leftNone": "The closest pair on the left",
+        "newcomer": "{{other}} and {{party}}, the closest pair with {{code}}",
+        "compared": "Votes compared for each pair",
+        "comparedFewer": "Votes compared for each pair ({{count}} for pairs with {{party}})",
+        "comparedSince": "Votes compared for each pair ({{count}} for pairs with {{party}}, which entered the Riksdag in {{year}})"
+      },
+      "na": {
+        "noOther": "Every pair in the data includes one of the closest parties."
+      },
+      "note": "Share of votes where both parties voted the same way, all years together. Top {{shown}} of {{total}} pairs.",
+      "noteAll": "Share of votes where both parties voted the same way, all years together. All {{total}} pairs.",
+      "dated": "The data date is when the export was last refreshed: the export adds up all years and has no date column.",
+      "source": "Source: the coalition alignment export, votes agreed (aligned_votes) out of shared votes (shared_votes); the votes behind a pair from the ballot export (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Share of votes where both parties voted the same way, the {{shown}} closest pairs",
+        "agreed": "Votes agreed"
+      },
+      "drill": {
+        "title": "votes where the pair split, {{session}}",
+        "titleAll": "votes where the pair split",
+        "what": "the votes",
+        "link": "Open every vote where this pair split",
+        "allYears": "Over all years: of {{shared}} shared votes they agreed in {{agreed}}.",
+        "session": "The votes below are from session {{session}}, the newest with vote-by-vote records: {{votes}} votes, the last on {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "yes",
+        "no": "no",
+        "none": "They voted the same way in all {{votes}} votes of {{session}}.",
+        "noVotes": "The two parties did not both vote in {{session}}.",
+        "newest": "Their newest split in the records was on {{date}} ({{report}}).",
+        "never": "They never took opposite sides in the records."
+      },
+      "youGet": {
+        "summary": "Which pairs of parties vote alike most often, and how the other side compares.",
+        "figures": "The closest pairs, on the left and with SD, and the votes compared, with date and source.",
+        "comparison": "How often each pair of parties votes alike, the ten closest side by side.",
+        "drill": "The votes where a pair split, each linked to the vote."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Which parties vote alike, in every pair?",
+      "lead": "Every pair of parties, all years together.",
+      "explainer": "Share of votes where both parties voted the same way, all years together, for all {{total}} pairs. Source: the coalition alignment export (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Share of votes where both parties voted the same way, all {{total}} pairs"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Which blocs hold together?",
+      "lead": "Agreement inside the government and inside the opposition, per session.",
+      "session": "Session",
+      "government": "Government parties",
+      "opposition": "Opposition parties",
+      "explainer": "The average agreement between each pair of parties on the same side, {{first}} to {{last}}: in every vote, each pair of government parties that both took a side is compared, and each pair of opposition parties; the line is the share of those comparisons where the two parties voted the same way. The government is every party with a minister on the vote’s date. A session with a one-party government has no government value. Source: the ballot export (party_yes_votes, party_no_votes) and the government roles export.",
+      "table": {
+        "caption": "Agreement inside the government parties and inside the opposition parties, per session",
+        "government": "Agreement among government parties",
+        "opposition": "Agreement among opposition parties"
+      }
     },
     "electionCycle": {
-      "title": "Votes per year in each term",
-      "finding": "{{period}}: most votes were held in {{year}} ({{count}})",
-      "explainer": "The votes held in each year of the term. A year counts in the term it starts in. Years counted: {{years}}."
+      "title": "Election cycle",
+      "lede": "How the Riksdag’s work rises and falls over the four years between elections.",
+      "termThis": "this term",
+      "termNamed": "the {{years}} term",
+      "series": {
+        "this": "This term ({{years}})",
+        "last": "Last term ({{years}})",
+        "term": "Term {{years}}",
+        "before": "Term before ({{years}})"
+      },
+      "yearLabel": "Year {{n}} ({{year}})",
+      "yearPart": "Year {{n}} ({{year}}, January–{{month}} only)",
+      "periodPart": "{{year}} (January–{{month}})",
+      "findingRoseBelow": "Votes rose each full year of {{term}}, but stayed below the last term",
+      "findingRoseAbove": "Votes rose each full year of {{term}}, and stayed above the last term",
+      "findingRose": "Votes rose each full year of {{term}}",
+      "findingBelow": "Votes in {{term}} stayed below the last term",
+      "findingAbove": "Votes in {{term}} stayed above the last term",
+      "findingPlain": "Votes per year of {{term}}, against the last term",
+      "summary": {
+        "roseBelow": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}, but fewer than in the same years of the last term.",
+        "roseAbove": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}, and more than in the same years of the last term.",
+        "rose": "The chamber held more votes in each full year of {{term}}, from {{first}} in {{firstYear}} to {{last}} in {{lastYear}}.",
+        "heldBelow": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}, fewer than in the same years of the last term.",
+        "heldAbove": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}, more than in the same years of the last term.",
+        "held": "The chamber held {{first}} votes in {{firstYear}} and {{last}} in {{lastYear}}.",
+        "single": "The chamber held {{count}} votes in {{year}}.",
+        "singleCompare": "The chamber held {{count}} votes in {{year}}, against {{compare}} in {{compareYear}}, the same year of the last term.",
+        "documents": "{{year}} brought {{count}} documents.",
+        "documentsSince": "{{year}} brought {{count}} documents, the most in a single year since {{since}}.",
+        "documentsMost": "{{year}} brought {{count}} documents, the most of any year since {{first}}.",
+        "documentsPart": "{{year}} brought {{count}} documents up to the end of {{month}}.",
+        "pick": "Pick a year to compare it with last term."
+      },
+      "ordinal": {
+        "1": "the first year of the term",
+        "2": "the second year of the term",
+        "3": "the third year of the term",
+        "4": "the fourth year of the term"
+      },
+      "figure": {
+        "votes": "Votes in {{year}}, {{ordinal}}",
+        "votesPart": "Votes in {{year}} up to the end of {{month}}, {{ordinal}}",
+        "documents": "Documents in {{year}}",
+        "documentsSince": "Documents in {{year}}, the most since {{since}}",
+        "documentsMost": "Documents in {{year}}, the most of any year since {{first}}",
+        "documentsPart": "Documents in {{year}} up to the end of {{month}}",
+        "attendance": "Members present for votes in {{year}}",
+        "lastTerm": "Votes in {{compareYear}}, year {{n}} of the last term"
+      },
+      "na": {
+        "noValue": "The data has no value for this year.",
+        "noCompare": "The data has no votes for the same year of the last term."
+      },
+      "explainer": "Votes in the chamber per year of the term. Wide column {{term}}, narrow column the same year last term.",
+      "explainerSpring": "{{year}} holds the spring only; the autumn after the election is not in the data yet.",
+      "explainerPart": "{{year}} holds January–{{month}} only; the rest of the year is not in the data yet.",
+      "pandemic": "Attendance was low in 2020 and 2021: during the COVID-19 pandemic the parties agreed that fewer members would take part in votes.",
+      "table": {
+        "caption": "Votes per year of the term, {{years}} against {{compareYears}}",
+        "yearOfTerm": "Year of the term"
+      },
+      "drill": {
+        "title": "the year in figures",
+        "what": "the year in figures",
+        "link": "Open every year since {{first}}",
+        "more": "{{year}} against {{compareYear}}, the same year last term.",
+        "none": "The data has no figures for this year.",
+        "votes": "Votes",
+        "votesWas": "{{count}} (was {{compare}})",
+        "documents": "Documents",
+        "motions": "Motions",
+        "bills": "Government bills",
+        "attendance": "Attendance"
+      },
+      "youGet": {
+        "summary": "How the votes moved through the term, and the year with the most documents.",
+        "figures": "Votes, documents and attendance for the year, with date and source.",
+        "comparison": "Each year of the term against the same year last term.",
+        "drill": "The year in figures: votes, documents, motions, bills and attendance."
+      }
+    },
+    "electionCycleParties": {
+      "title": "How does each party behave through the term?",
+      "lead": "Winning share per party, half-year by half-year.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (one quarter)",
+      "halfHeading": "Half-year",
+      "firstHalf": "the first half of {{year}}",
+      "secondHalf": "the second half of {{year}}",
+      "explainer": "Winning share per party, half-year by half-year, from {{first}} to {{last}}. The data gives the share per quarter only, so each half-year is the plain mean of its quarters; the data covers this term only. Unusual values, such as 0%, are shown as the data gives them."
+    },
+    "electionCycleTerms": {
+      "title": "Is this term like the ones before?",
+      "lead": "Votes and documents per year of the term, since 2002.",
+      "yearN": "Year {{n}}",
+      "yearHeading": "Year of the term",
+      "termPartial": "{{term}} ({{years}} only)",
+      "termPartYear": "{{term}} ({{year}}: January–{{month}})",
+      "explainer": "Votes in the chamber per year of the term, one line per term since {{first}}. The table also lists each year’s documents. A year counts in the term it starts in.",
+      "explainerPartial": "The {{term}} term starts before the data, so its line holds only the years the data has.",
+      "table": {
+        "caption": "Votes and documents in each year of each term",
+        "term": "Term",
+        "votes": "Votes",
+        "documents": "Documents"
+      }
     },
     "seasonalPatterns": {
       "title": "Votes per quarter",
-      "finding": "{{period}}: the busiest quarter was {{quarter}} (votes held: {{count}})",
-      "explainer": "The votes held in each quarter of the year. Votes counted: {{total}}."
+      "lede": "When in the year the Riksdag votes, and when it writes.",
+      "quarters": {
+        "short": { "1": "Jan–Mar", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Oct–Dec" },
+        "long": { "1": "January–March", "2": "April–June", "3": "July–September", "4": "October–December" },
+        "words": { "1": "January to March", "2": "April to June", "3": "July to September", "4": "October to December" },
+        "from": { "1": "January", "2": "April", "3": "July", "4": "October" },
+        "to": { "1": "March", "2": "June", "3": "September", "4": "December" },
+        "note": { "3": "the summer break", "4": "the motion period" },
+        "peak": { "1": "in January to March", "2": "before the summer break", "3": "in July to September", "4": "in October to December" },
+        "peakWords": { "1": "January to March", "2": "April to June, before the summer break", "3": "July to September", "4": "October to December" }
+      },
+      "series": {
+        "average": "Average {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Votes peak {{when}}; {{year}} had more than usual",
+        "fewer": "Votes peak {{when}}; {{year}} had fewer than usual",
+        "same": "Votes peak {{when}}; {{year}} had as many as usual",
+        "plain": "Votes peak {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Most votes fall in {{quarter}}, and {{year}} had more than usual: {{count}} against an average of {{average}}.",
+          "fewer": "Most votes fall in {{quarter}}, and {{year}} had fewer than usual: {{count}} against an average of {{average}}.",
+          "same": "Most votes fall in {{quarter}}, and {{year}} had as many as usual: {{count}}.",
+          "plain": "Most votes fall in {{quarter}}: an average of {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "January to March brings most of the year’s documents.",
+            "2": "April to June brings most of the year’s documents.",
+            "3": "July to September brings most of the year’s documents.",
+            "4": "Autumn is for writing: October to December brings most of the year’s documents."
+          },
+          "top": "In {{year}}, {{quarter}} brought more documents than any other quarter."
+        },
+        "pick": "Pick a quarter for its figures."
+      },
+      "figure": {
+        "votes": "Votes in {{quarter}} {{year}}",
+        "votesNoted": "Votes in {{quarter}} {{year}}, {{note}}",
+        "average": "Votes in an average {{quarter}} since {{first}}",
+        "documents": "Documents in {{quarter}} {{year}}",
+        "documentsNoted": "Documents in {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Documents in the busiest quarter of {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this quarter."
+      },
+      "explainer": {
+        "main": "Votes in the chamber per quarter. Wide column {{year}}, narrow column the average since {{first}}.",
+        "fullYear": "The figures run to the end of {{year}}, the newest full year.",
+        "fullYearPartial": "The figures run to the end of {{year}}, the newest full year ({{partial}} holds {{months}}).",
+        "average": "Each average is of the years with a row for that quarter; {{quarter}} has a row for {{count}} of the years {{from}}–{{to}}.",
+        "averageAll": "Each average is of the years {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Votes per quarter in {{year}} and on average since {{first}}",
+        "quarter": "Quarter"
+      },
+      "drill": {
+        "title": "the quarter in figures",
+        "what": "the quarter in figures",
+        "link": "Open every quarter since {{first}}",
+        "more": "{{quarter}} {{year}} against the average since {{first}}.",
+        "none": "The data has no figures for this quarter.",
+        "votes": "Votes",
+        "documents": "Documents",
+        "withAverage": "{{count}} (average {{average}})"
+      },
+      "youGet": {
+        "summary": "When in the year the votes and the documents come, and how the newest year compares.",
+        "figures": "Votes in the busiest and the quietest quarter, the average, and documents in the motion period, with date and source.",
+        "comparison": "Each quarter of the newest year against the average since 2002.",
+        "drill": "The quarter in figures: votes and documents against the average."
+      }
     },
     "preElection": {
-      "title": "The last quarter of each year before the election",
-      "finding": "Votes held in the last quarter of {{year}}: {{count}}",
-      "explainer": "The October to December quarter of each year before the election, compared with the year before. Years counted: {{years}}."
+      "title": "Pre-election",
+      "lede": "How the Riksdag works in the autumn of an election year, compared with other autumns.",
+      "measure": "Measure",
+      "measures": {
+        "votes": "Votes",
+        "documents": "Documents"
+      },
+      "series": {
+        "election": "Election autumn",
+        "usual": "Usual autumn"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Since {{year}}, election autumns have brought far fewer votes than usual",
+          "since": "Since {{year}}, election autumns have brought fewer votes than usual",
+          "below": "In {{year}}, the election autumn brought fewer votes than usual",
+          "above": "In {{year}}, the election autumn brought more votes than usual",
+          "plain": "Votes in each election autumn against a usual autumn"
+        },
+        "documents": {
+          "sinceFar": "Since {{year}}, election autumns have brought far fewer documents than usual",
+          "since": "Since {{year}}, election autumns have brought fewer documents than usual",
+          "below": "In {{year}}, the election autumn brought fewer documents than usual",
+          "above": "In {{year}}, the election autumn brought more documents than usual",
+          "plain": "Documents in each election autumn against a usual autumn"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Since {{since}} the chamber has held far fewer votes in election autumns than in a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "since": "Since {{since}} the chamber has held fewer votes in election autumns than in a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "below": "In {{year}} the chamber held {{count}} votes in the election autumn, fewer than the {{usual}} of a usual autumn.",
+          "above": "In {{year}} the chamber held {{count}} votes in the election autumn, more than the {{usual}} of a usual autumn.",
+          "plain": "In {{year}} the chamber held {{count}} votes in the election autumn; a usual autumn has {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Since {{since}} election autumns have brought far fewer documents than a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "since": "Since {{since}} election autumns have brought fewer documents than a usual autumn: {{count}} in {{year}} against {{usual}}.",
+          "below": "In {{year}} the election autumn brought {{count}} documents, fewer than the {{usual}} of a usual autumn.",
+          "above": "In {{year}} the election autumn brought {{count}} documents, more than the {{usual}} of a usual autumn.",
+          "plain": "In {{year}} the election autumn brought {{count}} documents; a usual autumn has {{usual}}."
+        },
+        "documentsHoldUp": "Documents hold up better.",
+        "bothChanges": "In {{year}}, votes changed by {{votes}} and documents by {{documents}} against a usual autumn.",
+        "notYet": "The autumn of {{year}} is not in the data yet.",
+        "pick": "Pick an election to see how its autumn compared."
+      },
+      "figure": {
+        "votes": "Votes in October–December {{year}}, the last election autumn",
+        "usual": "Votes in a usual October–December",
+        "change": "{{year}} against a usual autumn",
+        "attendance": "Members present for votes in autumn {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this autumn."
+      },
+      "explainer": {
+        "votes": "Votes in the chamber in October–December of each election year. Wide column the election autumn, narrow column a usual autumn.",
+        "documents": "Documents in October–December of each election year. Wide column the election autumn, narrow column a usual autumn."
+      },
+      "usualNote": "A usual autumn: the average October–December of years without an election, {{from}}–{{to}}.",
+      "notYetNote": "October–December {{year}} is not in the data yet.",
+      "unusualNote": "“How unusual” is the data’s own classification.",
+      "unusual": {
+        "NORMAL": "Normal",
+        "ELEVATED": "Elevated",
+        "NOTABLE": "Notable"
+      },
+      "table": {
+        "caption": {
+          "votes": "Votes in October–December of each election year against a usual autumn",
+          "documents": "Documents in October–December of each election year against a usual autumn"
+        },
+        "year": "Election year",
+        "change": "Against usual"
+      },
+      "drill": {
+        "title": "that autumn against a usual one",
+        "what": "that autumn in figures",
+        "link": "Open every autumn since {{first}}",
+        "more": "October–December {{year}} against the average autumn.",
+        "none": "The data has no figures for this autumn.",
+        "votes": "Votes",
+        "votesChange": "{{count}} ({{change}} against usual)",
+        "documents": "Documents",
+        "attendance": "Attendance",
+        "unusual": "How unusual"
+      },
+      "youGet": {
+        "summary": "How election autumns compare with a usual autumn, in votes and documents.",
+        "figures": "Votes in the last election autumn and in a usual one, the change and attendance, with date and source.",
+        "comparison": "Each election autumn since 2002 against a usual autumn.",
+        "drill": "That autumn in figures: votes, documents, attendance and how unusual it was."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "What happens in the last year before an election?",
+      "lead": "Votes and documents per quarter in each election year.",
+      "yearPart": "{{year}} ({{span}} only)",
+      "explainer": "Votes in the chamber per quarter of each election year since {{first}}; the table also lists the documents.",
+      "explainerGap": "The data has no July–September figures for any election year, so that quarter is a gap.",
+      "explainerFirst": "{{year}} holds {{span}} only.",
+      "explainerLast": "{{year}} runs to {{month}}.",
+      "explainerBoth": "{{first}} holds {{span}} only, and {{last}} runs to {{month}}.",
+      "table": {
+        "caption": "Votes and documents per quarter in each election year",
+        "year": "Election year",
+        "quarter": "Quarter",
+        "votes": "Votes",
+        "documents": "Documents"
+      }
     },
     "anomalyDetection": {
       "title": "Unusual quarters",
-      "finding": "Most common: {{type}} ({{count}} of {{total}} unusual quarters)",
-      "explainer": "Quarters whose votes, attendance or documents were far from normal for that time of year. Unusual quarters: {{total}}.",
-      "types": {
-        "attendance": "Unusual attendance",
-        "votes": "Unusual number of votes",
-        "document": "Unusual number of documents",
-        "votesAndAttendance": "Unusual votes and attendance"
+      "lede": "Quarters when the Riksdag’s activity moved far from its usual pattern.",
+      "periods": {
+        "since": "Since {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "Jan–Mar", "2": "Apr–Jun", "3": "Jul–Sep", "4": "Oct–Dec" },
+        "long": { "1": "January–March", "2": "April–June", "3": "July–September", "4": "October–December" },
+        "words": { "1": "January to March", "2": "April to June", "3": "July to September", "4": "October to December" }
+      },
+      "countWords": {
+        "1": "One", "2": "Two", "3": "Three", "4": "Four", "5": "Five", "6": "Six", "7": "Seven", "8": "Eight", "9": "Nine", "10": "Ten",
+        "11": "Eleven", "12": "Twelve", "13": "Thirteen", "14": "Fourteen", "15": "Fifteen", "16": "Sixteen", "17": "Seventeen", "18": "Eighteen", "19": "Nineteen", "20": "Twenty"
+      },
+      "measure": {
+        "votes": "votes",
+        "documents": "documents",
+        "attendance": "attendance"
+      },
+      "when": {
+        "1": "early {{year}}",
+        "2": "the spring of {{year}}",
+        "3": "the summer of {{year}}",
+        "4": "late {{year}}"
+      },
+      "what": {
+        "votes": { "high": "its many votes", "low": "its few votes" },
+        "documents": { "high": "its many documents", "low": "its few documents" },
+        "attendance": { "high": "its high attendance", "low": "its low attendance" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "Most unusual quarters since {{year}} came from the pandemic",
+        "most": "Most unusual quarters since {{year}} were driven by {{measure}}",
+        "often": "Unusual quarters since {{year}} were most often driven by {{measure}}",
+        "newest": "{{when}} stood out for {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} quarter since {{year}} stood out.",
+        "countMany": "{{count}} quarters since {{year}} stood out.",
+        "pandemic": "{{count}} came from the pandemic, when attendance fell to {{attendance}}.",
+        "attendanceOne": "{{count}} was driven by attendance.",
+        "attendanceMany": "{{count}} were driven by attendance.",
+        "attendanceMoreOne": "{{count}} more was driven by attendance.",
+        "attendanceMoreMany": "{{count}} more were driven by attendance.",
+        "newest": {
+          "votes": "The newest, {{quarter}} {{year}}, had {{count}} votes against a usual {{usual}}.",
+          "votesPlain": "The newest, {{quarter}} {{year}}, had {{count}} votes.",
+          "documents": {
+            "high": "The newest, {{quarter}} {{year}}, had {{value}} documents, {{distance}} standard deviations above normal.",
+            "low": "The newest, {{quarter}} {{year}}, had {{value}} documents, {{distance}} standard deviations below normal."
+          },
+          "attendance": {
+            "high": "The newest, {{quarter}} {{year}}, had an attendance of {{value}}, {{distance}} standard deviations above normal.",
+            "low": "The newest, {{quarter}} {{year}}, had an attendance of {{value}}, {{distance}} standard deviations below normal."
+          }
+        },
+        "pick": "Pick a quarter to see what drove it."
+      },
+      "figure": {
+        "unusual": "Unusual quarters since {{year}}",
+        "attendancePandemic": "Attendance in the pandemic quarters, against a usual {{usual}}",
+        "attendanceDriven": "Attendance in the quarters driven by attendance, against a usual {{usual}}",
+        "newest": {
+          "votes": "Votes in {{quarter}} {{year}}, against a usual {{usual}}",
+          "votesPlain": "Votes in {{quarter}} {{year}}",
+          "documents": "Documents in {{quarter}} {{year}}",
+          "attendance": "Attendance in {{quarter}} {{year}}"
+        },
+        "largest": "Largest distance from normal, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "The data has no value for this quarter.",
+        "noAttendance": "No quarter in this period was driven by attendance."
+      },
+      "series": {
+        "largest": "Largest distance from normal"
+      },
+      "explainer": {
+        "main": "How far each unusual quarter stood from normal, in standard deviations (2 or more counts as unusual).",
+        "usual": "The usual attendance, {{usual}}, is the average of the quarters since {{first}} not driven by attendance.",
+        "pandemic": "The pandemic quarters are the quarters from April 2020 to June 2021 driven by attendance.",
+        "newest": "{{quarter}} {{year}} is the newest quarter in the export."
+      },
+      "table": {
+        "quarter": "Quarter"
+      },
+      "drill": {
+        "title": "what drove it",
+        "what": "what drove it",
+        "link": "Open every quarter since {{first}}",
+        "none": "The data has no figures for this quarter.",
+        "driven": {
+          "votes": "Driven by votes. Each measure against the usual for that quarter:",
+          "documents": "Driven by documents. Each measure against the usual for that quarter:",
+          "attendance": "Driven by attendance. Each measure against the usual for that quarter:",
+          "votesAttendance": "Driven by votes and attendance. Each measure against the usual for that quarter:"
+        },
+        "votes": "Votes",
+        "documents": "Documents",
+        "attendance": "Attendance",
+        "votesUsual": "{{count}} against a usual {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Which quarters stood out, and what drove the newest one.",
+        "figures": "The unusual quarters, attendance in the pandemic quarters, the newest unusual quarter and the largest distance from normal, with date and source.",
+        "comparison": "Each unusual quarter since 2002 and how far it stood from normal.",
+        "drill": "What drove it: votes, documents and attendance against the usual for that quarter."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Which quarters were unusual since 2002?",
+      "lead": "Every quarter’s distance from normal, as a timeline.",
+      "series": {
+        "largest": "Largest distance from normal",
+        "line": "Unusual from {{from}}"
+      },
+      "explainer": "Every quarter’s largest distance from normal since {{first}}, by size, in standard deviations. The line at 2.0 marks where a quarter counts as unusual. The table gives each quarter’s three distances; a negative distance is below normal.",
+      "table": {
+        "caption": "Each quarter’s three distances from normal since {{first}}",
+        "quarter": "Quarter",
+        "votes": "Votes",
+        "documents": "Documents",
+        "attendance": "Attendance"
       }
     },
     "ministers": {
-      "title": "Ministry output",
-      "finding": "{{period}}: {{ministry}} produced the most documents ({{count}})",
-      "findingOne": "{{period}}: documents produced by {{ministry}} ({{count}})",
-      "explainer": "The documents and government bills produced in each quarter of the year. Ministries in the data: {{ministries}}."
+      "title": "Ministers",
+      "lede": "What each ministry has sent to the Riksdag, and who leads it.",
+      "summary": {
+        "top": "The {{ministry}} sent the most bills to the Riksdag in {{year}}, {{count}} of {{total}}, ahead of {{second}} with {{secondCount}}.",
+        "only": "The {{ministry}} sent all {{count}} government bills to the Riksdag in {{year}}.",
+        "half": "Together they sent half of all government bills.",
+        "share": "Together they sent {{share}} of all government bills.",
+        "pick": "Pick a ministry to see its ministers and their bills."
+      },
+      "finding": {
+        "half": "{{first}} and {{second}} sent half of the government’s bills in {{year}}",
+        "share": "{{first}} and {{second}} sent {{share}} of the government’s bills in {{year}}",
+        "only": "{{first}} sent all of the government’s bills in {{year}}"
+      },
+      "figure": {
+        "total": "Government bills sent to the Riksdag in {{year}}",
+        "top": "Bills from the {{ministry}}, the most of any ministry",
+        "second": "Bills from the {{ministry}}, second",
+        "secondNone": "Bills from the second ministry",
+        "ministers": "Ministers in the government"
+      },
+      "na": {
+        "oneMinistry": "Only one ministry sent bills this year."
+      },
+      "note": "Government bills (propositions) each ministry sent to the Riksdag in {{year}}.",
+      "source": "Source: the ministry productivity export (propositions); the ministers and their bills from the government role export (total_propositions).",
+      "table": {
+        "caption": "Government bills per ministry in {{year}}",
+        "share": "Share of the year’s bills"
+      },
+      "drill": {
+        "title": "ministers and their bills",
+        "what": "the ministers",
+        "link": "Open every minister in this ministry",
+        "more": "Ministers in this ministry in {{year}}, and the bills each has put to the Riksdag as a minister, in any ministry.",
+        "dated": "Data as of {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} bills as a minister · in this post since {{date}}",
+        "detailNoCount": "No bill count in the data · in this post since {{date}}",
+        "none": "No minister in the data held office in this ministry in {{year}}."
+      },
+      "youGet": {
+        "summary": "Which ministries send the most bills to the Riksdag, and how much the top two send together.",
+        "figures": "The year’s bills, the two busiest ministries and the ministers in the government, with date and source.",
+        "comparison": "The bills of every ministry for each full year, and of each ministry since 2015.",
+        "drill": "The ministers of each ministry and their bills, each linked to their profile."
+      },
+      "short": {
+        "statsradsberedningen": "Prime Minister’s Office",
+        "arbetsmarknadsdepartementet": "Employment",
+        "finansdepartementet": "Finance",
+        "forsvarsdepartementet": "Defence",
+        "justitiedepartementet": "Justice",
+        "klimatOchNaringslivsdepartementet": "Climate and Enterprise",
+        "kulturdepartementet": "Culture",
+        "landsbygdsOchInfrastrukturdepartementet": "Rural Affairs and Infrastructure",
+        "socialdepartementet": "Health and Social Affairs",
+        "utbildningsdepartementet": "Education and Research",
+        "utrikesdepartementet": "Foreign Affairs",
+        "infrastrukturdepartementet": "Infrastructure",
+        "miljodepartementet": "Environment",
+        "miljoOchEnergidepartementet": "Environment and Energy",
+        "naringsdepartementet": "Enterprise and Innovation"
+      }
+    },
+    "ministersHistory": {
+      "title": "How many bills has each ministry sent since 2015?",
+      "lead": "Government bills per ministry, year by year.",
+      "explainer": "Government bills each ministry sent per year, {{first}} to {{last}}, under the name the ministry had then.",
+      "source": "Source: the annual documents export (doc_count), ministry rows only."
+    },
+    "ministersTop": {
+      "title": "Which ministers have put the most bills to the Riksdag?",
+      "lead": "The current ministers with the most bills as a minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Government bills as a minister",
+      "explainer": "Government bills each current minister has put to the Riksdag as a minister, in every post they have held.",
+      "note": "The {{shown}} with the most of {{total}} current ministers.",
+      "noteTie": "The {{shown}} with the most of {{total}} current ministers; ministers tied at tenth place are all shown.",
+      "noteAll": "All {{total}} current ministers.",
+      "source": "Source: the government role export (total_propositions).",
+      "table": {
+        "caption": "Government bills as a minister, the {{shown}} current ministers with the most"
+      }
     },
     "risk": {
+      "name": "Risk",
+      "lede": "Warning signs in members’ records, such as absence, added up per party.",
       "title": "Average risk score per party",
-      "finding": "{{party}} members have the highest average risk score: {{score}}",
-      "explainer": "The average risk score of each party's members, weighted by the number of members. Members outside a party are left out. Members counted: {{members}}."
+      "summary": {
+        "prompt": "A risk score is a prompt to look closer, not a judgement.",
+        "signs": "It adds up warning signs in a member’s record, mostly {{kind}}.",
+        "parties": "Of the parties, {{highest}} members score highest on average, {{high}}; {{lowest}} lowest, {{low}}.",
+        "high": "{{high}} of {{members}} members are at high risk.",
+        "highOne": "1 of {{members}} members is at high risk.",
+        "highNone": "None of the {{members}} members is at high risk."
+      },
+      "finding": "{{party}} members carry the highest scores, mostly from {{kind}}",
+      "kinds": {
+        "absence": "Absence",
+        "effectiveness": "Effectiveness",
+        "discipline": "Discipline",
+        "productivity": "Productivity",
+        "collaboration": "Collaboration"
+      },
+      "kindsInText": {
+        "absence": "absence",
+        "effectiveness": "effectiveness",
+        "discipline": "party discipline",
+        "productivity": "productivity",
+        "collaboration": "collaboration"
+      },
+      "levels": {
+        "LOW": "Low",
+        "MEDIUM": "Medium",
+        "HIGH": "High"
+      },
+      "members": "Members",
+      "noParty": "No party ({{count}} members)",
+      "noPartyOne": "No party (1 member)",
+      "figure": {
+        "high": "Members at high risk, of {{members}} (serving and substitutes)",
+        "medium": "Members at medium risk",
+        "commonKind": "{{kind}} warnings recorded for serving members (one member can have several), the most common sign",
+        "highestParty": "Average score in the {{party}}, the highest of the parties"
+      },
+      "note": "Average risk score per party, 0–100, over serving members and substitutes. There is no score history to compare with last term.",
+      "ranges": "The levels are the export’s own; in this data, {{ranges}}.",
+      "range": {
+        "LOW": "low runs from {{from}} to {{to}}",
+        "MEDIUM": "medium from {{from}} to {{to}}",
+        "HIGH": "high from {{from}} to {{to}}"
+      },
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Average risk score and members at each level, per party"
+      },
+      "drill": {
+        "title": "members with the highest scores",
+        "what": "the members",
+        "more": "{{members}} members: {{low}} low, {{medium}} medium, {{high}} high. Highest scores first; what raised each score:",
+        "member": "{{name}} ({{party}})",
+        "independent": "independent",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "How the scores are built, by kind of warning sign"
+      },
+      "raised": {
+        "absenceAndDiscipline": "absence and party discipline",
+        "mostlyAbsence": "mostly absence",
+        "absence": "absence",
+        "discipline": "party discipline",
+        "other": "other warnings",
+        "none": "no warnings"
+      },
+      "method": {
+        "title": "How the scores are built",
+        "prompt": "A risk score is a prompt to look closer, not a judgement. The scores come from the member risk export of the Citizen Intelligence Agency, which scores every member of the Riksdag and every substitute from 0 to 100.",
+        "build": "A score adds up the warnings in a member’s record, by kind, together with the member’s absence and voting record over the last year.",
+        "levels": "Each member’s level, low, medium or high, is the export’s own and is shown as it is. The scores each level covers in the current data are given under the chart.",
+        "kindsLead": "The export names five kinds of warning sign:",
+        "kinds": {
+          "absence": "Absence: missing votes in the chamber.",
+          "discipline": "Discipline: voting against the member’s own party.",
+          "others": "Effectiveness, productivity and collaboration: the export names these kinds but does not describe them. Some warnings are of a kind it does not name."
+        }
+      },
+      "youGet": {
+        "summary": "Which parties’ members score highest on average, how many members are at high risk, and which warning signs are most common.",
+        "figures": "Members at high and medium risk, the most common warning sign and the highest party average, with date and source.",
+        "comparison": "The average risk score of every party, with its members at each level.",
+        "drill": "Each party’s highest-scoring members and what raised their scores, linked to their profiles."
+      }
+    },
+    "riskKinds": {
+      "title": "Which warning signs are most common?",
+      "lead": "Warnings by kind: absence, effectiveness, discipline, productivity, collaboration.",
+      "kind": "Kind of warning sign",
+      "warnings": "Warnings",
+      "explainer": "Warnings recorded for serving members, by kind; one member can have several.",
+      "unnamed": "{{count}} more warnings are of a kind the export does not name.",
+      "unnamedOne": "1 more warning is of a kind the export does not name.",
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Warnings recorded for serving members, by kind"
+      }
+    },
+    "riskLevels": {
+      "title": "How are members spread across risk levels?",
+      "lead": "Low, medium and high, per party.",
+      "explainer": "Members, serving and substitutes, at each risk level the export gives, per party: {{count}} members.",
+      "source": "Source: the member risk export (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Members at each risk level, per party"
+      }
     },
     "politician": {
-      "title": "Members per risk level",
-      "finding": "Risk level held by most members: {{level}} ({{count}} of {{total}})",
-      "explainer": "How many members have a low, medium or high risk level. Members counted: {{total}}.",
-      "levels": {
-        "low": "Low",
-        "medium": "Medium",
-        "high": "High"
+      "name": "Politician",
+      "lede": "What each member of the Riksdag does: documents, votes and attendance.",
+      "title": "Members who wrote the most documents last year",
+      "measure": "Measure",
+      "measures": {
+        "documents": "Documents",
+        "votes": "Votes cast",
+        "absence": "Absence"
+      },
+      "member": "Member",
+      "label": "{{name}} ({{party}})",
+      "independent": "independent",
+      "summary": {
+        "concentration": "A few members write most of the Riksdag’s documents. In the last year, {{half}} of {{members}} members wrote half of them, and the typical member wrote {{median}}.",
+        "topParty": "Of the ten most active writers, {{count}} are {{party}} members.",
+        "pick": "Pick a member to see their year in figures and open their profile."
+      },
+      "finding": {
+        "documents": "Ten members wrote {{share}} of the Riksdag’s documents last year",
+        "documentsFew": "{{count}} members wrote {{share}} of the Riksdag’s documents last year",
+        "votes": "{{count}} members cast {{votes}} votes in the last year, the most of any member",
+        "votesOne": "{{name}} cast the most votes in the last year: {{votes}}",
+        "absence": "{{name}} missed the most votes in the last year: {{share}}"
+      },
+      "figure": {
+        "median": "Documents the typical member wrote last year",
+        "half": "Members who wrote half of all documents",
+        "hundred": "Members who wrote 100 or more",
+        "serving": "Members serving now"
+      },
+      "note": {
+        "documents": "Documents (motions, questions and other papers) written in the last year, as counted in the member export, newest document {{date}}.",
+        "documentsNoDate": "Documents (motions, questions and other papers) written in the last year, as counted in the member export.",
+        "votes": "Votes cast in the chamber in the last year.",
+        "absence": "Share of the chamber’s votes each member missed in the last year."
+      },
+      "notInRisk": "{{count}} serving members are not in the member risk summary, so they have no vote figures.",
+      "notInRiskOne": "1 serving member is not in the member risk summary, so they have no vote figures.",
+      "source": "The ten serving members highest on the measure. Sources: the member export (view_riksdagen_politician_sample: documents_last_year, total_documents) and the member risk summary (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Documents written last year by the ten most active members",
+          "votes": "Votes cast in the last year by the ten members with the most",
+          "absence": "Share of votes missed in the last year by the ten members who missed the most"
+        }
+      },
+      "drill": {
+        "title": "the last year in figures",
+        "what": "the member’s year",
+        "more": "The full record is on the profile.",
+        "documents": "Documents last year",
+        "documentsTotal": "Documents in all",
+        "absence": "Absent from votes in the last year",
+        "votes": "Votes in the last year",
+        "profile": "Open this member’s profile",
+        "notInRisk": "n/a: not in the member risk summary",
+        "none": "n/a: not in the data"
+      },
+      "youGet": {
+        "summary": "How concentrated the Riksdag’s writing is: how many members write half of all documents, and what the typical member writes.",
+        "figures": "The typical member’s documents, the members who wrote half of them, those with 100 or more and the members serving now, with date and source.",
+        "comparison": "The ten members highest on documents, votes cast or absence in the last year.",
+        "drill": "Each member’s last year in figures, linked to their profile."
+      }
+    },
+    "politicianDocuments": {
+      "title": "How many documents do most members write?",
+      "lead": "Members by number of documents last year.",
+      "documents": "Documents last year",
+      "members": "Members",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} or more",
+      "explainer": "Serving members counted by the documents (motions, questions and other papers) they wrote in the last year: {{count}} serving members.",
+      "source": "Source: the member export (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Serving members by documents written last year"
+      }
+    },
+    "politicianLookup": {
+      "title": "Look up a member",
+      "lead": "Find any serving member by name and open their profile.",
+      "lookupLabel": "Member’s name",
+      "lookupButton": "Look up",
+      "answer": "{{member}} wrote {{documents}} documents last year. Open the profile for the full record.",
+      "noDocuments": "The data has no documents count for {{member}}. Open the profile for the full record.",
+      "unknown": "No serving member by that name. Pick a name from the list."
+    },
+    "politicianExperience": {
+      "title": "How experienced is the chamber?",
+      "lead": "Members by years in the Riksdag.",
+      "years": "Years in the Riksdag",
+      "members": "Members",
+      "band": "{{from}}–{{to}} years",
+      "bandOne": "{{from}} years",
+      "bandUp": "{{from}} years or more",
+      "explainer": "Serving members counted by whole years in the Riksdag, from their days in the Riksdag in all: {{count}} serving members.",
+      "source": "Source: the member export (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Serving members by years in the Riksdag"
       }
     },
     "related": "More dashboards",
     "allDashboards": "All dashboards",
     "newViews": "Votes, attendance and committees",
     "governmentAlignment": {
-      "title": "Votes with the government",
-      "pageTitle": "Votes with the government | Riksdagsmonitor",
-      "lead": "How often each party votes the same way as the government.",
-      "finding": "{{period}}: {{party}} voted with the government in {{share}} of votes",
-      "explainer": "The share of votes where each party voted the same way as the government parties. Votes counted: {{votes}}. With few votes, a single vote can move a share a lot."
+      "title": "Government alignment",
+      "pageTitle": "Government alignment | Riksdagsmonitor",
+      "lede": "How often each party voted the same way as the government parties.",
+      "finding": {
+        "compare": "In {{session}} the {{top}} sided with the government more often than the {{largest}} did",
+        "most": "In {{session}} the {{party}} sided with the government most often of the opposition parties"
+      },
+      "series": "Votes with the government in {{session}}",
+      "note": "Share of votes in session {{session}} where each party voted with the government parties ({{parties}}). That is the newest session with full vote-by-vote records.",
+      "dataNote": "The data date is the last vote of session {{session}} ({{votes}} votes). Later sessions hold too few recorded votes to count.",
+      "table": {
+        "caption": "Each party’s votes with the government in session {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "How has each party’s alignment changed term by term?",
+      "lead": "Share of votes with the government, per term since 2002.",
+      "explainer": "Each party’s share of votes with the government per term, from {{first}} to {{last}}: the terms with full vote-by-vote records ({{min}} counted votes or more). Later terms hold too few counted votes and are left out. Government parties: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alone in {{years}}",
+        "many": "{{parties}} in {{years}}"
+      },
+      "table": {
+        "caption": "Each party’s share of votes with the government per term, {{first}} to {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "Closest votes",
-      "pageTitle": "Closest votes | Riksdagsmonitor",
-      "lead": "The Riksdag votes with the smallest gap between yes and no.",
-      "finding": "{{period}}: the closest vote was on {{matter}}, with a margin of {{margin}}",
-      "narrow": "Margin of {{margin}} or less",
-      "explainer": "The gap between yes and no in the chamber for each vote, smallest first. Votes in the period: {{votes}}. Each matter links to the article about it, or to the vote on data.riksdagen.se."
+      "title": "Close votes",
+      "pageTitle": "Close votes | Riksdagsmonitor",
+      "lede": "The votes in the chamber decided by the smallest margins.",
+      "finding": {
+        "one": "In {{session}}, one vote was decided by a single vote",
+        "many": "In {{session}}, {{count}} votes were decided by a single vote",
+        "closest": "In {{session}}, the closest vote was decided by {{margin}} votes"
+      },
+      "countWords": { "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "yes {{yes}}, no {{no}}",
+      "note": "The closest votes of session {{session}}, the newest session with full vote-by-vote records, smallest margin first. Each bar is the margin; yes against no beside it. Equal margins are listed newest first.",
+      "leftOut": "Votes where fewer than half the members voted yes or no are left out ({{count}} this session); the closest, {{report}} ({{yes}}–{{no}}), had {{abstain}} members abstaining.",
+      "dataNote": "The data date is the last vote of session {{session}}. Later sessions hold too few recorded votes to rank.",
+      "table": {
+        "caption": "The closest votes of session {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "How many votes were close in each session?",
+      "lead": "Votes won by fewer than 10 votes, session by session since 2002/03.",
+      "series": "Close votes",
+      "explainer": "The number of votes won by fewer than {{margin}} votes in each session from {{first}} to {{last}}, the sessions with full vote-by-vote records ({{min}} recorded votes or more). A vote where fewer than half the seats voted yes or no is not counted as close.",
+      "table": {
+        "caption": "Votes and close votes per session, {{first}} to {{last}}",
+        "session": "Session",
+        "votes": "Votes",
+        "close": "Close votes",
+        "share": "Share close"
+      }
     },
     "attendance": {
       "title": "Attendance",
       "pageTitle": "Attendance | Riksdagsmonitor",
-      "lead": "How often each party's members were present for Riksdag votes.",
-      "finding": "{{period}}: {{party}} had the best attendance, present for {{share}} of votes",
-      "explainer": "The share of each party's votes where its members were present. Votes counted: {{votes}}. Look up a member below.",
+      "lede": "How often each party’s members were present when the chamber voted.",
+      "finding": "Every party was present for at least {{share}} of the chamber’s votes in {{year}}",
+      "series": "Present in {{year}}",
+      "note": "Share of members’ votes cast rather than missed, per party, in {{year}}. From the CIA annual party votes export.",
+      "fullYear": "{{year}} is the newest full year in the data ({{next}} is not complete yet).",
+      "table": {
+        "caption": "Each party’s share of votes present in {{year}}",
+        "present": "Present"
+      }
+    },
+    "attendanceMember": {
+      "title": "How often was one member present?",
+      "lead": "Look up any member by name and see their attendance in the last year.",
       "lookupLabel": "Look up a member",
       "lookupButton": "Show attendance",
-      "member": "{{name}} was present for {{share}} of votes in this period.",
-      "memberNone": "No recorded votes for {{name}} in this period.",
+      "member": "{{name}} ({{party}}) was present for {{share}} of votes in the last year.",
+      "memberNone": "No recorded votes for {{name}} in the last year.",
       "memberUnknown": "No member by that name. Pick a name from the list."
+    },
+    "attendanceYears": {
+      "title": "How has each party’s attendance changed since 2002?",
+      "lead": "One line per party, year by year; 2020–21 dip during the pandemic pairing agreement.",
+      "explainer": "Each party’s share of votes present, year by year from {{first}} to {{last}}, to one decimal. From the CIA annual party votes export. A gap means the party had no votes that year.",
+      "table": {
+        "caption": "Each party’s share of votes present per year, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Committee workload",
       "pageTitle": "Committee workload | Riksdagsmonitor",
-      "lead": "The matters each Riksdag committee received and the reports it delivered.",
-      "finding": "{{period}}: {{committee}} received the most matters ({{count}})",
-      "explainer": "The matters each committee received and the reports it delivered in the year. Matters received: {{received}}. Reports delivered: {{reported}}."
+      "lede": "How many reports each committee delivered to the chamber.",
+      "finding": "The {{committee}} delivered the most reports in {{year}}: {{count}}",
+      "series": "Reports delivered in {{year}}",
+      "note": "Committee reports published in {{year}}, per committee, as recorded in the CIA committee decisions export.",
+      "dataNote": "The data date is the newest report of {{year}}, the newest full year in the data ({{next}} is not complete yet).",
+      "table": {
+        "caption": "Reports each committee delivered in {{year}}"
+      },
+      "formalNames": {
+        "au": "Committee on the Labour Market",
+        "bou": "Committee on Housing",
+        "cu": "Committee on Civil Affairs",
+        "fiu": "Committee on Finance",
+        "fou": "Committee on Defence",
+        "juu": "Committee on Justice",
+        "kru": "Committee on Cultural Affairs",
+        "ku": "Committee on the Constitution",
+        "lu": "Committee on Civil-Law Legislation",
+        "mju": "Committee on Environment and Agriculture",
+        "nu": "Committee on Industry and Trade",
+        "sfu": "Committee on Social Insurance",
+        "sku": "Committee on Taxation",
+        "sou": "Committee on Health and Welfare",
+        "tu": "Committee on Transport and Communications",
+        "ubu": "Committee on Education",
+        "uu": "Committee on Foreign Affairs"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "How much does each committee receive, and deliver?",
+      "lead": "Documents received against reports delivered, per committee, by year.",
+      "series": "Documents received in {{year}}",
+      "detail": {
+        "one": "{{count}} report delivered",
+        "other": "{{count}} reports delivered"
+      },
+      "explainer": "The documents each standing committee received in {{year}}, from the CIA annual committee documents export, and the reports it delivered, as recorded in the CIA committee decisions export. The joint committees are left out.",
+      "table": {
+        "caption": "Documents received and reports delivered per committee in {{year}}",
+        "received": "Documents received"
+      }
     }
   },
   "billing": {
@@ -1194,6 +2243,13 @@
     "subscribe": "Subscribe",
     "signIn": "Sign in",
     "whatYouGet": "What you get with this dashboard",
+    "youGet": {
+      "lead": "Subscribers also see:",
+      "summary": { "title": "In short", "text": "Two or three sentences on what the data shows and what has changed." },
+      "figures": { "title": "Key figures", "text": "Figures you can copy with their date and source, and a citation line." },
+      "comparison": { "title": "The comparison", "text": "How the figures compare with an earlier period or with each other." },
+      "drill": { "title": "What is behind a number", "text": "Pick a bar to see the details behind it." }
+    },
     "freeLead": "Free dashboards stay open to everyone:",
     "freeNames": {
       "attendance": "Attendance",
@@ -1247,6 +2303,244 @@
       "seasonalPatterns": "When in the year the Riksdag votes, debates and decides most.",
       "anomalyDetection": "Votes and patterns that stand far from the usual, and why they stand out.",
       "risk": "Signs such as long absences or frequent rebel votes, explained one by one."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "Breadcrumb",
+    "member": {
+      "role": "Member of the Riksdag",
+      "failed": "The member’s figures could not be loaded. The free figure above still holds.",
+      "forParty": "the {{party}}",
+      "noParty": "no party",
+      "summary": {
+        "lead": "{{name}} sits for {{party}} and has spent {{years}} years in the Riksdag.",
+        "leadOne": "{{name}} sits for {{party}} and has spent 1 year in the Riksdag.",
+        "leadNoDays": "{{name}} sits for {{party}}.",
+        "present": "They were present for {{present}} of votes in the last year, {{comparison}}.",
+        "presentAlone": "They were present for {{present}} of votes in the last year.",
+        "rebelNone": "They did not vote against the party line in the last year.",
+        "rebel": "They voted against the party line in {{rate}} of their votes in the last year.",
+        "notInRisk": "The member risk summary has no votes for them in the last year.",
+        "documents": "They wrote {{documents}} documents last year; the typical member wrote {{median}}."
+      },
+      "compare": {
+        "more-more": "more than the party and the chamber",
+        "less-less": "less than the party and the chamber",
+        "same-same": "as often as the party and the chamber",
+        "more-less": "more than the party but less than the chamber",
+        "less-more": "less than the party but more than the chamber",
+        "more-same": "more than the party and as often as the chamber",
+        "less-same": "less than the party and as often as the chamber",
+        "same-more": "as often as the party and more than the chamber",
+        "same-less": "as often as the party and less than the chamber",
+        "chamber": {
+          "more": "more than the chamber",
+          "less": "less than the chamber",
+          "same": "as often as the chamber"
+        }
+      },
+      "figure": {
+        "present": "Votes present for in the last year",
+        "rebel": "Votes against the party line in the last year",
+        "votes": "Votes in the chamber in the last year",
+        "documents": "Documents written last year; the typical member wrote {{median}}",
+        "documentsAlone": "Documents written last year"
+      },
+      "na": {
+        "notInRisk": "Not available: this member is not in the summary that holds attendance for the last year.",
+        "noParty": "Not applicable: this member sits for no party.",
+        "documents": "The data has no documents count for this member."
+      },
+      "bars": {
+        "title": "Attendance: {{name}}, the party and the chamber",
+        "titleChamber": "Attendance: {{name}} and the chamber",
+        "note": "Share of votes present for: {{name}} in the last year, {{party}} and the whole chamber in {{year}}.",
+        "noteChamber": "Share of votes present for: {{name}} in the last year and the whole chamber in {{year}}.",
+        "chamber": "The chamber"
+      }
+    },
+    "minister": {
+      "summary": "{{name}} has been {{title}} for the {{party}} since {{since}} and has put {{count}} bills to the Riksdag as a minister.",
+      "ministry": "The {{ministry}} sent {{bills}} bills in {{year}}, the {{rank}} most.",
+      "ministryTop": "The {{ministry}} sent {{bills}} bills in {{year}}, the most of any ministry.",
+      "figure": {
+        "bills": "Government bills put to the Riksdag as a minister",
+        "documents": "Documents in the last year",
+        "days": "Days in the current post",
+        "ministry": "Bills from the {{ministry}} in {{year}}"
+      },
+      "bars": {
+        "title": "The ministry sent the {{rank}} most bills in {{year}}",
+        "titleTop": "The ministry sent the most bills in {{year}}",
+        "titleNone": "The ministries that sent the most bills in {{year}}",
+        "note": "Government bills each ministry sent to the Riksdag in {{year}}: the five with the most, and this ministry.",
+        "own": "{{ministry}} (this ministry)"
+      },
+      "ordinals": {
+        "2": "second",
+        "3": "third",
+        "4": "fourth",
+        "5": "fifth",
+        "6": "sixth",
+        "7": "seventh",
+        "8": "eighth",
+        "9": "ninth",
+        "10": "tenth",
+        "11": "eleventh"
+      },
+      "na": {
+        "bills": "The data has no bill count for this minister.",
+        "documents": "The data has no documents count for this minister.",
+        "days": "The data has no days in office for this minister.",
+        "ministry": "The ministry sent no bills in the newest year in the data."
+      },
+      "failed": "The minister’s figures could not be loaded. The free figure above still holds."
+    },
+    "facts": {
+      "party": "Party",
+      "daysInRiksdag": "Days in the Riksdag",
+      "ministerSince": "Minister since",
+      "daysInOffice": "Days in office"
+    },
+    "parties": {
+      "independent": "Independent"
+    },
+    "free": {
+      "member": {
+        "title": "Free: attendance in the last year",
+        "label": "Share of the chamber’s votes this member was present for in the 12 months to the data date"
+      },
+      "minister": {
+        "title": "Free: bills as a minister",
+        "label": "Government bills this minister has put to the Riksdag as a minister, in every post, up to the data date"
+      }
+    },
+    "asOf": "Data as of",
+    "source": "Source: CIA open data, built from the Riksdag’s records.",
+    "reasons": {
+      "notInRiskSummary": "Not available: this member is not in the summary that holds attendance for the last year.",
+      "noAbsenceRate": "Not available: the summary has no attendance figure for this member.",
+      "noBillCount": "Not available: the data has no bill count for this minister."
+    },
+    "roles": {
+      "memberTitle": "Committees and roles",
+      "ministerTitle": "Offices held",
+      "noDates": "Dates are not in the data, so each role shows its total days, past and present together.",
+      "daysInTotal": "days in total",
+      "since": "Since"
+    },
+    "roleNames": {
+      "ledamot": "Member",
+      "suppleant": "Substitute",
+      "extraSuppleant": "Extra substitute",
+      "deputerad": "Deputy",
+      "ordforande": "Chair",
+      "viceOrdforande": "Deputy chair",
+      "forsteViceOrdforande": "First deputy chair",
+      "andreViceOrdforande": "Second deputy chair",
+      "tredjeViceOrdforande": "Third deputy chair",
+      "ersattare": "Alternate",
+      "personligSuppleant": "Personal substitute",
+      "personligErsattare": "Personal alternate",
+      "revisor": "Auditor",
+      "revisorssuppleant": "Deputy auditor",
+      "kvittningsperson": "Pairing contact",
+      "gruppledare": "Group leader",
+      "forsteViceGruppledare": "First deputy group leader",
+      "andreViceGruppledare": "Second deputy group leader",
+      "partiledare": "Party leader",
+      "partisekreterare": "Party secretary",
+      "tillforordnadPartisekreterare": "Acting party secretary",
+      "sprakror": "Spokesperson"
+    },
+    "titles": {
+      "statsminister": "Prime Minister",
+      "statsrad": "Minister",
+      "arbetsmarknadsminister": "Minister for Employment",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Minister for Employment and acting Minister for Climate and the Environment",
+      "bistandsOchUtrikeshandelsminister": "Minister for International Development Cooperation and Foreign Trade",
+      "civilminister": "Minister for Public Administration",
+      "energiOchNaringsminister": "Minister for Energy, Business and Industry",
+      "euMinister": "Minister for EU Affairs",
+      "finansmarknadsminister": "Minister for Financial Markets",
+      "finansminister": "Minister for Finance",
+      "forsvarsminister": "Minister for Defence",
+      "gymnasieHogskoleOchForskningsminister": "Minister for Upper Secondary Schools, Higher Education and Research",
+      "infrastrukturOchBostadsminister": "Minister for Infrastructure and Housing",
+      "jamstalldhetsminister": "Minister for Gender Equality",
+      "justitieminister": "Minister for Justice",
+      "klimatOchMiljominister": "Minister for Climate and the Environment",
+      "kulturminister": "Minister for Culture",
+      "landsbygdsminister": "Minister for Rural Affairs",
+      "migrationsminister": "Minister for Migration",
+      "ministerForCiviltForsvar": "Minister for Civil Defence",
+      "sjukvardsminister": "Minister for Health Care",
+      "socialminister": "Minister for Social Affairs",
+      "socialtjanstminister": "Minister for Social Services",
+      "utbildningsOchIntegrationsminister": "Minister for Education and Integration",
+      "utrikesminister": "Minister for Foreign Affairs",
+      "aldreOchSocialforsakringsminister": "Minister for Elderly Affairs and Social Insurance"
+    },
+    "ministries": {
+      "statsradsberedningen": "Prime Minister’s Office",
+      "arbetsmarknadsdepartementet": "Ministry of Employment",
+      "finansdepartementet": "Ministry of Finance",
+      "forsvarsdepartementet": "Ministry of Defence",
+      "infrastrukturdepartementet": "Ministry of Infrastructure",
+      "justitiedepartementet": "Ministry of Justice",
+      "klimatOchNaringslivsdepartementet": "Ministry of Climate and Enterprise",
+      "kulturdepartementet": "Ministry of Culture",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministry of Rural Affairs and Infrastructure",
+      "miljodepartementet": "Ministry of the Environment",
+      "miljoOchEnergidepartementet": "Ministry of the Environment and Energy",
+      "naringsdepartementet": "Ministry of Enterprise and Innovation",
+      "socialdepartementet": "Ministry of Health and Social Affairs",
+      "utbildningsdepartementet": "Ministry of Education and Research",
+      "utrikesdepartementet": "Ministry for Foreign Affairs"
+    },
+    "locked": {
+      "title": "Stats and voting record are for subscribers",
+      "leadMember": "Everything above is free. Subscribers also see, for this member:",
+      "leadMinister": "Everything above is free. Subscribers also see, for this minister:",
+      "member": {
+        "figures": "Key figures, ready to copy and cite",
+        "comparison": "How their attendance compares with the party and the chamber",
+        "votes": "Their voting record, vote by vote",
+        "against": "How often they vote against the party line"
+      },
+      "minister": {
+        "figures": "Key figures, ready to copy and cite",
+        "comparison": "How the ministry compares with the others",
+        "posts": "Every post they have held"
+      },
+      "subscribe": "Subscribe to see the full profile",
+      "signIn": "Already a subscriber? Sign in"
+    },
+    "related": "On other dashboards",
+    "gate": {
+      "ended": "Your subscription has ended. Renew it to see the full profile again.",
+      "unavailable": "We can’t check your subscription right now, so only the free part of this profile is shown. Please try again later."
+    },
+    "view": {
+      "cite": "How to cite this: Riksdagsmonitor, profile of {{name}}, data as of {{date}}, {{url}}",
+      "citeNoDate": "How to cite this: Riksdagsmonitor, profile of {{name}}, {{url}}",
+      "activity": "Latest activity",
+      "show": "Show",
+      "tabs": {
+        "votes": "Votes"
+      },
+      "votes": {
+        "note": "Every vote this term, newest first.",
+        "loading": "Loading the voting record…",
+        "failed": "The voting record could not be loaded.",
+        "retry": "Try again",
+        "empty": "No votes are recorded for this member this term.",
+        "missing": "There is no voting record for this member yet. It is added after the next nightly update.",
+        "yes": "voted yes",
+        "no": "voted no",
+        "abstain": "abstained",
+        "absent": "absent"
+      }
     }
   }
 }

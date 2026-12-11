@@ -1,8 +1,34 @@
 {
-  "generatedAt": "2026-12-08T09:16:09.943Z",
+  "generatedAt": "2026-12-11T08:31:17.737Z",
   "contracts": [
     {
       "dashboard": "parties",
+      "path": "/cia-data/party/view_riksdagen_party_longitudinal_performance_sample.csv",
+      "requiredColumns": [
+        "calendar_year",
+        "party",
+        "total_ballots",
+        "ballots_won",
+        "participation_rate",
+        "total_votes",
+        "active_members"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "parties",
+      "path": "/cia-data/voting/view_riksdagen_voting_anomaly_detection_sample.csv",
+      "requiredColumns": [
+        "person_id",
+        "first_name",
+        "last_name",
+        "party",
+        "total_rebellions"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_party_performance.csv",
       "requiredColumns": [
         "party",
@@ -18,7 +44,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "election-cycle",
       "path": "/cia-data/party/distribution_party_effectiveness_trends.csv",
       "requiredColumns": [
         "party",
@@ -33,7 +59,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_party_momentum.csv",
       "requiredColumns": [
         "party",
@@ -48,7 +74,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_coalition_alignment.csv",
       "requiredColumns": [
         "party1",
@@ -63,7 +89,7 @@
       "minRows": 1
     },
     {
-      "dashboard": "parties",
+      "dashboard": "cia-hub",
       "path": "/cia-data/party/distribution_annual_party_members.csv",
       "requiredColumns": [
         "year",
@@ -74,36 +100,32 @@
     },
     {
       "dashboard": "coalitions",
-      "path": "/cia-data/parties/distribution_behavioral_patterns_by_party.csv",
+      "path": "/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv",
       "requiredColumns": [
-        "party",
-        "behavioral_assessment",
-        "politician_count",
-        "avg_absence_rate"
+        "ballot_id",
+        "embedded_id_concern",
+        "embedded_id_party",
+        "rm",
+        "vote_date",
+        "title",
+        "committee_report",
+        "yes_votes",
+        "no_votes",
+        "party_yes_votes",
+        "party_no_votes",
+        "party_absent_votes",
+        "party_total_votes"
       ],
       "minRows": 1
     },
     {
       "dashboard": "coalitions",
-      "path": "/cia-data/parties/distribution_decision_patterns_by_party.csv",
+      "path": "/cia-data/view_riksdagen_goverment_role_member_sample.csv",
       "requiredColumns": [
         "party",
-        "committee",
-        "decision_year",
-        "decision_count",
-        "total_decisions",
-        "avg_approval_rate"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "coalitions",
-      "path": "/cia-data/anomaly/distribution_anomaly_by_party.csv",
-      "requiredColumns": [
-        "party",
-        "anomaly_classification",
-        "politician_count",
-        "avg_rebellions"
+        "role_code",
+        "from_date",
+        "to_date"
       ],
       "minRows": 1
     },
@@ -305,67 +327,39 @@
       "requiredColumns": [
         "ministry_name",
         "year",
-        "documents_produced",
-        "propositions",
-        "government_bills",
-        "unique_contributors",
-        "performance_assessment"
+        "propositions"
       ],
       "minRows": 1
     },
     {
       "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_risk_levels.csv",
+      "path": "/cia-data/ministry/view_ministry_productivity_matrix_sample.csv",
       "requiredColumns": [
-        "risk_level",
-        "period_count",
-        "percentage",
-        "avg_documents"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_decision_impact.csv",
-      "requiredColumns": [
-        "ministry_code",
-        "committee",
-        "decision_type",
-        "total_proposals",
-        "approved_proposals",
-        "rejected_proposals",
-        "approval_rate"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_effectiveness.csv",
-      "requiredColumns": [
-        "ministry_name",
+        "name",
         "year",
-        "quarter",
-        "documents_produced",
-        "government_bills",
-        "active_members",
-        "effectiveness_assessment"
+        "earliest_document",
+        "latest_document"
       ],
       "minRows": 1
     },
     {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/distribution_ministry_risk_quarterly.csv",
+      "dashboard": "politician",
+      "path": "/cia-data/view_riksdagen_politician_sample.csv",
       "requiredColumns": [
-        "year",
-        "quarter",
-        "risk_level",
-        "ministry_count",
-        "avg_documents"
+        "person_id",
+        "first_name",
+        "last_name",
+        "party",
+        "total_days_served_parliament",
+        "active_parliament",
+        "total_documents",
+        "documents_last_year",
+        "last_document_date"
       ],
       "minRows": 1
     },
     {
-      "dashboard": "ministers",
+      "dashboard": "cia-hub",
       "path": "/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv",
       "requiredColumns": [
         "person_id",
@@ -381,42 +375,28 @@
       "minRows": 1
     },
     {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/view_ministry_productivity_matrix_sample.csv",
-      "requiredColumns": [
-        "org_code",
-        "name",
-        "year",
-        "documents_produced",
-        "propositions",
-        "government_bills",
-        "unique_contributors",
-        "avg_documents",
-        "productivity_quartile",
-        "performance_assessment"
-      ],
-      "minRows": 1
-    },
-    {
-      "dashboard": "ministers",
-      "path": "/cia-data/ministry/view_ministry_risk_evolution_sample.csv",
-      "requiredColumns": [
-        "org_code",
-        "name",
-        "assessment_period",
-        "year",
-        "quarter",
-        "documents_produced",
-        "legislative_count",
-        "active_members",
-        "document_trend",
-        "risk_level",
-        "risk_assessment"
-      ],
-      "minRows": 1
-    },
-    {
       "dashboard": "risk",
+      "path": "/cia-data/risk/view_politician_risk_summary_sample.csv",
+      "requiredColumns": [
+        "person_id",
+        "first_name",
+        "last_name",
+        "party",
+        "status",
+        "latest_violation_date",
+        "total_violations",
+        "absenteeism_violations",
+        "effectiveness_violations",
+        "discipline_violations",
+        "productivity_violations",
+        "collaboration_violations",
+        "risk_score",
+        "risk_level"
+      ],
+      "minRows": 1
+    },
+    {
+      "dashboard": "cia-hub",
       "path": "/cia-data/politician/view_politician_risk_summary_sample.csv",
       "requiredColumns": [
         "person_id",

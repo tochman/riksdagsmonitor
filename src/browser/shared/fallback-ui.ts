@@ -57,6 +57,43 @@ export function renderErrorFallback(
   container.appendChild(card);
 }
 
+/** The failed-state box shown in place of each chart, keyed by the chart's element. */
+const chartFailures = new WeakMap<HTMLElement, HTMLElement>();
+
+/**
+ * Show the failed state in place of one chart (US-0106 U3, US2.1): `target`
+ * (its canvas, drawing area or list) is hidden and the accessible error card
+ * from {@link renderErrorFallback} follows it, with a Try again button that
+ * calls `retry`. Nothing is drawn in the chart's place. Showing it again for
+ * the same chart replaces the earlier box.
+ */
+export function renderChartFailure(
+  target: HTMLElement,
+  message: string,
+  retry: () => void,
+  retryLabel: string,
+): HTMLElement {
+  clearChartFailure(target);
+  const holder = document.createElement('div');
+  holder.className = 'chart-failure';
+  holder.setAttribute('data-testid', 'chart-failure');
+  target.hidden = true;
+  target.insertAdjacentElement('afterend', holder);
+  renderErrorFallback(holder, message, retry, retryLabel);
+  holder.querySelector('button')?.setAttribute('data-testid', 'chart-failure-retry');
+  chartFailures.set(target, holder);
+  return holder;
+}
+
+/** Take away the failed state {@link renderChartFailure} showed for `target`, if any. */
+export function clearChartFailure(target: HTMLElement): void {
+  const holder = chartFailures.get(target);
+  if (!holder) return;
+  holder.remove();
+  target.hidden = false;
+  chartFailures.delete(target);
+}
+
 /**
  * Replace the contents of `container` with a CSS-only skeleton loading animation.
  * The optional `loadingLabel` allows localized ARIA text for screen readers.

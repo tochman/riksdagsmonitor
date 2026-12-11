@@ -5,6 +5,7 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import fs from 'fs';
+import path from 'path';
 
 // The module uses an import.meta.url guard so it won't auto-execute main() on import,
 // but we still mock process.exit and fs.writeFileSync as a defensive backstop.
@@ -136,8 +137,21 @@ describe('Sitemap Generation', () => {
     // U8: the members' area and the sign-in page are personal (noindex) and never listed.
     it('should leave out the members\' area and the sign-in page', () => {
       const xml = module.generateSitemap();
-      expect(xml).not.toContain('/members/');
+      // The site's members' area only: the profile pages under profiles/members/ are public.
+      expect(xml).not.toContain('riksdagsmonitor.com/members/');
       expect(xml).not.toContain('sign-in/');
+    });
+
+    // US-0106 U2: the profile pages are public and indexable, and only pages that exist are listed.
+    it('should list every profile page that exists, and no other profile address', () => {
+      const xml = module.generateSitemap();
+      const pages = ['members', 'ministers'].flatMap((kind) => {
+        const dir = path.join('profiles', kind);
+        return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^0\d+\.html$/.test(f)).map((f) => `profiles/${kind}/${f}`) : [];
+      });
+      for (const page of pages) expect(xml).toContain(`<loc>https://riksdagsmonitor.com/${page}</loc>`);
+      const listed = [...xml.matchAll(/<loc>https:\/\/riksdagsmonitor\.com\/(profiles\/[^<]+)<\/loc>/g)].map((m) => m[1]);
+      expect(listed.sort()).toEqual(pages.sort());
     });
 
     it('should link each lesson to its other language', () => {

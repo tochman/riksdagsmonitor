@@ -41,8 +41,6 @@ const SKIP_PATH_PATTERNS = [
   /\.spec\.[mc]?[jt]sx?$/,
   /\.d\.ts$/,
   /\bjs\/lib\b/,
-  /scripts\/coalition-dashboard(\.|\/)/,
-  /scripts\/committees-dashboard(\.|\/)/,
   /scripts\/back-to-top\.ts$/,
   /scripts\/strip-in-method-comments\.ts$/,
   /scripts\/generate-types-from-cia-schemas\.ts$/,

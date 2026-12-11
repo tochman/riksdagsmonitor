@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Politician dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mo = (id, title, date) => ({ name: 'Motion ' + id + ': ' + title, detail: date });
+    return { d: {
+      name: 'Politician', slug: 'politician', access: 'Subscribers', free: false,
+      lede: 'All 349 members: what they propose, how they vote and which committees they sit on.',
+      summary: 'A small group of members writes most of the motions: the ten most active wrote one in five this term. Most of them sit in opposition parties. Pick a member to see their latest motions, or search for any member by name.',
+      figures: [
+        { value: '349', label: 'Members of the Riksdag' },
+        { value: '21 %', label: 'Share of this term’s motions written by the ten most active members' },
+        { value: '6,930', label: 'Motions written this term so far' },
+        { value: '58', label: 'Members new to the Riksdag this term' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Ten members wrote one motion in five this term',
+      chartNote: 'Motions written as first signatory this term, the ten most active members. Sample names and figures.',
+      kind: 'bars',
+      trend: { label: 'Show', options: ['Motions', 'Questions asked', 'Speeches'], picked: 0 },
+      drill: true, drillWhat: 'the motions', drillTitle: 'latest motions', drillLink: 'Open this member’s full profile', openIndex: 0,
+      rows: [
+        { label: 'Member 1 (V)', value: 214, display: '214', more: 'Showing the 3 most recent of 214 motions.', items: [mo('2026/27:1840', 'public dental care', '2 October 2026'), mo('2026/27:1839', 'rent controls', '2 October 2026'), mo('2026/27:1102', 'rail freight', '1 October 2026')] },
+        { label: 'Member 2 (MP)', value: 187, display: '187', more: 'Showing 1 of 187 motions.', items: [mo('2026/27:977', 'forest protection', '1 October 2026')] },
+        { label: 'Member 3 (S)', value: 162, display: '162', more: 'Showing 1 of 162 motions.', items: [mo('2026/27:812', 'unemployment insurance', '30 September 2026')] },
+        { label: 'Member 4 (C)', value: 150, display: '150', more: 'Showing 1 of 150 motions.', items: [mo('2026/27:640', 'rural broadband', '30 September 2026')] },
+        { label: 'Member 5 (V)', value: 141, display: '141', more: 'Showing 1 of 141 motions.', items: [mo('2026/27:533', 'women’s shelters', '29 September 2026')] },
+        { label: 'Member 6 (SD)', value: 133, display: '133', more: 'Showing 1 of 133 motions.', items: [mo('2026/27:421', 'border control', '29 September 2026')] },
+        { label: 'Member 7 (S)', value: 128, display: '128', more: 'Showing 1 of 128 motions.', items: [mo('2026/27:388', 'school funding', '28 September 2026')] },
+        { label: 'Member 8 (MP)', value: 119, display: '119', more: 'Showing 1 of 119 motions.', items: [mo('2026/27:301', 'cycling', '28 September 2026')] }
+      ],
+      moreCharts: [
+        { title: 'Look up any member', shows: 'Search by name for one member’s committees, votes, motions and attendance.' },
+        { title: 'Whose motions get through?', shows: 'Members whose motions the chamber approved, fully or in part.' },
+        { title: 'Who is new and rising?', shows: 'Members first elected in 2022 ranked by activity.' },
+        { title: 'How has a career developed?', shows: 'One member’s roles and activity, term by term.' }
+      ],
+      related: ['Parties', 'Attendance', 'Risk']
+    } };
+  }
+}
+</script>
+</body>
+</html>

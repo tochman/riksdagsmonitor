@@ -22,5 +22,13 @@
     "scope": "ui-redesign",
     "status": "complete",
     "request": "7c3e0db6"
+  },
+  {
+    "uuid": "01a25554-e56a-70fa-9fe8-360169aff021",
+    "slug": "dashboard-value-review",
+    "dirName": "261208-dashboard-value-review",
+    "scope": "ui-redesign",
+    "status": "in-flight",
+    "request": "c70e00b4"
   }
 ]

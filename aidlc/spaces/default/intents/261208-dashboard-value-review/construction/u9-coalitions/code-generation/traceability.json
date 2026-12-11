@@ -1,0 +1,36 @@
+{
+  "stage": "code-generation",
+  "unit": "u9-coalitions",
+  "upstream_ids": [
+    "AC8.1.1",
+    "AC8.1.2",
+    "AC8.1.3",
+    "AC8.1.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC8.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/coalitions.ts",
+      "evidence": "tests/dashboard-views/coalitions.test.ts, tests/dashboard-summaries/coalitions-module.test.ts, tests/public-pages/coalitions-page.test.ts, cypress/e2e/dashboards-per-chart/coalitions.cy.js"
+    },
+    {
+      "id": "AC8.1.2",
+      "status": "OK",
+      "target": "dashboards/coalitions.html",
+      "evidence": "tests/public-pages/coalitions-page.test.ts (locked view), cypress/e2e/dashboards-per-chart/coalitions.cy.js"
+    },
+    {
+      "id": "AC8.1.3",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/coalitions-pairs.ts",
+      "evidence": "two kept charts on the framework (coalitions-pairs.ts, coalitions-blocs.ts); tests/dashboard-views/coalitions-more-charts.test.ts; old module src/browser/dashboards/coalition-dashboard.ts deleted"
+    },
+    {
+      "id": "AC8.1.4",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md",
+      "evidence": "approved by the maintainer on the local preview on 2026-12-10"
+    }
+  ]
+}

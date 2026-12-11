@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member of the Riksdag profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Profile" p="{{p}}" locked="{{locked}}" theme="{{theme}}" hint-size="100%,2200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 2200}, "theme": {"editor": "enum", "options": ["light", "dark"], "default": "light"}, "locked": {"editor": "boolean", "default": false}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { p: {
+ "name": "Member 8",
+ "initials": "M8",
+ "partyColor": "#C8102E",
+ "partyInk": "#ffffff",
+ "parent": "Politician",
+ "path": "profiles/members/[person id]",
+ "role": "Member of the Riksdag",
+ "facts": [
+  {
+   "k": "Party",
+   "v": "Social Democrats (S)"
+  },
+  {
+   "k": "In the Riksdag since",
+   "v": "September 2022"
+  },
+  {
+   "k": "Days in the Riksdag",
+   "v": "1,434"
+  }
+ ],
+ "freeFigure": {
+  "title": "Free: attendance in the last year",
+  "value": "94 %",
+  "label": "Share of the chamber’s votes Member 8 was present for in the 12 months to 29 August 2026"
+ },
+ "summary": "Member 8 has sat for the Social Democrats since 2022 and works on finance and tax. They were present for 94 % of votes in the last year, more than the party and the chamber, and have not voted against the party line. They wrote 56 documents last year, more than twice the typical member.",
+ "figures": [
+  {
+   "value": "94 %",
+   "label": "Votes present for in the last year"
+  },
+  {
+   "value": "0",
+   "label": "Votes against the party line in the last year"
+  },
+  {
+   "value": "971",
+   "label": "Votes in the chamber in the last year"
+  },
+  {
+   "value": "56",
+   "label": "Documents written last year; the typical member wrote 22"
+  }
+ ],
+ "asOf": "29 August 2026",
+ "barsTitle": "Member 8 turns up more often than the party and the chamber",
+ "barsNote": "Share of votes present for: Member 8 in the last year, Social Democrats and the whole chamber in 2025.",
+ "bars": [
+  {
+   "label": "Member 8",
+   "value": 94,
+   "display": "94 %"
+  },
+  {
+   "label": "Social Democrats",
+   "value": 87,
+   "display": "87 %"
+  },
+  {
+   "label": "The chamber",
+   "value": 85,
+   "display": "85 %"
+  }
+ ],
+ "rolesTitle": "Committees and roles",
+ "roles": [
+  {
+   "what": "Committee on Finance (FiU)",
+   "when": "Member or substitute; dates are not in the data"
+  },
+  {
+   "what": "Committee on Taxation (SkU)",
+   "when": "Member or substitute; dates are not in the data"
+  }
+ ],
+ "tabs": [
+  {
+   "label": "Votes",
+   "note": "From the members’ voting record, checked on the server for subscribers.",
+   "items": [
+    {
+     "title": "[Vote title] ([report])",
+     "meta": "[date] · voted yes, with the party",
+     "href": true
+    },
+    {
+     "title": "[Vote title] ([report])",
+     "meta": "[date] · voted no, with the party",
+     "href": true
+    },
+    {
+     "title": "[Vote title] ([report])",
+     "meta": "[date] · absent"
+    }
+   ]
+  },
+  {
+   "label": "Votes against the party",
+   "note": "None in the last year.",
+   "items": []
+  }
+ ],
+ "related": [
+  "Politician",
+  "Parties",
+  "Attendance"
+ ],
+ "lockedList": [
+  "Key figures, ready to copy and cite",
+  "How their attendance compares with the party and the chamber",
+  "Their voting record, vote by vote",
+  "Every vote against the party line"
+ ]
+}, locked: !!(this.props.locked ?? false), theme: this.props.theme ?? 'light' };
+  }
+}
+</script>
+</body>
+</html>

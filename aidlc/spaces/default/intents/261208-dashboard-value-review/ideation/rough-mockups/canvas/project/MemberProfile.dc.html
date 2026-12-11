@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Member of the Riksdag profile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Profile" p="{{p}}" locked="{{locked}}" hint-size="100%,2100px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"locked":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { p: {
+      name: 'Member 8', initials: 'M8', parent: 'Politician', path: 'politician/member-8', role: 'Member of the Riksdag for the Centre Party',
+      facts: [{ k: 'Party', v: 'Centre Party (C)' }, { k: 'Constituency', v: 'Västra Götaland County North' }, { k: 'In the Riksdag since', v: '2014' }],
+      summary: 'Works mainly on budget and farming matters, and sits on the Committee on Finance. Votes with the party almost always, but broke ranks five times this term, all on the budget. Present for more votes than most members.',
+      figures: [
+        { value: '96 %', label: 'Votes present for, against 91 % for all members' },
+        { value: '5', label: 'Votes against the party line, all on the budget' },
+        { value: '48', label: 'Motions written as first signatory' },
+        { value: '22', label: 'Written questions to ministers' }
+      ],
+      asOf: '7 December 2026',
+      barsTitle: 'Votes with the party on most subjects; the budget is the exception',
+      barsNote: 'Share of votes this term where the member voted the same way as their party, by subject. Sample figures.',
+      bars: [
+        { label: 'Justice', value: 100, display: '100 %' },
+        { label: 'Environment', value: 100, display: '100 %' },
+        { label: 'Transport', value: 99, display: '99 %' },
+        { label: 'Farming', value: 98, display: '98 %' },
+        { label: 'Taxes', value: 96, display: '96 %' },
+        { label: 'Budget', value: 82, display: '82 %' }
+      ],
+      rolesTitle: 'Committees and roles',
+      roles: [
+        { what: 'Committee on Finance, member', when: 'Since October 2022' },
+        { what: 'Committee on Environment and Agriculture, deputy', when: 'Since October 2022' },
+        { what: 'Party spokesperson on rural affairs', when: 'Since 2023' },
+        { what: 'Committee on Taxation, member', when: '2018 to 2022' }
+      ],
+      tabs: [
+        { label: 'Motions', items: [
+          { title: 'Motion 2026/27:640: rural broadband', meta: '30 September 2026, Committee on Transport' },
+          { title: 'Motion 2026/27:641: farm diesel tax', meta: '30 September 2026, Committee on Taxation' },
+          { title: 'Motion 2025/26:2112: forest ownership', meta: '3 October 2025, Committee on Environment and Agriculture' },
+          { title: 'Motion 2025/26:2110: regional banks', meta: '3 October 2025, Committee on Finance' }
+        ] },
+        { label: 'Votes against the party', items: [
+          { title: 'Vote on the budget frame, point 2', meta: '25 November 2026, voted no; party voted yes' },
+          { title: 'Vote on the budget frame, point 5', meta: '25 November 2026, abstained; party voted yes' },
+          { title: 'Vote on regional funding', meta: '18 June 2026, voted yes; party voted no' }
+        ] },
+        { label: 'Questions', items: [
+          { title: 'Question 2026/27:118 to the Minister for Rural Affairs', meta: '20 November 2026, answered 27 November' },
+          { title: 'Question 2026/27:74 to the Minister for Infrastructure', meta: '6 November 2026, answered 13 November' }
+        ] }
+      ],
+      related: ['Parties', 'Attendance', 'Risk'],
+      lockedList: ['Key figures for this term: attendance, votes against the party line, motions and questions', 'How often they vote with their party, subject by subject', 'Every vote against the party line, with the date and what it was about', 'Latest motions and written questions'],
+      locked: false
+    }, locked: !!(this.props.locked ?? false) };
+  }
+}
+</script>
+</body>
+</html>

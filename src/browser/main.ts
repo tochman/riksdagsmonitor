@@ -69,44 +69,54 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
     loader: () => loadDashboard(() => import('./dashboards/coalition-loader.js')),
   },
   {
+    // US-0106 U13: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'election-cycle-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/election-cycle.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/election-cycle.js')),
   },
   {
+    // US-0106 U8: the main view and its 3 "More charts" views, all on the framework.
     containerId: 'party-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/party-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/parties.js')),
   },
   {
+    // US-0106 U10: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'committee-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/committees-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/committees.js')),
   },
   {
+    // US-0106 U9: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'coalition-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/coalition-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/coalitions.js')),
   },
   {
+    // US-0106 U15: the main view on the framework; the page has no "More charts".
     containerId: 'seasonal-patterns-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/seasonal-patterns.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/seasonal-patterns.js')),
   },
   {
+    // US-0106 U14: the main view and its "More charts" view, all on the framework.
     containerId: 'pre-election-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/pre-election.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/pre-election.js')),
   },
   {
+    // US-0106 U16: the main view and its "More charts" view, all on the framework.
     containerId: 'anomaly-detection-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/anomaly-detection.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/anomaly-detection.js')),
   },
   {
+    // US-0106 U11: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'ministry-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/ministry-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/ministers.js')),
   },
   {
+    // US-0106 U17: the main view and its 2 "More charts" views, all on the framework.
     containerId: 'risk-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/risk-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/risk.js')),
   },
   {
+    // US-0106 U12: the main view, its 2 band charts and the member lookup, all on the framework.
     containerId: 'politician-dashboard',
-    loader: () => loadDashboard(() => import('./dashboards/politician-dashboard.js')),
+    loader: () => loadFrameworkView(() => import('./dashboard-views/pages/politician.js')),
   },
   // The four views built on the shared dashboard framework (U5).
   {
@@ -158,6 +168,17 @@ const LAZY_DASHBOARDS: LazyDashboard[] = [
   {
     containerId: 'sign-in',
     loader: () => import('./sign-in/sign-in.js').then(({ init }) => init()),
+  },
+  // The profile pages (US-0106 U2): the dates in the free basics follow the
+  // interface language; ProfileView sits inside the gate, so it loads only
+  // for subscribers.
+  {
+    containerId: 'profile-basics',
+    loader: () => import('./profiles/page.js').then(({ initBasics }) => initBasics()),
+  },
+  {
+    containerId: 'profile-view',
+    loader: () => import('./profiles/page.js').then(({ init }) => init()),
   },
 ];
 

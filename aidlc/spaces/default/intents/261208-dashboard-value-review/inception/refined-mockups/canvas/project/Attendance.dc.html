@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Attendance dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Attendance",
+ "slug": "attendance",
+ "access": "Free",
+ "free": true,
+ "lede": "How often each party’s members were present when the chamber voted.",
+ "finding": "Every party was present for at least 81 % of the chamber’s votes in 2025",
+ "chartNote": "Share of members’ votes cast rather than missed, per party, in 2025. From the CIA annual party votes export.",
+ "asOf": "2025 (full year)",
+ "chartAsOf": "the end of 2025, the newest full year in the data (2026 is not complete yet)",
+ "kind": "bars",
+ "drill": false,
+ "rows": [
+  {
+   "label": "Social Democrats (S)",
+   "value": 87,
+   "display": "87 %"
+  },
+  {
+   "label": "Moderates (M)",
+   "value": 87,
+   "display": "87 %"
+  },
+  {
+   "label": "Sweden Democrats (SD)",
+   "value": 86,
+   "display": "86 %"
+  },
+  {
+   "label": "Centre Party (C)",
+   "value": 84,
+   "display": "84 %"
+  },
+  {
+   "label": "Christian Democrats (KD)",
+   "value": 83,
+   "display": "83 %"
+  },
+  {
+   "label": "Left Party (V)",
+   "value": 82,
+   "display": "82 %"
+  },
+  {
+   "label": "Green Party (MP)",
+   "value": 82,
+   "display": "82 %"
+  },
+  {
+   "label": "Liberals (L)",
+   "value": 81,
+   "display": "81 %"
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How often was one member present?",
+   "shows": "Look up any member by name and see their attendance in the last year."
+  },
+  {
+   "title": "How has each party’s attendance changed since 2002?",
+   "shows": "One line per party, year by year; 2020–21 dip during the pandemic pairing agreement."
+  }
+ ],
+ "related": [
+  "Close votes",
+  "Government alignment",
+  "Parties"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

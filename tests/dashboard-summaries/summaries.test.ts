@@ -4,8 +4,11 @@
  * 14 MB ballot export (U5, Step 17a, AC1.7.1). Each summary holds only the
  * columns and rows its view needs, and gives the same figures as U3's
  * analytics over the full rows: the same shares for votes with the
- * government (AC5.1.2), the same closest votes and counts, the same
- * attendance. On the real data each summary stays under 200 KB.
+ * government (AC5.1.2), the same closest votes and counts. On the real data
+ * each summary stays under 200 KB. US-0106 U4: attendance reads the yearly
+ * party votes export and the member risk summary instead. US-0106 U5: the
+ * closest votes are those of one session, with every session's counts.
+ * US-0106 U6: votes with the government likewise, with every term's counts.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -17,32 +20,39 @@ import Papa from 'papaparse';
 import { describe, expect, it } from 'vitest';
 
 import {
-  CLOSE_VOTES_LIMIT,
-  NARROW_MARGIN,
+  CLOSE_MARGIN,
+  CLOSE_VOTES_SHOWN,
+  FULL_RECORDS_VOTES,
   alignmentSummary,
+  alignmentTermsSummary,
+  analyseAlignment,
+  analyseCloseVotes,
   attendanceMembersSummary,
   attendanceSummary,
+  closeVotesSessionsSummary,
   closeVotesSummary,
   parseAlignmentSummary,
+  parseAlignmentTerms,
+  parseAttendanceMembersSummary,
   parseAttendanceSummary,
+  parseCloseVotesSessions,
   parseCloseVotesSummary,
+  parsePartyVoteRows,
+  parseRiskMemberRows,
   parseWorkloadSummary,
   summaryCsv,
   workloadSummary,
   type SummaryTable,
 } from '../../src/browser/dashboard-views/summaries.js';
 import { governmentAlignment } from '../../src/browser/shared/analytics/alignment.js';
-import { partyAttendance } from '../../src/browser/shared/analytics/attendance.js';
 import { closestVotes } from '../../src/browser/shared/analytics/close-votes.js';
 import { periodOfVote } from '../../src/browser/shared/analytics/periods.js';
 import { committeeWorkload } from '../../src/browser/shared/analytics/workload.js';
 import {
-  groupPartyRowsByVote,
   parseAnnualCommitteeDocuments,
   parseBallotPartyRows,
   parseCommitteeDecisions,
   parseGovernmentRoles,
-  parsePoliticians,
   type BallotPartyRecord,
 } from '../../src/browser/shared/analytics/records.js';
 import { sessionRange } from '../../src/browser/dashboard-framework/periods.js';
@@ -61,103 +71,111 @@ function reparse(table: SummaryTable): CSVRow[] {
 const sessions = [...new Set(rows.map((row) => periodOfVote(row, 'session')))].sort();
 const terms = [...new Set(rows.map((row) => periodOfVote(row, 'term')))].sort();
 
-describe('alignmentSummary (votes with the government)', () => {
-  const table = alignmentSummary(rows, roles);
-  const summary = parseAlignmentSummary(reparse(table));
+// US-0106 U6: the chosen session's alignment, and every term's.
+describe('alignmentSummary and alignmentTermsSummary (votes with the government)', () => {
+  const analysis = analyseAlignment(rows, roles);
+  const summary = parseAlignmentSummary(reparse(alignmentSummary(analysis)));
+  const perTerm = parseAlignmentTerms(reparse(alignmentTermsSummary(analysis)));
 
-  it('holds only the columns the view needs', () => {
-    expect(table.columns).toEqual(['period_kind', 'period', 'latest', 'party', 'with_government', 'counted', 'ballots_counted']);
+  it('hold only the columns the views need', () => {
+    expect(alignmentSummary(analysis).columns)
+      .toEqual(['session', 'party', 'with_government', 'counted', 'ballots_counted', 'in_government', 'seats']);
+    expect(alignmentTermsSummary(analysis).columns)
+      .toEqual(['term', 'party', 'with_government', 'counted', 'ballots_counted', 'in_government', 'seats', 'full_records']);
   });
 
-  it('gives the same shares as governmentAlignment over the full rows, for every session and term (AC5.1.2)', () => {
-    for (const [kind, periods] of [['session', sessions], ['term', terms]] as const) {
-      for (const period of periods) {
-        const full = governmentAlignment(rows.filter((row) => periodOfVote(row, kind) === period), roles, kind);
-        const mine = summary.filter((row) => row.kind === kind && row.period === period);
-        expect(mine.map((row) => [row.party, row.withGovernment, row.counted]))
-          .toEqual(full.shares.map((share) => [share.party, share.withGovernment, share.counted]));
-        for (const row of mine) expect(row.ballotsCounted).toBe(full.ballotsCounted);
-      }
+  it('give the chosen session the same shares as governmentAlignment over its rows (AC5.1.2)', () => {
+    // No fixture session has full records, so the one with the most counted votes is chosen.
+    expect(analysis.chosen?.period).toBe('2024/25');
+    const full = governmentAlignment(rows.filter((row) => periodOfVote(row, 'session') === '2024/25'), roles, 'session');
+    expect(summary.map((row) => [row.session, row.party, row.withGovernment, row.counted, row.ballotsCounted]))
+      .toEqual(full.shares.map((share) => ['2024/25', share.party, share.withGovernment, share.counted, full.ballotsCounted]));
+  });
+
+  it('flag the parties in government on the session\'s last vote, with each party\'s seats on that vote', () => {
+    expect(summary.map((row) => [row.party, row.inGovernment, row.seats]))
+      .toEqual([['KD', true, 19], ['M', true, 68], ['S', false, 100], ['SD', false, 73]]);
+  });
+
+  it('give every term the same shares as governmentAlignment, and mark none of the thin fixture terms as full', () => {
+    // A term with no counted vote (2006–2010 has no minister on its vote's date) has no rows.
+    expect([...new Set(perTerm.map((row) => row.term))]).toEqual(['2018–2022', '2022–2026']);
+    for (const term of terms) {
+      const full = governmentAlignment(rows.filter((row) => periodOfVote(row, 'term') === term), roles, 'term');
+      const mine = perTerm.filter((row) => row.term === term);
+      expect(mine.map((row) => [row.party, row.withGovernment, row.counted, row.ballotsCounted]), term)
+        .toEqual(full.shares.map((share) => [share.party, share.withGovernment, share.counted, full.ballotsCounted]));
     }
-  });
-
-  it('marks the session and term of the newest vote as latest', () => {
-    const latest = [...new Set(summary.filter((row) => row.latest).map((row) => `${row.kind}:${row.period}`))];
-    expect(latest).toEqual(['session:2024/25', 'term:2022–2026']);
-  });
-
-  it('keeps the totals of the full rows: votes with the government and votes counted per term', () => {
-    const full = governmentAlignment(rows, roles, 'term');
-    const sum = (list: readonly { withGovernment: number; counted: number }[]) =>
-      list.reduce((acc, s) => [acc[0]! + s.withGovernment, acc[1]! + s.counted], [0, 0]);
-    expect(sum(summary.filter((row) => row.kind === 'term'))).toEqual(sum(full.shares));
+    expect(perTerm.some((row) => row.fullRecords)).toBe(false);
   });
 });
 
-describe('closeVotesSummary (closest votes)', () => {
-  const table = closeVotesSummary(rows);
-  const summary = parseCloseVotesSummary(reparse(table));
+// US-0106 U5: the closest votes of one session, and every session's counts.
+describe('closeVotesSummary and closeVotesSessionsSummary (closest votes)', () => {
+  const analysis = analyseCloseVotes(rows);
+  const summary = parseCloseVotesSummary(reparse(closeVotesSummary(analysis)));
+  const perSession = parseCloseVotesSessions(reparse(closeVotesSessionsSummary(analysis)));
 
-  it('holds only the columns the view needs', () => {
-    expect(table.columns).toEqual([
-      'session', 'rank', 'vote_id', 'ballot_id', 'committee_report', 'title', 'vote_date',
-      'yes', 'no', 'margin', 'session_votes', 'session_narrow',
+  it('hold only the columns the views need', () => {
+    expect(closeVotesSummary(analysis).columns).toEqual([
+      'session', 'rank', 'vote_id', 'ballot_id', 'committee_report', 'title', 'vote_date', 'yes', 'no', 'margin',
     ]);
+    expect(closeVotesSessionsSummary(analysis).columns).toEqual(['session', 'votes', 'close_votes', 'full_records',
+      'left_out', 'left_out_report', 'left_out_yes', 'left_out_no', 'left_out_abstain']);
   });
 
-  it('keeps each session\'s closest votes in order, with the session\'s vote and narrow-vote counts', () => {
-    for (const session of sessions) {
-      const range = sessionRange(session)!;
-      const full = closestVotes(rows, { from: range.start, to: range.end });
-      const mine = summary.filter((row) => row.session === session);
-      expect(mine.map((row) => [row.voteId, row.ballotId, row.committeeReport, row.title, row.voteDate, row.yes, row.no, row.margin]))
-        .toEqual(full.slice(0, CLOSE_VOTES_LIMIT)
-          .map((v) => [v.voteId, v.ballotId, v.committeeReport, v.title, v.voteDate, v.yes, v.no, v.margin]));
-      expect(mine.map((row) => row.rank)).toEqual(mine.map((_row, i) => i + 1));
-      for (const row of mine) {
-        expect(row.sessionVotes).toBe(full.length);
-        expect(row.sessionNarrow).toBe(full.filter((v) => v.margin <= NARROW_MARGIN).length);
-      }
-    }
-  });
-
-  it('keeps no more than the votes the view lists per session', () => {
-    const many: BallotPartyRecord[] = Array.from({ length: CLOSE_VOTES_LIMIT + 5 }, (_v, i) => ({
-      ...rows[0]!,
-      voteId: `X-${i}`,
-      ballotId: `X-${i}`,
-      yesVotes: 150 + i,
-      noVotes: 150,
+  it('keep the chosen session\'s closest votes as closestVotes orders them, at most the votes the chart shows', () => {
+    // No fixture session has full records, so the one with the most votes is chosen.
+    expect(FULL_RECORDS_VOTES).toBe(200);
+    expect(analysis.chosen?.session).toBe('2024/25');
+    const range = sessionRange('2024/25')!;
+    const full = closestVotes(rows, { from: range.start, to: range.end });
+    expect(summary.map((row) => [row.session, row.voteId, row.ballotId, row.committeeReport, row.title, row.voteDate, row.yes, row.no, row.margin]))
+      .toEqual(full.slice(0, CLOSE_VOTES_SHOWN)
+        .map((v) => ['2024/25', v.voteId, v.ballotId, v.committeeReport, v.title, v.voteDate, v.yes, v.no, v.margin]));
+    expect(summary.map((row) => row.rank)).toEqual(summary.map((_row, i) => i + 1));
+    const many: BallotPartyRecord[] = Array.from({ length: CLOSE_VOTES_SHOWN + 5 }, (_v, i) => ({
+      ...rows[0]!, voteId: `X-${i}`, ballotId: `X-${i}`, yesVotes: 150 + i, noVotes: 150, partyTotalVotes: 349,
     }));
-    const kept = parseCloseVotesSummary(reparse(closeVotesSummary(many)));
-    expect(kept).toHaveLength(CLOSE_VOTES_LIMIT);
-    expect(kept[0]?.sessionVotes).toBe(CLOSE_VOTES_LIMIT + 5);
+    expect(parseCloseVotesSummary(reparse(closeVotesSummary(analyseCloseVotes(many))))).toHaveLength(CLOSE_VOTES_SHOWN);
+  });
+
+  it('count every session\'s votes and its close votes, under a margin of 10', () => {
+    expect(CLOSE_MARGIN).toBe(10);
+    expect(perSession.map((s) => s.session)).toEqual(sessions);
+    for (const row of perSession) {
+      const range = sessionRange(row.session)!;
+      const full = closestVotes(rows, { from: range.start, to: range.end });
+      expect(row.votes, row.session).toBe(full.length);
+      expect(row.closeVotes, row.session).toBe(full.filter((v) => v.margin < CLOSE_MARGIN).length);
+      expect(row.fullRecords, row.session).toBe(false);
+    }
   });
 
   it('survives titles with commas, quotes and line breaks', () => {
     const odd = { ...rows[0]!, voteId: 'Q-1', ballotId: 'Q-1', title: 'Skatt, "avdrag"\noch mer' };
-    const [row] = parseCloseVotesSummary(reparse(closeVotesSummary([odd])));
+    const [row] = parseCloseVotesSummary(reparse(closeVotesSummary(analyseCloseVotes([odd]))));
     expect(row?.title).toBe('Skatt, "avdrag"\noch mer');
   });
 });
 
+// US-0106 U4: attendance per party and full year, from the yearly party votes export.
 describe('attendanceSummary (attendance)', () => {
-  const table = attendanceSummary(rows);
+  const years = parsePartyVoteRows(fixtureRows('analytics', 'annual-party-votes.csv')).records;
+  const table = attendanceSummary(years, 2025);
   const summary = parseAttendanceSummary(reparse(table));
 
-  it('holds only the columns the view needs', () => {
-    expect(table.columns).toEqual(['session', 'party', 'present_share', 'party_votes', 'session_votes']);
+  it('holds only the columns the views need', () => {
+    expect(table.columns).toEqual(['year', 'party', 'votes', 'absent', 'present_share']);
   });
 
-  it('gives the same attendance as partyAttendance over the full rows, with the session\'s vote count', () => {
-    for (const session of sessions) {
-      const sessionRows = rows.filter((row) => periodOfVote(row, 'session') === session);
-      const full = partyAttendance(sessionRows, 'session');
-      const mine = summary.filter((row) => row.session === session);
-      expect(mine.map((row) => [row.party, row.presentShare, row.partyVotes]))
-        .toEqual(full.map((p) => [p.party, p.presentShare, p.votes]));
-      for (const row of mine) expect(row.sessionVotes).toBe(groupPartyRowsByVote(sessionRows).size);
-    }
+  it('keeps the votes and votes missed of every party and full year, without the no-party row', () => {
+    expect(summary).toEqual([
+      { year: 2024, party: 'M', votes: 800, absent: 200 },
+      { year: 2024, party: 'S', votes: 1000, absent: 100 },
+      { year: 2025, party: 'M', votes: 1000, absent: 120 },
+      { year: 2025, party: 'S', votes: 2000, absent: 300 },
+    ]);
   });
 });
 
@@ -192,36 +210,45 @@ describe('workloadSummary (committee workload)', () => {
   });
 });
 
-// Step 17b: attendance read the 554 KB member export (60 columns) for a list
-// of names. Its summary keeps the serving members and the columns the lookup reads.
+// US-0106 U4: the member lookup reads the member risk summary, the figure the
+// member's profile shows (attendance in the last year).
 describe('attendanceMembersSummary (attendance member lookup)', () => {
-  const politicians = parsePoliticians(fixtureRows('analytics', 'politicians.csv')).records;
-  const table = attendanceMembersSummary(politicians);
-  const members = parsePoliticians(reparse(table)).records;
+  const risk = parseRiskMemberRows(fixtureRows('analytics', 'politician-risk-summary.csv')).records;
+  const table = attendanceMembersSummary(risk);
 
   it('holds only the columns the member lookup reads', () => {
-    expect(table.columns).toEqual(['person_id', 'first_name', 'last_name', 'party', 'active']);
+    expect(table.columns).toEqual(['person_id', 'first_name', 'last_name', 'party', 'votes', 'present_share']);
   });
 
-  it('keeps every serving member, and only those, with their ids as written', () => {
-    const serving = politicians.filter((p) => p.active);
-    expect(serving.length).toBeLessThan(politicians.length);
-    expect(members.map((m) => [m.personId, m.firstName, m.lastName, m.party, m.active]))
-      .toEqual(serving.map((m) => [m.personId, m.firstName, m.lastName, m.party, true]));
-  });
-
-  it('is empty, not an error, when no member is serving', () => {
-    expect(attendanceMembersSummary(politicians.filter((p) => !p.active)).rows).toEqual([]);
+  it('keeps every member with the ids as written, the votes in the last year and 100 − the absence rate', () => {
+    expect(parseAttendanceMembersSummary(reparse(table))).toEqual([
+      { personId: '0100000000001', firstName: 'Anna', lastName: 'Andersson', party: 'S', votes: 80, presentShare: 87.5 },
+    ]);
   });
 });
 
 describe('parsers', () => {
   it('skip rows whose numbers cannot be read, instead of counting them as 0', () => {
-    expect(parseAttendanceSummary([{ session: '2024/25', party: 'S', present_share: 'x', party_votes: '1', session_votes: '1' }]))
+    expect(parseAttendanceSummary([{ year: 'x', party: 'S', votes: '1', absent: '0', present_share: '100' }])).toEqual([]);
+    expect(parseAttendanceMembersSummary([{ person_id: '', first_name: 'A', last_name: 'B', party: 'S', votes: '1', present_share: '9' }]))
       .toEqual([]);
-    expect(parseAlignmentSummary([{ period_kind: 'year', period: '2024', latest: '0', party: 'S',
-      with_government: '1', counted: '1', ballots_counted: '1' }])).toEqual([]);
+    expect(parseAlignmentSummary([{ session: '2013/14', party: 'S', with_government: 'x', counted: '1', ballots_counted: '1',
+      in_government: '0', seats: '112' }])).toEqual([]);
+    expect(parseAlignmentTerms([{ term: '2010–2014', party: '', with_government: '1', counted: '1', ballots_counted: '1',
+      in_government: '0', seats: '112', full_records: '1' }])).toEqual([]);
     expect(parseCloseVotesSummary([{ session: '2024/25', rank: '', vote_id: 'A' }])).toEqual([]);
+    expect(parseCloseVotesSessions([{ session: '2013/14', votes: 'x', close_votes: '6', full_records: '1' }])).toEqual([]);
+  });
+
+  it('read the left-out votes of a session, and no left-out vote from a row without them', () => {
+    expect(parseCloseVotesSessions([{ session: '2013/14', votes: '488', close_votes: '6', full_records: '1', left_out: '12',
+      left_out_report: 'FiU18', left_out_yes: '21', left_out_no: '18', left_out_abstain: '268' }])).toEqual([{
+      session: '2013/14', votes: 488, closeVotes: 6, fullRecords: true, leftOut: 12,
+      leftOutClosest: { report: 'FiU18', yes: 21, no: 18, abstain: 268 },
+    }]);
+    expect(parseCloseVotesSessions([{ session: '2002/03', votes: '435', close_votes: '10', full_records: '1' }])).toEqual([{
+      session: '2002/03', votes: 435, closeVotes: 10, fullRecords: true, leftOut: 0, leftOutClosest: null,
+    }]);
   });
 });
 
@@ -234,9 +261,10 @@ describe.runIf(existsSync(REAL_BALLOTS) && existsSync(REAL_ROLES))('on the real 
   const realRoles = parseGovernmentRoles(parse(REAL_ROLES)).records;
 
   it.each([
-    ['government-alignment', () => alignmentSummary(realRows, realRoles)],
-    ['close-votes', () => closeVotesSummary(realRows)],
-    ['attendance', () => attendanceSummary(realRows)],
+    ['government-alignment', () => alignmentSummary(analyseAlignment(realRows, realRoles))],
+    ['government-alignment-terms', () => alignmentTermsSummary(analyseAlignment(realRows, realRoles))],
+    ['close-votes', () => closeVotesSummary(analyseCloseVotes(realRows))],
+    ['close-votes-sessions', () => closeVotesSessionsSummary(analyseCloseVotes(realRows))],
   ] as const)('%s stays under 200 KB', (_name, make) => {
     const csv = summaryCsv(make());
     expect(csv.split('\n').length).toBeGreaterThan(2);
@@ -246,9 +274,9 @@ describe.runIf(existsSync(REAL_BALLOTS) && existsSync(REAL_ROLES))('on the real 
 
 const REAL_DOCUMENTS = join(ROOT, 'cia-data', 'distribution_annual_committee_documents.csv');
 const REAL_DECISIONS = join(ROOT, 'cia-data', 'view_riksdagen_committee_decisions.csv');
-const REAL_MEMBERS = join(ROOT, 'cia-data', 'view_riksdagen_politician_sample.csv');
+const REAL_MEMBERS = join(ROOT, 'cia-data', 'risk', 'view_politician_risk_summary_sample.csv');
 
-describe.runIf([REAL_DOCUMENTS, REAL_DECISIONS, REAL_MEMBERS].every(existsSync))('on the real committee and member exports (Step 17b)', () => {
+describe.runIf([REAL_DOCUMENTS, REAL_DECISIONS, REAL_MEMBERS].every(existsSync))('on the real committee and member exports (Step 17b; US-0106 U4)', () => {
   const parse = (path: string): CSVRow[] => Papa.parse<CSVRow>(readFileSync(path, 'utf8'), { header: true, skipEmptyLines: true }).data;
 
   it('committee-workload stays under 200 KB, holding years and committees', () => {
@@ -261,9 +289,9 @@ describe.runIf([REAL_DOCUMENTS, REAL_DECISIONS, REAL_MEMBERS].every(existsSync))
     expect(Buffer.byteLength(csv, 'utf8')).toBeLessThan(200 * 1024);
   });
 
-  it('attendance-members stays under 200 KB, holding the serving members', () => {
-    const table = attendanceMembersSummary(parsePoliticians(parse(REAL_MEMBERS)).records);
-    expect(table.rows.length).toBeGreaterThan(100);
+  it('attendance-members stays under 200 KB, holding every member of the risk summary', () => {
+    const table = attendanceMembersSummary(parseRiskMemberRows(parse(REAL_MEMBERS)).records);
+    expect(table.rows.length).toBe(410);
     expect(Buffer.byteLength(summaryCsv(table), 'utf8')).toBeLessThan(200 * 1024);
   });
 });

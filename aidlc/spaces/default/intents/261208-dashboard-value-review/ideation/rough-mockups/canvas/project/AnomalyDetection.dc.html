@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anomaly detection dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const r = (what, why) => ({ name: what, detail: why });
+    return { d: {
+      name: 'Anomaly detection', slug: 'anomaly-detection', access: 'Subscribers', free: false,
+      lede: 'Quarters when the Riksdag’s activity stood far from its usual level, and why.',
+      summary: 'Five quarters since 2020 stood far from normal. The largest was spring 2020, when the pandemic cut the chamber to 55 members. The most recent, April to June 2026, ran high on justice votes. Pick a quarter to see what drove it.',
+      figures: [
+        { value: '5', label: 'Unusual quarters since 2020' },
+        { value: '−48 %', label: 'Drop in votes in April to June 2020, the largest on record' },
+        { value: 'Apr–Jun 2026', label: 'The most recent unusual quarter' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Five quarters since 2020 broke the usual pattern; the latest was this spring',
+      chartNote: 'How far each quarter’s votes stood from the usual level for that quarter, in standard deviations. Unusual quarters only. Sample figures.',
+      kind: 'bars',
+      trend: { label: 'Period', options: ['Since 2020', 'Since 2010', 'Since 2002'], picked: 0 },
+      drill: true, drillWhat: 'the causes', drillTitle: 'what drove it', drillLink: 'Open every vote from this quarter', openIndex: 4,
+      rows: [
+        { label: 'Apr–Jun 2020 (low)', value: 3.4, display: '3.4', more: 'Votes fell to half the usual level.', items: [r('Chamber cut to 55 members', 'Party agreement during the pandemic'), r('Fewer committee reports', '41 reports against a usual 77')] },
+        { label: 'Oct–Dec 2020 (high)', value: 2.1, display: '2.1', more: 'Catch-up after the spring.', items: [r('Delayed reports voted on', '36 reports held over from spring')] },
+        { label: 'Oct–Dec 2022 (low)', value: 2.3, display: '2.3', more: 'A new government took office.', items: [r('Late budget', 'The budget was presented in November')] },
+        { label: 'Jan–Mar 2024 (high)', value: 2.0, display: '2.0', more: 'NATO accession.', items: [r('NATO membership votes', '12 votes in two weeks')] },
+        { label: 'Apr–Jun 2026 (high)', value: 2.6, display: '2.6', more: 'Votes ran 31 % above the usual June level.', items: [r('Justice package', '58 votes on crime and sentencing'), r('Pre-election rush', 'Bills timed before the summer break'), r('Migration rules', '21 votes on residence permits')] }
+      ],
+      moreCharts: [
+        { title: 'Every quarter since 2002', shows: 'All quarters on one timeline, with the unusual ones marked.' },
+        { title: 'How unusual is unusual?', shows: 'How the quarters spread around their usual level.' },
+        { title: 'Which kinds of anomaly happen most?', shows: 'Unusual quarters by cause: low, high, sudden change.' },
+        { title: 'The last five anomalies', shows: 'The most recent unusual quarters with a line on each.' }
+      ],
+      related: ['Seasonal patterns', 'Risk', 'Pre-election']
+    } };
+  }
+}
+</script>
+</body>
+</html>

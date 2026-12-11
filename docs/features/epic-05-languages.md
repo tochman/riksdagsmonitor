@@ -4,7 +4,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 
 **Stories:** US-0501 to US-0507
 
-**Status (2026-12-04):** 🚧 In progress (1 of 7 stories done, 3 in progress)
+**Status (2026-12-11):** 🚧 In progress (4 of 7 stories done, 1 in progress; US-0505 and US-0506 planned)
 
 ---
 
@@ -22,7 +22,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Notes:** Replaced by US-0502 to US-0504: one page per address, translated in the browser.
 - **Dependencies:** None.
 
-**US-0502: Remove copies in other languages** 🚧 In progress
+**US-0502: Remove copies in other languages** ✅ Done
 
 - **As a** maintainer
 - **in order to** keep the repository and the build small and maintainable
@@ -31,13 +31,13 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Priority:** High
 - **Complexity:** L
 - **Acceptance Criteria:**
-  - [ ] Given the repository, when the clean-up is merged, then no page or article file exists in the 12 other languages and every English and Swedish article remains
-  - [ ] Given the build, when it runs, then it generates content in English and Swedish only
-  - [ ] Given any built page, when its links are checked, then none points at a removed file
-- **Notes:** Branch `chore/drop-non-en-sv-languages`. The homepage, dashboards, politician dashboard and news list also lose their `_sv` copies, since each exists once (US-0503).
+  - [x] Given the repository, when the clean-up is merged, then no page or article file exists in the 12 other languages and every English and Swedish article remains
+  - [x] Given the build, when it runs, then it generates content in English and Swedish only
+  - [x] Given any built page, when its links are checked, then none points at a removed file
+- **Notes:** Merged on 2026-12-04 in PR #2. Branch `chore/drop-non-en-sv-languages`. The homepage, dashboards, politician dashboard and news list also lose their `_sv` copies, since each exists once (US-0503).
 - **Dependencies:** None.
 
-**US-0503: Interface translated in the browser** 🚧 In progress
+**US-0503: Interface translated in the browser** ✅ Done
 
 - **As a** reader
 - **in order to** use the site in my language without separate pages per language
@@ -46,14 +46,14 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Priority:** High
 - **Complexity:** L
 - **Acceptance Criteria:**
-  - [ ] Given a visitor, when a page loads, then the language comes from `?lang=`, then the saved choice, then the browser language, then English
-  - [ ] Given a chosen language, when the page renders, then its labels, header and footer are translated with i18next and untranslated English never flashes on screen
-  - [ ] Given Arabic or Hebrew, when the page renders, then it reads right to left
-  - [ ] Given search engines, when they read a page, then `hreflang` links point at the `?lang=` address for all 14 languages
+  - [x] Given a visitor, when a page loads, then the language comes from `?lang=`, then the saved choice, then the browser language, then English
+  - [x] Given a chosen language, when the page renders, then its labels, header and footer are translated with i18next and untranslated English never flashes on screen
+  - [x] Given Arabic or Hebrew, when the page renders, then it reads right to left
+  - [x] Given search engines, when they read a page, then `hreflang` links point at the `?lang=` address for all 14 languages
 - **Notes:** Translations live in `src/browser/i18n/locales/`. Most strings were reused from the old pages.
 - **Dependencies:** US-0502.
 
-**US-0504: Language picker and news filtered by language** 🚧 In progress
+**US-0504: Language picker and news filtered by language** ✅ Done
 
 - **As a** reader
 - **in order to** switch language and find news I can read
@@ -62,10 +62,10 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Priority:** High
 - **Complexity:** M
 - **Acceptance Criteria:**
-  - [ ] Given the header, when I pick a language, then the page reloads in that language and remembers my choice
-  - [ ] Given an article, when I pick a language it exists in, then I land on that version; otherwise I land on the news list in that language
-  - [ ] Given the news list in English or Swedish, when it loads, then it shows only articles in that language
-  - [ ] Given the news list in any of the other 12 languages, when it loads, then it shows a translated empty state with links to the English and Swedish articles
+  - [x] Given the header, when I pick a language, then the page reloads in that language and remembers my choice
+  - [x] Given an article, when I pick a language it exists in, then I land on that version; otherwise I land on the news list in that language
+  - [x] Given the news list in English or Swedish, when it loads, then it shows only articles in that language
+  - [x] Given the news list in any of the other 12 languages, when it loads, then it shows a translated empty state with links to the English and Swedish articles
 - **Notes:** Old articles in other languages are not restored.
 - **Dependencies:** US-0503.
 
@@ -89,13 +89,14 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **I would like to** have the newly written interface strings checked by native speakers
 - **Epic:** 05 Languages and translation
 - **Priority:** Low
-- **Complexity:** S
+- **Complexity:** M
 - **Acceptance Criteria:**
   - [ ] Given the language picker label and the news empty-state strings, when a native speaker has reviewed them, then corrections are in the locale files
-- **Notes:** These strings were translated during US-0503 and US-0504; all other strings were reused from earlier human-reviewed pages.
-- **Dependencies:** US-0504.
+  - [ ] Given the dashboard and member-profile texts written for US-0106, when a native speaker of each of the 12 languages has reviewed them, then corrections are in the locale files
+- **Notes:** The picker and empty-state strings were translated during US-0503 and US-0504. The dashboard and profile texts were drafted in the 12 languages during US-0106 (English and Swedish are final); the maintainer added them to this story on 2026-12-11. All other strings were reused from earlier human-reviewed pages.
+- **Dependencies:** US-0504, US-0106.
 
-**US-0507: Retire the article translation workflows** 📋 Planned
+**US-0507: Retire the article translation workflows** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** keep CI free of jobs that no longer apply
@@ -105,5 +106,5 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Complexity:** S
 - **Acceptance Criteria:**
   - [ ] Given `news-translate` and the translation validation workflows, when they are retired or narrowed, then no workflow produces or checks articles outside English and Swedish
-- **Notes:** Workflow changes follow the ISMS change rules.
+- **Notes:** Workflow changes follow the ISMS change rules. On 2026-12-11 the maintainer had the translation check (`translation-validation.yml`, `scripts/validate-translations.ts`) narrowed to the one homepage and English and Swedish articles, on PR #4; `news-translate` and the other translation workflows are still to do.
 - **Dependencies:** US-0502.

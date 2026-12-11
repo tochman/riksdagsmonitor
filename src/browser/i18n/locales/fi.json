@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Siirry pääsisältöön",
-    "politician_career_productivity_analytics": "👤 Poliitikon ura- ja tuottavuusanalyysi",
-    "comprehensive_analysis_of_sweden_s": "Kattava analyysi Ruotsin 349 kansanedustajasta.",
-    "work_in_progress_demo_data": "⚠️ Kehitteillä – Esimerkkidata",
-    "this_dashboard_is_currently_under": "Tämä kojelauta on kehitteillä ja näyttää <strong>esimerkkidataa</strong>.",
-    "real_cia_csv_data_integration": "Todellisten CIA CSV-tietojen integrointi on kesken. Älä käytä näitä visualisointeja päätöksentekoon.",
-    "top_10_most_productive": "📊 Top 10 tuottavinta",
-    "loading_data": "Ladataan tietoja...",
-    "top_10_most_influential": "🌟 Top 10 vaikutusvaltaisinta",
-    "top_10_rising_stars": "⭐ Top 10 nousevia tähtiä",
-    "top_10_most_controversial": "⚡ Top 10 kiistanalaisinta",
-    "career_trajectory_analysis": "📈 Urapolkuanalyysi",
-    "productivity_vs_influence": "💼 Tuottavuus vs. Vaikutusvalta",
-    "experience_distribution": "🎓 Kokemusjakauma",
-    "page_title": "Poliitikon ura- ja tuottavuusanalyysi | Riksdagsmonitor"
+    "page_title": "Poliitikko: mitä kukin valtiopäivien jäsen tekee | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Siirry pääsisältöön",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "Viimeisimmät anomaliat yksityiskohtineen",
       "more_dashboards": "🚨 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä | Riksdagsmonitor"
+      "page_title": "Poikkeava toiminta: neljännekset, jotka poikkesivat valtiopäivien tavallisesta vuodesta 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datan lähde:</strong> Visualisoinnit perustuvat CIA Platformin tiedusteluvienteihin. Data päivittyy viikoittain Ruotsin parlamentin avoimen datan API-rajapinnoista.",
       "more_dashboards": "🤝 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🤝 Koalitio- ja äänestysmallianalyysi | Riksdagsmonitor"
+      "page_title": "Koalitiot: mitkä puolueet äänestävät samoin, ja kuinka usein | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data Citizen Intelligence Agency -alustalta</strong> | Päivitetty GitHubin esimerkkidatasta | 24 tunnin välimuisti",
       "more_dashboards": "🗳️ Lisää paneeleita",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Vaalikausitiedustelu (1994–2034) | Riksdagsmonitor"
+      "page_title": "Vaalikausi: äänestykset ja asiakirjat vaalikauden neljän vuoden aikana | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "Näytä data saavutettavana taulukkona",
       "more_dashboards": "🎖️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🎖️ Hallituksen ministerien riski ja vaikutusvalta | Riksdagsmonitor"
+      "page_title": "Ministerit: mitä kukin ministeriö on antanut valtiopäiville, ja kuka sitä johtaa | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Rengaskaavio näyttää kunkin puolueen momentum-indikaattoripisteet prosenttipistevertailuineen.",
       "more_dashboards": "🏛️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Puoluesuoritus ja vaikuttavuus | Riksdagsmonitor"
+      "page_title": "Puolueet: miten kukin puolue on äänestänyt ja voittanut äänestyksiä tällä ja edellisellä vaalikaudella | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data CIA Platformilta | Päivitetään päivittäin",
       "more_dashboards": "⚠️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025) | Riksdagsmonitor"
+      "page_title": "Ennen vaaleja: äänestykset ja asiakirjat vaalisyksyinä tavalliseen syksyyn verrattuna | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Riskipisteet lasketaan 45 läpinäkyvyyssäännön perusteella 4 osa-alueella (poliitikko, puolue, valiokunta, ministeriö). Anomaliatunnistus käyttää P90- (varoitus) ja P99- (kriittinen) tilastokynnyksiä.</em>",
       "more_dashboards": "⚠️ Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"seasonal-patterns_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Kausittaiset aktiivisuusmallit (2002–2025)</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a>",
-      "page_title": "⚠️ Riskiarviointi ja anomaliatunnistus | Riksdagsmonitor"
+      "page_title": "Riski: varoitusmerkit jäsenten tiedoissa, puolueittain | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Siirry pääsisältöön",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 Data CIA Platformilta | Päivitetään päivittäin",
       "more_dashboards": "📅 Lisää paneeleita",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Vaalikausitiedustelu (1994–2034)</span></a> <a href=\"parties_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Puoluesuoritus ja vaikuttavuus</span></a> <a href=\"committees_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Valiokuntasuoritus ja verkostoanalytiikka</span></a> <a href=\"coalitions_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitio- ja äänestysmallianalyysi</span></a> <a href=\"pre-election_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Esivaalikauden seurannan koontinäyttö (Q4 2023–2025)</span></a> <a href=\"anomaly-detection_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliatunnistus ja varhaisvaroitusjärjestelmä</span></a> <a href=\"ministers_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Hallituksen ministerien riski ja vaikutusvalta</span></a> <a href=\"risk_fi.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Riskiarviointi ja anomaliatunnistus</span></a>",
-      "page_title": "📅 Kausittaiset aktiivisuusmallit (2002–2025) | Riksdagsmonitor"
+      "page_title": "Kausivaihtelu: äänestykset ja asiakirjat neljänneksittäin verrattuna keskiarvoon vuodesta 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "Verratut puolueparit",
       "votesHeld": "Äänestykset",
       "perYear": "Äänestyksiä vuodessa",
-      "unusualQuarters": "Poikkeukselliset neljännekset",
-      "criticalQuarters": "Erittäin poikkeukselliset neljännekset",
       "bills": "Hallituksen esitykset",
       "members": "Lasketut jäsenet",
       "highest": "Korkein: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "Äänestykset",
       "quarter": "Neljännes {{quarter}}",
       "quarterHeading": "Neljännes",
-      "kind": "Laji",
       "bills": "Hallituksen esitykset",
       "riskScore": "Keskimääräinen riskipistemäärä",
       "riskLevel": "Riskitaso",
@@ -874,7 +857,53 @@
     "retry": "Yritä uudelleen",
     "loading": "Ladataan tietoja…",
     "moreCharts": "Lisää kaavioita",
-    "showValues": "Näytä arvot"
+    "showValues": "Näytä arvot",
+    "inShort": "Lyhyesti",
+    "keyFigures": "Tunnusluvut",
+    "na": {
+      "value": "ei tietoa",
+      "reason": "Tällä jaksolla ei ole mitään laskettavaa.",
+      "noVotes": "Tällä jaksolla ei pidetty äänestyksiä."
+    },
+    "asOf": {
+      "figures": "Tiedot {{date}} mennessä. Lähde: CIA:n avoin data, joka perustuu valtiopäivien omiin tietoihin.",
+      "chart": "Tiedot {{date}} mennessä."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, tiedot {{date}} mennessä. Lähde: CIA:n avoin data, {{url}}",
+      "noDate": "{{value}} {{label}}. Lähde: CIA:n avoin data, {{url}}"
+    },
+    "cite": {
+      "line": "Näin viittaat tähän: Riksdagsmonitor, näkymä ”{{name}}”, tiedot {{date}} mennessä, {{url}}",
+      "noDate": "Näin viittaat tähän: Riksdagsmonitor, näkymä ”{{name}}”, {{url}}"
+    },
+    "copy": {
+      "button": "Kopioi",
+      "done": "Kopioitu",
+      "citation": "Kopioi viittaus",
+      "label": "Kopioi luku päivämäärineen ja lähteineen: {{value}}, {{label}}",
+      "copiedFigure": "Kopioitu: {{text}}",
+      "copiedCitation": "Viittaus on kopioitu.",
+      "fallback": "Kopiointi ei ole mahdollista tässä. Teksti on valittu: kopioi se näppäimillä Ctrl+C tai Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Valitse pylväs nähdäksesi sen taustalla olevat {{what}}.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Sulje",
+      "loading": "Ladataan: {{what}}…",
+      "failedTitle": "Tietoja ei voitu ladata.",
+      "failedBody": "Kaavio ja muu sivu toimivat edelleen.",
+      "openData": "Avoin data",
+      "emptyTitle": "Tämän arvon takana ei ole mitään.",
+      "emptyWhy": "Aineistossa ei ole mitään tämän arvon takana."
+    },
+    "failed": {
+      "hint": "Muu sivu toimii edelleen. Jos lataus epäonnistuu jatkuvasti, raaka CSV-tiedosto on avoimen datan sivulla.",
+      "openData": "Avoimen datan sivu"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "Paikat, jotka kunkin puolueen jäsenillä on nyt Riksdagissa. Lasketut paikat: {{total}}."
     },
     "parties": {
-      "title": "Kirjatut äänet puolueittain",
-      "finding": "{{period}}: puolueen {{party}} jäsenillä oli eniten kirjattuja ääniä ({{count}})",
-      "explainer": "Kunkin puolueen kirjatut äänet vuoden aikana: jaa, ei, tyhjä ja poissa. Suuremmilla puolueilla on enemmän ääniä. Kirjatut äänet: {{total}}."
+      "title": "Puolueet",
+      "lede": "Miten kukin puolue on äänestänyt ja voittanut äänestyksiä tällä ja edellisellä vaalikaudella.",
+      "comparison": "{{year}} (edellinen vaalikausi)",
+      "finding": {
+        "government": "Hallituspuoli voittaa lähes jokaisen äänestyksen; eniten asemiaan ovat menettäneet {{parties}}",
+        "governmentOnly": "Hallituspuoli voittaa lähes jokaisen äänestyksen",
+        "top": "{{party}} oli useimmin voittavalla puolella; eniten asemiaan ovat menettäneet {{parties}}",
+        "topOnly": "{{party}} oli useimmin voittavalla puolella"
+      },
+      "summary": {
+        "top": "{{parties}} olivat voittavalla puolella {{share}} äänestyksistä vuonna {{year}}, ja {{next}} {{nextShare}}.",
+        "topOnly": "{{parties}} olivat voittavalla puolella {{share}} äänestyksistä vuonna {{year}}.",
+        "leftGovernment": "{{parties}} olivat hallituksessa vuonna {{compareYear}} ja voittivat silloin {{then}} äänestyksistä; nyt ne ovat oppositiossa ja voittavat {{now}}.",
+        "leftGovernmentPercent": "{{parties}} olivat hallituksessa vuonna {{compareYear}} ja voittivat silloin {{then}} äänestyksistä; nyt ne ovat oppositiossa ja voittavat {{now}}.",
+        "fall": "{{party}} on menettänyt eniten asemiaan vuodesta {{compareYear}}: {{then}} äänestyksistä on pudonnut {{now}}:iin.",
+        "pick": "Valitse puolue nähdäksesi, ketkä sen jäsenistä ovat äänestäneet puoluelinjaa vastaan."
+      },
+      "share": {
+        "quarter": "yhden neljästä",
+        "third": "yhden kolmesta",
+        "half": "noin puolet",
+        "twoThirds": "kaksi kolmesta",
+        "threeQuarters": "kolme neljästä",
+        "nineTenths": "yhdeksän kymmenestä",
+        "orFewer": "{{share}} tai vähemmän"
+      },
+      "figure": {
+        "topShare": "Äänestykset vuonna {{year}}, joissa {{party}} oli voittavalla puolella",
+        "votesHeld": "Täysistunnon äänestykset vuonna {{year}}",
+        "largestFall": "Puolueen {{party}} voitto-osuuden lasku vuodesta {{compareYear}}, prosenttiyksikköinä",
+        "largestFallNone": "Suurin puolueen voitto-osuuden lasku vuodesta {{compareYear}}, prosenttiyksikköinä",
+        "presence": "Osuus täysistunnon äänestyksistä, joissa jäsenet olivat paikalla vuonna {{year}}"
+      },
+      "na": {
+        "noCompare": "Tiedoissa ei ole voitto-osuuksia neljän vuoden takaa.",
+        "noFall": "Mikään puolue ei voittanut pienempää osuutta äänestyksistä kuin neljä vuotta aiemmin.",
+        "noPresence": "Läsnäolotiedoissa ei ole äänestyksiä tältä vuodelta."
+      },
+      "explainer": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella. Paksu palkki {{year}}, ohut palkki {{compareYear}}, sama vuosi edellisellä vaalikaudella.",
+      "source": "Lähde: puolueiden tulosvienti, voitetut äänestykset (ballots_won) pidetyistä äänestyksistä (total_ballots); läsnäolo puolueiden vuosittaisten äänten viennistä (vote_count, absent).",
+      "table": {
+        "caption": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella vuosina {{year}} ja {{compareYear}}",
+        "change": "Muutos (prosenttiyksikköä)",
+        "won": "Voitetut äänestykset vuonna {{year}}"
+      },
+      "drill": {
+        "title": "jäsenet, jotka ovat äänestäneet puoluelinjaa vastaan",
+        "what": "jäsenet",
+        "link": "Avaa nämä jäsenet Jäsenet-näkymässä",
+        "more": "{{count}} nykyistä ja entistä jäsentä on äänestänyt puoluelinjaa vastaan ainakin kerran.",
+        "moreOne": "1 nykyinen tai entinen jäsen on äänestänyt puoluelinjaa vastaan ainakin kerran.",
+        "note": "Kaikkien aikojen yhteismäärät poikkeavan äänestyskäyttäytymisen viennistä, jossa ei ole päivämäärää.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} ääntä puoluetta vastaan",
+        "votesOne": "1 ääni puoluetta vastaan",
+        "noProfile": "{{detail}} · entinen jäsen, ei profiilia",
+        "none": "Kukaan tämän puolueen jäsen ei ole äänestänyt puoluelinjaa vastaan tiedoissa."
+      },
+      "youGet": {
+        "summary": "Mitkä puolueet voittavat eniten äänestyksiä tänä vuonna ja mitkä ovat menettäneet asemiaan edellisestä vaalikaudesta.",
+        "figures": "Suurin voitto-osuus, äänestysten määrä, suurin lasku ja täysistunnon läsnäolo päivämäärän ja lähteen kanssa.",
+        "comparison": "Kunkin puolueen osuus voitetuista äänestyksistä tänä vuonna verrattuna samaan vuoteen edellisellä vaalikaudella.",
+        "drill": "Jäsenet, jotka ovat äänestäneet puoluettaan vastaan, puolue kerrallaan."
+      }
+    },
+    "partiesHistory": {
+      "title": "Miten kullakin puolueella on mennyt vuodesta 2002?",
+      "lead": "Voitto-osuus puolueittain, vuosi vuodelta.",
+      "explainer": "Osuus äänestyksistä, joissa kukin puolue oli voittavalla puolella, {{first}}–{{last}}. Vuosi ilman puolueen tietoja on aukko. Lähde: puolueiden tulosvienti (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Kuinka usein kukin puolue on paikalla?",
+      "lead": "Läsnäolo puolueittain, vuosi vuodelta.",
+      "explainer": "Osuus äänestyksistä, joissa kunkin puolueen jäsenet olivat paikalla, {{first}}–{{last}}. Lähde: puolueiden vuosittaisten äänten vienti (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Kuka vahvistaa asemiaan?",
+      "lead": "Muutos kunkin puolueen voitto-osuudessa viimeisten kolmen vuoden aikana.",
+      "series": "Muutos {{from}}–{{to}}, prosenttiyksikköinä",
+      "explainer": "Muutos kunkin puolueen voitetuissa äänestyksissä vuodesta {{from}} vuoteen {{to}}, prosenttiyksikköinä. Puolueet, joilla ei ole osuutta molempina vuosina, jätetään pois. Lähde: puolueiden tulosvienti (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Kunkin puolueen osuus voitetuista äänestyksistä vuosina {{from}} ja {{to}} sekä muutos",
+        "change": "Muutos (prosenttiyksikköä)"
+      }
     },
     "committees": {
-      "title": "Asiakirjat valiokunnittain",
-      "finding": "{{period}}: {{committee}} käsitteli eniten asiakirjoja ({{count}})",
-      "explainer": "Asiakirjat, jotka kukin valiokunta käsitteli vuoden aikana. Lasketut asiakirjat: {{total}}."
+      "title": "Valiokunnat",
+      "lede": "Mitä kukin valiokunta käsittelee ja miten täysistunto päättää sen mietinnöistä.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} käsittelee eniten asiakirjoja; useimmat valiokunnat käsittelevät vähemmän kuin neljä vuotta sitten",
+      "findingMore": "{{committee}} käsittelee eniten asiakirjoja; useimmat valiokunnat käsittelevät enemmän kuin neljä vuotta sitten",
+      "findingPlain": "{{committee}} käsittelee eniten asiakirjoja",
+      "summary": {
+        "busiestFewer": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, mutta vähemmän kuin vuonna {{compareYear}}.",
+        "busiestMore": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, enemmän kuin vuonna {{compareYear}}.",
+        "busiestSame": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}, saman verran kuin vuonna {{compareYear}}.",
+        "busiestOnly": "{{committee}} käsitteli eniten asiakirjoja vuonna {{year}}, {{count}}.",
+        "trendMostFewer": "Useimmat valiokunnat käsittelivät vähemmän kuin neljä vuotta sitten; {{risers}} käsittelivät enemmän.",
+        "trendAllFewer": "Kaikki valiokunnat käsittelivät vähemmän kuin neljä vuotta sitten.",
+        "trendCount": "{{fell}}/{{total}} valiokuntaa käsitteli vähemmän kuin neljä vuotta sitten.",
+        "decisionsAll": "Täysistunto tuki valiokuntaa jokaisessa päätöksessä; {{share}} ratkaistiin äänestyksellä.",
+        "decisionsNearly": "Täysistunto tuki valiokuntaa lähes jokaisessa päätöksessä; {{share}} ratkaistiin äänestyksellä.",
+        "decisionsShare": "Täysistunto tuki valiokuntaa {{won}} päätöksistä; {{share}} ratkaistiin äänestyksellä."
+      },
+      "figure": {
+        "busiest": "Asiakirjat, jotka {{committee}} käsitteli vuonna {{year}}, eniten",
+        "reports": "Valiokuntien mietinnöt, joista täysistunto päätti vuonna {{year}}",
+        "byVote": "Päätökset vuonna {{year}}, jotka ratkaistiin äänestyksellä eikä yksimielisesti",
+        "largestFall": "Lasku: {{committee}}, asiakirjat vuodesta {{compareYear}}, suurin",
+        "largestFallNone": "Suurin lasku valiokunnan asiakirjoissa vuodesta {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Tiedoissa ei ole päätettyjä valiokuntien mietintöjä tälle vuodelle.",
+        "noFall": "Mikään valiokunta ei käsitellyt vähemmän asiakirjoja kuin neljä vuotta aiemmin.",
+        "noCompare": "Tiedoissa ei ole asiakirjoja neljän vuoden takaa."
+      },
+      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. {{shown}} suurinta {{total}} valiokunnasta. Yhteisiä valiokuntia ei ole mukana.",
+      "explainerAll": "Kunkin valiokunnan käsittelemät asiakirjat. Paksu palkki {{year}}, ohut palkki {{compareYear}}. Yhteisiä valiokuntia ei ole mukana.",
+      "table": {
+        "caption": "Kunkin valiokunnan käsittelemät asiakirjat vuosina {{year}} ja {{compareYear}}"
+      },
+      "drill": {
+        "title": "uusimmat mietinnöt ja miten täysistunto päätti",
+        "what": "uusimmat mietinnöt",
+        "link": "Avaa kaikki valiokuntien mietinnöt valtiopäivien sivustolla",
+        "item": "{{title}} ({{report}})",
+        "more": "{{count}} uusinta mietintöä, joista täysistunto on päättänyt.",
+        "moreOne": "Uusin mietintö, josta täysistunto on päättänyt.",
+        "none": "Täysistunto ei ole päättänyt yhdestäkään tämän valiokunnan mietinnöstä tiedoissa.",
+        "acclamationWon": "{{date}} · yksimielisesti, valiokunnan ehdotus voitti",
+        "acclamationLost": "{{date}} · yksimielisesti, valiokunnan ehdotus ei voittanut joka kohdassa",
+        "voteWon": "{{date}} · äänestyksellä, valiokunnan ehdotus voitti",
+        "voteLost": "{{date}} · äänestyksellä, valiokunnan ehdotus ei voittanut joka kohdassa"
+      },
+      "youGet": {
+        "summary": "Mikä valiokunta oli kiireisin ja miten täysistunto päätti mietinnöistä.",
+        "figures": "Asiakirjat, päätetyt mietinnöt ja äänestyksellä ratkaistujen osuus, päivämäärän ja lähteen kanssa.",
+        "comparison": "Kiireisimmät valiokunnat verrattuna neljän vuoden takaiseen.",
+        "drill": "Valiokunnan uusimmat mietinnöt ja miten niistä päätettiin."
+      },
+      "names": {
+        "au": "Työmarkkinavaliokunta",
+        "bou": "Asuntovaliokunta",
+        "cu": "Siviiliasiainvaliokunta",
+        "fiu": "Valtiovarainvaliokunta",
+        "fou": "Puolustusvaliokunta",
+        "juu": "Oikeusvaliokunta",
+        "kru": "Kulttuurivaliokunta",
+        "ku": "Perustuslakivaliokunta",
+        "lu": "Lakivaliokunta",
+        "mju": "Ympäristö- ja maatalousvaliokunta",
+        "nu": "Elinkeinovaliokunta",
+        "sfu": "Sosiaalivakuutusvaliokunta",
+        "sku": "Verovaliokunta",
+        "sou": "Sosiaali- ja terveysvaliokunta",
+        "tu": "Liikenne- ja viestintävaliokunta",
+        "ubu": "Opetusvaliokunta",
+        "ufou": "Yhdistetty ulko- ja puolustusvaliokunta",
+        "uu": "Ulkoasiainvaliokunta"
+      }
+    },
+    "committeesYearly": {
+      "title": "Kuinka paljon kukin valiokunta tuottaa vuosittain?",
+      "lead": "Asiakirjat valiokunnittain vuodesta 2002.",
+      "explainer": "Kunkin valiokunnan käsittelemät asiakirjat vuosittain, {{first}}–{{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Milloin valiokunnilla on kiireisintä?",
+      "lead": "Mietinnöt valiokunnittain neljännesvuosittain.",
+      "explainer": "Mietinnöt valiokunnittain vuoden {{year}} kullakin neljänneksellä, mietinnön luontipäivän mukaan. Lasketut mietinnöt: {{total}}."
     },
     "coalitions": {
-      "title": "Kuinka usein puolueet äänestävät samoin",
-      "finding": "{{pair}} äänestivät useimmin samoin: {{share}} äänestyksistä, joihin molemmat osallistuivat",
-      "explainer": "Kunkin puolueparin osuus äänestyksistä, joissa molemmat äänestivät samoin. Puolueettomia jäseniä ei lasketa. Verratut parit: {{pairs}}."
+      "title": "Koalitiot",
+      "lede": "Mitkä puolueet äänestävät samoin, ja kuinka usein.",
+      "pairLabel": "{{one}} ja {{two}}",
+      "finding": {
+        "group": "Jokainen pari puolueista {{parties}} äänestää samoin {{share}} äänestyksistä; mikään vasemmiston pari ei pääse lähelle",
+        "groupClose": "Jokainen pari puolueista {{parties}} äänestää samoin {{share}} äänestyksistä; vasemmiston lähin pari {{otherPair}} äänestää samoin {{otherShare}}",
+        "pair": "{{pair}} äänestävät samoin {{share}} äänestyksistä; mikään vasemmiston pari ei pääse lähelle",
+        "pairClose": "{{pair}} äänestävät samoin {{share}} äänestyksistä; vasemmiston lähin pari {{otherPair}} äänestää samoin {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Jokainen pari puolueista {{parties}} äänesti samoin {{share}} äänestyksistä, salin yksimielisimmät parit, laskettuna kaikilta aineiston vuosilta.",
+        "closePair": "{{first}} ja {{second}} äänestivät samoin {{share}} äänestyksistä, salin yksimielisin pari, laskettuna kaikilta aineiston vuosilta.",
+        "otherSide": "Toisella puolella puolueen {{party}} lähin kumppani on {{partner}}, ennen puoluetta {{third}}.",
+        "pick": "Valitse pari nähdäksesi, missä se äänesti eri tavoin."
+      },
+      "figure": {
+        "closest": "Äänestykset, joissa {{first}} ja {{second}} äänestivät samoin",
+        "left": "Vasemmiston yksimielisin pari: {{first}} ja {{second}}",
+        "leftNone": "Vasemmiston yksimielisin pari",
+        "newcomer": "{{other}} ja {{party}}, yksimielisin pari, jossa on {{code}}",
+        "compared": "Verratut äänestykset kutakin paria kohden",
+        "comparedFewer": "Verratut äänestykset kutakin paria kohden ({{count}} pareille, joissa on {{party}})",
+        "comparedSince": "Verratut äänestykset kutakin paria kohden ({{count}} pareille, joissa on {{party}}, joka tuli valtiopäiville vuonna {{year}})"
+      },
+      "na": {
+        "noOther": "Jokaisessa aineiston parissa on mukana jokin yksimielisimmistä puolueista."
+      },
+      "note": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä. {{shown}} ylintä {{total}} parista.",
+      "noteAll": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä. Kaikki {{total}} paria.",
+      "dated": "Päivämäärä on se, jolloin aineisto viimeksi päivitettiin: aineisto laskee kaikki vuodet yhteen eikä siinä ole päivämääräsaraketta.",
+      "source": "Lähde: puolueiden yksimielisyysaineisto, samoin annetut äänet (aligned_votes) yhteisistä äänestyksistä (shared_votes); parin takana olevat äänestykset äänestysaineistosta (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, {{shown}} yksimielisintä paria",
+        "agreed": "Samoin äänestetyt"
+      },
+      "drill": {
+        "title": "äänestykset, joissa pari äänesti eri tavoin, {{session}}",
+        "titleAll": "äänestykset, joissa pari äänesti eri tavoin",
+        "what": "äänestykset",
+        "link": "Avaa kaikki äänestykset, joissa tämä pari äänesti eri tavoin",
+        "allYears": "Kaikkina vuosina: {{shared}} yhteisestä äänestyksestä he äänestivät samoin {{agreed}}.",
+        "session": "Alla olevat äänestykset ovat valtiopäiviltä {{session}}, uusimmilta, joilta on äänestyskohtaiset tiedot: {{votes}} äänestystä, viimeinen {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "jaa",
+        "no": "ei",
+        "none": "He äänestivät samoin kaikissa {{votes}} äänestyksessä valtiopäivillä {{session}}.",
+        "noVotes": "Molemmat puolueet eivät äänestäneet valtiopäivillä {{session}}.",
+        "newest": "Viimeksi he äänestivät aineistossa eri tavoin {{date}} ({{report}}).",
+        "never": "He eivät ole koskaan äänestäneet eri tavoin aineistossa."
+      },
+      "youGet": {
+        "summary": "Mitkä puolueparit äänestävät useimmin samoin, ja miten toinen puoli vertautuu.",
+        "figures": "Yksimielisimmät parit, vasemmistossa ja SD:n kanssa, ja verrattujen äänestysten määrä, päivämäärän ja lähteen kera.",
+        "comparison": "Kuinka usein kukin puoluepari äänestää samoin, kymmenen yksimielisintä rinnakkain.",
+        "drill": "Äänestykset, joissa pari äänesti eri tavoin, kukin linkitettynä äänestykseen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Mitkä puolueet äänestävät samoin, joka parissa?",
+      "lead": "Jokainen puoluepari, kaikki vuodet yhteensä.",
+      "explainer": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki vuodet yhteensä, kaikille {{total}} parille. Lähde: puolueiden yksimielisyysaineisto (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Äänestysten osuus, joissa molemmat puolueet äänestivät samoin, kaikki {{total}} paria"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Mitkä blokit pysyvät koossa?",
+      "lead": "Yksimielisyys hallituksessa ja oppositiossa, valtiopäivittäin.",
+      "session": "Valtiopäivät",
+      "government": "Hallituspuolueet",
+      "opposition": "Oppositiopuolueet",
+      "explainer": "Keskimääräinen yksimielisyys kunkin samalla puolella olevan puolueparin välillä, {{first}}–{{last}}: jokaisessa äänestyksessä verrataan jokaista hallituspuolueiden paria, jotka molemmat ottivat kantaa, ja jokaista oppositiopuolueiden paria; viiva on niiden vertailujen osuus, joissa kaksi puoluetta äänesti samoin. Hallitus on jokainen puolue, jolla on ministeri äänestyspäivänä. Yhden puolueen hallituksen valtiopäivillä hallitukselle ei ole arvoa. Lähde: äänestysaineisto (party_yes_votes, party_no_votes) ja hallitustehtävien aineisto.",
+      "table": {
+        "caption": "Yksimielisyys hallituspuolueissa ja oppositiopuolueissa, valtiopäivittäin",
+        "government": "Yksimielisyys hallituspuolueiden kesken",
+        "opposition": "Yksimielisyys oppositiopuolueiden kesken"
+      }
     },
     "electionCycle": {
-      "title": "Äänestykset vuosittain vaalikausittain",
-      "finding": "{{period}}: eniten äänestyksiä oli vuonna {{year}} ({{count}})",
-      "explainer": "Äänestykset vaalikauden kunakin vuonna. Vuosi lasketaan siihen kauteen, jonka aikana se alkaa. Lasketut vuodet: {{years}}."
+      "title": "Vaalikausi",
+      "lede": "Miten valtiopäivien työ nousee ja laskee vaalien välisten neljän vuoden aikana.",
+      "termThis": "tällä vaalikaudella",
+      "termNamed": "vaalikaudella {{years}}",
+      "series": {
+        "this": "Tämä vaalikausi ({{years}})",
+        "last": "Edellinen vaalikausi ({{years}})",
+        "term": "Vaalikausi {{years}}",
+        "before": "Sitä edeltävä kausi ({{years}})"
+      },
+      "yearLabel": "Vuosi {{n}} ({{year}})",
+      "yearPart": "Vuosi {{n}} ({{year}}, vain tammikuu–{{month}})",
+      "periodPart": "{{year}} (tammikuu–{{month}})",
+      "findingRoseBelow": "Äänestysten määrä kasvoi joka täysi vuosi {{term}}, mutta jäi edellisen vaalikauden alle",
+      "findingRoseAbove": "Äänestysten määrä kasvoi joka täysi vuosi {{term}} ja ylitti edellisen vaalikauden",
+      "findingRose": "Äänestysten määrä kasvoi joka täysi vuosi {{term}}",
+      "findingBelow": "Äänestyksiä oli {{term}} vähemmän kuin edellisellä vaalikaudella",
+      "findingAbove": "Äänestyksiä oli {{term}} enemmän kuin edellisellä vaalikaudella",
+      "findingPlain": "Äänestykset vuosittain {{term}} edelliseen vaalikauteen verrattuna",
+      "summary": {
+        "roseBelow": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen, mutta vähemmän kuin edellisen vaalikauden samoina vuosina.",
+        "roseAbove": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen, ja enemmän kuin edellisen vaalikauden samoina vuosina.",
+        "rose": "Täysistunto piti enemmän äänestyksiä joka täysi vuosi {{term}}, vuoden {{firstYear}} {{first}} äänestyksestä vuoden {{lastYear}} {{last}} äänestykseen.",
+        "heldBelow": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}, vähemmän kuin edellisen vaalikauden samoina vuosina.",
+        "heldAbove": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}, enemmän kuin edellisen vaalikauden samoina vuosina.",
+        "held": "Täysistunto piti {{first}} äänestystä vuonna {{firstYear}} ja {{last}} vuonna {{lastYear}}.",
+        "single": "Täysistunto piti {{count}} äänestystä vuonna {{year}}.",
+        "singleCompare": "Täysistunto piti {{count}} äänestystä vuonna {{year}}, kun edellisen vaalikauden samana vuonna {{compareYear}} niitä oli {{compare}}.",
+        "documents": "Vuonna {{year}} asiakirjoja oli {{count}}.",
+        "documentsSince": "Vuonna {{year}} asiakirjoja oli {{count}}, eniten yksittäisenä vuonna sitten vuoden {{since}}.",
+        "documentsMost": "Vuonna {{year}} asiakirjoja oli {{count}}, eniten kaikista vuosista vuodesta {{first}} lähtien.",
+        "documentsPart": "Vuonna {{year}} asiakirjoja oli {{count}} {{month}}n loppuun mennessä.",
+        "pick": "Valitse vuosi verrataksesi sitä edelliseen vaalikauteen."
+      },
+      "ordinal": {
+        "1": "vaalikauden ensimmäinen vuosi",
+        "2": "vaalikauden toinen vuosi",
+        "3": "vaalikauden kolmas vuosi",
+        "4": "vaalikauden neljäs vuosi"
+      },
+      "figure": {
+        "votes": "Äänestykset vuonna {{year}}, {{ordinal}}",
+        "votesPart": "Äänestykset vuonna {{year}} {{month}}n loppuun, {{ordinal}}",
+        "documents": "Asiakirjat vuonna {{year}}",
+        "documentsSince": "Asiakirjat vuonna {{year}}, eniten sitten vuoden {{since}}",
+        "documentsMost": "Asiakirjat vuonna {{year}}, eniten vuodesta {{first}} lähtien",
+        "documentsPart": "Asiakirjat vuonna {{year}} {{month}}n loppuun",
+        "attendance": "Äänestyksissä läsnä olleet jäsenet vuonna {{year}}",
+        "lastTerm": "Äänestykset vuonna {{compareYear}}, edellisen vaalikauden vuosi {{n}}"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle vuodelle.",
+        "noCompare": "Tiedoissa ei ole äänestyksiä edellisen vaalikauden samalta vuodelta."
+      },
+      "explainer": "Täysistunnon äänestykset vaalikauden vuosittain. Leveä pylväs {{term}}, kapea pylväs edellisen vaalikauden sama vuosi.",
+      "explainerSpring": "Vuodesta {{year}} on mukana vain kevät; vaalien jälkeinen syksy ei ole vielä tiedoissa.",
+      "explainerPart": "Vuodesta {{year}} on mukana vain tammikuu–{{month}}; loppuvuosi ei ole vielä tiedoissa.",
+      "pandemic": "Läsnäolo oli vähäistä vuosina 2020 ja 2021: covid-19-pandemian aikana puolueet sopivat, että äänestyksiin osallistuu vähemmän jäseniä.",
+      "table": {
+        "caption": "Äänestykset vaalikauden vuosittain, {{years}} verrattuna {{compareYears}}",
+        "yearOfTerm": "Vaalikauden vuosi"
+      },
+      "drill": {
+        "title": "vuosi lukuina",
+        "what": "vuosi lukuina",
+        "link": "Avaa kaikki vuodet vuodesta {{first}}",
+        "more": "{{year}} verrattuna vuoteen {{compareYear}}, edellisen vaalikauden samaan vuoteen.",
+        "none": "Tiedoissa ei ole lukuja tälle vuodelle.",
+        "votes": "Äänestykset",
+        "votesWas": "{{count}} (oli {{compare}})",
+        "documents": "Asiakirjat",
+        "motions": "Aloitteet",
+        "bills": "Hallituksen esitykset",
+        "attendance": "Läsnäolo"
+      },
+      "youGet": {
+        "summary": "Miten äänestykset ovat kehittyneet vaalikauden aikana, ja vuosi, jona asiakirjoja oli eniten.",
+        "figures": "Vuoden äänestykset, asiakirjat ja läsnäolo päivämäärän ja lähteen kanssa.",
+        "comparison": "Vaalikauden jokainen vuosi verrattuna edellisen vaalikauden samaan vuoteen.",
+        "drill": "Vuosi lukuina: äänestykset, asiakirjat, aloitteet, esitykset ja läsnäolo."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Miten kukin puolue toimii vaalikauden aikana?",
+      "lead": "Voitettujen äänestysten osuus puolueittain, puolivuosittain.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (yksi neljännes)",
+      "halfHeading": "Puolivuotisjakso",
+      "firstHalf": "vuoden {{year}} alkupuolisko",
+      "secondHalf": "vuoden {{year}} loppupuolisko",
+      "explainer": "Voitettujen äänestysten osuus puolueittain, puolivuosittain, jaksosta {{first}} jaksoon {{last}}. Tiedot antavat osuuden vain neljännesvuosittain, joten kukin puolivuotisjakso on neljännestensä yksinkertainen keskiarvo; tiedot kattavat vain tämän vaalikauden. Epätavalliset arvot, kuten 0 %, näytetään sellaisinaan."
+    },
+    "electionCycleTerms": {
+      "title": "Onko tämä vaalikausi aiempien kaltainen?",
+      "lead": "Äänestykset ja asiakirjat vaalikauden vuosittain vuodesta 2002.",
+      "yearN": "Vuosi {{n}}",
+      "yearHeading": "Vaalikauden vuosi",
+      "termPartial": "{{term}} (vain {{years}})",
+      "termPartYear": "{{term}} ({{year}}: tammikuu–{{month}})",
+      "explainer": "Täysistunnon äänestykset vaalikauden vuosittain, yksi viiva vaalikautta kohden vuodesta {{first}}. Taulukossa ovat myös kunkin vuoden asiakirjat. Vuosi lasketaan siihen vaalikauteen, jonka aikana se alkaa.",
+      "explainerPartial": "Vaalikausi {{term}} alkaa ennen tietoja, joten sen viivassa ovat vain tiedoissa olevat vuodet.",
+      "table": {
+        "caption": "Äänestykset ja asiakirjat kunkin vaalikauden jokaisena vuonna",
+        "term": "Vaalikausi",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      }
     },
     "seasonalPatterns": {
       "title": "Äänestykset neljänneksittäin",
-      "finding": "{{period}}: vilkkain neljännes oli {{quarter}} ({{count}} äänestystä)",
-      "explainer": "Äänestykset vuoden kunakin neljänneksenä. Lasketut äänestykset: {{total}}."
+      "lede": "Milloin vuodesta valtiopäivät äänestävät ja milloin ne kirjoittavat.",
+      "quarters": {
+        "short": { "1": "Tammi–maalis", "2": "Huhti–kesä", "3": "Heinä–syys", "4": "Loka–joulu" },
+        "long": { "1": "tammi–maaliskuu", "2": "huhti–kesäkuu", "3": "heinä–syyskuu", "4": "loka–joulukuu" },
+        "words": { "1": "tammikuusta maaliskuuhun", "2": "huhtikuusta kesäkuuhun", "3": "heinäkuusta syyskuuhun", "4": "lokakuusta joulukuuhun" },
+        "from": { "1": "tammikuu", "2": "huhtikuu", "3": "heinäkuu", "4": "lokakuu" },
+        "to": { "1": "maaliskuu", "2": "kesäkuu", "3": "syyskuu", "4": "joulukuu" },
+        "note": { "3": "kesätauko", "4": "aloitekausi" },
+        "peak": { "1": "tammi–maaliskuussa", "2": "ennen kesätaukoa", "3": "heinä–syyskuussa", "4": "loka–joulukuussa" },
+        "peakWords": { "1": "tammi–maaliskuuhun", "2": "huhti–kesäkuuhun, ennen kesätaukoa", "3": "heinä–syyskuuhun", "4": "loka–joulukuuhun" }
+      },
+      "series": {
+        "average": "Keskiarvo {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallista enemmän",
+        "fewer": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallista vähemmän",
+        "same": "Äänestyksiä on eniten {{when}}; vuonna {{year}} niitä oli tavallinen määrä",
+        "plain": "Äänestyksiä on eniten {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallista enemmän: {{count}}, kun keskiarvo on {{average}}.",
+          "fewer": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallista vähemmän: {{count}}, kun keskiarvo on {{average}}.",
+          "same": "Useimmat äänestykset osuvat {{quarter}}, ja vuonna {{year}} niitä oli tavallinen määrä: {{count}}.",
+          "plain": "Useimmat äänestykset osuvat {{quarter}}: keskimäärin {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Tammi–maaliskuu tuo suurimman osan vuoden asiakirjoista.",
+            "2": "Huhti–kesäkuu tuo suurimman osan vuoden asiakirjoista.",
+            "3": "Heinä–syyskuu tuo suurimman osan vuoden asiakirjoista.",
+            "4": "Syksy on kirjoittamisen aikaa: loka–joulukuu tuo suurimman osan vuoden asiakirjoista."
+          },
+          "top": "Vuonna {{year}} {{quarter}} toi enemmän asiakirjoja kuin mikään muu neljännes."
+        },
+        "pick": "Valitse neljännes nähdäksesi sen luvut."
+      },
+      "figure": {
+        "votes": "Äänestykset {{quarter}} {{year}}",
+        "votesNoted": "Äänestykset {{quarter}} {{year}}, {{note}}",
+        "average": "Äänestykset keskimääräisenä {{quarter}} vuodesta {{first}}",
+        "documents": "Asiakirjat {{quarter}} {{year}}",
+        "documentsNoted": "Asiakirjat {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Asiakirjat vuoden {{year}} vilkkaimpana neljänneksenä"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle neljännekselle."
+      },
+      "explainer": {
+        "main": "Täysistunnon äänestykset neljänneksittäin. Leveä pylväs {{year}}, kapea pylväs keskiarvo vuodesta {{first}}.",
+        "fullYear": "Luvut ulottuvat vuoden {{year}} loppuun, viimeisimpään kokonaiseen vuoteen.",
+        "fullYearPartial": "Luvut ulottuvat vuoden {{year}} loppuun, viimeisimpään kokonaiseen vuoteen (vuodesta {{partial}} on mukana {{months}}).",
+        "average": "Kukin keskiarvo koskee vuosia, joilla on rivi kyseiselle neljännekselle; neljänneksellä {{quarter}} on rivi {{count}} vuodelle vuosista {{from}}–{{to}}.",
+        "averageAll": "Kukin keskiarvo koskee vuosia {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Äänestykset neljänneksittäin vuonna {{year}} ja keskimäärin vuodesta {{first}}",
+        "quarter": "Neljännes"
+      },
+      "drill": {
+        "title": "neljännes lukuina",
+        "what": "neljännes lukuina",
+        "link": "Avaa kaikki neljännekset vuodesta {{first}}",
+        "more": "{{quarter}} {{year}} verrattuna keskiarvoon vuodesta {{first}}.",
+        "none": "Tiedoissa ei ole lukuja tälle neljännekselle.",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "withAverage": "{{count}} (keskiarvo {{average}})"
+      },
+      "youGet": {
+        "summary": "Milloin vuodesta äänestykset ja asiakirjat tulevat ja miten viimeisin vuosi vertautuu.",
+        "figures": "Äänestykset vilkkaimpana ja hiljaisimpana neljänneksenä, keskiarvo ja asiakirjat aloitekaudella, päivämäärän ja lähteen kanssa.",
+        "comparison": "Viimeisimmän vuoden kukin neljännes verrattuna keskiarvoon vuodesta 2002.",
+        "drill": "Neljännes lukuina: äänestykset ja asiakirjat verrattuna keskiarvoon."
+      }
     },
     "preElection": {
-      "title": "Kunkin vaaleja edeltävän vuoden viimeinen neljännes",
-      "finding": "Äänestykset vuoden {{year}} viimeisellä neljänneksellä: {{count}}",
-      "explainer": "Loka–joulukuun neljännes kunakin vaaleja edeltävänä vuonna edelliseen vuoteen verrattuna. Lasketut vuodet: {{years}}."
+      "title": "Ennen vaaleja",
+      "lede": "Miten valtiopäivät työskentelevät vaalivuoden syksyllä muihin syksyihin verrattuna.",
+      "measure": "Mittari",
+      "measures": {
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      },
+      "series": {
+        "election": "Vaalisyksy",
+        "usual": "Tavallinen syksy"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Vuodesta {{year}} vaalisyksyinä on äänestetty selvästi tavallista vähemmän",
+          "since": "Vuodesta {{year}} vaalisyksyinä on äänestetty tavallista vähemmän",
+          "below": "Vaalisyksynä {{year}} äänestettiin tavallista vähemmän",
+          "above": "Vaalisyksynä {{year}} äänestettiin tavallista enemmän",
+          "plain": "Äänestykset kunakin vaalisyksynä tavalliseen syksyyn verrattuna"
+        },
+        "documents": {
+          "sinceFar": "Vuodesta {{year}} vaalisyksyinä on syntynyt selvästi tavallista vähemmän asiakirjoja",
+          "since": "Vuodesta {{year}} vaalisyksyinä on syntynyt tavallista vähemmän asiakirjoja",
+          "below": "Vaalisyksynä {{year}} syntyi tavallista vähemmän asiakirjoja",
+          "above": "Vaalisyksynä {{year}} syntyi tavallista enemmän asiakirjoja",
+          "plain": "Asiakirjat kunakin vaalisyksynä tavalliseen syksyyn verrattuna"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Vuodesta {{since}} täysistunnossa on äänestetty vaalisyksyinä selvästi vähemmän kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "since": "Vuodesta {{since}} täysistunnossa on äänestetty vaalisyksyinä vähemmän kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "below": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa, vähemmän kuin tavallisen syksyn {{usual}}.",
+          "above": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa, enemmän kuin tavallisen syksyn {{usual}}.",
+          "plain": "Vaalisyksynä {{year}} täysistunnossa äänestettiin {{count}} kertaa; tavallisena syksynä {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Vuodesta {{since}} vaalisyksyinä on syntynyt selvästi vähemmän asiakirjoja kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "since": "Vuodesta {{since}} vaalisyksyinä on syntynyt vähemmän asiakirjoja kuin tavallisena syksynä: {{count}} vuonna {{year}}, kun tavallisesti {{usual}}.",
+          "below": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa, vähemmän kuin tavallisen syksyn {{usual}}.",
+          "above": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa, enemmän kuin tavallisen syksyn {{usual}}.",
+          "plain": "Vaalisyksynä {{year}} syntyi {{count}} asiakirjaa; tavallisena syksynä {{usual}}."
+        },
+        "documentsHoldUp": "Asiakirjojen määrä pysyy paremmin yllä.",
+        "bothChanges": "Vuonna {{year}} äänestykset muuttuivat {{votes}} ja asiakirjat {{documents}} tavalliseen syksyyn verrattuna.",
+        "notYet": "Syksy {{year}} ei ole vielä tiedoissa.",
+        "pick": "Valitse vaalit nähdäksesi, miten syksy vertautui."
+      },
+      "figure": {
+        "votes": "Äänestykset loka–joulukuussa {{year}}, viimeisin vaalisyksy",
+        "usual": "Äänestykset tavallisena loka–joulukuuna",
+        "change": "{{year}} tavalliseen syksyyn verrattuna",
+        "attendance": "Äänestyksissä läsnä olleet kansanedustajat syksyllä {{year}}"
+      },
+      "na": {
+        "noValue": "Tiedoissa ei ole arvoa tälle syksylle."
+      },
+      "explainer": {
+        "votes": "Täysistunnon äänestykset kunkin vaalivuoden loka–joulukuussa. Leveä pylväs vaalisyksy, kapea pylväs tavallinen syksy.",
+        "documents": "Asiakirjat kunkin vaalivuoden loka–joulukuussa. Leveä pylväs vaalisyksy, kapea pylväs tavallinen syksy."
+      },
+      "usualNote": "Tavallinen syksy: vaalittomien vuosien loka–joulukuun keskiarvo, {{from}}–{{to}}.",
+      "notYetNote": "Loka–joulukuu {{year}} ei ole vielä tiedoissa.",
+      "unusualNote": "”Kuinka poikkeuksellinen” on tietojen oma luokitus.",
+      "unusual": {
+        "NORMAL": "Tavallinen",
+        "ELEVATED": "Kohonnut",
+        "NOTABLE": "Huomattava"
+      },
+      "table": {
+        "caption": {
+          "votes": "Äänestykset kunkin vaalivuoden loka–joulukuussa tavalliseen syksyyn verrattuna",
+          "documents": "Asiakirjat kunkin vaalivuoden loka–joulukuussa tavalliseen syksyyn verrattuna"
+        },
+        "year": "Vaalivuosi",
+        "change": "Tavalliseen verrattuna"
+      },
+      "drill": {
+        "title": "tuo syksy tavalliseen verrattuna",
+        "what": "tuo syksy lukuina",
+        "link": "Avaa kaikki syksyt vuodesta {{first}}",
+        "more": "Loka–joulukuu {{year}} keskimääräiseen syksyyn verrattuna.",
+        "none": "Tiedoissa ei ole lukuja tälle syksylle.",
+        "votes": "Äänestykset",
+        "votesChange": "{{count}} ({{change}} tavalliseen verrattuna)",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo",
+        "unusual": "Kuinka poikkeuksellinen"
+      },
+      "youGet": {
+        "summary": "Miten vaalisyksyt vertautuvat tavalliseen syksyyn äänestyksinä ja asiakirjoina.",
+        "figures": "Äänestykset viimeisimpänä vaalisyksynä ja tavallisena syksynä, muutos ja läsnäolo, päivämäärän ja lähteen kanssa.",
+        "comparison": "Jokainen vaalisyksy vuodesta 2002 tavalliseen syksyyn verrattuna.",
+        "drill": "Tuo syksy lukuina: äänestykset, asiakirjat, läsnäolo ja kuinka poikkeuksellinen se oli."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Mitä tapahtuu vaaleja edeltävänä viimeisenä vuonna?",
+      "lead": "Äänestykset ja asiakirjat neljänneksittäin kunakin vaalivuonna.",
+      "yearPart": "{{year}} (vain {{span}})",
+      "explainer": "Täysistunnon äänestykset neljänneksittäin kunakin vaalivuonna vuodesta {{first}}; taulukossa ovat myös asiakirjat.",
+      "explainerGap": "Tiedoissa ei ole heinä–syyskuun lukuja yhdeltäkään vaalivuodelta, joten se neljännes puuttuu.",
+      "explainerFirst": "Vuodesta {{year}} on mukana vain {{span}}.",
+      "explainerLast": "Vuosi {{year}} ulottuu kuukauteen {{month}}.",
+      "explainerBoth": "Vuodesta {{first}} on mukana vain {{span}}, ja vuosi {{last}} ulottuu kuukauteen {{month}}.",
+      "table": {
+        "caption": "Äänestykset ja asiakirjat neljänneksittäin kunakin vaalivuonna",
+        "year": "Vaalivuosi",
+        "quarter": "Neljännes",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat"
+      }
     },
     "anomalyDetection": {
       "title": "Poikkeukselliset neljännekset",
-      "finding": "Yleisin: {{type}} ({{count}}/{{total}} poikkeuksellisesta neljänneksestä)",
-      "explainer": "Neljännekset, joiden äänestykset, läsnäolo tai asiakirjat poikkesivat paljon vuodenajan tavallisesta. Poikkeukselliset neljännekset: {{total}}.",
-      "types": {
-        "attendance": "Poikkeuksellinen läsnäolo",
-        "votes": "Poikkeuksellinen määrä äänestyksiä",
-        "document": "Poikkeuksellinen määrä asiakirjoja",
-        "votesAndAttendance": "Poikkeukselliset äänestykset ja läsnäolo"
+      "lede": "Neljännekset, joina valtiopäivien toiminta poikkesi selvästi tavallisesta.",
+      "periods": {
+        "since": "Vuodesta {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "tammi–maalis", "2": "huhti–kesä", "3": "heinä–syys", "4": "loka–joulu" },
+        "long": { "1": "tammi–maaliskuu", "2": "huhti–kesäkuu", "3": "heinä–syyskuu", "4": "loka–joulukuu" },
+        "words": { "1": "tammikuusta maaliskuuhun", "2": "huhtikuusta kesäkuuhun", "3": "heinäkuusta syyskuuhun", "4": "lokakuusta joulukuuhun" }
+      },
+      "countWords": {
+        "1": "Yksi", "2": "Kaksi", "3": "Kolme", "4": "Neljä", "5": "Viisi", "6": "Kuusi", "7": "Seitsemän", "8": "Kahdeksan", "9": "Yhdeksän", "10": "Kymmenen",
+        "11": "Yksitoista", "12": "Kaksitoista", "13": "Kolmetoista", "14": "Neljätoista", "15": "Viisitoista", "16": "Kuusitoista", "17": "Seitsemäntoista", "18": "Kahdeksantoista", "19": "Yhdeksäntoista", "20": "Kaksikymmentä"
+      },
+      "measure": {
+        "votes": "äänestykset",
+        "documents": "asiakirjat",
+        "attendance": "läsnäolo"
+      },
+      "when": {
+        "1": "alkuvuosi {{year}}",
+        "2": "kevät {{year}}",
+        "3": "kesä {{year}}",
+        "4": "loppuvuosi {{year}}"
+      },
+      "what": {
+        "votes": { "high": "monien äänestystensä vuoksi", "low": "vähäisten äänestystensä vuoksi" },
+        "documents": { "high": "monien asiakirjojensa vuoksi", "low": "vähäisten asiakirjojensa vuoksi" },
+        "attendance": { "high": "korkean läsnäolonsa vuoksi", "low": "matalan läsnäolonsa vuoksi" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "Useimmat poikkeukselliset neljännekset vuodesta {{year}} johtuivat pandemiasta",
+        "most": "Useimpien poikkeuksellisten neljännesten taustalla vuodesta {{year}} olivat {{measure}}",
+        "often": "Poikkeuksellisten neljännesten taustalla vuodesta {{year}} olivat useimmin {{measure}}",
+        "newest": "{{when}} erottui {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} neljännes vuodesta {{year}} erottui.",
+        "countMany": "{{count}} neljännestä vuodesta {{year}} erottui.",
+        "pandemic": "{{count}} johtui pandemiasta, jolloin läsnäolo oli vain {{attendance}}.",
+        "attendanceOne": "{{count}} johtui läsnäolosta.",
+        "attendanceMany": "{{count}} johtui läsnäolosta.",
+        "attendanceMoreOne": "{{count}} muu johtui läsnäolosta.",
+        "attendanceMoreMany": "{{count}} muuta johtui läsnäolosta.",
+        "newest": {
+          "votes": "Uusimmassa, {{quarter}} {{year}}, oli {{count}} äänestystä, kun tavallisesti {{usual}}.",
+          "votesPlain": "Uusimmassa, {{quarter}} {{year}}, oli {{count}} äänestystä.",
+          "documents": {
+            "high": "Uusimmassa, {{quarter}} {{year}}, oli {{value}} asiakirjaa, {{distance}} keskihajontaa tavallista enemmän.",
+            "low": "Uusimmassa, {{quarter}} {{year}}, oli {{value}} asiakirjaa, {{distance}} keskihajontaa tavallista vähemmän."
+          },
+          "attendance": {
+            "high": "Uusimmassa, {{quarter}} {{year}}, läsnäolo oli {{value}}, {{distance}} keskihajontaa tavallista korkeampi.",
+            "low": "Uusimmassa, {{quarter}} {{year}}, läsnäolo oli {{value}}, {{distance}} keskihajontaa tavallista matalampi."
+          }
+        },
+        "pick": "Valitse neljännes nähdäksesi, mikä sen aiheutti."
+      },
+      "figure": {
+        "unusual": "Poikkeukselliset neljännekset vuodesta {{year}}",
+        "attendancePandemic": "Läsnäolo pandemianeljänneksillä, tavallisesti {{usual}}",
+        "attendanceDriven": "Läsnäolo neljänneksillä, jotka johtuivat läsnäolosta, tavallisesti {{usual}}",
+        "newest": {
+          "votes": "Äänestykset {{quarter}} {{year}}, tavallisesti {{usual}}",
+          "votesPlain": "Äänestykset {{quarter}} {{year}}",
+          "documents": "Asiakirjat {{quarter}} {{year}}",
+          "attendance": "Läsnäolo {{quarter}} {{year}}"
+        },
+        "largest": "Suurin etäisyys tavallisesta, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Aineistossa ei ole arvoa tälle neljännekselle.",
+        "noAttendance": "Mikään jakson neljännes ei johtunut läsnäolosta."
+      },
+      "series": {
+        "largest": "Suurin etäisyys tavallisesta"
+      },
+      "explainer": {
+        "main": "Kuinka kaukana kukin poikkeuksellinen neljännes oli tavallisesta, keskihajontoina (2 tai enemmän on poikkeuksellinen).",
+        "usual": "Tavallinen läsnäolo, {{usual}}, on niiden neljännesten keskiarvo vuodesta {{first}}, jotka eivät johtuneet läsnäolosta.",
+        "pandemic": "Pandemianeljännekset ovat huhtikuun 2020 ja kesäkuun 2021 väliset neljännekset, jotka johtuivat läsnäolosta.",
+        "newest": "Viennin uusin neljännes on {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Neljännes"
+      },
+      "drill": {
+        "title": "mikä sen aiheutti",
+        "what": "mikä sen aiheutti",
+        "link": "Avaa kaikki neljännekset vuodesta {{first}}",
+        "none": "Aineistossa ei ole lukuja tälle neljännekselle.",
+        "driven": {
+          "votes": "Taustalla äänestykset. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "documents": "Taustalla asiakirjat. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "attendance": "Taustalla läsnäolo. Kukin mittari suhteessa neljänneksen tavalliseen:",
+          "votesAttendance": "Taustalla äänestykset ja läsnäolo. Kukin mittari suhteessa neljänneksen tavalliseen:"
+        },
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo",
+        "votesUsual": "{{count}}, tavallisesti {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Mitkä neljännekset erottuivat ja mikä aiheutti uusimman.",
+        "figures": "Poikkeukselliset neljännekset, läsnäolo pandemianeljänneksillä, uusin poikkeuksellinen neljännes ja suurin etäisyys tavallisesta, päiväyksen ja lähteen kanssa.",
+        "comparison": "Jokainen poikkeuksellinen neljännes vuodesta 2002 ja kuinka kaukana se oli tavallisesta.",
+        "drill": "Mikä sen aiheutti: äänestykset, asiakirjat ja läsnäolo suhteessa neljänneksen tavalliseen."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Mitkä neljännekset olivat poikkeuksellisia vuodesta 2002?",
+      "lead": "Jokaisen neljänneksen etäisyys tavallisesta aikajanana.",
+      "series": {
+        "largest": "Suurin etäisyys tavallisesta",
+        "line": "Poikkeuksellinen alkaen {{from}}"
+      },
+      "explainer": "Jokaisen neljänneksen suurin etäisyys tavallisesta vuodesta {{first}}, suunnasta riippumatta, keskihajontoina. Viiva kohdassa 2,0 näyttää, mistä neljännes on poikkeuksellinen. Taulukko antaa neljänneksen kolme etäisyyttä; negatiivinen etäisyys on tavallista alempana.",
+      "table": {
+        "caption": "Jokaisen neljänneksen kolme etäisyyttä tavallisesta vuodesta {{first}}",
+        "quarter": "Neljännes",
+        "votes": "Äänestykset",
+        "documents": "Asiakirjat",
+        "attendance": "Läsnäolo"
       }
     },
     "ministers": {
-      "title": "Ministeriöiden tuotos",
-      "finding": "{{period}}: {{ministry}} tuotti eniten asiakirjoja ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} tuotti {{count}} asiakirjaa",
-      "explainer": "Vuoden kunakin neljänneksenä tuotetut asiakirjat ja hallituksen esitykset. Ministeriöitä aineistossa: {{ministries}}."
+      "title": "Ministerit",
+      "lede": "Mitä kukin ministeriö on antanut valtiopäiville, ja kuka sitä johtaa.",
+      "summary": {
+        "top": "Eniten esityksiä valtiopäiville vuonna {{year}} antoi {{ministry}}: {{count}}/{{total}}, seuraavana {{second}} ({{secondCount}}).",
+        "only": "Kaikki {{count}} hallituksen esitystä vuonna {{year}} antoi {{ministry}}.",
+        "half": "Yhdessä ne antoivat puolet kaikista hallituksen esityksistä.",
+        "share": "Yhdessä ne antoivat {{share}} kaikista hallituksen esityksistä.",
+        "pick": "Valitse ministeriö nähdäksesi sen ministerit ja heidän esityksensä."
+      },
+      "finding": {
+        "half": "{{first}} ja {{second}} antoivat puolet hallituksen esityksistä vuonna {{year}}",
+        "share": "{{first}} ja {{second}} antoivat {{share}} hallituksen esityksistä vuonna {{year}}",
+        "only": "{{first}} antoi kaikki hallituksen esitykset vuonna {{year}}"
+      },
+      "figure": {
+        "total": "Hallituksen esitykset valtiopäiville vuonna {{year}}",
+        "top": "Esitykset: {{ministry}}, eniten kaikista ministeriöistä",
+        "second": "Esitykset: {{ministry}}, toiseksi eniten",
+        "secondNone": "Esitykset: toiseksi eniten antanut ministeriö",
+        "ministers": "Ministerit hallituksessa"
+      },
+      "na": {
+        "oneMinistry": "Vain yksi ministeriö antoi esityksiä tänä vuonna."
+      },
+      "note": "Hallituksen esitykset (propositions), jotka kukin ministeriö antoi valtiopäiville vuonna {{year}}.",
+      "source": "Lähde: ministeriöiden tuottavuuden vienti (propositions); ministerit ja heidän esityksensä hallituksen tehtävien viennistä (total_propositions).",
+      "table": {
+        "caption": "Hallituksen esitykset ministeriöittäin vuonna {{year}}",
+        "share": "Osuus vuoden esityksistä"
+      },
+      "drill": {
+        "title": "ministerit ja heidän esityksensä",
+        "what": "ministerit",
+        "link": "Avaa kaikki tämän ministeriön ministerit",
+        "more": "Tämän ministeriön ministerit vuonna {{year}} ja esitykset, jotka kukin on antanut valtiopäiville ministerinä, missä tahansa ministeriössä.",
+        "dated": "Tiedot {{date}} mennessä.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} esitystä ministerinä · tässä tehtävässä {{date}} alkaen",
+        "detailNoCount": "Ei esitysten määrää aineistossa · tässä tehtävässä {{date}} alkaen",
+        "none": "Kenelläkään aineiston ministerillä ei ollut tehtävää tässä ministeriössä vuonna {{year}}."
+      },
+      "youGet": {
+        "summary": "Mitkä ministeriöt antavat eniten esityksiä valtiopäiville, ja kuinka paljon kaksi suurinta antavat yhdessä.",
+        "figures": "Vuoden esitykset, kaksi aktiivisinta ministeriötä ja hallituksen ministerit, päivämäärän ja lähteen kanssa.",
+        "comparison": "Jokaisen ministeriön esitykset jokaiselta täydeltä vuodelta, ja jokaisen ministeriön vuodesta 2015.",
+        "drill": "Kunkin ministeriön ministerit ja heidän esityksensä, jokainen linkitettynä profiiliinsa."
+      },
+      "short": {
+        "statsradsberedningen": "Pääministerin kanslia",
+        "arbetsmarknadsdepartementet": "Työ",
+        "finansdepartementet": "Valtiovarain",
+        "forsvarsdepartementet": "Puolustus",
+        "justitiedepartementet": "Oikeus",
+        "klimatOchNaringslivsdepartementet": "Ilmasto ja elinkeinot",
+        "kulturdepartementet": "Kulttuuri",
+        "landsbygdsOchInfrastrukturdepartementet": "Maaseutu ja infrastruktuuri",
+        "socialdepartementet": "Sosiaali ja terveys",
+        "utbildningsdepartementet": "Opetus ja tutkimus",
+        "utrikesdepartementet": "Ulkoasiat",
+        "infrastrukturdepartementet": "Infrastruktuuri",
+        "miljodepartementet": "Ympäristö",
+        "miljoOchEnergidepartementet": "Ympäristö ja energia",
+        "naringsdepartementet": "Elinkeinot"
+      }
+    },
+    "ministersHistory": {
+      "title": "Kuinka monta esitystä kukin ministeriö on antanut vuodesta 2015?",
+      "lead": "Hallituksen esitykset ministeriöittäin, vuosi vuodelta.",
+      "explainer": "Hallituksen esitykset, jotka kukin ministeriö antoi vuosittain, {{first}}–{{last}}, sillä nimellä, joka ministeriöllä silloin oli.",
+      "source": "Lähde: vuosittaisten asiakirjojen vienti (doc_count), vain ministeriöiden rivit."
+    },
+    "ministersTop": {
+      "title": "Ketkä ministerit ovat antaneet eniten esityksiä valtiopäiville?",
+      "lead": "Nykyiset ministerit, joilla on eniten esityksiä ministerinä.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Ministeri",
+      "bills": "Hallituksen esitykset ministerinä",
+      "explainer": "Hallituksen esitykset, jotka kukin nykyinen ministeri on antanut valtiopäiville ministerinä, kaikissa tehtävissään.",
+      "note": "{{shown}} eniten antanutta {{total}} nykyisestä ministeristä.",
+      "noteTie": "{{shown}} eniten antanutta {{total}} nykyisestä ministeristä; kaikki kymmenennellä sijalla tasoissa olevat näytetään.",
+      "noteAll": "Kaikki {{total}} nykyistä ministeriä.",
+      "source": "Lähde: hallituksen tehtävien vienti (total_propositions).",
+      "table": {
+        "caption": "Hallituksen esitykset ministerinä, {{shown}} eniten antanutta nykyistä ministeriä"
+      }
     },
     "risk": {
+      "name": "Riski",
+      "lede": "Varoitusmerkit jäsenten tiedoissa, kuten poissaolot, laskettuna yhteen puolueittain.",
       "title": "Keskimääräinen riskipistemäärä puolueittain",
-      "finding": "Puolueen {{party}} jäsenillä on korkein keskimääräinen riskipistemäärä: {{score}}",
-      "explainer": "Kunkin puolueen jäsenten keskimääräinen riskipistemäärä jäsenmäärällä painotettuna. Puolueettomia jäseniä ei lasketa. Lasketut jäsenet: {{members}}."
+      "summary": {
+        "prompt": "Riskipistemäärä on kehotus katsoa tarkemmin, ei tuomio.",
+        "signs": "Se laskee yhteen jäsenen tietojen varoitusmerkit, enimmäkseen {{kind}}.",
+        "parties": "Puolueista jäsenten keskiarvo on korkein puolueessa {{highest}}, {{high}}, ja matalin puolueessa {{lowest}}, {{low}}.",
+        "high": "{{high}} jäsentä {{members}} jäsenestä on korkeassa riskissä.",
+        "highOne": "1 jäsen {{members}} jäsenestä on korkeassa riskissä.",
+        "highNone": "Kukaan {{members}} jäsenestä ei ole korkeassa riskissä."
+      },
+      "finding": "Puolueen {{party}} jäsenillä on korkeimmat pisteet, enimmäkseen syynä {{kind}}",
+      "kinds": {
+        "absence": "Poissaolot",
+        "effectiveness": "Tuloksellisuus",
+        "discipline": "Kurinalaisuus",
+        "productivity": "Tuottavuus",
+        "collaboration": "Yhteistyö"
+      },
+      "kindsInText": {
+        "absence": "poissaolot",
+        "effectiveness": "tuloksellisuus",
+        "discipline": "puoluekuri",
+        "productivity": "tuottavuus",
+        "collaboration": "yhteistyö"
+      },
+      "levels": {
+        "LOW": "Matala",
+        "MEDIUM": "Keskitaso",
+        "HIGH": "Korkea"
+      },
+      "members": "Jäsenet",
+      "noParty": "Ei puoluetta ({{count}} jäsentä)",
+      "noPartyOne": "Ei puoluetta (1 jäsen)",
+      "figure": {
+        "high": "Korkeassa riskissä olevat jäsenet, {{members}} jäsenestä (palvelevat ja varajäsenet)",
+        "medium": "Keskitason riskissä olevat jäsenet",
+        "commonKind": "Palvelevien jäsenten varoitukset, aihe {{kindInText}} (jäsenellä voi olla useita), yleisin merkki",
+        "highestParty": "Keskimääräiset pisteet puolueessa {{party}}, puolueista korkein"
+      },
+      "note": "Keskimääräinen riskipistemäärä puolueittain, 0–100, palvelevista jäsenistä ja varajäsenistä. Pistehistoriaa ei ole verrattavaksi edelliseen vaalikauteen.",
+      "ranges": "Tasot ovat viennin omia; näissä tiedoissa {{ranges}}.",
+      "range": {
+        "LOW": "matala ulottuu {{from}}–{{to}}",
+        "MEDIUM": "keskitaso {{from}}–{{to}}",
+        "HIGH": "korkea {{from}}–{{to}}"
+      },
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Keskimääräinen riskipistemäärä ja jäsenet kullakin tasolla, puolueittain"
+      },
+      "drill": {
+        "title": "jäsenet, joilla on korkeimmat pisteet",
+        "what": "jäsenet",
+        "more": "{{members}} jäsentä: {{low}} matala, {{medium}} keskitaso, {{high}} korkea. Korkeimmat pisteet ensin; mikä nosti kunkin pisteitä:",
+        "member": "{{name}} ({{party}})",
+        "independent": "sitoutumaton",
+        "detail": "pisteet {{score}} · {{raised}}",
+        "link": "Miten pisteet muodostuvat, varoitusmerkin lajeittain"
+      },
+      "raised": {
+        "absenceAndDiscipline": "poissaolot ja puoluekuri",
+        "mostlyAbsence": "enimmäkseen poissaolot",
+        "absence": "poissaolot",
+        "discipline": "puoluekuri",
+        "other": "muut varoitukset",
+        "none": "ei varoituksia"
+      },
+      "method": {
+        "title": "Miten pisteet muodostuvat",
+        "prompt": "Riskipistemäärä on kehotus katsoa tarkemmin, ei tuomio. Pisteet tulevat Citizen Intelligence Agencyn jäsenten riskiviennistä, joka pisteyttää jokaisen Riksdagin jäsenen ja varajäsenen asteikolla 0–100.",
+        "build": "Pisteet laskevat yhteen jäsenen tietojen varoitukset lajeittain sekä jäsenen poissaolot ja äänestämisen viimeisen vuoden ajalta.",
+        "levels": "Jokaisen jäsenen taso, matala, keskitaso tai korkea, on viennin oma ja näytetään sellaisenaan. Kunkin tason pisteet nykyisissä tiedoissa kerrotaan kaavion alla.",
+        "kindsLead": "Vienti nimeää viisi varoitusmerkin lajia:",
+        "kinds": {
+          "absence": "Poissaolot: puuttuvat äänet täysistunnossa.",
+          "discipline": "Kurinalaisuus: äänestäminen jäsenen omaa puoluetta vastaan.",
+          "others": "Tuloksellisuus, tuottavuus ja yhteistyö: vienti nimeää nämä lajit mutta ei kuvaa niitä. Osa varoituksista on lajia, jota vienti ei nimeä."
+        }
+      },
+      "youGet": {
+        "summary": "Minkä puolueiden jäsenillä on keskimäärin korkeimmat pisteet, kuinka moni jäsen on korkeassa riskissä ja mitkä varoitusmerkit ovat yleisimpiä.",
+        "figures": "Korkeassa ja keskitason riskissä olevat jäsenet, yleisin varoitusmerkki ja korkein puoluekeskiarvo, päiväyksen ja lähteen kanssa.",
+        "comparison": "Jokaisen puolueen keskimääräinen riskipistemäärä ja sen jäsenet kullakin tasolla.",
+        "drill": "Kunkin puolueen korkeimmat pisteet saaneet jäsenet ja mikä nosti heidän pisteitään, linkitettynä heidän profiileihinsa."
+      }
+    },
+    "riskKinds": {
+      "title": "Mitkä varoitusmerkit ovat yleisimpiä?",
+      "lead": "Varoitukset lajeittain: poissaolot, tuloksellisuus, kurinalaisuus, tuottavuus, yhteistyö.",
+      "kind": "Varoitusmerkin laji",
+      "warnings": "Varoitukset",
+      "explainer": "Palvelevien jäsenten varoitukset lajeittain; jäsenellä voi olla useita.",
+      "unnamed": "{{count}} varoitusta lisää on lajia, jota vienti ei nimeä.",
+      "unnamedOne": "1 varoitus lisää on lajia, jota vienti ei nimeä.",
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Palvelevien jäsenten varoitukset lajeittain"
+      }
+    },
+    "riskLevels": {
+      "title": "Miten jäsenet jakautuvat riskitasoille?",
+      "lead": "Matala, keskitaso ja korkea, puolueittain.",
+      "explainer": "Jäsenet, palvelevat ja varajäsenet, kullakin viennin antamalla riskitasolla, puolueittain: {{count}} jäsentä.",
+      "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Jäsenet kullakin riskitasolla, puolueittain"
+      }
     },
     "politician": {
-      "title": "Jäsenet riskitasoittain",
-      "finding": "Useimpien jäsenten riskitaso: {{level}} ({{count}}/{{total}})",
-      "explainer": "Kuinka monella jäsenellä on matala, keskitason tai korkea riskitaso. Lasketut jäsenet: {{total}}.",
-      "levels": {
-        "low": "Matala",
-        "medium": "Keskitaso",
-        "high": "Korkea"
+      "name": "Poliitikko",
+      "lede": "Mitä kukin valtiopäivien jäsen tekee: asiakirjat, äänet ja läsnäolo.",
+      "title": "Eniten asiakirjoja viime vuonna kirjoittaneet jäsenet",
+      "measure": "Mittari",
+      "measures": {
+        "documents": "Asiakirjat",
+        "votes": "Annetut äänet",
+        "absence": "Poissaolo"
+      },
+      "member": "Jäsen",
+      "label": "{{name}} ({{party}})",
+      "independent": "sitoutumaton",
+      "summary": {
+        "concentration": "Harvat jäsenet kirjoittavat suurimman osan valtiopäivien asiakirjoista. Viime vuonna {{half}} jäsentä {{members}} jäsenestä kirjoitti niistä puolet, ja tyypillinen jäsen kirjoitti {{median}}.",
+        "topParty": "Kymmenestä eniten kirjoittaneesta {{count}} on puolueesta {{party}}.",
+        "pick": "Valitse jäsen nähdäksesi hänen vuotensa lukuina ja avataksesi profiilin."
+      },
+      "finding": {
+        "documents": "Kymmenen jäsentä kirjoitti {{share}} valtiopäivien asiakirjoista viime vuonna",
+        "documentsFew": "{{count}} jäsentä kirjoitti {{share}} valtiopäivien asiakirjoista viime vuonna",
+        "votes": "{{count}} jäsentä antoi {{votes}} ääntä viime vuonna, eniten kaikista jäsenistä",
+        "votesOne": "{{name}} antoi eniten ääniä viime vuonna: {{votes}}",
+        "absence": "{{name}} jäi pois useimmista äänestyksistä viime vuonna: {{share}}"
+      },
+      "figure": {
+        "median": "Tyypillisen jäsenen viime vuonna kirjoittamat asiakirjat",
+        "half": "Jäsenet, jotka kirjoittivat puolet kaikista asiakirjoista",
+        "hundred": "Jäsenet, jotka kirjoittivat vähintään 100",
+        "serving": "Nykyiset jäsenet"
+      },
+      "note": {
+        "documents": "Viime vuonna kirjoitetut asiakirjat (aloitteet, kysymykset ja muut paperit) jäsenviennin mukaan, uusin asiakirja {{date}}.",
+        "documentsNoDate": "Viime vuonna kirjoitetut asiakirjat (aloitteet, kysymykset ja muut paperit) jäsenviennin mukaan.",
+        "votes": "Täysistunnossa annetut äänet viime vuonna.",
+        "absence": "Osuus täysistunnon äänestyksistä, joista kukin jäsen oli poissa viime vuonna."
+      },
+      "notInRisk": "{{count}} nykyistä jäsentä ei ole jäsenten riskiyhteenvedossa, joten heillä ei ole äänilukuja.",
+      "notInRiskOne": "1 nykyinen jäsen ei ole jäsenten riskiyhteenvedossa, joten hänellä ei ole äänilukuja.",
+      "source": "Ne kymmenen nykyistä jäsentä, jotka ovat mittarilla korkeimmalla. Lähteet: jäsenvienti (view_riksdagen_politician_sample: documents_last_year, total_documents) ja jäsenten riskiyhteenveto (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Kymmenen aktiivisimman jäsenen viime vuonna kirjoittamat asiakirjat",
+          "votes": "Viime vuonna annetut äänet kymmenellä eniten äänestäneellä jäsenellä",
+          "absence": "Poissaolojen osuus viime vuonna kymmenellä eniten poissa olleella jäsenellä"
+        }
+      },
+      "drill": {
+        "title": "viime vuosi lukuina",
+        "what": "jäsenen vuosi",
+        "more": "Koko historia on profiilissa.",
+        "documents": "Asiakirjat viime vuonna",
+        "documentsTotal": "Asiakirjat yhteensä",
+        "absence": "Poissa äänestyksistä viime vuonna",
+        "votes": "Äänet viime vuonna",
+        "profile": "Avaa jäsenen profiili",
+        "notInRisk": "ei tietoa: ei jäsenten riskiyhteenvedossa",
+        "none": "ei tietoa: ei aineistossa"
+      },
+      "youGet": {
+        "summary": "Kuinka keskittynyttä valtiopäivien kirjoittaminen on: kuinka moni jäsen kirjoittaa puolet kaikista asiakirjoista ja mitä tyypillinen jäsen kirjoittaa.",
+        "figures": "Tyypillisen jäsenen asiakirjat, puolet kirjoittaneet jäsenet, vähintään 100 kirjoittaneet ja nykyiset jäsenet, päivämäärän ja lähteen kanssa.",
+        "comparison": "Ne kymmenen jäsentä, jotka ovat korkeimmalla asiakirjoissa, annetuissa äänissä tai poissaoloissa viime vuonna.",
+        "drill": "Kunkin jäsenen viime vuosi lukuina, linkki profiiliin."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Kuinka monta asiakirjaa useimmat jäsenet kirjoittavat?",
+      "lead": "Jäsenet viime vuoden asiakirjojen määrän mukaan.",
+      "documents": "Asiakirjat viime vuonna",
+      "members": "Jäsenet",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} tai enemmän",
+      "explainer": "Nykyiset jäsenet laskettuna viime vuonna kirjoittamiensa asiakirjojen (aloitteet, kysymykset ja muut paperit) mukaan: {{count}} nykyistä jäsentä.",
+      "source": "Lähde: jäsenvienti (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Nykyiset jäsenet viime vuonna kirjoitettujen asiakirjojen mukaan"
+      }
+    },
+    "politicianLookup": {
+      "title": "Hae jäsentä",
+      "lead": "Etsi nykyinen jäsen nimellä ja avaa profiili.",
+      "lookupLabel": "Jäsenen nimi",
+      "lookupButton": "Hae",
+      "answer": "{{member}} kirjoitti {{documents}} asiakirjaa viime vuonna. Avaa profiili nähdäksesi koko historian.",
+      "noDocuments": "Aineistossa ei ole asiakirjojen määrää jäsenelle {{member}}. Avaa profiili nähdäksesi koko historian.",
+      "unknown": "Tällä nimellä ei ole nykyistä jäsentä. Valitse nimi luettelosta."
+    },
+    "politicianExperience": {
+      "title": "Kuinka kokenut täysistunto on?",
+      "lead": "Jäsenet valtiopäivillä vietettyjen vuosien mukaan.",
+      "years": "Vuodet valtiopäivillä",
+      "members": "Jäsenet",
+      "band": "{{from}}–{{to}} vuotta",
+      "bandOne": "{{from}} vuotta",
+      "bandUp": "{{from}} vuotta tai enemmän",
+      "explainer": "Nykyiset jäsenet laskettuna kokonaisina vuosina valtiopäivillä, kaikista heidän päivistään valtiopäivillä: {{count}} nykyistä jäsentä.",
+      "source": "Lähde: jäsenvienti (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Nykyiset jäsenet valtiopäivillä vietettyjen vuosien mukaan"
       }
     },
     "related": "Lisää näkymiä",
     "allDashboards": "Kaikki näkymät",
     "newViews": "Äänestykset, läsnäolo ja valiokunnat",
     "governmentAlignment": {
-      "title": "Äänet hallituksen kanssa",
-      "pageTitle": "Äänet hallituksen kanssa | Riksdagsmonitor",
-      "lead": "Kuinka usein kukin puolue äänestää samoin kuin hallitus.",
-      "finding": "{{period}}: {{party}} äänesti hallituksen kanssa {{share}} äänestyksistä",
-      "explainer": "Osuus äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet. Lasketut äänestykset: {{votes}}. Kun äänestyksiä on vähän, yksi äänestys voi muuttaa osuutta paljon."
+      "title": "Yhtenevyys hallituksen kanssa",
+      "pageTitle": "Yhtenevyys hallituksen kanssa | Riksdagsmonitor",
+      "lede": "Kuinka usein kukin puolue äänesti samoin kuin hallituspuolueet.",
+      "finding": {
+        "compare": "Valtiopäivillä {{session}} {{top}} äänesti hallituksen kanssa useammin kuin {{largest}}",
+        "most": "Valtiopäivillä {{session}} {{party}} äänesti oppositiopuolueista useimmin hallituksen kanssa"
+      },
+      "series": "Äänet hallituksen kanssa {{session}}",
+      "note": "Osuus valtiopäivien {{session}} äänestyksistä, joissa kukin puolue äänesti samoin kuin hallituspuolueet ({{parties}}). Ne ovat uusimmat valtiopäivät, joilta on täydet tiedot jokaisesta äänestyksestä.",
+      "dataNote": "Tietojen päivä on valtiopäivien {{session}} viimeinen äänestys ({{votes}} äänestystä). Myöhemmiltä valtiopäiviltä on liian vähän kirjattuja äänestyksiä laskettavaksi.",
+      "table": {
+        "caption": "Kunkin puolueen äänet hallituksen kanssa valtiopäivillä {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Miten kunkin puolueen äänestäminen hallituksen kanssa on muuttunut vaalikausittain?",
+      "lead": "Osuus äänistä hallituksen kanssa, vaalikausittain vuodesta 2002.",
+      "explainer": "Kunkin puolueen osuus äänistä hallituksen kanssa vaalikausittain, {{first}}–{{last}}: vaalikaudet, joilta on täydet tiedot jokaisesta äänestyksestä ({{min}} laskettua äänestystä tai enemmän). Myöhemmiltä vaalikausilta on liian vähän laskettuja äänestyksiä, joten ne on jätetty pois. Hallituspuolueet: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} yksin {{years}}",
+        "many": "{{parties}} {{years}}"
+      },
+      "table": {
+        "caption": "Kunkin puolueen osuus äänistä hallituksen kanssa vaalikausittain, {{first}}–{{last}}"
+      }
     },
     "closeVotes": {
-      "title": "Tiukimmat äänestykset",
-      "pageTitle": "Tiukimmat äänestykset | Riksdagsmonitor",
-      "lead": "Riksdagin äänestykset, joissa jaa- ja ei-äänten ero oli pienin.",
-      "finding": "{{period}}: tiukin äänestys koski asiaa {{matter}}, ero {{margin}}",
-      "narrow": "Ero enintään {{margin}}",
-      "explainer": "Jaa- ja ei-äänten ero täysistunnossa kussakin äänestyksessä, pienin ensin. Äänestykset jaksolla: {{votes}}. Jokainen asia linkittää sitä käsittelevään artikkeliin tai äänestykseen sivustolla data.riksdagen.se."
+      "title": "Tiukat äänestykset",
+      "pageTitle": "Tiukat äänestykset | Riksdagsmonitor",
+      "lede": "Täysistunnon äänestykset, jotka ratkesivat pienimmällä erolla.",
+      "finding": {
+        "one": "Valtiopäivillä {{session}} yksi äänestys ratkesi yhdellä äänellä",
+        "many": "Valtiopäivillä {{session}} {{count}} äänestystä ratkesi yhdellä äänellä",
+        "closest": "Valtiopäivillä {{session}} tiukin äänestys ratkesi {{margin}} äänellä"
+      },
+      "countWords": { "2": "kaksi", "3": "kolme", "4": "neljä", "5": "viisi", "6": "kuusi", "7": "seitsemän", "8": "kahdeksan", "9": "yhdeksän", "10": "kymmenen" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "jaa {{yes}}, ei {{no}}",
+      "note": "Valtiopäivien {{session}} tiukimmat äänestykset; ne ovat uusimmat valtiopäivät, joilta on täydet tiedot jokaisesta äänestyksestä. Pienin ero ensin. Kukin palkki on ero; jaa- ja ei-äänet ovat sen vieressä. Yhtä suurista eroista uusin näytetään ensin.",
+      "leftOut": "Äänestykset, joissa alle puolet jäsenistä äänesti jaa tai ei, on jätetty pois ({{count}} tällä istuntokaudella); niistä tiukin, {{report}} ({{yes}}–{{no}}), jossa {{abstain}} jäsentä pidättäytyi.",
+      "dataNote": "Tietojen päivämäärä on valtiopäivien {{session}} viimeinen äänestys. Myöhemmiltä valtiopäiviltä on liian vähän kirjattuja äänestyksiä järjestykseen asettamiseen.",
+      "table": {
+        "caption": "Valtiopäivien {{session}} tiukimmat äänestykset"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Kuinka moni äänestys oli tiukka kullakin valtiopäivillä?",
+      "lead": "Alle 10 äänen erolla ratkenneet äänestykset valtiopäivittäin vuodesta 2002/03.",
+      "series": "Tiukat äänestykset",
+      "explainer": "Alle {{margin}} äänen erolla ratkenneiden äänestysten määrä kullakin valtiopäivillä {{first}}–{{last}}; näiltä valtiopäiviltä on täydet tiedot jokaisesta äänestyksestä ({{min}} kirjattua äänestystä tai enemmän). Äänestystä, jossa alle puolet paikoista äänesti jaa tai ei, ei lasketa tiukaksi.",
+      "table": {
+        "caption": "Äänestykset ja tiukat äänestykset valtiopäivittäin, {{first}}–{{last}}",
+        "session": "Valtiopäivät",
+        "votes": "Äänestykset",
+        "close": "Tiukat äänestykset",
+        "share": "Tiukkojen osuus"
+      }
     },
     "attendance": {
       "title": "Läsnäolo",
       "pageTitle": "Läsnäolo | Riksdagsmonitor",
-      "lead": "Kuinka usein kunkin puolueen jäsenet olivat läsnä Riksdagin äänestyksissä.",
-      "finding": "{{period}}: {{party}} oli parhaiten läsnä, {{share}} äänestyksistä",
-      "explainer": "Osuus kunkin puolueen äänistä, joissa sen jäsenet olivat läsnä. Lasketut äänestykset: {{votes}}. Hae jäsentä alta.",
+      "lede": "Kuinka usein kunkin puolueen jäsenet olivat läsnä, kun täysistunto äänesti.",
+      "finding": "Jokainen puolue oli läsnä vähintään {{share}} täysistunnon äänestyksistä vuonna {{year}}",
+      "series": "Läsnä vuonna {{year}}",
+      "note": "Osuus jäsenten äänistä, jotka annettiin eikä jätetty väliin, puolueittain vuonna {{year}}. CIA:n puolueiden vuosittaisten äänten viennistä.",
+      "fullYear": "{{year}} on aineiston uusin kokonainen vuosi ({{next}} ei ole vielä päättynyt).",
+      "table": {
+        "caption": "Kunkin puolueen läsnäolo-osuus äänestyksissä vuonna {{year}}",
+        "present": "Läsnä"
+      }
+    },
+    "attendanceMember": {
+      "title": "Kuinka usein yksi jäsen oli läsnä?",
+      "lead": "Hae kuka tahansa jäsen nimellä ja näe hänen läsnäolonsa viime vuonna.",
       "lookupLabel": "Hae jäsentä",
       "lookupButton": "Näytä läsnäolo",
-      "member": "{{name}} oli läsnä {{share}} äänestyksistä tällä jaksolla.",
-      "memberNone": "Ei kirjattuja äänestyksiä jäsenelle {{name}} tällä jaksolla.",
+      "member": "{{name}} ({{party}}) oli läsnä {{share}} äänestyksistä viime vuonna.",
+      "memberNone": "Ei kirjattuja äänestyksiä jäsenelle {{name}} viime vuonna.",
       "memberUnknown": "Tällä nimellä ei löydy jäsentä. Valitse nimi luettelosta."
+    },
+    "attendanceYears": {
+      "title": "Miten kunkin puolueen läsnäolo on muuttunut vuodesta 2002?",
+      "lead": "Yksi viiva puoluetta kohden, vuosi vuodelta; notkahdus 2020–21 pandemian parisopimuksen aikana.",
+      "explainer": "Kunkin puolueen läsnäolo-osuus äänestyksissä vuosi vuodelta vuodesta {{first}} vuoteen {{last}}, yhden desimaalin tarkkuudella. CIA:n puolueiden vuosittaisten äänten viennistä. Aukko tarkoittaa, ettei puolueella ollut ääniä sinä vuonna.",
+      "table": {
+        "caption": "Kunkin puolueen läsnäolo vuosittain, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Valiokuntien työmäärä",
       "pageTitle": "Valiokuntien työmäärä | Riksdagsmonitor",
-      "lead": "Asiat, jotka kukin Riksdagin valiokunta sai, ja mietinnöt, jotka se antoi.",
-      "finding": "{{period}}: {{committee}} sai eniten asioita ({{count}})",
-      "explainer": "Asiat, jotka kukin valiokunta sai, ja mietinnöt, jotka se antoi vuoden aikana. Saapuneet asiat: {{received}}. Annetut mietinnöt: {{reported}}."
+      "lede": "Kuinka monta mietintöä kukin valiokunta antoi täysistunnolle.",
+      "finding": "{{committee}} antoi eniten mietintöjä vuonna {{year}}: {{count}}",
+      "series": "Annetut mietinnöt vuonna {{year}}",
+      "note": "Vuonna {{year}} julkaistut valiokuntien mietinnöt valiokunnittain, sellaisina kuin ne ovat CIA:n valiokuntapäätösten viennissä.",
+      "dataNote": "Tietojen päivämäärä on vuoden {{year}} uusin mietintö; {{year}} on tietojen uusin kokonainen vuosi ({{next}} ei ole vielä päättynyt).",
+      "table": {
+        "caption": "Kunkin valiokunnan antamat mietinnöt vuonna {{year}}"
+      },
+      "formalNames": {
+        "au": "Työmarkkinavaliokunta",
+        "bou": "Asuntovaliokunta",
+        "cu": "Siviiliasiainvaliokunta",
+        "fiu": "Valtiovarainvaliokunta",
+        "fou": "Puolustusvaliokunta",
+        "juu": "Oikeusvaliokunta",
+        "kru": "Kulttuurivaliokunta",
+        "ku": "Perustuslakivaliokunta",
+        "lu": "Lakivaliokunta",
+        "mju": "Ympäristö- ja maatalousvaliokunta",
+        "nu": "Elinkeinovaliokunta",
+        "sfu": "Sosiaalivakuutusvaliokunta",
+        "sku": "Verovaliokunta",
+        "sou": "Sosiaali- ja terveysvaliokunta",
+        "tu": "Liikenne- ja viestintävaliokunta",
+        "ubu": "Opetusvaliokunta",
+        "uu": "Ulkoasiainvaliokunta"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Kuinka paljon kukin valiokunta saa ja antaa?",
+      "lead": "Saapuneet asiakirjat ja annetut mietinnöt valiokunnittain ja vuosittain.",
+      "series": "Saapuneet asiakirjat vuonna {{year}}",
+      "detail": {
+        "one": "{{count}} mietintö annettu",
+        "other": "{{count}} mietintöä annettu"
+      },
+      "explainer": "Asiakirjat, jotka kukin pysyvä valiokunta sai vuonna {{year}}, CIA:n vuosittaisesta valiokunta-asiakirjojen viennistä, ja mietinnöt, jotka se antoi, sellaisina kuin ne ovat CIA:n valiokuntapäätösten viennissä. Yhdistetyt valiokunnat on jätetty pois.",
+      "table": {
+        "caption": "Saapuneet asiakirjat ja annetut mietinnöt valiokunnittain vuonna {{year}}",
+        "received": "Saapuneet asiakirjat"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "Tilaa",
     "signIn": "Kirjaudu sisään",
     "whatYouGet": "Mitä saat tästä näkymästä",
+    "youGet": {
+      "lead": "Tilaajat näkevät lisäksi:",
+      "summary": { "title": "Lyhyesti", "text": "Kaksi tai kolme virkettä siitä, mitä tiedot näyttävät ja mikä on muuttunut." },
+      "figures": { "title": "Tunnusluvut", "text": "Luvut, jotka voit kopioida päivämäärineen ja lähteineen, sekä viittausrivi." },
+      "comparison": { "title": "Vertailu", "text": "Miten luvut vertautuvat aiempaan jaksoon tai toisiinsa." },
+      "drill": { "title": "Mitä luvun takana on", "text": "Valitse pylväs nähdäksesi sen taustalla olevat tiedot." }
+    },
     "freeLead": "Ilmaiset näkymät ovat kaikkien käytössä:",
     "freeNames": {
       "attendance": "Läsnäolo",
       "closeVotes": "Tiukat äänestykset",
-      "governmentAlignment": "Äänet hallituksen kanssa",
+      "governmentAlignment": "Yhtenevyys hallituksen kanssa",
       "committeeWorkload": "Valiokuntien työmäärä"
     },
     "ended": "Tilauksesi on päättynyt. Uusi se avataksesi tämän näkymän uudelleen.",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "Läsnäolo",
       "closeVotes": "Tiukat äänestykset",
-      "governmentAlignment": "Äänet hallituksen kanssa",
+      "governmentAlignment": "Yhtenevyys hallituksen kanssa",
       "committeeWorkload": "Valiokuntien työmäärä",
       "parties": "Puolueet",
       "coalitions": "Koalitiot",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "Milloin vuodesta valtiopäivät äänestävät, keskustelevat ja päättävät eniten.",
       "anomalyDetection": "Äänestykset ja mallit, jotka poikkeavat selvästi tavallisesta, ja miksi ne erottuvat.",
       "risk": "Merkit kuten pitkät poissaolot tai toistuvat poikkeavat äänet, selitettynä yksi kerrallaan."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "Murupolku",
+    "member": {
+      "role": "Valtiopäivien jäsen",
+      "failed": "Jäsenen lukuja ei voitu ladata. Yllä oleva maksuton luku pätee edelleen.",
+      "forParty": "{{party}}",
+      "noParty": "ei puoluetta",
+      "summary": {
+        "lead": "{{name}} edustaa: {{party}}, ja on ollut valtiopäivillä {{years}} vuotta.",
+        "leadOne": "{{name}} edustaa: {{party}}, ja on ollut valtiopäivillä 1 vuoden.",
+        "leadNoDays": "{{name}} edustaa: {{party}}.",
+        "present": "Jäsen oli läsnä {{present}} äänestyksistä viime vuonna, {{comparison}}.",
+        "presentAlone": "Jäsen oli läsnä {{present}} äänestyksistä viime vuonna.",
+        "rebelNone": "Jäsen ei äänestänyt puoluelinjaa vastaan viime vuonna.",
+        "rebel": "Jäsen äänesti puoluelinjaa vastaan {{rate}} äänistään viime vuonna.",
+        "notInRisk": "Jäsenten riskiyhteenvedossa ei ole jäsenen ääniä viime vuodelta.",
+        "documents": "Jäsen kirjoitti {{documents}} asiakirjaa viime vuonna; tyypillinen jäsen kirjoitti {{median}}."
+      },
+      "compare": {
+        "more-more": "useammin kuin puolue ja täysistunto",
+        "less-less": "harvemmin kuin puolue ja täysistunto",
+        "same-same": "yhtä usein kuin puolue ja täysistunto",
+        "more-less": "useammin kuin puolue mutta harvemmin kuin täysistunto",
+        "less-more": "harvemmin kuin puolue mutta useammin kuin täysistunto",
+        "more-same": "useammin kuin puolue ja yhtä usein kuin täysistunto",
+        "less-same": "harvemmin kuin puolue ja yhtä usein kuin täysistunto",
+        "same-more": "yhtä usein kuin puolue ja useammin kuin täysistunto",
+        "same-less": "yhtä usein kuin puolue ja harvemmin kuin täysistunto",
+        "chamber": { "more": "useammin kuin täysistunto", "less": "harvemmin kuin täysistunto", "same": "yhtä usein kuin täysistunto" }
+      },
+      "figure": {
+        "present": "Äänestykset, joissa läsnä viime vuonna",
+        "rebel": "Äänet puoluelinjaa vastaan viime vuonna",
+        "votes": "Äänet täysistunnossa viime vuonna",
+        "documents": "Viime vuonna kirjoitetut asiakirjat; tyypillinen jäsen kirjoitti {{median}}",
+        "documentsAlone": "Viime vuonna kirjoitetut asiakirjat"
+      },
+      "na": {
+        "notInRisk": "Ei saatavilla: jäsen ei ole yhteenvedossa, jossa on viime vuoden läsnäolo.",
+        "noParty": "Ei sovellu: jäsen ei edusta mitään puoluetta.",
+        "documents": "Aineistossa ei ole tämän jäsenen asiakirjojen määrää."
+      },
+      "bars": {
+        "title": "Läsnäolo: {{name}}, puolue ja täysistunto",
+        "titleChamber": "Läsnäolo: {{name}} ja täysistunto",
+        "note": "Osuus äänestyksistä, joissa läsnä: {{name}} viime vuonna, {{party}} ja koko täysistunto vuonna {{year}}.",
+        "noteChamber": "Osuus äänestyksistä, joissa läsnä: {{name}} viime vuonna ja koko täysistunto vuonna {{year}}.",
+        "chamber": "Täysistunto"
+      }
+    },
+    "minister": {
+      "summary": "{{name}} on ollut {{title}} ({{party}}) {{since}} alkaen ja on antanut valtiopäiville {{count}} esitystä ministerinä.",
+      "ministry": "{{ministry}} antoi {{bills}} esitystä vuonna {{year}}, {{rank}} eniten.",
+      "ministryTop": "{{ministry}} antoi {{bills}} esitystä vuonna {{year}}, eniten kaikista ministeriöistä.",
+      "figure": { "bills": "Hallituksen esitykset valtiopäiville ministerinä", "documents": "Asiakirjat viimeisen vuoden aikana", "days": "Päiviä nykyisessä tehtävässä", "ministry": "Esitykset: {{ministry}} vuonna {{year}}" },
+      "bars": { "title": "Ministeriö antoi {{rank}} eniten esityksiä vuonna {{year}}", "titleTop": "Ministeriö antoi eniten esityksiä vuonna {{year}}", "titleNone": "Eniten esityksiä antaneet ministeriöt vuonna {{year}}", "note": "Hallituksen esitykset, jotka kukin ministeriö antoi valtiopäiville vuonna {{year}}: viisi eniten antanutta ja tämä ministeriö.", "own": "{{ministry}} (tämä ministeriö)" },
+      "ordinals": { "2": "toiseksi", "3": "kolmanneksi", "4": "neljänneksi", "5": "viidenneksi", "6": "kuudenneksi", "7": "seitsemänneksi", "8": "kahdeksanneksi", "9": "yhdeksänneksi", "10": "kymmenenneksi", "11": "yhdenneksitoista" },
+      "na": { "bills": "Aineistossa ei ole tämän ministerin esitysten määrää.", "documents": "Aineistossa ei ole tämän ministerin asiakirjojen määrää.", "days": "Aineistossa ei ole tämän ministerin tehtäväpäiviä.", "ministry": "Ministeriö ei antanut esityksiä aineiston uusimpana vuonna." },
+      "failed": "Ministerin lukuja ei voitu ladata. Yllä oleva ilmainen luku on edelleen voimassa."
+    },
+    "facts": { "party": "Puolue", "daysInRiksdag": "Päiviä valtiopäivillä", "ministerSince": "Ministerinä alkaen", "daysInOffice": "Päiviä tehtävässä" },
+    "parties": { "independent": "Sitoutumaton" },
+    "free": {
+      "member": { "title": "Ilmainen: läsnäolo viimeisen vuoden aikana", "label": "Osuus kamarin äänestyksistä, joissa jäsen oli läsnä tietojen päivämäärää edeltäneiden 12 kuukauden aikana" },
+      "minister": { "title": "Ilmainen: esitykset ministerinä", "label": "Hallituksen esitykset, jotka ministeri on antanut valtiopäiville ministerinä kaikissa tehtävissään tietojen päivämäärään asti" }
+    },
+    "asOf": "Tiedot",
+    "source": "Lähde: CIA:n avoin data, joka perustuu valtiopäivien tietoihin.",
+    "reasons": {
+      "notInRiskSummary": "Ei saatavilla: jäsen ei ole yhteenvedossa, jossa on viimeisen vuoden läsnäolo.",
+      "noAbsenceRate": "Ei saatavilla: yhteenvedossa ei ole läsnäolotietoa tälle jäsenelle.",
+      "noBillCount": "Ei saatavilla: aineistossa ei ole tämän ministerin esitysten määrää."
+    },
+    "roles": { "memberTitle": "Valiokunnat ja tehtävät", "ministerTitle": "Hoidetut tehtävät", "noDates": "Päivämääriä ei ole datassa, joten jokaisesta tehtävästä näytetään päivien kokonaismäärä, aiemmat ja nykyiset yhdessä.", "daysInTotal": "päivää yhteensä", "since": "Alkaen" },
+    "roleNames": {
+      "ledamot": "Jäsen", "suppleant": "Varajäsen", "extraSuppleant": "Ylimääräinen varajäsen", "deputerad": "Edustaja", "ordforande": "Puheenjohtaja",
+      "viceOrdforande": "Varapuheenjohtaja", "forsteViceOrdforande": "Ensimmäinen varapuheenjohtaja", "andreViceOrdforande": "Toinen varapuheenjohtaja", "tredjeViceOrdforande": "Kolmas varapuheenjohtaja",
+      "ersattare": "Varahenkilö", "personligSuppleant": "Henkilökohtainen varajäsen", "personligErsattare": "Henkilökohtainen varahenkilö", "revisor": "Tilintarkastaja", "revisorssuppleant": "Varatilintarkastaja",
+      "kvittningsperson": "Pariutusyhteyshenkilö", "gruppledare": "Ryhmän puheenjohtaja", "forsteViceGruppledare": "Ryhmän ensimmäinen varapuheenjohtaja", "andreViceGruppledare": "Ryhmän toinen varapuheenjohtaja",
+      "partiledare": "Puoluejohtaja", "partisekreterare": "Puoluesihteeri", "tillforordnadPartisekreterare": "Vt. puoluesihteeri", "sprakror": "Puhemies"
+    },
+    "titles": {
+      "statsminister": "Pääministeri", "statsrad": "Ministeri", "arbetsmarknadsminister": "Työministeri",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Työministeri ja sijaistava ilmasto- ja ympäristöministeri",
+      "bistandsOchUtrikeshandelsminister": "Kehitysyhteistyö- ja ulkomaankauppaministeri", "civilminister": "Hallintoministeri",
+      "energiOchNaringsminister": "Energia- ja elinkeinoministeri", "euMinister": "EU-ministeri", "finansmarknadsminister": "Rahoitusmarkkinaministeri",
+      "finansminister": "Valtiovarainministeri", "forsvarsminister": "Puolustusministeri", "gymnasieHogskoleOchForskningsminister": "Lukio-, korkeakoulu- ja tiedeministeri",
+      "infrastrukturOchBostadsminister": "Infrastruktuuri- ja asuntoministeri", "jamstalldhetsminister": "Tasa-arvoministeri", "justitieminister": "Oikeusministeri",
+      "klimatOchMiljominister": "Ilmasto- ja ympäristöministeri", "kulturminister": "Kulttuuriministeri", "landsbygdsminister": "Maaseutuministeri",
+      "migrationsminister": "Maahanmuuttoministeri", "ministerForCiviltForsvar": "Siviilipuolustusministeri", "sjukvardsminister": "Terveydenhuoltoministeri",
+      "socialminister": "Sosiaaliministeri", "socialtjanstminister": "Sosiaalipalveluministeri", "utbildningsOchIntegrationsminister": "Opetus- ja kotouttamisministeri",
+      "utrikesminister": "Ulkoministeri", "aldreOchSocialforsakringsminister": "Vanhus- ja sosiaalivakuutusministeri"
+    },
+    "ministries": {
+      "statsradsberedningen": "Pääministerin kanslia", "arbetsmarknadsdepartementet": "Työministeriö", "finansdepartementet": "Valtiovarainministeriö",
+      "forsvarsdepartementet": "Puolustusministeriö", "infrastrukturdepartementet": "Infrastruktuuriministeriö", "justitiedepartementet": "Oikeusministeriö",
+      "klimatOchNaringslivsdepartementet": "Ilmasto- ja elinkeinoministeriö", "kulturdepartementet": "Kulttuuriministeriö",
+      "landsbygdsOchInfrastrukturdepartementet": "Maaseutu- ja infrastruktuuriministeriö", "miljodepartementet": "Ympäristöministeriö", "miljoOchEnergidepartementet": "Ympäristö- ja energiaministeriö",
+      "naringsdepartementet": "Elinkeinoministeriö", "socialdepartementet": "Sosiaali- ja terveysministeriö", "utbildningsdepartementet": "Opetus- ja tutkimusministeriö",
+      "utrikesdepartementet": "Ulkoministeriö"
+    },
+    "locked": {
+      "title": "Luvut ja äänestyshistoria ovat tilaajille",
+      "leadMember": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä jäsenestä myös:",
+      "leadMinister": "Kaikki yllä oleva on ilmaista. Tilaajat näkevät tästä ministeristä myös:",
+      "member": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten läsnäolo vertautuu puolueeseen ja kamariin", "votes": "Äänestyshistoria äänestys kerrallaan", "against": "Kuinka usein jäsen äänestää puoluelinjaa vastaan" },
+      "minister": { "figures": "Tunnusluvut valmiina kopioitaviksi ja lainattaviksi", "comparison": "Miten ministeriö vertautuu muihin", "posts": "Jokainen ministerin hoitama tehtävä" },
+      "subscribe": "Tilaa nähdäksesi koko profiilin",
+      "signIn": "Oletko jo tilaaja? Kirjaudu sisään"
+    },
+    "related": "Muissa koontinäkymissä",
+    "gate": {
+      "ended": "Tilauksesi on päättynyt. Uusi se nähdäksesi koko profiilin taas.",
+      "unavailable": "Emme voi tarkistaa tilaustasi juuri nyt, joten vain profiilin ilmainen osa näytetään. Yritä myöhemmin uudelleen."
+    },
+    "view": {
+      "cite": "Näin lainaat: Riksdagsmonitor, profiili: {{name}}, tiedot {{date}}, {{url}}",
+      "citeNoDate": "Näin lainaat: Riksdagsmonitor, profiili: {{name}}, {{url}}",
+      "activity": "Viimeisin toiminta",
+      "show": "Näytä",
+      "tabs": { "votes": "Äänestykset" },
+      "votes": {
+        "note": "Jokainen äänestys vaalikaudella, uusin ensin.",
+        "loading": "Haetaan äänestyshistoriaa…",
+        "failed": "Äänestyshistoriaa ei voitu hakea.",
+        "retry": "Yritä uudelleen",
+        "empty": "Tälle jäsenelle ei ole kirjattu äänestyksiä tällä vaalikaudella.",
+        "missing": "Tälle jäsenelle ei ole vielä äänestyshistoriaa. Se lisätään seuraavan yöllisen päivityksen jälkeen.",
+        "yes": "äänesti jaa", "no": "äänesti ei", "abstain": "äänesti tyhjää", "absent": "poissa"
+      }
     }
   }
 }

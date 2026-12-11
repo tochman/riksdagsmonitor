@@ -44,6 +44,26 @@ const DASHBOARDS = [
   { slug: 'risk',               id: 'risk-dashboard' },
 ];
 
+/**
+ * Related dashboards of the pages rebuilt on their refined boards (US-0106 U10: Committees, U13: Election cycle,
+ * U14: Pre-election, U15: Seasonal patterns, U16: Anomaly detection, U8: Parties, U9: Coalitions, U11: Ministers).
+ */
+const RELATED_ON_BOARD = {
+  parties: ['coalitions', 'government-alignment', 'politician'],
+  coalitions: ['parties', 'government-alignment', 'close-votes'],
+  ministers: ['committees', 'government-alignment', 'politician'],
+  committees: ['committee-workload', 'ministers', 'close-votes'],
+  'election-cycle': ['pre-election', 'seasonal-patterns', 'anomaly-detection'],
+  'pre-election': ['election-cycle', 'seasonal-patterns', 'parties'],
+  'seasonal-patterns': ['election-cycle', 'anomaly-detection', 'pre-election'],
+  'anomaly-detection': ['seasonal-patterns', 'election-cycle', 'attendance'],
+  // US-0106 U17: Risk lists Politician, Parties and Attendance, as its board does.
+  risk: ['politician', 'parties', 'attendance'],
+};
+
+/** A related dashboard that is not under `dashboards/`: the Members (politician) dashboard sits at the site root. */
+const RELATED_HREF = { politician: '../politician-dashboard.html' };
+
 // Each dashboard exists once, in English; the browser translates it into
 // 14 languages (src/browser/i18n). Language variants are `?lang=` URLs.
 const LANGUAGES = [
@@ -151,6 +171,15 @@ describe('Specialised dashboard pages — structural contract', () => {
         expect(aside, 'related-dashboards <aside> missing').toBeTruthy();
         const asideHtml = aside[0];
 
+        // A page rebuilt on its refined board (US-0106) lists the board's own related dashboards.
+        const fromBoard = RELATED_ON_BOARD[slug];
+        if (fromBoard) {
+          const linked = [...asideHtml.matchAll(/data-rm-dashboard-slug="([^"]+)"/g)].map((m) => m[1]);
+          expect(linked).toEqual(fromBoard);
+          for (const other of fromBoard) expect(asideHtml).toContain(`href="${RELATED_HREF[other] ?? `${other}${suffix}.html`}"`);
+          return;
+        }
+
         for (const other of DASHBOARDS) {
           if (other.slug === slug) {
             // Self must NOT appear in related list
@@ -213,37 +242,37 @@ const W5_EN_TOPIC_LEAK_FRAGMENTS = [
   ['election-cycle', 'Swedish elections'],
   ['election-cycle', 'performance timeline'],
   // parties
-  ['parties', 'party performance'],
-  ['parties', 'coalition alignment'],
-  ['parties', 'momentum indicators'],
+  ['parties', 'votes won'],
+  ['parties', 'winning side'],
+  ['parties', 'voting against the party'],
   // committees
   ['committees', 'committee performance'],
   ['committees', 'productivity heatmap'],
   ['committees', 'decision effectiveness'],
   // coalitions
-  ['coalitions', 'coalition analysis'],
-  ['coalitions', 'voting patterns'],
-  ['coalitions', 'Tidö agreement'],
+  ['coalitions', 'parties voting alike'],
+  ['coalitions', 'party pairs'],
+  ['coalitions', 'government and opposition blocs'],
   // seasonal-patterns
   ['seasonal-patterns', 'seasonal patterns'],
-  ['seasonal-patterns', 'quarterly activity'],
+  ['seasonal-patterns', 'votes per quarter'],
   ['seasonal-patterns', 'parliamentary calendar'],
   // pre-election
-  ['pre-election', 'pre-election monitoring'],
-  ['pre-election', 'early warning'],
-  ['pre-election', 'baseline deviation'],
+  ['pre-election', 'election autumn'],
+  ['pre-election', 'usual autumn'],
+  ['pre-election', 'votes in election years'],
   // anomaly-detection
   ['anomaly-detection', 'anomaly detection'],
-  ['anomaly-detection', 'severity heatmap'],
-  ['anomaly-detection', 'behavioral anomalies'],
+  ['anomaly-detection', 'unusual quarters'],
+  ['anomaly-detection', 'distance from normal'],
   // ministers
-  ['ministers', 'government ministers'],
-  ['ministers', 'minister risk'],
-  ['ministers', 'influence rankings'],
-  // risk
-  ['risk', '45 risk rules'],
-  ['risk', 'MP risk scoring'],
-  ['risk', 'parliamentary risk analytics'],
+  ['ministers', 'bills per ministry'],
+  ['ministers', 'ministers and their bills'],
+  ['ministers', 'ministry bills since 2015'],
+  // risk (US-0106 U17: rebuilt on its board; no "45 risk rules" any more)
+  ['risk', 'risk score'],
+  ['risk', 'warning signs'],
+  ['risk', 'party discipline'],
 ];
 
 // ---------------------------------------------------------------------------
@@ -301,14 +330,22 @@ describe('dashboard/index.html hub — specialised dashboards section', () => {
 // view renders into, and nothing that asks the reader to sign in (AC5.4.2,
 // AC8.9.1). The hub and the site lists link every one of them.
 const NEW_VIEWS = [
-  { slug: 'government-alignment', id: 'government-alignment-dashboard' },
-  { slug: 'close-votes', id: 'close-votes-dashboard' },
-  { slug: 'attendance', id: 'attendance-dashboard' },
-  { slug: 'committee-workload', id: 'committee-workload-dashboard' },
+  // US-0106 U6: Government alignment was rebuilt on its board the same way; its framework
+  // section is #government-alignment-framework and #government-alignment-dashboard holds the "More charts".
+  { slug: 'government-alignment', id: 'government-alignment-dashboard', frameworkId: 'government-alignment-framework' },
+  // US-0106 U5: Close votes was rebuilt on its board the same way; its framework
+  // section is #close-votes-framework and #close-votes-dashboard holds the "More charts".
+  { slug: 'close-votes', id: 'close-votes-dashboard', frameworkId: 'close-votes-framework' },
+  // US-0106 U4: Attendance was rebuilt on its board; its framework section is
+  // #attendance-framework and #attendance-dashboard holds the "More charts".
+  { slug: 'attendance', id: 'attendance-dashboard', frameworkId: 'attendance-framework' },
+  // US-0106 U7: Committee workload was rebuilt on its board the same way; its framework
+  // section is #committee-workload-framework and #committee-workload-dashboard holds the "More charts".
+  { slug: 'committee-workload', id: 'committee-workload-dashboard', frameworkId: 'committee-workload-framework' },
 ];
 
 describe('U5 new view pages', () => {
-  describe.each(NEW_VIEWS)('$slug', ({ slug, id }) => {
+  describe.each(NEW_VIEWS)('$slug', ({ slug, id, frameworkId = id }) => {
     const filename = `dashboards/${slug}.html`;
     const read = () => readPage(filename);
 
@@ -336,7 +373,8 @@ describe('U5 new view pages', () => {
     it('has a dashboard main column holding the framework section the view renders into', () => {
       const html = read();
       expect(html).toMatch(/<main id="main-content" class="rm-page rm-page--dashboard"/);
-      expect(html).toMatch(new RegExp(`<section id="${id}" class="rm-dashboard" data-rm-dashboard="${slug}"`));
+      expect(html).toMatch(new RegExp(`<section id="${frameworkId}" class="rm-dashboard" data-rm-dashboard="${slug}"`));
+      expect(html).toContain(`id="${id}"`);
       expect(html).toContain(`data-i18n="dashboardViews.${slug.replace(/-([a-z])/g, (_m, c) => c.toUpperCase())}.title"`);
       expect(html).toContain('<script type="module" src="/src/browser/main.ts"></script>');
     });
@@ -410,19 +448,14 @@ describe('U5 existing dashboards on the framework', () => {
   });
 });
 
-// D3 charts whose nodes, bars or cells are focusable are groups, not images:
-// an image may not hold interactive controls (WCAG 2.1 4.1.2, axe
-// nested-interactive), found by the U5 whole-page axe check.
-describe('U5 interactive D3 containers are groups', () => {
-  const containers = [
-    ['dashboards/coalitions.html', 'coalitionNetwork'],
-    ['dashboards/committees.html', 'committeeNetwork'],
-    ['dashboards/committees.html', 'productivityMatrix'],
-    ['dashboards/ministers.html', 'ministryRiskHeatMap'],
-    ['dashboards/risk.html', 'riskHeatMap'],
-  ];
-  it.each(containers)('%s #%s has role="group"', (file, id) => {
-    expect(readPage(file)).toMatch(new RegExp(`<div id="${id}" role="group" aria-label="`));
+// D3 charts whose nodes, bars or cells were focusable had to be groups, not
+// images (WCAG 2.1 4.1.2, axe nested-interactive), found by the U5 whole-page
+// axe check. They went with their old modules: the Coalitions network
+// (US-0106 U9), the ministry risk heat map (U11) and the member risk heat map
+// (U17).
+describe('U5 interactive D3 containers', () => {
+  it('none is left on the dashboard pages (US-0106 U17)', () => {
+    for (const { slug } of DASHBOARDS) expect(readPage(`dashboards/${slug}.html`)).not.toMatch(/<div id="riskHeatMap"/);
   });
 });
 
@@ -437,6 +470,14 @@ describe('U5 framework sections start busy', () => {
   it.each(pages)('$file marks its framework section aria-busy="true"', ({ file, view }) => {
     expect(readPage(file)).toMatch(new RegExp(`<section\\b[^>]*data-rm-dashboard="${view}"[^>]*aria-busy="true"`));
   });
+
+  // US-0106 U12: the Politician page's 3 "More charts" sections start busy too.
+  it.each(['politician-documents', 'politician-lookup', 'politician-experience'])(
+    'politician-dashboard.html marks its "%s" section aria-busy="true"',
+    (view) => {
+      expect(readPage('politician-dashboard.html')).toMatch(new RegExp(`<section\\b[^>]*data-rm-dashboard-view="${view}"[^>]*aria-busy="true"`));
+    },
+  );
 });
 
 // Step 17b (NFR2, AC1.7.1): the finding heading is in the page's HTML before
@@ -469,30 +510,34 @@ describe('U5 static finding headings (Step 17b)', () => {
     expect(sectionAttrs).toContain(`aria-labelledby="${id}"`);
   });
 
-  // Each new view has a short static lead right under its heading, so the
-  // page paints a sentence of context before the data loads. Its key is
-  // dashboardViews.<id>.lead in all 14 locales; the English page text is the
-  // English lead.
+  // Each new view gives a sentence of context before the data loads. Until
+  // US-0106 it was a short static lead under the section heading
+  // (dashboardViews.<id>.lead). US-0106 U4: the Attendance board gives its
+  // description under the page's name (dashboardViews.attendance.lede) and
+  // the finding straight after it, so its section has no lead. US-0106 U5:
+  // Close votes likewise; U6: Government alignment; U7: Committee workload,
+  // the last of the four, so no new view keeps a lead.
   const LOCALES = ['ar', 'da', 'de', 'en', 'es', 'fi', 'fr', 'he', 'ja', 'ko', 'nl', 'no', 'sv', 'zh'];
+  const ON_BOARD = ['attendance', 'close-votes', 'government-alignment', 'committee-workload'];
 
-  it.each(NEW_VIEWS)('the $slug page has the static lead under its heading', ({ slug }) => {
-    const html = readPage(`dashboards/${slug}.html`);
-    const key = `dashboardViews.${camel(slug)}.lead`;
-    const match = html.match(new RegExp(`data-rm-dashboard="${slug}"[^>]*>\\s*<h2\\b[^>]*>[^<]*</h2>\\s*<p\\b([^>]*)>([^<]*)</p>`));
-    expect(match, `${slug}: a <p> follows the h2 finding heading`).not.toBeNull();
-    const [, attrs, text] = match;
-    expect(attrs).toContain('class="rm-dashboard-lead"');
-    expect(attrs).toContain('data-rm-part="lead"');
-    expect(attrs).toContain(`data-i18n="${key}"`);
-    expect(text.trim()).toBe(en.dashboardViews[camel(slug)].lead);
+  it('has every new view on its board', () => {
+    expect(NEW_VIEWS.map(({ slug }) => slug).sort()).toEqual([...ON_BOARD].sort());
   });
 
-  it.each(NEW_VIEWS)('every locale has a non-empty lead for $slug', ({ slug }) => {
+  it.each(ON_BOARD)('every locale has a non-empty description under the name for %s (US-0106 U4, U5, U6, U7)', (slug) => {
     for (const lang of LOCALES) {
       const locale = JSON.parse(readPage(`src/browser/i18n/locales/${lang}.json`));
-      const lead = locale.dashboardViews?.[camel(slug)]?.lead;
-      expect(typeof lead === 'string' && lead.trim().length > 0, `${lang}: dashboardViews.${camel(slug)}.lead`).toBe(true);
+      const lede = locale.dashboardViews?.[camel(slug)]?.lede;
+      expect(typeof lede === 'string' && lede.trim().length > 0, `${lang}: dashboardViews.${camel(slug)}.lede`).toBe(true);
+      expect(locale.dashboardViews?.[camel(slug)]?.lead, `${lang}: no lead left`).toBeUndefined();
     }
+  });
+
+  it.each(ON_BOARD)('the %s page has no lead under its finding heading', (slug) => {
+    const html = readPage(`dashboards/${slug}.html`);
+    const section = html.match(new RegExp(`<section\\b[^>]*data-rm-dashboard="${slug}"[^>]*>([\\s\\S]*?)</section>`))?.[1] ?? '';
+    expect(section, `${slug}: the framework section`).not.toBe('');
+    expect(section).not.toContain('data-rm-part="lead"');
   });
 });
 

@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Ga naar hoofdinhoud",
-    "politician_career_productivity_analytics": "👤 Politici carrière- en productiviteitsanalyse",
-    "comprehensive_analysis_of_sweden_s": "Uitgebreide analyse van de 349 Zweedse parlementsleden.",
-    "work_in_progress_demo_data": "⚠️ In ontwikkeling – Demogegevens",
-    "this_dashboard_is_currently_under": "Dit dashboard is in ontwikkeling en toont <strong>voorbeeld-/plaatshoudergegevens</strong>.",
-    "real_cia_csv_data_integration": "Integratie van echte CIA CSV-gegevens is in behandeling. Gebruik deze visualisaties niet voor besluitvorming.",
-    "top_10_most_productive": "📊 Top 10 meest productief",
-    "loading_data": "Gegevens laden...",
-    "top_10_most_influential": "🌟 Top 10 meest invloedrijk",
-    "top_10_rising_stars": "⭐ Top 10 rijzende sterren",
-    "top_10_most_controversial": "⚡ Top 10 meest controversieel",
-    "career_trajectory_analysis": "📈 Carrièretrajectanalyse",
-    "productivity_vs_influence": "💼 Productiviteit vs. Invloed",
-    "experience_distribution": "🎓 Ervaringsverdeling",
-    "page_title": "Politici carrière- en productiviteitsanalyse | Riksdagsmonitor"
+    "page_title": "Politicus: wat elk lid van de Riksdag doet | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "Meest recente anomalieën met details",
       "more_dashboards": "🚨 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem | Riksdagsmonitor"
+      "page_title": "Ongewone activiteit: de kwartalen die sinds 2002 ver van het gebruikelijke patroon van de Riksdag lagen | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Databronvermelding:</strong> Visualisaties aangedreven door intelligence-exports van CIA Platform. Gegevens worden wekelijks bijgewerkt vanuit open data-API’s van het Zweedse parlement.",
       "more_dashboards": "🤝 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🤝 Coalitie- en stempatroonanalyse | Riksdagsmonitor"
+      "page_title": "Coalities: welke partijen hetzelfde stemmen, en hoe vaak | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data door Citizen Intelligence Agency Platform</strong> | Bijgewerkt vanuit GitHub-voorbeelddata | 24-uurs caching",
       "more_dashboards": "🗳️ Meer dashboards",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Verkiezingscyclus-intelligence (1994-2034) | Riksdagsmonitor"
+      "page_title": "Verkiezingscyclus: stemmingen en documenten over de vier jaar van de zittingsperiode | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "Bekijk gegevens als toegankelijke tabel",
       "more_dashboards": "🎖️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🎖️ Risico en invloed van regeringsministers | Riksdagsmonitor"
+      "page_title": "Ministers: wat elk ministerie naar de Riksdag heeft gestuurd, en wie het leidt | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Donutdiagram met momentumindicator-scores per partij en percentielbenchmarks.",
       "more_dashboards": "🏛️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Partijprestaties en effectiviteit | Riksdagsmonitor"
+      "page_title": "Partijen: hoe elke partij heeft gestemd en stemmingen heeft gewonnen, in deze en de vorige zittingsperiode | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data door CIA Platform | Dagelijks bijgewerkt",
       "more_dashboards": "⚠️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Voor de verkiezingen: stemmingen en documenten in verkiezingsnajaren tegenover een gewoon najaar | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risicoscores worden berekend met 45 transparantieregels over 4 domeinen (politicus, partij, commissie, ministerie). Anomaliedetectie gebruikt statistische drempels van P90 (waarschuwing) en P99 (kritiek).</em>",
       "more_dashboards": "⚠️ Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"seasonal-patterns_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Seizoensgebonden activiteitspatronen (2002-2025)</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a>",
-      "page_title": "⚠️ Risicobeoordeling en anomaliedetectie | Riksdagsmonitor"
+      "page_title": "Risico: waarschuwingssignalen in het dossier van leden, per partij | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Ga naar hoofdinhoud",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 Data door CIA Platform | Dagelijks bijgewerkt",
       "more_dashboards": "📅 Meer dashboards",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Verkiezingscyclus-intelligence (1994-2034)</span></a> <a href=\"parties_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partijprestaties en effectiviteit</span></a> <a href=\"committees_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Commissieprestaties en netwerkanalyse</span></a> <a href=\"coalitions_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Coalitie- en stempatroonanalyse</span></a> <a href=\"pre-election_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Dashboard voor pre-verkiezingsmonitoring (K4 2023-2025)</span></a> <a href=\"anomaly-detection_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomaliedetectie en vroegtijdig waarschuwingssysteem</span></a> <a href=\"ministers_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Risico en invloed van regeringsministers</span></a> <a href=\"risk_nl.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risicobeoordeling en anomaliedetectie</span></a>",
-      "page_title": "📅 Seizoensgebonden activiteitspatronen (2002-2025) | Riksdagsmonitor"
+      "page_title": "Seizoenspatronen: stemmingen en documenten per kwartaal tegenover het gemiddelde sinds 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "Vergeleken partijparen",
       "votesHeld": "Gehouden stemmingen",
       "perYear": "Stemmingen per jaar",
-      "unusualQuarters": "Ongewone kwartalen",
-      "criticalQuarters": "Zeer ongewone kwartalen",
       "bills": "Wetsvoorstellen van de regering",
       "members": "Getelde leden",
       "highest": "Hoogste: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "Gehouden stemmingen",
       "quarter": "Kwartaal {{quarter}}",
       "quarterHeading": "Kwartaal",
-      "kind": "Soort",
       "bills": "Wetsvoorstellen van de regering",
       "riskScore": "Gemiddelde risicoscore",
       "riskLevel": "Risiconiveau",
@@ -874,7 +857,53 @@
     "retry": "Opnieuw proberen",
     "loading": "Gegevens laden…",
     "moreCharts": "Meer grafieken",
-    "showValues": "De waarden tonen"
+    "showValues": "De waarden tonen",
+    "inShort": "In het kort",
+    "keyFigures": "Kerncijfers",
+    "na": {
+      "value": "n.v.t.",
+      "reason": "Er is in deze periode niets te tellen.",
+      "noVotes": "Er zijn in deze periode geen stemmingen gehouden."
+    },
+    "asOf": {
+      "figures": "Gegevens per {{date}}. Bron: open data van CIA, gebaseerd op de eigen gegevens van de Riksdag.",
+      "chart": "Gegevens per {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, gegevens per {{date}}. Bron: open data van CIA, {{url}}",
+      "noDate": "{{value}} {{label}}. Bron: open data van CIA, {{url}}"
+    },
+    "cite": {
+      "line": "Zo verwijs je hiernaar: Riksdagsmonitor, overzicht ‘{{name}}’, gegevens per {{date}}, {{url}}",
+      "noDate": "Zo verwijs je hiernaar: Riksdagsmonitor, overzicht ‘{{name}}’, {{url}}"
+    },
+    "copy": {
+      "button": "Kopiëren",
+      "done": "Gekopieerd",
+      "citation": "Verwijzing kopiëren",
+      "label": "Dit cijfer kopiëren met datum en bron: {{value}}, {{label}}",
+      "copiedFigure": "Gekopieerd: {{text}}",
+      "copiedCitation": "Verwijzing gekopieerd.",
+      "fallback": "Kopiëren kan hier niet. De tekst is geselecteerd: kopieer hem met Ctrl+C of Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Kies een staaf om {{what}} erachter te zien.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Sluiten",
+      "loading": "{{what}} laden…",
+      "failedTitle": "Deze gegevens konden niet worden geladen.",
+      "failedBody": "De grafiek en de rest van de pagina werken nog steeds.",
+      "openData": "Open data",
+      "emptyTitle": "Er zit niets achter deze waarde.",
+      "emptyWhy": "In de gegevens zit niets achter deze waarde."
+    },
+    "failed": {
+      "hint": "De rest van de pagina werkt nog steeds. Blijft het mislukken, dan staat het ruwe CSV-bestand op de pagina over open data.",
+      "openData": "Pagina over open data"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "De zetels die de leden van elke partij nu in de Riksdag hebben. Getelde zetels: {{total}}."
     },
     "parties": {
-      "title": "Geregistreerde stemmen per partij",
-      "finding": "{{period}}: leden van {{party}} hadden de meeste geregistreerde stemmen ({{count}})",
-      "explainer": "De geregistreerde stemmen van elke partij in het jaar: voor, tegen, onthouding en afwezig. Grotere partijen hebben meer stemmen. Geregistreerde stemmen: {{total}}."
+      "title": "Partijen",
+      "lede": "Hoe elke partij heeft gestemd en stemmingen heeft gewonnen, in deze en de vorige zittingsperiode.",
+      "comparison": "{{year}} (vorige zittingsperiode)",
+      "finding": {
+        "government": "De regeringskant wint bijna elke stemming; het meeste terrein verloren: {{parties}}",
+        "governmentOnly": "De regeringskant wint bijna elke stemming",
+        "top": "Het vaakst aan de winnende kant: {{party}}; het meeste terrein verloren: {{parties}}",
+        "topOnly": "Het vaakst aan de winnende kant: {{party}}"
+      },
+      "summary": {
+        "top": "{{parties}} stonden in {{year}} bij {{share}} van de stemmingen aan de winnende kant, {{next}} bij {{nextShare}}.",
+        "topOnly": "{{parties}} stonden in {{year}} bij {{share}} van de stemmingen aan de winnende kant.",
+        "leftGovernment": "{{parties}} zaten in {{compareYear}} in de regering en wonnen toen {{then}} stemmingen; nu zitten ze in de oppositie en winnen ze {{now}}.",
+        "leftGovernmentPercent": "{{parties}} zaten in {{compareYear}} in de regering en wonnen toen {{then}} van de stemmingen; nu zitten ze in de oppositie en winnen ze {{now}}.",
+        "fall": "Het meeste terrein verloren sinds {{compareYear}}: {{party}}, van {{then}} van de stemmingen naar {{now}}.",
+        "pick": "Kies een partij om te zien welke leden tegen de partijlijn hebben gestemd."
+      },
+      "share": {
+        "quarter": "één op de vier",
+        "third": "één op de drie",
+        "half": "ongeveer de helft",
+        "twoThirds": "twee op de drie",
+        "threeQuarters": "drie op de vier",
+        "nineTenths": "negen op de tien",
+        "orFewer": "{{share}} of minder"
+      },
+      "figure": {
+        "topShare": "Stemmingen in {{year}} waarbij {{party}} aan de winnende kant eindigde",
+        "votesHeld": "Stemmingen in de Kamer in {{year}}",
+        "largestFall": "Daling van het aandeel gewonnen stemmingen sinds {{compareYear}}: {{party}}, in procentpunten",
+        "largestFallNone": "Grootste daling van het aandeel gewonnen stemmingen van een partij sinds {{compareYear}}, in procentpunten",
+        "presence": "Aandeel van de stemmingen in de Kamer waarbij de leden in {{year}} aanwezig waren"
+      },
+      "na": {
+        "noCompare": "De gegevens bevatten geen aandelen gewonnen stemmingen van vier jaar eerder.",
+        "noFall": "Geen enkele partij won een kleiner aandeel van de stemmingen dan vier jaar eerder.",
+        "noPresence": "De aanwezigheidsgegevens bevatten geen stemmingen voor dit jaar."
+      },
+      "explainer": "Aandeel van de stemmingen waarbij elke partij aan de winnende kant stond. Dikke balk {{year}}, dunne balk {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+      "source": "Bron: de export van partijresultaten, gewonnen stemmingen (ballots_won) van gehouden stemmingen (total_ballots); aanwezigheid uit de jaarlijkse export van partijstemmen (vote_count, absent).",
+      "table": {
+        "caption": "Aandeel van de stemmingen waarbij elke partij in {{year}} en {{compareYear}} aan de winnende kant stond",
+        "change": "Verandering (procentpunten)",
+        "won": "Gewonnen stemmingen in {{year}}"
+      },
+      "drill": {
+        "title": "leden die tegen de partijlijn hebben gestemd",
+        "what": "de leden",
+        "link": "Open deze leden in het overzicht Leden",
+        "more": "{{count}} huidige en voormalige leden hebben minstens één keer tegen de partijlijn gestemd.",
+        "moreOne": "1 huidig of voormalig lid heeft minstens één keer tegen de partijlijn gestemd.",
+        "note": "Totalen over alle jaren uit de export over afwijkend stemgedrag, die geen datum geeft.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} stemmen tegen de partij",
+        "votesOne": "1 stem tegen de partij",
+        "noProfile": "{{detail}} · voormalig lid, geen profiel",
+        "none": "Geen enkel lid van deze partij heeft in de gegevens tegen de partijlijn gestemd."
+      },
+      "youGet": {
+        "summary": "Welke partijen dit jaar de meeste stemmingen winnen, en welke sinds de vorige zittingsperiode terrein hebben verloren.",
+        "figures": "Het hoogste aandeel gewonnen stemmingen, het aantal stemmingen, de grootste daling en de aanwezigheid in de Kamer, met datum en bron.",
+        "comparison": "Het aandeel gewonnen stemmingen van elke partij, dit jaar tegenover hetzelfde jaar van de vorige zittingsperiode.",
+        "drill": "De leden die tegen hun partij hebben gestemd, partij voor partij."
+      }
+    },
+    "partiesHistory": {
+      "title": "Hoe heeft elke partij het gedaan sinds 2002?",
+      "lead": "Aandeel gewonnen stemmingen per partij, jaar na jaar.",
+      "explainer": "Aandeel van de stemmingen waarbij elke partij aan de winnende kant stond, {{first}} tot {{last}}. Een jaar zonder gegevens voor een partij is een gat. Bron: de export van partijresultaten (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Hoe vaak is elke partij aanwezig?",
+      "lead": "Aanwezigheid per partij, jaar na jaar.",
+      "explainer": "Aandeel van de stemmingen waarbij de leden van elke partij aanwezig waren, {{first}} tot {{last}}. Bron: de jaarlijkse export van partijstemmen (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Wie wint terrein?",
+      "lead": "Verandering in het aandeel gewonnen stemmingen van elke partij over de laatste drie jaar.",
+      "series": "Verandering {{from}} tot {{to}}, in procentpunten",
+      "explainer": "Verandering in het aandeel gewonnen stemmingen van elke partij van {{from}} tot {{to}}, in procentpunten. Partijen zonder aandeel in beide jaren zijn weggelaten. Bron: de export van partijresultaten (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Aandeel gewonnen stemmingen van elke partij in {{from}} en {{to}}, en de verandering",
+        "change": "Verandering (procentpunten)"
+      }
     },
     "committees": {
-      "title": "Documenten per commissie",
-      "finding": "{{period}}: {{committee}} behandelde de meeste documenten ({{count}})",
-      "explainer": "De documenten die elke commissie in het jaar behandelde. Getelde documenten: {{total}}."
+      "title": "Commissies",
+      "lede": "Wat elke commissie behandelt, en hoe de Kamer over haar verslagen beslist.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandelt de meeste documenten; de meeste commissies behandelen minder dan vier jaar geleden",
+      "findingMore": "{{committee}} behandelt de meeste documenten; de meeste commissies behandelen meer dan vier jaar geleden",
+      "findingPlain": "{{committee}} behandelt de meeste documenten",
+      "summary": {
+        "busiestFewer": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, maar minder dan in {{compareYear}}.",
+        "busiestMore": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, meer dan in {{compareYear}}.",
+        "busiestSame": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}, evenveel als in {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandelde in {{year}} de meeste documenten, {{count}}.",
+        "trendMostFewer": "De meeste commissies behandelden minder dan vier jaar geleden; {{risers}} behandelden meer.",
+        "trendAllFewer": "Alle commissies behandelden minder dan vier jaar geleden.",
+        "trendCount": "{{fell}} van de {{total}} commissies behandelden minder dan vier jaar geleden.",
+        "decisionsAll": "De Kamer volgde de commissie bij elk besluit; {{share}} werd met een stemming beslist.",
+        "decisionsNearly": "De Kamer volgde de commissie bij bijna elk besluit; {{share}} werd met een stemming beslist.",
+        "decisionsShare": "De Kamer volgde de commissie bij {{won}} van de besluiten; {{share}} werd met een stemming beslist."
+      },
+      "figure": {
+        "busiest": "Documenten die {{committee}} in {{year}} behandelde, de meeste",
+        "reports": "Commissieverslagen waarover de Kamer in {{year}} besliste",
+        "byVote": "Besluiten in {{year}} met een stemming in plaats van bij acclamatie",
+        "largestFall": "Daling van de documenten van {{committee}} sinds {{compareYear}}, de grootste",
+        "largestFallNone": "Grootste daling van de documenten van een commissie sinds {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "De gegevens bevatten voor dit jaar geen beslist commissieverslag.",
+        "noFall": "Geen commissie behandelde minder documenten dan vier jaar eerder.",
+        "noCompare": "De gegevens bevatten geen documenten van vier jaar eerder."
+      },
+      "explainer": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. De grootste {{shown}} van {{total}} commissies. Gezamenlijke commissies zijn niet meegenomen.",
+      "explainerAll": "Documenten die elke commissie behandelde. Dikke balk {{year}}, dunne balk {{compareYear}}. Gezamenlijke commissies zijn niet meegenomen.",
+      "table": {
+        "caption": "Documenten die elke commissie in {{year}} en {{compareYear}} behandelde"
+      },
+      "drill": {
+        "title": "laatste verslagen en hoe de Kamer besliste",
+        "what": "de laatste verslagen",
+        "link": "Alle commissieverslagen openen op de website van de Riksdag",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} nieuwste verslagen waarover de Kamer heeft beslist.",
+        "moreOne": "Het nieuwste verslag waarover de Kamer heeft beslist.",
+        "none": "De Kamer heeft in de gegevens over geen enkel verslag van deze commissie beslist.",
+        "acclamationWon": "{{date}} · bij acclamatie, het voorstel van de commissie won",
+        "acclamationLost": "{{date}} · bij acclamatie, het voorstel van de commissie won niet op elk punt",
+        "voteWon": "{{date}} · met een stemming, het voorstel van de commissie won",
+        "voteLost": "{{date}} · met een stemming, het voorstel van de commissie won niet op elk punt"
+      },
+      "youGet": {
+        "summary": "Welke commissie het drukst was, en hoe de Kamer over de verslagen besliste.",
+        "figures": "Documenten, beslist verslagen en het aandeel met een stemming, met datum en bron.",
+        "comparison": "De drukste commissies, vergeleken met vier jaar eerder.",
+        "drill": "De nieuwste verslagen van een commissie, en hoe erover werd beslist."
+      },
+      "names": {
+        "au": "Commissie Arbeidsmarkt",
+        "bou": "Commissie Wonen",
+        "cu": "Commissie Burgerlijke Zaken",
+        "fiu": "Commissie Financiën",
+        "fou": "Commissie Defensie",
+        "juu": "Commissie Justitie",
+        "kru": "Commissie Cultuur",
+        "ku": "Constitutionele Commissie",
+        "lu": "Commissie Wetgeving",
+        "mju": "Commissie Milieu en Landbouw",
+        "nu": "Commissie Economische Zaken",
+        "sfu": "Commissie Sociale Verzekeringen",
+        "sku": "Commissie Belastingen",
+        "sou": "Commissie Volksgezondheid en Welzijn",
+        "tu": "Commissie Verkeer en Communicatie",
+        "ubu": "Commissie Onderwijs",
+        "ufou": "Gezamenlijke Commissie Buitenlandse Zaken en Defensie",
+        "uu": "Commissie Buitenlandse Zaken"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hoeveel levert elke commissie, jaar na jaar?",
+      "lead": "Documenten per commissie sinds 2002.",
+      "explainer": "Documenten die elke commissie per jaar behandelde, {{first}} tot {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Wanneer hebben de commissies het drukst?",
+      "lead": "Verslagen per commissie per kwartaal.",
+      "explainer": "Verslagen per commissie in elk kwartaal van {{year}}, naar de datum waarop elk verslag werd opgesteld. Getelde verslagen: {{total}}."
     },
     "coalitions": {
-      "title": "Hoe vaak partijen hetzelfde stemmen",
-      "finding": "{{pair}} stemden het vaakst hetzelfde: in {{share}} van de stemmingen met beide",
-      "explainer": "Voor elk partijpaar het deel van de stemmingen waarin beide hetzelfde stemden. Leden zonder partij tellen niet mee. Vergeleken paren: {{pairs}}."
+      "title": "Coalities",
+      "lede": "Welke partijen hetzelfde stemmen, en hoe vaak.",
+      "pairLabel": "{{one}} en {{two}}",
+      "finding": {
+        "group": "Elk paar onder {{parties}} stemt in {{share}} van de stemmingen hetzelfde; geen paar op links komt in de buurt",
+        "groupClose": "Elk paar onder {{parties}} stemt in {{share}} van de stemmingen hetzelfde; het dichtste paar op links, {{otherPair}}, in {{otherShare}}",
+        "pair": "{{pair}} stemmen in {{share}} van de stemmingen hetzelfde; geen paar op links komt in de buurt",
+        "pairClose": "{{pair}} stemmen in {{share}} van de stemmingen hetzelfde; het dichtste paar op links, {{otherPair}}, in {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Elk paar onder {{parties}} stemde in {{share}} van de stemmingen hetzelfde, de dichtste paren in de Kamer, geteld over alle jaren in de gegevens.",
+        "closePair": "{{first}} en {{second}} stemden in {{share}} van de stemmingen hetzelfde, het dichtste paar in de Kamer, geteld over alle jaren in de gegevens.",
+        "otherSide": "Aan de andere kant is {{partner}} de dichtste partner van {{party}}, vóór {{third}}.",
+        "pick": "Kies een paar om te zien waar het verschillend stemde."
+      },
+      "figure": {
+        "closest": "Stemmingen waarin {{first}} en {{second}} hetzelfde stemden",
+        "left": "Het dichtste paar op links: {{first}} en {{second}}",
+        "leftNone": "Het dichtste paar op links",
+        "newcomer": "{{other}} en {{party}}, het dichtste paar met {{code}}",
+        "compared": "Vergeleken stemmingen per paar",
+        "comparedFewer": "Vergeleken stemmingen per paar ({{count}} voor paren met {{party}})",
+        "comparedSince": "Vergeleken stemmingen per paar ({{count}} voor paren met {{party}}, sinds {{year}} in de Riksdag)"
+      },
+      "na": {
+        "noOther": "Elk paar in de gegevens bevat een van de dichtste partijen."
+      },
+      "note": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen. De bovenste {{shown}} van {{total}} paren.",
+      "noteAll": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen. Alle {{total}} paren.",
+      "dated": "De datum is de laatste bijwerking van de export: de export telt alle jaren op en heeft geen datumkolom.",
+      "source": "Bron: de export over de overeenstemming van partijen, gelijke stemmen (aligned_votes) van gedeelde stemmingen (shared_votes); de stemmingen achter een paar uit de stemmingsexport (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, de {{shown}} dichtste paren",
+        "agreed": "Gelijke stemmen"
+      },
+      "drill": {
+        "title": "stemmingen waarin het paar verschillend stemde, {{session}}",
+        "titleAll": "stemmingen waarin het paar verschillend stemde",
+        "what": "de stemmingen",
+        "link": "Open alle stemmingen waarin dit paar verschillend stemde",
+        "allYears": "Over alle jaren: van {{shared}} gedeelde stemmingen stemden ze in {{agreed}} hetzelfde.",
+        "session": "De stemmingen hieronder komen uit zitting {{session}}, de nieuwste met gegevens per stemming: {{votes}} stemmingen, de laatste op {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nee",
+        "none": "Ze stemden hetzelfde in alle {{votes}} stemmingen van {{session}}.",
+        "noVotes": "De twee partijen stemden in {{session}} niet allebei.",
+        "newest": "Hun laatste verschil in de gegevens was op {{date}} ({{report}}).",
+        "never": "Ze stemden in de gegevens nooit verschillend."
+      },
+      "youGet": {
+        "summary": "Welke partijparen het vaakst hetzelfde stemmen, en hoe de andere kant zich verhoudt.",
+        "figures": "De dichtste paren, op links en met SD, en de vergeleken stemmingen, met datum en bron.",
+        "comparison": "Hoe vaak elk partijpaar hetzelfde stemt, de tien dichtste naast elkaar.",
+        "drill": "De stemmingen waarin een paar verschillend stemde, elk met een link naar de stemming."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Welke partijen stemmen hetzelfde, in elk paar?",
+      "lead": "Elk partijpaar, alle jaren samen.",
+      "explainer": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle jaren samen, voor alle {{total}} paren. Bron: de export over de overeenstemming van partijen (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Deel van de stemmingen waarin beide partijen hetzelfde stemden, alle {{total}} paren"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Welke blokken blijven bij elkaar?",
+      "lead": "Overeenstemming binnen de regering en binnen de oppositie, per zitting.",
+      "session": "Zitting",
+      "government": "Regeringspartijen",
+      "opposition": "Oppositiepartijen",
+      "explainer": "De gemiddelde overeenstemming tussen elk paar partijen aan dezelfde kant, {{first}} tot {{last}}: in elke stemming wordt elk paar regeringspartijen vergeleken dat allebei een standpunt innam, en elk paar oppositiepartijen; de lijn is het deel van die vergelijkingen waarin de twee partijen hetzelfde stemden. De regering is elke partij met een minister op de dag van de stemming. Een zitting met een eenpartijregering heeft geen waarde voor de regering. Bron: de stemmingsexport (party_yes_votes, party_no_votes) en de export van regeringsfuncties.",
+      "table": {
+        "caption": "Overeenstemming binnen de regeringspartijen en binnen de oppositiepartijen, per zitting",
+        "government": "Overeenstemming tussen regeringspartijen",
+        "opposition": "Overeenstemming tussen oppositiepartijen"
+      }
     },
     "electionCycle": {
-      "title": "Stemmingen per jaar in elke zittingsperiode",
-      "finding": "{{period}}: de meeste stemmingen waren in {{year}} ({{count}})",
-      "explainer": "De stemmingen in elk jaar van de zittingsperiode. Een jaar telt mee in de periode waarin het begint. Getelde jaren: {{years}}."
+      "title": "Verkiezingscyclus",
+      "lede": "Hoe het werk van de Riksdag stijgt en daalt in de vier jaar tussen verkiezingen.",
+      "termThis": "deze zittingsperiode",
+      "termNamed": "de zittingsperiode {{years}}",
+      "series": {
+        "this": "Deze zittingsperiode ({{years}})",
+        "last": "Vorige zittingsperiode ({{years}})",
+        "term": "Zittingsperiode {{years}}",
+        "before": "Periode daarvoor ({{years}})"
+      },
+      "yearLabel": "Jaar {{n}} ({{year}})",
+      "yearPart": "Jaar {{n}} ({{year}}, alleen januari–{{month}})",
+      "periodPart": "{{year}} (januari–{{month}})",
+      "findingRoseBelow": "Het aantal stemmingen steeg elk volledig jaar van {{term}}, maar bleef onder de vorige zittingsperiode",
+      "findingRoseAbove": "Het aantal stemmingen steeg elk volledig jaar van {{term}} en bleef boven de vorige zittingsperiode",
+      "findingRose": "Het aantal stemmingen steeg elk volledig jaar van {{term}}",
+      "findingBelow": "De stemmingen in {{term}} bleven onder de vorige zittingsperiode",
+      "findingAbove": "De stemmingen in {{term}} bleven boven de vorige zittingsperiode",
+      "findingPlain": "Stemmingen per jaar van {{term}}, tegenover de vorige zittingsperiode",
+      "summary": {
+        "roseBelow": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}, maar minder dan in dezelfde jaren van de vorige zittingsperiode.",
+        "roseAbove": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}, en meer dan in dezelfde jaren van de vorige zittingsperiode.",
+        "rose": "De Kamer hield elk volledig jaar van {{term}} meer stemmingen, van {{first}} in {{firstYear}} tot {{last}} in {{lastYear}}.",
+        "heldBelow": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}, minder dan in dezelfde jaren van de vorige zittingsperiode.",
+        "heldAbove": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}, meer dan in dezelfde jaren van de vorige zittingsperiode.",
+        "held": "De Kamer hield {{first}} stemmingen in {{firstYear}} en {{last}} in {{lastYear}}.",
+        "single": "De Kamer hield {{count}} stemmingen in {{year}}.",
+        "singleCompare": "De Kamer hield {{count}} stemmingen in {{year}}, tegenover {{compare}} in {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+        "documents": "{{year}} bracht {{count}} documenten.",
+        "documentsSince": "{{year}} bracht {{count}} documenten, het meeste in één jaar sinds {{since}}.",
+        "documentsMost": "{{year}} bracht {{count}} documenten, het meeste van alle jaren sinds {{first}}.",
+        "documentsPart": "{{year}} bracht tot eind {{month}} {{count}} documenten.",
+        "pick": "Kies een jaar om het te vergelijken met de vorige zittingsperiode."
+      },
+      "ordinal": {
+        "1": "het eerste jaar van de zittingsperiode",
+        "2": "het tweede jaar van de zittingsperiode",
+        "3": "het derde jaar van de zittingsperiode",
+        "4": "het vierde jaar van de zittingsperiode"
+      },
+      "figure": {
+        "votes": "Stemmingen in {{year}}, {{ordinal}}",
+        "votesPart": "Stemmingen in {{year}} tot eind {{month}}, {{ordinal}}",
+        "documents": "Documenten in {{year}}",
+        "documentsSince": "Documenten in {{year}}, het meeste sinds {{since}}",
+        "documentsMost": "Documenten in {{year}}, het meeste van alle jaren sinds {{first}}",
+        "documentsPart": "Documenten in {{year}} tot eind {{month}}",
+        "attendance": "Leden aanwezig bij stemmingen in {{year}}",
+        "lastTerm": "Stemmingen in {{compareYear}}, jaar {{n}} van de vorige zittingsperiode"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit jaar.",
+        "noCompare": "De gegevens hebben geen stemmingen voor hetzelfde jaar van de vorige zittingsperiode."
+      },
+      "explainer": "Stemmingen in de Kamer per jaar van de zittingsperiode. Brede kolom {{term}}, smalle kolom hetzelfde jaar van de vorige zittingsperiode.",
+      "explainerSpring": "{{year}} omvat alleen het voorjaar; het najaar na de verkiezingen staat nog niet in de gegevens.",
+      "explainerPart": "{{year}} omvat alleen januari–{{month}}; de rest van het jaar staat nog niet in de gegevens.",
+      "pandemic": "De aanwezigheid was laag in 2020 en 2021: tijdens de COVID-19-pandemie spraken de partijen af dat minder leden aan de stemmingen deelnamen.",
+      "table": {
+        "caption": "Stemmingen per jaar van de zittingsperiode, {{years}} tegenover {{compareYears}}",
+        "yearOfTerm": "Jaar van de zittingsperiode"
+      },
+      "drill": {
+        "title": "het jaar in cijfers",
+        "what": "het jaar in cijfers",
+        "link": "Alle jaren sinds {{first}} openen",
+        "more": "{{year}} tegenover {{compareYear}}, hetzelfde jaar van de vorige zittingsperiode.",
+        "none": "De gegevens hebben geen cijfers voor dit jaar.",
+        "votes": "Stemmingen",
+        "votesWas": "{{count}} (was {{compare}})",
+        "documents": "Documenten",
+        "motions": "Moties",
+        "bills": "Regeringsvoorstellen",
+        "attendance": "Aanwezigheid"
+      },
+      "youGet": {
+        "summary": "Hoe de stemmingen zich in de zittingsperiode ontwikkelden, en het jaar met de meeste documenten.",
+        "figures": "Stemmingen, documenten en aanwezigheid van het jaar, met datum en bron.",
+        "comparison": "Elk jaar van de zittingsperiode tegenover hetzelfde jaar van de vorige zittingsperiode.",
+        "drill": "Het jaar in cijfers: stemmingen, documenten, moties, voorstellen en aanwezigheid."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Hoe gedraagt elke partij zich in de loop van de zittingsperiode?",
+      "lead": "Aandeel gewonnen stemmingen per partij, halfjaar na halfjaar.",
+      "half": "{{year}} H{{half}}",
+      "halfOneQuarter": "{{year}} H{{half}} (één kwartaal)",
+      "halfHeading": "Halfjaar",
+      "firstHalf": "de eerste helft van {{year}}",
+      "secondHalf": "de tweede helft van {{year}}",
+      "explainer": "Aandeel gewonnen stemmingen per partij, halfjaar na halfjaar, van {{first}} tot {{last}}. De gegevens geven het aandeel alleen per kwartaal, dus elk halfjaar is het gewone gemiddelde van zijn kwartalen; de gegevens beslaan alleen deze zittingsperiode. Ongewone waarden, zoals 0%, worden getoond zoals de gegevens ze geven."
+    },
+    "electionCycleTerms": {
+      "title": "Lijkt deze zittingsperiode op de vorige?",
+      "lead": "Stemmingen en documenten per jaar van de zittingsperiode, sinds 2002.",
+      "yearN": "Jaar {{n}}",
+      "yearHeading": "Jaar van de zittingsperiode",
+      "termPartial": "{{term}} (alleen {{years}})",
+      "termPartYear": "{{term}} ({{year}}: januari–{{month}})",
+      "explainer": "Stemmingen in de Kamer per jaar van de zittingsperiode, één lijn per zittingsperiode sinds {{first}}. De tabel geeft ook de documenten van elk jaar. Een jaar telt mee in de zittingsperiode waarin het begint.",
+      "explainerPartial": "De zittingsperiode {{term}} begint vóór de gegevens, dus de lijn toont alleen de jaren die de gegevens hebben.",
+      "table": {
+        "caption": "Stemmingen en documenten in elk jaar van elke zittingsperiode",
+        "term": "Zittingsperiode",
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      }
     },
     "seasonalPatterns": {
       "title": "Stemmingen per kwartaal",
-      "finding": "{{period}}: het drukste kwartaal was {{quarter}} ({{count}} stemmingen)",
-      "explainer": "De stemmingen in elk kwartaal van het jaar. Getelde stemmingen: {{total}}."
+      "lede": "Wanneer in het jaar de Riksdag stemt, en wanneer hij schrijft.",
+      "quarters": {
+        "short": { "1": "Jan–mrt", "2": "Apr–jun", "3": "Jul–sep", "4": "Okt–dec" },
+        "long": { "1": "januari–maart", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari tot en met maart", "2": "april tot en met juni", "3": "juli tot en met september", "4": "oktober tot en met december" },
+        "from": { "1": "januari", "2": "april", "3": "juli", "4": "oktober" },
+        "to": { "1": "maart", "2": "juni", "3": "september", "4": "december" },
+        "note": { "3": "het zomerreces", "4": "de motieperiode" },
+        "peak": { "1": "in januari tot en met maart", "2": "vóór het zomerreces", "3": "in juli tot en met september", "4": "in oktober tot en met december" },
+        "peakWords": { "1": "januari tot en met maart", "2": "april tot en met juni, vóór het zomerreces", "3": "juli tot en met september", "4": "oktober tot en met december" }
+      },
+      "series": {
+        "average": "Gemiddelde {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "De meeste stemmingen vallen {{when}}; {{year}} had er meer dan gewoonlijk",
+        "fewer": "De meeste stemmingen vallen {{when}}; {{year}} had er minder dan gewoonlijk",
+        "same": "De meeste stemmingen vallen {{when}}; {{year}} had er evenveel als gewoonlijk",
+        "plain": "De meeste stemmingen vallen {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er meer dan gewoonlijk: {{count}} tegenover een gemiddelde van {{average}}.",
+          "fewer": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er minder dan gewoonlijk: {{count}} tegenover een gemiddelde van {{average}}.",
+          "same": "De meeste stemmingen vallen in {{quarter}}, en {{year}} had er evenveel als gewoonlijk: {{count}}.",
+          "plain": "De meeste stemmingen vallen in {{quarter}}: gemiddeld {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Januari tot en met maart brengt het grootste deel van de documenten van het jaar.",
+            "2": "April tot en met juni brengt het grootste deel van de documenten van het jaar.",
+            "3": "Juli tot en met september brengt het grootste deel van de documenten van het jaar.",
+            "4": "De herfst is om te schrijven: oktober tot en met december brengt het grootste deel van de documenten van het jaar."
+          },
+          "top": "In {{year}} bracht {{quarter}} meer documenten dan elk ander kwartaal."
+        },
+        "pick": "Kies een kwartaal voor de cijfers."
+      },
+      "figure": {
+        "votes": "Stemmingen in {{quarter}} {{year}}",
+        "votesNoted": "Stemmingen in {{quarter}} {{year}}, {{note}}",
+        "average": "Stemmingen in een gemiddelde {{quarter}} sinds {{first}}",
+        "documents": "Documenten in {{quarter}} {{year}}",
+        "documentsNoted": "Documenten in {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Documenten in het drukste kwartaal van {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit kwartaal."
+      },
+      "explainer": {
+        "main": "Stemmingen in de plenaire zaal per kwartaal. Brede kolom {{year}}, smalle kolom het gemiddelde sinds {{first}}.",
+        "fullYear": "De cijfers lopen tot eind {{year}}, het nieuwste volledige jaar.",
+        "fullYearPartial": "De cijfers lopen tot eind {{year}}, het nieuwste volledige jaar ({{partial}} omvat {{months}}).",
+        "average": "Elk gemiddelde geldt voor de jaren met een rij voor het kwartaal; {{quarter}} heeft een rij voor {{count}} van de jaren {{from}}–{{to}}.",
+        "averageAll": "Elk gemiddelde geldt voor de jaren {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Stemmingen per kwartaal in {{year}} en gemiddeld sinds {{first}}",
+        "quarter": "Kwartaal"
+      },
+      "drill": {
+        "title": "het kwartaal in cijfers",
+        "what": "het kwartaal in cijfers",
+        "link": "Open alle kwartalen sinds {{first}}",
+        "more": "{{quarter}} {{year}} tegenover het gemiddelde sinds {{first}}.",
+        "none": "De gegevens hebben geen cijfers voor dit kwartaal.",
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "withAverage": "{{count}} (gemiddeld {{average}})"
+      },
+      "youGet": {
+        "summary": "Wanneer in het jaar de stemmingen en de documenten komen, en hoe het nieuwste jaar zich verhoudt.",
+        "figures": "Stemmingen in het drukste en het rustigste kwartaal, het gemiddelde en documenten in de motieperiode, met datum en bron.",
+        "comparison": "Elk kwartaal van het nieuwste jaar tegenover het gemiddelde sinds 2002.",
+        "drill": "Het kwartaal in cijfers: stemmingen en documenten tegenover het gemiddelde."
+      }
     },
     "preElection": {
-      "title": "Het laatste kwartaal van elk jaar voor de verkiezingen",
-      "finding": "Stemmingen in het laatste kwartaal van {{year}}: {{count}}",
-      "explainer": "Het kwartaal oktober tot december van elk jaar voor de verkiezingen, vergeleken met het jaar ervoor. Getelde jaren: {{years}}."
+      "title": "Voor de verkiezingen",
+      "lede": "Hoe de Riksdag werkt in het najaar van een verkiezingsjaar, vergeleken met andere najaren.",
+      "measure": "Maat",
+      "measures": {
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      },
+      "series": {
+        "election": "Verkiezingsnajaar",
+        "usual": "Gewoon najaar"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Sinds {{year}} hebben verkiezingsnajaren veel minder stemmingen dan gewoonlijk",
+          "since": "Sinds {{year}} hebben verkiezingsnajaren minder stemmingen dan gewoonlijk",
+          "below": "Het verkiezingsnajaar van {{year}} had minder stemmingen dan gewoonlijk",
+          "above": "Het verkiezingsnajaar van {{year}} had meer stemmingen dan gewoonlijk",
+          "plain": "Stemmingen in elk verkiezingsnajaar vergeleken met een gewoon najaar"
+        },
+        "documents": {
+          "sinceFar": "Sinds {{year}} leveren verkiezingsnajaren veel minder documenten op dan gewoonlijk",
+          "since": "Sinds {{year}} leveren verkiezingsnajaren minder documenten op dan gewoonlijk",
+          "below": "Het verkiezingsnajaar van {{year}} leverde minder documenten op dan gewoonlijk",
+          "above": "Het verkiezingsnajaar van {{year}} leverde meer documenten op dan gewoonlijk",
+          "plain": "Documenten in elk verkiezingsnajaar vergeleken met een gewoon najaar"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Sinds {{since}} houdt de kamer in verkiezingsnajaren veel minder stemmingen dan in een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "since": "Sinds {{since}} houdt de kamer in verkiezingsnajaren minder stemmingen dan in een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "below": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen, minder dan de {{usual}} van een gewoon najaar.",
+          "above": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen, meer dan de {{usual}} van een gewoon najaar.",
+          "plain": "In het verkiezingsnajaar van {{year}} hield de kamer {{count}} stemmingen; een gewoon najaar heeft er {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Sinds {{since}} leveren verkiezingsnajaren veel minder documenten op dan een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "since": "Sinds {{since}} leveren verkiezingsnajaren minder documenten op dan een gewoon najaar: {{count}} in {{year}} tegen {{usual}}.",
+          "below": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op, minder dan de {{usual}} van een gewoon najaar.",
+          "above": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op, meer dan de {{usual}} van een gewoon najaar.",
+          "plain": "Het verkiezingsnajaar van {{year}} leverde {{count}} documenten op; een gewoon najaar levert er {{usual}}."
+        },
+        "documentsHoldUp": "De documenten houden beter stand.",
+        "bothChanges": "In {{year}} veranderden de stemmingen met {{votes}} en de documenten met {{documents}} tegenover een gewoon najaar.",
+        "notYet": "Het najaar van {{year}} staat nog niet in de gegevens.",
+        "pick": "Kies een verkiezing om te zien hoe het najaar zich verhield."
+      },
+      "figure": {
+        "votes": "Stemmingen in oktober–december {{year}}, het laatste verkiezingsnajaar",
+        "usual": "Stemmingen in een gewone oktober–december",
+        "change": "{{year}} tegenover een gewoon najaar",
+        "attendance": "Leden aanwezig bij stemmingen in het najaar van {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit najaar."
+      },
+      "explainer": {
+        "votes": "Stemmingen in de kamer in oktober–december van elk verkiezingsjaar. Brede kolom het verkiezingsnajaar, smalle kolom een gewoon najaar.",
+        "documents": "Documenten in oktober–december van elk verkiezingsjaar. Brede kolom het verkiezingsnajaar, smalle kolom een gewoon najaar."
+      },
+      "usualNote": "Een gewoon najaar: het gemiddelde van oktober–december in jaren zonder verkiezingen, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–december {{year}} staat nog niet in de gegevens.",
+      "unusualNote": "‘Hoe ongewoon’ is de eigen indeling van de gegevens.",
+      "unusual": {
+        "NORMAL": "Normaal",
+        "ELEVATED": "Verhoogd",
+        "NOTABLE": "Opvallend"
+      },
+      "table": {
+        "caption": {
+          "votes": "Stemmingen in oktober–december van elk verkiezingsjaar tegenover een gewoon najaar",
+          "documents": "Documenten in oktober–december van elk verkiezingsjaar tegenover een gewoon najaar"
+        },
+        "year": "Verkiezingsjaar",
+        "change": "Tegenover gewoonlijk"
+      },
+      "drill": {
+        "title": "dat najaar tegenover een gewoon najaar",
+        "what": "dat najaar in cijfers",
+        "link": "Alle najaren sinds {{first}} openen",
+        "more": "Oktober–december {{year}} tegenover het gemiddelde najaar.",
+        "none": "De gegevens hebben geen cijfers voor dit najaar.",
+        "votes": "Stemmingen",
+        "votesChange": "{{count}} ({{change}} tegenover gewoonlijk)",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid",
+        "unusual": "Hoe ongewoon"
+      },
+      "youGet": {
+        "summary": "Hoe verkiezingsnajaren zich verhouden tot een gewoon najaar, in stemmingen en documenten.",
+        "figures": "Stemmingen in het laatste verkiezingsnajaar en in een gewoon najaar, de verandering en de aanwezigheid, met datum en bron.",
+        "comparison": "Elk verkiezingsnajaar sinds 2002 tegenover een gewoon najaar.",
+        "drill": "Dat najaar in cijfers: stemmingen, documenten, aanwezigheid en hoe ongewoon het was."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Wat gebeurt er in het laatste jaar voor een verkiezing?",
+      "lead": "Stemmingen en documenten per kwartaal in elk verkiezingsjaar.",
+      "yearPart": "{{year}} (alleen {{span}})",
+      "explainer": "Stemmingen in de kamer per kwartaal in elk verkiezingsjaar sinds {{first}}; de tabel noemt ook de documenten.",
+      "explainerGap": "De gegevens hebben voor geen enkel verkiezingsjaar cijfers voor juli–september, dus dat kwartaal ontbreekt.",
+      "explainerFirst": "{{year}} omvat alleen {{span}}.",
+      "explainerLast": "{{year}} loopt tot {{month}}.",
+      "explainerBoth": "{{first}} omvat alleen {{span}}, en {{last}} loopt tot {{month}}.",
+      "table": {
+        "caption": "Stemmingen en documenten per kwartaal in elk verkiezingsjaar",
+        "year": "Verkiezingsjaar",
+        "quarter": "Kwartaal",
+        "votes": "Stemmingen",
+        "documents": "Documenten"
+      }
     },
     "anomalyDetection": {
       "title": "Ongewone kwartalen",
-      "finding": "Meest voorkomend: {{type}} ({{count}} van {{total}} ongewone kwartalen)",
-      "explainer": "Kwartalen waarin stemmingen, aanwezigheid of documenten ver van normaal lagen voor die tijd van het jaar. Ongewone kwartalen: {{total}}.",
-      "types": {
-        "attendance": "Ongewone aanwezigheid",
-        "votes": "Ongewoon aantal stemmingen",
-        "document": "Ongewoon aantal documenten",
-        "votesAndAttendance": "Ongewone stemmingen en aanwezigheid"
+      "lede": "Kwartalen waarin het werk van de Riksdag ver van het gebruikelijke patroon lag.",
+      "periods": {
+        "since": "Sinds {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "jan–mrt", "2": "apr–jun", "3": "jul–sep", "4": "okt–dec" },
+        "long": { "1": "januari–maart", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januari tot maart", "2": "april tot juni", "3": "juli tot september", "4": "oktober tot december" }
+      },
+      "countWords": {
+        "1": "Eén", "2": "Twee", "3": "Drie", "4": "Vier", "5": "Vijf", "6": "Zes", "7": "Zeven", "8": "Acht", "9": "Negen", "10": "Tien",
+        "11": "Elf", "12": "Twaalf", "13": "Dertien", "14": "Veertien", "15": "Vijftien", "16": "Zestien", "17": "Zeventien", "18": "Achttien", "19": "Negentien", "20": "Twintig"
+      },
+      "measure": {
+        "votes": "de stemmingen",
+        "documents": "de documenten",
+        "attendance": "de aanwezigheid"
+      },
+      "when": {
+        "1": "begin {{year}}",
+        "2": "het voorjaar van {{year}}",
+        "3": "de zomer van {{year}}",
+        "4": "eind {{year}}"
+      },
+      "what": {
+        "votes": { "high": "zijn vele stemmingen", "low": "zijn weinige stemmingen" },
+        "documents": { "high": "zijn vele documenten", "low": "zijn weinige documenten" },
+        "attendance": { "high": "zijn hoge aanwezigheid", "low": "zijn lage aanwezigheid" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "De meeste ongewone kwartalen sinds {{year}} kwamen door de pandemie",
+        "most": "De meeste ongewone kwartalen sinds {{year}} kwamen door {{measure}}",
+        "often": "Ongewone kwartalen sinds {{year}} kwamen meestal door {{measure}}",
+        "newest": "{{when}} viel op door {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} kwartaal sinds {{year}} viel op.",
+        "countMany": "{{count}} kwartalen sinds {{year}} vielen op.",
+        "pandemic": "{{count}} kwamen door de pandemie, toen de aanwezigheid daalde tot {{attendance}}.",
+        "attendanceOne": "{{count}} kwam door de aanwezigheid.",
+        "attendanceMany": "{{count}} kwamen door de aanwezigheid.",
+        "attendanceMoreOne": "{{count}} ander kwam door de aanwezigheid.",
+        "attendanceMoreMany": "{{count}} andere kwamen door de aanwezigheid.",
+        "newest": {
+          "votes": "Het nieuwste, {{quarter}} {{year}}, had {{count}} stemmingen tegen gewoonlijk {{usual}}.",
+          "votesPlain": "Het nieuwste, {{quarter}} {{year}}, had {{count}} stemmingen.",
+          "documents": {
+            "high": "Het nieuwste, {{quarter}} {{year}}, had {{value}} documenten, {{distance}} standaarddeviaties boven normaal.",
+            "low": "Het nieuwste, {{quarter}} {{year}}, had {{value}} documenten, {{distance}} standaarddeviaties onder normaal."
+          },
+          "attendance": {
+            "high": "Het nieuwste, {{quarter}} {{year}}, had een aanwezigheid van {{value}}, {{distance}} standaarddeviaties boven normaal.",
+            "low": "Het nieuwste, {{quarter}} {{year}}, had een aanwezigheid van {{value}}, {{distance}} standaarddeviaties onder normaal."
+          }
+        },
+        "pick": "Kies een kwartaal om te zien waardoor het kwam."
+      },
+      "figure": {
+        "unusual": "Ongewone kwartalen sinds {{year}}",
+        "attendancePandemic": "Aanwezigheid in de pandemiekwartalen, tegen gewoonlijk {{usual}}",
+        "attendanceDriven": "Aanwezigheid in de kwartalen die door de aanwezigheid kwamen, tegen gewoonlijk {{usual}}",
+        "newest": {
+          "votes": "Stemmingen in {{quarter}} {{year}}, tegen gewoonlijk {{usual}}",
+          "votesPlain": "Stemmingen in {{quarter}} {{year}}",
+          "documents": "Documenten in {{quarter}} {{year}}",
+          "attendance": "Aanwezigheid in {{quarter}} {{year}}"
+        },
+        "largest": "Grootste afstand tot normaal, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "De gegevens hebben geen waarde voor dit kwartaal.",
+        "noAttendance": "Geen kwartaal in deze periode kwam door de aanwezigheid."
+      },
+      "series": {
+        "largest": "Grootste afstand tot normaal"
+      },
+      "explainer": {
+        "main": "Hoe ver elk ongewoon kwartaal van normaal lag, in standaarddeviaties (2 of meer telt als ongewoon).",
+        "usual": "De gebruikelijke aanwezigheid, {{usual}}, is het gemiddelde van de kwartalen sinds {{first}} die niet door de aanwezigheid kwamen.",
+        "pandemic": "De pandemiekwartalen zijn de kwartalen van april 2020 tot juni 2021 die door de aanwezigheid kwamen.",
+        "newest": "Het nieuwste kwartaal in de export is {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Kwartaal"
+      },
+      "drill": {
+        "title": "waardoor het kwam",
+        "what": "waardoor het kwam",
+        "link": "Alle kwartalen sinds {{first}} openen",
+        "none": "De gegevens hebben geen cijfers voor dit kwartaal.",
+        "driven": {
+          "votes": "Door de stemmingen. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "documents": "Door de documenten. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "attendance": "Door de aanwezigheid. Elke maat tegen het gebruikelijke voor dat kwartaal:",
+          "votesAttendance": "Door de stemmingen en de aanwezigheid. Elke maat tegen het gebruikelijke voor dat kwartaal:"
+        },
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid",
+        "votesUsual": "{{count}} tegen gewoonlijk {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Welke kwartalen opvielen en waardoor het nieuwste kwam.",
+        "figures": "De ongewone kwartalen, de aanwezigheid in de pandemiekwartalen, het nieuwste ongewone kwartaal en de grootste afstand tot normaal, met datum en bron.",
+        "comparison": "Elk ongewoon kwartaal sinds 2002 en hoe ver het van normaal lag.",
+        "drill": "Waardoor het kwam: stemmingen, documenten en aanwezigheid tegen het gebruikelijke voor dat kwartaal."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Welke kwartalen waren ongewoon sinds 2002?",
+      "lead": "De afstand van elk kwartaal tot normaal, als tijdlijn.",
+      "series": {
+        "largest": "Grootste afstand tot normaal",
+        "line": "Ongewoon vanaf {{from}}"
+      },
+      "explainer": "De grootste afstand van elk kwartaal tot normaal sinds {{first}}, ongeacht de richting, in standaarddeviaties. De lijn bij 2,0 geeft aan waar een kwartaal als ongewoon telt. De tabel geeft de drie afstanden van elk kwartaal; een negatieve afstand ligt onder normaal.",
+      "table": {
+        "caption": "De drie afstanden van elk kwartaal tot normaal sinds {{first}}",
+        "quarter": "Kwartaal",
+        "votes": "Stemmingen",
+        "documents": "Documenten",
+        "attendance": "Aanwezigheid"
       }
     },
     "ministers": {
-      "title": "Productie van de ministeries",
-      "finding": "{{period}}: {{ministry}} maakte de meeste documenten ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} maakte {{count}} documenten",
-      "explainer": "De documenten en wetsvoorstellen die in elk kwartaal van het jaar zijn gemaakt. Ministeries in de gegevens: {{ministries}}."
+      "title": "Ministers",
+      "lede": "Wat elk ministerie naar de Riksdag heeft gestuurd, en wie het leidt.",
+      "summary": {
+        "top": "Het {{ministry}} stuurde in {{year}} de meeste wetsvoorstellen naar de Riksdag, {{count}} van {{total}}, voor {{second}} met {{secondCount}}.",
+        "only": "Het {{ministry}} stuurde in {{year}} alle {{count}} regeringswetsvoorstellen naar de Riksdag.",
+        "half": "Samen stuurden ze de helft van alle regeringswetsvoorstellen.",
+        "share": "Samen stuurden ze {{share}} van alle regeringswetsvoorstellen.",
+        "pick": "Kies een ministerie om de ministers en hun wetsvoorstellen te zien."
+      },
+      "finding": {
+        "half": "{{first}} en {{second}} stuurden in {{year}} de helft van de regeringswetsvoorstellen",
+        "share": "{{first}} en {{second}} stuurden in {{year}} {{share}} van de regeringswetsvoorstellen",
+        "only": "{{first}} stuurde in {{year}} alle regeringswetsvoorstellen"
+      },
+      "figure": {
+        "total": "Wetsvoorstellen naar de Riksdag in {{year}}",
+        "top": "Wetsvoorstellen van het {{ministry}}, de meeste van alle ministeries",
+        "second": "Wetsvoorstellen van het {{ministry}}, tweede",
+        "secondNone": "Wetsvoorstellen van het tweede ministerie",
+        "ministers": "Ministers in de regering"
+      },
+      "na": {
+        "oneMinistry": "Maar één ministerie stuurde dit jaar wetsvoorstellen."
+      },
+      "note": "Regeringswetsvoorstellen (propositions) die elk ministerie in {{year}} naar de Riksdag stuurde.",
+      "source": "Bron: de export over de productiviteit van de ministeries (propositions); de ministers en hun wetsvoorstellen uit de export van regeringsfuncties (total_propositions).",
+      "table": {
+        "caption": "Wetsvoorstellen per ministerie in {{year}}",
+        "share": "Aandeel in de wetsvoorstellen van het jaar"
+      },
+      "drill": {
+        "title": "ministers en hun wetsvoorstellen",
+        "what": "de ministers",
+        "link": "Alle ministers van dit ministerie openen",
+        "more": "Ministers van dit ministerie in {{year}}, en de wetsvoorstellen die elk als minister bij de Riksdag heeft ingediend, bij welk ministerie ook.",
+        "dated": "Gegevens per {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} wetsvoorstellen als minister · in deze functie sinds {{date}}",
+        "detailNoCount": "Geen aantal wetsvoorstellen in de gegevens · in deze functie sinds {{date}}",
+        "none": "Geen minister in de gegevens had in {{year}} een functie bij dit ministerie."
+      },
+      "youGet": {
+        "summary": "Welke ministeries de meeste wetsvoorstellen naar de Riksdag sturen, en hoeveel de twee grootste samen sturen.",
+        "figures": "De wetsvoorstellen van het jaar, de twee drukste ministeries en de ministers in de regering, met datum en bron.",
+        "comparison": "De wetsvoorstellen van elk ministerie voor elk volledig jaar, en van elk ministerie sinds 2015.",
+        "drill": "De ministers van elk ministerie en hun wetsvoorstellen, elk met een link naar hun profiel."
+      },
+      "short": {
+        "statsradsberedningen": "Kabinet van de minister-president",
+        "arbetsmarknadsdepartementet": "Werkgelegenheid",
+        "finansdepartementet": "Financiën",
+        "forsvarsdepartementet": "Defensie",
+        "justitiedepartementet": "Justitie",
+        "klimatOchNaringslivsdepartementet": "Klimaat en Bedrijfsleven",
+        "kulturdepartementet": "Cultuur",
+        "landsbygdsOchInfrastrukturdepartementet": "Plattelandszaken en Infrastructuur",
+        "socialdepartementet": "Volksgezondheid en Sociale Zaken",
+        "utbildningsdepartementet": "Onderwijs en Onderzoek",
+        "utrikesdepartementet": "Buitenlandse Zaken",
+        "infrastrukturdepartementet": "Infrastructuur",
+        "miljodepartementet": "Milieu",
+        "miljoOchEnergidepartementet": "Milieu en Energie",
+        "naringsdepartementet": "Economische Zaken"
+      }
+    },
+    "ministersHistory": {
+      "title": "Hoeveel wetsvoorstellen heeft elk ministerie sinds 2015 gestuurd?",
+      "lead": "Regeringswetsvoorstellen per ministerie, jaar na jaar.",
+      "explainer": "Regeringswetsvoorstellen die elk ministerie per jaar stuurde, {{first}} tot en met {{last}}, onder de naam die het ministerie toen had.",
+      "source": "Bron: de export van jaarlijkse documenten (doc_count), alleen de rijen van de ministeries."
+    },
+    "ministersTop": {
+      "title": "Welke ministers hebben de meeste wetsvoorstellen bij de Riksdag ingediend?",
+      "lead": "De huidige ministers met de meeste wetsvoorstellen als minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Regeringswetsvoorstellen als minister",
+      "explainer": "Regeringswetsvoorstellen die elke huidige minister als minister bij de Riksdag heeft ingediend, in alle functies die hij of zij heeft gehad.",
+      "note": "De {{shown}} met de meeste van {{total}} huidige ministers.",
+      "noteTie": "De {{shown}} met de meeste van {{total}} huidige ministers; ministers die de tiende plaats delen, worden allemaal getoond.",
+      "noteAll": "Alle {{total}} huidige ministers.",
+      "source": "Bron: de export van regeringsfuncties (total_propositions).",
+      "table": {
+        "caption": "Regeringswetsvoorstellen als minister, de {{shown}} huidige ministers met de meeste"
+      }
     },
     "risk": {
+      "name": "Risico",
+      "lede": "Waarschuwingssignalen in het dossier van leden, zoals afwezigheid, opgeteld per partij.",
       "title": "Gemiddelde risicoscore per partij",
-      "finding": "Leden van {{party}} hebben de hoogste gemiddelde risicoscore: {{score}}",
-      "explainer": "De gemiddelde risicoscore van de leden van elke partij, gewogen naar het aantal leden. Leden zonder partij tellen niet mee. Getelde leden: {{members}}."
+      "summary": {
+        "prompt": "Een risicoscore is een aanleiding om beter te kijken, geen oordeel.",
+        "signs": "Hij telt de waarschuwingssignalen in het dossier van een lid op, vooral {{kind}}.",
+        "parties": "Van de partijen hebben de leden van {{highest}} gemiddeld de hoogste score, {{high}}; die van {{lowest}} de laagste, {{low}}.",
+        "high": "{{high}} van de {{members}} leden hebben een hoog risico.",
+        "highOne": "1 van de {{members}} leden heeft een hoog risico.",
+        "highNone": "Geen van de {{members}} leden heeft een hoog risico."
+      },
+      "finding": "De leden van {{party}} hebben de hoogste scores, vooral door {{kind}}",
+      "kinds": {
+        "absence": "Afwezigheid",
+        "effectiveness": "Doeltreffendheid",
+        "discipline": "Discipline",
+        "productivity": "Productiviteit",
+        "collaboration": "Samenwerking"
+      },
+      "kindsInText": {
+        "absence": "afwezigheid",
+        "effectiveness": "doeltreffendheid",
+        "discipline": "partijdiscipline",
+        "productivity": "productiviteit",
+        "collaboration": "samenwerking"
+      },
+      "levels": {
+        "LOW": "Laag",
+        "MEDIUM": "Gemiddeld",
+        "HIGH": "Hoog"
+      },
+      "members": "Leden",
+      "noParty": "Zonder partij ({{count}} leden)",
+      "noPartyOne": "Zonder partij (1 lid)",
+      "figure": {
+        "high": "Leden met een hoog risico, van {{members}} (zittende leden en plaatsvervangers)",
+        "medium": "Leden met een gemiddeld risico",
+        "commonKind": "Waarschuwingen voor {{kindInText}} bij zittende leden (een lid kan er meerdere hebben), het meest voorkomende signaal",
+        "highestParty": "Gemiddelde score bij {{party}}, de hoogste van de partijen"
+      },
+      "note": "Gemiddelde risicoscore per partij, 0–100, over zittende leden en plaatsvervangers. Er is geen scoregeschiedenis om met de vorige zittingsperiode te vergelijken.",
+      "ranges": "De niveaus zijn die van de export zelf; in deze gegevens loopt {{ranges}}.",
+      "range": {
+        "LOW": "laag van {{from}} tot {{to}}",
+        "MEDIUM": "gemiddeld van {{from}} tot {{to}}",
+        "HIGH": "hoog van {{from}} tot {{to}}"
+      },
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Gemiddelde risicoscore en leden per niveau, per partij"
+      },
+      "drill": {
+        "title": "leden met de hoogste scores",
+        "what": "de leden",
+        "more": "{{members}} leden: {{low}} laag, {{medium}} gemiddeld, {{high}} hoog. Hoogste scores eerst; wat elke score verhoogde:",
+        "member": "{{name}} ({{party}})",
+        "independent": "partijloos",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "Hoe de scores tot stand komen, per soort waarschuwingssignaal"
+      },
+      "raised": {
+        "absenceAndDiscipline": "afwezigheid en partijdiscipline",
+        "mostlyAbsence": "vooral afwezigheid",
+        "absence": "afwezigheid",
+        "discipline": "partijdiscipline",
+        "other": "andere waarschuwingen",
+        "none": "geen waarschuwingen"
+      },
+      "method": {
+        "title": "Hoe de scores tot stand komen",
+        "prompt": "Een risicoscore is een aanleiding om beter te kijken, geen oordeel. De scores komen uit de risico-export van de leden van de Citizen Intelligence Agency, die elk lid van de Riksdag en elke plaatsvervanger een score van 0 tot 100 geeft.",
+        "build": "Een score telt de waarschuwingen in het dossier van een lid per soort op, samen met de afwezigheid en het stemgedrag van het lid in het afgelopen jaar.",
+        "levels": "Het niveau van elk lid, laag, gemiddeld of hoog, komt uit de export en wordt getoond zoals het is. Welke scores elk niveau in de huidige gegevens omvat, staat onder de grafiek.",
+        "kindsLead": "De export noemt vijf soorten waarschuwingssignalen:",
+        "kinds": {
+          "absence": "Afwezigheid: gemiste stemmingen in de plenaire zaal.",
+          "discipline": "Discipline: stemmen tegen de eigen partij.",
+          "others": "Doeltreffendheid, productiviteit en samenwerking: de export noemt deze soorten, maar beschrijft ze niet. Sommige waarschuwingen horen bij een soort die de export niet noemt."
+        }
+      },
+      "youGet": {
+        "summary": "Welke partijen leden met de hoogste gemiddelde scores hebben, hoeveel leden een hoog risico hebben en welke waarschuwingssignalen het vaakst voorkomen.",
+        "figures": "Leden met een hoog en gemiddeld risico, het meest voorkomende waarschuwingssignaal en het hoogste partijgemiddelde, met datum en bron.",
+        "comparison": "De gemiddelde risicoscore van elke partij, met haar leden per niveau.",
+        "drill": "De leden van elke partij met de hoogste scores en wat die verhoogde, met een link naar hun profiel."
+      }
+    },
+    "riskKinds": {
+      "title": "Welke waarschuwingssignalen komen het vaakst voor?",
+      "lead": "Waarschuwingen per soort: afwezigheid, doeltreffendheid, discipline, productiviteit, samenwerking.",
+      "kind": "Soort waarschuwingssignaal",
+      "warnings": "Waarschuwingen",
+      "explainer": "Waarschuwingen voor zittende leden, per soort; een lid kan er meerdere hebben.",
+      "unnamed": "Nog {{count}} waarschuwingen horen bij een soort die de export niet noemt.",
+      "unnamedOne": "Nog 1 waarschuwing hoort bij een soort die de export niet noemt.",
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Waarschuwingen voor zittende leden, per soort"
+      }
+    },
+    "riskLevels": {
+      "title": "Hoe zijn de leden over de risiconiveaus verdeeld?",
+      "lead": "Laag, gemiddeld en hoog, per partij.",
+      "explainer": "Leden, zittend en plaatsvervangend, op elk risiconiveau dat de export geeft, per partij: {{count}} leden.",
+      "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Leden per risiconiveau, per partij"
+      }
     },
     "politician": {
-      "title": "Leden per risiconiveau",
-      "finding": "Risiconiveau van de meeste leden: {{level}} ({{count}} van {{total}})",
-      "explainer": "Hoeveel leden een laag, gemiddeld of hoog risiconiveau hebben. Getelde leden: {{total}}.",
-      "levels": {
-        "low": "Laag",
-        "medium": "Gemiddeld",
-        "high": "Hoog"
+      "name": "Politicus",
+      "lede": "Wat elk lid van de Riksdag doet: documenten, stemmen en aanwezigheid.",
+      "title": "De leden die vorig jaar de meeste documenten schreven",
+      "measure": "Maatstaf",
+      "measures": {
+        "documents": "Documenten",
+        "votes": "Uitgebrachte stemmen",
+        "absence": "Afwezigheid"
+      },
+      "member": "Lid",
+      "label": "{{name}} ({{party}})",
+      "independent": "onafhankelijk",
+      "summary": {
+        "concentration": "Een paar leden schrijven de meeste documenten van de Riksdag. Het afgelopen jaar schreven {{half}} van de {{members}} leden de helft ervan, en het typische lid schreef er {{median}}.",
+        "topParty": "Van de tien die het meest schreven, zijn er {{count}} van {{party}}.",
+        "pick": "Kies een lid om het jaar in cijfers te zien en het profiel te openen."
+      },
+      "finding": {
+        "documents": "Tien leden schreven vorig jaar {{share}} van de documenten van de Riksdag",
+        "documentsFew": "{{count}} leden schreven vorig jaar {{share}} van de documenten van de Riksdag",
+        "votes": "{{count}} leden brachten het afgelopen jaar {{votes}} stemmen uit, het meest van alle leden",
+        "votesOne": "{{name}} bracht het afgelopen jaar de meeste stemmen uit: {{votes}}",
+        "absence": "{{name}} miste het afgelopen jaar de meeste stemmingen: {{share}}"
+      },
+      "figure": {
+        "median": "Documenten die het typische lid vorig jaar schreef",
+        "half": "Leden die de helft van alle documenten schreven",
+        "hundred": "Leden die er 100 of meer schreven",
+        "serving": "Zittende leden"
+      },
+      "note": {
+        "documents": "Documenten (moties, vragen en andere stukken) die het afgelopen jaar zijn geschreven, zoals de ledenexport ze telt, nieuwste document {{date}}.",
+        "documentsNoDate": "Documenten (moties, vragen en andere stukken) die het afgelopen jaar zijn geschreven, zoals de ledenexport ze telt.",
+        "votes": "Uitgebrachte stemmen in de kamer het afgelopen jaar.",
+        "absence": "Aandeel van de stemmingen in de kamer dat elk lid het afgelopen jaar miste."
+      },
+      "notInRisk": "{{count}} zittende leden staan niet in het risico-overzicht van de leden, dus ze hebben geen stemcijfers.",
+      "notInRiskOne": "1 zittend lid staat niet in het risico-overzicht van de leden, dus het heeft geen stemcijfers.",
+      "source": "De tien zittende leden die het hoogst scoren op de maatstaf. Bronnen: de ledenexport (view_riksdagen_politician_sample: documents_last_year, total_documents) en het risico-overzicht van de leden (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Documenten die de tien actiefste leden vorig jaar schreven",
+          "votes": "Uitgebrachte stemmen het afgelopen jaar van de tien leden met de meeste",
+          "absence": "Aandeel gemiste stemmingen het afgelopen jaar van de tien leden die de meeste misten"
+        }
+      },
+      "drill": {
+        "title": "het afgelopen jaar in cijfers",
+        "what": "het jaar van het lid",
+        "more": "Het volledige overzicht staat op het profiel.",
+        "documents": "Documenten vorig jaar",
+        "documentsTotal": "Documenten in totaal",
+        "absence": "Afwezig bij stemmingen het afgelopen jaar",
+        "votes": "Stemmen het afgelopen jaar",
+        "profile": "Open het profiel van dit lid",
+        "notInRisk": "n.v.t.: niet in het risico-overzicht van de leden",
+        "none": "n.v.t.: niet in de gegevens"
+      },
+      "youGet": {
+        "summary": "Hoe geconcentreerd het schrijven in de Riksdag is: hoeveel leden de helft van alle documenten schrijven, en wat het typische lid schrijft.",
+        "figures": "De documenten van het typische lid, de leden die de helft schreven, die met 100 of meer en de zittende leden, met datum en bron.",
+        "comparison": "De tien leden die het hoogst scoren op documenten, uitgebrachte stemmen of afwezigheid het afgelopen jaar.",
+        "drill": "Het afgelopen jaar van elk lid in cijfers, met een link naar het profiel."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Hoeveel documenten schrijven de meeste leden?",
+      "lead": "Leden naar aantal documenten vorig jaar.",
+      "documents": "Documenten vorig jaar",
+      "members": "Leden",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} of meer",
+      "explainer": "Zittende leden geteld naar de documenten (moties, vragen en andere stukken) die ze het afgelopen jaar schreven: {{count}} zittende leden.",
+      "source": "Bron: de ledenexport (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Zittende leden naar documenten geschreven vorig jaar"
+      }
+    },
+    "politicianLookup": {
+      "title": "Een lid opzoeken",
+      "lead": "Vind een zittend lid op naam en open het profiel.",
+      "lookupLabel": "Naam van het lid",
+      "lookupButton": "Opzoeken",
+      "answer": "{{member}} schreef vorig jaar {{documents}} documenten. Open het profiel voor het volledige overzicht.",
+      "noDocuments": "De gegevens hebben geen aantal documenten voor {{member}}. Open het profiel voor het volledige overzicht.",
+      "unknown": "Geen zittend lid met die naam. Kies een naam uit de lijst."
+    },
+    "politicianExperience": {
+      "title": "Hoe ervaren is de kamer?",
+      "lead": "Leden naar jaren in de Riksdag.",
+      "years": "Jaren in de Riksdag",
+      "members": "Leden",
+      "band": "{{from}}–{{to}} jaar",
+      "bandOne": "{{from}} jaar",
+      "bandUp": "{{from}} jaar of meer",
+      "explainer": "Zittende leden geteld naar hele jaren in de Riksdag, op basis van al hun dagen in de Riksdag: {{count}} zittende leden.",
+      "source": "Bron: de ledenexport (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Zittende leden naar jaren in de Riksdag"
       }
     },
     "related": "Meer overzichten",
     "allDashboards": "Alle overzichten",
     "newViews": "Stemmingen, aanwezigheid en commissies",
     "governmentAlignment": {
-      "title": "Stemmen met de regering",
-      "pageTitle": "Stemmen met de regering | Riksdagsmonitor",
-      "lead": "Hoe vaak elke partij hetzelfde stemt als de regering.",
-      "finding": "{{period}}: {{party}} stemde in {{share}} van de stemmingen met de regering",
-      "explainer": "Het aandeel stemmingen waarin elke partij hetzelfde stemde als de regeringspartijen. Getelde stemmingen: {{votes}}. Bij weinig stemmingen kan één stemming een aandeel sterk veranderen."
+      "title": "Overeenstemming met de regering",
+      "pageTitle": "Overeenstemming met de regering | Riksdagsmonitor",
+      "lede": "Hoe vaak elke partij hetzelfde stemde als de regeringspartijen.",
+      "finding": {
+        "compare": "In zitting {{session}} stemden de {{top}} vaker met de regering dan de {{largest}}",
+        "most": "In zitting {{session}} stemden de {{party}} van de oppositiepartijen het vaakst met de regering"
+      },
+      "series": "Stemmen met de regering in {{session}}",
+      "note": "Aandeel stemmingen in zitting {{session}} waarin elke partij met de regeringspartijen ({{parties}}) stemde. Dat is de nieuwste zitting met volledige gegevens over elke stemming.",
+      "dataNote": "De datum van de gegevens is de laatste stemming van zitting {{session}} ({{votes}} stemmingen). Latere zittingen hebben te weinig vastgelegde stemmingen om te tellen.",
+      "table": {
+        "caption": "De stemmen van elke partij met de regering in zitting {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hoe is het stemmen van elke partij met de regering per zittingsperiode veranderd?",
+      "lead": "Aandeel stemmen met de regering, per zittingsperiode sinds 2002.",
+      "explainer": "Het aandeel stemmen van elke partij met de regering per zittingsperiode, van {{first}} tot {{last}}: de zittingsperiodes met volledige gegevens over elke stemming ({{min}} getelde stemmingen of meer). Latere zittingsperiodes hebben te weinig getelde stemmingen en zijn weggelaten. Regeringspartijen: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alleen in {{years}}",
+        "many": "{{parties}} in {{years}}"
+      },
+      "table": {
+        "caption": "Het aandeel stemmen van elke partij met de regering per zittingsperiode, {{first}} tot {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "Spannendste stemmingen",
-      "pageTitle": "Spannendste stemmingen | Riksdagsmonitor",
-      "lead": "De stemmingen in de Riksdag met het kleinste verschil tussen voor en tegen.",
-      "finding": "{{period}}: de spannendste stemming ging over {{matter}}, met een verschil van {{margin}}",
-      "narrow": "Verschil van {{margin}} of minder",
-      "explainer": "Het verschil tussen voor en tegen in de vergadering bij elke stemming, kleinste eerst. Stemmingen in de periode: {{votes}}. Elk onderwerp linkt naar het artikel erover of naar de stemming op data.riksdagen.se."
+      "title": "Spannende stemmingen",
+      "pageTitle": "Spannende stemmingen | Riksdagsmonitor",
+      "lede": "De stemmingen in de kamer die met het kleinste verschil werden beslist.",
+      "finding": {
+        "one": "In {{session}} werd één stemming met één stem beslist",
+        "many": "In {{session}} werden {{count}} stemmingen met één stem beslist",
+        "closest": "In {{session}} werd de spannendste stemming met {{margin}} stemmen beslist"
+      },
+      "countWords": { "2": "twee", "3": "drie", "4": "vier", "5": "vijf", "6": "zes", "7": "zeven", "8": "acht", "9": "negen", "10": "tien" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "voor {{yes}}, tegen {{no}}",
+      "note": "De spannendste stemmingen van zitting {{session}}, de nieuwste zitting met volledige gegevens over elke stemming, kleinste verschil eerst. Elke balk is het verschil; voor tegen tegen staat ernaast. Bij gelijk verschil staat de nieuwste eerst.",
+      "leftOut": "Stemmingen waarbij minder dan de helft van de leden voor of tegen stemde, zijn weggelaten ({{count}} deze zitting); de nipste, {{report}} ({{yes}}–{{no}}), had {{abstain}} onthoudingen.",
+      "dataNote": "De datum van de gegevens is de laatste stemming van zitting {{session}}. Latere zittingen hebben te weinig vastgelegde stemmingen om te rangschikken.",
+      "table": {
+        "caption": "De spannendste stemmingen van zitting {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hoeveel stemmingen waren spannend in elke zitting?",
+      "lead": "Stemmingen gewonnen met minder dan 10 stemmen, zitting voor zitting sinds 2002/03.",
+      "series": "Spannende stemmingen",
+      "explainer": "Het aantal stemmingen gewonnen met minder dan {{margin}} stemmen in elke zitting van {{first}} tot {{last}}, de zittingen met volledige gegevens over elke stemming ({{min}} vastgelegde stemmingen of meer). Een stemming waarbij minder dan de helft van de zetels voor of tegen stemde, telt niet als spannend.",
+      "table": {
+        "caption": "Stemmingen en spannende stemmingen per zitting, {{first}} tot {{last}}",
+        "session": "Zitting",
+        "votes": "Stemmingen",
+        "close": "Spannende stemmingen",
+        "share": "Aandeel spannend"
+      }
     },
     "attendance": {
       "title": "Aanwezigheid",
       "pageTitle": "Aanwezigheid | Riksdagsmonitor",
-      "lead": "Hoe vaak de leden van elke partij aanwezig waren bij stemmingen in de Riksdag.",
-      "finding": "{{period}}: {{party}} had de beste aanwezigheid, aanwezig bij {{share}} van de stemmingen",
-      "explainer": "Het aandeel van de stemmen van elke partij waarbij haar leden aanwezig waren. Getelde stemmingen: {{votes}}. Zoek hieronder een lid op.",
+      "lede": "Hoe vaak de leden van elke partij aanwezig waren wanneer de kamer stemde.",
+      "finding": "Elke partij was in {{year}} aanwezig bij minstens {{share}} van de stemmingen in de kamer",
+      "series": "Aanwezig in {{year}}",
+      "note": "Aandeel van de stemmen van leden dat werd uitgebracht in plaats van gemist, per partij, in {{year}}. Uit de CIA-export van jaarlijkse partijstemmen.",
+      "fullYear": "{{year}} is het nieuwste volledige jaar in de gegevens ({{next}} is nog niet compleet).",
+      "table": {
+        "caption": "Aandeel stemmingen met aanwezigheid per partij in {{year}}",
+        "present": "Aanwezig"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hoe vaak was één lid aanwezig?",
+      "lead": "Zoek een lid op naam en zie de aanwezigheid in het afgelopen jaar.",
       "lookupLabel": "Een lid opzoeken",
       "lookupButton": "Aanwezigheid tonen",
-      "member": "{{name}} was aanwezig bij {{share}} van de stemmingen in deze periode.",
-      "memberNone": "Geen geregistreerde stemmingen voor {{name}} in deze periode.",
+      "member": "{{name}} ({{party}}) was in het afgelopen jaar aanwezig bij {{share}} van de stemmingen.",
+      "memberNone": "Geen geregistreerde stemmingen voor {{name}} in het afgelopen jaar.",
       "memberUnknown": "Geen lid met die naam. Kies een naam uit de lijst."
+    },
+    "attendanceYears": {
+      "title": "Hoe is de aanwezigheid van elke partij sinds 2002 veranderd?",
+      "lead": "Eén lijn per partij, jaar voor jaar; daling in 2020–21 tijdens de pairingafspraak in de pandemie.",
+      "explainer": "Aandeel stemmingen met aanwezigheid per partij, jaar voor jaar van {{first}} tot {{last}}, op één decimaal. Uit de CIA-export van jaarlijkse partijstemmen. Een gat betekent dat de partij dat jaar geen stemmen had.",
+      "table": {
+        "caption": "Aanwezigheid per partij per jaar, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Werklast van de commissies",
       "pageTitle": "Werklast van de commissies | Riksdagsmonitor",
-      "lead": "De zaken die elke commissie van de Riksdag ontving en de verslagen die ze uitbracht.",
-      "finding": "{{period}}: {{committee}} ontving de meeste zaken ({{count}})",
-      "explainer": "De zaken die elke commissie ontving en de verslagen die ze in het jaar uitbracht. Ontvangen zaken: {{received}}. Uitgebrachte verslagen: {{reported}}."
+      "lede": "Hoeveel verslagen elke commissie aan de plenaire vergadering uitbracht.",
+      "finding": "{{committee}} bracht in {{year}} de meeste verslagen uit: {{count}}",
+      "series": "Uitgebrachte verslagen in {{year}}",
+      "note": "Commissieverslagen gepubliceerd in {{year}}, per commissie, zoals vastgelegd in de CIA-export van commissiebesluiten.",
+      "dataNote": "De datum van de gegevens is het nieuwste verslag van {{year}}, het nieuwste volledige jaar in de gegevens ({{next}} is nog niet afgelopen).",
+      "table": {
+        "caption": "Verslagen die elke commissie in {{year}} uitbracht"
+      },
+      "formalNames": {
+        "au": "De Commissie Arbeidsmarkt",
+        "bou": "De Commissie Wonen",
+        "cu": "De Commissie Burgerlijke Zaken",
+        "fiu": "De Commissie Financiën",
+        "fou": "De Commissie Defensie",
+        "juu": "De Commissie Justitie",
+        "kru": "De Commissie Cultuur",
+        "ku": "De Constitutionele Commissie",
+        "lu": "De Commissie Wetgeving",
+        "mju": "De Commissie Milieu en Landbouw",
+        "nu": "De Commissie Economische Zaken",
+        "sfu": "De Commissie Sociale Verzekeringen",
+        "sku": "De Commissie Belastingen",
+        "sou": "De Commissie Volksgezondheid en Welzijn",
+        "tu": "De Commissie Verkeer en Communicatie",
+        "ubu": "De Commissie Onderwijs",
+        "uu": "De Commissie Buitenlandse Zaken"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hoeveel ontvangt elke commissie, en hoeveel brengt ze uit?",
+      "lead": "Ontvangen documenten tegenover uitgebrachte verslagen, per commissie en per jaar.",
+      "series": "Ontvangen documenten in {{year}}",
+      "detail": {
+        "one": "{{count}} verslag uitgebracht",
+        "other": "{{count}} verslagen uitgebracht"
+      },
+      "explainer": "De documenten die elke vaste commissie in {{year}} ontving, uit de jaarlijkse CIA-export van commissiedocumenten, en de verslagen die ze uitbracht, zoals vastgelegd in de CIA-export van commissiebesluiten. De gezamenlijke commissies zijn weggelaten.",
+      "table": {
+        "caption": "Ontvangen documenten en uitgebrachte verslagen per commissie in {{year}}",
+        "received": "Ontvangen documenten"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "Abonneren",
     "signIn": "Aanmelden",
     "whatYouGet": "Dit krijg je met dit overzicht",
+    "youGet": {
+      "lead": "Abonnees zien ook:",
+      "summary": { "title": "In het kort", "text": "Twee of drie zinnen over wat de gegevens laten zien en wat er is veranderd." },
+      "figures": { "title": "Kerncijfers", "text": "Cijfers die je kunt kopiëren met datum en bron, en een regel om naar te verwijzen." },
+      "comparison": { "title": "De vergelijking", "text": "Hoe de cijfers zich verhouden tot een eerdere periode of tot elkaar." },
+      "drill": { "title": "Wat er achter een cijfer zit", "text": "Kies een staaf om de gegevens erachter te zien." }
+    },
     "freeLead": "De gratis overzichten blijven voor iedereen open:",
     "freeNames": {
       "attendance": "Aanwezigheid",
       "closeVotes": "Spannende stemmingen",
-      "governmentAlignment": "Stemmen met de regering",
+      "governmentAlignment": "Overeenstemming met de regering",
       "committeeWorkload": "Werklast van de commissies"
     },
     "ended": "Je abonnement is beëindigd. Verleng het om dit overzicht weer te openen.",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "Aanwezigheid",
       "closeVotes": "Spannende stemmingen",
-      "governmentAlignment": "Stemmen met de regering",
+      "governmentAlignment": "Overeenstemming met de regering",
       "committeeWorkload": "Werklast van de commissies",
       "parties": "Partijen",
       "coalitions": "Coalities",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "Wanneer in het jaar de Riksdag het meest stemt, debatteert en beslist.",
       "anomalyDetection": "Stemmingen en patronen die ver van het gewone afwijken, en waarom ze opvallen.",
       "risk": "Signalen zoals lange afwezigheid of vaak afwijkend stemmen, één voor één uitgelegd."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "Kruimelpad",
+    "member": {
+      "role": "Lid van de Riksdag",
+      "failed": "De cijfers van het lid konden niet worden geladen. Het gratis cijfer hierboven blijft gelden.",
+      "forParty": "{{party}}",
+      "noParty": "geen partij",
+      "summary": {
+        "lead": "{{name}} zit voor {{party}} en zit al {{years}} jaar in de Riksdag.",
+        "leadOne": "{{name}} zit voor {{party}} en zit al 1 jaar in de Riksdag.",
+        "leadNoDays": "{{name}} zit voor {{party}}.",
+        "present": "Het lid was het afgelopen jaar aanwezig bij {{present}} van de stemmingen, {{comparison}}.",
+        "presentAlone": "Het lid was het afgelopen jaar aanwezig bij {{present}} van de stemmingen.",
+        "rebelNone": "Het lid stemde het afgelopen jaar niet tegen de partijlijn.",
+        "rebel": "Het lid stemde het afgelopen jaar in {{rate}} van zijn stemmen tegen de partijlijn.",
+        "notInRisk": "Het risico-overzicht van de leden heeft geen stemmen van dit lid van het afgelopen jaar.",
+        "documents": "Het lid schreef vorig jaar {{documents}} documenten; het typische lid schreef er {{median}}."
+      },
+      "compare": {
+        "more-more": "vaker dan de partij en de kamer",
+        "less-less": "minder vaak dan de partij en de kamer",
+        "same-same": "even vaak als de partij en de kamer",
+        "more-less": "vaker dan de partij maar minder vaak dan de kamer",
+        "less-more": "minder vaak dan de partij maar vaker dan de kamer",
+        "more-same": "vaker dan de partij en even vaak als de kamer",
+        "less-same": "minder vaak dan de partij en even vaak als de kamer",
+        "same-more": "even vaak als de partij en vaker dan de kamer",
+        "same-less": "even vaak als de partij en minder vaak dan de kamer",
+        "chamber": { "more": "vaker dan de kamer", "less": "minder vaak dan de kamer", "same": "even vaak als de kamer" }
+      },
+      "figure": {
+        "present": "Stemmingen aanwezig bij het afgelopen jaar",
+        "rebel": "Stemmen tegen de partijlijn het afgelopen jaar",
+        "votes": "Stemmen in de kamer het afgelopen jaar",
+        "documents": "Documenten geschreven vorig jaar; het typische lid schreef er {{median}}",
+        "documentsAlone": "Documenten geschreven vorig jaar"
+      },
+      "na": {
+        "notInRisk": "Niet beschikbaar: dit lid staat niet in het overzicht met de aanwezigheid van het afgelopen jaar.",
+        "noParty": "Niet van toepassing: dit lid zit voor geen enkele partij.",
+        "documents": "De gegevens hebben geen aantal documenten voor dit lid."
+      },
+      "bars": {
+        "title": "Aanwezigheid: {{name}}, de partij en de kamer",
+        "titleChamber": "Aanwezigheid: {{name}} en de kamer",
+        "note": "Aandeel stemmingen aanwezig: {{name}} het afgelopen jaar, {{party}} en de hele kamer in {{year}}.",
+        "noteChamber": "Aandeel stemmingen aanwezig: {{name}} het afgelopen jaar en de hele kamer in {{year}}.",
+        "chamber": "De kamer"
+      }
+    },
+    "minister": {
+      "summary": "{{name}} is sinds {{since}} {{title}} voor {{party}} en heeft als minister {{count}} wetsvoorstellen bij de Riksdag ingediend.",
+      "ministry": "Het {{ministry}} stuurde in {{year}} {{bills}} wetsvoorstellen, het {{rank}} hoogste aantal.",
+      "ministryTop": "Het {{ministry}} stuurde in {{year}} {{bills}} wetsvoorstellen, de meeste van alle ministeries.",
+      "figure": { "bills": "Wetsvoorstellen bij de Riksdag ingediend als minister", "documents": "Documenten in het afgelopen jaar", "days": "Dagen in de huidige functie", "ministry": "Wetsvoorstellen van het {{ministry}} in {{year}}" },
+      "bars": { "title": "Het ministerie stuurde in {{year}} het {{rank}} hoogste aantal wetsvoorstellen", "titleTop": "Het ministerie stuurde in {{year}} de meeste wetsvoorstellen", "titleNone": "De ministeries die in {{year}} de meeste wetsvoorstellen stuurden", "note": "Wetsvoorstellen die elk ministerie in {{year}} naar de Riksdag stuurde: de vijf met de meeste, en dit ministerie.", "own": "{{ministry}} (dit ministerie)" },
+      "ordinals": { "2": "tweede", "3": "derde", "4": "vierde", "5": "vijfde", "6": "zesde", "7": "zevende", "8": "achtste", "9": "negende", "10": "tiende", "11": "elfde" },
+      "na": { "bills": "De gegevens hebben geen aantal wetsvoorstellen voor deze minister.", "documents": "De gegevens hebben geen aantal documenten voor deze minister.", "days": "De gegevens hebben geen dagen in functie voor deze minister.", "ministry": "Het ministerie stuurde geen wetsvoorstellen in het nieuwste jaar van de gegevens." },
+      "failed": "De cijfers van de minister konden niet worden geladen. Het gratis cijfer hierboven blijft gelden."
+    },
+    "facts": { "party": "Partij", "daysInRiksdag": "Dagen in de Riksdag", "ministerSince": "Minister sinds", "daysInOffice": "Dagen in functie" },
+    "parties": { "independent": "Onafhankelijk" },
+    "free": {
+      "member": { "title": "Gratis: aanwezigheid in het afgelopen jaar", "label": "Aandeel van de stemmingen in de kamer waarbij dit lid aanwezig was in de 12 maanden tot de gegevensdatum" },
+      "minister": { "title": "Gratis: wetsvoorstellen als minister", "label": "Regeringswetsvoorstellen die deze minister als minister, in alle functies, bij de Riksdag heeft ingediend, tot de gegevensdatum" }
+    },
+    "asOf": "Gegevens per",
+    "source": "Bron: open data van CIA, opgebouwd uit de gegevens van de Riksdag.",
+    "reasons": {
+      "notInRiskSummary": "Niet beschikbaar: dit lid staat niet in het overzicht met de aanwezigheid van het afgelopen jaar.",
+      "noAbsenceRate": "Niet beschikbaar: het overzicht heeft geen aanwezigheidscijfer voor dit lid.",
+      "noBillCount": "Niet beschikbaar: de gegevens hebben geen aantal wetsvoorstellen voor deze minister."
+    },
+    "roles": { "memberTitle": "Commissies en functies", "ministerTitle": "Bekleed ambten", "noDates": "Data staan niet in de gegevens, dus elke functie toont het totaal aantal dagen, vroegere en huidige samen.", "daysInTotal": "dagen in totaal", "since": "Sinds" },
+    "roleNames": {
+      "ledamot": "Lid", "suppleant": "Plaatsvervanger", "extraSuppleant": "Extra plaatsvervanger", "deputerad": "Gedeputeerde", "ordforande": "Voorzitter",
+      "viceOrdforande": "Vicevoorzitter", "forsteViceOrdforande": "Eerste vicevoorzitter", "andreViceOrdforande": "Tweede vicevoorzitter", "tredjeViceOrdforande": "Derde vicevoorzitter",
+      "ersattare": "Vervanger", "personligSuppleant": "Persoonlijk plaatsvervanger", "personligErsattare": "Persoonlijk vervanger", "revisor": "Controleur", "revisorssuppleant": "Plaatsvervangend controleur",
+      "kvittningsperson": "Contactpersoon voor pairing", "gruppledare": "Fractievoorzitter", "forsteViceGruppledare": "Eerste vicefractievoorzitter", "andreViceGruppledare": "Tweede vicefractievoorzitter",
+      "partiledare": "Partijleider", "partisekreterare": "Partijsecretaris", "tillforordnadPartisekreterare": "Waarnemend partijsecretaris", "sprakror": "Woordvoerder"
+    },
+    "titles": {
+      "statsminister": "Minister-president", "statsrad": "Minister", "arbetsmarknadsminister": "Minister van Werkgelegenheid",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Minister van Werkgelegenheid en waarnemend minister van Klimaat en Milieu",
+      "bistandsOchUtrikeshandelsminister": "Minister voor Ontwikkelingssamenwerking en Buitenlandse Handel", "civilminister": "Minister van Openbaar Bestuur",
+      "energiOchNaringsminister": "Minister van Energie, Bedrijfsleven en Industrie", "euMinister": "Minister voor EU-zaken", "finansmarknadsminister": "Minister voor Financiële Markten",
+      "finansminister": "Minister van Financiën", "forsvarsminister": "Minister van Defensie", "gymnasieHogskoleOchForskningsminister": "Minister voor Voortgezet Onderwijs, Hoger Onderwijs en Onderzoek",
+      "infrastrukturOchBostadsminister": "Minister van Infrastructuur en Wonen", "jamstalldhetsminister": "Minister voor Gelijke Behandeling", "justitieminister": "Minister van Justitie",
+      "klimatOchMiljominister": "Minister van Klimaat en Milieu", "kulturminister": "Minister van Cultuur", "landsbygdsminister": "Minister van Plattelandszaken",
+      "migrationsminister": "Minister voor Migratie", "ministerForCiviltForsvar": "Minister voor Civiele Verdediging", "sjukvardsminister": "Minister van Gezondheidszorg",
+      "socialminister": "Minister van Sociale Zaken", "socialtjanstminister": "Minister voor Sociale Diensten", "utbildningsOchIntegrationsminister": "Minister van Onderwijs en Integratie",
+      "utrikesminister": "Minister van Buitenlandse Zaken", "aldreOchSocialforsakringsminister": "Minister voor Ouderen en Sociale Verzekeringen"
+    },
+    "ministries": {
+      "statsradsberedningen": "Kabinet van de minister-president", "arbetsmarknadsdepartementet": "Ministerie van Werkgelegenheid", "finansdepartementet": "Ministerie van Financiën",
+      "forsvarsdepartementet": "Ministerie van Defensie", "infrastrukturdepartementet": "Ministerie van Infrastructuur", "justitiedepartementet": "Ministerie van Justitie",
+      "klimatOchNaringslivsdepartementet": "Ministerie van Klimaat en Bedrijfsleven", "kulturdepartementet": "Ministerie van Cultuur",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministerie van Plattelandszaken en Infrastructuur", "miljodepartementet": "Ministerie van Milieu", "miljoOchEnergidepartementet": "Ministerie van Milieu en Energie",
+      "naringsdepartementet": "Ministerie van Economische Zaken", "socialdepartementet": "Ministerie van Volksgezondheid en Sociale Zaken", "utbildningsdepartementet": "Ministerie van Onderwijs en Onderzoek",
+      "utrikesdepartementet": "Ministerie van Buitenlandse Zaken"
+    },
+    "locked": {
+      "title": "Cijfers en stemgedrag zijn voor abonnees",
+      "leadMember": "Alles hierboven is gratis. Abonnees zien voor dit lid ook:",
+      "leadMinister": "Alles hierboven is gratis. Abonnees zien voor deze minister ook:",
+      "member": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe de aanwezigheid zich verhoudt tot de partij en de kamer", "votes": "Het stemgedrag, stemming voor stemming", "against": "Hoe vaak het lid tegen de partijlijn stemt" },
+      "minister": { "figures": "Kerncijfers, klaar om te kopiëren en te citeren", "comparison": "Hoe het ministerie zich verhoudt tot de andere", "posts": "Elke functie die ze hebben bekleed" },
+      "subscribe": "Abonneer je om het hele profiel te zien",
+      "signIn": "Al abonnee? Log in"
+    },
+    "related": "Op andere overzichten",
+    "gate": {
+      "ended": "Je abonnement is afgelopen. Verleng het om het hele profiel weer te zien.",
+      "unavailable": "We kunnen je abonnement nu niet controleren, dus alleen het gratis deel van dit profiel wordt getoond. Probeer het later opnieuw."
+    },
+    "view": {
+      "cite": "Zo citeer je: Riksdagsmonitor, profiel van {{name}}, gegevens per {{date}}, {{url}}",
+      "citeNoDate": "Zo citeer je: Riksdagsmonitor, profiel van {{name}}, {{url}}",
+      "activity": "Recente activiteit",
+      "show": "Toon",
+      "tabs": { "votes": "Stemmingen" },
+      "votes": {
+        "note": "Elke stemming in deze zittingsperiode, de nieuwste eerst.",
+        "loading": "Het stemgedrag wordt geladen…",
+        "failed": "Het stemgedrag kon niet worden geladen.",
+        "retry": "Opnieuw proberen",
+        "empty": "Er zijn geen stemmingen geregistreerd voor dit lid in deze zittingsperiode.",
+        "missing": "Er is nog geen stemgedrag voor dit lid. Het wordt toegevoegd na de volgende nachtelijke update.",
+        "yes": "stemde voor", "no": "stemde tegen", "abstain": "onthield zich", "absent": "afwezig"
+      }
     }
   }
 }

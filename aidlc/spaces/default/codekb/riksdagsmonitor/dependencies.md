@@ -1,6 +1,6 @@
 # Dependencies: riksdagsmonitor
 
-Library versions are in `technology-stack.md`. This file covers **relationships**: the internal component graph, external runtime and service dependencies, and dependency risks.
+Library versions are in `technology-stack.md`. This file covers **relationships**: the internal component graph, external runtime and service dependencies, and dependency risks. Sections marked *(2026-12-08)* come from the focused scan of the dashboards at commit `5e114186`.
 
 ## Internal Component Dependencies
 
@@ -64,11 +64,45 @@ Text fallback: the frame texts come from the `frame` namespace of the locale fil
 - **Frame texts are read from JSON at build time** (`scripts/render-lib/chrome/frame-text.ts` reads `src/browser/i18n/locales/<lang>.json`) and fail loudly, naming each key, when a locale lacks a frame text (`tests/design-foundation/header.test.ts`).
 - **One stylesheet for every page**: all pages, including the 560 unmigrated news articles, link the same `styles.css`, so removing a legacy rule affects every page at once.
 
+### Dashboard dependencies *(2026-12-08)*
+
+```mermaid
+flowchart LR
+  DPH["Dashboard Pages and Hub"] --> SAG["Subscriber Access Gates"]
+  DPH --> DFV["Dashboard Framework and Views"]
+  DPH --> DCM["Dashboard Chart Modules"]
+  SAG --> BILL["src/browser/billing/api.ts"]
+  SAG --> ACCAPI["account API: subscription-status, members-file"]
+  DCM --> DFV
+  DCM --> SHARED2["Browser Shared Library"]
+  DFV --> SHARED2
+  DFV --> ANA["src/browser/shared/analytics"]
+  DSB["Dashboard Summaries Builder"] --> DFV
+  DSB --> ANA
+  DSB --> CDE["CIA Data Exports"]
+  DFV --> CDE
+  DCM --> CDE
+  SYNC2["CIA Data Sync"] --> CDE
+  MEMB["scripts/build-members-content"] --> CDE
+  MEMB --> ACCAPI
+  CIAC["CIA Data Library csv-contracts.ts"] --> CDE
+  I18N["Interface Translation Layer"] --> DFV
+  I18N --> SAG
+  I18N --> DCM
+```
+
+Text fallback: the dashboard pages depend on the gates, the framework and views, and the older chart modules. The gates use the billing API helpers and the account API (subscription status for the dashboard gate, members' files for the members' pages). The older chart modules mount their framework section and use the shared library. The framework and views use the shared library and the shared analytics. The summaries builder imports the views' pure builders and the shared analytics and reads and writes the CIA data exports, which the views and the older modules also read. CIA Data Sync refreshes the exports; the nightly members' content job reads them and uploads the members' files. The CSV contracts describe the exports. Texts come from the interface translation layer.
+
+- **Build script imports browser modules** *(2026-12-08)*: `scripts/build-dashboard-summaries/build.ts` imports `src/browser/dashboard-views/summaries.ts`, `src/browser/cia/csv-utils.ts` and `src/browser/shared/analytics/records.ts`; `scripts/build-members-content/` imports `src/browser/cia/csv-utils.ts`, `src/browser/shared/analytics/periods.ts` and `supabase/functions/_shared/members/paths.ts`. A change to a summary builder changes the prebuilt CSVs and the browser parsers together.
+- **Gate to members' code** *(2026-12-08)*: `src/browser/dashboards/gate.ts` imports `src/browser/members/access.ts` and `src/browser/billing/api.ts`; `src/browser/main.ts` imports the gate statically and every chart module dynamically.
+- **Older modules to the framework** *(2026-12-08)*: each of the 10 older modules imports its view from `dashboard-views/existing/` and `mountWithCharts`; the views never import the older modules. No circular imports were seen in the files read.
+- **Tests pin the CSV columns and canvases** *(2026-12-08)*: `csv-contracts.ts` (unit, runtime and Cypress) and the per-chart Cypress specs pin the older modules' files, columns and canvas ids, so moving or dropping an older chart changes those tests in the same change.
+
 ### Module-level notes
 
 - `src/browser/` has a clean layering: `shared` has no imports from `cia` or `dashboards`, and `cia` imports `shared`. Dashboards import `shared` and some `cia` modules. No circular imports were observed in the files read. A full graph was not computed.
 - `scripts/` uses a **shim-to-folder** pattern: `scripts/X.ts` re-exports `scripts/X/`. Cross-folder imports go through `scripts/types/` and `scripts/html-utils.ts`. `tsconfig.scripts.json` declares the path aliases `@scripts/*` and `@types/*`.
-- Browser code and scripts share no source. The browser library is built separately (`tsconfig.lib.json`).
+- Browser code and scripts share no source. The browser library is built separately (`tsconfig.lib.json`). *(2026-12-06/2026-12-08: no longer true; several build scripts import browser modules, listed above.)*
 - Tests import scripts directly, so the shims exist partly to keep test imports stable.
 
 ## External Runtime and Service Dependencies
@@ -79,13 +113,15 @@ Text fallback: the frame texts come from the `frame` namespace of the locale fil
 | AWF MCP gateway (inside gh-aw) | gh-aw infrastructure | MCP Riksdag Client | Critical in workflows | Falls back to the direct URL when no gateway key is set |
 | Anthropic Claude through GitHub Copilot and gh-aw | AI service | Agentic Newsroom Workflows | Critical for content | `max-turns`, `max-ai-credits`; a failed run produces no PR |
 | GitHub (Actions, Pages, raw content, API) | Platform | everything; the browser fallback reads `raw.githubusercontent.com` | Critical | GitHub Pages is DR for S3 |
-| Hack23/cia repository CSV exports | Upstream data | CIA Data Sync, browser fallback | High for dashboards | Local `cia-data/` copy committed; nightly PR |
+| Hack23/cia repository CSV exports | Upstream data | CIA Data Sync, browser fallback | High for dashboards | Local `cia-data/` copy committed; nightly PR. *(2026-12-08)* No freshness check: a stale upstream export (the ballot export ends 2025-02-26) passes every gate |
 | IMF (Datamapper and SDMX) | REST | Economic and Agency Data Clients | Medium | Pre-flight gate writes `imf-unavailable.flag`; agents annotate degradation |
 | World Bank, SCB (via MCP on onrender.com), Statskontoret, Riksbank | REST or MCP | Economic and Agency Data Clients | Medium | Per-client error handling |
 | Sifo, Novus, Demoskop sites; lagradet.se; riksdagen.se | HTML scrape | polling, Lagradet, calendar fallback | Low to medium | Versioned cache keeps the last good data |
 | AWS S3, CloudFront, IAM (account 172017021075) | Hosting | CI and Release Pipelines | Critical for production | Manual redeploy; GitHub Pages DR |
 | npm registry | Packages | CI | High | `npm ci` with a lockfile; retries for htmlhint and linkinator installs |
 | Supabase, Stripe, email provider *(2026-12-06)* | Account, billing and alert services behind `/api/*` | Account and Members Pages, Shared Page Frame (session check) | Medium (paid tier only) | The frame and free pages keep working when the session check fails (`session-state.ts`); members' content stays hidden |
+| *(2026-12-08)* `GET /api/subscription-status` | Account API | Subscriber Access Gates | High for the 10 subscriber dashboards | `unavailable` shows an alert and mounts nothing; not cached, so the next page asks again; other results cached 5 minutes |
+| *(2026-12-08)* Riksdag open-data votes API | REST (data.riksdagen.se) | `scripts/build-members-content/` nightly | Medium (members' voting histories) | A member whose votes fail keeps last night's file; any failure exits non-zero |
 
 ## Dependency Management
 
@@ -107,3 +143,7 @@ Text fallback: the frame texts come from the `frame` namespace of the locale fil
 | Dev-only dependency set | All runtime libraries are devDependencies or peers | Correct for a static site; the npm package consumer supplies the peers | Informational |
 | Caret range on i18next *(2026-12-06)* | `"i18next": "^27.2.10"`, the only non-exact pin | A lockfile refresh can move the translation runtime | Pin exactly, like every other dependency |
 | No IaC for AWS resources | Names hard-coded in `deploy-s3.yml` | Configuration drift; documented controls (replica, WAF) cannot be verified | See `architecture.md` |
+| *(2026-12-08)* Stale upstream ballot export | `view_riksdagen_committee_ballot_decision_party_summary.csv` latest `vote_date` 2025-02-26 | All four free dashboards and every ballot-derived subscriber figure stop at early 2025; "this session" means 2024/25 with one ballot | Needs an upstream refresh or a maintainer decision; new data sources are out of the intent's scope |
+| *(2026-12-08)* Thin or partial exports | ministry effectiveness (one ministry), pre-election quarterly (3 rows), member behaviour (26 members), coalition alignment (no period) | Findings that read as complete but cover a sliver | Show coverage in the finding or switch to a fuller export already present (for example the ministry productivity matrix) |
+| *(2026-12-08)* Duplicate copies of exports | coalition alignment in `coalition/`, `distribution/`, `party/`; ministry and risk files in two folders; summary and root copies of committee files | Dashboards may read different copies of "the same" data after a partial refresh | Pick one path per export in `csv-contracts.ts` |
+| *(2026-12-08)* Missing exports for drawn figures | no answer timing, no interpellation answers, no per-member document lists, no speeches, no photos | Some board figures cannot be built from current data | Dropped or replaced per review with the maintainer's approval (initiative brief) |

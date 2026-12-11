@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "跳转到主要内容",
-    "politician_career_productivity_analytics": "👤 政治家职业与生产力分析",
-    "comprehensive_analysis_of_sweden_s": "瑞典349名国会议员的综合分析。",
-    "work_in_progress_demo_data": "⚠️ 开发中 – 演示数据",
-    "this_dashboard_is_currently_under": "此仪表板正在开发中，显示<strong>演示数据</strong>。",
-    "real_cia_csv_data_integration": "真实CIA CSV数据集成待定。请勿将这些可视化用于决策。",
-    "top_10_most_productive": "📊 生产力最高的前10名",
-    "loading_data": "正在加载数据...",
-    "top_10_most_influential": "🌟 最具影响力的前10名",
-    "top_10_rising_stars": "⭐ 冉冉升起的新星前10名",
-    "top_10_most_controversial": "⚡ 最具争议的前10名",
-    "career_trajectory_analysis": "📈 职业轨迹分析",
-    "productivity_vs_influence": "💼 生产力 vs. 影响力",
-    "experience_distribution": "🎓 经验分布",
-    "page_title": "政治家职业与生产力分析 | Riksdagsmonitor"
+    "page_title": "议员：议会每位议员在做什么 | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "跳转到主要内容",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "最近检测到的异常及其详细信息",
       "more_dashboards": "🚨 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🚨 异常检测与预警系统 | Riksdagsmonitor"
+      "page_title": "异常活动：2002年以来明显偏离瑞典议会通常模式的季度 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "跳转到主要内容",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>数据归属:</strong> 由 CIA 平台情报导出提供支持的可视化。瑞典议会开放数据 API 每周更新数据。",
       "more_dashboards": "🤝 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🤝 联盟与投票模式分析 | Riksdagsmonitor"
+      "page_title": "联盟：哪些政党投票相同，以及多久一次 | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "跳转到主要内容",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>数据来自 Citizen Intelligence Agency 平台</strong> | 基于 GitHub 样本数据更新 | 24 小时缓存",
       "more_dashboards": "🗳️ 更多仪表板",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🗳️ 选举周期情报 (1994-2034) | Riksdagsmonitor"
+      "page_title": "选举周期：任期四年中的表决和文件 | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "跳转到主要内容",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "以无障碍表格查看数据",
       "more_dashboards": "🎖️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🎖️ 政府部长风险与影响力 | Riksdagsmonitor"
+      "page_title": "大臣：各部向议会提交了什么，以及由谁领导 | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "跳转到主要内容",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "环形图展示各政党的势头指标得分，并附带百分位基准。",
       "more_dashboards": "🏛️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🗳️ 政党绩效与有效性 | Riksdagsmonitor"
+      "page_title": "政党：各党如何投票、赢得了多少次表决，本届和上一届 | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "跳转到主要内容",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 每日更新",
       "more_dashboards": "⚠️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "🗳️ 选前监测仪表板 (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "选举之前：选举年秋季的表决和文件与通常秋季比较 | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "跳转到主要内容",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>风险评分基于 4 个领域（政治人物、政党、委员会、部委）的 45 条透明度规则计算。异常检测采用 P90（预警）与 P99（严重）统计阈值。</em>",
       "more_dashboards": "⚠️ 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"seasonal-patterns_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季节性活动模式（2002-2025）</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a>",
-      "page_title": "⚠️ 风险评估与异常检测 | Riksdagsmonitor"
+      "page_title": "风险：议员记录中的警示信号（按政党） | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "跳转到主要内容",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 每日更新",
       "more_dashboards": "📅 更多仪表板",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 选举周期情报 (1994-2034)</span></a> <a href=\"parties_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党绩效与有效性</span></a> <a href=\"committees_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委员会绩效与网络分析</span></a> <a href=\"coalitions_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 联盟与投票模式分析</span></a> <a href=\"pre-election_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 选前监测仪表板 (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 异常检测与预警系统</span></a> <a href=\"ministers_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府部长风险与影响力</span></a> <a href=\"risk_zh.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ 风险评估与异常检测</span></a>",
-      "page_title": "📅 季节性活动模式（2002-2025） | Riksdagsmonitor"
+      "page_title": "季节性模式：每季度的表决和文件与2002年以来的平均值比较 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "比较的政党组合",
       "votesHeld": "举行的表决",
       "perYear": "每年表决数",
-      "unusualQuarters": "异常季度",
-      "criticalQuarters": "非常异常的季度",
       "bills": "政府法案",
       "members": "统计的议员",
       "highest": "最高：{{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "举行的表决",
       "quarter": "第{{quarter}}季度",
       "quarterHeading": "季度",
-      "kind": "类型",
       "bills": "政府法案",
       "riskScore": "平均风险分数",
       "riskLevel": "风险等级",
@@ -874,7 +857,53 @@
     "retry": "重试",
     "loading": "正在加载数据…",
     "moreCharts": "更多图表",
-    "showValues": "显示数值"
+    "showValues": "显示数值",
+    "inShort": "简而言之",
+    "keyFigures": "关键数字",
+    "na": {
+      "value": "无数据",
+      "reason": "此期间没有可统计的内容。",
+      "noVotes": "此期间没有举行表决。"
+    },
+    "asOf": {
+      "figures": "数据截至{{date}}。来源：CIA 开放数据，基于瑞典议会的记录。",
+      "chart": "数据截至{{date}}。"
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}，数据截至{{date}}。来源：CIA 开放数据，{{url}}",
+      "noDate": "{{value}} {{label}}。来源：CIA 开放数据，{{url}}"
+    },
+    "cite": {
+      "line": "引用方式：Riksdagsmonitor，“{{name}}”仪表板，数据截至{{date}}，{{url}}",
+      "noDate": "引用方式：Riksdagsmonitor，“{{name}}”仪表板，{{url}}"
+    },
+    "copy": {
+      "button": "复制",
+      "done": "已复制",
+      "citation": "复制引用",
+      "label": "复制此数字及其日期和来源：{{value}}，{{label}}",
+      "copiedFigure": "已复制：{{text}}",
+      "copiedCitation": "引用已复制。",
+      "fallback": "此处无法复制。文本已选中：请用 Ctrl+C 或 Cmd+C 复制。"
+    },
+    "comparison": {
+      "value": "{{series}}：{{value}}"
+    },
+    "drill": {
+      "pick": "选择一个条形，查看其背后的{{what}}。",
+      "heading": "{{bar}}：{{title}}",
+      "close": "关闭",
+      "loading": "正在加载{{what}}…",
+      "failedTitle": "无法加载这些详细信息。",
+      "failedBody": "图表和页面的其余部分仍可使用。",
+      "openData": "开放数据",
+      "emptyTitle": "此数值背后没有内容。",
+      "emptyWhy": "数据中没有此数值背后的内容。"
+    },
+    "failed": {
+      "hint": "页面的其余部分仍可使用。如果持续失败，原始 CSV 文件在开放数据页面上。",
+      "openData": "开放数据页面"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "各党议员目前在瑞典议会拥有的席位。统计的席位：{{total}}。"
     },
     "parties": {
-      "title": "各党记录的投票",
-      "finding": "{{period}}：记录投票最多的是{{party}}的议员（{{count}}）",
-      "explainer": "各党一年内记录的投票：赞成、反对、弃权和缺席。较大的政党投票更多。记录的投票：{{total}}。"
+      "title": "政党",
+      "lede": "各党如何投票、赢得了多少次表决，本届和上一届。",
+      "comparison": "{{year}}（上一届）",
+      "finding": {
+        "government": "政府一方几乎赢得每一次表决；失地最多的是{{parties}}",
+        "governmentOnly": "政府一方几乎赢得每一次表决",
+        "top": "最常站在获胜一方的是{{party}}；失地最多的是{{parties}}",
+        "topOnly": "最常站在获胜一方的是{{party}}"
+      },
+      "summary": {
+        "top": "{{year}}年，{{parties}}在{{share}}的表决中站在获胜一方，{{next}}为{{nextShare}}。",
+        "topOnly": "{{year}}年，{{parties}}在{{share}}的表决中站在获胜一方。",
+        "leftGovernment": "{{parties}}在{{compareYear}}年执政，当时赢得{{then}}的表决，现在处于反对派，赢得{{now}}。",
+        "leftGovernmentPercent": "{{parties}}在{{compareYear}}年执政，当时赢得{{then}}的表决，现在处于反对派，赢得{{now}}。",
+        "fall": "自{{compareYear}}年以来失地最多的是{{party}}，从{{then}}的表决降至{{now}}。",
+        "pick": "选择一个政党，查看其哪些议员违背了党的路线。"
+      },
+      "share": {
+        "quarter": "四分之一",
+        "third": "三分之一",
+        "half": "约一半",
+        "twoThirds": "三分之二",
+        "threeQuarters": "四分之三",
+        "nineTenths": "十分之九",
+        "orFewer": "{{share}}或更少"
+      },
+      "figure": {
+        "topShare": "{{year}}年{{party}}站在获胜一方的表决",
+        "votesHeld": "{{year}}年全体会议举行的表决",
+        "largestFall": "自{{compareYear}}年以来获胜比例的下降：{{party}}，百分点",
+        "largestFallNone": "自{{compareYear}}年以来政党获胜比例的最大下降，百分点",
+        "presence": "{{year}}年议员出席的全体会议表决比例"
+      },
+      "na": {
+        "noCompare": "数据中没有四年前的获胜比例。",
+        "noFall": "没有政党赢得的表决比例低于四年前。",
+        "noPresence": "出席数据中没有本年度的表决。"
+      },
+      "explainer": "各党站在获胜一方的表决比例。粗条为{{year}}年，细条为上一届同一年{{compareYear}}年。",
+      "source": "来源：政党表现导出数据，举行的表决（total_ballots）中赢得的表决（ballots_won）；出席情况来自政党年度投票导出数据（vote_count, absent）。",
+      "table": {
+        "caption": "{{year}}年和{{compareYear}}年各党站在获胜一方的表决比例",
+        "change": "变化（百分点）",
+        "won": "{{year}}年赢得的表决"
+      },
+      "drill": {
+        "title": "违背党的路线投票的议员",
+        "what": "议员",
+        "link": "在议员仪表板中打开这些议员",
+        "more": "{{count}}名现任和前任议员至少一次违背党的路线投票。",
+        "moreOne": "1名现任或前任议员至少一次违背党的路线投票。",
+        "note": "来自异常投票导出数据的历年总数，该数据没有日期。",
+        "item": "{{name}}（{{party}}）",
+        "votes": "{{count}}次违背本党的投票",
+        "votesOne": "1次违背本党的投票",
+        "noProfile": "{{detail}} · 前议员，无个人资料",
+        "none": "数据中该党没有议员违背党的路线投票。"
+      },
+      "youGet": {
+        "summary": "今年哪些政党赢得最多表决，以及哪些政党自上一届以来失地。",
+        "figures": "最高获胜比例、表决次数、最大降幅和全体会议出席率，附日期和来源。",
+        "comparison": "各党赢得表决的比例，今年与上一届同一年对比。",
+        "drill": "违背本党投票的议员，按党列出。"
+      }
+    },
+    "partiesHistory": {
+      "title": "自2002年以来各党表现如何？",
+      "lead": "各党的获胜比例，逐年。",
+      "explainer": "各党站在获胜一方的表决比例，{{first}}年至{{last}}年。某党没有数据的年份留空。来源：政党表现导出数据（ballots_won, total_ballots）。"
+    },
+    "partiesPresence": {
+      "title": "各党出席的频率如何？",
+      "lead": "各党的出席率，逐年。",
+      "explainer": "各党议员出席的表决比例，{{first}}年至{{last}}年。来源：政党年度投票导出数据（vote_count, absent）。"
+    },
+    "partiesGaining": {
+      "title": "谁在扩大优势？",
+      "lead": "最近三年各党获胜比例的变化。",
+      "series": "{{from}}年至{{to}}年的变化，百分点",
+      "explainer": "{{from}}年至{{to}}年各党赢得表决比例的变化，以百分点计。两年都没有比例的政党不列入。来源：政党表现导出数据（ballots_won, total_ballots）。",
+      "table": {
+        "caption": "{{from}}年和{{to}}年各党赢得表决的比例及变化",
+        "change": "变化（百分点）"
+      }
     },
     "committees": {
-      "title": "各委员会的文件",
-      "finding": "{{period}}：处理文件最多的是{{committee}}（{{count}}）",
-      "explainer": "各委员会一年内处理的文件。统计的文件：{{total}}。"
+      "title": "委员会",
+      "lede": "每个委员会处理什么，以及议会全体会议如何就其报告作出决定。",
+      "committeeLabel": "{{name}}（{{code}}）",
+      "findingFewer": "{{committee}}处理的文件最多；大多数委员会处理的比四年前少",
+      "findingMore": "{{committee}}处理的文件最多；大多数委员会处理的比四年前多",
+      "findingPlain": "{{committee}}处理的文件最多",
+      "summary": {
+        "busiestFewer": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，但少于{{compareYear}}年。",
+        "busiestMore": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，多于{{compareYear}}年。",
+        "busiestSame": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份，与{{compareYear}}年相同。",
+        "busiestOnly": "{{year}}年处理文件最多的是{{committee}}，共{{count}}份。",
+        "trendMostFewer": "大多数委员会处理的比四年前少；{{risers}}处理的更多。",
+        "trendAllFewer": "所有委员会处理的都比四年前少。",
+        "trendCount": "{{total}}个委员会中有{{fell}}个处理的比四年前少。",
+        "decisionsAll": "全体会议在每项决定中都支持委员会；{{share}}通过表决决定。",
+        "decisionsNearly": "全体会议几乎在每项决定中都支持委员会；{{share}}通过表决决定。",
+        "decisionsShare": "全体会议在{{won}}的决定中支持委员会；{{share}}通过表决决定。"
+      },
+      "figure": {
+        "busiest": "{{committee}}在{{year}}年处理的文件（最多）",
+        "reports": "{{year}}年全体会议作出决定的委员会报告",
+        "byVote": "{{year}}年通过表决而非鼓掌通过作出的决定",
+        "largestFall": "自{{compareYear}}年以来{{committee}}文件的降幅（最大）",
+        "largestFallNone": "自{{compareYear}}年以来委员会文件的最大降幅"
+      },
+      "na": {
+        "noDecisions": "数据中没有该年已作出决定的委员会报告。",
+        "noFall": "没有委员会处理的文件比四年前少。",
+        "noCompare": "数据中没有四年前的文件。"
+      },
+      "explainer": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。{{total}}个委员会中的前{{shown}}个。不包括联合委员会。",
+      "explainerAll": "每个委员会处理的文件。粗条为{{year}}年，细条为{{compareYear}}年。不包括联合委员会。",
+      "table": {
+        "caption": "每个委员会在{{year}}年和{{compareYear}}年处理的文件"
+      },
+      "drill": {
+        "title": "最新报告及全体会议的决定",
+        "what": "最新报告",
+        "link": "在瑞典议会网站上打开所有委员会报告",
+        "item": "{{title}}（{{report}}）",
+        "more": "全体会议已作出决定的最新{{count}}份报告。",
+        "moreOne": "全体会议已作出决定的最新报告。",
+        "none": "数据中全体会议尚未就该委员会的任何报告作出决定。",
+        "acclamationWon": "{{date}} · 鼓掌通过，委员会的提案获胜",
+        "acclamationLost": "{{date}} · 鼓掌通过，委员会的提案并非每一点都获胜",
+        "voteWon": "{{date}} · 表决通过，委员会的提案获胜",
+        "voteLost": "{{date}} · 表决通过，委员会的提案并非每一点都获胜"
+      },
+      "youGet": {
+        "summary": "哪个委员会最忙，以及全体会议如何就报告作出决定。",
+        "figures": "文件、已决定的报告和通过表决决定的比例，附日期和来源。",
+        "comparison": "最忙的委员会与四年前的比较。",
+        "drill": "某个委员会的最新报告及其决定方式。"
+      },
+      "names": {
+        "au": "劳动力市场委员会",
+        "bou": "住房委员会",
+        "cu": "民事委员会",
+        "fiu": "财政委员会",
+        "fou": "国防委员会",
+        "juu": "司法委员会",
+        "kru": "文化委员会",
+        "ku": "宪法委员会",
+        "lu": "法律委员会",
+        "mju": "环境与农业委员会",
+        "nu": "工业与贸易委员会",
+        "sfu": "社会保险委员会",
+        "sku": "税务委员会",
+        "sou": "卫生与福利委员会",
+        "tu": "交通与通信委员会",
+        "ubu": "教育委员会",
+        "ufou": "外交与国防联合委员会",
+        "uu": "外交委员会"
+      }
+    },
+    "committeesYearly": {
+      "title": "每个委员会每年产出多少？",
+      "lead": "自2002年以来各委员会的文件。",
+      "explainer": "每个委员会每年处理的文件，{{first}}年至{{last}}年。"
+    },
+    "committeesQuarters": {
+      "title": "委员会什么时候最忙？",
+      "lead": "各委员会按季度的报告。",
+      "explainer": "{{year}}年每个季度各委员会的报告（按每份报告的创建日期）。统计的报告：{{total}}。"
     },
     "coalitions": {
-      "title": "政党投票相同的频率",
-      "finding": "投票相同最频繁的是{{pair}}：在两党都参与的表决中占{{share}}",
-      "explainer": "每对政党在两党都参与的表决中投票相同的比例。无党派议员不计入。比较的组合：{{pairs}}。"
+      "title": "联盟",
+      "lede": "哪些政党投票相同，以及多久一次。",
+      "pairLabel": "{{one}}和{{two}}",
+      "finding": {
+        "group": "{{parties}}中每一对在{{share}}的表决中投票相同；左翼没有一对能接近",
+        "groupClose": "{{parties}}中每一对在{{share}}的表决中投票相同；左翼最接近的一对{{otherPair}}为{{otherShare}}",
+        "pair": "{{pair}}在{{share}}的表决中投票相同；左翼没有一对能接近",
+        "pairClose": "{{pair}}在{{share}}的表决中投票相同；左翼最接近的一对{{otherPair}}为{{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "{{parties}}中每一对在{{share}}的表决中投票相同，是议会中最接近的组合，按数据中所有年份计算。",
+        "closePair": "{{first}}和{{second}}在{{share}}的表决中投票相同，是议会中最接近的一对，按数据中所有年份计算。",
+        "otherSide": "在另一边，与{{party}}最接近的是{{partner}}，其次是{{third}}。",
+        "pick": "选择一对，查看其分歧所在。"
+      },
+      "figure": {
+        "closest": "{{first}}和{{second}}投票相同的表决",
+        "left": "左翼最接近的一对：{{first}}和{{second}}",
+        "leftNone": "左翼最接近的一对",
+        "newcomer": "{{other}}和{{party}}，与{{code}}最接近的一对",
+        "compared": "每对比较的表决",
+        "comparedFewer": "每对比较的表决（含{{party}}的组合为{{count}}）",
+        "comparedSince": "每对比较的表决（含{{party}}的组合为{{count}}，该党于{{year}}年进入议会）"
+      },
+      "na": {
+        "noOther": "数据中的每一对都包含一个最接近的政党。"
+      },
+      "note": "两党投票相同的表决比例，所有年份合计。{{total}}对中的前{{shown}}对。",
+      "noteAll": "两党投票相同的表决比例，所有年份合计。全部{{total}}对。",
+      "dated": "数据日期是导出最后更新的日期：该导出汇总所有年份，没有日期列。",
+      "source": "来源：政党一致性导出，共同表决（shared_votes）中的相同投票（aligned_votes）；每对背后的表决来自表决导出（party_yes_votes、party_no_votes）。",
+      "table": {
+        "caption": "两党投票相同的表决比例，最接近的{{shown}}对",
+        "agreed": "相同投票"
+      },
+      "drill": {
+        "title": "该对出现分歧的表决，{{session}}",
+        "titleAll": "该对出现分歧的表决",
+        "what": "表决",
+        "link": "打开该对出现分歧的所有表决",
+        "allYears": "所有年份：在{{shared}}次共同表决中，有{{agreed}}次投票相同。",
+        "session": "以下表决来自{{session}}会期，即有逐项表决记录的最新会期：共{{votes}}次表决，最后一次在{{date}}。",
+        "item": "{{title}}（{{report}}）",
+        "detail": "{{date}} · {{one}} {{oneSide}}，{{two}} {{twoSide}}",
+        "yes": "赞成",
+        "no": "反对",
+        "none": "在{{session}}的全部{{votes}}次表决中投票相同。",
+        "noVotes": "两党在{{session}}没有都参与投票。",
+        "newest": "记录中最近一次分歧在{{date}}（{{report}}）。",
+        "never": "记录中从未站在对立面。"
+      },
+      "youGet": {
+        "summary": "哪些政党组合最常投票相同，以及另一边的情况。",
+        "figures": "最接近的组合（左翼及含SD的组合）和比较的表决数，附日期和来源。",
+        "comparison": "每对政党投票相同的频率，最接近的十对并列。",
+        "drill": "该对出现分歧的表决，每项均链接到表决。"
+      }
+    },
+    "coalitionsPairs": {
+      "title": "哪些政党投票相同，每一对如何？",
+      "lead": "每一对政党，所有年份合计。",
+      "explainer": "两党投票相同的表决比例，所有年份合计，全部{{total}}对。来源：政党一致性导出（aligned_votes、shared_votes）。",
+      "table": {
+        "caption": "两党投票相同的表决比例，全部{{total}}对"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "哪些阵营保持团结？",
+      "lead": "政府内部和反对派内部的一致性，按会期。",
+      "session": "会期",
+      "government": "执政党",
+      "opposition": "反对党",
+      "explainer": "同一阵营中每对政党的平均一致度，从{{first}}到{{last}}：每次表决中，比较每对都表明立场的执政党，以及每对反对党；线条是两党投票相同的比较所占比例。政府是在表决当天有部长的每个政党。一党政府的会期没有政府数值。来源：表决导出（party_yes_votes、party_no_votes）和政府职务导出。",
+      "table": {
+        "caption": "执政党内部和反对党内部的一致性，按会期",
+        "government": "执政党之间的一致度",
+        "opposition": "反对党之间的一致度"
+      }
     },
     "electionCycle": {
-      "title": "每届任期各年的表决",
-      "finding": "{{period}}：表决最多的年份是{{year}}年（{{count}}）",
-      "explainer": "任期内每年举行的表决。一年计入它开始时所在的任期。统计的年份：{{years}}。"
+      "title": "选举周期",
+      "lede": "瑞典议会的工作在两次选举之间的四年里如何起伏。",
+      "termThis": "本届任期",
+      "termNamed": "{{years}}任期",
+      "series": {
+        "this": "本届任期（{{years}}）",
+        "last": "上届任期（{{years}}）",
+        "term": "{{years}}任期",
+        "before": "再上一届（{{years}}）"
+      },
+      "yearLabel": "第{{n}}年（{{year}}年）",
+      "yearPart": "第{{n}}年（{{year}}年，仅1月至{{month}}）",
+      "periodPart": "{{year}}年（1月至{{month}}）",
+      "findingRoseBelow": "{{term}}每个完整年度的表决都在增加，但仍低于上届任期",
+      "findingRoseAbove": "{{term}}每个完整年度的表决都在增加，并高于上届任期",
+      "findingRose": "{{term}}每个完整年度的表决都在增加",
+      "findingBelow": "{{term}}的表决低于上届任期",
+      "findingAbove": "{{term}}的表决高于上届任期",
+      "findingPlain": "{{term}}各年的表决，与上届任期相比",
+      "summary": {
+        "roseBelow": "全院在{{term}}每个完整年度都举行了更多表决，从{{firstYear}}年的{{first}}次增至{{lastYear}}年的{{last}}次，但少于上届任期的同一年份。",
+        "roseAbove": "全院在{{term}}每个完整年度都举行了更多表决，从{{firstYear}}年的{{first}}次增至{{lastYear}}年的{{last}}次，并多于上届任期的同一年份。",
+        "rose": "全院在{{term}}每个完整年度都举行了更多表决，从{{firstYear}}年的{{first}}次增至{{lastYear}}年的{{last}}次。",
+        "heldBelow": "全院{{firstYear}}年举行了{{first}}次表决，{{lastYear}}年举行了{{last}}次，少于上届任期的同一年份。",
+        "heldAbove": "全院{{firstYear}}年举行了{{first}}次表决，{{lastYear}}年举行了{{last}}次，多于上届任期的同一年份。",
+        "held": "全院{{firstYear}}年举行了{{first}}次表决，{{lastYear}}年举行了{{last}}次。",
+        "single": "全院{{year}}年举行了{{count}}次表决。",
+        "singleCompare": "全院{{year}}年举行了{{count}}次表决，上届任期的同一年份{{compareYear}}年为{{compare}}次。",
+        "documents": "{{year}}年共有{{count}}份文件。",
+        "documentsSince": "{{year}}年共有{{count}}份文件，是自{{since}}年以来单年最多。",
+        "documentsMost": "{{year}}年共有{{count}}份文件，是自{{first}}年以来所有年份中最多。",
+        "documentsPart": "{{year}}年截至{{month}}底共有{{count}}份文件。",
+        "pick": "选择一个年份，与上届任期比较。"
+      },
+      "ordinal": {
+        "1": "任期第一年",
+        "2": "任期第二年",
+        "3": "任期第三年",
+        "4": "任期第四年"
+      },
+      "figure": {
+        "votes": "{{year}}年的表决（{{ordinal}}）",
+        "votesPart": "{{year}}年截至{{month}}底的表决（{{ordinal}}）",
+        "documents": "{{year}}年的文件",
+        "documentsSince": "{{year}}年的文件（自{{since}}年以来最多）",
+        "documentsMost": "{{year}}年的文件（自{{first}}年以来最多）",
+        "documentsPart": "{{year}}年截至{{month}}底的文件",
+        "attendance": "{{year}}年出席表决的议员",
+        "lastTerm": "{{compareYear}}年的表决（上届任期第{{n}}年）"
+      },
+      "na": {
+        "noValue": "数据中没有该年份的数值。",
+        "noCompare": "数据中没有上届任期同一年份的表决。"
+      },
+      "explainer": "按任期年份统计的全院表决。宽柱为{{term}}，窄柱为上届任期的同一年份。",
+      "explainerSpring": "{{year}}年只包含春季；选举后的秋季尚未进入数据。",
+      "explainerPart": "{{year}}年只包含1月至{{month}}；其余月份尚未进入数据。",
+      "pandemic": "2020年和2021年出席率较低：新冠疫情期间，各党商定减少参加表决的议员人数。",
+      "table": {
+        "caption": "按任期年份统计的表决，{{years}}与{{compareYears}}对比",
+        "yearOfTerm": "任期年份"
+      },
+      "drill": {
+        "title": "数字中的这一年",
+        "what": "数字中的这一年",
+        "link": "打开自{{first}}年以来的所有年份",
+        "more": "{{year}}年与上届任期同一年份{{compareYear}}年对比。",
+        "none": "数据中没有该年份的数字。",
+        "votes": "表决",
+        "votesWas": "{{count}}（此前{{compare}}）",
+        "documents": "文件",
+        "motions": "议员动议",
+        "bills": "政府法案",
+        "attendance": "出席率"
+      },
+      "youGet": {
+        "summary": "任期内表决的变化，以及文件最多的年份。",
+        "figures": "该年的表决、文件和出席率，附日期和来源。",
+        "comparison": "任期每一年与上届任期同一年份的对比。",
+        "drill": "数字中的这一年：表决、文件、动议、法案和出席率。"
+      }
+    },
+    "electionCycleParties": {
+      "title": "各党在任期中的表现如何？",
+      "lead": "各党赢得表决的比例，按半年统计。",
+      "half": "{{year}}年 H{{half}}",
+      "halfOneQuarter": "{{year}}年 H{{half}}（仅一个季度）",
+      "halfHeading": "半年",
+      "firstHalf": "{{year}}年上半年",
+      "secondHalf": "{{year}}年下半年",
+      "explainer": "各党赢得表决的比例，按半年统计，从{{first}}到{{last}}。数据只按季度给出比例，因此每个半年是其季度的简单平均值；数据只涵盖本届任期。像0%这样的异常值按数据原样显示。"
+    },
+    "electionCycleTerms": {
+      "title": "本届任期与以往相似吗？",
+      "lead": "按任期年份统计的表决和文件，自2002年起。",
+      "yearN": "第{{n}}年",
+      "yearHeading": "任期年份",
+      "termPartial": "{{term}}（仅{{years}}年）",
+      "termPartYear": "{{term}}（{{year}}年：1月至{{month}}）",
+      "explainer": "按任期年份统计的全院表决，自{{first}}年起每届任期一条线。表格还列出每年的文件。一年计入它开始时所在的任期。",
+      "explainerPartial": "{{term}}任期早于数据开始，因此其线只显示数据中已有的年份。",
+      "table": {
+        "caption": "每届任期每一年的表决和文件",
+        "term": "任期",
+        "votes": "表决",
+        "documents": "文件"
+      }
     },
     "seasonalPatterns": {
       "title": "每季度的表决",
-      "finding": "{{period}}：最忙的季度是{{quarter}}（{{count}}次表决）",
-      "explainer": "一年中每个季度举行的表决。统计的表决：{{total}}。"
+      "lede": "议会在一年中何时表决，何时撰写文件。",
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月至3月", "2": "4月至6月", "3": "7月至9月", "4": "10月至12月" },
+        "from": { "1": "1月", "2": "4月", "3": "7月", "4": "10月" },
+        "to": { "1": "3月", "2": "6月", "3": "9月", "4": "12月" },
+        "note": { "3": "夏季休会期", "4": "动议期" },
+        "peak": { "1": "1月至3月", "2": "夏季休会之前", "3": "7月至9月", "4": "10月至12月" },
+        "peakWords": { "1": "1月至3月", "2": "夏季休会前的4月至6月", "3": "7月至9月", "4": "10月至12月" }
+      },
+      "series": {
+        "average": "平均 {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "表决在{{when}}达到高峰；{{year}}年比往常多",
+        "fewer": "表决在{{when}}达到高峰；{{year}}年比往常少",
+        "same": "表决在{{when}}达到高峰；{{year}}年与往常持平",
+        "plain": "表决在{{when}}达到高峰"
+      },
+      "summary": {
+        "peak": {
+          "more": "大多数表决在{{quarter}}举行，{{year}}年比往常多：{{count}}次，平均为{{average}}次。",
+          "fewer": "大多数表决在{{quarter}}举行，{{year}}年比往常少：{{count}}次，平均为{{average}}次。",
+          "same": "大多数表决在{{quarter}}举行，{{year}}年与往常持平：{{count}}次。",
+          "plain": "大多数表决在{{quarter}}举行：平均{{average}}次。"
+        },
+        "documents": {
+          "most": {
+            "1": "1月至3月产生全年大部分文件。",
+            "2": "4月至6月产生全年大部分文件。",
+            "3": "7月至9月产生全年大部分文件。",
+            "4": "秋季是写作的季节：10月至12月产生全年大部分文件。"
+          },
+          "top": "{{year}}年，{{quarter}}产生的文件多于其他任何季度。"
+        },
+        "pick": "选择一个季度查看其数据。"
+      },
+      "figure": {
+        "votes": "{{year}}年{{quarter}}的表决",
+        "votesNoted": "{{year}}年{{quarter}}（{{note}}）的表决",
+        "average": "{{first}}年以来平均{{quarter}}的表决",
+        "documents": "{{year}}年{{quarter}}的文件",
+        "documentsNoted": "{{year}}年{{quarter}}（{{note}}）的文件",
+        "documentsNone": "{{year}}年最忙季度的文件"
+      },
+      "na": {
+        "noValue": "数据中没有该季度的数值。"
+      },
+      "explainer": {
+        "main": "全体会议每季度的表决。宽柱为{{year}}年，窄柱为{{first}}年以来的平均值。",
+        "fullYear": "数据截至最近完整年份{{year}}年年底。",
+        "fullYearPartial": "数据截至最近完整年份{{year}}年年底（{{partial}}年仅含{{months}}）。",
+        "average": "每个平均值只计算该季度有记录的年份；{{quarter}}在{{from}}–{{to}}年中有{{count}}年有记录。",
+        "averageAll": "每个平均值计算{{from}}–{{to}}年。"
+      },
+      "table": {
+        "caption": "{{year}}年每季度的表决及{{first}}年以来的平均值",
+        "quarter": "季度"
+      },
+      "drill": {
+        "title": "该季度的数据",
+        "what": "该季度的数据",
+        "link": "打开{{first}}年以来的所有季度",
+        "more": "{{year}}年{{quarter}}与{{first}}年以来的平均值比较。",
+        "none": "数据中没有该季度的数字。",
+        "votes": "表决",
+        "documents": "文件",
+        "withAverage": "{{count}}（平均{{average}}）"
+      },
+      "youGet": {
+        "summary": "一年中表决和文件何时出现，以及最近一年的比较情况。",
+        "figures": "最忙和最安静季度的表决、平均值以及动议期的文件，附日期和来源。",
+        "comparison": "最近一年的每个季度与2002年以来的平均值比较。",
+        "drill": "该季度的数据：表决和文件与平均值比较。"
+      }
     },
     "preElection": {
-      "title": "选举前每年的最后一个季度",
-      "finding": "{{year}}年最后一个季度的表决：{{count}}",
-      "explainer": "选举前每年10月至12月的季度，与前一年比较。统计的年份：{{years}}。"
+      "title": "选举之前",
+      "lede": "议会在选举年秋季如何运作，与其他年份的秋季相比。",
+      "measure": "指标",
+      "measures": {
+        "votes": "表决",
+        "documents": "文件"
+      },
+      "series": {
+        "election": "选举年秋季",
+        "usual": "通常秋季"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "自{{year}}年以来，选举年秋季的表决远少于往常",
+          "since": "自{{year}}年以来，选举年秋季的表决少于往常",
+          "below": "{{year}}年选举年秋季的表决少于往常",
+          "above": "{{year}}年选举年秋季的表决多于往常",
+          "plain": "每个选举年秋季的表决与通常秋季比较"
+        },
+        "documents": {
+          "sinceFar": "自{{year}}年以来，选举年秋季的文件远少于往常",
+          "since": "自{{year}}年以来，选举年秋季的文件少于往常",
+          "below": "{{year}}年选举年秋季的文件少于往常",
+          "above": "{{year}}年选举年秋季的文件多于往常",
+          "plain": "每个选举年秋季的文件与通常秋季比较"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "自{{since}}年以来，议会全体会议在选举年秋季的表决远少于通常秋季：{{year}}年为{{count}}次，通常为{{usual}}次。",
+          "since": "自{{since}}年以来，议会全体会议在选举年秋季的表决少于通常秋季：{{year}}年为{{count}}次，通常为{{usual}}次。",
+          "below": "{{year}}年选举年秋季，全体会议表决{{count}}次，少于通常秋季的{{usual}}次。",
+          "above": "{{year}}年选举年秋季，全体会议表决{{count}}次，多于通常秋季的{{usual}}次。",
+          "plain": "{{year}}年选举年秋季，全体会议表决{{count}}次；通常秋季为{{usual}}次。"
+        },
+        "documents": {
+          "sinceFar": "自{{since}}年以来，选举年秋季的文件远少于通常秋季：{{year}}年为{{count}}份，通常为{{usual}}份。",
+          "since": "自{{since}}年以来，选举年秋季的文件少于通常秋季：{{year}}年为{{count}}份，通常为{{usual}}份。",
+          "below": "{{year}}年选举年秋季产生{{count}}份文件，少于通常秋季的{{usual}}份。",
+          "above": "{{year}}年选举年秋季产生{{count}}份文件，多于通常秋季的{{usual}}份。",
+          "plain": "{{year}}年选举年秋季产生{{count}}份文件；通常秋季为{{usual}}份。"
+        },
+        "documentsHoldUp": "文件数量保持得更好。",
+        "bothChanges": "{{year}}年与通常秋季相比，表决变化{{votes}}，文件变化{{documents}}。",
+        "notYet": "{{year}}年秋季尚未进入数据。",
+        "pick": "选择一次选举，看看其秋季与往常相比如何。"
+      },
+      "figure": {
+        "votes": "{{year}}年10月–12月的表决，最近一个选举年秋季",
+        "usual": "通常10月–12月的表决",
+        "change": "{{year}}年与通常秋季相比",
+        "attendance": "{{year}}年秋季出席表决的议员"
+      },
+      "na": {
+        "noValue": "数据中没有该秋季的数值。"
+      },
+      "explainer": {
+        "votes": "每个选举年10月–12月的全体会议表决。宽柱为选举年秋季，窄柱为通常秋季。",
+        "documents": "每个选举年10月–12月的文件。宽柱为选举年秋季，窄柱为通常秋季。"
+      },
+      "usualNote": "通常秋季：无选举年份10月–12月的平均值，{{from}}–{{to}}年。",
+      "notYetNote": "{{year}}年10月–12月尚未进入数据。",
+      "unusualNote": "“异常程度”是数据本身的分类。",
+      "unusual": {
+        "NORMAL": "正常",
+        "ELEVATED": "偏高",
+        "NOTABLE": "显著"
+      },
+      "table": {
+        "caption": {
+          "votes": "每个选举年10月–12月的表决与通常秋季比较",
+          "documents": "每个选举年10月–12月的文件与通常秋季比较"
+        },
+        "year": "选举年",
+        "change": "与往常相比"
+      },
+      "drill": {
+        "title": "该秋季与通常秋季比较",
+        "what": "该秋季的数字",
+        "link": "打开{{first}}年以来的所有秋季",
+        "more": "{{year}}年10月–12月与平均秋季比较。",
+        "none": "数据中没有该秋季的数字。",
+        "votes": "表决",
+        "votesChange": "{{count}}（与往常相比{{change}}）",
+        "documents": "文件",
+        "attendance": "出席率",
+        "unusual": "异常程度"
+      },
+      "youGet": {
+        "summary": "选举年秋季与通常秋季在表决和文件上的比较。",
+        "figures": "最近一个选举年秋季和通常秋季的表决、变化和出席率，附日期和来源。",
+        "comparison": "2002年以来每个选举年秋季与通常秋季比较。",
+        "drill": "该秋季的数字：表决、文件、出席率和异常程度。"
+      }
+    },
+    "preElectionQuarters": {
+      "title": "选举前最后一年会发生什么？",
+      "lead": "每个选举年按季度的表决和文件。",
+      "yearPart": "{{year}}年（仅{{span}}）",
+      "explainer": "{{first}}年以来每个选举年按季度的全体会议表决；表格中也列出文件。",
+      "explainerGap": "数据中没有任何选举年7月–9月的数字，因此该季度为空。",
+      "explainerFirst": "{{year}}年仅包含{{span}}。",
+      "explainerLast": "{{year}}年截至{{month}}。",
+      "explainerBoth": "{{first}}年仅包含{{span}}，{{last}}年截至{{month}}。",
+      "table": {
+        "caption": "每个选举年按季度的表决和文件",
+        "year": "选举年",
+        "quarter": "季度",
+        "votes": "表决",
+        "documents": "文件"
+      }
     },
     "anomalyDetection": {
       "title": "异常季度",
-      "finding": "最常见的类型：{{type}}（{{total}}个异常季度中的{{count}}个）",
-      "explainer": "表决、出席或文件与该时期正常水平相差很大的季度。异常季度：{{total}}。",
-      "types": {
-        "attendance": "出席异常",
-        "votes": "表决数量异常",
-        "document": "文件数量异常",
-        "votesAndAttendance": "表决和出席异常"
+      "lede": "瑞典议会的工作明显偏离通常模式的季度。",
+      "periods": {
+        "since": "{{year}}年以来"
+      },
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月至3月", "2": "4月至6月", "3": "7月至9月", "4": "10月至12月" }
+      },
+      "countWords": {
+        "1": "一", "2": "两", "3": "三", "4": "四", "5": "五", "6": "六", "7": "七", "8": "八", "9": "九", "10": "十",
+        "11": "十一", "12": "十二", "13": "十三", "14": "十四", "15": "十五", "16": "十六", "17": "十七", "18": "十八", "19": "十九", "20": "二十"
+      },
+      "measure": {
+        "votes": "表决",
+        "documents": "文件",
+        "attendance": "出席"
+      },
+      "when": {
+        "1": "{{year}}年初",
+        "2": "{{year}}年春季",
+        "3": "{{year}}年夏季",
+        "4": "{{year}}年末"
+      },
+      "what": {
+        "votes": { "high": "表决多", "low": "表决少" },
+        "documents": { "high": "文件多", "low": "文件少" },
+        "attendance": { "high": "出席率高", "low": "出席率低" }
+      },
+      "finding": {
+        "join": "{{first}}；{{then}}",
+        "pandemic": "{{year}}年以来的大多数异常季度源于疫情",
+        "most": "{{year}}年以来的大多数异常季度由{{measure}}引起",
+        "often": "{{year}}年以来的异常季度最常由{{measure}}引起",
+        "newest": "{{when}}因{{what}}而突出"
+      },
+      "summary": {
+        "countOne": "{{year}}年以来有{{count}}个季度突出。",
+        "countMany": "{{year}}年以来有{{count}}个季度突出。",
+        "pandemic": "其中{{count}}个源于疫情，当时出席率降至{{attendance}}。",
+        "attendanceOne": "其中{{count}}个由出席引起。",
+        "attendanceMany": "其中{{count}}个由出席引起。",
+        "attendanceMoreOne": "另有{{count}}个由出席引起。",
+        "attendanceMoreMany": "另有{{count}}个由出席引起。",
+        "newest": {
+          "votes": "最近的{{year}}年{{quarter}}有{{count}}次表决，通常为{{usual}}次。",
+          "votesPlain": "最近的{{year}}年{{quarter}}有{{count}}次表决。",
+          "documents": {
+            "high": "最近的{{year}}年{{quarter}}有{{value}}份文件，比正常水平高{{distance}}个标准差。",
+            "low": "最近的{{year}}年{{quarter}}有{{value}}份文件，比正常水平低{{distance}}个标准差。"
+          },
+          "attendance": {
+            "high": "最近的{{year}}年{{quarter}}出席率为{{value}}，比正常水平高{{distance}}个标准差。",
+            "low": "最近的{{year}}年{{quarter}}出席率为{{value}}，比正常水平低{{distance}}个标准差。"
+          }
+        },
+        "pick": "选择一个季度，查看其原因。"
+      },
+      "figure": {
+        "unusual": "{{year}}年以来的异常季度",
+        "attendancePandemic": "疫情季度的出席率，通常为{{usual}}",
+        "attendanceDriven": "由出席引起的季度的出席率，通常为{{usual}}",
+        "newest": {
+          "votes": "{{year}}年{{quarter}}的表决，通常为{{usual}}",
+          "votesPlain": "{{year}}年{{quarter}}的表决",
+          "documents": "{{year}}年{{quarter}}的文件",
+          "attendance": "{{year}}年{{quarter}}的出席率"
+        },
+        "largest": "与正常水平的最大距离，{{year}}年{{quarter}}"
+      },
+      "na": {
+        "noValue": "数据中没有该季度的数值。",
+        "noAttendance": "该时期内没有由出席引起的季度。"
+      },
+      "series": {
+        "largest": "与正常水平的最大距离"
+      },
+      "explainer": {
+        "main": "每个异常季度与正常水平的距离，以标准差计（2及以上视为异常）。",
+        "usual": "通常出席率{{usual}}是{{first}}年以来不由出席引起的季度的平均值。",
+        "pandemic": "疫情季度是指2020年4月至2021年6月间由出席引起的季度。",
+        "newest": "导出数据中最近的季度是{{year}}年{{quarter}}。"
+      },
+      "table": {
+        "quarter": "季度"
+      },
+      "drill": {
+        "title": "原因",
+        "what": "原因",
+        "link": "打开{{first}}年以来的所有季度",
+        "none": "数据中没有该季度的数字。",
+        "driven": {
+          "votes": "由表决引起。各项指标与该季度通常水平的比较：",
+          "documents": "由文件引起。各项指标与该季度通常水平的比较：",
+          "attendance": "由出席引起。各项指标与该季度通常水平的比较：",
+          "votesAttendance": "由表决和出席引起。各项指标与该季度通常水平的比较："
+        },
+        "votes": "表决",
+        "documents": "文件",
+        "attendance": "出席率",
+        "votesUsual": "{{count}}，通常为{{usual}}",
+        "withDistance": "{{value}}（{{distance}}）"
+      },
+      "youGet": {
+        "summary": "哪些季度突出，以及最近一个的原因。",
+        "figures": "异常季度、疫情季度的出席率、最近的异常季度以及与正常水平的最大距离，附日期和来源。",
+        "comparison": "2002年以来的每个异常季度及其与正常水平的距离。",
+        "drill": "原因：表决、文件和出席与该季度通常水平的比较。"
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "2002年以来哪些季度异常？",
+      "lead": "每个季度与正常水平的距离，以时间线显示。",
+      "series": {
+        "largest": "与正常水平的最大距离",
+        "line": "{{from}}起为异常"
+      },
+      "explainer": "{{first}}年以来每个季度与正常水平的最大距离，不论方向，以标准差计。2.0处的线标出季度被视为异常的界限。表格列出每个季度的三项距离；负值表示低于正常水平。",
+      "table": {
+        "caption": "{{first}}年以来每个季度与正常水平的三项距离",
+        "quarter": "季度",
+        "votes": "表决",
+        "documents": "文件",
+        "attendance": "出席率"
       }
     },
     "ministers": {
-      "title": "各部的产出",
-      "finding": "{{period}}：产出文件最多的是{{ministry}}（{{count}}）",
-      "findingOne": "{{period}}：{{ministry}}产出了{{count}}份文件",
-      "explainer": "一年中每个季度产出的文件和政府法案。数据中的部门：{{ministries}}。"
+      "title": "大臣",
+      "lede": "各部向议会提交了什么，以及由谁领导。",
+      "summary": {
+        "top": "{{year}}年向议会提交法案最多的是{{ministry}}，共{{total}}项中的{{count}}项，其次是{{second}}，{{secondCount}}项。",
+        "only": "{{year}}年的全部{{count}}项政府法案都由{{ministry}}向议会提交。",
+        "half": "两者合计提交了全部政府法案的一半。",
+        "share": "两者合计提交了全部政府法案的{{share}}。",
+        "pick": "选择一个部，查看其大臣及其法案。"
+      },
+      "finding": {
+        "half": "{{year}}年{{first}}和{{second}}提交了政府一半的法案",
+        "share": "{{year}}年{{first}}和{{second}}提交了政府{{share}}的法案",
+        "only": "{{year}}年{{first}}提交了政府全部法案"
+      },
+      "figure": {
+        "total": "{{year}}年向议会提交的政府法案",
+        "top": "{{ministry}}的法案，各部中最多",
+        "second": "{{ministry}}的法案，第二",
+        "secondNone": "第二名部门的法案",
+        "ministers": "政府中的大臣"
+      },
+      "na": {
+        "oneMinistry": "今年只有一个部提交了法案。"
+      },
+      "note": "{{year}}年各部向议会提交的政府法案（propositions）。",
+      "source": "来源：各部生产力导出数据（propositions）；大臣及其法案来自政府职务导出数据（total_propositions）。",
+      "table": {
+        "caption": "{{year}}年各部的政府法案",
+        "share": "占全年法案的比例"
+      },
+      "drill": {
+        "title": "大臣及其法案",
+        "what": "大臣",
+        "link": "打开该部的所有大臣",
+        "more": "{{year}}年该部的大臣，以及每位大臣在任何部以大臣身份向议会提交的法案。",
+        "dated": "数据截至{{date}}。",
+        "item": "{{name}}，{{title}}（{{party}}）",
+        "detail": "以大臣身份提交{{count}}项法案 · 自{{date}}起任此职",
+        "detailNoCount": "数据中无法案数量 · 自{{date}}起任此职",
+        "none": "数据中没有大臣在{{year}}年于该部任职。"
+      },
+      "youGet": {
+        "summary": "哪些部向议会提交的法案最多，以及前两个部合计提交多少。",
+        "figures": "当年的法案、最活跃的两个部和政府中的大臣，附日期和来源。",
+        "comparison": "各部每个完整年份的法案，以及2015年以来各部的变化。",
+        "drill": "各部的大臣及其法案，每位都链接到其简介。"
+      },
+      "short": {
+        "statsradsberedningen": "首相办公室",
+        "arbetsmarknadsdepartementet": "劳工",
+        "finansdepartementet": "财政",
+        "forsvarsdepartementet": "国防",
+        "justitiedepartementet": "司法",
+        "klimatOchNaringslivsdepartementet": "气候与工商",
+        "kulturdepartementet": "文化",
+        "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施",
+        "socialdepartementet": "卫生与社会事务",
+        "utbildningsdepartementet": "教育与科研",
+        "utrikesdepartementet": "外交",
+        "infrastrukturdepartementet": "基础设施",
+        "miljodepartementet": "环境",
+        "miljoOchEnergidepartementet": "环境与能源",
+        "naringsdepartementet": "工商"
+      }
+    },
+    "ministersHistory": {
+      "title": "2015年以来各部提交了多少法案？",
+      "lead": "各部的政府法案，逐年。",
+      "explainer": "{{first}}年至{{last}}年各部每年提交的政府法案，使用该部当时的名称。",
+      "source": "来源：年度文件导出数据（doc_count），仅各部的行。"
+    },
+    "ministersTop": {
+      "title": "哪些大臣向议会提交的法案最多？",
+      "lead": "以大臣身份提交法案最多的现任大臣。",
+      "label": "{{name}}（{{party}}）",
+      "minister": "大臣",
+      "bills": "以大臣身份提交的政府法案",
+      "explainer": "每位现任大臣在其担任过的所有职务中以大臣身份向议会提交的政府法案。",
+      "note": "{{total}}位现任大臣中最多的{{shown}}位。",
+      "noteTie": "{{total}}位现任大臣中最多的{{shown}}位；并列第十的大臣全部显示。",
+      "noteAll": "全部{{total}}位现任大臣。",
+      "source": "来源：政府职务导出数据（total_propositions）。",
+      "table": {
+        "caption": "以大臣身份提交的政府法案，最多的{{shown}}位现任大臣"
+      }
     },
     "risk": {
+      "name": "风险",
+      "lede": "议员记录中的警示信号（如缺席），按政党汇总。",
       "title": "各党的平均风险分数",
-      "finding": "平均风险分数最高的是{{party}}的议员：{{score}}",
-      "explainer": "各党议员的平均风险分数，按议员人数加权。无党派议员不计入。统计的议员：{{members}}。"
+      "summary": {
+        "prompt": "风险分数提示需要仔细查看，而不是一种评判。",
+        "signs": "它汇总议员记录中的警示信号，主要是{{kind}}。",
+        "parties": "在各政党中，{{highest}}议员的平均分最高，为{{high}}；{{lowest}}最低，为{{low}}。",
+        "high": "{{members}}名议员中有{{high}}名处于高风险。",
+        "highOne": "{{members}}名议员中有1名处于高风险。",
+        "highNone": "{{members}}名议员中没有人处于高风险。"
+      },
+      "finding": "{{party}}议员的分数最高，主要原因是{{kind}}",
+      "kinds": {
+        "absence": "缺席",
+        "effectiveness": "有效性",
+        "discipline": "纪律",
+        "productivity": "生产力",
+        "collaboration": "协作"
+      },
+      "kindsInText": {
+        "absence": "缺席",
+        "effectiveness": "有效性",
+        "discipline": "党纪",
+        "productivity": "生产力",
+        "collaboration": "协作"
+      },
+      "levels": {
+        "LOW": "低",
+        "MEDIUM": "中",
+        "HIGH": "高"
+      },
+      "members": "议员",
+      "noParty": "无党派（{{count}}名）",
+      "noPartyOne": "无党派（1名）",
+      "figure": {
+        "high": "高风险议员，共{{members}}名（在任议员和候补议员）",
+        "medium": "中风险议员",
+        "commonKind": "在任议员记录的{{kindInText}}警示（一名议员可能有多条），最常见的信号",
+        "highestParty": "{{party}}的平均分，各政党中最高"
+      },
+      "note": "各党平均风险分数（0–100），涵盖在任议员和候补议员。没有可与上一届比较的分数记录。",
+      "ranges": "风险等级来自导出数据本身；在这些数据中，{{ranges}}。",
+      "range": {
+        "LOW": "低为{{from}}至{{to}}",
+        "MEDIUM": "中为{{from}}至{{to}}",
+        "HIGH": "高为{{from}}至{{to}}"
+      },
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：risk_score, risk_level, status）。",
+      "table": {
+        "caption": "各党平均风险分数及各等级议员人数"
+      },
+      "drill": {
+        "title": "分数最高的议员",
+        "what": "议员",
+        "more": "{{members}}名议员：低{{low}}，中{{medium}}，高{{high}}。分数从高到低；每个分数的提高原因：",
+        "member": "{{name}}（{{party}}）",
+        "independent": "无党派",
+        "detail": "分数{{score}} · {{raised}}",
+        "link": "分数如何计算（按警示信号类型）"
+      },
+      "raised": {
+        "absenceAndDiscipline": "缺席和党纪",
+        "mostlyAbsence": "主要是缺席",
+        "absence": "缺席",
+        "discipline": "党纪",
+        "other": "其他警示",
+        "none": "没有警示"
+      },
+      "method": {
+        "title": "分数如何计算",
+        "prompt": "风险分数提示需要仔细查看，而不是一种评判。分数来自Citizen Intelligence Agency的议员风险导出数据，它为Riksdag的每位议员和每位候补议员给出0至100的分数。",
+        "build": "分数按类型汇总议员记录中的警示，并结合该议员过去一年的缺席和投票记录。",
+        "levels": "每位议员的等级（低、中或高）来自导出数据本身，按原样显示。当前数据中各等级涵盖的分数列在图表下方。",
+        "kindsLead": "导出数据列出五类警示信号：",
+        "kinds": {
+          "absence": "缺席：在全体会议上错过投票。",
+          "discipline": "纪律：投票反对议员自己的政党。",
+          "others": "有效性、生产力和协作：导出数据列出了这些类型，但没有说明。部分警示属于导出数据未列出的类型。"
+        }
+      },
+      "youGet": {
+        "summary": "哪些政党的议员平均分最高，有多少议员处于高风险，以及哪些警示信号最常见。",
+        "figures": "高风险和中风险议员、最常见的警示信号和最高的政党平均分，附日期和来源。",
+        "comparison": "每个政党的平均风险分数及其各等级议员人数。",
+        "drill": "每个政党分数最高的议员及其原因，并链接到他们的个人资料。"
+      }
+    },
+    "riskKinds": {
+      "title": "哪些警示信号最常见？",
+      "lead": "按类型的警示：缺席、有效性、纪律、生产力、协作。",
+      "kind": "警示信号类型",
+      "warnings": "警示",
+      "explainer": "在任议员记录的警示，按类型；一名议员可能有多条。",
+      "unnamed": "另有{{count}}条警示属于导出数据未列出的类型。",
+      "unnamedOne": "另有1条警示属于导出数据未列出的类型。",
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations）。",
+      "table": {
+        "caption": "在任议员记录的警示，按类型"
+      }
+    },
+    "riskLevels": {
+      "title": "议员在各风险等级中如何分布？",
+      "lead": "各党的低、中、高。",
+      "explainer": "导出数据给出的各风险等级的议员（在任和候补），按政党：共{{count}}名。",
+      "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：risk_level, party）。",
+      "table": {
+        "caption": "各党各风险等级的议员人数"
+      }
     },
     "politician": {
-      "title": "各风险等级的议员",
-      "finding": "大多数议员的风险等级：{{level}}（{{total}}人中的{{count}}人）",
-      "explainer": "风险等级为低、中、高的议员人数。统计的议员：{{total}}。",
-      "levels": {
-        "low": "低",
-        "medium": "中",
-        "high": "高"
+      "name": "议员",
+      "lede": "议会每位议员在做什么：文件、投票和出席。",
+      "title": "过去一年撰写文件最多的议员",
+      "measure": "指标",
+      "measures": {
+        "documents": "文件",
+        "votes": "投票数",
+        "absence": "缺席"
+      },
+      "member": "议员",
+      "label": "{{name}}（{{party}}）",
+      "independent": "无党派",
+      "summary": {
+        "concentration": "少数议员撰写了议会的大部分文件。过去一年，{{members}}名议员中有{{half}}名撰写了其中一半，典型议员撰写了{{median}}份。",
+        "topParty": "在撰写最多的十人中，有{{count}}人来自{{party}}。",
+        "pick": "选择一位议员，查看其一年的数字并打开其简介。"
+      },
+      "finding": {
+        "documents": "过去一年，十名议员撰写了议会{{share}}的文件",
+        "documentsFew": "过去一年，{{count}}名议员撰写了议会{{share}}的文件",
+        "votes": "过去一年，{{count}}名议员投出{{votes}}票，是所有议员中最多的",
+        "votesOne": "过去一年投票最多的是{{name}}：{{votes}}票",
+        "absence": "过去一年缺席表决最多的是{{name}}：{{share}}"
+      },
+      "figure": {
+        "median": "典型议员过去一年撰写的文件",
+        "half": "撰写全部文件一半的议员",
+        "hundred": "撰写100份或以上的议员",
+        "serving": "现任议员"
+      },
+      "note": {
+        "documents": "按议员导出数据统计的过去一年撰写的文件（动议、质询及其他文件），最新文件{{date}}。",
+        "documentsNoDate": "按议员导出数据统计的过去一年撰写的文件（动议、质询及其他文件）。",
+        "votes": "过去一年在全体会议上投出的票。",
+        "absence": "过去一年每位议员缺席的全体会议表决比例。"
+      },
+      "notInRisk": "{{count}}名现任议员不在议员风险摘要中，因此没有投票数字。",
+      "notInRiskOne": "1名现任议员不在议员风险摘要中，因此没有投票数字。",
+      "source": "该指标最高的十名现任议员。来源：议员导出数据（view_riksdagen_politician_sample: documents_last_year, total_documents）和议员风险摘要（view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate）。",
+      "table": {
+        "caption": {
+          "documents": "最活跃的十名议员过去一年撰写的文件",
+          "votes": "投票最多的十名议员过去一年的投票数",
+          "absence": "缺席最多的十名议员过去一年的缺席比例"
+        }
+      },
+      "drill": {
+        "title": "过去一年的数字",
+        "what": "议员的一年",
+        "more": "完整记录在简介中。",
+        "documents": "过去一年的文件",
+        "documentsTotal": "文件总数",
+        "absence": "过去一年缺席表决",
+        "votes": "过去一年的投票",
+        "profile": "打开该议员的简介",
+        "notInRisk": "不适用：不在议员风险摘要中",
+        "none": "不适用：不在数据中"
+      },
+      "youGet": {
+        "summary": "议会的撰写有多集中：多少议员撰写了全部文件的一半，典型议员撰写多少。",
+        "figures": "典型议员的文件、撰写一半的议员、撰写100份或以上的议员和现任议员，附日期和来源。",
+        "comparison": "过去一年在文件、投票数或缺席方面最高的十名议员。",
+        "drill": "每位议员过去一年的数字，并链接到其简介。"
+      }
+    },
+    "politicianDocuments": {
+      "title": "大多数议员撰写多少文件？",
+      "lead": "按过去一年文件数量划分的议员。",
+      "documents": "过去一年的文件",
+      "members": "议员",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}}或以上",
+      "explainer": "按过去一年撰写的文件（动议、质询及其他文件）统计的现任议员：{{count}}名现任议员。",
+      "source": "来源：议员导出数据（view_riksdagen_politician_sample: documents_last_year）。",
+      "table": {
+        "caption": "按过去一年撰写文件数划分的现任议员"
+      }
+    },
+    "politicianLookup": {
+      "title": "查找议员",
+      "lead": "按姓名查找任何现任议员并打开其简介。",
+      "lookupLabel": "议员姓名",
+      "lookupButton": "查找",
+      "answer": "{{member}}过去一年撰写了{{documents}}份文件。打开简介查看完整记录。",
+      "noDocuments": "数据中没有{{member}}的文件数量。打开简介查看完整记录。",
+      "unknown": "没有该姓名的现任议员。请从列表中选择姓名。"
+    },
+    "politicianExperience": {
+      "title": "全体会议的经验如何？",
+      "lead": "按在议会年数划分的议员。",
+      "years": "在议会的年数",
+      "members": "议员",
+      "band": "{{from}}–{{to}}年",
+      "bandOne": "{{from}}年",
+      "bandUp": "{{from}}年或以上",
+      "explainer": "按在议会的全部天数换算的整年数统计的现任议员：{{count}}名现任议员。",
+      "source": "来源：议员导出数据（view_riksdagen_politician_sample: total_days_served_parliament）。",
+      "table": {
+        "caption": "按在议会年数划分的现任议员"
       }
     },
     "related": "更多仪表板",
     "allDashboards": "全部仪表板",
     "newViews": "表决、出席与委员会",
     "governmentAlignment": {
-      "title": "与政府一致的投票",
-      "pageTitle": "与政府一致的投票 | Riksdagsmonitor",
-      "lead": "各政党与政府投票一致的频率。",
-      "finding": "{{period}}：{{party}} 在 {{share}} 的表决中与政府投票一致",
-      "explainer": "各政党与执政党投票一致的表决比例。计入的表决：{{votes}}。表决较少时，一次表决就可能使比例大幅变化。"
+      "title": "与政府一致",
+      "pageTitle": "与政府一致 | Riksdagsmonitor",
+      "lede": "各政党与执政党投票一致的频率。",
+      "finding": {
+        "compare": "{{session}} 会期，{{top}} 与政府投票一致的次数多于 {{largest}}",
+        "most": "{{session}} 会期，在反对党中与政府投票一致最多的是 {{party}}"
+      },
+      "series": "{{session}} 与政府一致的投票",
+      "note": "{{session}} 会期的表决中，各政党与执政党（{{parties}}）投票一致的比例。这是拥有每次表决完整记录的最新会期。",
+      "dataNote": "数据日期是 {{session}} 会期的最后一次表决（{{votes}} 次）。之后的会期记录的表决太少，不予计算。",
+      "table": {
+        "caption": "{{session}} 会期各政党与政府一致的投票"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "各政党与政府一致的投票在各届任期中如何变化？",
+      "lead": "与政府一致的投票比例，2002 年以来按任期。",
+      "explainer": "从 {{first}} 到 {{last}} 各届任期中各政党与政府投票一致的比例；这些任期拥有每次表决的完整记录（计入的表决不少于 {{min}} 次）。之后的任期计入的表决太少，已略去。执政党：{{governments}}。",
+      "government": {
+        "alone": "{{years}} 由 {{parties}} 单独执政",
+        "many": "{{years}} 为 {{parties}}"
+      },
+      "table": {
+        "caption": "各届任期各政党与政府一致的投票比例，{{first}} 至 {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "最接近的表决",
-      "pageTitle": "最接近的表决 | Riksdagsmonitor",
-      "lead": "议会中赞成与反对差距最小的表决。",
-      "finding": "{{period}}：最接近的表决是关于 {{matter}}，差距为 {{margin}}",
-      "narrow": "差距不超过 {{margin}}",
-      "explainer": "每次表决中议会全体会议赞成与反对的差距，从小到大排列。期间内的表决：{{votes}}。每个事项都链接到相关文章，或 data.riksdagen.se 上的表决。"
+      "title": "接近的表决",
+      "pageTitle": "接近的表决 | Riksdagsmonitor",
+      "lede": "全体会议上以最小差距决定的表决。",
+      "finding": {
+        "one": "在 {{session}} 会期，有 1 次表决仅以一票之差决定",
+        "many": "在 {{session}} 会期，有 {{count}} 次表决仅以一票之差决定",
+        "closest": "在 {{session}} 会期，最接近的表决以 {{margin}} 票之差决定"
+      },
+      "countWords": { "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10" },
+      "matter": "{{title}}（{{report}}）",
+      "label": "{{matter}}，{{date}}",
+      "detail": "赞成 {{yes}}，反对 {{no}}",
+      "note": "{{session}} 会期最接近的表决。这是拥有每次表决完整记录的最新会期，按差距从小到大排列。每个条形代表差距；赞成与反对数显示在旁边。差距相同时，较新的排在前面。",
+      "leftOut": "赞成或反对票不足半数议员的表决未列入（本届会期 {{count}} 次）；其中最接近的 {{report}}（{{yes}}–{{no}}）有 {{abstain}} 名议员弃权。",
+      "dataNote": "数据日期是 {{session}} 会期的最后一次表决。之后的会期记录的表决太少，无法排名。",
+      "table": {
+        "caption": "{{session}} 会期最接近的表决"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "每个会期有多少次接近的表决？",
+      "lead": "以不到 10 票之差获胜的表决，自 2002/03 会期起逐个会期显示。",
+      "series": "接近的表决",
+      "explainer": "从 {{first}} 到 {{last}} 每个会期中以不到 {{margin}} 票之差获胜的表决数量；这些会期拥有每次表决的完整记录（记录的表决不少于 {{min}} 次）。投赞成或反对票的议员不到席位一半的表决，不计为接近的表决。",
+      "table": {
+        "caption": "每个会期的表决与接近的表决，{{first}} 至 {{last}}",
+        "session": "会期",
+        "votes": "表决",
+        "close": "接近的表决",
+        "share": "接近的比例"
+      }
     },
     "attendance": {
       "title": "出席",
       "pageTitle": "出席 | Riksdagsmonitor",
-      "lead": "各政党议员出席议会表决的频率。",
-      "finding": "{{period}}：{{party}} 出席率最高，出席了 {{share}} 的表决",
-      "explainer": "各政党投票中议员出席的比例。计入的表决：{{votes}}。可在下方查找议员。",
+      "lede": "各政党议员在全体会议表决时出席的频率。",
+      "finding": "{{year}}年，每个政党都出席了全体会议至少 {{share}} 的表决",
+      "series": "{{year}}年出席",
+      "note": "{{year}}年各政党议员实际投出而非缺席的票数比例。来自 CIA 政党年度投票导出数据。",
+      "fullYear": "{{year}}年是数据中最新的完整年份（{{next}}年尚未结束）。",
+      "table": {
+        "caption": "{{year}}年各政党的表决出席率",
+        "present": "出席"
+      }
+    },
+    "attendanceMember": {
+      "title": "一位议员的出席频率如何？",
+      "lead": "按姓名查找任意议员，查看其过去一年的出席情况。",
       "lookupLabel": "查找议员",
       "lookupButton": "显示出席情况",
-      "member": "{{name}} 在此期间出席了 {{share}} 的表决。",
-      "memberNone": "此期间没有 {{name}} 的表决记录。",
+      "member": "{{name}}（{{party}}）在过去一年出席了 {{share}} 的表决。",
+      "memberNone": "过去一年没有 {{name}} 的表决记录。",
       "memberUnknown": "没有该姓名的议员。请从列表中选择姓名。"
+    },
+    "attendanceYears": {
+      "title": "自2002年以来，各政党的出席情况有何变化？",
+      "lead": "每个政党一条线，逐年显示；2020–21年因疫情期间的配对协议而下降。",
+      "explainer": "{{first}}年至{{last}}年各政党逐年的表决出席率，保留一位小数。来自 CIA 政党年度投票导出数据。空白表示该政党当年没有投票。",
+      "table": {
+        "caption": "各政党逐年出席率，{{first}}–{{last}}年"
+      }
     },
     "committeeWorkload": {
       "title": "委员会工作量",
       "pageTitle": "委员会工作量 | Riksdagsmonitor",
-      "lead": "议会各委员会收到的事项和提交的报告。",
-      "finding": "{{period}}：{{committee}} 收到的事项最多（{{count}}）",
-      "explainer": "各委员会当年收到的事项和提交的报告。收到的事项：{{received}}。提交的报告：{{reported}}。"
+      "lede": "各委员会向全院会议提交的报告数量。",
+      "finding": "{{year}}年提交报告最多的是{{committee}}：{{count}}",
+      "series": "{{year}}年提交的报告",
+      "note": "{{year}}年发布的委员会报告，按委员会统计，以 CIA 委员会决定导出数据中的记录为准。",
+      "dataNote": "数据日期是{{year}}年最新一份报告的日期，{{year}}年是数据中最新的完整年份（{{next}}年尚未结束）。",
+      "table": {
+        "caption": "{{year}}年各委员会提交的报告"
+      },
+      "formalNames": {
+        "au": "劳动力市场委员会",
+        "bou": "住房委员会",
+        "cu": "民事委员会",
+        "fiu": "财政委员会",
+        "fou": "国防委员会",
+        "juu": "司法委员会",
+        "kru": "文化委员会",
+        "ku": "宪法委员会",
+        "lu": "法律委员会",
+        "mju": "环境与农业委员会",
+        "nu": "工业与贸易委员会",
+        "sfu": "社会保险委员会",
+        "sku": "税务委员会",
+        "sou": "卫生与福利委员会",
+        "tu": "交通与通信委员会",
+        "ubu": "教育委员会",
+        "uu": "外交委员会"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "各委员会收到多少，又提交多少？",
+      "lead": "按委员会和年份列出的收到的文件与提交的报告。",
+      "series": "{{year}}年收到的文件",
+      "detail": {
+        "one": "提交报告 {{count}} 份",
+        "other": "提交报告 {{count}} 份"
+      },
+      "explainer": "{{year}}年各常设委员会收到的文件（来自 CIA 委员会文件年度导出数据）和提交的报告（以 CIA 委员会决定导出数据中的记录为准）。联合委员会不包括在内。",
+      "table": {
+        "caption": "{{year}}年各委员会收到的文件和提交的报告",
+        "received": "收到的文件"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "订阅",
     "signIn": "登录",
     "whatYouGet": "此仪表板能为你提供什么",
+    "youGet": {
+      "lead": "订阅者还能看到：",
+      "summary": { "title": "简而言之", "text": "用两三句话说明数据显示了什么、发生了哪些变化。" },
+      "figures": { "title": "关键数字", "text": "可连同日期和来源一起复制的数字，以及一行引用文字。" },
+      "comparison": { "title": "对比", "text": "这些数字与之前某一时期或彼此之间的比较。" },
+      "drill": { "title": "数字背后有什么", "text": "选择一个条形，查看其背后的详细信息。" }
+    },
     "freeLead": "免费仪表板对所有人开放：",
     "freeNames": {
       "attendance": "出席",
       "closeVotes": "接近的表决",
-      "governmentAlignment": "与政府一致的投票",
+      "governmentAlignment": "与政府一致",
       "committeeWorkload": "委员会工作量"
     },
     "ended": "你的订阅已结束。续订后即可再次打开此仪表板。",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "出席",
       "closeVotes": "接近的表决",
-      "governmentAlignment": "与政府一致的投票",
+      "governmentAlignment": "与政府一致",
       "committeeWorkload": "委员会工作量",
       "parties": "政党",
       "coalitions": "联盟",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "议会一年中何时投票、辩论和决策最多。",
       "anomalyDetection": "明显偏离常态的表决和模式，以及它们为何突出。",
       "risk": "长期缺席或频繁投反对票等迹象，逐一解释。"
+    }
+  },
+  "profiles": {
+    "crumbLabel": "面包屑导航",
+    "member": {
+      "role": "议会议员",
+      "failed": "无法加载该议员的数字。上方的免费数字仍然有效。",
+      "forParty": "{{party}}",
+      "noParty": "无党派",
+      "summary": {
+        "lead": "{{name}}代表{{party}}，已在议会任职{{years}}年。",
+        "leadOne": "{{name}}代表{{party}}，已在议会任职1年。",
+        "leadNoDays": "{{name}}代表{{party}}。",
+        "present": "过去一年出席了{{present}}的表决，{{comparison}}。",
+        "presentAlone": "过去一年出席了{{present}}的表决。",
+        "rebelNone": "过去一年没有违背党的路线投票。",
+        "rebel": "过去一年在{{rate}}的投票中违背了党的路线。",
+        "notInRisk": "议员风险摘要中没有该议员过去一年的投票。",
+        "documents": "过去一年撰写了{{documents}}份文件；典型议员撰写了{{median}}份。"
+      },
+      "compare": {
+        "more-more": "多于政党和全体会议",
+        "less-less": "少于政党和全体会议",
+        "same-same": "与政党和全体会议相当",
+        "more-less": "多于政党但少于全体会议",
+        "less-more": "少于政党但多于全体会议",
+        "more-same": "多于政党，与全体会议相当",
+        "less-same": "少于政党，与全体会议相当",
+        "same-more": "与政党相当，多于全体会议",
+        "same-less": "与政党相当，少于全体会议",
+        "chamber": { "more": "多于全体会议", "less": "少于全体会议", "same": "与全体会议相当" }
+      },
+      "figure": {
+        "present": "过去一年出席的表决",
+        "rebel": "过去一年违背党的路线的投票",
+        "votes": "过去一年在全体会议上的投票",
+        "documents": "过去一年撰写的文件；典型议员撰写了{{median}}份",
+        "documentsAlone": "过去一年撰写的文件"
+      },
+      "na": {
+        "notInRisk": "不可用：该议员不在包含过去一年出席情况的摘要中。",
+        "noParty": "不适用：该议员不属于任何政党。",
+        "documents": "数据中没有该议员的文件数量。"
+      },
+      "bars": {
+        "title": "出席：{{name}}、政党和全体会议",
+        "titleChamber": "出席：{{name}}和全体会议",
+        "note": "出席表决的比例：{{name}}为过去一年，{{party}}和整个全体会议为{{year}}年。",
+        "noteChamber": "出席表决的比例：{{name}}为过去一年，整个全体会议为{{year}}年。",
+        "chamber": "全体会议"
+      }
+    },
+    "minister": {
+      "summary": "{{name}}自{{since}}起代表{{party}}担任{{title}}，以大臣身份向议会提交了{{count}}项法案。",
+      "ministry": "{{ministry}}在{{year}}年提交了{{bills}}项法案，数量排名{{rank}}。",
+      "ministryTop": "{{ministry}}在{{year}}年提交了{{bills}}项法案，各部中最多。",
+      "figure": { "bills": "以大臣身份向议会提交的政府法案", "documents": "过去一年的文件", "days": "现任职务天数", "ministry": "{{year}}年{{ministry}}的法案" },
+      "bars": { "title": "{{year}}年该部的法案数量排名{{rank}}", "titleTop": "{{year}}年该部的法案数量最多", "titleNone": "{{year}}年提交法案最多的部", "note": "{{year}}年各部向议会提交的政府法案：最多的五个部，以及本部。", "own": "{{ministry}}（本部）" },
+      "ordinals": { "2": "第二", "3": "第三", "4": "第四", "5": "第五", "6": "第六", "7": "第七", "8": "第八", "9": "第九", "10": "第十", "11": "第十一" },
+      "na": { "bills": "数据中没有该大臣的法案数量。", "documents": "数据中没有该大臣的文件数量。", "days": "数据中没有该大臣的任职天数。", "ministry": "该部在数据的最新年份没有提交法案。" },
+      "failed": "无法加载该大臣的数据。上方的免费数据仍然有效。"
+    },
+    "facts": { "party": "政党", "daysInRiksdag": "在议会天数", "ministerSince": "任大臣自", "daysInOffice": "任职天数" },
+    "parties": { "independent": "无党派" },
+    "free": {
+      "member": { "title": "免费：过去一年的出席", "label": "截至数据日期的12个月内，该议员出席的议会表决所占比例" },
+      "minister": { "title": "免费：以大臣身份提交的法案", "label": "该大臣在所有职务中以大臣身份至数据日期向议会提交的政府法案" }
+    },
+    "asOf": "数据截至",
+    "source": "来源：CIA开放数据，基于议会记录编制。",
+    "reasons": {
+      "notInRiskSummary": "暂无：该议员不在包含过去一年出席情况的汇总中。",
+      "noAbsenceRate": "暂无：汇总中没有该议员的出席数据。",
+      "noBillCount": "暂无：数据中没有该大臣的法案数量。"
+    },
+    "roles": { "memberTitle": "委员会与职务", "ministerTitle": "担任职务", "noDates": "数据中没有日期，因此每项职务显示其总天数，过去和现在的合计。", "daysInTotal": "天（合计）", "since": "自" },
+    "roleNames": {
+      "ledamot": "委员", "suppleant": "候补委员", "extraSuppleant": "额外候补委员", "deputerad": "代表", "ordforande": "主席",
+      "viceOrdforande": "副主席", "forsteViceOrdforande": "第一副主席", "andreViceOrdforande": "第二副主席", "tredjeViceOrdforande": "第三副主席",
+      "ersattare": "替补", "personligSuppleant": "个人候补委员", "personligErsattare": "个人替补", "revisor": "审计员", "revisorssuppleant": "候补审计员",
+      "kvittningsperson": "配对联络人", "gruppledare": "党团领袖", "forsteViceGruppledare": "党团第一副领袖", "andreViceGruppledare": "党团第二副领袖",
+      "partiledare": "党魁", "partisekreterare": "党秘书长", "tillforordnadPartisekreterare": "代理党秘书长", "sprakror": "党发言人"
+    },
+    "titles": {
+      "statsminister": "首相", "statsrad": "大臣", "arbetsmarknadsminister": "劳工大臣",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "劳工大臣兼代理气候与环境大臣",
+      "bistandsOchUtrikeshandelsminister": "国际发展合作与对外贸易大臣", "civilminister": "公共行政大臣",
+      "energiOchNaringsminister": "能源与工商大臣", "euMinister": "欧盟事务大臣", "finansmarknadsminister": "金融市场大臣",
+      "finansminister": "财政大臣", "forsvarsminister": "国防大臣", "gymnasieHogskoleOchForskningsminister": "高中、高等教育与科研大臣",
+      "infrastrukturOchBostadsminister": "基础设施与住房大臣", "jamstalldhetsminister": "性别平等大臣", "justitieminister": "司法大臣",
+      "klimatOchMiljominister": "气候与环境大臣", "kulturminister": "文化大臣", "landsbygdsminister": "农村事务大臣",
+      "migrationsminister": "移民大臣", "ministerForCiviltForsvar": "民防大臣", "sjukvardsminister": "医疗大臣",
+      "socialminister": "社会事务大臣", "socialtjanstminister": "社会服务大臣", "utbildningsOchIntegrationsminister": "教育与融合大臣",
+      "utrikesminister": "外交大臣", "aldreOchSocialforsakringsminister": "老年人与社会保险大臣"
+    },
+    "ministries": {
+      "statsradsberedningen": "首相办公室", "arbetsmarknadsdepartementet": "劳工部", "finansdepartementet": "财政部",
+      "forsvarsdepartementet": "国防部", "infrastrukturdepartementet": "基础设施部", "justitiedepartementet": "司法部",
+      "klimatOchNaringslivsdepartementet": "气候与工商部", "kulturdepartementet": "文化部",
+      "landsbygdsOchInfrastrukturdepartementet": "农村事务与基础设施部", "miljodepartementet": "环境部", "miljoOchEnergidepartementet": "环境与能源部",
+      "naringsdepartementet": "工商部", "socialdepartementet": "卫生与社会事务部", "utbildningsdepartementet": "教育与科研部",
+      "utrikesdepartementet": "外交部"
+    },
+    "locked": {
+      "title": "数据和投票记录仅供订阅者查看",
+      "leadMember": "以上内容全部免费。订阅者还能看到该议员的：",
+      "leadMinister": "以上内容全部免费。订阅者还能看到该大臣的：",
+      "member": { "figures": "可直接复制和引用的关键数据", "comparison": "出席情况与政党和议会相比如何", "votes": "逐次表决的投票记录", "against": "违背党的路线投票的频率" },
+      "minister": { "figures": "可直接复制和引用的关键数据", "comparison": "该部与其他部相比如何", "posts": "担任过的每一个职位" },
+      "subscribe": "订阅以查看完整资料",
+      "signIn": "已经订阅？登录"
+    },
+    "related": "其他数据看板",
+    "gate": {
+      "ended": "你的订阅已结束。续订后即可再次查看完整资料。",
+      "unavailable": "目前无法核实你的订阅，因此只显示此资料的免费部分。请稍后再试。"
+    },
+    "view": {
+      "cite": "引用方式：Riksdagsmonitor，{{name}}的资料，数据截至{{date}}，{{url}}",
+      "citeNoDate": "引用方式：Riksdagsmonitor，{{name}}的资料，{{url}}",
+      "activity": "最新动态",
+      "show": "显示",
+      "tabs": { "votes": "表决" },
+      "votes": {
+        "note": "本届任期内的每一次表决，最新的在前。",
+        "loading": "正在加载投票记录…",
+        "failed": "无法加载投票记录。",
+        "retry": "重试",
+        "empty": "本届任期内没有该议员的表决记录。",
+        "missing": "该议员暂无投票记录。将在下一次夜间更新后添加。",
+        "yes": "投赞成票", "no": "投反对票", "abstain": "弃权", "absent": "缺席"
+      }
     }
   }
 }

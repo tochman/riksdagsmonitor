@@ -1,0 +1,11 @@
+{
+  "stage": "code-generation",
+  "unit": "u13-election-cycle",
+  "upstream_ids": ["AC12.1.1", "AC12.1.2", "AC12.1.3", "AC12.1.4"],
+  "coverage": [
+    { "id": "AC12.1.1", "status": "OK", "target": "src/browser/dashboard-views/existing/election-cycle.ts" },
+    { "id": "AC12.1.2", "status": "OK", "target": "tests/public-pages/dashboard-gate-offer.test.ts" },
+    { "id": "AC12.1.3", "status": "OK", "target": "tests/public-pages/election-cycle-page.test.ts" },
+    { "id": "AC12.1.4", "status": "OK", "target": "docs/features/epic-01-parliament-dashboards.md" }
+  ]
+}

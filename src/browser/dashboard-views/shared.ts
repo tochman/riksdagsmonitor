@@ -9,9 +9,10 @@
  * @license Apache-2.0
  */
 
-import type { CsvSource, ViewContext } from '../dashboard-framework/types.js';
+import type { CsvSource, Translate, ViewContext } from '../dashboard-framework/types.js';
 import { formatValue, viewTextKey } from '../dashboard-framework/model.js';
 import type { CSVRow } from '../shared/types.js';
+import { NO_PARTY, partyLabel } from './existing/common.js';
 
 const CIA_SAMPLE_DATA = 'service.data.impl/sample-data/';
 
@@ -54,6 +55,34 @@ export function cellNumber(row: CSVRow, key: string): number | null {
 /** A CSV cell as trimmed text. */
 export function cellText(row: CSVRow, key: string): string {
   return String(row[key] ?? '').trim();
+}
+
+/**
+ * A party's name in the reader's language ("Social Democrats"); the code
+ * alone when its name is unknown.
+ */
+export function partyFullName(code: string, text: Translate): string {
+  const nameKey = `home.parties.${code}`;
+  const name = text(nameKey);
+  return name === nameKey || name === '' ? code : name;
+}
+
+/**
+ * A party as the charts label it: "Social Democrats (S)"; the code alone when
+ * its name is unknown (US-0106 U4; shared with Government alignment in U6).
+ */
+export function partyName(code: string, text: Translate): string {
+  if (code === NO_PARTY) return partyLabel(code, text);
+  const name = partyFullName(code, text);
+  return name === code ? code : `${name} (${code})`;
+}
+
+/**
+ * Items as one list in the reader's language ("M, L, C and KD"). English
+ * follows the site's British spelling, so it has no comma before "and".
+ */
+export function listText(items: readonly string[], lang: string): string {
+  return new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjunction' }).format(items);
 }
 
 /** A value formatted for the reader in the view's language. */

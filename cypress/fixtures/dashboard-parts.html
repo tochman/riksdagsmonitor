@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  Test-only fixture page (US-0106 U1, plan Steps 17-18). It mounts one
+  dashboard view with every new part of the view contract: "In short", key
+  figures with Copy, the data date and citation, value bars with a thin
+  comparison bar, and the drill-down panel. Party and member names are
+  placeholders. The spec serves this file with cy.intercept at
+  /__rm-test__/dashboard-parts.html on the Vite dev server, which compiles
+  the framework's TypeScript on request. It is not a Vite build input, so it
+  never reaches the built site.
+
+  Query: ?lang=ar|en|sv (text and direction), ?theme=dark|light.
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard parts fixture</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="rm-skip-link" href="#main">Skip to content</a>
+<main id="main" class="rm-wrap">
+<h1 class="rm-dashboard-name">Parties</h1>
+<section class="rm-dashboard" data-rm-dashboard data-testid="dashboard-parts-fixture">
+<h2 data-rm-part="heading">Parties</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead">How each party has voted, proposed and won votes over time.</p>
+</section>
+</main>
+<script type="module">
+  import { renderDashboard } from '/src/browser/dashboard-framework/index.ts';
+  import { parseDataDates } from '/src/browser/dashboard-framework/data-dates.ts';
+
+  const params = new URLSearchParams(window.location.search);
+  const lang = ['ar', 'sv'].includes(params.get('lang')) ? params.get('lang') : 'en';
+  const theme = params.get('theme') === 'dark' ? 'dark' : 'light';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dataset.theme = theme;
+
+  const messages = (await import(`/src/browser/i18n/locales/${lang}.json`)).default;
+  const text = (key, values = {}) => {
+    const found = key.split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), messages);
+    const template = typeof found === 'string' ? found : key;
+    return template.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, name) => String(values[name] ?? ''));
+  };
+
+  const ROWS = [
+    { party: 'Party A', votes: 120, earlier: 90 },
+    { party: 'Party B', votes: 90, earlier: null },
+    { party: 'Party C', votes: 60, earlier: 75 },
+  ];
+  const ITEMS = {
+    'Party A': { more: 'Two members voted against the party line.', items: [
+      { name: 'Member 1', detail: '4 votes against', href: '/politician-dashboard.html?id=placeholder-1' },
+      { name: 'Member 2', detail: '1 vote against' },
+    ] },
+    'Party B': { items: [], why: 'No member of Party B voted against the party line.' },
+  };
+  // The test sets window.__rmDrillFail to make the next drill-down load fail once.
+  const drillLoad = (bar) => new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (window.__rmDrillFail) {
+        window.__rmDrillFail = false;
+        reject(new Error('fixture failure'));
+        return;
+      }
+      resolve(ITEMS[bar.label] ?? { items: [] });
+    }, 150);
+  });
+
+  const view = {
+    id: 'parties',
+    slug: 'parties',
+    sources: { votes: { path: '/cia-data/summaries/parties-fixture.csv' } },
+    periods: () => [{ id: '2025', label: '2025' }, { id: '2024', label: '2024' }],
+    defaultPeriod: () => '2025',
+    build: (_data, period) => ({
+      finding: `Party A was on the winning side most often in ${period}`,
+      summary: 'Party A won the most votes. Party B won fewer than in 2021, and Party C more.',
+      figures: [
+        { key: 'total', label: 'Votes held', value: 270, unit: 'count', previous: 250 },
+        { key: 'share', label: 'Party A winning share', value: 0.62, unit: 'percent', previous: 0.58 },
+        { key: 'missing', label: 'Votes decided by one vote', value: null, unit: 'count', reason: 'dashboardFramework.na.reason' },
+      ],
+      chart: {
+        type: 'bar',
+        labels: ROWS.map((r) => r.party),
+        series: [{ label: period, data: ROWS.map((r) => r.votes) }],
+        unit: 'count',
+        horizontal: true,
+        labelHeading: 'Party',
+      },
+      comparison: { label: '2021', data: ROWS.map((r) => r.earlier) },
+      drill: { title: 'members who voted against the party', what: 'the members', load: drillLoad, link: { href: '/open-data/', text: 'Every vote against the party line' } },
+      explainer: 'Votes on which each party was on the winning side.',
+    }),
+  };
+
+  await renderDashboard(view, document.querySelector('[data-rm-dashboard]'), {
+    text,
+    lang,
+    load: async () => ({ ok: true, tables: { votes: [] } }),
+    loadDates: async () => parseDataDates({
+      files: { 'parties-fixture.csv': { asOf: '2025-12-19', source: 'ballots.csv', rule: 'newest-record' } },
+    }),
+  });
+  document.body.dataset.rmFixtureReady = 'true';
+</script>
+</body>
+</html>

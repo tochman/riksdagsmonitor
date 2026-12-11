@@ -99,8 +99,10 @@ const KEYWORDS: Readonly<Record<StaticPageFamily, Readonly<Record<Language, stri
     sv: 'parlamentariskt instrumentpanel, politisk analys, röstningsmönster, partiprestation, riksdagsledamotsrankning, valprognoser, Sveriges riksdag',
   },
   politician: {
-    en: 'politician analytics, MP productivity, career trajectory, riksdag politicians, Swedish parliament, legislative output, committee activity',
-    sv: 'politikeranalys, riksdagsledamots produktivitet, karriärbana, riksdagspolitiker, Sveriges riksdag, lagstiftningsproduktion, utskottsaktivitet',
+    // US-0106 U12: the page shows what each member does (documents, votes,
+    // attendance, years in the Riksdag), not "productivity" or "influence".
+    en: 'riksdag members, Swedish parliament, member documents, votes, attendance, years in the Riksdag, member profiles',
+    sv: 'riksdagsledamöter, Sveriges riksdag, ledamöternas dokument, röster, närvaro, år i riksdagen, ledamotsprofiler',
   },
 };
 
@@ -290,8 +292,8 @@ function pageAbout(family: StaticPageFamily, lang: Language): string {
       sv: 'Parlamentariskt analyspanel',
     },
     politician: {
-      en: 'Politician career and productivity analytics',
-      sv: 'Politikers karriär- och produktivitetsanalys',
+      en: 'What each member of the Riksdag does',
+      sv: 'Vad varje riksdagsledamot gör',
     },
   };
   return PAGE_ABOUT[family][lang];

@@ -4,7 +4,9 @@
  * the reader, works out each key figure's change against the previous period,
  * and resolves what a view shows for a period. The heading is the view's
  * finding, or its descriptive title when the period has no data or the view
- * has no finding to give.
+ * has no finding to give. US-0106 U1: a figure with no value (a zero or empty
+ * denominator) is "n/a" with its reason, never 0 (FR2.4). The model stays
+ * pure; the texts built from it live in `parts.ts`.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -47,13 +49,13 @@ function roundTenth(value: number): number {
 
 /** The change against the earlier value: `+3 points`, `−12`, no change, or no earlier period. */
 export function formatChange(
-  current: number,
+  current: number | null,
   previous: number | null | undefined,
   unit: ValueUnit,
   text: Translate,
   lang: string,
 ): string {
-  if (previous === null || previous === undefined) return text('dashboardFramework.change.none');
+  if (!hasValue(current) || !hasValue(previous)) return text('dashboardFramework.change.none');
   const diff = roundTenth(current - previous);
   if (diff === 0) return text('dashboardFramework.change.same');
   const digits = unit === 'count' ? 0 : 1;
@@ -85,6 +87,33 @@ export function resolvePeriod<D>(view: DashboardView<D>, data: D, periodId: stri
     return { ...figure, previous: match ? match.value : null };
   });
   return { empty: false, result, figures };
+}
+
+/** `part` as a percentage of `whole`, or `null` (never 0) when `whole` is zero or either is missing (FR2.4). */
+export function percentOf(part: number | null | undefined, whole: number | null | undefined): number | null {
+  if (part === null || part === undefined || whole === null || whole === undefined) return null;
+  if (!Number.isFinite(part) || !Number.isFinite(whole) || whole === 0) return null;
+  return (part / whole) * 100;
+}
+
+/** Whether a figure has a value to show; `null`, `NaN` and infinities do not. */
+export function hasValue(value: number | null | undefined): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+/** What a figure shows: its value, or "n/a" with the reason it has none (FR2.4). */
+export interface FigureDisplay {
+  readonly value: string;
+  readonly reason: string | null;
+}
+
+/** The figure as the reader sees it: its value, or "n/a" and why. */
+export function figureDisplay(figure: Figure, context: ViewContext): FigureDisplay {
+  if (hasValue(figure.value)) return { value: formatValue(figure.value, figure.unit, context.lang), reason: null };
+  return {
+    value: context.text('dashboardFramework.na.value'),
+    reason: context.text(figure.reason ?? 'dashboardFramework.na.reason'),
+  };
 }
 
 /** The page heading: the finding, or the descriptive title when there is none. */

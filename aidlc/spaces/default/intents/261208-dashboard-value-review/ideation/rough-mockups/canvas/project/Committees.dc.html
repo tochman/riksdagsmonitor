@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Committees dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,2300px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const doc = (id, title, status) => ({ name: 'Report ' + id + ': ' + title, detail: status });
+    return { d: {
+      name: 'Committees', slug: 'committees', access: 'Subscribers', free: false,
+      lede: 'What each of the 15 committees produced, who sits on it, and how that compares over time.',
+      summary: 'Justice and Finance carry the heaviest load this term, and Justice has grown fastest since the last term. Most reports pass the chamber as the committee proposed. Pick a committee to see its latest reports and how the chamber decided.',
+      figures: [
+        { value: '1,284', label: 'Committee reports this term so far' },
+        { value: '+38 %', label: 'Growth in Justice Committee reports since last term' },
+        { value: '91 %', label: 'Reports the chamber passed as proposed' },
+        { value: '15', label: 'Committees, 17 members each' }
+      ],
+      asOf: '7 December 2026',
+      finding: 'Justice has overtaken Finance as the busiest committee this term',
+      chartNote: 'Committee reports delivered in the chosen period. Sample figures.',
+      kind: 'bars',
+      trend: { label: 'Period', options: ['This term', 'Last term', 'Since 2010'], picked: 0 },
+      drill: true, drillWhat: 'the reports', drillTitle: 'latest reports and decisions', drillLink: 'Open every report from this committee', openIndex: 0,
+      rows: [
+        { label: 'Justice', value: 172, display: '172', more: 'Showing the 4 most recent of 172 reports.', items: [doc('JuU12', 'stricter sentences for gang crime', 'Passed as proposed, 26 November 2026'), doc('JuU11', 'camera surveillance', 'Passed with changes, 19 November 2026'), doc('JuU10', 'police powers at borders', 'Passed as proposed, 12 November 2026'), doc('JuU9', 'victim support', 'Sent back to the committee, 5 November 2026')] },
+        { label: 'Finance', value: 164, display: '164', more: 'Showing 1 of 164 reports.', items: [doc('FiU1', 'state budget frame', 'Passed as proposed, 25 November 2026')] },
+        { label: 'Social Insurance', value: 121, display: '121', more: 'Showing 1 of 121 reports.', items: [doc('SfU8', 'parental benefit', 'Passed as proposed, 20 November 2026')] },
+        { label: 'Health and Welfare', value: 112, display: '112', more: 'Showing 1 of 112 reports.', items: [doc('SoU6', 'elderly care staffing', 'Passed with changes, 18 November 2026')] },
+        { label: 'Transport', value: 96, display: '96', more: 'Showing 1 of 96 reports.', items: [doc('TU4', 'rail maintenance', 'Passed as proposed, 13 November 2026')] },
+        { label: 'Education', value: 88, display: '88', more: 'Showing 1 of 88 reports.', items: [doc('UbU5', 'school grades', 'Passed as proposed, 11 November 2026')] },
+        { label: 'Environment and Agriculture', value: 85, display: '85', more: 'Showing 1 of 85 reports.', items: [doc('MJU3', 'wolf management', 'Passed as proposed, 6 November 2026')] },
+        { label: 'Defence', value: 61, display: '61', more: 'Showing 1 of 61 reports.', items: [doc('FöU2', 'NATO host nation support', 'Passed as proposed, 4 November 2026')] }
+      ],
+      moreCharts: [
+        { title: 'Which committees work on the same matters?', shows: 'Committees joined where they handle shared matters.' },
+        { title: 'How productive is each committee?', shows: 'Reports per member and per month, 2020 to 2026.' },
+        { title: 'How often does the chamber follow the committee?', shows: 'Share of reports passed as proposed, per committee.' },
+        { title: 'When in the year do committees deliver?', shows: 'Reports per month, all committees.' }
+      ],
+      related: ['Committee workload', 'Ministers', 'Seasonal patterns']
+    } };
+  }
+}
+</script>
+</body>
+</html>

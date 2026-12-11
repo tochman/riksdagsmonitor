@@ -1,0 +1,32 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-profile-foundation",
+  "upstream_ids": [
+    "AC1.5.1",
+    "AC1.5.2",
+    "AC1.5.3",
+    "AC1.5.4"
+  ],
+  "coverage": [
+    {
+      "id": "AC1.5.1",
+      "status": "OK",
+      "target": "scripts/generate-content-pages/profiles.ts"
+    },
+    {
+      "id": "AC1.5.2",
+      "status": "OK",
+      "target": "tests/generate-content-pages/profiles.test.ts"
+    },
+    {
+      "id": "AC1.5.3",
+      "status": "OK",
+      "target": "src/browser/profiles/profile-view.ts"
+    },
+    {
+      "id": "AC1.5.4",
+      "status": "OK",
+      "target": "tests/profiles/profile-gate.test.ts"
+    }
+  ]
+}

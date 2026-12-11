@@ -1,0 +1,29 @@
+{
+  "stage": "code-generation",
+  "unit": "u7-committee-workload",
+  "upstream_ids": [
+    "AC6.1.1",
+    "AC6.1.2",
+    "AC6.1.3"
+  ],
+  "coverage": [
+    {
+      "id": "AC6.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/committee-workload.ts",
+      "evidence": "tests/dashboard-views/committee-workload.test.ts, tests/public-pages/committee-workload-page.test.ts, cypress/e2e/dashboards-direction-a.cy.js, cypress/e2e/dashboard-framework.cy.js"
+    },
+    {
+      "id": "AC6.1.2",
+      "status": "OK",
+      "target": "scripts/build-dashboard-summaries/modules/committee-workload.ts",
+      "evidence": "dated 2025-12-29, the newest report of the newest full year, rule newest-record; tests/dashboard-summaries/committee-workload-module.test.ts, tests/dashboard-framework/data-dates.test.ts"
+    },
+    {
+      "id": "AC6.1.3",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md",
+      "evidence": "approved by the maintainer on the local preview on 2026-12-10"
+    }
+  ]
+}

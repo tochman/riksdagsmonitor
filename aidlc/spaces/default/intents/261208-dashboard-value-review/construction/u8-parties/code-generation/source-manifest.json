@@ -1,0 +1,169 @@
+{
+  "stage": "code-generation",
+  "unit": "u8-parties",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cypress/e2e/all-dashboards.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboard-framework.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/_helpers.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/parties.cy.js"
+    },
+    {
+      "path": "cypress/fixtures/csv-contracts.json"
+    },
+    {
+      "path": "dashboards/parties.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/build.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/module-api.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/sources.ts"
+    },
+    {
+      "path": "src/browser/cia/csv-contracts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/parties.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "src/browser/main.ts"
+    },
+    {
+      "path": "tests/dashboard-cia-data-absolute-paths.test.ts"
+    },
+    {
+      "path": "tests/dashboard-csv-integrity.test.js"
+    },
+    {
+      "path": "tests/dashboard-framework/chart-globals.test.ts"
+    },
+    {
+      "path": "tests/dashboard-framework/helpers.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/existing.test.ts"
+    },
+    {
+      "path": "tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "cia-data/summaries/parties-performance.csv"
+    },
+    {
+      "path": "cia-data/summaries/parties-rebels.csv"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/parties.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/parties-gaining.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/parties-history.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/parties-presence.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/parties.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/parties.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/parties-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/parties-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/parties-page-entry.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/parties.test.ts"
+    },
+    {
+      "path": "tests/fixtures/analytics/party-longitudinal-performance.csv"
+    },
+    {
+      "path": "tests/fixtures/analytics/voting-anomaly-detection.csv"
+    },
+    {
+      "path": "tests/public-pages/parties-page.test.ts"
+    }
+  ]
+}

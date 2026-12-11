@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Close votes dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Close votes",
+ "slug": "close-votes",
+ "access": "Free",
+ "free": true,
+ "lede": "The votes in the chamber decided by the smallest margins.",
+ "finding": "In 2013/14, two votes were decided by a single vote",
+ "chartNote": "The closest votes of session 2013/14, the newest session with full vote-by-vote records, smallest margin first. Each bar is the margin; yes against no beside it. Equal margins are listed newest first. One vote (FiU18, 21–18) is left out: its record holds only 39 votes, a fault in the source.",
+ "asOf": "25 June 2014",
+ "chartAsOf": "25 June 2014, the last vote of session 2013/14. Later sessions hold too few recorded votes to rank.",
+ "kind": "bars",
+ "drill": false,
+ "rows": [
+  {
+   "label": "Viss kreditgivning till konsumenter (FiU14), 10 Apr 2014",
+   "value": 1,
+   "display": "yes 141, no 140"
+  },
+  {
+   "label": "Höjd skiktgräns för statlig inkomstskatt (FiU15), 24 Oct 2013",
+   "value": 1,
+   "display": "yes 153, no 154"
+  },
+  {
+   "label": "Luftfartsfrågor (TU17), 17 Jun 2014",
+   "value": 3,
+   "display": "yes 159, no 156"
+  },
+  {
+   "label": "Planering och byggande (CU10), 27 Mar 2014",
+   "value": 3,
+   "display": "yes 144, no 141"
+  },
+  {
+   "label": "Nedre skiktgräns för statlig inkomstskatt (FiU16), 11 Dec 2013",
+   "value": 3,
+   "display": "yes 159, no 156"
+  },
+  {
+   "label": "Arbetsmiljö (AU5), 26 Mar 2014",
+   "value": 4,
+   "display": "yes 160, no 156"
+  },
+  {
+   "label": "Biståndspolitisk plattform (UU20), 10 Jun 2014",
+   "value": 14,
+   "display": "yes 155, no 141"
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How many votes were close in each session?",
+   "shows": "Votes won by fewer than 10 votes, session by session since 2002/03."
+  }
+ ],
+ "related": [
+  "Attendance",
+  "Government alignment",
+  "Coalitions"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

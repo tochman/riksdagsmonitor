@@ -1,0 +1,4 @@
+year,quarter,is_election_year,total_ballots,active_politicians,attendance_rate,documents_produced,q_baseline_ballots,q_stddev_ballots,ballot_z_score,q_baseline_docs,q_stddev_docs,doc_z_score,q_baseline_attendance,q_stddev_attendance,attendance_z_score,activity_classification,quarter_label,parliamentary_period,anomaly_type,anomaly_direction,max_z_score,anomaly_severity
+2026,1,t,200,349,88.2,400,140.5,30.1,2.0101,250.2,120.3,1.2469,80.4,16.7,0.4688,ANOMALY_DETECTED,Q1_JAN_MAR,Winter Session,BALLOT_ANOMALY,UNUSUALLY_HIGH,2.0101,HIGH
+2025,4,f,180,359,85.1,1700,93.2,36.8,2.3587,2963.7,436.4,-2.8957,82.3,16.8,0.1667,NORMAL,Q4_OCT_DEC,Autumn Session,DOCUMENT_ANOMALY,UNUSUALLY_LOW,2.8957,HIGH
+2025,1,f,150,358,86.0,250,140.5,30.1,0.3156,250.2,120.3,-0.0017,80.4,16.7,0.3353,NORMAL,Q1_JAN_MAR,Winter Session,NO_ANOMALY,WITHIN_NORMAL_RANGE,0.3353,MODERATE

@@ -222,6 +222,22 @@ describe('renderDashboard', () => {
     expect(tableText()).toEqual([['S', '120'], ['M', '90']]);
   });
 
+  // US-0106 U14 (open point 1): a view may name its picker ("Measure" on
+  // Pre-election); every view that does not keeps the shared word "Period".
+  it('names the picker with the view\'s own label when it has one, and "Period" otherwise', async () => {
+    await renderDashboard(view, container, options());
+    expect(container.querySelector('label[for]')?.textContent).toBe('dashboardFramework.period.label');
+    container.replaceChildren();
+    const named: DashboardView<LoadedTables> = { ...view, periodLabel: 'dashboardViews.testView.measure' };
+    await renderDashboard(named, container, options());
+    const label = container.querySelector<HTMLLabelElement>('[data-rm-part="period"] label');
+    expect(label?.textContent).toBe('dashboardViews.testView.measure');
+    expect(label?.htmlFor).toBe(container.querySelector('select[data-testid="dashboard-period-select"]')?.id);
+    container.replaceChildren();
+    await renderDashboard({ ...named, periods: () => [{ id: '2024', label: '2024' }] }, container, options());
+    expect(part('period')?.textContent).toContain('dashboardViews.testView.measure');
+  });
+
   // Step 17b (NFR2, AC1.7.1): the page's HTML already holds the heading, so the
   // largest text paints before any data. The framework writes the finding
   // into that same element and never takes it out of the page, so the browser

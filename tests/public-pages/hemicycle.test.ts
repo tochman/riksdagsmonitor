@@ -20,7 +20,8 @@ function seats(svg: string): Array<{ party: string; cls: string }> {
 }
 
 function textOf(html: string): string {
-  return html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const text = new DOMParser().parseFromString(html, 'text/html').body.textContent ?? '';
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 describe('seatPositions', () => {
@@ -54,6 +55,20 @@ describe('renderHemicycle', () => {
     const vacant = drawn.filter((s) => s.party === 'vacant');
     expect(vacant).toHaveLength(209);
     expect(vacant.every((s) => s.cls.includes('rm-seat--vacant'))).toBe(true);
+  });
+
+  it('keeps every one of the 349 seats fully inside the drawing area, the outer row included', () => {
+    const svg = parse(renderHemicycle(FULL, { summaryId: 's' })).querySelector('svg.rm-hemicycle')!;
+    const [minX, minY, width, height] = (svg.getAttribute('viewBox') ?? '').split(/\s+/).map(Number) as [number, number, number, number];
+    const circles = [...svg.querySelectorAll('circle')];
+    expect(circles).toHaveLength(349);
+    const outside = circles.filter((c) => {
+      const cx = Number(c.getAttribute('cx'));
+      const cy = Number(c.getAttribute('cy'));
+      const r = Number(c.getAttribute('r'));
+      return cx - r < minX || cy - r < minY || cx + r > minX + width || cy + r > minY + height;
+    });
+    expect(outside.map((c) => `${c.getAttribute('cx')},${c.getAttribute('cy')}`)).toEqual([]);
   });
 
   it('leaves out a party with no seats', () => {

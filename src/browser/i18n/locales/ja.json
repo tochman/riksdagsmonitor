@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "メインコンテンツへスキップ",
-    "politician_career_productivity_analytics": "👤 政治家のキャリアと生産性分析",
-    "comprehensive_analysis_of_sweden_s": "スウェーデンの349名の国会議員の包括的分析。",
-    "work_in_progress_demo_data": "⚠️ 開発中 – デモデータ",
-    "this_dashboard_is_currently_under": "このダッシュボードは開発中で、<strong>デモ用のデータ</strong>を表示しています。",
-    "real_cia_csv_data_integration": "実際のCIA CSVデータの統合は保留中です。これらの可視化を意思決定に使用しないでください。",
-    "top_10_most_productive": "📊 最も生産的なトップ10",
-    "loading_data": "データ読み込み中...",
-    "top_10_most_influential": "🌟 最も影響力のあるトップ10",
-    "top_10_rising_stars": "⭐ 注目の新星トップ10",
-    "top_10_most_controversial": "⚡ 最も物議を醸すトップ10",
-    "career_trajectory_analysis": "📈 キャリア軌跡分析",
-    "productivity_vs_influence": "💼 生産性 vs. 影響力",
-    "experience_distribution": "🎓 経験分布",
-    "page_title": "政治家のキャリアと生産性分析 | Riksdagsmonitor"
+    "page_title": "議員：国会の各議員が何をしているか | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "メインコンテンツへスキップ",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "最新の異常と詳細情報",
       "more_dashboards": "🚨 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🚨 異常検知と早期警戒システム | Riksdagsmonitor"
+      "page_title": "通常と異なる動き：2002年以降、リクスダーゲンの通常のパターンから大きく外れた四半期 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>データ出典:</strong> CIA プラットフォームのインテリジェンス エクスポートを活用した視覚化。データはスウェーデン議会のオープンデータ API から毎週更新されます。",
       "more_dashboards": "🤝 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🤝 連立と投票パターン分析 | Riksdagsmonitor"
+      "page_title": "連立：どの政党が同じ投票をするか、どれくらいの頻度か | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Citizen Intelligence Agency Platform提供データ</strong> | GitHubサンプルデータから更新 | 24時間キャッシュ",
       "more_dashboards": "🗳️ 他のダッシュボード",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🗳️ 選挙サイクル・インテリジェンス (1994-2034) | Riksdagsmonitor"
+      "page_title": "選挙サイクル：任期4年間の採決と文書 | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "データをアクセシブルな表で表示",
       "more_dashboards": "🎖️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🎖️ 政府大臣のリスクと影響力 | Riksdagsmonitor"
+      "page_title": "大臣：各省が国会に何を提出したか、そして誰が率いているか | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "各政党のモメンタム指標スコアとパーセンタイル基準を示すドーナツグラフです。",
       "more_dashboards": "🏛️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🗳️ 政党パフォーマンスと有効性 | Riksdagsmonitor"
+      "page_title": "政党：各党がどう投票し、どれだけ採決に勝ったか、今期と前期 | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data by CIA Platform | 毎日更新",
       "more_dashboards": "⚠️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025) | Riksdagsmonitor"
+      "page_title": "選挙前：選挙年の秋の採決と文書を通常の秋と比較 | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>リスクスコアは4領域（政治家、政党、委員会、省庁）における45の透明性ルールで算出。異常検知はP90（警告）・P99（重大）の統計閾値を使用します。</em>",
       "more_dashboards": "⚠️ 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"seasonal-patterns_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 季節別活動パターン（2002-2025）</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a>",
-      "page_title": "⚠️ リスク評価と異常検知 | Riksdagsmonitor"
+      "page_title": "リスク：議員の記録にある警告サイン（政党別） | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "メインコンテンツへスキップ",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 データ: CIA プラットフォーム | 毎日更新",
       "more_dashboards": "📅 他のダッシュボード",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ 選挙サイクル・インテリジェンス (1994-2034)</span></a> <a href=\"parties_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ 政党パフォーマンスと有効性</span></a> <a href=\"committees_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ 委員会パフォーマンスとネットワーク分析</span></a> <a href=\"coalitions_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 連立と投票パターン分析</span></a> <a href=\"pre-election_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ 選挙前モニタリングダッシュボード (Q4 2023-2025)</span></a> <a href=\"anomaly-detection_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 異常検知と早期警戒システム</span></a> <a href=\"ministers_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ 政府大臣のリスクと影響力</span></a> <a href=\"risk_ja.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ リスク評価と異常検知</span></a>",
-      "page_title": "📅 季節別活動パターン（2002-2025） | Riksdagsmonitor"
+      "page_title": "季節のパターン：四半期ごとの採決と文書を2002年以降の平均と比較 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "比較した政党の組",
       "votesHeld": "実施された採決",
       "perYear": "1年あたりの採決",
-      "unusualQuarters": "異例の四半期",
-      "criticalQuarters": "非常に異例の四半期",
       "bills": "政府法案",
       "members": "数えた議員",
       "highest": "最高: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "実施された採決",
       "quarter": "第{{quarter}}四半期",
       "quarterHeading": "四半期",
-      "kind": "種類",
       "bills": "政府法案",
       "riskScore": "平均リスクスコア",
       "riskLevel": "リスクレベル",
@@ -874,7 +857,53 @@
     "retry": "もう一度試す",
     "loading": "データを読み込んでいます…",
     "moreCharts": "その他のグラフ",
-    "showValues": "値を表示"
+    "showValues": "値を表示",
+    "inShort": "要点",
+    "keyFigures": "主な数値",
+    "na": {
+      "value": "該当なし",
+      "reason": "この期間には数えるものがありません。",
+      "noVotes": "この期間には採決が行われませんでした。"
+    },
+    "asOf": {
+      "figures": "{{date}}時点のデータ。出典：CIAのオープンデータ（スウェーデン議会の記録に基づく）。",
+      "chart": "{{date}}時点のデータ。"
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}、{{date}}時点のデータ。出典：CIAのオープンデータ、{{url}}",
+      "noDate": "{{value}} {{label}}。出典：CIAのオープンデータ、{{url}}"
+    },
+    "cite": {
+      "line": "引用する場合：Riksdagsmonitor、ダッシュボード「{{name}}」、{{date}}時点のデータ、{{url}}",
+      "noDate": "引用する場合：Riksdagsmonitor、ダッシュボード「{{name}}」、{{url}}"
+    },
+    "copy": {
+      "button": "コピー",
+      "done": "コピーしました",
+      "citation": "引用をコピー",
+      "label": "この数値を日付と出典付きでコピー：{{value}}、{{label}}",
+      "copiedFigure": "コピーしました：{{text}}",
+      "copiedCitation": "引用をコピーしました。",
+      "fallback": "ここではコピーできません。テキストを選択しました。Ctrl+C または Cmd+C でコピーしてください。"
+    },
+    "comparison": {
+      "value": "{{series}}：{{value}}"
+    },
+    "drill": {
+      "pick": "棒を選ぶと、その背後にある{{what}}が表示されます。",
+      "heading": "{{bar}}：{{title}}",
+      "close": "閉じる",
+      "loading": "{{what}}を読み込んでいます…",
+      "failedTitle": "詳細を読み込めませんでした。",
+      "failedBody": "グラフとページのほかの部分は引き続き使えます。",
+      "openData": "オープンデータ",
+      "emptyTitle": "この値の背後には何もありません。",
+      "emptyWhy": "データには、この値の背後にあるものがありません。"
+    },
+    "failed": {
+      "hint": "ページのほかの部分は引き続き使えます。失敗が続く場合、元のCSVファイルはオープンデータのページにあります。",
+      "openData": "オープンデータのページ"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "各党の議員が現在リクスダーグで持つ議席。数えた議席：{{total}}。"
     },
     "parties": {
-      "title": "政党別の記録された票",
-      "finding": "{{period}}：記録された票が最も多かったのは{{party}}の議員（{{count}}）",
-      "explainer": "年間の各党の記録された票：賛成、反対、棄権、欠席。大きな政党ほど票が多くなります。記録された票：{{total}}。"
+      "title": "政党",
+      "lede": "各党がどう投票し、どれだけ採決に勝ったか。今期と前期。",
+      "comparison": "{{year}}（前期）",
+      "finding": {
+        "government": "政府側はほぼすべての採決に勝っている。最も後退したのは{{parties}}",
+        "governmentOnly": "政府側はほぼすべての採決に勝っている",
+        "top": "最も多く勝った側にいたのは{{party}}。最も後退したのは{{parties}}",
+        "topOnly": "最も多く勝った側にいたのは{{party}}"
+      },
+      "summary": {
+        "top": "{{year}}年、{{parties}}は採決の{{share}}で勝った側におり、{{next}}は{{nextShare}}でした。",
+        "topOnly": "{{year}}年、{{parties}}は採決の{{share}}で勝った側にいました。",
+        "leftGovernment": "{{parties}}は{{compareYear}}年に政権にあり、当時は採決の{{then}}に勝っていましたが、現在は野党で{{now}}に勝っています。",
+        "leftGovernmentPercent": "{{parties}}は{{compareYear}}年に政権にあり、当時は採決の{{then}}に勝っていましたが、現在は野党で{{now}}に勝っています。",
+        "fall": "{{compareYear}}年以降最も後退したのは{{party}}で、採決の{{then}}から{{now}}になりました。",
+        "pick": "政党を選ぶと、党の方針に反して投票した議員がわかります。"
+      },
+      "share": {
+        "quarter": "4回に1回",
+        "third": "3回に1回",
+        "half": "約半分",
+        "twoThirds": "3回に2回",
+        "threeQuarters": "4回に3回",
+        "nineTenths": "10回に9回",
+        "orFewer": "{{share}}以下"
+      },
+      "figure": {
+        "topShare": "{{year}}年に{{party}}が勝った側にいた採決",
+        "votesHeld": "{{year}}年の本会議での採決",
+        "largestFall": "{{compareYear}}年以降の勝率の低下：{{party}}（ポイント）",
+        "largestFallNone": "{{compareYear}}年以降の政党の勝率の最大の低下（ポイント）",
+        "presence": "{{year}}年に議員が出席した本会議の採決の割合"
+      },
+      "na": {
+        "noCompare": "4年前の勝率のデータがありません。",
+        "noFall": "4年前より勝率が下がった政党はありません。",
+        "noPresence": "この年の出席データには採決がありません。"
+      },
+      "explainer": "各党が勝った側にいた採決の割合。太い棒は{{year}}年、細い棒は前期の同じ年の{{compareYear}}年。",
+      "source": "出典：政党成績のエクスポート、実施された採決（total_ballots）のうち勝った採決（ballots_won）。出席は政党の年間投票のエクスポート（vote_count, absent）。",
+      "table": {
+        "caption": "{{year}}年と{{compareYear}}年に各党が勝った側にいた採決の割合",
+        "change": "変化（ポイント）",
+        "won": "{{year}}年に勝った採決"
+      },
+      "drill": {
+        "title": "党の方針に反して投票した議員",
+        "what": "議員",
+        "link": "これらの議員を議員ダッシュボードで開く",
+        "more": "現職と元職の議員{{count}}人が、少なくとも一度党の方針に反して投票しました。",
+        "moreOne": "現職または元職の議員1人が、少なくとも一度党の方針に反して投票しました。",
+        "note": "日付のない造反投票のエクスポートによる通算の合計です。",
+        "item": "{{name}}（{{party}}）",
+        "votes": "党に反する投票{{count}}回",
+        "votesOne": "党に反する投票1回",
+        "noProfile": "{{detail}} · 元議員、プロフィールなし",
+        "none": "データでは、この党の議員で党の方針に反して投票した人はいません。"
+      },
+      "youGet": {
+        "summary": "今年最も多く採決に勝っている政党と、前期から後退した政党。",
+        "figures": "最高の勝率、採決の数、最大の低下、本会議の出席率を、日付と出典とともに。",
+        "comparison": "各党の採決の勝率を、今年と前期の同じ年で比べます。",
+        "drill": "党に反して投票した議員を、党ごとに。"
+      }
+    },
+    "partiesHistory": {
+      "title": "2002年以降、各党はどうだったか？",
+      "lead": "政党別の勝率、年ごと。",
+      "explainer": "各党が勝った側にいた採決の割合、{{first}}年から{{last}}年。データのない年は空白です。出典：政党成績のエクスポート（ballots_won, total_ballots）。"
+    },
+    "partiesPresence": {
+      "title": "各党はどれくらい出席しているか？",
+      "lead": "政党別の出席率、年ごと。",
+      "explainer": "各党の議員が出席した採決の割合、{{first}}年から{{last}}年。出典：政党の年間投票のエクスポート（vote_count, absent）。"
+    },
+    "partiesGaining": {
+      "title": "勢いを増しているのは誰か？",
+      "lead": "直近3年間の各党の勝率の変化。",
+      "series": "{{from}}年から{{to}}年の変化（ポイント）",
+      "explainer": "{{from}}年から{{to}}年までの各党の採決の勝率の変化（ポイント）。両方の年に勝率がない政党は含みません。出典：政党成績のエクスポート（ballots_won, total_ballots）。",
+      "table": {
+        "caption": "{{from}}年と{{to}}年の各党の採決の勝率と変化",
+        "change": "変化（ポイント）"
+      }
     },
     "committees": {
-      "title": "委員会別の文書",
-      "finding": "{{period}}：最も多くの文書を扱ったのは{{committee}}（{{count}}）",
-      "explainer": "各委員会が年間に扱った文書。数えた文書：{{total}}。"
+      "title": "委員会",
+      "lede": "各委員会が何を扱い、本会議がその報告書をどう決めるか。",
+      "committeeLabel": "{{name}}（{{code}}）",
+      "findingFewer": "最も多くの文書を扱うのは{{committee}}。ほとんどの委員会は4年前より少ない",
+      "findingMore": "最も多くの文書を扱うのは{{committee}}。ほとんどの委員会は4年前より多い",
+      "findingPlain": "最も多くの文書を扱うのは{{committee}}",
+      "summary": {
+        "busiestFewer": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件でしたが、{{compareYear}}年より少なくなりました。",
+        "busiestMore": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件、{{compareYear}}年より多くなりました。",
+        "busiestSame": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件、{{compareYear}}年と同じでした。",
+        "busiestOnly": "{{year}}年に最も多くの文書を扱ったのは{{committee}}で{{count}}件でした。",
+        "trendMostFewer": "ほとんどの委員会は4年前より少なく、{{risers}}は多くなりました。",
+        "trendAllFewer": "すべての委員会が4年前より少なくなりました。",
+        "trendCount": "{{total}}委員会のうち{{fell}}委員会が4年前より少なくなりました。",
+        "decisionsAll": "本会議はすべての決定で委員会を支持し、{{share}}が採決で決まりました。",
+        "decisionsNearly": "本会議はほぼすべての決定で委員会を支持し、{{share}}が採決で決まりました。",
+        "decisionsShare": "本会議は決定の{{won}}で委員会を支持し、{{share}}が採決で決まりました。"
+      },
+      "figure": {
+        "busiest": "{{committee}}が{{year}}年に扱った文書（最多）",
+        "reports": "{{year}}年に本会議が決定した委員会報告書",
+        "byVote": "{{year}}年に発声ではなく採決で決まった決定",
+        "largestFall": "{{compareYear}}年以降の{{committee}}の文書の減少（最大）",
+        "largestFallNone": "{{compareYear}}年以降の委員会の文書の最大の減少"
+      },
+      "na": {
+        "noDecisions": "この年に決定された委員会報告書はデータにありません。",
+        "noFall": "4年前より文書が減った委員会はありません。",
+        "noCompare": "4年前の文書はデータにありません。"
+      },
+      "explainer": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。{{total}}委員会のうち上位{{shown}}。合同委員会は含まれていません。",
+      "explainerAll": "各委員会が扱った文書。太い棒は{{year}}年、細い棒は{{compareYear}}年。合同委員会は含まれていません。",
+      "table": {
+        "caption": "各委員会が{{year}}年と{{compareYear}}年に扱った文書"
+      },
+      "drill": {
+        "title": "最新の報告書と本会議の決定",
+        "what": "最新の報告書",
+        "link": "リクスダーグのサイトですべての委員会報告書を開く",
+        "item": "{{title}}（{{report}}）",
+        "more": "本会議が決定した最新の報告書{{count}}件。",
+        "moreOne": "本会議が決定した最新の報告書。",
+        "none": "データでは、この委員会の報告書について本会議はまだ決定していません。",
+        "acclamationWon": "{{date}} · 発声により、委員会の提案が通過",
+        "acclamationLost": "{{date}} · 発声により、委員会の提案はすべての点では通過せず",
+        "voteWon": "{{date}} · 採決により、委員会の提案が通過",
+        "voteLost": "{{date}} · 採決により、委員会の提案はすべての点では通過せず"
+      },
+      "youGet": {
+        "summary": "最も忙しかった委員会と、本会議が報告書をどう決めたか。",
+        "figures": "文書、決定された報告書、採決で決まった割合を、日付と出典つきで。",
+        "comparison": "最も忙しい委員会を4年前と比較。",
+        "drill": "委員会の最新の報告書と、その決まり方。"
+      },
+      "names": {
+        "au": "労働市場委員会",
+        "bou": "住宅委員会",
+        "cu": "民事委員会",
+        "fiu": "財政委員会",
+        "fou": "防衛委員会",
+        "juu": "司法委員会",
+        "kru": "文化委員会",
+        "ku": "憲法委員会",
+        "lu": "法律委員会",
+        "mju": "環境・農業委員会",
+        "nu": "産業・貿易委員会",
+        "sfu": "社会保険委員会",
+        "sku": "税務委員会",
+        "sou": "保健福祉委員会",
+        "tu": "運輸通信委員会",
+        "ubu": "教育委員会",
+        "ufou": "外交・防衛合同委員会",
+        "uu": "外交委員会"
+      }
+    },
+    "committeesYearly": {
+      "title": "各委員会は年ごとにどれだけ成果を出しているか？",
+      "lead": "2002年以降の委員会別の文書。",
+      "explainer": "各委員会が年ごとに扱った文書、{{first}}年から{{last}}年。"
+    },
+    "committeesQuarters": {
+      "title": "委員会が最も忙しいのはいつか？",
+      "lead": "四半期ごとの委員会別の報告書。",
+      "explainer": "{{year}}年の各四半期の委員会別報告書（報告書の作成日による）。数えた報告書：{{total}}。"
     },
     "coalitions": {
-      "title": "政党が同じ投票をする頻度",
-      "finding": "最も多く同じ投票をしたのは{{pair}}：両党が参加した採決の{{share}}",
-      "explainer": "政党の組ごとに、両党が同じ投票をした採決の割合。無所属の議員は数えません。比較した組：{{pairs}}。"
+      "title": "連立",
+      "lede": "どの政党が同じ投票をするか、そしてどれくらいの頻度か。",
+      "pairLabel": "{{one}}と{{two}}",
+      "finding": {
+        "group": "{{parties}}のどの組も採決の{{share}}で同じ投票をしています。左派のどの組もこれに及びません",
+        "groupClose": "{{parties}}のどの組も採決の{{share}}で同じ投票をしています。左派で最も近い組の{{otherPair}}は{{otherShare}}です",
+        "pair": "{{pair}}は採決の{{share}}で同じ投票をしています。左派のどの組もこれに及びません",
+        "pairClose": "{{pair}}は採決の{{share}}で同じ投票をしています。左派で最も近い組の{{otherPair}}は{{otherShare}}です"
+      },
+      "summary": {
+        "closeGroup": "{{parties}}のどの組も採決の{{share}}で同じ投票をしました。議場で最も近い組で、データの全年度で数えています。",
+        "closePair": "{{first}}と{{second}}は採決の{{share}}で同じ投票をしました。議場で最も近い組で、データの全年度で数えています。",
+        "otherSide": "反対側では、{{party}}に最も近いのは{{partner}}で、{{third}}がそれに続きます。",
+        "pick": "組を選ぶと、意見が分かれた採決が見られます。"
+      },
+      "figure": {
+        "closest": "{{first}}と{{second}}が同じ投票をした採決",
+        "left": "左派で最も近い組：{{first}}と{{second}}",
+        "leftNone": "左派で最も近い組",
+        "newcomer": "{{other}}と{{party}}、{{code}}を含む最も近い組",
+        "compared": "組ごとに比較した採決",
+        "comparedFewer": "組ごとに比較した採決（{{party}}を含む組は{{count}}）",
+        "comparedSince": "組ごとに比較した採決（{{year}}年に議会入りした{{party}}を含む組は{{count}}）"
+      },
+      "na": {
+        "noOther": "データのすべての組に、最も近い政党のいずれかが含まれています。"
+      },
+      "note": "両党が同じ投票をした採決の割合、全年度の合計。{{total}}組のうち上位{{shown}}組。",
+      "noteAll": "両党が同じ投票をした採決の割合、全年度の合計。全{{total}}組。",
+      "dated": "データの日付はエクスポートの最終更新日です。エクスポートは全年度を合計しており、日付の列がありません。",
+      "source": "出典：政党の一致に関するエクスポート、共通の採決（shared_votes）のうち同じ投票（aligned_votes）。組ごとの採決は採決エクスポート（party_yes_votes、party_no_votes）から。",
+      "table": {
+        "caption": "両党が同じ投票をした採決の割合、最も近い{{shown}}組",
+        "agreed": "同じ投票"
+      },
+      "drill": {
+        "title": "組の意見が分かれた採決、{{session}}",
+        "titleAll": "組の意見が分かれた採決",
+        "what": "採決",
+        "link": "この組の意見が分かれたすべての採決を開く",
+        "allYears": "全年度：共通の採決{{shared}}件のうち{{agreed}}件で同じ投票をしました。",
+        "session": "以下の採決は、採決ごとの記録がある最新の会期{{session}}のものです：採決{{votes}}件、最後は{{date}}。",
+        "item": "{{title}}（{{report}}）",
+        "detail": "{{date}} · {{one}} {{oneSide}}、{{two}} {{twoSide}}",
+        "yes": "賛成",
+        "no": "反対",
+        "none": "{{session}}の採決{{votes}}件すべてで同じ投票をしました。",
+        "noVotes": "{{session}}では両党がともに投票してはいません。",
+        "newest": "記録上で最後に意見が分かれたのは{{date}}（{{report}}）です。",
+        "never": "記録上、反対の立場をとったことはありません。"
+      },
+      "youGet": {
+        "summary": "どの政党の組が最も多く同じ投票をするか、そして反対側はどうか。",
+        "figures": "最も近い組（左派とSDを含む組）と比較した採決数、日付と出典つき。",
+        "comparison": "各政党の組が同じ投票をする頻度、最も近い10組を並べて。",
+        "drill": "組の意見が分かれた採決、それぞれ採決へのリンクつき。"
+      }
+    },
+    "coalitionsPairs": {
+      "title": "どの政党が同じ投票をするか、すべての組で？",
+      "lead": "すべての政党の組、全年度の合計。",
+      "explainer": "両党が同じ投票をした採決の割合、全年度の合計、全{{total}}組。出典：政党の一致に関するエクスポート（aligned_votes、shared_votes）。",
+      "table": {
+        "caption": "両党が同じ投票をした採決の割合、全{{total}}組"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "どの陣営がまとまっているか？",
+      "lead": "政府内と野党内の一致、会期ごと。",
+      "session": "会期",
+      "government": "与党",
+      "opposition": "野党",
+      "explainer": "同じ側にある政党の各組の平均一致度、{{first}}から{{last}}まで。各採決で、ともに立場を示した与党の各組と野党の各組を比較し、線は二党が同じ投票をした比較の割合です。政府とは採決日に大臣を出しているすべての政党です。単独政権の会期には政府の値がありません。出典：採決エクスポート（party_yes_votes、party_no_votes）と政府役職のエクスポート。",
+      "table": {
+        "caption": "与党内と野党内の一致、会期ごと",
+        "government": "与党間の一致度",
+        "opposition": "野党間の一致度"
+      }
     },
     "electionCycle": {
-      "title": "各会期の年ごとの採決",
-      "finding": "{{period}}：採決が最も多かったのは{{year}}年（{{count}}）",
-      "explainer": "会期の各年に実施された採決。年はその年が始まる会期に数えます。数えた年：{{years}}。"
+      "title": "選挙サイクル",
+      "lede": "選挙と選挙の間の4年間で、リクスダーグの仕事がどう増減するか。",
+      "termThis": "今期",
+      "termNamed": "{{years}}の任期",
+      "series": {
+        "this": "今期（{{years}}）",
+        "last": "前期（{{years}}）",
+        "term": "任期 {{years}}",
+        "before": "その前の任期（{{years}}）"
+      },
+      "yearLabel": "{{n}}年目（{{year}}年）",
+      "yearPart": "{{n}}年目（{{year}}年、1月–{{month}}のみ）",
+      "periodPart": "{{year}}年（1月–{{month}}）",
+      "findingRoseBelow": "採決は{{term}}の各通年で増えたが、前期を下回った",
+      "findingRoseAbove": "採決は{{term}}の各通年で増え、前期を上回った",
+      "findingRose": "採決は{{term}}の各通年で増えた",
+      "findingBelow": "{{term}}の採決は前期を下回った",
+      "findingAbove": "{{term}}の採決は前期を上回った",
+      "findingPlain": "{{term}}の年ごとの採決と前期との比較",
+      "summary": {
+        "roseBelow": "本会議は{{term}}の各通年で採決を増やし、{{firstYear}}年の{{first}}件から{{lastYear}}年の{{last}}件になったが、前期の同じ年よりは少なかった。",
+        "roseAbove": "本会議は{{term}}の各通年で採決を増やし、{{firstYear}}年の{{first}}件から{{lastYear}}年の{{last}}件になり、前期の同じ年より多かった。",
+        "rose": "本会議は{{term}}の各通年で採決を増やし、{{firstYear}}年の{{first}}件から{{lastYear}}年の{{last}}件になった。",
+        "heldBelow": "本会議の採決は{{firstYear}}年に{{first}}件、{{lastYear}}年に{{last}}件で、前期の同じ年より少なかった。",
+        "heldAbove": "本会議の採決は{{firstYear}}年に{{first}}件、{{lastYear}}年に{{last}}件で、前期の同じ年より多かった。",
+        "held": "本会議の採決は{{firstYear}}年に{{first}}件、{{lastYear}}年に{{last}}件だった。",
+        "single": "本会議の採決は{{year}}年に{{count}}件だった。",
+        "singleCompare": "本会議の採決は{{year}}年に{{count}}件で、前期の同じ年である{{compareYear}}年は{{compare}}件だった。",
+        "documents": "{{year}}年の文書は{{count}}件だった。",
+        "documentsSince": "{{year}}年の文書は{{count}}件で、1年間としては{{since}}年以来の多さだった。",
+        "documentsMost": "{{year}}年の文書は{{count}}件で、{{first}}年以降で最も多かった。",
+        "documentsPart": "{{year}}年の文書は{{month}}末までで{{count}}件だった。",
+        "pick": "年を選んで前期と比べてください。"
+      },
+      "ordinal": {
+        "1": "任期の1年目",
+        "2": "任期の2年目",
+        "3": "任期の3年目",
+        "4": "任期の4年目"
+      },
+      "figure": {
+        "votes": "{{year}}年の採決（{{ordinal}}）",
+        "votesPart": "{{year}}年{{month}}末までの採決（{{ordinal}}）",
+        "documents": "{{year}}年の文書",
+        "documentsSince": "{{year}}年の文書（{{since}}年以来の多さ）",
+        "documentsMost": "{{year}}年の文書（{{first}}年以降で最多）",
+        "documentsPart": "{{year}}年{{month}}末までの文書",
+        "attendance": "{{year}}年の採決に出席した議員",
+        "lastTerm": "{{compareYear}}年の採決（前期の{{n}}年目）"
+      },
+      "na": {
+        "noValue": "この年のデータには値がありません。",
+        "noCompare": "前期の同じ年の採決がデータにありません。"
+      },
+      "explainer": "任期の年ごとの本会議の採決。太い柱は{{term}}、細い柱は前期の同じ年。",
+      "explainerSpring": "{{year}}年は春のみです。選挙後の秋はまだデータにありません。",
+      "explainerPart": "{{year}}年は1月–{{month}}のみです。残りの期間はまだデータにありません。",
+      "pandemic": "2020年と2021年は出席率が低い。新型コロナウイルス感染症の流行中、各党は採決に参加する議員を減らすことで合意した。",
+      "table": {
+        "caption": "任期の年ごとの採決（{{years}}と{{compareYears}}の比較）",
+        "yearOfTerm": "任期の年"
+      },
+      "drill": {
+        "title": "数字で見るその年",
+        "what": "数字で見るその年",
+        "link": "{{first}}年以降のすべての年を開く",
+        "more": "{{year}}年と前期の同じ年である{{compareYear}}年の比較。",
+        "none": "この年の数字はデータにありません。",
+        "votes": "採決",
+        "votesWas": "{{count}}（前期 {{compare}}）",
+        "documents": "文書",
+        "motions": "議員動議",
+        "bills": "政府法案",
+        "attendance": "出席率"
+      },
+      "youGet": {
+        "summary": "任期中の採決の推移と、文書が最も多かった年。",
+        "figures": "その年の採決、文書、出席率を日付と出典付きで。",
+        "comparison": "任期の各年と前期の同じ年の比較。",
+        "drill": "数字で見るその年：採決、文書、動議、法案、出席率。"
+      }
+    },
+    "electionCycleParties": {
+      "title": "各党は任期中にどう動くか？",
+      "lead": "政党ごとの採決で勝った割合、半期ごと。",
+      "half": "{{year}}年 H{{half}}",
+      "halfOneQuarter": "{{year}}年 H{{half}}（1四半期のみ）",
+      "halfHeading": "半期",
+      "firstHalf": "{{year}}年上半期",
+      "secondHalf": "{{year}}年下半期",
+      "explainer": "政党ごとの採決で勝った割合を半期ごとに示します（{{first}}から{{last}}まで）。データは四半期ごとの割合しかないため、各半期はその四半期の単純平均です。データは今期のみを対象とします。0%のような異例の値もデータのまま表示します。"
+    },
+    "electionCycleTerms": {
+      "title": "今期はこれまでの任期と似ているか？",
+      "lead": "任期の年ごとの採決と文書（2002年以降）。",
+      "yearN": "{{n}}年目",
+      "yearHeading": "任期の年",
+      "termPartial": "{{term}}（{{years}}年のみ）",
+      "termPartYear": "{{term}}（{{year}}年：1月–{{month}}）",
+      "explainer": "任期の年ごとの本会議の採決。{{first}}年以降、任期ごとに1本の線で示します。表には各年の文書も載せています。年はその年が始まる任期に数えます。",
+      "explainerPartial": "{{term}}の任期はデータの開始より前に始まるため、その線にはデータのある年だけが表示されます。",
+      "table": {
+        "caption": "各任期の各年の採決と文書",
+        "term": "任期",
+        "votes": "採決",
+        "documents": "文書"
+      }
     },
     "seasonalPatterns": {
       "title": "四半期ごとの採決",
-      "finding": "{{period}}：最も忙しかったのは{{quarter}}（採決{{count}}件）",
-      "explainer": "年の各四半期に実施された採決。数えた採決：{{total}}。"
+      "lede": "国会が1年のうちいつ採決し、いつ書くのか。",
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月から3月", "2": "4月から6月", "3": "7月から9月", "4": "10月から12月" },
+        "from": { "1": "1月", "2": "4月", "3": "7月", "4": "10月" },
+        "to": { "1": "3月", "2": "6月", "3": "9月", "4": "12月" },
+        "note": { "3": "夏季休会", "4": "動議の時期" },
+        "peak": { "1": "1月から3月", "2": "夏季休会の前", "3": "7月から9月", "4": "10月から12月" },
+        "peakWords": { "1": "1月から3月", "2": "夏季休会前の4月から6月", "3": "7月から9月", "4": "10月から12月" }
+      },
+      "series": {
+        "average": "平均 {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "採決は{{when}}にピークを迎える。{{year}}年は例年より多かった",
+        "fewer": "採決は{{when}}にピークを迎える。{{year}}年は例年より少なかった",
+        "same": "採決は{{when}}にピークを迎える。{{year}}年は例年並みだった",
+        "plain": "採決は{{when}}にピークを迎える"
+      },
+      "summary": {
+        "peak": {
+          "more": "採決の多くは{{quarter}}に行われ、{{year}}年は例年より多く、平均{{average}}件に対し{{count}}件でした。",
+          "fewer": "採決の多くは{{quarter}}に行われ、{{year}}年は例年より少なく、平均{{average}}件に対し{{count}}件でした。",
+          "same": "採決の多くは{{quarter}}に行われ、{{year}}年は例年並みの{{count}}件でした。",
+          "plain": "採決の多くは{{quarter}}に行われ、平均{{average}}件です。"
+        },
+        "documents": {
+          "most": {
+            "1": "1月から3月に1年の文書の大半が出されます。",
+            "2": "4月から6月に1年の文書の大半が出されます。",
+            "3": "7月から9月に1年の文書の大半が出されます。",
+            "4": "秋は書く季節です。10月から12月に1年の文書の大半が出されます。"
+          },
+          "top": "{{year}}年は{{quarter}}に、ほかのどの四半期よりも多くの文書が出されました。"
+        },
+        "pick": "四半期を選ぶと、その数値を表示します。"
+      },
+      "figure": {
+        "votes": "{{year}}年{{quarter}}の採決",
+        "votesNoted": "{{year}}年{{quarter}}（{{note}}）の採決",
+        "average": "{{first}}年以降の平均的な{{quarter}}の採決",
+        "documents": "{{year}}年{{quarter}}の文書",
+        "documentsNoted": "{{year}}年{{quarter}}（{{note}}）の文書",
+        "documentsNone": "{{year}}年で最も多忙な四半期の文書"
+      },
+      "na": {
+        "noValue": "この四半期の値はデータにありません。"
+      },
+      "explainer": {
+        "main": "本会議の四半期ごとの採決。太い柱は{{year}}年、細い柱は{{first}}年以降の平均。",
+        "fullYear": "数値は最新の通年である{{year}}年末までです。",
+        "fullYearPartial": "数値は最新の通年である{{year}}年末までです（{{partial}}年は{{months}}のみ）。",
+        "average": "各平均は、その四半期の行がある年を対象とします。{{quarter}}に行があるのは{{from}}–{{to}}年のうち{{count}}年です。",
+        "averageAll": "各平均は{{from}}–{{to}}年を対象とします。"
+      },
+      "table": {
+        "caption": "{{year}}年の四半期ごとの採決と{{first}}年以降の平均",
+        "quarter": "四半期"
+      },
+      "drill": {
+        "title": "四半期の数値",
+        "what": "四半期の数値",
+        "link": "{{first}}年以降のすべての四半期を開く",
+        "more": "{{year}}年{{quarter}}と{{first}}年以降の平均との比較。",
+        "none": "この四半期の数値はデータにありません。",
+        "votes": "採決",
+        "documents": "文書",
+        "withAverage": "{{count}}（平均{{average}}）"
+      },
+      "youGet": {
+        "summary": "1年のうちいつ採決と文書が多いか、そして最新の年がどう比べられるか。",
+        "figures": "最も多忙な四半期と最も静かな四半期の採決、平均、動議の時期の文書を、日付と出典つきで。",
+        "comparison": "最新の年の各四半期と2002年以降の平均との比較。",
+        "drill": "四半期の数値：採決と文書を平均と比較。"
+      }
     },
     "preElection": {
-      "title": "選挙前の各年の最後の四半期",
-      "finding": "{{year}}年の最後の四半期の採決：{{count}}",
-      "explainer": "選挙前の各年の10月から12月の四半期を前年と比べたもの。数えた年：{{years}}。"
+      "title": "選挙前",
+      "lede": "選挙年の秋にリクスダーグがどう動くかを、ほかの年の秋と比べます。",
+      "measure": "指標",
+      "measures": {
+        "votes": "採決",
+        "documents": "文書"
+      },
+      "series": {
+        "election": "選挙年の秋",
+        "usual": "通常の秋"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "{{year}}年以降、選挙年の秋の採決は通常よりはるかに少ない",
+          "since": "{{year}}年以降、選挙年の秋の採決は通常より少ない",
+          "below": "{{year}}年の選挙年の秋は採決が通常より少なかった",
+          "above": "{{year}}年の選挙年の秋は採決が通常より多かった",
+          "plain": "各選挙年の秋の採決を通常の秋と比較"
+        },
+        "documents": {
+          "sinceFar": "{{year}}年以降、選挙年の秋の文書は通常よりはるかに少ない",
+          "since": "{{year}}年以降、選挙年の秋の文書は通常より少ない",
+          "below": "{{year}}年の選挙年の秋は文書が通常より少なかった",
+          "above": "{{year}}年の選挙年の秋は文書が通常より多かった",
+          "plain": "各選挙年の秋の文書を通常の秋と比較"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "{{since}}年以降、本会議の選挙年の秋の採決は通常の秋よりはるかに少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "since": "{{since}}年以降、本会議の選挙年の秋の採決は通常の秋より少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "below": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件で、通常の秋の{{usual}}件より少なかった。",
+          "above": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件で、通常の秋の{{usual}}件より多かった。",
+          "plain": "{{year}}年の選挙年の秋、本会議の採決は{{count}}件でした。通常の秋は{{usual}}件です。"
+        },
+        "documents": {
+          "sinceFar": "{{since}}年以降、選挙年の秋の文書は通常の秋よりはるかに少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "since": "{{since}}年以降、選挙年の秋の文書は通常の秋より少なく、{{year}}年は{{count}}件で通常は{{usual}}件です。",
+          "below": "{{year}}年の選挙年の秋の文書は{{count}}件で、通常の秋の{{usual}}件より少なかった。",
+          "above": "{{year}}年の選挙年の秋の文書は{{count}}件で、通常の秋の{{usual}}件より多かった。",
+          "plain": "{{year}}年の選挙年の秋の文書は{{count}}件でした。通常の秋は{{usual}}件です。"
+        },
+        "documentsHoldUp": "文書の数はより持ちこたえています。",
+        "bothChanges": "{{year}}年は、通常の秋と比べて採決が{{votes}}、文書が{{documents}}変化しました。",
+        "notYet": "{{year}}年の秋はまだデータにありません。",
+        "pick": "選挙を選ぶと、その秋が通常とどう違ったかがわかります。"
+      },
+      "figure": {
+        "votes": "{{year}}年10月–12月の採決（直近の選挙年の秋）",
+        "usual": "通常の10月–12月の採決",
+        "change": "{{year}}年と通常の秋の比較",
+        "attendance": "{{year}}年秋の採決に出席した議員"
+      },
+      "na": {
+        "noValue": "この秋のデータには値がありません。"
+      },
+      "explainer": {
+        "votes": "各選挙年の10月–12月の本会議の採決。太い柱が選挙年の秋、細い柱が通常の秋です。",
+        "documents": "各選挙年の10月–12月の文書。太い柱が選挙年の秋、細い柱が通常の秋です。"
+      },
+      "usualNote": "通常の秋：選挙のない年の10月–12月の平均（{{from}}–{{to}}年）。",
+      "notYetNote": "{{year}}年10月–12月はまだデータにありません。",
+      "unusualNote": "「異例の度合い」はデータ自体の分類です。",
+      "unusual": {
+        "NORMAL": "通常",
+        "ELEVATED": "高め",
+        "NOTABLE": "顕著"
+      },
+      "table": {
+        "caption": {
+          "votes": "各選挙年の10月–12月の採決と通常の秋の比較",
+          "documents": "各選挙年の10月–12月の文書と通常の秋の比較"
+        },
+        "year": "選挙年",
+        "change": "通常との比較"
+      },
+      "drill": {
+        "title": "その秋と通常の秋の比較",
+        "what": "その秋の数字",
+        "link": "{{first}}年以降のすべての秋を開く",
+        "more": "{{year}}年10月–12月と平均的な秋の比較。",
+        "none": "この秋の数字はデータにありません。",
+        "votes": "採決",
+        "votesChange": "{{count}}（通常比{{change}}）",
+        "documents": "文書",
+        "attendance": "出席率",
+        "unusual": "異例の度合い"
+      },
+      "youGet": {
+        "summary": "選挙年の秋が通常の秋と比べてどうか、採決と文書で示します。",
+        "figures": "直近の選挙年の秋と通常の秋の採決、変化率と出席率を、日付と出典付きで。",
+        "comparison": "2002年以降の各選挙年の秋と通常の秋の比較。",
+        "drill": "その秋の数字：採決、文書、出席率、異例の度合い。"
+      }
+    },
+    "preElectionQuarters": {
+      "title": "選挙前の最後の1年に何が起きるか？",
+      "lead": "各選挙年の四半期ごとの採決と文書。",
+      "yearPart": "{{year}}年（{{span}}のみ）",
+      "explainer": "{{first}}年以降の各選挙年の四半期ごとの本会議の採決。表には文書も載せています。",
+      "explainerGap": "どの選挙年にも7月–9月の数字がデータにないため、その四半期は空白です。",
+      "explainerFirst": "{{year}}年は{{span}}のみです。",
+      "explainerLast": "{{year}}年は{{month}}までです。",
+      "explainerBoth": "{{first}}年は{{span}}のみで、{{last}}年は{{month}}までです。",
+      "table": {
+        "caption": "各選挙年の四半期ごとの採決と文書",
+        "year": "選挙年",
+        "quarter": "四半期",
+        "votes": "採決",
+        "documents": "文書"
+      }
     },
     "anomalyDetection": {
       "title": "異例の四半期",
-      "finding": "最も多い種類：{{type}}（異例の四半期{{total}}件中{{count}}件）",
-      "explainer": "採決、出席、文書がその時期の通常から大きく外れた四半期。異例の四半期：{{total}}。",
-      "types": {
-        "attendance": "異例の出席",
-        "votes": "異例の採決数",
-        "document": "異例の文書数",
-        "votesAndAttendance": "異例の採決と出席"
+      "lede": "リクスダーゲンの活動が通常のパターンから大きく外れた四半期。",
+      "periods": {
+        "since": "{{year}}年以降"
+      },
+      "quarters": {
+        "short": { "1": "1–3月", "2": "4–6月", "3": "7–9月", "4": "10–12月" },
+        "long": { "1": "1月–3月", "2": "4月–6月", "3": "7月–9月", "4": "10月–12月" },
+        "words": { "1": "1月から3月", "2": "4月から6月", "3": "7月から9月", "4": "10月から12月" }
+      },
+      "countWords": {
+        "1": "1つ", "2": "2つ", "3": "3つ", "4": "4つ", "5": "5つ", "6": "6つ", "7": "7つ", "8": "8つ", "9": "9つ", "10": "10",
+        "11": "11", "12": "12", "13": "13", "14": "14", "15": "15", "16": "16", "17": "17", "18": "18", "19": "19", "20": "20"
+      },
+      "measure": {
+        "votes": "採決",
+        "documents": "文書",
+        "attendance": "出席"
+      },
+      "when": {
+        "1": "{{year}}年初め",
+        "2": "{{year}}年春",
+        "3": "{{year}}年夏",
+        "4": "{{year}}年末"
+      },
+      "what": {
+        "votes": { "high": "採決の多さ", "low": "採決の少なさ" },
+        "documents": { "high": "文書の多さ", "low": "文書の少なさ" },
+        "attendance": { "high": "出席率の高さ", "low": "出席率の低さ" }
+      },
+      "finding": {
+        "join": "{{first}}。{{then}}",
+        "pandemic": "{{year}}年以降の異例の四半期の大半はパンデミックによるもの",
+        "most": "{{year}}年以降の異例の四半期の大半は{{measure}}によるもの",
+        "often": "{{year}}年以降の異例の四半期は{{measure}}によるものが最も多い",
+        "newest": "{{when}}は{{what}}で目立った"
+      },
+      "summary": {
+        "countOne": "{{year}}年以降、{{count}}の四半期が目立ちました。",
+        "countMany": "{{year}}年以降、{{count}}の四半期が目立ちました。",
+        "pandemic": "うち{{count}}はパンデミックによるもので、出席率は{{attendance}}に落ちました。",
+        "attendanceOne": "うち{{count}}は出席によるものです。",
+        "attendanceMany": "うち{{count}}は出席によるものです。",
+        "attendanceMoreOne": "ほかに{{count}}が出席によるものです。",
+        "attendanceMoreMany": "ほかに{{count}}が出席によるものです。",
+        "newest": {
+          "votes": "最新の{{year}}年{{quarter}}は採決が{{count}}件で、通常は{{usual}}件です。",
+          "votesPlain": "最新の{{year}}年{{quarter}}は採決が{{count}}件でした。",
+          "documents": {
+            "high": "最新の{{year}}年{{quarter}}は文書が{{value}}件で、通常より標準偏差{{distance}}高い水準でした。",
+            "low": "最新の{{year}}年{{quarter}}は文書が{{value}}件で、通常より標準偏差{{distance}}低い水準でした。"
+          },
+          "attendance": {
+            "high": "最新の{{year}}年{{quarter}}は出席率が{{value}}で、通常より標準偏差{{distance}}高い水準でした。",
+            "low": "最新の{{year}}年{{quarter}}は出席率が{{value}}で、通常より標準偏差{{distance}}低い水準でした。"
+          }
+        },
+        "pick": "四半期を選ぶと、その要因が分かります。"
+      },
+      "figure": {
+        "unusual": "{{year}}年以降の異例の四半期",
+        "attendancePandemic": "パンデミック期の四半期の出席率（通常は{{usual}}）",
+        "attendanceDriven": "出席による四半期の出席率（通常は{{usual}}）",
+        "newest": {
+          "votes": "{{year}}年{{quarter}}の採決（通常は{{usual}}）",
+          "votesPlain": "{{year}}年{{quarter}}の採決",
+          "documents": "{{year}}年{{quarter}}の文書",
+          "attendance": "{{year}}年{{quarter}}の出席率"
+        },
+        "largest": "通常からの最大の隔たり、{{year}}年{{quarter}}"
+      },
+      "na": {
+        "noValue": "この四半期のデータに値がありません。",
+        "noAttendance": "この期間に出席による四半期はありません。"
+      },
+      "series": {
+        "largest": "通常からの最大の隔たり"
+      },
+      "explainer": {
+        "main": "各異例の四半期が通常からどれだけ離れていたか（標準偏差、2以上を異例とみなす）。",
+        "usual": "通常の出席率{{usual}}は、{{first}}年以降で出席によらない四半期の平均です。",
+        "pandemic": "パンデミック期の四半期とは、2020年4月から2021年6月までの出席による四半期です。",
+        "newest": "エクスポートの最新の四半期は{{year}}年{{quarter}}です。"
+      },
+      "table": {
+        "quarter": "四半期"
+      },
+      "drill": {
+        "title": "その要因",
+        "what": "その要因",
+        "link": "{{first}}年以降のすべての四半期を開く",
+        "none": "この四半期のデータに数値がありません。",
+        "driven": {
+          "votes": "要因は採決。各指標とその四半期の通常との比較：",
+          "documents": "要因は文書。各指標とその四半期の通常との比較：",
+          "attendance": "要因は出席。各指標とその四半期の通常との比較：",
+          "votesAttendance": "要因は採決と出席。各指標とその四半期の通常との比較："
+        },
+        "votes": "採決",
+        "documents": "文書",
+        "attendance": "出席率",
+        "votesUsual": "{{count}}（通常は{{usual}}）",
+        "withDistance": "{{value}}（{{distance}}）"
+      },
+      "youGet": {
+        "summary": "どの四半期が目立ったか、そして最新の四半期の要因。",
+        "figures": "異例の四半期、パンデミック期の出席率、最新の異例の四半期、通常からの最大の隔たり（日付と出典付き）。",
+        "comparison": "2002年以降の各異例の四半期と、通常からの隔たり。",
+        "drill": "その要因：採決、文書、出席をその四半期の通常と比較。"
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "2002年以降、どの四半期が異例だったか？",
+      "lead": "各四半期の通常からの隔たりを時系列で。",
+      "series": {
+        "largest": "通常からの最大の隔たり",
+        "line": "{{from}}以上は異例"
+      },
+      "explainer": "{{first}}年以降の各四半期の通常からの最大の隔たり（方向を問わず、標準偏差）。2.0の線は四半期が異例とみなされる境目です。表は各四半期の3つの隔たりを示し、負の値は通常を下回ることを表します。",
+      "table": {
+        "caption": "{{first}}年以降の各四半期の通常からの3つの隔たり",
+        "quarter": "四半期",
+        "votes": "採決",
+        "documents": "文書",
+        "attendance": "出席率"
       }
     },
     "ministers": {
-      "title": "省庁の成果",
-      "finding": "{{period}}：最も多くの文書を作成したのは{{ministry}}（{{count}}）",
-      "findingOne": "{{period}}：{{ministry}}は{{count}}件の文書を作成",
-      "explainer": "年の各四半期に作成された文書と政府法案。データにある省庁：{{ministries}}。"
+      "title": "大臣",
+      "lede": "各省が国会に何を提出したか、そして誰が率いているか。",
+      "summary": {
+        "top": "{{year}}年に国会へ最も多くの法案を提出したのは{{ministry}}で、{{total}}件中{{count}}件でした。次は{{second}}の{{secondCount}}件です。",
+        "only": "{{year}}年の政府法案{{count}}件はすべて{{ministry}}が国会に提出しました。",
+        "half": "2省で政府法案全体の半分を提出しました。",
+        "share": "2省で政府法案全体の{{share}}を提出しました。",
+        "pick": "省を選ぶと、その大臣と法案が表示されます。"
+      },
+      "finding": {
+        "half": "{{year}}年、{{first}}と{{second}}が政府法案の半分を提出",
+        "share": "{{year}}年、{{first}}と{{second}}が政府法案の{{share}}を提出",
+        "only": "{{year}}年、{{first}}が政府法案をすべて提出"
+      },
+      "figure": {
+        "total": "{{year}}年に国会へ提出された政府法案",
+        "top": "{{ministry}}の法案（全省で最多）",
+        "second": "{{ministry}}の法案（2位）",
+        "secondNone": "2位の省の法案",
+        "ministers": "政府の大臣"
+      },
+      "na": {
+        "oneMinistry": "今年法案を提出したのは1省だけです。"
+      },
+      "note": "{{year}}年に各省が国会へ提出した政府法案（propositions）。",
+      "source": "出典：省庁の生産性エクスポート（propositions）、大臣とその法案は政府役職エクスポート（total_propositions）。",
+      "table": {
+        "caption": "{{year}}年の省別政府法案",
+        "share": "年間法案に占める割合"
+      },
+      "drill": {
+        "title": "大臣とその法案",
+        "what": "大臣",
+        "link": "この省のすべての大臣を開く",
+        "more": "{{year}}年のこの省の大臣と、各大臣がいずれかの省の大臣として国会に提出した法案。",
+        "dated": "{{date}}時点のデータ。",
+        "item": "{{name}}、{{title}}（{{party}}）",
+        "detail": "大臣として{{count}}件の法案 · {{date}}からこの役職",
+        "detailNoCount": "データに法案数なし · {{date}}からこの役職",
+        "none": "{{year}}年にこの省で役職にあった大臣はデータにいません。"
+      },
+      "youGet": {
+        "summary": "国会に最も多くの法案を提出する省と、上位2省の合計。",
+        "figures": "その年の法案、最も活発な2省、政府の大臣を、日付と出典付きで。",
+        "comparison": "各省の各年の法案と、2015年以降の各省の推移。",
+        "drill": "各省の大臣とその法案、それぞれのプロフィールへのリンク付き。"
+      },
+      "short": {
+        "statsradsberedningen": "首相府",
+        "arbetsmarknadsdepartementet": "労働",
+        "finansdepartementet": "財務",
+        "forsvarsdepartementet": "国防",
+        "justitiedepartementet": "法務",
+        "klimatOchNaringslivsdepartementet": "気候・産業",
+        "kulturdepartementet": "文化",
+        "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ",
+        "socialdepartementet": "保健・社会",
+        "utbildningsdepartementet": "教育・研究",
+        "utrikesdepartementet": "外務",
+        "infrastrukturdepartementet": "インフラ",
+        "miljodepartementet": "環境",
+        "miljoOchEnergidepartementet": "環境・エネルギー",
+        "naringsdepartementet": "産業"
+      }
+    },
+    "ministersHistory": {
+      "title": "2015年以降、各省はいくつの法案を提出したか？",
+      "lead": "省別の政府法案、年ごと。",
+      "explainer": "{{first}}年から{{last}}年まで、各省が毎年提出した政府法案。省名は当時のもの。",
+      "source": "出典：年次文書エクスポート（doc_count）、省の行のみ。"
+    },
+    "ministersTop": {
+      "title": "国会に最も多くの法案を提出した大臣は？",
+      "lead": "大臣として最も多くの法案を提出した現職の大臣。",
+      "label": "{{name}}（{{party}}）",
+      "minister": "大臣",
+      "bills": "大臣としての政府法案",
+      "explainer": "現職の各大臣が、これまでのすべての役職で大臣として国会に提出した政府法案。",
+      "note": "現職大臣{{total}}人のうち上位{{shown}}人。",
+      "noteTie": "現職大臣{{total}}人のうち上位{{shown}}人。10位で並ぶ大臣はすべて表示しています。",
+      "noteAll": "現職大臣{{total}}人全員。",
+      "source": "出典：政府役職エクスポート（total_propositions）。",
+      "table": {
+        "caption": "大臣としての政府法案、上位{{shown}}人の現職大臣"
+      }
     },
     "risk": {
+      "name": "リスク",
+      "lede": "欠席など、議員の記録にある警告サインを政党ごとに合計。",
       "title": "政党別の平均リスクスコア",
-      "finding": "平均リスクスコアが最も高いのは{{party}}の議員：{{score}}",
-      "explainer": "各党の議員の平均リスクスコア（議員数で加重）。無所属の議員は数えません。数えた議員：{{members}}。"
+      "summary": {
+        "prompt": "リスクスコアは、よく確かめるためのきっかけであり、評価ではありません。",
+        "signs": "議員の記録にある警告サインを合計したもので、主に{{kind}}です。",
+        "parties": "政党の中で平均が最も高いのは{{highest}}の議員で{{high}}、最も低いのは{{lowest}}で{{low}}です。",
+        "high": "{{members}}人中{{high}}人の議員が高リスクです。",
+        "highOne": "{{members}}人中1人の議員が高リスクです。",
+        "highNone": "{{members}}人の議員のうち、高リスクの議員はいません。"
+      },
+      "finding": "{{party}}の議員のスコアが最も高く、主な要因は{{kind}}",
+      "kinds": {
+        "absence": "欠席",
+        "effectiveness": "有効性",
+        "discipline": "規律",
+        "productivity": "生産性",
+        "collaboration": "協力"
+      },
+      "kindsInText": {
+        "absence": "欠席",
+        "effectiveness": "有効性",
+        "discipline": "党規律",
+        "productivity": "生産性",
+        "collaboration": "協力"
+      },
+      "levels": {
+        "LOW": "低",
+        "MEDIUM": "中",
+        "HIGH": "高"
+      },
+      "members": "議員",
+      "noParty": "無所属（{{count}}人）",
+      "noPartyOne": "無所属（1人）",
+      "figure": {
+        "high": "高リスクの議員（{{members}}人中、現職と代理議員）",
+        "medium": "中リスクの議員",
+        "commonKind": "現職議員に記録された{{kindInText}}の警告（1人が複数持つこともある）、最も多いサイン",
+        "highestParty": "{{party}}の平均スコア、政党の中で最高"
+      },
+      "note": "政党別の平均リスクスコア（0〜100）、現職議員と代理議員が対象。前の任期と比べるためのスコア履歴はありません。",
+      "ranges": "レベルはエクスポート独自のものです。このデータでは{{ranges}}。",
+      "range": {
+        "LOW": "低は{{from}}〜{{to}}",
+        "MEDIUM": "中は{{from}}〜{{to}}",
+        "HIGH": "高は{{from}}〜{{to}}"
+      },
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: risk_score, risk_level, status）。",
+      "table": {
+        "caption": "政党別の平均リスクスコアと各レベルの議員数"
+      },
+      "drill": {
+        "title": "スコアが最も高い議員",
+        "what": "議員",
+        "more": "{{members}}人：低{{low}}、中{{medium}}、高{{high}}。スコアの高い順。各スコアを上げた要因：",
+        "member": "{{name}}（{{party}}）",
+        "independent": "無所属",
+        "detail": "スコア{{score}} · {{raised}}",
+        "link": "スコアの算出方法（警告サインの種類別）"
+      },
+      "raised": {
+        "absenceAndDiscipline": "欠席と党規律",
+        "mostlyAbsence": "主に欠席",
+        "absence": "欠席",
+        "discipline": "党規律",
+        "other": "その他の警告",
+        "none": "警告なし"
+      },
+      "method": {
+        "title": "スコアの算出方法",
+        "prompt": "リスクスコアは、よく確かめるためのきっかけであり、評価ではありません。スコアはCitizen Intelligence Agencyの議員リスクのエクスポートによるもので、Riksdagのすべての議員と代理議員に0〜100のスコアを付けています。",
+        "build": "スコアは、議員の記録にある警告を種類ごとに合計し、過去1年間の欠席と投票の記録を合わせたものです。",
+        "levels": "各議員のレベル（低・中・高）はエクスポート独自のもので、そのまま表示しています。現在のデータで各レベルが含むスコアはグラフの下に示しています。",
+        "kindsLead": "エクスポートは5種類の警告サインを挙げています：",
+        "kinds": {
+          "absence": "欠席：本会議での投票を欠いたこと。",
+          "discipline": "規律：自分の政党に反する投票。",
+          "others": "有効性、生産性、協力：エクスポートはこれらの種類を挙げていますが、説明はしていません。エクスポートが名前を挙げていない種類の警告もあります。"
+        }
+      },
+      "youGet": {
+        "summary": "平均スコアが最も高い政党、高リスクの議員の数、最も多い警告サイン。",
+        "figures": "高リスク・中リスクの議員、最も多い警告サイン、最も高い政党平均（日付と出典つき）。",
+        "comparison": "各政党の平均リスクスコアと、各レベルの議員数。",
+        "drill": "各政党でスコアが最も高い議員とその要因、プロフィールへのリンクつき。"
+      }
+    },
+    "riskKinds": {
+      "title": "最も多い警告サインは何ですか？",
+      "lead": "種類別の警告：欠席、有効性、規律、生産性、協力。",
+      "kind": "警告サインの種類",
+      "warnings": "警告",
+      "explainer": "現職議員に記録された警告を種類別に。1人が複数持つこともあります。",
+      "unnamed": "さらに{{count}}件の警告は、エクスポートが名前を挙げていない種類です。",
+      "unnamedOne": "さらに1件の警告は、エクスポートが名前を挙げていない種類です。",
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations）。",
+      "table": {
+        "caption": "現職議員に記録された種類別の警告"
+      }
+    },
+    "riskLevels": {
+      "title": "議員はリスクレベルにどう分かれていますか？",
+      "lead": "政党別の低・中・高。",
+      "explainer": "エクスポートが示す各リスクレベルの議員（現職と代理議員）、政党別：{{count}}人。",
+      "source": "出典：議員リスクのエクスポート（view_politician_risk_summary_sample: risk_level, party）。",
+      "table": {
+        "caption": "政党別の各リスクレベルの議員数"
+      }
     },
     "politician": {
-      "title": "リスクレベル別の議員",
-      "finding": "最も多くの議員のリスクレベル：{{level}}（{{total}}人中{{count}}人）",
-      "explainer": "リスクレベルが低、中、高の議員の数。数えた議員：{{total}}。",
-      "levels": {
-        "low": "低",
-        "medium": "中",
-        "high": "高"
+      "name": "議員",
+      "lede": "国会の各議員が何をしているか：文書、投票、出席。",
+      "title": "過去1年に最も多くの文書を書いた議員",
+      "measure": "指標",
+      "measures": {
+        "documents": "文書",
+        "votes": "投票数",
+        "absence": "欠席"
+      },
+      "member": "議員",
+      "label": "{{name}}（{{party}}）",
+      "independent": "無所属",
+      "summary": {
+        "concentration": "国会の文書の大半は少数の議員が書いています。過去1年に、{{members}}人中{{half}}人の議員が半分を書き、典型的な議員は{{median}}件を書きました。",
+        "topParty": "最も多く書いた10人のうち、{{count}}人が{{party}}の議員です。",
+        "pick": "議員を選ぶと、その1年を数字で見て、プロフィールを開けます。"
+      },
+      "finding": {
+        "documents": "過去1年に10人の議員が国会の文書の{{share}}を書いた",
+        "documentsFew": "過去1年に{{count}}人の議員が国会の文書の{{share}}を書いた",
+        "votes": "過去1年に{{count}}人の議員が{{votes}}票を投じ、全議員で最多",
+        "votesOne": "過去1年に最も多く投票したのは{{name}}：{{votes}}票",
+        "absence": "過去1年に最も多く採決を欠席したのは{{name}}：{{share}}"
+      },
+      "figure": {
+        "median": "典型的な議員が過去1年に書いた文書",
+        "half": "全文書の半分を書いた議員",
+        "hundred": "100件以上書いた議員",
+        "serving": "現職の議員"
+      },
+      "note": {
+        "documents": "議員エクスポートが数えた、過去1年に書かれた文書（動議、質問、その他の書類）。最新の文書は{{date}}。",
+        "documentsNoDate": "議員エクスポートが数えた、過去1年に書かれた文書（動議、質問、その他の書類）。",
+        "votes": "過去1年に本会議で投じた票。",
+        "absence": "過去1年に各議員が欠席した本会議の採決の割合。"
+      },
+      "notInRisk": "現職の議員{{count}}人は議員のリスク概要に含まれていないため、投票の数値がありません。",
+      "notInRiskOne": "現職の議員1人は議員のリスク概要に含まれていないため、投票の数値がありません。",
+      "source": "指標で上位の現職議員10人。出典：議員エクスポート（view_riksdagen_politician_sample: documents_last_year, total_documents）と議員のリスク概要（view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate）。",
+      "table": {
+        "caption": {
+          "documents": "最も活発な10人の議員が過去1年に書いた文書",
+          "votes": "最も多く投票した10人の議員の過去1年の投票数",
+          "absence": "最も多く欠席した10人の議員の過去1年の欠席率"
+        }
+      },
+      "drill": {
+        "title": "過去1年の数字",
+        "what": "議員の1年",
+        "more": "全記録はプロフィールにあります。",
+        "documents": "過去1年の文書",
+        "documentsTotal": "文書の合計",
+        "absence": "過去1年の採決欠席",
+        "votes": "過去1年の投票",
+        "profile": "この議員のプロフィールを開く",
+        "notInRisk": "該当なし：議員のリスク概要に含まれていません",
+        "none": "該当なし：データにありません"
+      },
+      "youGet": {
+        "summary": "国会での執筆がどれほど集中しているか：全文書の半分を何人の議員が書き、典型的な議員が何件書くか。",
+        "figures": "典型的な議員の文書、半分を書いた議員、100件以上の議員、現職の議員を、日付と出典付きで。",
+        "comparison": "過去1年の文書、投票数、欠席で上位の議員10人。",
+        "drill": "各議員の過去1年を数字で、プロフィールへのリンク付き。"
+      }
+    },
+    "politicianDocuments": {
+      "title": "大半の議員は何件の文書を書いているか？",
+      "lead": "過去1年の文書数別の議員。",
+      "documents": "過去1年の文書",
+      "members": "議員",
+      "band": "{{from}}～{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}}以上",
+      "explainer": "過去1年に書いた文書（動議、質問、その他の書類）の数で数えた現職議員：現職議員{{count}}人。",
+      "source": "出典：議員エクスポート（view_riksdagen_politician_sample: documents_last_year）。",
+      "table": {
+        "caption": "過去1年に書いた文書数別の現職議員"
+      }
+    },
+    "politicianLookup": {
+      "title": "議員を調べる",
+      "lead": "現職議員を名前で探し、プロフィールを開きます。",
+      "lookupLabel": "議員の名前",
+      "lookupButton": "調べる",
+      "answer": "{{member}}は過去1年に{{documents}}件の文書を書きました。全記録はプロフィールを開いてください。",
+      "noDocuments": "{{member}}の文書数はデータにありません。全記録はプロフィールを開いてください。",
+      "unknown": "その名前の現職議員はいません。一覧から名前を選んでください。"
+    },
+    "politicianExperience": {
+      "title": "本会議の経験はどれくらいか？",
+      "lead": "国会での年数別の議員。",
+      "years": "国会での年数",
+      "members": "議員",
+      "band": "{{from}}～{{to}}年",
+      "bandOne": "{{from}}年",
+      "bandUp": "{{from}}年以上",
+      "explainer": "国会での全日数から求めた満年数で数えた現職議員：現職議員{{count}}人。",
+      "source": "出典：議員エクスポート（view_riksdagen_politician_sample: total_days_served_parliament）。",
+      "table": {
+        "caption": "国会での年数別の現職議員"
       }
     },
     "related": "その他のダッシュボード",
     "allDashboards": "すべてのダッシュボード",
     "newViews": "採決、出席、委員会",
     "governmentAlignment": {
-      "title": "政府と同じ投票",
-      "pageTitle": "政府と同じ投票 | Riksdagsmonitor",
-      "lead": "各政党が政府と同じ投票をする頻度です。",
-      "finding": "{{period}}: {{party}} は採決の {{share}} で政府と同じ投票をしました",
-      "explainer": "各政党が与党と同じ投票をした採決の割合です。集計した採決: {{votes}}。採決が少ないと、1 回の採決で割合が大きく変わることがあります。"
+      "title": "政府との一致",
+      "pageTitle": "政府との一致 | Riksdagsmonitor",
+      "lede": "各政党が与党と同じ投票をした頻度です。",
+      "finding": {
+        "compare": "{{session}} 会期、{{top}} は {{largest}} よりも多く政府と同じ投票をしました",
+        "most": "{{session}} 会期、野党のなかで最も多く政府と同じ投票をしたのは {{party}} でした"
+      },
+      "series": "{{session}} の政府と同じ投票",
+      "note": "{{session}} 会期の採決のうち、各政党が与党（{{parties}}）と同じ投票をした割合です。すべての採決の記録がそろう最新の会期です。",
+      "dataNote": "データの日付は {{session}} 会期の最後の採決です（{{votes}} 件）。それ以降の会期は記録された採決が少なすぎるため集計しません。",
+      "table": {
+        "caption": "{{session}} 会期の各政党の政府と同じ投票"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "各政党の政府と同じ投票は任期ごとにどう変わったか？",
+      "lead": "政府と同じ投票の割合、2002 年以降の任期ごと。",
+      "explainer": "{{first}} から {{last}} までの任期ごとの、各政党が政府と同じ投票をした割合です。対象は、すべての採決の記録がそろう任期（集計した採決が {{min}} 件以上）です。それ以降の任期は集計した採決が少なすぎるため除いています。与党: {{governments}}。",
+      "government": {
+        "alone": "{{years}} は {{parties}} の単独",
+        "many": "{{years}} は {{parties}}"
+      },
+      "table": {
+        "caption": "任期ごとの各政党の政府と同じ投票の割合（{{first}}〜{{last}}）"
+      }
     },
     "closeVotes": {
-      "title": "最も接戦だった採決",
-      "pageTitle": "最も接戦だった採決 | Riksdagsmonitor",
-      "lead": "賛成と反対の差が最も小さかった国会の採決です。",
-      "finding": "{{period}}: 最も接戦だった採決は {{matter}} で、差は {{margin}} でした",
-      "narrow": "差が {{margin}} 以下",
-      "explainer": "各採決における本会議での賛成と反対の差で、小さい順です。期間中の採決: {{votes}}。各案件は関連記事、または data.riksdagen.se の採決にリンクしています。"
+      "title": "接戦の採決",
+      "pageTitle": "接戦の採決 | Riksdagsmonitor",
+      "lede": "本会議で最も小さな差で決まった採決です。",
+      "finding": {
+        "one": "{{session}} 会期には、1件の採決がわずか1票差で決まりました",
+        "many": "{{session}} 会期には、{{count}}件の採決がわずか1票差で決まりました",
+        "closest": "{{session}} 会期で最も接戦だった採決は {{margin}} 票差で決まりました"
+      },
+      "countWords": { "2": "2", "3": "3", "4": "4", "5": "5", "6": "6", "7": "7", "8": "8", "9": "9", "10": "10" },
+      "matter": "{{title}}（{{report}}）",
+      "label": "{{matter}}、{{date}}",
+      "detail": "賛成 {{yes}}、反対 {{no}}",
+      "note": "{{session}} 会期の最も接戦だった採決です。すべての採決の記録がそろう最新の会期で、差の小さい順です。各棒は差を表し、賛成と反対の数を横に示します。差が同じ場合は新しい順です。",
+      "leftOut": "賛成か反対に投票した議員が半数に満たない採決は除いています（この会期は{{count}}件）。そのうち最も僅差の{{report}}（{{yes}}–{{no}}）では{{abstain}}人が棄権しました。",
+      "dataNote": "データの日付は {{session}} 会期の最後の採決です。それ以降の会期は記録された採決が少なすぎて順位を付けられません。",
+      "table": {
+        "caption": "{{session}} 会期の最も接戦だった採決"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "各会期で接戦の採決はいくつあったか？",
+      "lead": "10票未満の差で決まった採決を、2002/03 会期から会期ごとに示します。",
+      "series": "接戦の採決",
+      "explainer": "{{first}} から {{last}} までの各会期で {{margin}} 票未満の差で決まった採決の数です。対象は、すべての採決の記録がそろう会期（記録された採決が {{min}} 件以上）です。賛成か反対に投票した議員が議席の半数に満たない採決は、接戦に数えません。",
+      "table": {
+        "caption": "会期ごとの採決数と接戦の採決数（{{first}}〜{{last}}）",
+        "session": "会期",
+        "votes": "採決",
+        "close": "接戦の採決",
+        "share": "接戦の割合"
+      }
     },
     "attendance": {
       "title": "出席",
       "pageTitle": "出席 | Riksdagsmonitor",
-      "lead": "各政党の議員が国会の採決に出席した頻度です。",
-      "finding": "{{period}}: {{party}} の出席率が最も高く、採決の {{share}} に出席しました",
-      "explainer": "各政党の投票のうち、議員が出席していた割合です。集計した採決: {{votes}}。下で議員を検索できます。",
+      "lede": "本会議の採決に各政党の議員が出席した頻度です。",
+      "finding": "{{year}}年、すべての政党が本会議の採決の少なくとも {{share}} に出席しました",
+      "series": "{{year}}年の出席",
+      "note": "{{year}}年に議員が欠席せずに投じた票の割合（政党別）。CIA の政党別年間投票データより。",
+      "fullYear": "{{year}}年はデータ内で最新の通年です（{{next}}年はまだ終わっていません）。",
+      "table": {
+        "caption": "{{year}}年の各政党の採決出席率",
+        "present": "出席"
+      }
+    },
+    "attendanceMember": {
+      "title": "一人の議員はどのくらい出席しましたか？",
+      "lead": "議員を名前で検索し、過去1年間の出席を確認できます。",
       "lookupLabel": "議員を検索",
       "lookupButton": "出席を表示",
-      "member": "{{name}} はこの期間の採決の {{share}} に出席しました。",
-      "memberNone": "この期間に {{name}} の採決記録はありません。",
+      "member": "{{name}}（{{party}}）は過去1年間の採決の {{share}} に出席しました。",
+      "memberNone": "過去1年間に {{name}} の採決記録はありません。",
       "memberUnknown": "その名前の議員はいません。一覧から名前を選んでください。"
+    },
+    "attendanceYears": {
+      "title": "2002年以降、各政党の出席はどう変わりましたか？",
+      "lead": "政党ごとに1本の線で年ごとに表示。2020–21年はパンデミック中のペアリング合意で低下しました。",
+      "explainer": "{{first}}年から{{last}}年までの各政党の採決出席率を年ごとに小数点以下1桁で示します。CIA の政党別年間投票データより。空白は、その年に政党の票がなかったことを示します。",
+      "table": {
+        "caption": "各政党の年別出席率（{{first}}–{{last}}年）"
+      }
     },
     "committeeWorkload": {
       "title": "委員会の作業量",
       "pageTitle": "委員会の作業量 | Riksdagsmonitor",
-      "lead": "国会の各委員会が受け付けた案件と提出した報告書です。",
-      "finding": "{{period}}: {{committee}} が最も多くの案件を受け付けました ({{count}})",
-      "explainer": "各委員会がその年に受け付けた案件と提出した報告です。受け付けた案件: {{received}}。提出した報告: {{reported}}。"
+      "lede": "各委員会が本会議に提出した報告書の数です。",
+      "finding": "{{year}}年に最も多くの報告書を提出したのは{{committee}}です: {{count}}",
+      "series": "{{year}}年に提出した報告書",
+      "note": "{{year}}年に公表された委員会報告書の委員会別の数です。CIA の委員会決定エクスポートの記録によります。",
+      "dataNote": "データの日付は{{year}}年の最新の報告書の日付です。{{year}}年はデータの中で最新の通年です（{{next}}年はまだ終わっていません）。",
+      "table": {
+        "caption": "{{year}}年に各委員会が提出した報告書"
+      },
+      "formalNames": {
+        "au": "労働市場委員会",
+        "bou": "住宅委員会",
+        "cu": "民事委員会",
+        "fiu": "財政委員会",
+        "fou": "防衛委員会",
+        "juu": "司法委員会",
+        "kru": "文化委員会",
+        "ku": "憲法委員会",
+        "lu": "法律委員会",
+        "mju": "環境・農業委員会",
+        "nu": "産業・貿易委員会",
+        "sfu": "社会保険委員会",
+        "sku": "税務委員会",
+        "sou": "保健福祉委員会",
+        "tu": "運輸通信委員会",
+        "ubu": "教育委員会",
+        "uu": "外交委員会"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "各委員会はどれだけ受け取り、どれだけ提出しているか？",
+      "lead": "委員会別・年別の受け付けた文書と提出した報告書です。",
+      "series": "{{year}}年に受け付けた文書",
+      "detail": {
+        "one": "提出した報告書 {{count}} 件",
+        "other": "提出した報告書 {{count}} 件"
+      },
+      "explainer": "{{year}}年に各常任委員会が受け付けた文書（CIA の委員会文書の年次エクスポートによる）と、提出した報告書（CIA の委員会決定エクスポートの記録による）です。合同委員会は含みません。",
+      "table": {
+        "caption": "{{year}}年の委員会別の受け付けた文書と提出した報告書",
+        "received": "受け付けた文書"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "購読する",
     "signIn": "ログイン",
     "whatYouGet": "このダッシュボードでできること",
+    "youGet": {
+      "lead": "購読者はさらに次の内容を見られます：",
+      "summary": { "title": "要点", "text": "データが示すことと変化したことを2〜3文で説明します。" },
+      "figures": { "title": "主な数値", "text": "日付と出典付きでコピーできる数値と、引用用の一文。" },
+      "comparison": { "title": "比較", "text": "数値を以前の期間や互いと比べた結果。" },
+      "drill": { "title": "数値の背後にあるもの", "text": "棒を選ぶと、その背後の詳細が表示されます。" }
+    },
     "freeLead": "無料のダッシュボードはどなたでも利用できます：",
     "freeNames": {
       "attendance": "出席",
       "closeVotes": "接戦の採決",
-      "governmentAlignment": "政府と同じ投票",
+      "governmentAlignment": "政府との一致",
       "committeeWorkload": "委員会の作業量"
     },
     "ended": "購読が終了しました。このダッシュボードを再び開くには購読を更新してください。",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "出席",
       "closeVotes": "接戦の採決",
-      "governmentAlignment": "政府と同じ投票",
+      "governmentAlignment": "政府との一致",
       "committeeWorkload": "委員会の作業量",
       "parties": "政党",
       "coalitions": "連立",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "国会が1年のうちいつ最も多く投票し、討論し、決定するか。",
       "anomalyDetection": "通常から大きく外れた採決やパターンと、それが目立つ理由。",
       "risk": "長期の欠席や頻繁な造反投票などの兆候を、一つずつ説明します。"
+    }
+  },
+  "profiles": {
+    "crumbLabel": "パンくずリスト",
+    "member": {
+      "role": "国会議員",
+      "failed": "議員の数値を読み込めませんでした。上の無料の数値は引き続き有効です。",
+      "forParty": "{{party}}",
+      "noParty": "無所属",
+      "summary": {
+        "lead": "{{name}}は{{party}}の議員で、国会に{{years}}年在籍しています。",
+        "leadOne": "{{name}}は{{party}}の議員で、国会に1年在籍しています。",
+        "leadNoDays": "{{name}}は{{party}}の議員です。",
+        "present": "過去1年に採決の{{present}}に出席し、{{comparison}}。",
+        "presentAlone": "過去1年に採決の{{present}}に出席しました。",
+        "rebelNone": "過去1年に党の方針に反して投票したことはありません。",
+        "rebel": "過去1年に自分の票の{{rate}}で党の方針に反して投票しました。",
+        "notInRisk": "議員のリスク概要には、この議員の過去1年の投票がありません。",
+        "documents": "過去1年に{{documents}}件の文書を書きました。典型的な議員は{{median}}件でした。"
+      },
+      "compare": {
+        "more-more": "政党と本会議より多く出席しました",
+        "less-less": "政党と本会議より出席が少なかった",
+        "same-same": "政党と本会議と同程度に出席しました",
+        "more-less": "政党より多く、本会議より少なく出席しました",
+        "less-more": "政党より少なく、本会議より多く出席しました",
+        "more-same": "政党より多く、本会議と同程度に出席しました",
+        "less-same": "政党より少なく、本会議と同程度に出席しました",
+        "same-more": "政党と同程度、本会議より多く出席しました",
+        "same-less": "政党と同程度、本会議より少なく出席しました",
+        "chamber": { "more": "本会議より多く出席しました", "less": "本会議より出席が少なかった", "same": "本会議と同程度に出席しました" }
+      },
+      "figure": {
+        "present": "過去1年に出席した採決",
+        "rebel": "過去1年の党の方針に反した票",
+        "votes": "過去1年の本会議での票",
+        "documents": "過去1年に書いた文書。典型的な議員は{{median}}件",
+        "documentsAlone": "過去1年に書いた文書"
+      },
+      "na": {
+        "notInRisk": "利用不可：この議員は過去1年の出席を含む概要に含まれていません。",
+        "noParty": "該当しません：この議員は無所属です。",
+        "documents": "この議員の文書数はデータにありません。"
+      },
+      "bars": {
+        "title": "出席：{{name}}、政党、本会議",
+        "titleChamber": "出席：{{name}}と本会議",
+        "note": "出席した採決の割合：{{name}}は過去1年、{{party}}と本会議全体は{{year}}年。",
+        "noteChamber": "出席した採決の割合：{{name}}は過去1年、本会議全体は{{year}}年。",
+        "chamber": "本会議"
+      }
+    },
+    "minister": {
+      "summary": "{{name}}は{{since}}から{{party}}の{{title}}を務め、大臣として国会に{{count}}件の法案を提出しています。",
+      "ministry": "{{ministry}}は{{year}}年に{{bills}}件の法案を提出し、{{rank}}に多い数でした。",
+      "ministryTop": "{{ministry}}は{{year}}年に{{bills}}件の法案を提出し、全省で最多でした。",
+      "figure": { "bills": "大臣として国会に提出した政府法案", "documents": "過去1年の文書", "days": "現在の役職での日数", "ministry": "{{year}}年の{{ministry}}の法案" },
+      "bars": { "title": "{{year}}年、この省の法案数は{{rank}}に多い", "titleTop": "{{year}}年、この省の法案数は最多", "titleNone": "{{year}}年に法案が多かった省", "note": "{{year}}年に各省が国会へ提出した政府法案：上位5省とこの省。", "own": "{{ministry}}（この省）" },
+      "ordinals": { "2": "2番目", "3": "3番目", "4": "4番目", "5": "5番目", "6": "6番目", "7": "7番目", "8": "8番目", "9": "9番目", "10": "10番目", "11": "11番目" },
+      "na": { "bills": "データにこの大臣の法案数がありません。", "documents": "データにこの大臣の文書数がありません。", "days": "データにこの大臣の在任日数がありません。", "ministry": "データの最新年にこの省は法案を提出していません。" },
+      "failed": "大臣の数値を読み込めませんでした。上の無料の数値は引き続き有効です。"
+    },
+    "facts": { "party": "政党", "daysInRiksdag": "国会在任日数", "ministerSince": "大臣就任日", "daysInOffice": "在任日数" },
+    "parties": { "independent": "無所属" },
+    "free": {
+      "member": { "title": "無料：過去1年の出席", "label": "データ日付までの12か月間に、この議員が出席した本会議採決の割合" },
+      "minister": { "title": "無料：大臣としての法案", "label": "この大臣がすべての役職で大臣として、データ日付までに国会に提出した政府法案" }
+    },
+    "asOf": "データ時点",
+    "source": "出典：国会の記録に基づくCIAのオープンデータ。",
+    "reasons": {
+      "notInRiskSummary": "該当なし：この議員は過去1年の出席を含む集計に含まれていません。",
+      "noAbsenceRate": "該当なし：集計にこの議員の出席の数値がありません。",
+      "noBillCount": "該当なし：データにこの大臣の法案数がありません。"
+    },
+    "roles": { "memberTitle": "委員会と役職", "ministerTitle": "就任した職", "noDates": "データに日付がないため、各役職は過去と現在を合わせた合計日数を表示します。", "daysInTotal": "日（合計）", "since": "就任" },
+    "roleNames": {
+      "ledamot": "委員", "suppleant": "代理委員", "extraSuppleant": "追加代理委員", "deputerad": "派遣委員", "ordforande": "委員長",
+      "viceOrdforande": "副委員長", "forsteViceOrdforande": "第一副委員長", "andreViceOrdforande": "第二副委員長", "tredjeViceOrdforande": "第三副委員長",
+      "ersattare": "補欠", "personligSuppleant": "個人代理委員", "personligErsattare": "個人補欠", "revisor": "監査役", "revisorssuppleant": "代理監査役",
+      "kvittningsperson": "ペアリング担当", "gruppledare": "会派代表", "forsteViceGruppledare": "会派第一副代表", "andreViceGruppledare": "会派第二副代表",
+      "partiledare": "党首", "partisekreterare": "党幹事長", "tillforordnadPartisekreterare": "党幹事長代行", "sprakror": "党スポークスパーソン"
+    },
+    "titles": {
+      "statsminister": "首相", "statsrad": "大臣", "arbetsmarknadsminister": "労働大臣",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "労働大臣兼気候・環境大臣代行",
+      "bistandsOchUtrikeshandelsminister": "国際開発協力・対外貿易大臣", "civilminister": "行政大臣",
+      "energiOchNaringsminister": "エネルギー・産業大臣", "euMinister": "EU担当大臣", "finansmarknadsminister": "金融市場大臣",
+      "finansminister": "財務大臣", "forsvarsminister": "国防大臣", "gymnasieHogskoleOchForskningsminister": "高校・高等教育・研究大臣",
+      "infrastrukturOchBostadsminister": "インフラ・住宅大臣", "jamstalldhetsminister": "男女平等担当大臣", "justitieminister": "法務大臣",
+      "klimatOchMiljominister": "気候・環境大臣", "kulturminister": "文化大臣", "landsbygdsminister": "地方農村大臣",
+      "migrationsminister": "移民大臣", "ministerForCiviltForsvar": "民間防衛大臣", "sjukvardsminister": "医療大臣",
+      "socialminister": "社会大臣", "socialtjanstminister": "社会サービス大臣", "utbildningsOchIntegrationsminister": "教育・統合大臣",
+      "utrikesminister": "外務大臣", "aldreOchSocialforsakringsminister": "高齢者・社会保険大臣"
+    },
+    "ministries": {
+      "statsradsberedningen": "首相府", "arbetsmarknadsdepartementet": "労働省", "finansdepartementet": "財務省",
+      "forsvarsdepartementet": "国防省", "infrastrukturdepartementet": "インフラ省", "justitiedepartementet": "法務省",
+      "klimatOchNaringslivsdepartementet": "気候・産業省", "kulturdepartementet": "文化省",
+      "landsbygdsOchInfrastrukturdepartementet": "地方農村・インフラ省", "miljodepartementet": "環境省", "miljoOchEnergidepartementet": "環境・エネルギー省",
+      "naringsdepartementet": "産業省", "socialdepartementet": "保健・社会省", "utbildningsdepartementet": "教育・研究省",
+      "utrikesdepartementet": "外務省"
+    },
+    "locked": {
+      "title": "数値と投票履歴は購読者向けです",
+      "leadMember": "ここまではすべて無料です。購読者はこの議員について、さらに次の情報も見られます：",
+      "leadMinister": "ここまではすべて無料です。購読者はこの大臣について、さらに次の情報も見られます：",
+      "member": { "figures": "コピーと引用ができる主要な数値", "comparison": "出席が政党や本会議と比べてどうか", "votes": "採決ごとの投票履歴", "against": "党の方針に反して投票する頻度" },
+      "minister": { "figures": "コピーと引用ができる主要な数値", "comparison": "省が他の省と比べてどうか", "posts": "これまでに務めたすべての役職" },
+      "subscribe": "購読してプロフィール全体を見る",
+      "signIn": "すでに購読中ですか？ログイン"
+    },
+    "related": "他のダッシュボード",
+    "gate": {
+      "ended": "購読が終了しました。更新すると、プロフィール全体を再び見られます。",
+      "unavailable": "現在、購読を確認できないため、このプロフィールの無料部分のみを表示しています。後でもう一度お試しください。"
+    },
+    "view": {
+      "cite": "引用方法：Riksdagsmonitor、{{name}}のプロフィール、{{date}}時点のデータ、{{url}}",
+      "citeNoDate": "引用方法：Riksdagsmonitor、{{name}}のプロフィール、{{url}}",
+      "activity": "最近の活動",
+      "show": "表示",
+      "tabs": { "votes": "採決" },
+      "votes": {
+        "note": "会期中のすべての採決、新しい順。",
+        "loading": "投票履歴を読み込んでいます…",
+        "failed": "投票履歴を読み込めませんでした。",
+        "retry": "再試行",
+        "empty": "会期中、この議員の採決は記録されていません。",
+        "missing": "この議員の投票履歴はまだありません。次回の夜間更新後に追加されます。",
+        "yes": "賛成", "no": "反対", "abstain": "棄権", "absent": "欠席"
+      }
     }
   }
 }

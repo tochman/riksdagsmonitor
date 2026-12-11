@@ -1,0 +1,43 @@
+{
+  "stage": "code-generation",
+  "unit": "u8-parties",
+  "upstream_ids": [
+    "AC7.1.1",
+    "AC7.1.2",
+    "AC7.1.3",
+    "AC7.1.4",
+    "AC7.1.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC7.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/parties.ts",
+      "evidence": "tests/dashboard-views/parties.test.ts, tests/public-pages/parties-page.test.ts, cypress/e2e/dashboards-per-chart/parties.cy.js"
+    },
+    {
+      "id": "AC7.1.2",
+      "status": "OK",
+      "target": "dashboards/parties.html",
+      "evidence": "tests/public-pages/parties-page.test.ts (locked view), cypress/e2e/dashboards-per-chart/parties.cy.js, cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "id": "AC7.1.3",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/parties-history.ts",
+      "evidence": "three kept charts on the framework (parties-history.ts, parties-presence.ts, parties-gaining.ts); tests/dashboard-views/parties-more-charts.test.ts; old module src/browser/dashboards/party-dashboard.ts deleted"
+    },
+    {
+      "id": "AC7.1.4",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/parties.ts",
+      "evidence": "drill-down items carry no href; tests/dashboard-views/parties.test.ts, cypress/e2e/dashboards-per-chart/parties.cy.js"
+    },
+    {
+      "id": "AC7.1.5",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md",
+      "evidence": "approved by the maintainer on the local preview on 2026-12-10"
+    }
+  ]
+}

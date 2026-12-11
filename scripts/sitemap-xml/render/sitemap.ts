@@ -39,6 +39,9 @@ const LANGUAGES: readonly Language[] = ['en', 'sv'];
 /** A lesson page file name: `<n>-<slug>-<en|sv>.html`. */
 const LESSON_FILE = /^(\d+-[a-z0-9-]+)-(en|sv)\.html$/;
 
+/** A profile page file name: `<person id>.html`, the id digits starting with 0 (US-0106 U2). */
+const PROFILE_FILE = /^0\d+\.html$/;
+
 /**
  * The U4 public pages that exist on disk: Learn and its lessons (each
  * lesson linked to its other language), the privacy page in English and
@@ -72,6 +75,13 @@ function publicPageEntries(): string {
   // left out on purpose, as are U8's members' area (`members/`) and
   // sign-in page (`sign-in/`).
   entry('subscribe/index.html', 'monthly', '0.5');
+  // US-0106 U2: the profile pages are public and indexable. Only the pages
+  // the generator wrote are listed, in person id order.
+  for (const kind of ['members', 'ministers'] as const) {
+    const dir = path.join(ROOT_DIR, 'profiles', kind);
+    const pages = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => PROFILE_FILE.test(f)).sort() : [];
+    for (const file of pages) entry(`profiles/${kind}/${file}`, 'weekly', '0.5');
+  }
   return xml;
 }
 

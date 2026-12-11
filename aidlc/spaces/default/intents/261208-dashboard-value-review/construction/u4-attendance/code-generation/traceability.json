@@ -1,0 +1,43 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-attendance",
+  "upstream_ids": [
+    "AC3.1.1",
+    "AC3.1.2",
+    "AC3.1.3",
+    "AC3.1.4",
+    "AC3.1.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC3.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/attendance.ts",
+      "evidence": "tests/dashboard-views/attendance.test.ts, tests/public-pages/attendance-page.test.ts, cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "id": "AC3.1.2",
+      "status": "OK",
+      "target": "scripts/build-dashboard-summaries/modules/attendance.ts",
+      "evidence": "2025 per refined-mockups [Q8], approved at plan approval; tests/dashboard-summaries/attendance-module.test.ts, tests/dashboard-views/attendance.test.ts"
+    },
+    {
+      "id": "AC3.1.3",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/attendance-member.ts",
+      "evidence": "reads the member risk summary (410 members); tests/dashboard-views/attendance-member.test.ts, tests/dashboard-summaries/attendance-module.test.ts"
+    },
+    {
+      "id": "AC3.1.4",
+      "status": "OK",
+      "target": "dashboards/attendance.html",
+      "evidence": "description, finding, values beside bars, data dates and question titles; tests/public-pages/attendance-page.test.ts, tests/dashboard-framework/render-parts.test.ts, tests/dashboard-views/attendance-years.test.ts"
+    },
+    {
+      "id": "AC3.1.5",
+      "status": "OK",
+      "target": "docs/features/epic-01-parliament-dashboards.md",
+      "evidence": "approved by the maintainer on the local preview on 2026-12-09"
+    }
+  ]
+}

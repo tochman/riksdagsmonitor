@@ -16,44 +16,43 @@ describe('Dashboard Functionality', () => {
     cy.stubSubscriber();
   });
 
-  const partyChartSelectors = '#partyEffectivenessChart, #partyComparisonChart, #partyMomentumChart';
+  // Framework views (US-0106): the main view draws its bars as buttons, the
+  // "More charts" views draw a labelled canvas.
+  const partyChartSelectors = '[data-rm-dashboard="parties"] [data-testid="dashboard-bar"], [data-rm-dashboard-view^="parties-"] canvas';
+  const PARTIES_MAIN = '[data-rm-dashboard="parties"]';
 
   describe('Party Dashboard', () => {
     beforeEach(() => {
-      cy.stubCIAData();
+      // The framework views read the prepared files under /cia-data/summaries/,
+      // which cy.stubCIAData() does not provide, so the real build data is used.
+      cy.clearOfflineCache();
       cy.visit('/dashboards/parties.html');
     });
 
     it('should display party dashboard', () => {
       cy.get('#party-dashboard').should('be.visible');
     });
-    
-    it('should have party effectiveness chart', () => {
-      cy.get('#partyEffectivenessChart').should('exist');
+
+    // US-0106 U8: the four old Parties charts are gone; the page is on the
+    // framework, tested in dashboards-per-chart/parties.cy.js.
+    it('should have the framework section and its three "More charts" views', () => {
+      cy.get('[data-rm-dashboard="parties"]').should('exist');
+      ['parties-history', 'parties-presence', 'parties-gaining'].forEach((view) => {
+        cy.get(`[data-rm-dashboard-view="${view}"]`).should('exist');
+      });
     });
-    
-    it('should have party comparison chart', () => {
-      cy.get('#partyComparisonChart').should('exist');
+
+    it('should not have the old Parties charts', () => {
+      cy.get('#partyEffectivenessChart, #partyComparisonChart, #coalitionAlignmentChart, #partyMomentumChart')
+        .should('not.exist');
     });
-    
-    it('should have coalition alignment chart', () => {
-      // Fail-fast: Chart must exist, no conditionals
-      cy.get('#coalitionAlignmentChart').should('exist');
-    });
-    
-    it('should have party momentum chart', () => {
-      cy.get('#partyMomentumChart').should('exist');
-    });
-    
-    it('should render charts after data loads', () => {
-      // Scroll the dashboard into view so the IntersectionObserver-based
-      // lazy loader (src/browser/main.ts → loadDashboard) fires and
-      // registerBrowserGlobals() attaches Chart.js to window.Chart.
-      // Without this, the canvas is below the viewport in headless Chrome
-      // and waitForChart() times out waiting for window.Chart.
-      cy.get('#party-dashboard').scrollIntoView();
-      cy.waitForChart('partyEffectivenessChart');
-      cy.get('#partyEffectivenessChart').should('be.visible');
+
+    it('should render the main chart after data loads', () => {
+      // Scroll the framework section into view so the lazy loader fires.
+      cy.get('#parties-framework').scrollIntoView();
+      cy.get(PARTIES_MAIN, { timeout: 20000 }).should('not.have.attr', 'aria-busy');
+      cy.get(`${PARTIES_MAIN} [data-testid="dashboard-value-bars"] [data-testid="dashboard-bar"]`)
+        .should('have.length.at.least', 1);
     });
   });
   
@@ -66,50 +65,14 @@ describe('Dashboard Functionality', () => {
     it('should display anomaly dashboard', () => {
       cy.get('#anomaly-detection-dashboard').should('exist');
     });
-    
-    it('should have severity filter', () => {
-      cy.get('#anomaly-severity-filter').should('exist');
-      cy.get('#anomaly-severity-filter option').should('have.length.greaterThan', 1);
-    });
-    
-    it('should have type filter', () => {
-      cy.get('#anomaly-type-filter').should('exist');
-      cy.get('#anomaly-type-filter option').should('have.length.greaterThan', 1);
-    });
-    
-    it('should filter anomalies by severity', () => {
-      cy.get('#anomaly-severity-filter').select('CRITICAL');
-      // Verify filtering logic works
-    });
-    
-    it('should display D3 heatmap', () => {
-      // Fail-fast: Heatmap must exist and render, no conditionals
-      // Scroll into view to ensure it's loaded
-      cy.get('#anomaly-detection-dashboard').scrollIntoView();
-      cy.get('#severity-heatmap').should('exist');
-      
-      // Wait for data to load and D3 to render (may take longer for complex visualizations)
-      // Note: This visualization requires both D3 library and CSV data to be loaded
-      cy.wait(2000); // Give time for async data loading
-      
-      // Log the HTML content for debugging
-      cy.get('#severity-heatmap').then(($el) => {
-        cy.log('Heatmap HTML:', $el.html());
-      });
-      
-      // Check if SVG exists, skip test if not (known issue with D3 async loading in CI)
-      cy.get('body').then(($body) => {
-        const svg = $body.find('#severity-heatmap svg');
-        if (svg.length > 0) {
-          cy.log('✅ SVG found, validating...');
-          cy.get('#severity-heatmap svg').should('exist');
-          cy.waitForD3('severity-heatmap');
-        } else {
-          cy.log('⚠️  SVG not rendered - D3/data loading issue in headless mode');
-          // Skip assertions for now - this is a known timing issue
-          // TODO: Investigate async D3 rendering in CI environment
-        }
-      });
+
+    // US-0106 U16: the alert banner, the filters, the heat map and the old
+    // charts are gone; the page is on the framework, tested in
+    // dashboards-per-chart/anomaly-detection.cy.js.
+    it('should have the framework section and its "More charts" view, and no filters or heat map', () => {
+      cy.get('[data-rm-dashboard="anomaly-detection"]').should('exist');
+      cy.get('[data-rm-dashboard-view="anomaly-detection-timeline"]').should('exist');
+      cy.get('#anomaly-severity-filter, #anomaly-type-filter, #severity-heatmap').should('not.exist');
     });
   });
   
@@ -123,12 +86,12 @@ describe('Dashboard Functionality', () => {
       cy.get('#seasonal-patterns-dashboard').should('exist');
     });
     
-    it('should have year filter', () => {
-      cy.get('#seasonal-year-filter').should('exist');
-    });
-    
-    it('should have quarter filter', () => {
-      cy.get('#seasonal-quarter-filter').should('exist');
+    // US-0106 U15: the filters and the old charts are gone; the page is on the
+    // framework, tested in dashboards-per-chart/seasonal-patterns.cy.js.
+    it('should have the framework section and no "More charts" or filters', () => {
+      cy.get('[data-rm-dashboard="seasonal-patterns"]').should('exist');
+      cy.get('[data-rm-dashboard-view]').should('not.exist');
+      cy.get('#seasonal-year-filter, #seasonal-quarter-filter').should('not.exist');
     });
   });
   
@@ -142,8 +105,12 @@ describe('Dashboard Functionality', () => {
       cy.get('#pre-election-dashboard').should('exist');
     });
     
-    it('should show status cards', () => {
-      cy.get('.status-card').should('have.length.greaterThan', 0);
+    // US-0106 U14: the hard-coded status cards are gone; the page is on the
+    // framework, tested in dashboards-per-chart/pre-election.cy.js.
+    it('should have the framework section and its "More charts" view', () => {
+      cy.get('[data-rm-dashboard="pre-election"]').should('exist');
+      cy.get('[data-rm-dashboard-view="pre-election-quarters"]').should('exist');
+      cy.get('.status-card').should('not.exist');
     });
   });
   
@@ -151,16 +118,20 @@ describe('Dashboard Functionality', () => {
     // Use the parties dashboard as a representative page; chart and SR
     // markup is identical across all 9 specialised dashboard pages.
     beforeEach(() => {
-      cy.stubCIAData();
+      cy.clearOfflineCache();
       cy.visit('/dashboards/parties.html');
+      cy.get('#parties-framework').scrollIntoView();
+      cy.get(PARTIES_MAIN, { timeout: 20000 }).should('not.have.attr', 'aria-busy');
     });
 
-    it('should have ARIA labels on charts', () => {
-      cy.get('canvas[role="img"]').should('have.attr', 'aria-label');
+    // US-0106: the framework's bars are buttons that state whether they are
+    // pressed, and every chart has a values table for screen readers.
+    it('should have ARIA states on the chart bars', () => {
+      cy.get(`${PARTIES_MAIN} [data-testid="dashboard-bar"]`).first().should('have.attr', 'aria-pressed');
     });
-    
-    it('should have screen reader text', () => {
-      cy.get('.sr-only').should('exist');
+
+    it('should have a values table for screen readers', () => {
+      cy.get(`${PARTIES_MAIN} [data-rm-part="table"] tbody tr`).should('have.length.at.least', 1);
     });
     
     it('should be keyboard navigable', () => {

@@ -1,0 +1,33 @@
+party,kind,person_id,name,votes_against,has_profile
+C,count,,,79,
+C,member,0155487380917,Kerstin Lundgren,68,yes
+C,member,0899795917517,Håkan Larsson,55,no
+C,member,084624777218,Helena Lindahl,51,yes
+KD,count,,,72,
+KD,member,0973782197017,Mikael Oscarsson,85,yes
+KD,member,045666679112,Annelie Enochson,57,no
+KD,member,0161597857912,Tuve Skånberg,51,no
+L,count,,,84,
+L,member,0404025497421,Birgitta Ohlsson,68,no
+L,member,0101299073819,Karin Pilsäter,52,no
+L,member,0996373560505,Runar Patriksson,48,no
+M,count,,,195,
+M,member,0893004490313,Cecilia Widegren,57,no
+M,member,0166790812128,Hanif Bali,47,no
+M,member,0702674089702,Carl-Axel Roslund,42,no
+MP,count,,,90,
+MP,member,0584183916016,Ulf Holm,153,no
+MP,member,0457308547314,Karin Svensson Smith,133,no
+MP,member,0238588409223,Gustav Fridolin,111,no
+S,count,,,341,
+S,member,0720249554818,Börje Vestlund,105,no
+S,member,0744993950910,Anders Ygeman,68,yes
+S,member,0257612529618,Kenneth G Forslund,67,yes
+SD,count,,,97,
+SD,member,0545733815610,Patrick Reslow,52,yes
+SD,member,0211757295524,Josef Fransson,51,yes
+SD,member,0294138886823,Martin Kinnunen,35,yes
+V,count,,,84,
+V,member,0395416536118,Siv Holma,80,no
+V,member,0124035957411,Kent Persson,78,no
+V,member,0321885416125,Rossana Dinamarca,69,no

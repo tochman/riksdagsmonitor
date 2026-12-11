@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Parties dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Dashboard" d="{{d}}" theme="{{theme}}" hint-size="100%,2400px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.theme ?? 'light', d: {
+ "name": "Parties",
+ "slug": "parties",
+ "access": "Subscribers",
+ "lede": "How each party has voted and won votes, this term and the last.",
+ "summary": "The Moderates, Christian Democrats and Liberals were on the winning side of 99 % of votes in 2025, and the Sweden Democrats of three in four. The Green Party and the Social Democrats, in government in 2021 and winning nine in ten votes then, are in opposition now and win about half or fewer. Pick a party to see which of its members have broken ranks.",
+ "figures": [
+  {
+   "value": "99 %",
+   "label": "Votes in 2025 the Moderates ended on the winning side of"
+  },
+  {
+   "value": "452",
+   "label": "Votes held in the chamber in 2025"
+  },
+  {
+   "value": "−54 pts",
+   "label": "Fall in the Green Party’s winning share since 2021"
+  },
+  {
+   "value": "85 %",
+   "label": "Share of the chamber’s votes members were present for in 2025"
+  }
+ ],
+ "asOf": "the end of 2025",
+ "chartAsOf": "the end of 2025 (party performance export, one row per party per year)",
+ "finding": "The government side wins nearly every vote; the Greens and Social Democrats have lost the most ground",
+ "chartNote": "Share of votes each party was on the winning side of. Thick bar 2025, thin bar 2021, the same year of the last term.",
+ "kind": "bars",
+ "trend": {
+  "label": "Year",
+  "options": [
+   "2025",
+   "2024",
+   "2023"
+  ],
+  "picked": 0
+ },
+ "series": {
+  "a": "2025",
+  "b": "2021 (last term)"
+ },
+ "drill": true,
+ "drillWhat": "the members",
+ "drillTitle": "members who voted against the party line",
+ "drillLink": "Open these members in the Politician dashboard",
+ "openIndex": 6,
+ "rows": [
+  {
+   "label": "Moderates (M)",
+   "value": 99,
+   "display": "99 %",
+   "cmp": 56,
+   "cmpDisplay": "was 56 %",
+   "more": "195 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 1 (M)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 2 (M)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 3 (M)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Christian Democrats (KD)",
+   "value": 99,
+   "display": "99 %",
+   "cmp": 51,
+   "cmpDisplay": "was 51 %",
+   "more": "72 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 4 (KD)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 5 (KD)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 6 (KD)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Liberals (L)",
+   "value": 99,
+   "display": "99 %",
+   "cmp": 68,
+   "cmpDisplay": "was 68 %",
+   "more": "84 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 7 (L)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 8 (L)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 9 (L)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Sweden Democrats (SD)",
+   "value": 74,
+   "display": "74 %",
+   "cmp": 47,
+   "cmpDisplay": "was 47 %",
+   "more": "97 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 10 (SD)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 11 (SD)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 12 (SD)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Social Democrats (S)",
+   "value": 52,
+   "display": "52 %",
+   "cmp": 90,
+   "cmpDisplay": "was 90 %",
+   "more": "341 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 13 (S)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 14 (S)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 15 (S)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Centre Party (C)",
+   "value": 52,
+   "display": "52 %",
+   "cmp": 73,
+   "cmpDisplay": "was 73 %",
+   "more": "79 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 16 (C)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 17 (C)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 18 (C)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Left Party (V)",
+   "value": 45,
+   "display": "45 %",
+   "cmp": 66,
+   "cmpDisplay": "was 66 %",
+   "more": "84 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 19 (V)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 20 (V)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 21 (V)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  },
+  {
+   "label": "Green Party (MP)",
+   "value": 36,
+   "display": "36 %",
+   "cmp": 90,
+   "cmpDisplay": "was 90 %",
+   "more": "90 members, current and former, have voted against the party line at least once.",
+   "items": [
+    {
+     "name": "Member 22 (MP)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 23 (MP)",
+     "detail": "[N] votes against the party",
+     "href": true
+    },
+    {
+     "name": "Member 24 (MP)",
+     "detail": "[N] votes against the party · former member, no profile"
+    }
+   ]
+  }
+ ],
+ "moreCharts": [
+  {
+   "title": "How has each party done since 2002?",
+   "shows": "Winning-side share per party, year by year."
+  },
+  {
+   "title": "How often is each party present?",
+   "shows": "Attendance per party, year by year."
+  },
+  {
+   "title": "Who is gaining ground?",
+   "shows": "Change in each party’s winning share over the last three years."
+  }
+ ],
+ "related": [
+  "Coalitions",
+  "Government alignment",
+  "Politician"
+ ]
+} };
+  }
+}
+</script>
+</body>
+</html>

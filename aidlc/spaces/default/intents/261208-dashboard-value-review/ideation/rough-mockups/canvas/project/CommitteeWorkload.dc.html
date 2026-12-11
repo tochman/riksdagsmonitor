@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Committee workload dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f; background: #ffffff">
+<dc-import name="Dashboard" d="{{d}}" hint-size="100%,1500px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { d: {
+      name: 'Committee workload', slug: 'committee-workload', access: 'Free', free: true,
+      lede: 'The reports each committee delivered to the chamber this session.',
+      asOf: '7 December 2026',
+      finding: 'The Committee on Finance delivered more reports than any other committee',
+      chartNote: 'Reports delivered to the chamber this session, per committee. Sample figures.',
+      kind: 'bars',
+      rows: [
+        { label: 'Finance', value: 42, display: '42' },
+        { label: 'Justice', value: 36, display: '36' },
+        { label: 'Social Insurance', value: 31, display: '31' },
+        { label: 'Health and Welfare', value: 29, display: '29' },
+        { label: 'Transport', value: 24, display: '24' },
+        { label: 'Education', value: 22, display: '22' },
+        { label: 'Environment', value: 21, display: '21' },
+        { label: 'Defence', value: 17, display: '17' }
+      ],
+      moreCharts: [
+        { title: 'Year by year', shows: 'Matters received and reports delivered by each committee since 2010.' }
+      ],
+      related: ['Committees', 'Seasonal patterns', 'Attendance']
+    } };
+  }
+}
+</script>
+</body>
+</html>

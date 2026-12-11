@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Member profile in Arabic, right to left</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600&family=Noto+Sans+Arabic:wght@400;600&family=Noto+Naskh+Arabic:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #15191f">
+<dc-import name="Profile" p="{{p}}" t="{{t}}" hint-size="100%,2200px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { p: {
+ "name": "العضو 8",
+ "initials": "M8",
+ "partyColor": "#C8102E",
+ "partyInk": "#ffffff",
+ "parent": "السياسيون",
+ "path": "profiles/members/[person id]",
+ "role": "عضو في البرلمان السويدي",
+ "facts": [
+  {
+   "k": "الحزب",
+   "v": "الاشتراكيون الديمقراطيون (S)"
+  },
+  {
+   "k": "في البرلمان منذ",
+   "v": "سبتمبر 2022"
+  },
+  {
+   "k": "أيام في البرلمان",
+   "v": "1,434"
+  }
+ ],
+ "freeFigure": {
+  "title": "مجانًا: الحضور في العام الأخير",
+  "value": "94 %",
+  "label": "نسبة تصويتات المجلس التي حضرها العضو 8 في العام الأخير"
+ },
+ "summary": "يمثّل العضو 8 الاشتراكيين الديمقراطيين منذ 2022 ويعمل في المالية والضرائب. حضر 94 % من التصويتات في العام الأخير، أكثر من حزبه ومن المجلس، ولم يصوّت ضد خط الحزب.",
+ "figures": [
+  {
+   "value": "94 %",
+   "label": "التصويتات التي حضرها في العام الأخير"
+  },
+  {
+   "value": "0",
+   "label": "أصوات ضد خط الحزب في العام الأخير"
+  },
+  {
+   "value": "971",
+   "label": "تصويتات المجلس في العام الأخير"
+  },
+  {
+   "value": "56",
+   "label": "وثائق كتبها العام الماضي؛ العضو المعتاد كتب 22"
+  }
+ ],
+ "asOf": "29 أغسطس 2026",
+ "barsTitle": "يحضر العضو 8 أكثر من حزبه ومن المجلس",
+ "barsNote": "نسبة التصويتات التي حضرها: العضو 8 في العام الأخير، وحزبه والمجلس كله في 2025.",
+ "bars": [
+  {
+   "label": "العضو 8",
+   "value": 94,
+   "display": "94 %"
+  },
+  {
+   "label": "الاشتراكيون الديمقراطيون",
+   "value": 87,
+   "display": "87 %"
+  },
+  {
+   "label": "المجلس",
+   "value": 85,
+   "display": "85 %"
+  }
+ ],
+ "rolesTitle": "اللجان والمناصب",
+ "roles": [
+  {
+   "what": "لجنة المالية (FiU)",
+   "when": "عضو أو بديل؛ التواريخ غير متوفرة في البيانات"
+  },
+  {
+   "what": "لجنة الضرائب (SkU)",
+   "when": "عضو أو بديل؛ التواريخ غير متوفرة في البيانات"
+  }
+ ],
+ "tabs": [
+  {
+   "label": "التصويتات",
+   "note": "من سجل التصويت، يُتحقق منه على الخادم للمشتركين.",
+   "items": [
+    {
+     "title": "[عنوان التصويت] ([التقرير])",
+     "meta": "[التاريخ] · صوّت بنعم، مع الحزب",
+     "href": true
+    }
+   ]
+  },
+  {
+   "label": "ضد الحزب",
+   "note": "لا شيء في العام الأخير.",
+   "items": []
+  }
+ ],
+ "related": [
+  "السياسيون",
+  "الأحزاب",
+  "الحضور"
+ ],
+ "lockedList": [
+  "أرقام رئيسية لهذه الدورة"
+ ]
+}, t: {
+ "dir": "rtl",
+ "lang": "ar",
+ "tagline": "برلمان السويد، بوضوح. مفتوح المصدر.",
+ "mainNav": "الرئيسية",
+ "crumbNav": "مسار التنقل",
+ "news": "الأخبار",
+ "dashboards": "لوحات البيانات",
+ "learn": "تعلّم",
+ "language": "اللغة",
+ "langName": "العربية",
+ "account": "حسابك",
+ "subscribe": "اشترك",
+ "inShort": "باختصار",
+ "copy": "نسخ",
+ "copied": "تم النسخ",
+ "copyCite": "نسخ الاقتباس",
+ "copiedFigure": "تم النسخ: {v} {l}، البيانات حتى {date}.",
+ "copiedCite": "تم نسخ الاقتباس.",
+ "copyLabel": "انسخ هذا الرقم مع تاريخه ومصدره: {v}، {l}",
+ "asOf": "البيانات حتى {date}. المصدر: بيانات CIA المفتوحة، المبنية على سجلات البرلمان.",
+ "chartAsOf": "البيانات حتى {date}.",
+ "openData": "البيانات المفتوحة",
+ "footer": "Riksdagsmonitor مفتوح المصدر. البيانات من البرلمان السويدي ووكالة استخبارات المواطنين (CIA).",
+ "about": "حول",
+ "privacy": "الخصوصية",
+ "a11y": "إمكانية الوصول",
+ "source": "الشيفرة المصدرية",
+ "note": "نموذج منقّح لمراجعة اللوحات (US-0106). الأرقام من بيانات CIA؛ أسماء الأعضاء بدائل مؤقتة.",
+ "keyFigures": "أرقام رئيسية",
+ "cite": "طريقة الاقتباس: Riksdagsmonitor، ملف {name}، البيانات حتى {date}، riksdagsmonitor.com/{path}",
+ "activity": "آخر النشاطات",
+ "show": "اعرض",
+ "related": "في لوحات أخرى",
+ "lockTitle": "الإحصاءات وسجل التصويت للمشتركين",
+ "lockLead": "كل ما سبق مجاني. يرى المشتركون أيضًا عن {name}:",
+ "lockSubscribe": "اشترك لترى الملف كاملًا",
+ "lockSignIn": "مشترك بالفعل؟ سجّل الدخول"
+} };
+  }
+}
+</script>
+</body>
+</html>

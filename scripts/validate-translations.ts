@@ -232,9 +232,11 @@ const colors: ColorCodes = {
 };
 
 // Language configurations
+// Since US-0502/US-0503 the homepage exists once: Swedish and the other 12
+// interface languages are served from index.html with ?lang=, translated in
+// the browser, so there is no index_sv.html (or other copy) to validate.
 const languages: LanguageConfig[] = [
-  { code: 'en', file: 'index.html', name: 'English', rtl: false },
-  { code: 'sv', file: 'index_sv.html', name: 'Swedish', rtl: false }
+  { code: 'en', file: 'index.html', name: 'English', rtl: false }
 ];
 
 // Validation checks
@@ -251,7 +253,8 @@ const checks: ValidationChecks = {
   },
   
   hasTitle: (content: string): boolean => {
-    return /<title>.*<\/title>/.test(content);
+    // The title may carry attributes, such as data-i18n for the browser translation.
+    return /<title\b[^>]*>[^<]+<\/title>/.test(content);
   },
   
   hasDescription: (content: string): boolean => {

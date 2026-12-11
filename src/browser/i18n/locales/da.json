@@ -323,21 +323,7 @@
     }
   },
   "politicians": {
-    "skip_to_main_content": "Spring til hovedindhold",
-    "politician_career_productivity_analytics": "👤 Politikerkarriere og produktivitetsanalyse",
-    "comprehensive_analysis_of_sweden_s": "Omfattende analyse af Sveriges 349 parlamentsmedlemmer.",
-    "work_in_progress_demo_data": "⚠️ Under udvikling – Demodata",
-    "this_dashboard_is_currently_under": "Dette dashboard er under udvikling og viser <strong>pladsholder-/eksempeldata</strong>.",
-    "real_cia_csv_data_integration": "Integration med rigtige CIA CSV-data afventer. Brug ikke disse visualiseringer til beslutningstagning.",
-    "top_10_most_productive": "📊 Top 10 mest produktive",
-    "loading_data": "Indlæser data...",
-    "top_10_most_influential": "🌟 Top 10 mest indflydelsesrige",
-    "top_10_rising_stars": "⭐ Top 10 stigende stjerner",
-    "top_10_most_controversial": "⚡ Top 10 mest kontroversielle",
-    "career_trajectory_analysis": "📈 Karriereforløbsanalyse",
-    "productivity_vs_influence": "💼 Produktivitet vs. Indflydelse",
-    "experience_distribution": "🎓 Erfaringsfordeling",
-    "page_title": "Politikerkarriere og produktivitetsanalyse | Riksdagsmonitor"
+    "page_title": "Politiker: hvad hvert medlem af Riksdagen laver | Riksdagsmonitor"
   },
   "dashboard": {
     "skip_to_main_content": "Spring til hovedindhold",
@@ -419,7 +405,7 @@
       "most_recent_anomalies_with_details": "Seneste anomalier med detaljer",
       "more_dashboards": "🚨 Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🚨 Anomalidetektion og system for tidlige advarsler | Riksdagsmonitor"
+      "page_title": "Usædvanlig aktivitet: kvartalerne, der lå langt fra Riksdagens sædvanlige mønster siden 2002 | Riksdagsmonitor"
     },
     "coalitions": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -455,7 +441,7 @@
       "data_attribution_visualizations_powered_by": "<strong>Datakilde:</strong> Visualiseringer drevet af CIA-platformens efterretningseksporter. Data opdateres ugentligt fra Sveriges riksdags åbne data-API'er.",
       "more_dashboards": "🤝 Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🤝 Koalitions- og afstemnings­mønsteranalyse | Riksdagsmonitor"
+      "page_title": "Koalitioner: hvilke partier der stemmer ens, og hvor ofte | Riksdagsmonitor"
     },
     "committees": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -531,7 +517,7 @@
       "data_by_citizen_intelligence_agency": "<strong>Data fra Citizen Intelligence Agency-platformen</strong> | Opdateret fra GitHub-eksempeldata | 24-timers caching",
       "more_dashboards": "🗳️ Flere paneler",
       "party_performance_amp_effectiveness_committee": "<a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Valgcyklusefterretning (1994-2034) | Riksdagsmonitor"
+      "page_title": "Valgcyklus: afstemninger og dokumenter gennem valgperiodens fire år | Riksdagsmonitor"
     },
     "ministers": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -559,7 +545,7 @@
       "view_data_as_accessible_table": "Vis data som tilgængelig tabel",
       "more_dashboards": "🎖️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🎖️ Ministerrisiko og indflydelse | Riksdagsmonitor"
+      "page_title": "Ministre: hvad hvert ministerium har sendt til Riksdagen, og hvem der leder det | Riksdagsmonitor"
     },
     "parties": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -595,7 +581,7 @@
       "doughnut_chart_displaying_momentum_indicator": "Donutdiagram, der viser momentumindikatorscorer for hvert parti med percentilbenchmarks.",
       "more_dashboards": "🏛️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Partiydelse og effektivitet | Riksdagsmonitor"
+      "page_title": "Partier: hvordan hvert parti har stemt og vundet afstemninger, denne valgperiode og den forrige | Riksdagsmonitor"
     },
     "pre-election": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -643,7 +629,7 @@
       "data_by_cia_platform_updated": "📊 Data fra CIA-platformen | Opdateres dagligt",
       "more_dashboards": "⚠️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "🗳️ Forvalgspanel (K4 2023-2025) | Riksdagsmonitor"
+      "page_title": "Før valget: afstemninger og dokumenter i valgefterår sammenlignet med et almindeligt efterår | Riksdagsmonitor"
     },
     "risk": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -692,7 +678,7 @@
       "risk_scores_calculated_using_45": "<em>Risikoscorer beregnes med 45 gennemsigtighedsregler inden for 4 domæner (politiker, parti, udvalg, ministerium). Anomalidetektion bruger P90 (advarsel) og P99 (kritisk) statistiske tærskler.</em>",
       "more_dashboards": "⚠️ Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"seasonal-patterns_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"seasonal-patterns\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">📅</span><span class=\"dashboard-tile-label\">📅 Sæsonbetonede aktivitetsmønstre (2002-2025)</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a>",
-      "page_title": "⚠️ Risikovurdering & anomalidetektion | Riksdagsmonitor"
+      "page_title": "Risiko: advarselstegn i medlemmernes registre, pr. parti | Riksdagsmonitor"
     },
     "seasonal-patterns": {
       "skip_to_main_content": "Spring til hovedindhold",
@@ -726,7 +712,7 @@
       "data_by_cia_platform_updated": "📊 Data fra CIA-platformen | Opdateres dagligt",
       "more_dashboards": "📅 Flere paneler",
       "election_cycle_intelligence_1994_2034": "<a href=\"election-cycle_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"election-cycle\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🗳️</span><span class=\"dashboard-tile-label\">🗳️ Valgcyklusefterretning (1994-2034)</span></a> <a href=\"parties_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"parties\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🏛️</span><span class=\"dashboard-tile-label\">🗳️ Partiydelse og effektivitet</span></a> <a href=\"committees_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"committees\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">👥</span><span class=\"dashboard-tile-label\">🏛️ Udvalgsydelse og netværksanalyse</span></a> <a href=\"coalitions_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"coalitions\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🤝</span><span class=\"dashboard-tile-label\">🤝 Koalitions- og afstemnings­mønsteranalyse</span></a> <a href=\"pre-election_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"pre-election\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">🗳️ Forvalgspanel (K4 2023-2025)</span></a> <a href=\"anomaly-detection_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"anomaly-detection\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🚨</span><span class=\"dashboard-tile-label\">🚨 Anomalidetektion og system for tidlige advarsler</span></a> <a href=\"ministers_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"ministers\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">🎖️</span><span class=\"dashboard-tile-label\">🎖️ Ministerrisiko og indflydelse</span></a> <a href=\"risk_da.html\" class=\"dashboard-tile\" data-rm-dashboard-slug=\"risk\"><span class=\"dashboard-tile-icon\" aria-hidden=\"true\">⚠️</span><span class=\"dashboard-tile-label\">⚠️ Risikovurdering &amp; anomalidetektion</span></a>",
-      "page_title": "📅 Sæsonbetonede aktivitetsmønstre (2002-2025) | Riksdagsmonitor"
+      "page_title": "Sæsonmønstre: afstemninger og dokumenter pr. kvartal sammenlignet med gennemsnittet siden 2002 | Riksdagsmonitor"
     }
   },
   "ui": {
@@ -817,8 +803,6 @@
       "pairs": "Sammenlignede partipar",
       "votesHeld": "Afstemninger",
       "perYear": "Afstemninger pr. år",
-      "unusualQuarters": "Usædvanlige kvartaler",
-      "criticalQuarters": "Meget usædvanlige kvartaler",
       "bills": "Regeringsforslag",
       "members": "Talte medlemmer",
       "highest": "Højest: {{name}}",
@@ -844,7 +828,6 @@
       "votesHeld": "Afstemninger",
       "quarter": "Kvartal {{quarter}}",
       "quarterHeading": "Kvartal",
-      "kind": "Type",
       "bills": "Regeringsforslag",
       "riskScore": "Gennemsnitlig risikoscore",
       "riskLevel": "Risikoniveau",
@@ -874,7 +857,53 @@
     "retry": "Prøv igen",
     "loading": "Indlæser dataene…",
     "moreCharts": "Flere diagrammer",
-    "showValues": "Vis værdierne"
+    "showValues": "Vis værdierne",
+    "inShort": "Kort fortalt",
+    "keyFigures": "Nøgletal",
+    "na": {
+      "value": "ikke oplyst",
+      "reason": "Der er intet at tælle i denne periode.",
+      "noVotes": "Der blev ikke holdt afstemninger i denne periode."
+    },
+    "asOf": {
+      "figures": "Data pr. {{date}}. Kilde: CIA's åbne data, bygget på Riksdagens egne oplysninger.",
+      "chart": "Data pr. {{date}}."
+    },
+    "copyText": {
+      "figure": "{{value}} {{label}}, data pr. {{date}}. Kilde: CIA's åbne data, {{url}}",
+      "noDate": "{{value}} {{label}}. Kilde: CIA's åbne data, {{url}}"
+    },
+    "cite": {
+      "line": "Sådan henviser du hertil: Riksdagsmonitor, oversigten “{{name}}”, data pr. {{date}}, {{url}}",
+      "noDate": "Sådan henviser du hertil: Riksdagsmonitor, oversigten “{{name}}”, {{url}}"
+    },
+    "copy": {
+      "button": "Kopiér",
+      "done": "Kopieret",
+      "citation": "Kopiér henvisningen",
+      "label": "Kopiér tallet med dato og kilde: {{value}}, {{label}}",
+      "copiedFigure": "Kopieret: {{text}}",
+      "copiedCitation": "Henvisningen er kopieret.",
+      "fallback": "Kopiering er ikke mulig her. Teksten er markeret: kopiér den med Ctrl+C eller Cmd+C."
+    },
+    "comparison": {
+      "value": "{{series}}: {{value}}"
+    },
+    "drill": {
+      "pick": "Vælg en søjle for at se {{what}} bag den.",
+      "heading": "{{bar}}: {{title}}",
+      "close": "Luk",
+      "loading": "Henter {{what}}…",
+      "failedTitle": "Oplysningerne kunne ikke hentes.",
+      "failedBody": "Diagrammet og resten af siden virker stadig.",
+      "openData": "Åbne data",
+      "emptyTitle": "Der er intet bag denne værdi.",
+      "emptyWhy": "Der er intet bag denne værdi i dataene."
+    },
+    "failed": {
+      "hint": "Resten af siden virker stadig. Hvis det bliver ved med at fejle, ligger den rå CSV-fil på siden om åbne data.",
+      "openData": "Siden om åbne data"
+    }
   },
   "dashboardViews": {
     "hub": {
@@ -883,103 +912,1123 @@
       "explainer": "De pladser, hvert partis medlemmer har i Riksdagen nu. Talte pladser: {{total}}."
     },
     "parties": {
-      "title": "Registrerede stemmer pr. parti",
-      "finding": "{{period}}: medlemmer fra {{party}} havde flest registrerede stemmer ({{count}})",
-      "explainer": "Hvert partis registrerede stemmer i året: ja, nej, hverken for eller imod og fraværende. Større partier har flere stemmer. Registrerede stemmer: {{total}}."
+      "title": "Partier",
+      "lede": "Hvordan hvert parti har stemt og vundet afstemninger, denne valgperiode og den forrige.",
+      "comparison": "{{year}} (forrige valgperiode)",
+      "finding": {
+        "government": "Regeringssiden vinder næsten hver afstemning; {{parties}} har tabt mest terræn",
+        "governmentOnly": "Regeringssiden vinder næsten hver afstemning",
+        "top": "{{party}} var oftest på den vindende side; {{parties}} har tabt mest terræn",
+        "topOnly": "{{party}} var oftest på den vindende side"
+      },
+      "summary": {
+        "top": "{{parties}} var på den vindende side i {{share}} af afstemningerne i {{year}}, og {{next}} i {{nextShare}}.",
+        "topOnly": "{{parties}} var på den vindende side i {{share}} af afstemningerne i {{year}}.",
+        "leftGovernment": "{{parties}}, som sad i regeringen i {{compareYear}} og dengang vandt {{then}} afstemninger, er nu i opposition og vinder {{now}}.",
+        "leftGovernmentPercent": "{{parties}}, som sad i regeringen i {{compareYear}} og dengang vandt {{then}} af afstemningerne, er nu i opposition og vinder {{now}}.",
+        "fall": "{{party}} har tabt mest terræn siden {{compareYear}}, fra {{then}} af afstemningerne til {{now}}.",
+        "pick": "Vælg et parti for at se, hvilke af dets medlemmer der har brudt partilinjen."
+      },
+      "share": {
+        "quarter": "én ud af fire",
+        "third": "én ud af tre",
+        "half": "omkring halvdelen",
+        "twoThirds": "to ud af tre",
+        "threeQuarters": "tre ud af fire",
+        "nineTenths": "ni ud af ti",
+        "orFewer": "{{share}} eller færre"
+      },
+      "figure": {
+        "topShare": "Afstemninger i {{year}}, hvor {{party}} endte på den vindende side",
+        "votesHeld": "Afstemninger i salen i {{year}}",
+        "largestFall": "Fald i andelen af vundne afstemninger for {{party}} siden {{compareYear}}, i procentpoint",
+        "largestFallNone": "Største fald i et partis andel af vundne afstemninger siden {{compareYear}}, i procentpoint",
+        "presence": "Andel af salens afstemninger, som medlemmerne var til stede ved i {{year}}"
+      },
+      "na": {
+        "noCompare": "Dataene har ingen andele af vundne afstemninger for fire år tidligere.",
+        "noFall": "Intet parti vandt en mindre andel af afstemningerne end fire år tidligere.",
+        "noPresence": "Fremmødedataene har ingen afstemninger for dette år."
+      },
+      "explainer": "Andel af afstemningerne, hvor hvert parti var på den vindende side. Tyk bjælke {{year}}, tynd bjælke {{compareYear}}, samme år i forrige valgperiode.",
+      "source": "Kilde: partiernes resultateksport, vundne afstemninger (ballots_won) ud af afholdte afstemninger (total_ballots); fremmøde fra eksporten af partiernes stemmer pr. år (vote_count, absent).",
+      "table": {
+        "caption": "Andel af afstemningerne, hvor hvert parti var på den vindende side i {{year}} og {{compareYear}}",
+        "change": "Ændring (procentpoint)",
+        "won": "Vundne afstemninger i {{year}}"
+      },
+      "drill": {
+        "title": "medlemmer, der har stemt imod partilinjen",
+        "what": "medlemmerne",
+        "link": "Åbn disse medlemmer i oversigten Medlemmer",
+        "more": "{{count}} medlemmer, nuværende og tidligere, har stemt imod partilinjen mindst én gang.",
+        "moreOne": "1 medlem, nuværende eller tidligere, har stemt imod partilinjen mindst én gang.",
+        "note": "Samlede tal for hele perioden fra eksporten om afvigende stemmeafgivning, som ikke har nogen dato.",
+        "item": "{{name}} ({{party}})",
+        "votes": "{{count}} stemmer imod partiet",
+        "votesOne": "1 stemme imod partiet",
+        "noProfile": "{{detail}} · tidligere medlem, ingen profil",
+        "none": "Intet medlem af dette parti har stemt imod partilinjen i dataene."
+      },
+      "youGet": {
+        "summary": "Hvilke partier der vinder flest afstemninger i år, og hvilke der har tabt terræn siden forrige valgperiode.",
+        "figures": "Den højeste andel af vundne afstemninger, antal afstemninger, det største fald og salens fremmøde, med dato og kilde.",
+        "comparison": "Hvert partis andel af vundne afstemninger, i år mod samme år i forrige valgperiode.",
+        "drill": "Medlemmerne, der har stemt imod deres parti, parti for parti."
+      }
+    },
+    "partiesHistory": {
+      "title": "Hvordan er det gået hvert parti siden 2002?",
+      "lead": "Andel af vundne afstemninger pr. parti, år for år.",
+      "explainer": "Andel af afstemningerne, hvor hvert parti var på den vindende side, {{first}} til {{last}}. Et år uden data for et parti er et hul. Kilde: partiernes resultateksport (ballots_won, total_ballots)."
+    },
+    "partiesPresence": {
+      "title": "Hvor ofte er hvert parti til stede?",
+      "lead": "Fremmøde pr. parti, år for år.",
+      "explainer": "Andel af afstemningerne, som hvert partis medlemmer var til stede ved, {{first}} til {{last}}. Kilde: eksporten af partiernes stemmer pr. år (vote_count, absent)."
+    },
+    "partiesGaining": {
+      "title": "Hvem vinder terræn?",
+      "lead": "Ændring i hvert partis andel af vundne afstemninger over de seneste tre år.",
+      "series": "Ændring {{from}} til {{to}}, i procentpoint",
+      "explainer": "Ændring i hvert partis andel af vundne afstemninger fra {{from}} til {{to}}, i procentpoint. Partier uden en andel i begge år er udeladt. Kilde: partiernes resultateksport (ballots_won, total_ballots).",
+      "table": {
+        "caption": "Hvert partis andel af vundne afstemninger i {{from}} og {{to}}, og ændringen",
+        "change": "Ændring (procentpoint)"
+      }
     },
     "committees": {
-      "title": "Dokumenter pr. udvalg",
-      "finding": "{{period}}: {{committee}} behandlede flest dokumenter ({{count}})",
-      "explainer": "De dokumenter, hvert udvalg behandlede i året. Talte dokumenter: {{total}}."
+      "title": "Udvalg",
+      "lede": "Hvad hvert udvalg behandler, og hvordan salen beslutter om udvalgets betænkninger.",
+      "committeeLabel": "{{name}} ({{code}})",
+      "findingFewer": "{{committee}} behandler flest dokumenter; de fleste udvalg behandler færre end for fire år siden",
+      "findingMore": "{{committee}} behandler flest dokumenter; de fleste udvalg behandler flere end for fire år siden",
+      "findingPlain": "{{committee}} behandler flest dokumenter",
+      "summary": {
+        "busiestFewer": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, dog færre end i {{compareYear}}.",
+        "busiestMore": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, flere end i {{compareYear}}.",
+        "busiestSame": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}, lige så mange som i {{compareYear}}.",
+        "busiestOnly": "{{committee}} behandlede flest dokumenter i {{year}}, {{count}}.",
+        "trendMostFewer": "De fleste udvalg behandlede færre end for fire år siden; {{risers}} behandlede flere.",
+        "trendAllFewer": "Alle udvalg behandlede færre end for fire år siden.",
+        "trendCount": "{{fell}} af {{total}} udvalg behandlede færre end for fire år siden.",
+        "decisionsAll": "Salen fulgte udvalget i hver beslutning; {{share}} blev afgjort ved afstemning.",
+        "decisionsNearly": "Salen fulgte udvalget i næsten hver beslutning; {{share}} blev afgjort ved afstemning.",
+        "decisionsShare": "Salen fulgte udvalget i {{won}} af beslutningerne; {{share}} blev afgjort ved afstemning."
+      },
+      "figure": {
+        "busiest": "Dokumenter, {{committee}} behandlede i {{year}}, flest",
+        "reports": "Udvalgsbetænkninger, salen besluttede om i {{year}}",
+        "byVote": "Beslutninger i {{year}} afgjort ved afstemning frem for akklamation",
+        "largestFall": "Fald i dokumenterne i {{committee}} siden {{compareYear}}, det største",
+        "largestFallNone": "Største fald i et udvalgs dokumenter siden {{compareYear}}"
+      },
+      "na": {
+        "noDecisions": "Dataene har ingen besluttede udvalgsbetænkninger for dette år.",
+        "noFall": "Intet udvalg behandlede færre dokumenter end fire år tidligere.",
+        "noCompare": "Dataene har ingen dokumenter for fire år tidligere."
+      },
+      "explainer": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. De {{shown}} største af {{total}} udvalg. Fælles udvalg er ikke medtaget.",
+      "explainerAll": "Dokumenter, hvert udvalg behandlede. Tyk søjle {{year}}, tynd søjle {{compareYear}}. Fælles udvalg er ikke medtaget.",
+      "table": {
+        "caption": "Dokumenter, hvert udvalg behandlede i {{year}} og {{compareYear}}"
+      },
+      "drill": {
+        "title": "seneste betænkninger og hvordan salen besluttede",
+        "what": "de seneste betænkninger",
+        "link": "Åbn alle udvalgsbetænkninger på Riksdagens websted",
+        "item": "{{title}} ({{report}})",
+        "more": "De {{count}} nyeste betænkninger, salen har besluttet om.",
+        "moreOne": "Den nyeste betænkning, salen har besluttet om.",
+        "none": "Salen har ikke besluttet om nogen af udvalgets betænkninger i dataene.",
+        "acclamationWon": "{{date}} · ved akklamation, udvalgets forslag vandt",
+        "acclamationLost": "{{date}} · ved akklamation, udvalgets forslag vandt ikke på hvert punkt",
+        "voteWon": "{{date}} · ved afstemning, udvalgets forslag vandt",
+        "voteLost": "{{date}} · ved afstemning, udvalgets forslag vandt ikke på hvert punkt"
+      },
+      "youGet": {
+        "summary": "Hvilket udvalg havde mest at lave, og hvordan salen besluttede om betænkningerne.",
+        "figures": "Dokumenter, besluttede betænkninger og andelen afgjort ved afstemning, med dato og kilde.",
+        "comparison": "De travleste udvalg sammenlignet med fire år tidligere.",
+        "drill": "De nyeste betænkninger bag et udvalg, og hvordan de blev besluttet."
+      },
+      "names": {
+        "au": "Arbejdsmarkedsudvalget",
+        "bou": "Boligudvalget",
+        "cu": "Udvalget for civile anliggender",
+        "fiu": "Finansudvalget",
+        "fou": "Forsvarsudvalget",
+        "juu": "Retsudvalget",
+        "kru": "Kulturudvalget",
+        "ku": "Forfatningsudvalget",
+        "lu": "Lovudvalget",
+        "mju": "Miljø- og landbrugsudvalget",
+        "nu": "Erhvervsudvalget",
+        "sfu": "Socialforsikringsudvalget",
+        "sku": "Skatteudvalget",
+        "sou": "Sundheds- og socialudvalget",
+        "tu": "Trafik- og kommunikationsudvalget",
+        "ubu": "Uddannelsesudvalget",
+        "ufou": "Det fælles udenrigs- og forsvarsudvalg",
+        "uu": "Udenrigsudvalget"
+      }
+    },
+    "committeesYearly": {
+      "title": "Hvor meget leverer hvert udvalg, år for år?",
+      "lead": "Dokumenter pr. udvalg siden 2002.",
+      "explainer": "Dokumenter, hvert udvalg behandlede pr. år, {{first}} til {{last}}."
+    },
+    "committeesQuarters": {
+      "title": "Hvornår har udvalgene mest at lave?",
+      "lead": "Betænkninger pr. udvalg pr. kvartal.",
+      "explainer": "Betænkninger pr. udvalg i hvert kvartal af {{year}}, efter datoen hver betænkning blev oprettet. Talte betænkninger: {{total}}."
     },
     "coalitions": {
-      "title": "Hvor ofte partier stemmer ens",
-      "finding": "{{pair}} stemte oftest ens: i {{share}} af afstemningerne med begge",
-      "explainer": "For hvert partipar andelen af afstemninger, hvor begge stemte ens. Medlemmer uden parti tælles ikke. Sammenlignede par: {{pairs}}."
+      "title": "Koalitioner",
+      "lede": "Hvilke partier der stemmer ens, og hvor ofte.",
+      "pairLabel": "{{one}} og {{two}}",
+      "finding": {
+        "group": "Hvert par blandt {{parties}} stemmer ens i {{share}} af afstemningerne; intet par på venstrefløjen kommer i nærheden",
+        "groupClose": "Hvert par blandt {{parties}} stemmer ens i {{share}} af afstemningerne; nærmest på venstrefløjen er {{otherPair}} med {{otherShare}}",
+        "pair": "{{pair}} stemmer ens i {{share}} af afstemningerne; intet par på venstrefløjen kommer i nærheden",
+        "pairClose": "{{pair}} stemmer ens i {{share}} af afstemningerne; nærmest på venstrefløjen er {{otherPair}} med {{otherShare}}"
+      },
+      "summary": {
+        "closeGroup": "Hvert par blandt {{parties}} stemte ens i {{share}} af afstemningerne, de mest enige par i salen, talt over alle år i dataene.",
+        "closePair": "{{first}} og {{second}} stemte ens i {{share}} af afstemningerne, det mest enige par i salen, talt over alle år i dataene.",
+        "otherSide": "På den anden side står {{partner}} nærmest {{party}}, foran {{third}}.",
+        "pick": "Vælg et par for at se, hvor det stemte forskelligt."
+      },
+      "figure": {
+        "closest": "Afstemninger, hvor {{first}} og {{second}} stemte ens",
+        "left": "Det mest enige par på venstrefløjen: {{first}} og {{second}}",
+        "leftNone": "Det mest enige par på venstrefløjen",
+        "newcomer": "{{other}} og {{party}}, det mest enige par med {{code}}",
+        "compared": "Sammenlignede afstemninger for hvert par",
+        "comparedFewer": "Sammenlignede afstemninger for hvert par ({{count}} for par med {{party}})",
+        "comparedSince": "Sammenlignede afstemninger for hvert par ({{count}} for par med {{party}}, som kom i Rigsdagen i {{year}})"
+      },
+      "na": {
+        "noOther": "Hvert par i dataene omfatter et af de mest enige partier."
+      },
+      "note": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet. De {{shown}} øverste af {{total}} par.",
+      "noteAll": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet. Alle {{total}} par.",
+      "dated": "Datoen er, hvornår eksporten sidst blev opdateret: eksporten lægger alle år sammen og har ingen datokolonne.",
+      "source": "Kilde: eksporten om partiernes enighed, ens afgivne stemmer (aligned_votes) ud af fælles afstemninger (shared_votes); afstemningerne bag et par fra afstemningseksporten (party_yes_votes, party_no_votes).",
+      "table": {
+        "caption": "Andel af afstemninger, hvor begge partier stemte ens, de {{shown}} mest enige par",
+        "agreed": "Ens afstemninger"
+      },
+      "drill": {
+        "title": "afstemninger, hvor parret stemte forskelligt, {{session}}",
+        "titleAll": "afstemninger, hvor parret stemte forskelligt",
+        "what": "afstemningerne",
+        "link": "Åbn alle afstemninger, hvor dette par stemte forskelligt",
+        "allYears": "Over alle år: af {{shared}} fælles afstemninger stemte de ens i {{agreed}}.",
+        "session": "Afstemningerne nedenfor er fra samlingen {{session}}, den nyeste med data afstemning for afstemning: {{votes}} afstemninger, den sidste {{date}}.",
+        "item": "{{title}} ({{report}})",
+        "detail": "{{date}} · {{one}} {{oneSide}}, {{two}} {{twoSide}}",
+        "yes": "ja",
+        "no": "nej",
+        "none": "De stemte ens i alle {{votes}} afstemninger i {{session}}.",
+        "noVotes": "De to partier stemte ikke begge i {{session}}.",
+        "newest": "Sidst de stemte forskelligt i dataene var {{date}} ({{report}}).",
+        "never": "De har aldrig stemt forskelligt i dataene."
+      },
+      "youGet": {
+        "summary": "Hvilke partipar der oftest stemmer ens, og hvordan den anden side klarer sig.",
+        "figures": "De mest enige par, på venstrefløjen og med SD, og antallet af sammenlignede afstemninger, med dato og kilde.",
+        "comparison": "Hvor ofte hvert partipar stemmer ens, de ti mest enige side om side.",
+        "drill": "Afstemningerne, hvor et par stemte forskelligt, hver med link til afstemningen."
+      }
+    },
+    "coalitionsPairs": {
+      "title": "Hvilke partier stemmer ens, i hvert par?",
+      "lead": "Hvert partipar, alle år samlet.",
+      "explainer": "Andel af afstemninger, hvor begge partier stemte ens, alle år samlet, for alle {{total}} par. Kilde: eksporten om partiernes enighed (aligned_votes, shared_votes).",
+      "table": {
+        "caption": "Andel af afstemninger, hvor begge partier stemte ens, alle {{total}} par"
+      }
+    },
+    "coalitionsBlocs": {
+      "title": "Hvilke blokke holder sammen?",
+      "lead": "Enighed i regeringen og i oppositionen, pr. samling.",
+      "session": "Samling",
+      "government": "Regeringspartier",
+      "opposition": "Oppositionspartier",
+      "explainer": "Den gennemsnitlige enighed mellem hvert par af partier på samme side, {{first}} til {{last}}: i hver afstemning sammenlignes hvert par af regeringspartier, der begge tog stilling, og hvert par af oppositionspartier; linjen er andelen af de sammenligninger, hvor de to partier stemte ens. Regeringen er hvert parti med en minister på afstemningsdagen. En samling med en etpartiregering har ingen værdi for regeringen. Kilde: afstemningseksporten (party_yes_votes, party_no_votes) og eksporten over regeringsposter.",
+      "table": {
+        "caption": "Enighed i regeringspartierne og i oppositionspartierne, pr. samling",
+        "government": "Enighed mellem regeringspartierne",
+        "opposition": "Enighed mellem oppositionspartierne"
+      }
     },
     "electionCycle": {
-      "title": "Afstemninger pr. år i hver valgperiode",
-      "finding": "{{period}}: flest afstemninger var i {{year}} ({{count}})",
-      "explainer": "Afstemningerne i hvert år af valgperioden. Et år tæller i den periode, det begynder i. Talte år: {{years}}."
+      "title": "Valgcyklus",
+      "lede": "Hvordan Riksdagens arbejde stiger og falder i de fire år mellem valgene.",
+      "termThis": "denne valgperiode",
+      "termNamed": "valgperioden {{years}}",
+      "series": {
+        "this": "Denne valgperiode ({{years}})",
+        "last": "Sidste valgperiode ({{years}})",
+        "term": "Valgperioden {{years}}",
+        "before": "Perioden før ({{years}})"
+      },
+      "yearLabel": "År {{n}} ({{year}})",
+      "yearPart": "År {{n}} ({{year}}, kun januar–{{month}})",
+      "periodPart": "{{year}} (januar–{{month}})",
+      "findingRoseBelow": "Antallet af afstemninger steg hvert helt år i {{term}}, men lå under sidste valgperiode",
+      "findingRoseAbove": "Antallet af afstemninger steg hvert helt år i {{term}} og lå over sidste valgperiode",
+      "findingRose": "Antallet af afstemninger steg hvert helt år i {{term}}",
+      "findingBelow": "Afstemningerne i {{term}} lå under sidste valgperiode",
+      "findingAbove": "Afstemningerne i {{term}} lå over sidste valgperiode",
+      "findingPlain": "Afstemninger pr. år i {{term}}, sammenlignet med sidste valgperiode",
+      "summary": {
+        "roseBelow": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}, men færre end i de samme år sidste valgperiode.",
+        "roseAbove": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}, og flere end i de samme år sidste valgperiode.",
+        "rose": "Kammeret holdt flere afstemninger for hvert helt år i {{term}}, fra {{first}} i {{firstYear}} til {{last}} i {{lastYear}}.",
+        "heldBelow": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}, færre end i de samme år sidste valgperiode.",
+        "heldAbove": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}, flere end i de samme år sidste valgperiode.",
+        "held": "Kammeret holdt {{first}} afstemninger i {{firstYear}} og {{last}} i {{lastYear}}.",
+        "single": "Kammeret holdt {{count}} afstemninger i {{year}}.",
+        "singleCompare": "Kammeret holdt {{count}} afstemninger i {{year}}, mod {{compare}} i {{compareYear}}, samme år sidste valgperiode.",
+        "documents": "{{year}} bragte {{count}} dokumenter.",
+        "documentsSince": "{{year}} bragte {{count}} dokumenter, flest i et enkelt år siden {{since}}.",
+        "documentsMost": "{{year}} bragte {{count}} dokumenter, flest af alle år siden {{first}}.",
+        "documentsPart": "{{year}} bragte {{count}} dokumenter til og med {{month}}.",
+        "pick": "Vælg et år for at sammenligne det med sidste valgperiode."
+      },
+      "ordinal": {
+        "1": "valgperiodens første år",
+        "2": "valgperiodens andet år",
+        "3": "valgperiodens tredje år",
+        "4": "valgperiodens fjerde år"
+      },
+      "figure": {
+        "votes": "Afstemninger i {{year}}, {{ordinal}}",
+        "votesPart": "Afstemninger i {{year}} til og med {{month}}, {{ordinal}}",
+        "documents": "Dokumenter i {{year}}",
+        "documentsSince": "Dokumenter i {{year}}, flest siden {{since}}",
+        "documentsMost": "Dokumenter i {{year}}, flest af alle år siden {{first}}",
+        "documentsPart": "Dokumenter i {{year}} til og med {{month}}",
+        "attendance": "Medlemmer til stede ved afstemninger i {{year}}",
+        "lastTerm": "Afstemninger i {{compareYear}}, år {{n}} af sidste valgperiode"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette år.",
+        "noCompare": "Dataene har ingen afstemninger for samme år sidste valgperiode."
+      },
+      "explainer": "Afstemninger i kammeret pr. år af valgperioden. Bred søjle {{term}}, smal søjle samme år sidste valgperiode.",
+      "explainerSpring": "{{year}} omfatter kun foråret; efteråret efter valget er endnu ikke i dataene.",
+      "explainerPart": "{{year}} omfatter kun januar–{{month}}; resten af året er endnu ikke i dataene.",
+      "pandemic": "Fremmødet var lavt i 2020 og 2021: under covid-19-pandemien aftalte partierne, at færre medlemmer skulle deltage i afstemningerne.",
+      "table": {
+        "caption": "Afstemninger pr. år af valgperioden, {{years}} mod {{compareYears}}",
+        "yearOfTerm": "År af valgperioden"
+      },
+      "drill": {
+        "title": "året i tal",
+        "what": "året i tal",
+        "link": "Åbn alle år siden {{first}}",
+        "more": "{{year}} mod {{compareYear}}, samme år sidste valgperiode.",
+        "none": "Dataene har ingen tal for dette år.",
+        "votes": "Afstemninger",
+        "votesWas": "{{count}} (var {{compare}})",
+        "documents": "Dokumenter",
+        "motions": "Motioner",
+        "bills": "Regeringsforslag",
+        "attendance": "Fremmøde"
+      },
+      "youGet": {
+        "summary": "Hvordan afstemningerne har udviklet sig i valgperioden, og året med flest dokumenter.",
+        "figures": "Afstemninger, dokumenter og fremmøde for året, med dato og kilde.",
+        "comparison": "Hvert år af valgperioden mod samme år sidste valgperiode.",
+        "drill": "Året i tal: afstemninger, dokumenter, motioner, regeringsforslag og fremmøde."
+      }
+    },
+    "electionCycleParties": {
+      "title": "Hvordan agerer hvert parti gennem valgperioden?",
+      "lead": "Andel vundne afstemninger pr. parti, halvår for halvår.",
+      "half": "{{year}} halvår {{half}}",
+      "halfOneQuarter": "{{year}} halvår {{half}} (ét kvartal)",
+      "halfHeading": "Halvår",
+      "firstHalf": "første halvår {{year}}",
+      "secondHalf": "andet halvår {{year}}",
+      "explainer": "Andel vundne afstemninger pr. parti, halvår for halvår, fra {{first}} til {{last}}. Dataene angiver kun andelen pr. kvartal, så hvert halvår er et simpelt gennemsnit af dets kvartaler; dataene dækker kun denne valgperiode. Usædvanlige værdier, som 0 %, vises som dataene angiver dem."
+    },
+    "electionCycleTerms": {
+      "title": "Ligner denne valgperiode de tidligere?",
+      "lead": "Afstemninger og dokumenter pr. år af valgperioden, siden 2002.",
+      "yearN": "År {{n}}",
+      "yearHeading": "År af valgperioden",
+      "termPartial": "{{term}} (kun {{years}})",
+      "termPartYear": "{{term}} ({{year}}: januar–{{month}})",
+      "explainer": "Afstemninger i kammeret pr. år af valgperioden, én linje pr. valgperiode siden {{first}}. Tabellen viser også hvert års dokumenter. Et år tæller i den valgperiode, det begynder i.",
+      "explainerPartial": "Valgperioden {{term}} begynder før dataene, så dens linje viser kun de år, dataene har.",
+      "table": {
+        "caption": "Afstemninger og dokumenter i hvert år af hver valgperiode",
+        "term": "Valgperiode",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      }
     },
     "seasonalPatterns": {
       "title": "Afstemninger pr. kvartal",
-      "finding": "{{period}}: det travleste kvartal var {{quarter}} ({{count}} afstemninger)",
-      "explainer": "Afstemningerne i hvert kvartal af året. Talte afstemninger: {{total}}."
+      "lede": "Hvornår på året Riksdagen stemmer, og hvornår den skriver.",
+      "quarters": {
+        "short": { "1": "Jan–mar", "2": "Apr–jun", "3": "Jul–sep", "4": "Okt–dec" },
+        "long": { "1": "januar–marts", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januar til marts", "2": "april til juni", "3": "juli til september", "4": "oktober til december" },
+        "from": { "1": "januar", "2": "april", "3": "juli", "4": "oktober" },
+        "to": { "1": "marts", "2": "juni", "3": "september", "4": "december" },
+        "note": { "3": "sommerpausen", "4": "motionsperioden" },
+        "peak": { "1": "i januar til marts", "2": "før sommerpausen", "3": "i juli til september", "4": "i oktober til december" },
+        "peakWords": { "1": "januar til marts", "2": "april til juni, før sommerpausen", "3": "juli til september", "4": "oktober til december" }
+      },
+      "series": {
+        "average": "Gennemsnit {{from}}–{{to}}"
+      },
+      "finding": {
+        "more": "Afstemningerne topper {{when}}; {{year}} havde flere end normalt",
+        "fewer": "Afstemningerne topper {{when}}; {{year}} havde færre end normalt",
+        "same": "Afstemningerne topper {{when}}; {{year}} havde lige så mange som normalt",
+        "plain": "Afstemningerne topper {{when}}"
+      },
+      "summary": {
+        "peak": {
+          "more": "De fleste afstemninger falder i {{quarter}}, og {{year}} havde flere end normalt: {{count}} mod et gennemsnit på {{average}}.",
+          "fewer": "De fleste afstemninger falder i {{quarter}}, og {{year}} havde færre end normalt: {{count}} mod et gennemsnit på {{average}}.",
+          "same": "De fleste afstemninger falder i {{quarter}}, og {{year}} havde lige så mange som normalt: {{count}}.",
+          "plain": "De fleste afstemninger falder i {{quarter}}: i gennemsnit {{average}}."
+        },
+        "documents": {
+          "most": {
+            "1": "Januar til marts giver størstedelen af årets dokumenter.",
+            "2": "April til juni giver størstedelen af årets dokumenter.",
+            "3": "Juli til september giver størstedelen af årets dokumenter.",
+            "4": "Efteråret er skrivetid: oktober til december giver størstedelen af årets dokumenter."
+          },
+          "top": "I {{year}} gav {{quarter}} flere dokumenter end noget andet kvartal."
+        },
+        "pick": "Vælg et kvartal for at se dets tal."
+      },
+      "figure": {
+        "votes": "Afstemninger i {{quarter}} {{year}}",
+        "votesNoted": "Afstemninger i {{quarter}} {{year}}, {{note}}",
+        "average": "Afstemninger i en gennemsnitlig {{quarter}} siden {{first}}",
+        "documents": "Dokumenter i {{quarter}} {{year}}",
+        "documentsNoted": "Dokumenter i {{quarter}} {{year}}, {{note}}",
+        "documentsNone": "Dokumenter i det travleste kvartal i {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette kvartal."
+      },
+      "explainer": {
+        "main": "Afstemninger i salen pr. kvartal. Bred søjle {{year}}, smal søjle gennemsnittet siden {{first}}.",
+        "fullYear": "Tallene går til udgangen af {{year}}, det seneste hele år.",
+        "fullYearPartial": "Tallene går til udgangen af {{year}}, det seneste hele år ({{partial}} omfatter {{months}}).",
+        "average": "Hvert gennemsnit gælder de år, der har en række for kvartalet; {{quarter}} har en række for {{count}} af årene {{from}}–{{to}}.",
+        "averageAll": "Hvert gennemsnit gælder årene {{from}}–{{to}}."
+      },
+      "table": {
+        "caption": "Afstemninger pr. kvartal i {{year}} og i gennemsnit siden {{first}}",
+        "quarter": "Kvartal"
+      },
+      "drill": {
+        "title": "kvartalet i tal",
+        "what": "kvartalet i tal",
+        "link": "Åbn alle kvartaler siden {{first}}",
+        "more": "{{quarter}} {{year}} sammenlignet med gennemsnittet siden {{first}}.",
+        "none": "Dataene har ingen tal for dette kvartal.",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter",
+        "withAverage": "{{count}} (gennemsnit {{average}})"
+      },
+      "youGet": {
+        "summary": "Hvornår på året afstemningerne og dokumenterne kommer, og hvordan det seneste år klarer sig.",
+        "figures": "Afstemninger i det travleste og det roligste kvartal, gennemsnittet og dokumenter i motionsperioden, med dato og kilde.",
+        "comparison": "Hvert kvartal i det seneste år sammenlignet med gennemsnittet siden 2002.",
+        "drill": "Kvartalet i tal: afstemninger og dokumenter sammenlignet med gennemsnittet."
+      }
     },
     "preElection": {
-      "title": "Sidste kvartal i hvert år før valget",
-      "finding": "Afstemninger i sidste kvartal af {{year}}: {{count}}",
-      "explainer": "Kvartalet oktober til december i hvert år før valget, sammenlignet med året før. Talte år: {{years}}."
+      "title": "Før valget",
+      "lede": "Hvordan Riksdagen arbejder i efteråret i et valgår, sammenlignet med andre efterår.",
+      "measure": "Mål",
+      "measures": {
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      },
+      "series": {
+        "election": "Valgefterår",
+        "usual": "Almindeligt efterår"
+      },
+      "finding": {
+        "votes": {
+          "sinceFar": "Siden {{year}} har valgefterår haft langt færre afstemninger end normalt",
+          "since": "Siden {{year}} har valgefterår haft færre afstemninger end normalt",
+          "below": "Valgefteråret {{year}} havde færre afstemninger end normalt",
+          "above": "Valgefteråret {{year}} havde flere afstemninger end normalt",
+          "plain": "Afstemninger i hvert valgefterår sammenlignet med et almindeligt efterår"
+        },
+        "documents": {
+          "sinceFar": "Siden {{year}} har valgefterår givet langt færre dokumenter end normalt",
+          "since": "Siden {{year}} har valgefterår givet færre dokumenter end normalt",
+          "below": "Valgefteråret {{year}} gav færre dokumenter end normalt",
+          "above": "Valgefteråret {{year}} gav flere dokumenter end normalt",
+          "plain": "Dokumenter i hvert valgefterår sammenlignet med et almindeligt efterår"
+        }
+      },
+      "summary": {
+        "votes": {
+          "sinceFar": "Siden {{since}} har salen haft langt færre afstemninger i valgefterår end i et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "since": "Siden {{since}} har salen haft færre afstemninger i valgefterår end i et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "below": "I valgefteråret {{year}} havde salen {{count}} afstemninger, færre end de {{usual}} i et almindeligt efterår.",
+          "above": "I valgefteråret {{year}} havde salen {{count}} afstemninger, flere end de {{usual}} i et almindeligt efterår.",
+          "plain": "I valgefteråret {{year}} havde salen {{count}} afstemninger; et almindeligt efterår har {{usual}}."
+        },
+        "documents": {
+          "sinceFar": "Siden {{since}} har valgefterår givet langt færre dokumenter end et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "since": "Siden {{since}} har valgefterår givet færre dokumenter end et almindeligt efterår: {{count}} i {{year}} mod {{usual}}.",
+          "below": "Valgefteråret {{year}} gav {{count}} dokumenter, færre end de {{usual}} i et almindeligt efterår.",
+          "above": "Valgefteråret {{year}} gav {{count}} dokumenter, flere end de {{usual}} i et almindeligt efterår.",
+          "plain": "Valgefteråret {{year}} gav {{count}} dokumenter; et almindeligt efterår giver {{usual}}."
+        },
+        "documentsHoldUp": "Dokumenterne holder bedre stand.",
+        "bothChanges": "I {{year}} ændrede afstemningerne sig med {{votes}} og dokumenterne med {{documents}} i forhold til et almindeligt efterår.",
+        "notYet": "Efteråret {{year}} er endnu ikke i dataene.",
+        "pick": "Vælg et valg for at se, hvordan efteråret klarede sig."
+      },
+      "figure": {
+        "votes": "Afstemninger i oktober–december {{year}}, det seneste valgefterår",
+        "usual": "Afstemninger i et almindeligt oktober–december",
+        "change": "{{year}} i forhold til et almindeligt efterår",
+        "attendance": "Medlemmer til stede ved afstemninger i efteråret {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette efterår."
+      },
+      "explainer": {
+        "votes": "Afstemninger i salen i oktober–december i hvert valgår. Bred søjle valgefteråret, smal søjle et almindeligt efterår.",
+        "documents": "Dokumenter i oktober–december i hvert valgår. Bred søjle valgefteråret, smal søjle et almindeligt efterår."
+      },
+      "usualNote": "Et almindeligt efterår: gennemsnittet for oktober–december i år uden valg, {{from}}–{{to}}.",
+      "notYetNote": "Oktober–december {{year}} er endnu ikke i dataene.",
+      "unusualNote": "»Hvor usædvanligt« er dataenes egen klassificering.",
+      "unusual": {
+        "NORMAL": "Normalt",
+        "ELEVATED": "Forhøjet",
+        "NOTABLE": "Bemærkelsesværdigt"
+      },
+      "table": {
+        "caption": {
+          "votes": "Afstemninger i oktober–december i hvert valgår sammenlignet med et almindeligt efterår",
+          "documents": "Dokumenter i oktober–december i hvert valgår sammenlignet med et almindeligt efterår"
+        },
+        "year": "Valgår",
+        "change": "I forhold til normalt"
+      },
+      "drill": {
+        "title": "det efterår sammenlignet med et almindeligt",
+        "what": "det efterår i tal",
+        "link": "Åbn alle efterår siden {{first}}",
+        "more": "Oktober–december {{year}} sammenlignet med et gennemsnitligt efterår.",
+        "none": "Dataene har ingen tal for dette efterår.",
+        "votes": "Afstemninger",
+        "votesChange": "{{count}} ({{change}} i forhold til normalt)",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde",
+        "unusual": "Hvor usædvanligt"
+      },
+      "youGet": {
+        "summary": "Hvordan valgefterår klarer sig mod et almindeligt efterår, i afstemninger og dokumenter.",
+        "figures": "Afstemninger i det seneste valgefterår og i et almindeligt efterår, ændringen og fremmødet, med dato og kilde.",
+        "comparison": "Hvert valgefterår siden 2002 sammenlignet med et almindeligt efterår.",
+        "drill": "Det efterår i tal: afstemninger, dokumenter, fremmøde og hvor usædvanligt det var."
+      }
+    },
+    "preElectionQuarters": {
+      "title": "Hvad sker der i det sidste år før et valg?",
+      "lead": "Afstemninger og dokumenter pr. kvartal i hvert valgår.",
+      "yearPart": "{{year}} (kun {{span}})",
+      "explainer": "Afstemninger i salen pr. kvartal i hvert valgår siden {{first}}; tabellen viser også dokumenterne.",
+      "explainerGap": "Dataene har ingen tal for juli–september i noget valgår, så det kvartal er tomt.",
+      "explainerFirst": "{{year}} omfatter kun {{span}}.",
+      "explainerLast": "{{year}} går til {{month}}.",
+      "explainerBoth": "{{first}} omfatter kun {{span}}, og {{last}} går til {{month}}.",
+      "table": {
+        "caption": "Afstemninger og dokumenter pr. kvartal i hvert valgår",
+        "year": "Valgår",
+        "quarter": "Kvartal",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter"
+      }
     },
     "anomalyDetection": {
       "title": "Usædvanlige kvartaler",
-      "finding": "Mest almindeligt: {{type}} ({{count}} af {{total}} usædvanlige kvartaler)",
-      "explainer": "Kvartaler, hvor afstemninger, fremmøde eller dokumenter lå langt fra det normale for årstiden. Usædvanlige kvartaler: {{total}}.",
-      "types": {
-        "attendance": "Usædvanligt fremmøde",
-        "votes": "Usædvanligt antal afstemninger",
-        "document": "Usædvanligt antal dokumenter",
-        "votesAndAttendance": "Usædvanlige afstemninger og fremmøde"
+      "lede": "Kvartaler, hvor Riksdagens arbejde lå langt fra det sædvanlige mønster.",
+      "periods": {
+        "since": "Siden {{year}}"
+      },
+      "quarters": {
+        "short": { "1": "jan–mar", "2": "apr–jun", "3": "jul–sep", "4": "okt–dec" },
+        "long": { "1": "januar–marts", "2": "april–juni", "3": "juli–september", "4": "oktober–december" },
+        "words": { "1": "januar til marts", "2": "april til juni", "3": "juli til september", "4": "oktober til december" }
+      },
+      "countWords": {
+        "1": "Et", "2": "To", "3": "Tre", "4": "Fire", "5": "Fem", "6": "Seks", "7": "Syv", "8": "Otte", "9": "Ni", "10": "Ti",
+        "11": "Elleve", "12": "Tolv", "13": "Tretten", "14": "Fjorten", "15": "Femten", "16": "Seksten", "17": "Sytten", "18": "Atten", "19": "Nitten", "20": "Tyve"
+      },
+      "measure": {
+        "votes": "afstemningerne",
+        "documents": "dokumenterne",
+        "attendance": "fremmødet"
+      },
+      "when": {
+        "1": "begyndelsen af {{year}}",
+        "2": "foråret {{year}}",
+        "3": "sommeren {{year}}",
+        "4": "slutningen af {{year}}"
+      },
+      "what": {
+        "votes": { "high": "sine mange afstemninger", "low": "sine få afstemninger" },
+        "documents": { "high": "sine mange dokumenter", "low": "sine få dokumenter" },
+        "attendance": { "high": "sit høje fremmøde", "low": "sit lave fremmøde" }
+      },
+      "finding": {
+        "join": "{{first}}; {{then}}",
+        "pandemic": "De fleste usædvanlige kvartaler siden {{year}} kom fra pandemien",
+        "most": "De fleste usædvanlige kvartaler siden {{year}} var drevet af {{measure}}",
+        "often": "Usædvanlige kvartaler siden {{year}} var oftest drevet af {{measure}}",
+        "newest": "{{when}} skilte sig ud med {{what}}"
+      },
+      "summary": {
+        "countOne": "{{count}} kvartal siden {{year}} skilte sig ud.",
+        "countMany": "{{count}} kvartaler siden {{year}} skilte sig ud.",
+        "pandemic": "{{count}} kom fra pandemien, da fremmødet faldt til {{attendance}}.",
+        "attendanceOne": "{{count}} var drevet af fremmødet.",
+        "attendanceMany": "{{count}} var drevet af fremmødet.",
+        "attendanceMoreOne": "{{count}} mere var drevet af fremmødet.",
+        "attendanceMoreMany": "{{count}} mere var drevet af fremmødet.",
+        "newest": {
+          "votes": "Det seneste, {{quarter}} {{year}}, havde {{count}} afstemninger mod sædvanligvis {{usual}}.",
+          "votesPlain": "Det seneste, {{quarter}} {{year}}, havde {{count}} afstemninger.",
+          "documents": {
+            "high": "Det seneste, {{quarter}} {{year}}, havde {{value}} dokumenter, {{distance}} standardafvigelser over det normale.",
+            "low": "Det seneste, {{quarter}} {{year}}, havde {{value}} dokumenter, {{distance}} standardafvigelser under det normale."
+          },
+          "attendance": {
+            "high": "Det seneste, {{quarter}} {{year}}, havde et fremmøde på {{value}}, {{distance}} standardafvigelser over det normale.",
+            "low": "Det seneste, {{quarter}} {{year}}, havde et fremmøde på {{value}}, {{distance}} standardafvigelser under det normale."
+          }
+        },
+        "pick": "Vælg et kvartal for at se, hvad der drev det."
+      },
+      "figure": {
+        "unusual": "Usædvanlige kvartaler siden {{year}}",
+        "attendancePandemic": "Fremmøde i pandemikvartalerne, mod sædvanligvis {{usual}}",
+        "attendanceDriven": "Fremmøde i kvartalerne drevet af fremmødet, mod sædvanligvis {{usual}}",
+        "newest": {
+          "votes": "Afstemninger {{quarter}} {{year}}, mod sædvanligvis {{usual}}",
+          "votesPlain": "Afstemninger {{quarter}} {{year}}",
+          "documents": "Dokumenter {{quarter}} {{year}}",
+          "attendance": "Fremmøde {{quarter}} {{year}}"
+        },
+        "largest": "Største afstand fra det normale, {{quarter}} {{year}}"
+      },
+      "na": {
+        "noValue": "Dataene har ingen værdi for dette kvartal.",
+        "noAttendance": "Intet kvartal i perioden var drevet af fremmødet."
+      },
+      "series": {
+        "largest": "Største afstand fra det normale"
+      },
+      "explainer": {
+        "main": "Hvor langt hvert usædvanligt kvartal lå fra det normale, i standardafvigelser (2 eller mere tæller som usædvanligt).",
+        "usual": "Det sædvanlige fremmøde, {{usual}}, er gennemsnittet af kvartalerne siden {{first}}, der ikke var drevet af fremmødet.",
+        "pandemic": "Pandemikvartalerne er kvartalerne fra april 2020 til juni 2021, der var drevet af fremmødet.",
+        "newest": "Det seneste kvartal i eksporten er {{quarter}} {{year}}."
+      },
+      "table": {
+        "quarter": "Kvartal"
+      },
+      "drill": {
+        "title": "hvad der drev det",
+        "what": "hvad der drev det",
+        "link": "Åbn alle kvartaler siden {{first}}",
+        "none": "Dataene har ingen tal for dette kvartal.",
+        "driven": {
+          "votes": "Drevet af afstemningerne. Hvert mål mod det sædvanlige for kvartalet:",
+          "documents": "Drevet af dokumenterne. Hvert mål mod det sædvanlige for kvartalet:",
+          "attendance": "Drevet af fremmødet. Hvert mål mod det sædvanlige for kvartalet:",
+          "votesAttendance": "Drevet af afstemningerne og fremmødet. Hvert mål mod det sædvanlige for kvartalet:"
+        },
+        "votes": "Afstemninger",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde",
+        "votesUsual": "{{count}} mod sædvanligvis {{usual}}",
+        "withDistance": "{{value}} ({{distance}})"
+      },
+      "youGet": {
+        "summary": "Hvilke kvartaler der skilte sig ud, og hvad der drev det seneste.",
+        "figures": "De usædvanlige kvartaler, fremmødet i pandemikvartalerne, det seneste usædvanlige kvartal og den største afstand fra det normale, med dato og kilde.",
+        "comparison": "Hvert usædvanligt kvartal siden 2002, og hvor langt det lå fra det normale.",
+        "drill": "Hvad der drev det: afstemninger, dokumenter og fremmøde mod det sædvanlige for kvartalet."
+      }
+    },
+    "anomalyDetectionTimeline": {
+      "title": "Hvilke kvartaler var usædvanlige siden 2002?",
+      "lead": "Hvert kvartals afstand fra det normale som en tidslinje.",
+      "series": {
+        "largest": "Største afstand fra det normale",
+        "line": "Usædvanligt fra {{from}}"
+      },
+      "explainer": "Hvert kvartals største afstand fra det normale siden {{first}}, uanset retning, i standardafvigelser. Linjen ved 2,0 viser, hvor et kvartal tæller som usædvanligt. Tabellen giver kvartalets tre afstande; en negativ afstand ligger under det normale.",
+      "table": {
+        "caption": "Hvert kvartals tre afstande fra det normale siden {{first}}",
+        "quarter": "Kvartal",
+        "votes": "Afstemninger",
+        "documents": "Dokumenter",
+        "attendance": "Fremmøde"
       }
     },
     "ministers": {
-      "title": "Ministeriernes produktion",
-      "finding": "{{period}}: {{ministry}} lavede flest dokumenter ({{count}})",
-      "findingOne": "{{period}}: {{ministry}} lavede {{count}} dokumenter",
-      "explainer": "De dokumenter og regeringsforslag, der blev lavet i hvert kvartal af året. Ministerier i data: {{ministries}}."
+      "title": "Ministre",
+      "lede": "Hvad hvert ministerium har sendt til Riksdagen, og hvem der leder det.",
+      "summary": {
+        "top": "{{ministry}} sendte flest lovforslag til Riksdagen i {{year}}, {{count}} af {{total}}, foran {{second}} med {{secondCount}}.",
+        "only": "{{ministry}} sendte alle {{count}} lovforslag til Riksdagen i {{year}}.",
+        "half": "Tilsammen sendte de halvdelen af alle regeringens lovforslag.",
+        "share": "Tilsammen sendte de {{share}} af alle regeringens lovforslag.",
+        "pick": "Vælg et ministerium for at se dets ministre og deres lovforslag."
+      },
+      "finding": {
+        "half": "{{first}} og {{second}} sendte halvdelen af regeringens lovforslag i {{year}}",
+        "share": "{{first}} og {{second}} sendte {{share}} af regeringens lovforslag i {{year}}",
+        "only": "{{first}} sendte alle regeringens lovforslag i {{year}}"
+      },
+      "figure": {
+        "total": "Lovforslag sendt til Riksdagen i {{year}}",
+        "top": "Lovforslag fra {{ministry}}, flest af alle ministerier",
+        "second": "Lovforslag fra {{ministry}}, næstflest",
+        "secondNone": "Lovforslag fra ministeriet med næstflest",
+        "ministers": "Ministre i regeringen"
+      },
+      "na": {
+        "oneMinistry": "Kun ét ministerium sendte lovforslag dette år."
+      },
+      "note": "Lovforslag (propositioner), som hvert ministerium sendte til Riksdagen i {{year}}.",
+      "source": "Kilde: eksporten om ministeriernes produktivitet (propositions); ministrene og deres lovforslag fra eksporten om regeringsposter (total_propositions).",
+      "table": {
+        "caption": "Lovforslag pr. ministerium i {{year}}",
+        "share": "Andel af årets lovforslag"
+      },
+      "drill": {
+        "title": "ministre og deres lovforslag",
+        "what": "ministrene",
+        "link": "Åbn alle ministre i dette ministerium",
+        "more": "Ministre i dette ministerium i {{year}}, og de lovforslag hver af dem har fremsat for Riksdagen som minister, i ethvert ministerium.",
+        "dated": "Data pr. {{date}}.",
+        "item": "{{name}}, {{title}} ({{party}})",
+        "detail": "{{count}} lovforslag som minister · på posten siden {{date}}",
+        "detailNoCount": "Intet antal lovforslag i dataene · på posten siden {{date}}",
+        "none": "Ingen minister i dataene havde en post i dette ministerium i {{year}}."
+      },
+      "youGet": {
+        "summary": "Hvilke ministerier der sender flest lovforslag til Riksdagen, og hvor meget de to største sender tilsammen.",
+        "figures": "Årets lovforslag, de to travleste ministerier og ministrene i regeringen, med dato og kilde.",
+        "comparison": "Hvert ministeriums lovforslag for hvert helt år, og for hvert ministerium siden 2015.",
+        "drill": "Ministrene i hvert ministerium og deres lovforslag, hver med link til sin profil."
+      },
+      "short": {
+        "statsradsberedningen": "Statsministeriet",
+        "arbetsmarknadsdepartementet": "Beskæftigelse",
+        "finansdepartementet": "Finans",
+        "forsvarsdepartementet": "Forsvar",
+        "justitiedepartementet": "Justits",
+        "klimatOchNaringslivsdepartementet": "Klima og erhverv",
+        "kulturdepartementet": "Kultur",
+        "landsbygdsOchInfrastrukturdepartementet": "Landdistrikter og infrastruktur",
+        "socialdepartementet": "Social og sundhed",
+        "utbildningsdepartementet": "Undervisning og forskning",
+        "utrikesdepartementet": "Udenrigs",
+        "infrastrukturdepartementet": "Infrastruktur",
+        "miljodepartementet": "Miljø",
+        "miljoOchEnergidepartementet": "Miljø og energi",
+        "naringsdepartementet": "Erhverv"
+      }
+    },
+    "ministersHistory": {
+      "title": "Hvor mange lovforslag har hvert ministerium sendt siden 2015?",
+      "lead": "Lovforslag pr. ministerium, år for år.",
+      "explainer": "Lovforslag, som hvert ministerium sendte pr. år, {{first}} til {{last}}, under det navn ministeriet havde dengang.",
+      "source": "Kilde: eksporten med årlige dokumenter (doc_count), kun ministeriernes rækker."
+    },
+    "ministersTop": {
+      "title": "Hvilke ministre har fremsat flest lovforslag for Riksdagen?",
+      "lead": "De nuværende ministre med flest lovforslag som minister.",
+      "label": "{{name}} ({{party}})",
+      "minister": "Minister",
+      "bills": "Lovforslag som minister",
+      "explainer": "Lovforslag, som hver nuværende minister har fremsat for Riksdagen som minister, på alle de poster, de har haft.",
+      "note": "De {{shown}} med flest af {{total}} nuværende ministre.",
+      "noteTie": "De {{shown}} med flest af {{total}} nuværende ministre; ministre, der deler tiendepladsen, vises alle.",
+      "noteAll": "Alle {{total}} nuværende ministre.",
+      "source": "Kilde: eksporten om regeringsposter (total_propositions).",
+      "table": {
+        "caption": "Lovforslag som minister, de {{shown}} nuværende ministre med flest"
+      }
     },
     "risk": {
+      "name": "Risiko",
+      "lede": "Advarselstegn i medlemmernes registre, som fravær, lagt sammen pr. parti.",
       "title": "Gennemsnitlig risikoscore pr. parti",
-      "finding": "Medlemmer fra {{party}} har den højeste gennemsnitlige risikoscore: {{score}}",
-      "explainer": "Den gennemsnitlige risikoscore for hvert partis medlemmer, vægtet efter antallet af medlemmer. Medlemmer uden parti tælles ikke. Talte medlemmer: {{members}}."
+      "summary": {
+        "prompt": "En risikoscore er en opfordring til at se nærmere efter, ikke en dom.",
+        "signs": "Den lægger advarselstegn i et medlems register sammen, mest {{kind}}.",
+        "parties": "Blandt partierne har medlemmerne i {{highest}} den højeste gennemsnitlige score, {{high}}; i {{lowest}} den laveste, {{low}}.",
+        "high": "{{high}} af {{members}} medlemmer har høj risiko.",
+        "highOne": "1 af {{members}} medlemmer har høj risiko.",
+        "highNone": "Ingen af de {{members}} medlemmer har høj risiko."
+      },
+      "finding": "Medlemmerne i {{party}} har de højeste scorer, mest på grund af {{kind}}",
+      "kinds": {
+        "absence": "Fravær",
+        "effectiveness": "Effektivitet",
+        "discipline": "Disciplin",
+        "productivity": "Produktivitet",
+        "collaboration": "Samarbejde"
+      },
+      "kindsInText": {
+        "absence": "fravær",
+        "effectiveness": "effektivitet",
+        "discipline": "partidisciplin",
+        "productivity": "produktivitet",
+        "collaboration": "samarbejde"
+      },
+      "levels": {
+        "LOW": "Lav",
+        "MEDIUM": "Middel",
+        "HIGH": "Høj"
+      },
+      "members": "Medlemmer",
+      "noParty": "Uden parti ({{count}} medlemmer)",
+      "noPartyOne": "Uden parti (1 medlem)",
+      "figure": {
+        "high": "Medlemmer med høj risiko, af {{members}} (fungerende og stedfortrædere)",
+        "medium": "Medlemmer med middel risiko",
+        "commonKind": "Advarsler om {{kindInText}} for fungerende medlemmer (et medlem kan have flere), det mest almindelige tegn",
+        "highestParty": "Gennemsnitlig score i {{party}}, den højeste blandt partierne"
+      },
+      "note": "Gennemsnitlig risikoscore pr. parti, 0–100, for fungerende medlemmer og stedfortrædere. Der er ingen scorehistorik at sammenligne med sidste valgperiode.",
+      "ranges": "Niveauerne er eksportens egne; i disse data går {{ranges}}.",
+      "range": {
+        "LOW": "lav fra {{from}} til {{to}}",
+        "MEDIUM": "middel fra {{from}} til {{to}}",
+        "HIGH": "høj fra {{from}} til {{to}}"
+      },
+      "source": "Kilde: medlemmernes risikoeksport (view_politician_risk_summary_sample: risk_score, risk_level, status).",
+      "table": {
+        "caption": "Gennemsnitlig risikoscore og medlemmer på hvert niveau, pr. parti"
+      },
+      "drill": {
+        "title": "medlemmerne med de højeste scorer",
+        "what": "medlemmerne",
+        "more": "{{members}} medlemmer: {{low}} lav, {{medium}} middel, {{high}} høj. Højeste score først; hvad der hævede hver score:",
+        "member": "{{name}} ({{party}})",
+        "independent": "uden parti",
+        "detail": "score {{score}} · {{raised}}",
+        "link": "Sådan beregnes scorerne, efter slags advarselstegn"
+      },
+      "raised": {
+        "absenceAndDiscipline": "fravær og partidisciplin",
+        "mostlyAbsence": "mest fravær",
+        "absence": "fravær",
+        "discipline": "partidisciplin",
+        "other": "andre advarsler",
+        "none": "ingen advarsler"
+      },
+      "method": {
+        "title": "Sådan beregnes scorerne",
+        "prompt": "En risikoscore er en opfordring til at se nærmere efter, ikke en dom. Scorerne kommer fra medlemmernes risikoeksport fra Citizen Intelligence Agency, som giver hvert medlem af Riksdagen og hver stedfortræder en score fra 0 til 100.",
+        "build": "En score lægger advarslerne i et medlems register sammen efter slags, sammen med medlemmets fravær og stemmeafgivning det seneste år.",
+        "levels": "Hvert medlems niveau, lav, middel eller høj, er eksportens eget og vises, som det er. Hvilke scorer hvert niveau dækker i de aktuelle data, står under diagrammet.",
+        "kindsLead": "Eksporten nævner fem slags advarselstegn:",
+        "kinds": {
+          "absence": "Fravær: manglende stemmer i salen.",
+          "discipline": "Disciplin: stemmer imod medlemmets eget parti.",
+          "others": "Effektivitet, produktivitet og samarbejde: eksporten nævner disse slags, men beskriver dem ikke. Nogle advarsler er af en slags, eksporten ikke nævner."
+        }
+      },
+      "youGet": {
+        "summary": "Hvilke partiers medlemmer der i gennemsnit scorer højest, hvor mange medlemmer der har høj risiko, og hvilke advarselstegn der er mest almindelige.",
+        "figures": "Medlemmer med høj og middel risiko, det mest almindelige advarselstegn og det højeste partigennemsnit, med dato og kilde.",
+        "comparison": "Hvert partis gennemsnitlige risikoscore, med dets medlemmer på hvert niveau.",
+        "drill": "Hvert partis medlemmer med de højeste scorer og hvad der hævede dem, med link til deres profiler."
+      }
+    },
+    "riskKinds": {
+      "title": "Hvilke advarselstegn er mest almindelige?",
+      "lead": "Advarsler efter slags: fravær, effektivitet, disciplin, produktivitet, samarbejde.",
+      "kind": "Slags advarselstegn",
+      "warnings": "Advarsler",
+      "explainer": "Advarsler for fungerende medlemmer, efter slags; et medlem kan have flere.",
+      "unnamed": "{{count}} advarsler mere er af en slags, eksporten ikke nævner.",
+      "unnamedOne": "1 advarsel mere er af en slags, eksporten ikke nævner.",
+      "source": "Kilde: medlemmernes risikoeksport (view_politician_risk_summary_sample: absenteeism_violations, effectiveness_violations, discipline_violations, productivity_violations, collaboration_violations, total_violations).",
+      "table": {
+        "caption": "Advarsler for fungerende medlemmer, efter slags"
+      }
+    },
+    "riskLevels": {
+      "title": "Hvordan fordeler medlemmerne sig på risikoniveauer?",
+      "lead": "Lav, middel og høj, pr. parti.",
+      "explainer": "Medlemmer, fungerende og stedfortrædere, på hvert risikoniveau, eksporten angiver, pr. parti: {{count}} medlemmer.",
+      "source": "Kilde: medlemmernes risikoeksport (view_politician_risk_summary_sample: risk_level, party).",
+      "table": {
+        "caption": "Medlemmer på hvert risikoniveau, pr. parti"
+      }
     },
     "politician": {
-      "title": "Medlemmer pr. risikoniveau",
-      "finding": "Risikoniveau for flest medlemmer: {{level}} ({{count}} af {{total}})",
-      "explainer": "Hvor mange medlemmer der har lavt, middel eller højt risikoniveau. Talte medlemmer: {{total}}.",
-      "levels": {
-        "low": "Lav",
-        "medium": "Middel",
-        "high": "Høj"
+      "name": "Politiker",
+      "lede": "Hvad hvert medlem af Riksdagen laver: dokumenter, stemmer og fremmøde.",
+      "title": "Medlemmerne, der skrev flest dokumenter det seneste år",
+      "measure": "Mål",
+      "measures": {
+        "documents": "Dokumenter",
+        "votes": "Afgivne stemmer",
+        "absence": "Fravær"
+      },
+      "member": "Medlem",
+      "label": "{{name}} ({{party}})",
+      "independent": "løsgænger",
+      "summary": {
+        "concentration": "Nogle få medlemmer skriver de fleste af Riksdagens dokumenter. Det seneste år skrev {{half}} af {{members}} medlemmer halvdelen af dem, og det typiske medlem skrev {{median}}.",
+        "topParty": "Af de ti, der skrev mest, er {{count}} fra {{party}}.",
+        "pick": "Vælg et medlem for at se året i tal og åbne profilen."
+      },
+      "finding": {
+        "documents": "Ti medlemmer skrev {{share}} af Riksdagens dokumenter det seneste år",
+        "documentsFew": "{{count}} medlemmer skrev {{share}} af Riksdagens dokumenter det seneste år",
+        "votes": "{{count}} medlemmer afgav {{votes}} stemmer det seneste år, flest af alle medlemmer",
+        "votesOne": "{{name}} afgav flest stemmer det seneste år: {{votes}}",
+        "absence": "{{name}} missede flest afstemninger det seneste år: {{share}}"
+      },
+      "figure": {
+        "median": "Dokumenter, det typiske medlem skrev det seneste år",
+        "half": "Medlemmer, der skrev halvdelen af alle dokumenter",
+        "hundred": "Medlemmer, der skrev 100 eller flere",
+        "serving": "Siddende medlemmer"
+      },
+      "note": {
+        "documents": "Dokumenter (forslag, spørgsmål og andre papirer) skrevet det seneste år, som medlemseksporten tæller dem, nyeste dokument {{date}}.",
+        "documentsNoDate": "Dokumenter (forslag, spørgsmål og andre papirer) skrevet det seneste år, som medlemseksporten tæller dem.",
+        "votes": "Afgivne stemmer i kammeret det seneste år.",
+        "absence": "Andel af kammerets afstemninger, hvert medlem missede det seneste år."
+      },
+      "notInRisk": "{{count}} siddende medlemmer er ikke med i medlemmernes risikooversigt, så de har ingen stemmetal.",
+      "notInRiskOne": "1 siddende medlem er ikke med i medlemmernes risikooversigt, så det har ingen stemmetal.",
+      "source": "De ti siddende medlemmer, der ligger højest på målet. Kilder: medlemseksporten (view_riksdagen_politician_sample: documents_last_year, total_documents) og medlemmernes risikooversigt (view_politician_risk_summary_sample: annual_vote_count, annual_absence_rate).",
+      "table": {
+        "caption": {
+          "documents": "Dokumenter skrevet det seneste år af de ti mest aktive medlemmer",
+          "votes": "Afgivne stemmer det seneste år for de ti medlemmer med flest",
+          "absence": "Andel missede afstemninger det seneste år for de ti medlemmer, der missede flest"
+        }
+      },
+      "drill": {
+        "title": "det seneste år i tal",
+        "what": "medlemmets år",
+        "more": "Hele historikken står på profilen.",
+        "documents": "Dokumenter det seneste år",
+        "documentsTotal": "Dokumenter i alt",
+        "absence": "Fravær fra afstemninger det seneste år",
+        "votes": "Stemmer det seneste år",
+        "profile": "Åbn medlemmets profil",
+        "notInRisk": "i/r: ikke med i medlemmernes risikooversigt",
+        "none": "i/r: ikke i dataene"
+      },
+      "youGet": {
+        "summary": "Hvor koncentreret skrivningen i Riksdagen er: hvor mange medlemmer der skriver halvdelen af alle dokumenter, og hvad det typiske medlem skriver.",
+        "figures": "Det typiske medlems dokumenter, medlemmerne der skrev halvdelen, dem med 100 eller flere og de siddende medlemmer, med dato og kilde.",
+        "comparison": "De ti medlemmer, der ligger højest på dokumenter, afgivne stemmer eller fravær det seneste år.",
+        "drill": "Hvert medlems seneste år i tal, med link til profilen."
+      }
+    },
+    "politicianDocuments": {
+      "title": "Hvor mange dokumenter skriver de fleste medlemmer?",
+      "lead": "Medlemmer efter antal dokumenter det seneste år.",
+      "documents": "Dokumenter det seneste år",
+      "members": "Medlemmer",
+      "band": "{{from}}–{{to}}",
+      "bandOne": "{{from}}",
+      "bandUp": "{{from}} eller flere",
+      "explainer": "Siddende medlemmer talt efter de dokumenter (forslag, spørgsmål og andre papirer), de skrev det seneste år: {{count}} siddende medlemmer.",
+      "source": "Kilde: medlemseksporten (view_riksdagen_politician_sample: documents_last_year).",
+      "table": {
+        "caption": "Siddende medlemmer efter dokumenter skrevet det seneste år"
+      }
+    },
+    "politicianLookup": {
+      "title": "Slå et medlem op",
+      "lead": "Find et siddende medlem efter navn og åbn profilen.",
+      "lookupLabel": "Medlemmets navn",
+      "lookupButton": "Slå op",
+      "answer": "{{member}} skrev {{documents}} dokumenter det seneste år. Åbn profilen for hele historikken.",
+      "noDocuments": "Dataene har ikke antal dokumenter for {{member}}. Åbn profilen for hele historikken.",
+      "unknown": "Intet siddende medlem med det navn. Vælg et navn fra listen."
+    },
+    "politicianExperience": {
+      "title": "Hvor erfarent er kammeret?",
+      "lead": "Medlemmer efter år i Riksdagen.",
+      "years": "År i Riksdagen",
+      "members": "Medlemmer",
+      "band": "{{from}}–{{to}} år",
+      "bandOne": "{{from}} år",
+      "bandUp": "{{from}} år eller mere",
+      "explainer": "Siddende medlemmer talt efter hele år i Riksdagen, ud fra alle deres dage i Riksdagen: {{count}} siddende medlemmer.",
+      "source": "Kilde: medlemseksporten (view_riksdagen_politician_sample: total_days_served_parliament).",
+      "table": {
+        "caption": "Siddende medlemmer efter år i Riksdagen"
       }
     },
     "related": "Flere oversigter",
     "allDashboards": "Alle oversigter",
     "newViews": "Afstemninger, fremmøde og udvalg",
     "governmentAlignment": {
-      "title": "Stemmer med regeringen",
-      "pageTitle": "Stemmer med regeringen | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert parti stemmer som regeringen.",
-      "finding": "{{period}}: {{party}} stemte med regeringen i {{share}} af afstemningerne",
-      "explainer": "Andelen af afstemninger, hvor hvert parti stemte som regeringspartierne. Talte afstemninger: {{votes}}. Med få afstemninger kan en enkelt afstemning flytte en andel meget."
+      "title": "Enighed med regeringen",
+      "pageTitle": "Enighed med regeringen | Riksdagsmonitor",
+      "lede": "Hvor ofte hvert parti stemte som regeringspartierne.",
+      "finding": {
+        "compare": "I {{session}} stemte {{top}} oftere med regeringen end {{largest}}",
+        "most": "I {{session}} stemte {{party}} oftest med regeringen af oppositionspartierne"
+      },
+      "series": "Stemmer med regeringen i {{session}}",
+      "note": "Andelen af afstemninger i samlingen {{session}}, hvor hvert parti stemte som regeringspartierne ({{parties}}). Det er den nyeste samling med fuldstændige oplysninger om hver afstemning.",
+      "dataNote": "Datadatoen er den sidste afstemning i samlingen {{session}} ({{votes}} afstemninger). Senere samlinger har for få registrerede afstemninger til at tælle.",
+      "table": {
+        "caption": "Hvert partis stemmer med regeringen i samlingen {{session}}"
+      }
+    },
+    "governmentAlignmentTerms": {
+      "title": "Hvordan har hvert partis stemmer med regeringen ændret sig valgperiode for valgperiode?",
+      "lead": "Andel af stemmer med regeringen, per valgperiode siden 2002.",
+      "explainer": "Hvert partis andel af stemmer med regeringen per valgperiode, fra {{first}} til {{last}}: valgperioderne med fuldstændige oplysninger om hver afstemning ({{min}} talte afstemninger eller flere). Senere valgperioder har for få talte afstemninger og er udeladt. Regeringspartier: {{governments}}.",
+      "government": {
+        "alone": "{{parties}} alene i {{years}}",
+        "many": "{{parties}} i {{years}}"
+      },
+      "table": {
+        "caption": "Hvert partis andel af stemmer med regeringen per valgperiode, {{first}} til {{last}}"
+      }
     },
     "closeVotes": {
-      "title": "De tætteste afstemninger",
-      "pageTitle": "De tætteste afstemninger | Riksdagsmonitor",
-      "lead": "Riksdagens afstemninger med den mindste forskel mellem ja og nej.",
-      "finding": "{{period}}: den tætteste afstemning gjaldt {{matter}}, med en margin på {{margin}}",
-      "narrow": "Margin på {{margin}} eller mindre",
-      "explainer": "Forskellen mellem ja og nej i salen for hver afstemning, mindste først. Afstemninger i perioden: {{votes}}. Hver sag linker til artiklen om den eller til afstemningen på data.riksdagen.se."
+      "title": "Tætte afstemninger",
+      "pageTitle": "Tætte afstemninger | Riksdagsmonitor",
+      "lede": "Afstemningerne i salen, der blev afgjort med de mindste marginer.",
+      "finding": {
+        "one": "I {{session}} blev én afstemning afgjort med en enkelt stemme",
+        "many": "I {{session}} blev {{count}} afstemninger afgjort med en enkelt stemme",
+        "closest": "I {{session}} blev den tætteste afstemning afgjort med {{margin}} stemmer"
+      },
+      "countWords": { "2": "to", "3": "tre", "4": "fire", "5": "fem", "6": "seks", "7": "syv", "8": "otte", "9": "ni", "10": "ti" },
+      "matter": "{{title}} ({{report}})",
+      "label": "{{matter}}, {{date}}",
+      "detail": "ja {{yes}}, nej {{no}}",
+      "note": "De tætteste afstemninger i samlingen {{session}}, den nyeste samling med fuldstændige oplysninger om hver afstemning, mindste margin først. Hver søjle er marginen; ja mod nej står ved siden af. Lige marginer vises med den nyeste først.",
+      "leftOut": "Afstemninger, hvor færre end halvdelen af medlemmerne stemte ja eller nej, er udeladt ({{count}} i denne samling); den tætteste, {{report}} ({{yes}}–{{no}}), havde {{abstain}} medlemmer, der undlod at stemme.",
+      "dataNote": "Datoen for dataene er den sidste afstemning i samlingen {{session}}. Senere samlinger har for få registrerede afstemninger til at blive rangordnet.",
+      "table": {
+        "caption": "De tætteste afstemninger i samlingen {{session}}"
+      }
+    },
+    "closeVotesSessions": {
+      "title": "Hvor mange afstemninger var tætte i hver samling?",
+      "lead": "Afstemninger vundet med færre end 10 stemmer, samling for samling siden 2002/03.",
+      "series": "Tætte afstemninger",
+      "explainer": "Antallet af afstemninger vundet med færre end {{margin}} stemmer i hver samling fra {{first}} til {{last}}, de samlinger der har fuldstændige oplysninger om hver afstemning ({{min}} registrerede afstemninger eller flere). En afstemning, hvor færre end halvdelen af pladserne stemte ja eller nej, tælles ikke som tæt.",
+      "table": {
+        "caption": "Afstemninger og tætte afstemninger pr. samling, {{first}} til {{last}}",
+        "session": "Samling",
+        "votes": "Afstemninger",
+        "close": "Tætte afstemninger",
+        "share": "Andel tætte"
+      }
     },
     "attendance": {
       "title": "Fremmøde",
       "pageTitle": "Fremmøde | Riksdagsmonitor",
-      "lead": "Hvor ofte hvert partis medlemmer var til stede ved Riksdagens afstemninger.",
-      "finding": "{{period}}: {{party}} havde det bedste fremmøde, til stede ved {{share}} af afstemningerne",
-      "explainer": "Andelen af hvert partis stemmer, hvor medlemmerne var til stede. Talte afstemninger: {{votes}}. Slå et medlem op nedenfor.",
+      "lede": "Hvor ofte hvert partis medlemmer var til stede, når salen stemte.",
+      "finding": "Alle partier var til stede ved mindst {{share}} af salens afstemninger i {{year}}",
+      "series": "Til stede i {{year}}",
+      "note": "Andel af medlemmernes stemmer, der blev afgivet i stedet for at blive misset, pr. parti, i {{year}}. Fra CIA’s eksport af partiernes stemmer pr. år.",
+      "fullYear": "{{year}} er det nyeste hele år i dataene ({{next}} er ikke afsluttet endnu).",
+      "table": {
+        "caption": "Hvert partis andel af afstemninger med fremmøde i {{year}}",
+        "present": "Til stede"
+      }
+    },
+    "attendanceMember": {
+      "title": "Hvor ofte var et medlem til stede?",
+      "lead": "Slå et medlem op efter navn, og se medlemmets fremmøde det seneste år.",
       "lookupLabel": "Slå et medlem op",
       "lookupButton": "Vis fremmøde",
-      "member": "{{name}} var til stede ved {{share}} af afstemningerne i perioden.",
-      "memberNone": "Ingen registrerede afstemninger for {{name}} i perioden.",
+      "member": "{{name}} ({{party}}) var til stede ved {{share}} af afstemningerne det seneste år.",
+      "memberNone": "Ingen registrerede afstemninger for {{name}} det seneste år.",
       "memberUnknown": "Intet medlem med det navn. Vælg et navn på listen."
+    },
+    "attendanceYears": {
+      "title": "Hvordan har hvert partis fremmøde ændret sig siden 2002?",
+      "lead": "Én linje pr. parti, år for år; fald i 2020–21 under pandemiens parringsaftale.",
+      "explainer": "Hvert partis andel af afstemninger med fremmøde, år for år fra {{first}} til {{last}}, med én decimal. Fra CIA’s eksport af partiernes stemmer pr. år. Et hul betyder, at partiet ikke havde nogen stemmer det år.",
+      "table": {
+        "caption": "Hvert partis fremmøde pr. år, {{first}}–{{last}}"
+      }
     },
     "committeeWorkload": {
       "title": "Udvalgenes arbejdsbyrde",
       "pageTitle": "Udvalgenes arbejdsbyrde | Riksdagsmonitor",
-      "lead": "De sager hvert udvalg i Riksdagen modtog, og de betænkninger det afgav.",
-      "finding": "{{period}}: {{committee}} modtog flest sager ({{count}})",
-      "explainer": "Sager, som hvert udvalg modtog, og betænkninger, det afgav i året. Modtagne sager: {{received}}. Afgivne betænkninger: {{reported}}."
+      "lede": "Hvor mange betænkninger hvert udvalg afgav til salen.",
+      "finding": "{{committee}} afgav flest betænkninger i {{year}}: {{count}}",
+      "series": "Afgivne betænkninger i {{year}}",
+      "note": "Udvalgsbetænkninger offentliggjort i {{year}}, pr. udvalg, som de står i CIA's eksport af udvalgsbeslutninger.",
+      "dataNote": "Datadatoen er den nyeste betænkning i {{year}}, det nyeste hele år i dataene ({{next}} er ikke afsluttet endnu).",
+      "table": {
+        "caption": "Betænkninger, som hvert udvalg afgav i {{year}}"
+      },
+      "formalNames": {
+        "au": "Arbejdsmarkedsudvalget",
+        "bou": "Boligudvalget",
+        "cu": "Udvalget for civile anliggender",
+        "fiu": "Finansudvalget",
+        "fou": "Forsvarsudvalget",
+        "juu": "Retsudvalget",
+        "kru": "Kulturudvalget",
+        "ku": "Forfatningsudvalget",
+        "lu": "Lovudvalget",
+        "mju": "Miljø- og landbrugsudvalget",
+        "nu": "Erhvervsudvalget",
+        "sfu": "Socialforsikringsudvalget",
+        "sku": "Skatteudvalget",
+        "sou": "Sundheds- og socialudvalget",
+        "tu": "Trafik- og kommunikationsudvalget",
+        "ubu": "Uddannelsesudvalget",
+        "uu": "Udenrigsudvalget"
+      }
+    },
+    "committeeWorkloadYears": {
+      "title": "Hvor meget modtager hvert udvalg, og hvor meget afgiver det?",
+      "lead": "Modtagne dokumenter over for afgivne betænkninger, pr. udvalg og år.",
+      "series": "Modtagne dokumenter i {{year}}",
+      "detail": {
+        "one": "{{count}} betænkning afgivet",
+        "other": "{{count}} betænkninger afgivet"
+      },
+      "explainer": "De dokumenter, hvert stående udvalg modtog i {{year}}, fra CIA's årlige eksport af udvalgsdokumenter, og de betænkninger, det afgav, som de står i CIA's eksport af udvalgsbeslutninger. De fælles udvalg er udeladt.",
+      "table": {
+        "caption": "Modtagne dokumenter og afgivne betænkninger pr. udvalg i {{year}}",
+        "received": "Modtagne dokumenter"
+      }
     }
   },
   "billing": {
@@ -1194,11 +2243,18 @@
     "subscribe": "Abonnér",
     "signIn": "Log ind",
     "whatYouGet": "Det får du med denne oversigt",
+    "youGet": {
+      "lead": "Abonnenter ser også:",
+      "summary": { "title": "Kort fortalt", "text": "To eller tre sætninger om, hvad dataene viser, og hvad der har ændret sig." },
+      "figures": { "title": "Nøgletal", "text": "Tal, du kan kopiere med dato og kilde, og en linje til henvisning." },
+      "comparison": { "title": "Sammenligningen", "text": "Hvordan tallene står i forhold til en tidligere periode eller til hinanden." },
+      "drill": { "title": "Hvad der ligger bag et tal", "text": "Vælg en søjle for at se oplysningerne bag den." }
+    },
     "freeLead": "De gratis oversigter er åbne for alle:",
     "freeNames": {
       "attendance": "Fremmøde",
       "closeVotes": "Tætte afstemninger",
-      "governmentAlignment": "Stemmer med regeringen",
+      "governmentAlignment": "Enighed med regeringen",
       "committeeWorkload": "Udvalgenes arbejdsbyrde"
     },
     "ended": "Dit abonnement er ophørt. Forny det for at åbne denne oversigt igen.",
@@ -1219,7 +2275,7 @@
     "names": {
       "attendance": "Fremmøde",
       "closeVotes": "Tætte afstemninger",
-      "governmentAlignment": "Stemmer med regeringen",
+      "governmentAlignment": "Enighed med regeringen",
       "committeeWorkload": "Udvalgenes arbejdsbyrde",
       "parties": "Partier",
       "coalitions": "Koalitioner",
@@ -1247,6 +2303,138 @@
       "seasonalPatterns": "Hvornår på året Riksdagen stemmer, debatterer og beslutter mest.",
       "anomalyDetection": "Afstemninger og mønstre, der ligger langt fra det sædvanlige, og hvorfor de skiller sig ud.",
       "risk": "Tegn som langt fravær eller hyppige afvigende stemmer, forklaret ét ad gangen."
+    }
+  },
+  "profiles": {
+    "crumbLabel": "Brødkrummer",
+    "member": {
+      "role": "Medlem af Riksdagen",
+      "failed": "Medlemmets tal kunne ikke indlæses. Gratistallet ovenfor gælder stadig.",
+      "forParty": "{{party}}",
+      "noParty": "intet parti",
+      "summary": {
+        "lead": "{{name}} sidder for {{party}} og har været {{years}} år i Riksdagen.",
+        "leadOne": "{{name}} sidder for {{party}} og har været 1 år i Riksdagen.",
+        "leadNoDays": "{{name}} sidder for {{party}}.",
+        "present": "Medlemmet var til stede ved {{present}} af afstemningerne det seneste år, {{comparison}}.",
+        "presentAlone": "Medlemmet var til stede ved {{present}} af afstemningerne det seneste år.",
+        "rebelNone": "Medlemmet stemte ikke imod partilinjen det seneste år.",
+        "rebel": "Medlemmet stemte imod partilinjen i {{rate}} af sine stemmer det seneste år.",
+        "notInRisk": "Medlemmernes risikooversigt har ingen stemmer for medlemmet det seneste år.",
+        "documents": "Medlemmet skrev {{documents}} dokumenter det seneste år; det typiske medlem skrev {{median}}."
+      },
+      "compare": {
+        "more-more": "oftere end partiet og kammeret",
+        "less-less": "sjældnere end partiet og kammeret",
+        "same-same": "lige så ofte som partiet og kammeret",
+        "more-less": "oftere end partiet, men sjældnere end kammeret",
+        "less-more": "sjældnere end partiet, men oftere end kammeret",
+        "more-same": "oftere end partiet og lige så ofte som kammeret",
+        "less-same": "sjældnere end partiet og lige så ofte som kammeret",
+        "same-more": "lige så ofte som partiet og oftere end kammeret",
+        "same-less": "lige så ofte som partiet og sjældnere end kammeret",
+        "chamber": { "more": "oftere end kammeret", "less": "sjældnere end kammeret", "same": "lige så ofte som kammeret" }
+      },
+      "figure": {
+        "present": "Afstemninger til stede ved det seneste år",
+        "rebel": "Stemmer imod partilinjen det seneste år",
+        "votes": "Stemmer i kammeret det seneste år",
+        "documents": "Dokumenter skrevet det seneste år; det typiske medlem skrev {{median}}",
+        "documentsAlone": "Dokumenter skrevet det seneste år"
+      },
+      "na": {
+        "notInRisk": "Ikke tilgængelig: medlemmet er ikke med i oversigten, der har fremmødet for det seneste år.",
+        "noParty": "Gælder ikke: medlemmet sidder ikke for noget parti.",
+        "documents": "Dataene har ikke antal dokumenter for dette medlem."
+      },
+      "bars": {
+        "title": "Fremmøde: {{name}}, partiet og kammeret",
+        "titleChamber": "Fremmøde: {{name}} og kammeret",
+        "note": "Andel afstemninger til stede ved: {{name}} det seneste år, {{party}} og hele kammeret i {{year}}.",
+        "noteChamber": "Andel afstemninger til stede ved: {{name}} det seneste år og hele kammeret i {{year}}.",
+        "chamber": "Kammeret"
+      }
+    },
+    "minister": {
+      "summary": "{{name}} har været {{title}} for {{party}} siden {{since}} og har fremsat {{count}} lovforslag for Riksdagen som minister.",
+      "ministry": "{{ministry}} sendte {{bills}} lovforslag i {{year}}, det {{rank}} højeste antal.",
+      "ministryTop": "{{ministry}} sendte {{bills}} lovforslag i {{year}}, flest af alle ministerier.",
+      "figure": { "bills": "Lovforslag fremsat for Riksdagen som minister", "documents": "Dokumenter det seneste år", "days": "Dage på den nuværende post", "ministry": "Lovforslag fra {{ministry}} i {{year}}" },
+      "bars": { "title": "Ministeriet sendte det {{rank}} højeste antal lovforslag i {{year}}", "titleTop": "Ministeriet sendte flest lovforslag i {{year}}", "titleNone": "Ministerierne, der sendte flest lovforslag i {{year}}", "note": "Lovforslag, som hvert ministerium sendte til Riksdagen i {{year}}: de fem med flest, og dette ministerium.", "own": "{{ministry}} (dette ministerium)" },
+      "ordinals": { "2": "næst", "3": "tredje", "4": "fjerde", "5": "femte", "6": "sjette", "7": "syvende", "8": "ottende", "9": "niende", "10": "tiende", "11": "ellevte" },
+      "na": { "bills": "Dataene har intet antal lovforslag for denne minister.", "documents": "Dataene har intet antal dokumenter for denne minister.", "days": "Dataene har ingen dage på posten for denne minister.", "ministry": "Ministeriet sendte ingen lovforslag i det nyeste år i dataene." },
+      "failed": "Ministerens tal kunne ikke indlæses. Det gratis tal ovenfor gælder stadig."
+    },
+    "facts": { "party": "Parti", "daysInRiksdag": "Dage i Riksdagen", "ministerSince": "Minister siden", "daysInOffice": "Dage i embedet" },
+    "parties": { "independent": "Løsgænger" },
+    "free": {
+      "member": { "title": "Gratis: fremmøde det seneste år", "label": "Andel af kammerets afstemninger, som medlemmet var til stede ved i de 12 måneder op til datadatoen" },
+      "minister": { "title": "Gratis: lovforslag som minister", "label": "Regeringens lovforslag, som ministeren har fremsat for Riksdagen som minister, på alle poster, op til datadatoen" }
+    },
+    "asOf": "Data pr.",
+    "source": "Kilde: CIA's åbne data, bygget på Riksdagens oplysninger.",
+    "reasons": {
+      "notInRiskSummary": "Ikke tilgængelig: medlemmet indgår ikke i oversigten med fremmøde for det seneste år.",
+      "noAbsenceRate": "Ikke tilgængelig: oversigten har intet fremmødetal for medlemmet.",
+      "noBillCount": "Ikke tilgængelig: dataene har intet antal lovforslag for denne minister."
+    },
+    "roles": { "memberTitle": "Udvalg og hverv", "ministerTitle": "Poster", "noDates": "Datoer findes ikke i dataene, så hvert hverv viser sit samlede antal dage, tidligere og nuværende sammen.", "daysInTotal": "dage i alt", "since": "Siden" },
+    "roleNames": {
+      "ledamot": "Medlem", "suppleant": "Suppleant", "extraSuppleant": "Ekstra suppleant", "deputerad": "Deputeret", "ordforande": "Formand",
+      "viceOrdforande": "Næstformand", "forsteViceOrdforande": "Første næstformand", "andreViceOrdforande": "Anden næstformand", "tredjeViceOrdforande": "Tredje næstformand",
+      "ersattare": "Stedfortræder", "personligSuppleant": "Personlig suppleant", "personligErsattare": "Personlig stedfortræder", "revisor": "Revisor", "revisorssuppleant": "Revisorsuppleant",
+      "kvittningsperson": "Parringskontakt", "gruppledare": "Gruppeformand", "forsteViceGruppledare": "Første næstformand for gruppen", "andreViceGruppledare": "Anden næstformand for gruppen",
+      "partiledare": "Partileder", "partisekreterare": "Partisekretær", "tillforordnadPartisekreterare": "Fungerende partisekretær", "sprakror": "Talsperson"
+    },
+    "titles": {
+      "statsminister": "Statsminister", "statsrad": "Minister", "arbetsmarknadsminister": "Beskæftigelsesminister",
+      "arbetsmarknadsministerOchVikarierandeKlimatOchMiljominister": "Beskæftigelsesminister og fungerende klima- og miljøminister",
+      "bistandsOchUtrikeshandelsminister": "Minister for udviklingssamarbejde og udenrigshandel", "civilminister": "Minister for offentlig forvaltning",
+      "energiOchNaringsminister": "Energi- og erhvervsminister", "euMinister": "EU-minister", "finansmarknadsminister": "Minister for finansielle markeder",
+      "finansminister": "Finansminister", "forsvarsminister": "Forsvarsminister", "gymnasieHogskoleOchForskningsminister": "Minister for gymnasier, videregående uddannelse og forskning",
+      "infrastrukturOchBostadsminister": "Infrastruktur- og boligminister", "jamstalldhetsminister": "Ligestillingsminister", "justitieminister": "Justitsminister",
+      "klimatOchMiljominister": "Klima- og miljøminister", "kulturminister": "Kulturminister", "landsbygdsminister": "Minister for landdistrikter",
+      "migrationsminister": "Migrationsminister", "ministerForCiviltForsvar": "Minister for civilt beredskab", "sjukvardsminister": "Sundhedsminister",
+      "socialminister": "Socialminister", "socialtjanstminister": "Minister for sociale tjenester", "utbildningsOchIntegrationsminister": "Uddannelses- og integrationsminister",
+      "utrikesminister": "Udenrigsminister", "aldreOchSocialforsakringsminister": "Ældre- og socialforsikringsminister"
+    },
+    "ministries": {
+      "statsradsberedningen": "Statsministeriet", "arbetsmarknadsdepartementet": "Beskæftigelsesministeriet", "finansdepartementet": "Finansministeriet",
+      "forsvarsdepartementet": "Forsvarsministeriet", "infrastrukturdepartementet": "Infrastrukturministeriet", "justitiedepartementet": "Justitsministeriet",
+      "klimatOchNaringslivsdepartementet": "Klima- og Erhvervsministeriet", "kulturdepartementet": "Kulturministeriet",
+      "landsbygdsOchInfrastrukturdepartementet": "Ministeriet for Landdistrikter og Infrastruktur", "miljodepartementet": "Miljøministeriet", "miljoOchEnergidepartementet": "Miljø- og Energiministeriet",
+      "naringsdepartementet": "Erhvervsministeriet", "socialdepartementet": "Social- og Sundhedsministeriet", "utbildningsdepartementet": "Undervisnings- og Forskningsministeriet",
+      "utrikesdepartementet": "Udenrigsministeriet"
+    },
+    "locked": {
+      "title": "Tal og afstemningshistorik er for abonnenter",
+      "leadMember": "Alt ovenfor er gratis. Abonnenter ser også, for dette medlem:",
+      "leadMinister": "Alt ovenfor er gratis. Abonnenter ser også, for denne minister:",
+      "member": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan fremmødet ligger i forhold til partiet og kammeret", "votes": "Afstemningshistorikken, afstemning for afstemning", "against": "Hvor ofte de stemmer imod partilinjen" },
+      "minister": { "figures": "Nøgletal, klar til at kopiere og citere", "comparison": "Hvordan ministeriet ligger i forhold til de andre", "posts": "Hver post, ministeren har haft" },
+      "subscribe": "Abonnér for at se hele profilen",
+      "signIn": "Allerede abonnent? Log ind"
+    },
+    "related": "På andre oversigter",
+    "gate": {
+      "ended": "Dit abonnement er udløbet. Forny det for at se hele profilen igen.",
+      "unavailable": "Vi kan ikke tjekke dit abonnement lige nu, så kun den gratis del af profilen vises. Prøv igen senere."
+    },
+    "view": {
+      "cite": "Sådan citerer du: Riksdagsmonitor, profil af {{name}}, data pr. {{date}}, {{url}}",
+      "citeNoDate": "Sådan citerer du: Riksdagsmonitor, profil af {{name}}, {{url}}",
+      "activity": "Seneste aktivitet",
+      "show": "Vis",
+      "tabs": { "votes": "Afstemninger" },
+      "votes": {
+        "note": "Hver afstemning i valgperioden, nyeste først.",
+        "loading": "Henter afstemningshistorikken…",
+        "failed": "Afstemningshistorikken kunne ikke hentes.",
+        "retry": "Prøv igen",
+        "empty": "Der er ingen registrerede afstemninger for dette medlem i valgperioden.",
+        "missing": "Der er endnu ingen afstemningshistorik for dette medlem. Den tilføjes efter næste natlige opdatering.",
+        "yes": "stemte ja", "no": "stemte nej", "abstain": "undlod at stemme", "absent": "fraværende"
+      }
     }
   }
 }

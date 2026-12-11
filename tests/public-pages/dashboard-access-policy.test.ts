@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { CSV_CONTRACTS } from '../../src/browser/cia/csv-contracts.js';
-import { DASHBOARD_ACCESS, NON_DASHBOARD_CONTRACT_SLUGS, tierOf } from '../../src/browser/dashboards/access-policy.js';
+import { DASHBOARD_ACCESS, NON_DASHBOARD_CONTRACT_SLUGS, PROFILE_ACCESS, tierOf } from '../../src/browser/dashboards/access-policy.js';
 import { REPO_ROOT } from './fixtures.js';
 
 const FREE = ['attendance', 'close-votes', 'government-alignment', 'committee-workload'];
@@ -68,6 +68,18 @@ describe('dashboard access list (ADR-002)', () => {
     expect(containerIds.size).toBeGreaterThan(0);
     expect(DASHBOARD_ACCESS.length).toBeGreaterThan(0);
     for (const entry of DASHBOARD_ACCESS) expect(containerIds.has(entry.containerId), entry.slug).toBe(true);
+  });
+
+  // US-0106 U2: the profile kinds sit beside the dashboards, not among them.
+  it('lists the profile kinds beside the dashboards, for subscribers, in a container main.ts lazy-loads', () => {
+    expect(PROFILE_ACCESS.map((entry) => entry.slug)).toEqual(['profile-member', 'profile-minister']);
+    expect(PROFILE_ACCESS.every((entry) => entry.tier === 'subscribers')).toBe(true);
+    const dashboards = new Set(DASHBOARD_ACCESS.map((entry) => entry.slug));
+    for (const entry of PROFILE_ACCESS) expect(dashboards.has(entry.slug), entry.slug).toBe(false);
+    const main = readFileSync(join(REPO_ROOT, 'src', 'browser', 'main.ts'), 'utf8');
+    const block = main.slice(main.indexOf('const LAZY_DASHBOARDS'), main.indexOf('];', main.indexOf('const LAZY_DASHBOARDS')));
+    for (const entry of PROFILE_ACCESS) expect(block).toContain(`containerId: '${entry.containerId}'`);
+    expect(JSON.stringify(PROFILE_ACCESS)).not.toMatch(/\.csv|cia-data|\.json|\//i);
   });
 
   it('names no data file and no CSV path', () => {

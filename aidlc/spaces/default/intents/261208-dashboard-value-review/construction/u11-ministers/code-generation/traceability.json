@@ -1,0 +1,68 @@
+{
+  "stage": "code-generation",
+  "unit": "u11-ministers",
+  "upstream_ids": [
+    "AC10.1.1",
+    "AC10.1.2",
+    "AC10.1.3",
+    "AC10.1.4",
+    "AC10.1.5",
+    "AC10.2.1",
+    "AC10.2.2",
+    "AC10.2.3",
+    "AC10.2.4",
+    "AC10.2.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC10.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/ministers.ts"
+    },
+    {
+      "id": "AC10.1.2",
+      "status": "OK",
+      "target": "scripts/build-dashboard-summaries/modules/ministers.ts"
+    },
+    {
+      "id": "AC10.1.3",
+      "status": "OK",
+      "target": "tests/public-pages/ministers-page.test.ts"
+    },
+    {
+      "id": "AC10.1.4",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/ministers-history.ts"
+    },
+    {
+      "id": "AC10.1.5",
+      "status": "OK",
+      "target": "tests/dashboard-views/ministers.test.ts"
+    },
+    {
+      "id": "AC10.2.1",
+      "status": "OK",
+      "target": "scripts/generate-content-pages/profiles.ts"
+    },
+    {
+      "id": "AC10.2.2",
+      "status": "OK",
+      "target": "src/browser/profiles/minister-figures.ts"
+    },
+    {
+      "id": "AC10.2.3",
+      "status": "OK",
+      "target": "tests/profiles/profile-view.test.ts"
+    },
+    {
+      "id": "AC10.2.4",
+      "status": "OK",
+      "target": "tests/dashboard-summaries/ministers-module.test.ts"
+    },
+    {
+      "id": "AC10.2.5",
+      "status": "OK",
+      "target": "tests/dashboard-summaries/ministers-module.test.ts"
+    }
+  ]
+}

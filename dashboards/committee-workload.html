@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/committee-workload.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/committee-workload.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="The matters each Riksdag committee received and the reports it delivered, year by year. Free to use, with the data as a CSV.">
-<meta name="keywords" content="committee workload, Riksdag committees, committee reports, riksdagsmonitor">
+<meta name="description" content="How many reports each Riksdag committee delivered to the chamber in 2025, the newest full year, and the documents each committee received against the reports it delivered, year by year since 2000. Free to use, with the data as a CSV.">
+<meta name="keywords" content="committee workload, committee reports, reports delivered, documents received, Riksdag committees, standing committees, Committee on the Constitution, riksdagsmonitor">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -35,7 +35,7 @@
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/committee-workload.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
 <meta property="og:title" content="Committee workload | Riksdagsmonitor">
-<meta property="og:description" content="The matters each Riksdag committee received and the reports it delivered, year by year.">
+<meta property="og:description" content="How many reports each committee delivered to the chamber.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -43,7 +43,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Committee workload | Riksdagsmonitor">
-<meta name="twitter:description" content="The matters each Riksdag committee received and the reports it delivered, year by year.">
+<meta name="twitter:description" content="How many reports each committee delivered to the chamber.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta name="twitter:image:alt" content="Committee workload | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
@@ -59,7 +59,7 @@
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/committee-workload.html#webpage",
       "name": "Committee workload | Riksdagsmonitor",
-      "description": "The matters each Riksdag committee received and the reports it delivered, year by year.",
+      "description": "How many reports each committee delivered to the chamber.",
       "url": "https://riksdagsmonitor.com/dashboards/committee-workload.html",
       "inLanguage": "en",
       "isPartOf": { "@type": "WebSite", "name": "Riksdagsmonitor", "url": "https://riksdagsmonitor.com" },
@@ -78,7 +78,7 @@
     {
       "@type": "Dataset",
       "name": "Committee workload",
-      "description": "Matters received and reports delivered per Riksdag committee and year.",
+      "description": "The reports each Riksdag standing committee delivered in 2025, and the documents each committee received and the reports it delivered per year since 2000.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -114,20 +114,28 @@
 </nav>
 
 <h1 id="committee-workload-name" class="rm-dashboard-name" data-i18n="dashboardHub.names.committeeWorkload">Committee workload</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.committeeWorkload">The matters each committee received and the reports it delivered, year by year.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.committeeWorkload.lede">How many reports each committee delivered to the chamber.</p>
 
-<section id="committee-workload-dashboard" class="rm-dashboard" data-rm-dashboard="committee-workload" aria-labelledby="committee-workload-title" aria-busy="true">
+<section id="committee-workload-framework" class="rm-dashboard" data-rm-dashboard="committee-workload" aria-labelledby="committee-workload-title" aria-busy="true">
 <h2 id="committee-workload-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.committeeWorkload.title">Committee workload</h2>
-<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.committeeWorkload.lead">The matters each Riksdag committee received and the reports it delivered.</p>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
+
+<section id="committee-workload-dashboard" aria-labelledby="committee-workload-more-charts">
+<h2 id="committee-workload-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
+<section id="committee-workload-years" class="rm-dashboard" data-rm-dashboard-view="committee-workload-years" aria-labelledby="committee-workload-years-title" aria-busy="true">
+<h2 id="committee-workload-years-title" data-rm-part="heading" data-i18n="dashboardViews.committeeWorkloadYears.title">How much does each committee receive, and deliver?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.committeeWorkloadYears.lead">Documents received against reports delivered, per committee, by year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 
 <nav class="rm-dashboard-related" aria-labelledby="committee-workload-related">
 <h2 id="committee-workload-related" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
-<li><a href="government-alignment.html" data-rm-dashboard-slug="government-alignment" data-testid="dashboard-related-link-government-alignment" data-i18n="dashboardHub.names.governmentAlignment">Government alignment</a></li>
-<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
+<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
 <li><a href="attendance.html" data-rm-dashboard-slug="attendance" data-testid="dashboard-related-link-attendance" data-i18n="dashboardHub.names.attendance">Attendance</a></li>
+<li><a href="close-votes.html" data-rm-dashboard-slug="close-votes" data-testid="dashboard-related-link-close-votes" data-i18n="dashboardHub.names.closeVotes">Close votes</a></li>
 <li><a href="../dashboard/index.html" data-testid="dashboard-related-link-all" data-i18n="dashboardViews.allDashboards">All dashboards</a></li>
 </ul>
 </nav>

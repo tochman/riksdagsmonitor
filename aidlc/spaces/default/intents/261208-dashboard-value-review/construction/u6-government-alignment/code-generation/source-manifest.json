@@ -1,0 +1,133 @@
+{
+  "stage": "code-generation",
+  "unit": "u6-government-alignment",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cia-data/summaries/government-alignment.csv"
+    },
+    {
+      "path": "cypress/e2e/dashboard-framework.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-direction-a.cy.js"
+    },
+    {
+      "path": "dashboards/government-alignment.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/module-api.ts"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/government-alignment.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/attendance-years.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/attendance.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/government-alignment.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/government-alignment.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/shared.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/common.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/government-alignment.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/summaries.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/government-alignment.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/pages.test.ts"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "cia-data/summaries/government-alignment-terms.csv"
+    },
+    {
+      "path": "src/browser/dashboard-views/government-alignment-terms.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/government-alignment-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/government-alignment-terms.test.ts"
+    },
+    {
+      "path": "tests/public-pages/government-alignment-page.test.ts"
+    }
+  ]
+}

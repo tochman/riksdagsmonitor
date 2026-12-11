@@ -5,15 +5,28 @@
  * across the 10 dashboard pages listed in the task tracker:
  *
  *   1. /dashboard/index.html          (CIA intelligence hub)
- *   2. /dashboards/parties.html
- *   3. /dashboards/committees.html
- *   4. /dashboards/coalitions.html
- *   5. /dashboards/election-cycle.html
- *   6. /dashboards/seasonal-patterns.html
- *   7. /dashboards/pre-election.html
- *   8. /dashboards/anomaly-detection.html
- *   9. /dashboards/ministers.html
- *  10. /dashboards/risk.html
+ *   2. /dashboards/parties.html (on the framework since US-0106 U8;
+ *      `parties.cy.js` tests it directly, not through this inventory)
+ *   3. /dashboards/committees.html (on the framework since US-0106 U10;
+ *      `committees.cy.js` tests it directly, not through this inventory)
+ *   4. /dashboards/coalitions.html (on the framework since US-0106 U9;
+ *      `coalitions.cy.js` tests it directly, not through this inventory)
+ *   5. /dashboards/election-cycle.html (on the framework since US-0106 U13;
+ *      `election-cycle.cy.js` tests it directly, not through this inventory)
+ *   6. /dashboards/seasonal-patterns.html (on the framework since US-0106 U15;
+ *      `seasonal-patterns.cy.js` tests it directly, not through this inventory)
+ *   7. /dashboards/pre-election.html (on the framework since US-0106 U14;
+ *      `pre-election.cy.js` tests it directly, not through this inventory)
+ *   8. /dashboards/anomaly-detection.html (on the framework since US-0106 U16;
+ *      `anomaly-detection.cy.js` tests it directly, not through this inventory)
+ *   9. /dashboards/ministers.html (on the framework since US-0106 U11;
+ *      `ministers.cy.js` tests it directly, not through this inventory)
+ *  10. /dashboards/risk.html (on the framework since US-0106 U17;
+ *      `risk.cy.js` tests it directly, not through this inventory)
+ *
+ * The Politician page (/politician-dashboard.html) is on the framework since
+ * US-0106 U12; `politician.cy.js` tests it directly, not through this
+ * inventory.
  *
  * Each chart entry drives a strict per-chart Cypress test asserting:
  *   - canvas / svg container exists
@@ -63,144 +76,6 @@ export const DASHBOARDS = Object.freeze([
       { id: 'network-visualization', minTextLength: 20 },
     ],
     d3Containers: [],
-  },
-  {
-    name: 'Party Dashboard',
-    slug: 'parties',
-    path: '/dashboards/parties.html',
-    containerId: 'party-dashboard',
-    charts: [
-      { id: 'partyEffectivenessChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'partyComparisonChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'partyMomentumChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    // `coalitionAlignmentChart` is a <div role="region"> placeholder
-    // populated with HTML text by party-dashboard.ts (no D3 SVG yet) —
-    // assert it has rendered content from CSV instead of an SVG.
-    d3Containers: [],
-    populatedRegions: [
-      { id: 'coalitionAlignmentChart', minTextLength: 1 },
-    ],
-  },
-  {
-    name: 'Committee Dashboard',
-    slug: 'committees',
-    path: '/dashboards/committees.html',
-    containerId: 'committee-dashboard',
-    charts: [
-      { id: 'committeeComparisonChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionEffectivenessChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'seasonalPatternsChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'committeeNetwork', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Coalition Dashboard',
-    slug: 'coalitions',
-    path: '/dashboards/coalitions.html',
-    containerId: 'coalition-dashboard',
-    charts: [
-      { id: 'votingAnomalyChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'behavioralPatternsChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionTrendsChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'coalitionNetwork', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Election Cycle Dashboard',
-    slug: 'election-cycle',
-    path: '/dashboards/election-cycle.html',
-    containerId: 'election-cycle-dashboard',
-    charts: [
-      { id: 'cycle-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'risk-forecast-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'temporal-trends-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'party-tier-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'decision-heatmap', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Seasonal Patterns Dashboard',
-    slug: 'seasonal-patterns',
-    path: '/dashboards/seasonal-patterns.html',
-    containerId: 'seasonal-patterns-dashboard',
-    charts: [
-      { id: 'zscore-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'quarter-comparison-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'classification-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'qoq-change-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'seasonal-heatmap', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Pre-Election Dashboard',
-    slug: 'pre-election',
-    path: '/dashboards/pre-election.html',
-    containerId: 'pre-election-dashboard',
-    charts: [
-      { id: 'q4-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'election-comparison-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'deviation-radar-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'party-trends-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'yoy-waterfall-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [],
-  },
-  {
-    name: 'Anomaly Detection Dashboard',
-    slug: 'anomaly-detection',
-    path: '/dashboards/anomaly-detection.html',
-    containerId: 'anomaly-detection-dashboard',
-    charts: [
-      { id: 'anomaly-timeline-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'zscore-distribution-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'anomaly-type-chart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'quarterly-frequency-chart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'severity-heatmap', minChildren: 1 },
-    ],
-    filters: [
-      { id: 'anomaly-severity-filter', minOptions: 2 },
-      { id: 'anomaly-type-filter', minOptions: 2 },
-    ],
-  },
-  {
-    name: 'Ministry Dashboard',
-    slug: 'ministers',
-    path: '/dashboards/ministers.html',
-    containerId: 'ministry-dashboard',
-    charts: [
-      { id: 'ministerInfluenceChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'ministryProductivityChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'decisionImpactChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'ministryRiskHeatMap', minChildren: 1 },
-    ],
-  },
-  {
-    name: 'Risk Dashboard',
-    slug: 'risk',
-    path: '/dashboards/risk.html',
-    containerId: 'risk-dashboard',
-    charts: [
-      { id: 'riskDistributionChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'anomalyDetectionChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'crisisResilienceChart', minDatasets: 1, minDataPoints: 1 },
-      { id: 'riskEvolutionChart', minDatasets: 1, minDataPoints: 1 },
-    ],
-    d3Containers: [
-      { id: 'riskHeatMap', minChildren: 1 },
-    ],
   },
 ]);
 

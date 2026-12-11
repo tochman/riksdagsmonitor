@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<title data-i18n="dashboards.pre-election.page_title">🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor</title>
+<title data-i18n="dashboards.pre-election.page_title">Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor</title>
 <meta charset="UTF-8">
 <script data-rm-i18n-head>(function(){var L=['en','sv','da','no','fi','de','fr','es','nl','ar','he','ja','ko','zh'],K='riksdagsmonitor-lang',h=document.documentElement,l=null;function n(t){if(!t)return null;var p=String(t).toLowerCase().split(/[-_]/)[0];if(p==='nb'||p==='nn')p='no';return L.indexOf(p)>-1?p:null}try{l=n(new URLSearchParams(location.search).get('lang'));if(l){try{localStorage.setItem(K,l)}catch(e){}}if(!l){try{l=n(localStorage.getItem(K))}catch(e){}}if(!l){var b=navigator.languages||[navigator.language];for(var i=0;i<b.length&&!l;i++)l=n(b[i])}}catch(e){}l=l||'en';h.lang=l==='no'?'nb':l;h.dir=(l==='ar'||l==='he')?'rtl':'ltr';h.setAttribute('data-rm-lang',l);if(l!=='en'){h.classList.add('rm-i18n-pending');setTimeout(function(){h.classList.remove('rm-i18n-pending')},3000)}})();</script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https:; base-uri 'self'; form-action 'self'">
@@ -25,8 +25,8 @@
 <link rel="alternate" hreflang="zh" href="https://riksdagsmonitor.com/dashboards/pre-election.html?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://riksdagsmonitor.com/dashboards/pre-election.html">
 <link rel="manifest" href="../site.webmanifest">
-<meta name="description" content="Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.">
-<meta name="keywords" content="pre-election monitoring, early warning, baseline deviation, party performance shifts, election year comparison, Swedish election 2026, riksdagsmonitor, riksdag monitoring, coalition prediction, political intelligence, OSINT platform, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, election monitoring, riksdagsval 2026, valövervakning, Sveriges riksdag, politisk intelligens, parlamentsanalys, koalitionsförutsägelse, riskbedömning, svensk politik, demokratisk insyn, 349 MPs, 45 risk rules, parliamentary transparency, Sweden democracy, election forecasting 2026">
+<meta name="description" content="How the Riksdag works in the autumn of an election year: votes and documents in October–December of each election year since 2002 against a usual autumn, that autumn in figures, and every quarter of each election year.">
+<meta name="keywords" content="pre-election, election autumn, usual autumn, votes in election years, documents in election years, October–December, attendance at votes, Swedish election 2026, Swedish Riksdag, riksdagsmonitor, riksdag monitoring, parliamentary analysis, Citizen Intelligence Agency, Swedish politics, inför valet, valhöst, riksdagsval 2026, Sveriges riksdag, parlamentsanalys, svensk politik, demokratisk insyn, parliamentary transparency, Sweden democracy">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <meta name="author" content="James Pether Sörling, CISSP, CISM">
 <meta name="application-name" content="Riksdagsmonitor">
@@ -39,12 +39,12 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://riksdagsmonitor.com/dashboards/pre-election.html">
 <meta property="og:site_name" content="Riksdagsmonitor">
-<meta property="og:title" content="🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor">
-<meta property="og:description" content="Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.">
+<meta property="og:title" content="Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor">
+<meta property="og:description" content="How the Riksdag works in the autumn of an election year: votes and documents in October–December of each election year since 2002 against a usual autumn, that autumn in figures, and every quarter of each election year.">
 <meta property="og:image" content="https://riksdagsmonitor.com/images/og-image.webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor">
+<meta property="og:image:alt" content="Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="sv_SE">
 <meta property="og:locale:alternate" content="da_DK">
@@ -62,10 +62,10 @@
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor">
-<meta name="twitter:description" content="Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.">
+<meta name="twitter:title" content="Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor">
+<meta name="twitter:description" content="How the Riksdag works in the autumn of an election year: votes and documents in October–December of each election year since 2002 against a usual autumn, that autumn in figures, and every quarter of each election year.">
 <meta name="twitter:image" content="https://riksdagsmonitor.com/images/og-image.webp">
-<meta name="twitter:image:alt" content="🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor">
+<meta name="twitter:image:alt" content="Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor">
 <meta name="twitter:site" content="@riksdagsmonitor">
 <meta name="twitter:creator" content="@jamessorling">
 
@@ -84,8 +84,8 @@
     {
       "@type": "WebPage",
       "@id": "https://riksdagsmonitor.com/dashboards/pre-election.html#webpage",
-      "name": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025) | Riksdagsmonitor",
-      "description": "Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.",
+      "name": "Pre-election: votes and documents in election autumns against a usual autumn | Riksdagsmonitor",
+      "description": "How the Riksdag works in the autumn of an election year: votes and documents in October–December of each election year since 2002 against a usual autumn, that autumn in figures, and every quarter of each election year.",
       "url": "https://riksdagsmonitor.com/dashboards/pre-election.html",
       "inLanguage": "en",
       "isPartOf": {
@@ -96,7 +96,7 @@
       "about": [
         { "@type": "Thing", "name": "Swedish Riksdag" },
         { "@type": "Thing", "name": "Political Intelligence" },
-        { "@type": "Thing", "name": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)" }
+        { "@type": "Thing", "name": "Pre-election" }
       ],
       "publisher": {
         "@type": "Organization",
@@ -115,18 +115,18 @@
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://riksdagsmonitor.com/" },
         { "@type": "ListItem", "position": 2, "name": "Dashboards", "item": "https://riksdagsmonitor.com/dashboard/index.html" },
-        { "@type": "ListItem", "position": 3, "name": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)", "item": "https://riksdagsmonitor.com/dashboards/pre-election.html" }
+        { "@type": "ListItem", "position": 3, "name": "Pre-election", "item": "https://riksdagsmonitor.com/dashboards/pre-election.html" }
       ]
     },
     {
       "@type": "Dataset",
-      "name": "🗳️ Pre-Election Monitoring Dashboard (Q4 2023-2025)",
-      "description": "Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.",
+      "name": "Pre-election",
+      "description": "How the Riksdag works in the autumn of an election year: votes and documents in October–December of each election year since 2002 against a usual autumn, that autumn in figures, and every quarter of each election year.",
       "creator": { "@type": "Organization", "name": "Citizen Intelligence Agency" },
       "publisher": { "@type": "Organization", "name": "Hack23 AB" },
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
-      "keywords": "pre-election monitoring, early warning, baseline deviation, party performance shifts, election year comparison, Swedish Riksdag, OSINT, parliament"
+      "keywords": "pre-election, election autumn, usual autumn, votes in election years, documents in election years, Swedish election 2026, Swedish Riksdag, parliament"
     }
   ]
 }
@@ -159,112 +159,35 @@
 
 <section class="rm-gate" data-rm-gate="pre-election" aria-labelledby="pre-election-name">
 <h1 id="pre-election-name" class="rm-dashboard-name" data-rm-gate-heading tabindex="-1" data-i18n="dashboardHub.names.preElection">Before the election</h1>
-<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardHub.shows.preElection">Activity in the months before the September 2026 election, compared with earlier terms.</p>
+<p class="rm-dashboard-summary" data-rm-dashboard-summary data-i18n="dashboardViews.preElection.lede">How the Riksdag works in the autumn of an election year, compared with other autumns.</p>
 <p class="rm-gate-status" role="status" data-rm-gate-status hidden></p>
 <div class="rm-gate-notice" data-rm-gate-notice hidden></div>
 <p class="rm-gate-sign-in" data-rm-gate-sign-in hidden></p>
 <div class="rm-gate-dashboard" data-rm-gate-dashboard hidden>
 <section id="pre-election-framework" class="rm-dashboard" data-rm-dashboard="pre-election" aria-labelledby="pre-election-title" aria-busy="true">
-<h2 id="pre-election-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.preElection.title">The last quarter of each year before the election</h2>
+<h2 id="pre-election-title" data-rm-part="heading" data-testid="dashboard-finding" data-i18n="dashboardViews.preElection.title">Pre-election</h2>
 <p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
 </section>
 
-<section id="pre-election-dashboard" class="dashboard-section" aria-labelledby="pre-election-more-charts">
+<section id="pre-election-dashboard" aria-labelledby="pre-election-more-charts">
 <h2 id="pre-election-more-charts" class="rm-more-charts" data-i18n="dashboardFramework.moreCharts">More charts</h2>
-<p class="dashboard-intro" data-i18n="dashboards.pre-election.track_q4_parliamentary_activity_in">Track Q4 parliamentary activity in the critical 12-15 months before the 2026 election. Compare current activity against historical baselines and election-year patterns.</p>
-
-<!-- Real-Time Status Cards -->
-<div class="status-cards">
-<div class="status-card" data-metric="ballots">
-<h3 data-i18n-html="dashboards.pre-election.ballot_activity"><span aria-hidden="true">📊</span> Ballot Activity</h3>
-<p class="current-value">16,750</p>
-<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_4_34_vs_baseline">+4.34% vs baseline</p>
-<span class="status-badge normal" data-i18n="dashboards.pre-election.normal">NORMAL</span>
-</div>
-
-<div class="status-card" data-metric="documents">
-<h3 data-i18n-html="dashboards.pre-election.document_production"><span aria-hidden="true">📄</span> Document Production</h3>
-<p class="current-value">3,451</p>
-<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_25_55_vs_baseline">+25.55% vs baseline</p>
-<span class="status-badge normal" data-i18n="dashboards.pre-election.normal">NORMAL</span>
-</div>
-
-<div class="status-card" data-metric="attendance">
-<h3 data-i18n-html="dashboards.pre-election.attendance_rate"><span aria-hidden="true">✅</span> Attendance Rate</h3>
-<p class="current-value">85.75%</p>
-<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_0_75_vs_baseline">+0.75% vs baseline</p>
-<span class="status-badge normal" data-i18n="dashboards.pre-election.stable">STABLE</span>
-</div>
-
-<div class="status-card" data-metric="party-performance">
-<h3 data-i18n-html="dashboards.pre-election.party_win_rate"><span aria-hidden="true">🎯</span> Party Win Rate</h3>
-<p class="current-value">59.72%</p>
-<p class="baseline-comparison" data-i18n="dashboards.pre-election.t_3_55_yoy">+3.55% YoY</p>
-<span class="status-badge improving" data-i18n="dashboards.pre-election.improving">IMPROVING</span>
-</div>
-</div>
-
-<!-- Visualizations -->
-<div class="dashboard-grid">
-<!-- Chart 1: Q4 Activity Timeline (2023-2025) -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.pre-election.q4_activity_timeline_2023_2025">Q4 Activity Timeline (2023-2025)</h3>
-<div class="chart-container">
-<canvas id="q4-timeline-chart" aria-label="Q4 Activity Timeline showing ballots, documents, and attendance trends from 2023 to 2025"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.pre-election.ballots_documents_attendance_trends_with">Ballots, documents, attendance trends with baseline overlay</p>
-</div>
-
-<!-- Chart 2: Election Year Comparison -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.pre-election.election_vs_non_election_q4">Election vs. Non-Election Q4 Patterns</h3>
-<div class="chart-container">
-<canvas id="election-comparison-chart" aria-label="Comparison of Q4 ballot activity in election years versus non-election years from 2002 to 2025"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.pre-election.historical_q4_activity_2002_2025">Historical Q4 activity (2002-2025): Election years vs. Non-election years</p>
-</div>
-
-<!-- Chart 3: Baseline Deviation Radar -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.pre-election.deviation_from_baseline_2025_q4">Deviation from Baseline (2025 Q4)</h3>
-<div class="chart-container">
-<canvas id="deviation-radar-chart" aria-label="Radar chart showing 2025 Q4 metrics compared to historical baselines"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.pre-election.multi_metric_deviation_analysis">Multi-metric deviation analysis</p>
-</div>
-
-<!-- Chart 4: Party Performance Shifts -->
-<div class="chart-card wide">
-<h3 data-i18n="dashboards.pre-election.party_performance_trends_2023_2025">Party Performance Trends (2023-2025)</h3>
-<div class="chart-container">
-<canvas id="party-trends-chart" aria-label="Line chart showing party win rate, absence rate, and document production from 2023 to 2025"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.pre-election.win_rate_absence_rate_document">Win rate, absence rate, document production by year</p>
-</div>
-
-<!-- Chart 5: YoY Change Waterfall -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.pre-election.year_over_year_changes">Year-over-Year Changes</h3>
-<div class="chart-container">
-<canvas id="yoy-waterfall-chart" aria-label="Waterfall chart showing year-over-year ballot activity changes from 2023 to 2025"></canvas>
-</div>
-<p class="chart-description" data-i18n="dashboards.pre-election.ballot_activity_changes_2023_2024">Ballot activity changes: 2023 → 2024 → 2025</p>
-</div>
-
-<!-- Chart 6: Early Warning Indicators -->
-<div class="chart-card">
-<h3 data-i18n="dashboards.pre-election.early_warning_indicator_matrix">Early Warning Indicator Matrix</h3>
-<div id="warning-matrix" role="region" aria-label="Early warning indicator matrix showing status of 4 monitored metrics: ballots, documents, attendance, and year-over-year change" data-i18n-attr="aria-label:dashboards.pre-election.attr.aria_label_early_warning_indicator"></div>
-<p class="chart-description" data-i18n="dashboards.pre-election.real_time_status_of_4">Real-time status of 4 monitored metrics (ballots, documents, attendance, YoY change)</p>
-</div>
-</div>
-
-<p class="data-attribution" data-i18n="dashboards.pre-election.data_by_cia_platform_updated">📊 Data by CIA Platform | Updated Daily</p>
+<section id="pre-election-quarters" class="rm-dashboard" data-rm-dashboard-view="pre-election-quarters" aria-labelledby="pre-election-quarters-title" aria-busy="true">
+<h2 id="pre-election-quarters-title" data-rm-part="heading" data-i18n="dashboardViews.preElectionQuarters.title">What happens in the last year before an election?</h2>
+<p class="rm-dashboard-lead" data-rm-part="lead" data-i18n="dashboardViews.preElectionQuarters.lead">Votes and documents per quarter in each election year.</p>
+<p class="rm-dashboard-status" data-i18n="dashboardFramework.loading">Loading the data…</p>
+</section>
 </section>
 </div>
 <div class="rm-gate-offer" data-rm-gate-offer>
 <h2 data-i18n="dashboardGate.whatYouGet">What you get with this dashboard</h2>
-<p data-i18n="dashboardHub.shows.preElection">Activity in the months before the September 2026 election, compared with earlier terms.</p>
+<p data-i18n="dashboardViews.preElection.lede">How the Riksdag works in the autumn of an election year, compared with other autumns.</p>
+<p data-i18n="dashboardGate.youGet.lead">Subscribers also see:</p>
+<ul class="rm-gate-parts" data-rm-gate-parts role="list">
+<li data-rm-gate-part="summary"><strong data-i18n="dashboardGate.youGet.summary.title">In short</strong><span data-i18n="dashboardViews.preElection.youGet.summary">How election autumns compare with a usual autumn, in votes and documents.</span></li>
+<li data-rm-gate-part="figures"><strong data-i18n="dashboardGate.youGet.figures.title">Key figures</strong><span data-i18n="dashboardViews.preElection.youGet.figures">Votes in the last election autumn and in a usual one, the change and attendance, with date and source.</span></li>
+<li data-rm-gate-part="comparison"><strong data-i18n="dashboardGate.youGet.comparison.title">The comparison</strong><span data-i18n="dashboardViews.preElection.youGet.comparison">Each election autumn since 2002 against a usual autumn.</span></li>
+<li data-rm-gate-part="drill"><strong data-i18n="dashboardGate.youGet.drill.title">What is behind a number</strong><span data-i18n="dashboardViews.preElection.youGet.drill">That autumn in figures: votes, documents, attendance and how unusual it was.</span></li>
+</ul>
 </div>
 <p class="rm-gate-free" data-rm-gate-free hidden></p>
 </section>
@@ -273,13 +196,8 @@
 <h2 id="related-dashboards-heading" data-i18n="dashboardViews.related">More dashboards</h2>
 <ul class="rm-card-grid rm-dashboard-related-list" role="list">
 <li><a href="election-cycle.html" data-rm-dashboard-slug="election-cycle" data-testid="dashboard-related-link-election-cycle" data-i18n="dashboardHub.names.electionCycle">Election cycle</a></li>
-<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
-<li><a href="committees.html" data-rm-dashboard-slug="committees" data-testid="dashboard-related-link-committees" data-i18n="dashboardHub.names.committees">Committees</a></li>
-<li><a href="coalitions.html" data-rm-dashboard-slug="coalitions" data-testid="dashboard-related-link-coalitions" data-i18n="dashboardHub.names.coalitions">Coalitions</a></li>
 <li><a href="seasonal-patterns.html" data-rm-dashboard-slug="seasonal-patterns" data-testid="dashboard-related-link-seasonal-patterns" data-i18n="dashboardHub.names.seasonalPatterns">Seasonal patterns</a></li>
-<li><a href="anomaly-detection.html" data-rm-dashboard-slug="anomaly-detection" data-testid="dashboard-related-link-anomaly-detection" data-i18n="dashboardHub.names.anomalyDetection">Unusual activity</a></li>
-<li><a href="ministers.html" data-rm-dashboard-slug="ministers" data-testid="dashboard-related-link-ministers" data-i18n="dashboardHub.names.ministers">Ministers</a></li>
-<li><a href="risk.html" data-rm-dashboard-slug="risk" data-testid="dashboard-related-link-risk" data-i18n="dashboardHub.names.risk">Risk indicators</a></li>
+<li><a href="parties.html" data-rm-dashboard-slug="parties" data-testid="dashboard-related-link-parties" data-i18n="dashboardHub.names.parties">Parties</a></li>
 </ul>
 </aside>
 </main>

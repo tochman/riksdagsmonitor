@@ -1,0 +1,11 @@
+{
+  "stage": "code-generation",
+  "unit": "u14-pre-election",
+  "upstream_ids": ["AC13.1.1", "AC13.1.2", "AC13.1.3", "AC13.1.4"],
+  "coverage": [
+    { "id": "AC13.1.1", "status": "OK", "target": "src/browser/dashboard-views/existing/pre-election.ts" },
+    { "id": "AC13.1.2", "status": "OK", "target": "aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u14-pre-election/code-generation/code-generation-plan.md" },
+    { "id": "AC13.1.3", "status": "OK", "target": "tests/public-pages/pre-election-page.test.ts" },
+    { "id": "AC13.1.4", "status": "OK", "target": "docs/features/epic-01-parliament-dashboards.md" }
+  ]
+}

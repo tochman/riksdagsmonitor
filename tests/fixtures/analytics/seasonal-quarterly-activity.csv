@@ -1,0 +1,4 @@
+year,quarter,is_election_year,total_ballots,active_politicians,attendance_rate,documents_produced,q_baseline_ballots,q_stddev_ballots,ballot_z_score,q_baseline_docs,q_stddev_docs,doc_z_score,q_baseline_attendance,q_stddev_attendance,attendance_z_score,activity_classification
+2025,4,f,180,359,85.1,1700,,,,,,,,,,NORMAL
+2026,1,t,200,349,88.2,400,,,,,,,,,,NORMAL
+2026,2,t,255,349,90.1,385,,,,,,,,,,NORMAL

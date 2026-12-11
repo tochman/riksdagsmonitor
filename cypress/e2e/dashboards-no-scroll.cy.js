@@ -6,8 +6,9 @@
  * correctly — BUT it always calls `cy.visitDashboard(path, containerId)`,
  * which unconditionally `scrollIntoView()`s the dashboard container. That
  * scroll triggers the IntersectionObserver in `lazy-loader.ts` and
- * `register-globals.ts` runs, registering `window.Chart` / `window.d3` /
- * `window.Papa`.
+ * the page's loader runs, registering `window.Chart` and `window.Papa`
+ * (framework pages, US-0106; the older `register-globals.ts` also set
+ * `window.d3`).
  *
  * The live regression observed in production was the opposite scenario: a
  * user lands on `/dashboards/<name>.html` and the single dashboard section
@@ -68,17 +69,20 @@ describe('Dedicated dashboard pages — no-scroll lazy-load regression', () => {
         });
       });
 
-      it('registers window.Chart and window.d3 without any user scroll', () => {
+      it('registers window.Chart without any user scroll', () => {
         // The default rootMargin must be wide enough — or the eager-load
         // requestAnimationFrame fallback must fire — for the lazy loader
-        // to bootstrap the chart libraries even though the dashboard
+        // to bootstrap the chart library even though the dashboard
         // container sits ~1156 px below the 720 px viewport.
+        //
+        // US-0106: every page in this list now runs on the dashboard
+        // framework (`loadFrameworkView` in main.ts), which loads Chart.js
+        // and PapaParse but not D3, so only `window.Chart` is expected.
         //
         // 15 s allows for slow CI machines; the bootstrap normally fires
         // within ~200 ms on a warm cache.
         cy.window({ timeout: 15000 }).should((win) => {
           expect(win.Chart, 'window.Chart registered by lazy bundle').to.exist;
-          expect(win.d3, 'window.d3 registered by lazy bundle').to.exist;
         });
         // Confirm no programmatic or test-induced scroll happened.
         cy.window().then((win) => {
@@ -96,10 +100,9 @@ describe('Dedicated dashboard pages — no-scroll lazy-load regression', () => {
         });
         cy.get('body').then(($body) => {
           // Look for visible error containers in the dashboard section.
-          // Skip empty placeholders (e.g. risk.html's #earlyWarnings banner
-          // which is `role="alert"` but contains no children until JS
-          // populates it) — only fail on containers that actually render
-          // user-visible error text.
+          // Skip empty placeholders (`role="alert"` containers with no
+          // children until JS populates them) — only fail on containers
+          // that actually render user-visible error text.
           const $errors = $body
             .find('.error-message, [role="alert"]')
             .filter((_, el) => {

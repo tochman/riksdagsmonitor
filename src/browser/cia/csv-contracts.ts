@@ -37,11 +37,27 @@ export interface CsvContract {
 
 export const CSV_CONTRACTS: readonly CsvContract[] = [
   // --------------------------------------------------------------
-  // /dashboards/parties.html
+  // /dashboards/parties.html (US-0106 U8): the two CIA exports the
+  // Parties summary builder reads. The page itself reads only the
+  // prepared files under /cia-data/summaries/.
+  // --------------------------------------------------------------
+  {
+    path: '/cia-data/party/view_riksdagen_party_longitudinal_performance_sample.csv',
+    dashboard: 'parties',
+    requiredColumns: ['calendar_year', 'party', 'total_ballots', 'ballots_won', 'participation_rate', 'total_votes', 'active_members'],
+  },
+  {
+    path: '/cia-data/voting/view_riksdagen_voting_anomaly_detection_sample.csv',
+    dashboard: 'parties',
+    requiredColumns: ['person_id', 'first_name', 'last_name', 'party', 'total_rebellions'],
+  },
+  // --------------------------------------------------------------
+  // Party exports the old Parties module read (removed in US-0106 U8),
+  // listed under the dashboards that still read them.
   // --------------------------------------------------------------
   {
     path: '/cia-data/party/distribution_party_performance.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party',
       'party_name',
@@ -56,7 +72,7 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_party_effectiveness_trends.csv',
-    dashboard: 'parties',
+    dashboard: 'election-cycle',
     requiredColumns: [
       'party',
       'year',
@@ -69,8 +85,10 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   {
+    // The CIA hub still reads it; the old Coalitions module (removed in
+    // US-0106 U9) did too.
     path: '/cia-data/party/distribution_party_momentum.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party',
       'year',
@@ -83,8 +101,10 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   {
+    // The CIA hub reads it in the browser; the Coalitions summary builder
+    // (US-0106 U9) reads party1, party2, shared_votes and aligned_votes.
     path: '/cia-data/party/distribution_coalition_alignment.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'party1',
       'party2',
@@ -98,43 +118,38 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
   },
   {
     path: '/cia-data/party/distribution_annual_party_members.csv',
-    dashboard: 'parties',
+    dashboard: 'cia-hub',
     requiredColumns: ['year', 'party', 'active_members'],
   },
   // --------------------------------------------------------------
-  // /dashboards/coalitions.html
+  // /dashboards/coalitions.html (US-0106 U9): the CIA exports the
+  // Coalitions summary builder reads besides the alignment export
+  // above. The page itself reads only the prepared files under
+  // /cia-data/summaries/.
   // --------------------------------------------------------------
   {
-    path: '/cia-data/parties/distribution_behavioral_patterns_by_party.csv',
+    path: '/cia-data/view_riksdagen_committee_ballot_decision_party_summary.csv',
     dashboard: 'coalitions',
     requiredColumns: [
-      'party',
-      'behavioral_assessment',
-      'politician_count',
-      'avg_absence_rate',
+      'ballot_id',
+      'embedded_id_concern',
+      'embedded_id_party',
+      'rm',
+      'vote_date',
+      'title',
+      'committee_report',
+      'yes_votes',
+      'no_votes',
+      'party_yes_votes',
+      'party_no_votes',
+      'party_absent_votes',
+      'party_total_votes',
     ],
   },
   {
-    path: '/cia-data/parties/distribution_decision_patterns_by_party.csv',
+    path: '/cia-data/view_riksdagen_goverment_role_member_sample.csv',
     dashboard: 'coalitions',
-    requiredColumns: [
-      'party',
-      'committee',
-      'decision_year',
-      'decision_count',
-      'total_decisions',
-      'avg_approval_rate',
-    ],
-  },
-  {
-    path: '/cia-data/anomaly/distribution_anomaly_by_party.csv',
-    dashboard: 'coalitions',
-    requiredColumns: [
-      'party',
-      'anomaly_classification',
-      'politician_count',
-      'avg_rebellions',
-    ],
+    requiredColumns: ['party', 'role_code', 'from_date', 'to_date'],
   },
   // --------------------------------------------------------------
   // /dashboards/committees.html
@@ -330,60 +345,49 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
     ],
   },
   // --------------------------------------------------------------
-  // /dashboards/ministers.html
+  // /dashboards/ministers.html (US-0106 U11): the CIA exports the
+  // Ministers summary builder reads besides the government role export
+  // (listed under coalitions) and the annual documents export (listed
+  // under committees). The page itself reads only the prepared files
+  // under /cia-data/summaries/.
   // --------------------------------------------------------------
   {
     path: '/cia-data/ministry/distribution_ministry_productivity_matrix.csv',
     dashboard: 'ministers',
+    requiredColumns: ['ministry_name', 'year', 'propositions'],
+  },
+  {
+    path: '/cia-data/ministry/view_ministry_productivity_matrix_sample.csv',
+    dashboard: 'ministers',
+    requiredColumns: ['name', 'year', 'earliest_document', 'latest_document'],
+  },
+  // --------------------------------------------------------------
+  // /politician-dashboard.html (US-0106 U12): the CIA member export the
+  // Politician summary builder reads besides the risk summary (listed
+  // under risk). The page itself reads only the prepared file
+  // /cia-data/summaries/politician-members.csv.
+  // --------------------------------------------------------------
+  {
+    path: '/cia-data/view_riksdagen_politician_sample.csv',
+    dashboard: 'politician',
     requiredColumns: [
-      'ministry_name',
-      'year',
-      'documents_produced',
-      'propositions',
-      'government_bills',
-      'unique_contributors',
-      'performance_assessment',
+      'person_id',
+      'first_name',
+      'last_name',
+      'party',
+      'total_days_served_parliament',
+      'active_parliament',
+      'total_documents',
+      'documents_last_year',
+      'last_document_date',
     ],
   },
   {
-    path: '/cia-data/ministry/distribution_ministry_risk_levels.csv',
-    dashboard: 'ministers',
-    requiredColumns: ['risk_level', 'period_count', 'percentage', 'avg_documents'],
-  },
-  {
-    path: '/cia-data/ministry/distribution_ministry_decision_impact.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'ministry_code',
-      'committee',
-      'decision_type',
-      'total_proposals',
-      'approved_proposals',
-      'rejected_proposals',
-      'approval_rate',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/distribution_ministry_effectiveness.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'ministry_name',
-      'year',
-      'quarter',
-      'documents_produced',
-      'government_bills',
-      'active_members',
-      'effectiveness_assessment',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/distribution_ministry_risk_quarterly.csv',
-    dashboard: 'ministers',
-    requiredColumns: ['year', 'quarter', 'risk_level', 'ministry_count', 'avg_documents'],
-  },
-  {
+    // The hub's top-10 loader reads it (`cia/sources.ts`); the old Politician
+    // module (removed in US-0106 U12) and the old Ministry module (removed in
+    // US-0106 U11) did too.
     path: '/cia-data/politician/view_riksdagen_politician_influence_metrics_sample.csv',
-    dashboard: 'ministers',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'person_id',
       'first_name',
@@ -396,45 +400,37 @@ export const CSV_CONTRACTS: readonly CsvContract[] = [
       'influence_assessment',
     ],
   },
-  {
-    path: '/cia-data/ministry/view_ministry_productivity_matrix_sample.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'org_code',
-      'name',
-      'year',
-      'documents_produced',
-      'propositions',
-      'government_bills',
-      'unique_contributors',
-      'avg_documents',
-      'productivity_quartile',
-      'performance_assessment',
-    ],
-  },
-  {
-    path: '/cia-data/ministry/view_ministry_risk_evolution_sample.csv',
-    dashboard: 'ministers',
-    requiredColumns: [
-      'org_code',
-      'name',
-      'assessment_period',
-      'year',
-      'quarter',
-      'documents_produced',
-      'legislative_count',
-      'active_members',
-      'document_trend',
-      'risk_level',
-      'risk_assessment',
-    ],
-  },
   // --------------------------------------------------------------
-  // /dashboards/risk.html
+  // /dashboards/risk.html (US-0106 U17): the member risk export the
+  // Risk summary builder reads, with the member export (listed under
+  // politician). The page itself reads only the prepared file
+  // /cia-data/summaries/risk-members.csv.
   // --------------------------------------------------------------
   {
-    path: '/cia-data/politician/view_politician_risk_summary_sample.csv',
+    path: '/cia-data/risk/view_politician_risk_summary_sample.csv',
     dashboard: 'risk',
+    requiredColumns: [
+      'person_id',
+      'first_name',
+      'last_name',
+      'party',
+      'status',
+      'latest_violation_date',
+      'total_violations',
+      'absenteeism_violations',
+      'effectiveness_violations',
+      'discipline_violations',
+      'productivity_violations',
+      'collaboration_violations',
+      'risk_score',
+      'risk_level',
+    ],
+  },
+  {
+    // The hub's top-10 loader reads this copy (`cia/sources.ts`); the old
+    // Risk module (removed in US-0106 U17) did too.
+    path: '/cia-data/politician/view_politician_risk_summary_sample.csv',
+    dashboard: 'cia-hub',
     requiredColumns: [
       'person_id',
       'first_name',
