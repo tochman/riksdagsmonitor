@@ -275,6 +275,7 @@ As a journalist (P1), I want the Risk dashboard to say plainly that a score is a
 - **AC16.1.3** Given any displayed score, when it renders, then it comes from the risk exports, never from random numbers.
 - **AC16.1.4** Given a free visitor, when they open it, then they see the locked view only.
 - **AC16.1.5** Given each kept "More charts" chart, when the dashboard is approved, then it is drawn by the shared framework; dropped charts are removed.
+- Settled in the review (2026-12-11, [Q3]): no comparison against last term, because no score history exists; the main chart is each party's average risk score over serving members and substitutes from the member risk summary, dated 29 August 2026, with members with no party as a ninth bar and "highest of the parties" in the summary and key figure; members are named (FR4.4): the drill-down lists the five highest-scoring members of the party, each with what raised the score (absence and party discipline only), serving members linking to their profile and substitutes as plain text; the export's own risk levels are used, with the ranges seen in the data in the explainer; "More charts" are warnings by kind for serving members, with the warnings of a kind the export does not name counted in the note, and members per risk level per party; the heat map, banner, distribution chart, hidden cards and electoral risk list are removed.
 - Priority: Must. Requirements: FR4.1, FR4.2, FR4.3, FR4.4, FR5.1, FR6.5. Depends on: US1.1–US1.4, US2.1, US11.2 (built earlier, in the Politician review).
 
 ## Dependencies

@@ -1,0 +1,157 @@
+{
+  "stage": "code-generation",
+  "unit": "u17-risk",
+  "version": 1,
+  "writes": [
+    {
+      "path": "cia-data/summaries/data-dates.json"
+    },
+    {
+      "path": "cia-data/summaries/risk-members.csv"
+    },
+    {
+      "path": "cypress/e2e/all-dashboards.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-no-scroll.cy.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/_helpers.js"
+    },
+    {
+      "path": "cypress/e2e/dashboards-per-chart/risk.cy.js"
+    },
+    {
+      "path": "cypress/fixtures/csv-contracts.json"
+    },
+    {
+      "path": "dashboards/risk.html"
+    },
+    {
+      "path": "i18n/text-rules.json"
+    },
+    {
+      "path": "scripts/build-dashboard-summaries/modules/risk.ts"
+    },
+    {
+      "path": "src/browser/cia/csv-contracts.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/risk-kinds.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/risk-levels.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/existing/risk.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/pages/risk.ts"
+    },
+    {
+      "path": "src/browser/dashboard-views/summaries/risk.ts"
+    },
+    {
+      "path": "src/browser/dashboards/risk-dashboard.ts"
+    },
+    {
+      "path": "src/browser/i18n/locales/ar.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/da.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/de.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/en.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/es.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fi.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/fr.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/he.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ja.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/ko.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/nl.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/no.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/sv.json"
+    },
+    {
+      "path": "src/browser/i18n/locales/zh.json"
+    },
+    {
+      "path": "src/browser/main.ts"
+    },
+    {
+      "path": "tests/dashboard-cia-data-absolute-paths.test.ts"
+    },
+    {
+      "path": "tests/dashboard-csv-integrity.test.js"
+    },
+    {
+      "path": "tests/dashboard-framework/chart-globals.test.ts"
+    },
+    {
+      "path": "tests/dashboard-framework/helpers.ts"
+    },
+    {
+      "path": "tests/dashboard-pages.test.js"
+    },
+    {
+      "path": "tests/dashboard-summaries/build-script.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/data-builder.test.ts"
+    },
+    {
+      "path": "tests/dashboard-summaries/risk-module.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/existing.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/risk-more-charts.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/risk-page-entry.test.ts"
+    },
+    {
+      "path": "tests/dashboard-views/risk.test.ts"
+    },
+    {
+      "path": "tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "path": "tests/fixtures/analytics/politician-risk-summary-full.csv"
+    },
+    {
+      "path": "tests/fixtures/dashboard-views/risk-by-party.csv"
+    },
+    {
+      "path": "tests/public-pages/dashboard-pages-hooks.json"
+    },
+    {
+      "path": "tests/public-pages/risk-page.test.ts"
+    },
+    {
+      "path": "tests/risk-dashboard.test.js"
+    }
+  ]
+}

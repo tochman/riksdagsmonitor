@@ -1,0 +1,43 @@
+{
+  "stage": "code-generation",
+  "unit": "u17-risk",
+  "upstream_ids": [
+    "AC16.1.1",
+    "AC16.1.2",
+    "AC16.1.3",
+    "AC16.1.4",
+    "AC16.1.5"
+  ],
+  "coverage": [
+    {
+      "id": "AC16.1.1",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/risk.ts",
+      "evidence": "tests/dashboard-views/risk.test.ts (summary starts with the prompt sentence; chart, figures, note as on the board); cypress/e2e/dashboards-per-chart/risk.cy.js"
+    },
+    {
+      "id": "AC16.1.2",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/existing/risk.ts",
+      "evidence": "Members are named, as decided at plan approval and approved by the maintainer in the review on 2026-12-11: five highest-scoring members per party, serving members linked to ../profiles/members/<id>.html, substitutes plain text (tests/dashboard-views/risk.test.ts, cypress/e2e/dashboards-per-chart/risk.cy.js; inception/user-stories/stories.md US16.1)."
+    },
+    {
+      "id": "AC16.1.3",
+      "status": "OK",
+      "target": "scripts/build-dashboard-summaries/modules/risk.ts",
+      "evidence": "tests/dashboard-summaries/risk-module.test.ts (scores only from risk/view_politician_risk_summary_sample.csv; bad records fail the build); tests/dashboards/no-invented-values.test.ts"
+    },
+    {
+      "id": "AC16.1.4",
+      "status": "OK",
+      "target": "dashboards/risk.html",
+      "evidence": "tests/public-pages/risk-page.test.ts (locked list with dashboardViews.risk.youGet.*, no subscriber parts in the offer); cypress/e2e/dashboards-per-chart/risk.cy.js (free visitor)"
+    },
+    {
+      "id": "AC16.1.5",
+      "status": "OK",
+      "target": "src/browser/dashboard-views/pages/risk.ts",
+      "evidence": "tests/dashboard-views/risk-more-charts.test.ts, tests/dashboard-views/risk-page-entry.test.ts, tests/public-pages/risk-page.test.ts (old cards gone); src/browser/dashboards/risk-dashboard.ts deleted"
+    }
+  ]
+}

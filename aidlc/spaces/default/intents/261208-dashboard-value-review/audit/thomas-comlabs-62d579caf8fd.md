@@ -20700,3 +20700,955 @@
 **Context**: construction > u12-politician > code-generation > code-summary.md
 
 ---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-11T07:47:16Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: Explore
+
+---
+
+## Plan Approval Blocked
+**Timestamp**: 2026-12-11T07:49:34Z
+**Event**: PLAN_APPROVAL_BLOCKED
+**Guard**: plan-approval-guard
+**Reason**: plan-approval
+**Tool**: Bash
+**Target**: node -e "const j=require('<project-dir>/src/browser/i18n/locales/en.json');const p=(o,pre)=>Object.entries(o).flatMap(([k,v])=>typeof v=
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Stage**: code-generation
+**Unit**: u17-risk
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T07:50:44Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T07:50:44Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: Explore
+**Agent ID**: aa729d4a86d36d6c6
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:52:20Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T07:52:30Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/unit-test-instructions.md
+**Context**: construction > u17-risk > code-generation > unit-test-instructions.md
+
+---
+
+## Question Asked
+**Timestamp**: 2026-12-11T07:52:44Z
+**Event**: QUESTION_ASKED
+**Question Id**: a1a2cc4e
+**Question Type**: plan-approval
+**Question Chat**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question Shows**: sha256:bd258a36319601b2c8909bfe25a80ae699255550c6ebcaf05aaf85e8ecf1921a
+**Stage**: code-generation
+**Unit**: u17-risk
+**Ask Id**: dc891e4fa62d4acd90c6bbdf0fe6db29
+**Options**: ["Approve Plan","Request Changes","I'll edit the files"]
+**Question Text SHA-256**: 539c102aa616730ea40664ee00b9bf008f33fbaaa638e05c79833449da17c645
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-questions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T07:53:06Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: 6186baf7
+**Open Questions**: debee5f4, a1a2cc4e
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-questions.md","entries":{"Plan Approval":"fd0b0b23c19b1f88"}}
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-11T07:53:15Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: Approve Plan
+**Checkpoint**: plan-approval
+**Plan Target**: unit:u17-risk
+**Intent**: 01a25554-e56a-70fa-9fe8-360169aff021
+**Directive Epoch**: sha256:6cbbfdb0da4c49ce66dd1b1cfe736cf698d1cf14390d41c867ec846914b151e7
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Approval Fingerprint**: sha256:v3:bce64970083fe3b60f313418355722c4a256dc4dbdda9b4b09fa6ca8247f4dd7
+**Questions File**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-questions.md
+**Questions SHA-256**: ad623cc3b5d2d5e7e755a56a2107d094ea5dd1b4d0f8fea36fdb986e9462dad0
+**Prompt SHA-256**: 40dd203d4bd47282d48721410c254445bde2300c114454c1f667501971897791
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Asked By**: engine
+**Person Reply**: 1
+**Message Id**: 6186baf7
+**Unit**: u17-risk
+**Git Name**: github-actions[bot]
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-11T07:54:16Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-developer-agent
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T07:54:37Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u17-risk
+**Checkpoint**: plan-approval
+**Changed**: .thadeus/journal/claude-35bfc812-4369-487d-bf4a-3c9a53bd3a88.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json
+**Recorded**: c7d53e15ce388d8a8eca34ec541929f029b4d1a9331850d2313edeeb0bd688f6
+**Current**: 164fad2cd167e65ae0c4a64d6d21e9a1ecada2d35267d0b440b2a98da318643f
+**Details**: 3 files changed since this plan was approved: .thadeus/journal/claude-35bfc812-4369-487d-bf4a-3c9a53bd3a88.jsonl, .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json. Building u17-risk now.
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T07:54:40Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: plan-approval
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Agent
+**Details**: dispatch of aidlc-developer-agent
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:56:15Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:56:22Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:59:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T07:59:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:01:52Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:02:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:02:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:04:40Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:04:47Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:04:50Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:05:25Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:05:33Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-11T08:11:23Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: code-generation
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T08:12:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: abb15e9147bbc52ba
+**Message**: <analysis>\nI am a subagent (developer agent) dispatched to implement AI-DLC unit U17 Risk (u17-risk) under intent 261208-dashboard-value-review, stage code-generation, following an approved plan with 
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:15:05Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:15:15Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:15:21Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:18:18Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:18:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:26:20Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:26:27Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:28:14Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:28:21Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:28:27Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:29:31Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:29:38Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:30:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/source-manifest.json
+**Context**: construction > u17-risk > code-generation > source-manifest.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:30:30Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+**Context**: construction > u17-risk > code-generation > traceability.json
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T08:30:38Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: ae4addf3e798acaf0
+**Message**: The build is still running. I'll carry on with Step 14 once it reports that it has finished.
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T08:30:41Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T08:35:46Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: ae4addf3e798acaf0
+**Message**: Cypress is running. I'll wait for it to finish.
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:41:25Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/memory.md
+**Context**: construction > u17-risk > code-generation > memory.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:41:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:42:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-summary.md
+**Context**: construction > u17-risk > code-generation > code-summary.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T08:42:24Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T08:42:24Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-developer-agent
+**Agent ID**: ae4addf3e798acaf0
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T08:45:16Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: c5c74330
+**Open Questions**: debee5f4
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-questions.md","entries":{"Plan Approval":"db95fc454d8111d0"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:45:30Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/inception/user-stories/stories.md
+**Context**: inception > user-stories > stories.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:45:41Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+**Context**: construction > u17-risk > code-generation > traceability.json
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:45:48Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Context**: construction > u17-risk > code-generation > code-generation-plan.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:45:58Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-summary.md
+**Context**: construction > u17-risk > code-generation > code-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:46:04Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-summary.md
+**Context**: construction > u17-risk > code-generation > code-summary.md
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4206648f
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4206648f
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md
+**Duration ms**: 187
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_FIRED
+**Fire id**: bacb5a6c
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/unit-test-instructions.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_PASSED
+**Fire id**: bacb5a6c
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/unit-test-instructions.md
+**Duration ms**: 187
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_FIRED
+**Fire id**: 49c9f5a9
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-summary.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T08:46:15Z
+**Event**: SENSOR_PASSED
+**Fire id**: 49c9f5a9
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-summary.md
+**Duration ms**: 195
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T08:46:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3e0b30cc
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T08:46:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3e0b30cc
+**Sensor ID**: required-sections
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+**Duration ms**: 185
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T08:46:16Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c7d0aa7
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T08:46:16Z
+**Event**: SENSOR_PASSED
+**Fire id**: 7c7d0aa7
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Unit**: u17-risk
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/traceability.json
+**Duration ms**: 203
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md
+**Recorded**: sha256:1801fb260d31bb27e4f5fe9bf6c4b322ac1ea367ee07c51358e024e960ccc562
+**Current**: sha256:b6cee88628ca3fa67aed4ef036a90761df4ea6868114c3c8ee854dda636b5199
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u12-politician/code-generation/code-summary.md changed after the politician Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/fixtures/csv-contracts.json, i18n/text-rules.json, src/browser/cia/csv-contracts.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json (and 21 more)
+**Recorded**: sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7
+**Current**: sha256:2b3542c215613c9c7f0eb2e8d6dae9567e65ab25f06d652aca4899dbc38841c8
+**Details**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/fixtures/csv-contracts.json, i18n/text-rules.json, src/browser/cia/csv-contracts.ts, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json (and 21 more) changed after the politician Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cia-data/summaries/profile-index.csv, cypress/e2e/profiles.cy.js, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html (and 399 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:202a4e0fc6b47961e113a5983ebdbf3133d4dd006cfd8ceb512739b61ac7a343
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:9517d173383bf36f46363229efefb7103174271092f02c0dab8e7b3ec07bdacf
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, dashboards/risk.html, src/browser/dashboards/anomaly-detection.ts, src/browser/dashboards/coalition-dashboard.ts, src/browser/dashboards/party-dashboard.ts, src/browser/dashboards/risk-dashboard.ts, tests/anomaly-detection.test.ts, tests/coalition-dashboard.test.js, tests/dashboards/no-invented-values.test.ts (and 3 more)
+**Recorded**: sha256:b4bc9eecaf7cbfa88d599b4c2bfde4788a98c720e65c6ce74fe7e6adc958c323
+**Current**: sha256:3606284e5a399785c4fdd700f5f03de7bcbe2f748ee888563236e6a79e40950d
+**Details**: The honest data Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:46:22Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u1-dashboard-framework
+**Checkpoint**: review-receipt
+**Changed**: scripts/build-dashboard-summaries/modules/risk.ts, src/browser/dashboard-views/summaries/risk.ts
+**Recorded**: sha256:5a700a63a2e3517b9e5963096a66dbbc16b33b8614055b4a7e907f76b21687c8
+**Current**: sha256:b3b7c58aaa6fe40755ea225996faff37bee36992b77dac24fc18a59f8f2f6cdb
+**Details**: scripts/build-dashboard-summaries/modules/risk.ts, src/browser/dashboard-views/summaries/risk.ts changed after the dashboard framework Unit was reviewed; carrying on.
+
+---
+
+## Review Requested
+**Timestamp**: 2026-12-11T08:46:25Z
+**Event**: REVIEW_REQUESTED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u17-risk
+**Iteration**: 1
+**Artifact Fingerprint**: sha256:06fd8f70c5530ef4843eb9dbf8b99e1c54c3b684066f0fef31786c9cd9990a8c
+**Request Id**: review:97b034d8c07d9f908fb7c413fb93268a
+**Source Fingerprint**: b0ee200b2965c08ccb92ceebf7f758543a0f71bb90c73aa1c9a4f442c2a55e59
+**Unit Source Fingerprint**: sha256:fe42ac4fc46921dee77a8446c7b6c660f29065f478f1efd5f235e9ba3cd1857d
+**Review File**: .aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.97b034d8c07d9f908fb7c413fb93268a.review.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:46:36Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviewer-dispatch.json
+**Context**: .aidlc-engine > reviewer-dispatch.json
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-11T08:46:45Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-architecture-reviewer-agent
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:46:48Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:46:51Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:07Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:10Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:13Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:16Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:21Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-11T08:47:27Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: reviewer-scope
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Stage**: code-generation
+**Tool**: Bash
+**Details**: <project-dir> (unit u17-risk)
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:47:41Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.97b034d8c07d9f908fb7c413fb93268a.review.md
+**Context**: .aidlc-engine > reviews > code-generation > units > u17-risk > 858c4a0a7942071d > 1.97b034d8c07d9f908fb7c413fb93268a.review.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T08:47:46Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T08:47:46Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-architecture-reviewer-agent
+**Agent ID**: aaaed32af0128d744
+**Review File Digest**: .aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.97b034d8c07d9f908fb7c413fb93268a.review.md=d46a5fdbe4d9c3ff8ea2960e7cc9d5a9c8cfe559d10885ec346aafd734596fdd
+
+---
+
+## Review Completed
+**Timestamp**: 2026-12-11T08:47:52Z
+**Event**: REVIEW_COMPLETED
+**Stage**: code-generation
+**Reviewer**: aidlc-architecture-reviewer-agent
+**Unit**: u17-risk
+**Iteration**: 1
+**Verdict**: READY
+**Review Verdict Dictated**: no
+**Request Fingerprint**: sha256:06fd8f70c5530ef4843eb9dbf8b99e1c54c3b684066f0fef31786c9cd9990a8c
+**Artifact Fingerprint**: sha256:06fd8f70c5530ef4843eb9dbf8b99e1c54c3b684066f0fef31786c9cd9990a8c
+**Request Id**: review:97b034d8c07d9f908fb7c413fb93268a
+**Request Source Fingerprint**: b0ee200b2965c08ccb92ceebf7f758543a0f71bb90c73aa1c9a4f442c2a55e59
+**Source Fingerprint**: b0ee200b2965c08ccb92ceebf7f758543a0f71bb90c73aa1c9a4f442c2a55e59
+**Unit Source Fingerprint**: sha256:fe42ac4fc46921dee77a8446c7b6c660f29065f478f1efd5f235e9ba3cd1857d
+**Review Record**: .aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json
+**Review Record Digest**: sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd
+**Testing Contract**: sha256:f31f6343e5c0639cfb8301f1398c71abc9ae4a094f6f1a171b970088bb0cba77
+
+---
+
+## Unit Started
+**Timestamp**: 2026-12-11T08:48:27Z
+**Event**: UNIT_STARTED
+**Stage**: code-generation
+**Unit**: u17-risk
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Unit Completed
+**Timestamp**: 2026-12-11T08:48:35Z
+**Event**: UNIT_COMPLETED
+**Stage**: code-generation
+**Unit**: u17-risk
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Checkpoint Verification Recorded
+**Timestamp**: 2026-12-11T08:49:23Z
+**Event**: CHECKPOINT_VERIFICATION_RECORDED
+**Unit**: u17-risk
+**Kind**: unit
+**Stage**: code-generation
+**Stages**: code-generation
+**Verification Id**: 367c1a36-9fa3-4797-ba22-009110e39922
+**Fingerprint**: sha256:da393680a02f024c282d9a8825b936239e778a4394e90bb533c3eea0d73de356
+**Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Exit Code**: 0
+**Verified**: true
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-11T08:49:43Z
+**Event**: GATE_APPROVED
+**Unit**: u17-risk
+**Stage**: code-generation
+**Stages**: code-generation
+**Gate Stages**: code-generation
+**Gate Scope**: unit-end
+**Checkpoint**: construction-unit
+**Fingerprint**: sha256:da393680a02f024c282d9a8825b936239e778a4394e90bb533c3eea0d73de356
+**Run floor**: WORKFLOW_STARTED:2026-12-08T11:06:00Z#1
+**Run floors**: {"code-generation":"WORKFLOW_STARTED:2026-12-08T11:06:00Z#1"}
+**Verification Command SHA-256**: af316f0a0e9203c95762146651782bb66937d9810bb8d3a70f1c1d459c4cf9df
+**Verification Id**: 367c1a36-9fa3-4797-ba22-009110e39922
+**Approved Evidence**: {"code-generation":["sha256:06fd8f70c5530ef4843eb9dbf8b99e1c54c3b684066f0fef31786c9cd9990a8c","sha256:fe42ac4fc46921dee77a8446c7b6c660f29065f478f1efd5f235e9ba3cd1857d",{"\u0000cia-data/summaries/data-dates.json":"100644 f31988ef50c9b46c2f7374dd2a8f7a5f09a5884fa2fe79a6bf2429a0c91f62e4","\u0000cia-data/summaries/risk-members.csv":"100644 b5e64b49c692282cdcdd0f5e4b979ba3cb69a2e1d3dd72014d120331490e017d","\u0000cypress/e2e/all-dashboards.cy.js":"100644 060cb8791f2e594239946ce3dedc4f193f8fe902933efe5645cb5324d8243d7b","\u0000cypress/e2e/dashboards-no-scroll.cy.js":"100644 e7e6c5316ac70b1bc5fc82473c67b976eaffee5fd3a533843f8d51d1e087c5b1","\u0000cypress/e2e/dashboards-per-chart/_helpers.js":"100644 26bd985465ceacea697bd07c9eadc38322c0f207ef498a171196b9007235d0ce","\u0000cypress/e2e/dashboards-per-chart/risk.cy.js":"100644 2a4d929bf36c7513afd8a28a9877a61a344bcc7bcaa3d18570ee409c5bf73728","\u0000cypress/fixtures/csv-contracts.json":"100644 e638b65e111d72c6cd4ac98d395a0bd4e30db3c54d74b679ee84cdbe4c6d29a0","\u0000dashboards/risk.html":"100644 a54dcca4887bf44b3b1596468bc9a035ee169635166a18b83b913c7975627258","\u0000i18n/text-rules.json":"100644 3a297cf9381469b43dd590c0940624bb5f89ac9bbb670fbbcea255f9511911b8","\u0000scripts/build-dashboard-summaries/modules/risk.ts":"100644 9913acccd87b261127a71ec7f9582c5b8af7585f56d6a61c5604f4e25d8d477c","\u0000src/browser/cia/csv-contracts.ts":"100644 4af806871b4d961fc830145a6775643edba99a84a155bc2d011a922f99c9d2e3","\u0000src/browser/dashboard-views/existing/risk-kinds.ts":"100644 9f7740061fea98f09aa2ada584e3366c3ebedd56749859183602706bd9801a6b","\u0000src/browser/dashboard-views/existing/risk-levels.ts":"100644 de97debfcb6aa99a0a628c54bdc9adf2883c6906eb8fde568a208c0aafa900a1","\u0000src/browser/dashboard-views/existing/risk.ts":"100644 a8bc04ecd10948054882f62174b45fae73f65eb455e0486a28303a1a9a098699","\u0000src/browser/dashboard-views/pages/risk.ts":"100644 6375774f6536e810621d3edcbe6a0cd6d892a505e9b6e4c6cd61fb2612bb4333","\u0000src/browser/dashboard-views/summaries/risk.ts":"100644 73d5bc91303e9f1cb1105ec1f64f8541073eb13e80a5d630d1a6d4e5312a4503","\u0000src/browser/i18n/locales/ar.json":"100644 f55efafbf90f9a541d9972e33cddbb76b6e9909a67b23b138528eeb5c4ca3c65","\u0000src/browser/i18n/locales/da.json":"100644 168b94b73761bcb3b70d2f56d2c91942dcc729ef6562d6ce517d984cbe7bd7bc","\u0000src/browser/i18n/locales/de.json":"100644 003e1eb93d05ebce1e2f887c8ba07fb44173cac836a9d05046497906cc4ea473","\u0000src/browser/i18n/locales/en.json":"100644 cf7630ce81ea8a9b8d809b4f78c7723a4e9f1b222da8d5a517702c4b87ca7f7a","\u0000src/browser/i18n/locales/es.json":"100644 f4a8cc73d4e3eb8e562666260de0384366f7ae3fdacf031d8cffb1d5fc87dcb5","\u0000src/browser/i18n/locales/fi.json":"100644 590c5c38de3f4600718286a79df34f7898901b9622c70f10244e8225b45baf54","\u0000src/browser/i18n/locales/fr.json":"100644 f0f682a99f23c80a98cb4da97697061bb2897ae22eaafec42d7b94bc3aafe8f1","\u0000src/browser/i18n/locales/he.json":"100644 86606246f90e593313569c8547a36d6054dd5023cfccb714c48294c981bcb361","\u0000src/browser/i18n/locales/ja.json":"100644 e17a168d4af556015405d589b93fc6cc472d814f78ff4908b80e6344f262626b","\u0000src/browser/i18n/locales/ko.json":"100644 0d634cf4536c138613ae4e12cc8ae12f38c779fe756954dc3b36218bbbf7612f","\u0000src/browser/i18n/locales/nl.json":"100644 9a2fb7a5b04c54d7d8b51a26164d52fcb8b3f0a22b15a6e3a314cf7a2f478fb3","\u0000src/browser/i18n/locales/no.json":"100644 4103ad4b67c0583bb1d105ee679c7da0bdb35147fa95373fdd83b7a0f1d50c31","\u0000src/browser/i18n/locales/sv.json":"100644 50049da8d71878eb32731148f357ae2785b35c14338d25ed6676518aeff98e33","\u0000src/browser/i18n/locales/zh.json":"100644 d3eddddb5a8ee3145dd34b5b0f51a91c770b19fad7364780cebcf1d6a8fb9e89","\u0000src/browser/main.ts":"100644 f9759b85824e181ebb305c9a0840b6fc79afbfb5933892aa52176b46a9370606","\u0000tests/dashboard-cia-data-absolute-paths.test.ts":"100644 5f23416b6f32d709db3be4dc8fd689e7062c8855a1ad48afe179323362e32e1f","\u0000tests/dashboard-csv-integrity.test.js":"100644 23861f7377ead7ff8a4732da366617b5229471e3ce4d8633ea869dd009771ca8","\u0000tests/dashboard-framework/chart-globals.test.ts":"100644 77f9ca207d5db5c86d472c6fb007c089227ad937106520ff47ad71f40ba01835","\u0000tests/dashboard-framework/helpers.ts":"100644 c144659891d7094cc67da3a9b127b9196501e5b9196121c522efd8e769e7f0bf","\u0000tests/dashboard-pages.test.js":"100644 c97f06e6a96b836f05a5cc015ab306bfd07b17dc8a70eddcf66b97f509e65622","\u0000tests/dashboard-summaries/build-script.test.ts":"100644 1f74cc68b1aa1c37edfe3a0cf1f469f400e38d66e7ddf7a2a19a5484ba0d2bcd","\u0000tests/dashboard-summaries/data-builder.test.ts":"100644 10d8c8218c9ed8d66db475f76fab15163a39553a49d1450e2aadd95ff47b6342","\u0000tests/dashboard-summaries/risk-module.test.ts":"100644 50f793fb349ec3cd2969405544f45ed256e40d92583c3ab8b78e8aa7de6e16d0","\u0000tests/dashboard-views/existing.test.ts":"100644 b9782e62197a071fff35a37869ce85dad00989f002265ba8943a01cd6de2c5e0","\u0000tests/dashboard-views/risk-more-charts.test.ts":"100644 1222014e0c1a2aa98fd59b406dd490021cf7b264538ea61bcd5bbf459712ec1c","\u0000tests/dashboard-views/risk-page-entry.test.ts":"100644 14e994f70f4880be8d24f71c122438c46933b4f1bbb6c57af1ecabafdea41022","\u0000tests/dashboard-views/risk.test.ts":"100644 4f657618993f0a96729af3554dde1db1cdb5e7e047f23f2f595b5cd596cd0485","\u0000tests/dashboards/no-invented-values.test.ts":"100644 083a9a6dd624edc9e45294c09954c1d4ff236a75a94f986714158ec1fa340979","\u0000tests/fixtures/analytics/politician-risk-summary-full.csv":"100644 5533ba8112f7fde25f7fdb6426f7ce42f01c244ffbb11b88a57d5e507381af58","\u0000tests/public-pages/dashboard-pages-hooks.json":"100644 18213020e4cb546dd60359654fbd10606757ece643394e96e046215184135fb7","\u0000tests/public-pages/risk-page.test.ts":"100644 13ee8d637a331c9ff9354d9f485411423b59d034e010c333555ddac03849e1fb"}]}
+**Autonomous**: true
+**Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:abdeeb3cc81c6c256d4ea785b4f80e9c1997350a546cb79b8ddc1b330c7164f6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:9ca636168c963cd687e5d43d86d78a8258ff7cabc373432b9861a7d405e90fd6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:16d3a419a090f60f93d8464fa999b059344fb875303389a4d8347a687b98b820","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}}]}
+
+---

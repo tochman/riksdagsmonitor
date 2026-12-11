@@ -158,11 +158,11 @@ The plan follows the contract's TDD order for the layers that apply. There is no
 
 ### Runner
 
-- [ ] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts tests/dashboard-csv-integrity.test.js` and record the baseline. Story: US16.1.
+- [x] **Step 1: Runner.** On the unchanged tree, run `npx vitest run tests/dashboard-views/existing.test.ts tests/dashboard-summaries/data-builder.test.ts tests/dashboard-summaries/build-script.test.ts tests/dashboard-pages.test.js tests/dashboard-framework/chart-globals.test.ts tests/dashboard-csv-integrity.test.js` and record the baseline. Story: US16.1.
 
 ### Data access: the risk builder module
 
-- [ ] **Step 2: Red.** Write `tests/dashboard-summaries/risk-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
+- [x] **Step 2: Red.** Write `tests/dashboard-summaries/risk-module.test.ts` (9 tests) against small fixtures with the real column names, and record the failing output. The tests check:
   - The module is found by file pattern and writes its one file.
   - `risk-members.csv` holds every member in the export, serving and substitutes, with score, level, the five warning counts and the total.
   - The serving flag comes from `status`, and the profile flag from `profile-index.csv`.
@@ -174,12 +174,12 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - No value is random: building twice from the same export gives the same file (AC16.1.3).
 
   Update `tests/dashboard-summaries/data-builder.test.ts` and `build-script.test.ts` (one more prepared file). Story: US16.1 (AC16.1.3).
-- [ ] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/risk.ts` with its parsers in `src/browser/dashboard-views/summaries/risk.ts`. Story: US16.1.
-- [ ] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare with the board and the research figures: the eight party averages and level counts, the independents (9, 32.3), the four key figures (2, 166, 1,027, 30.7), warnings by kind (1,027, 329, 203, 51, 32; total 1,975), and the top members per party. Any difference is written down for the maintainer (FR2.3). Story: US16.1.
+- [x] **Step 3: Green.** Write `scripts/build-dashboard-summaries/modules/risk.ts` with its parsers in `src/browser/dashboard-views/summaries/risk.ts`. Story: US16.1.
+- [x] **Step 4: Refactor.** Tidy with the tests green. Run `npx tsx scripts/build-dashboard-summaries.ts` once on the real data. Record the file's row count and size, and compare with the board and the research figures: the eight party averages and level counts, the independents (9, 32.3), the four key figures (2, 166, 1,027, 30.7), warnings by kind (1,027, 329, 203, 51, 32; total 1,975), and the top members per party. Any difference is written down for the maintainer (FR2.3). Story: US16.1.
 
 ### Business logic: the views
 
-- [ ] **Step 5: Red.** Move the Risk cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/risk.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
+- [x] **Step 5: Red.** Move the Risk cases out of `tests/dashboard-views/existing.test.ts` into `tests/dashboard-views/risk.test.ts` (12 tests) for the main view on fixture tables, and record the failing output. The tests check:
   - The summary's first sentence is "A risk score is a prompt to look closer, not a judgement." (AC16.1.1, FR4.4).
   - The bars: each party's average over serving members and substitutes, highest first, and the independents as settled at plan approval; no comparison bar.
   - The other summary sentences, the finding and the four key figures are built from the numbers.
@@ -191,22 +191,22 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - Every score comes from the prepared file; a failed load gives the failed state, never invented values; empty data gives the empty result (AC16.1.3).
 
   Story: US16.1 (AC16.1.1–AC16.1.3).
-- [ ] **Step 6: Red.** Write `tests/dashboard-views/risk-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
+- [x] **Step 6: Red.** Write `tests/dashboard-views/risk-more-charts.test.ts` (6 tests, 3 per view) and record the failing output:
   - Warnings by kind: the five kinds for serving members, most first, and the note about the unnamed kind.
   - Risk levels: low, medium and high per party, and its table.
   - Each has the board's title and line, and empty data gives the empty result.
 
   Story: US16.1 (AC16.1.5).
-- [ ] **Step 7: Green.**
+- [x] **Step 7: Green.**
   - Rewrite `src/browser/dashboard-views/existing/risk.ts`, and add the two "More charts" views beside it.
   - Add every new text key (description, summary, figures, finding, note, drill-down and its phrases, the explainer, the two charts, `youGet.*`) in all 14 locale files. Remove the `dashboards.risk.*` keys only the old module used. Update `i18n/text-rules.json`.
 
   Story: US16.1.
-- [ ] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US16.1.
+- [x] **Step 8: Refactor.** Remove duplication with the tests green. ESLint and `tsc` must be clean. Story: US16.1.
 
 ### Frontend behaviour: the page
 
-- [ ] **Step 9: Red.** Write `tests/public-pages/risk-page.test.ts` (7 tests) and `tests/dashboard-views/risk-page-entry.test.ts` (3 tests). Update the Risk cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-framework/chart-globals.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Record the failing output. The page tests check:
+- [x] **Step 9: Red.** Write `tests/public-pages/risk-page.test.ts` (7 tests) and `tests/dashboard-views/risk-page-entry.test.ts` (3 tests). Update the Risk cases in `tests/dashboard-pages.test.js`, `tests/dashboard-csv-integrity.test.js`, `tests/dashboard-framework/chart-globals.test.ts` and `tests/dashboards/no-invented-values.test.ts`. Record the failing output. The page tests check:
   - The page has the board's name and description inside the gate.
   - It has the framework section, 2 "More charts" sections with question titles and the explainer section, inside the gate's area.
   - The locked view lists what subscribers get on Risk, and none of the subscriber parts (AC16.1.4).
@@ -216,7 +216,7 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - Every `canvas` on the page sits in a framework section (the framework spec's values-table check).
 
   The page entry test checks that it mounts the main view and the two section views. The recorded hooks in `dashboard-pages-hooks.json` are updated for this page only, with the reason. Story: US16.1 (AC16.1.1, AC16.1.4, AC16.1.5).
-- [ ] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/risk.cy.js` for the new page, as `politician.cy.js` was. Update the Risk entries in `_helpers.js`, `all-dashboards.cy.js` (no legacy page left), `dashboards.cy.js` and `dashboards-no-scroll.cy.js`. The tests check:
+- [x] **Step 10: Red.** Rewrite `cypress/e2e/dashboards-per-chart/risk.cy.js` for the new page, as `politician.cy.js` was. Update the Risk entries in `_helpers.js`, `all-dashboards.cy.js` (no legacy page left), `dashboards.cy.js` and `dashboards-no-scroll.cy.js`. The tests check:
   - A free visitor sees the locked view only.
   - A subscriber sees the summary starting with the prompt sentence, the four figures and the party bars.
   - Opening a bar shows its members as settled, with profile links to pages that exist for named serving members.
@@ -224,19 +224,19 @@ The plan follows the contract's TDD order for the layers that apply. There is no
   - Axe in light and dark, and 360 px with no sideways scrolling.
 
   They run against the preview after a build, so their red run is recorded before Step 11 against the existing build. Story: US16.1.
-- [ ] **Step 11: Green.**
+- [x] **Step 11: Green.**
   - Update `dashboards/risk.html` to the board: title, meta description, keywords, og/twitter and JSON-LD; the description; the framework section, two "More charts" sections and the explainer inside `#risk-dashboard`; the locked-view list with per-view keys; and the related list.
   - Add `src/browser/dashboard-views/pages/risk.ts` and point the Risk page line in `main.ts` at it.
   - Delete `src/browser/dashboards/risk-dashboard.ts`, `tests/risk-dashboard.test.js` and fixtures only they use, and update the CSV contracts.
 
   Story: US16.1 (AC16.1.1, AC16.1.5).
-- [ ] **Step 12: Refactor.** Run HTMLHint on `dashboards/risk.html` and `npm run check:interface-text`, then tidy. Story: US16.1.
+- [x] **Step 12: Refactor.** Run HTMLHint on `dashboards/risk.html` and `npm run check:interface-text`, then tidy. Story: US16.1.
 
 ### Build, preview and the maintainer's review
 
-- [ ] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Check each acceptance criterion against `inception/user-stories/stories.md`. Story: US16.1.
-- [ ] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes) and record how long it took. Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/risk.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js,cypress/e2e/dashboards.cy.js,cypress/e2e/dashboards-no-scroll.cy.js` against the preview, and record the green run; the framework spec is expected to pass in full now. Stop the preview when done. Story: US16.1.
-- [ ] **Step 15: Maintainer review and story records (FR4.3).**
+- [x] **Step 13: Unit tests.** Run the unit command from `unit-test-instructions.md` (this unit's new and edited test files only), `tsc` for the browser and scripts projects, and ESLint on the touched files. Check each acceptance criterion against `inception/user-stories/stories.md`. Story: US16.1.
+- [x] **Step 14: Preview build.** Run `npm run build` (needed for the preview and Cypress; about 15 minutes) and record how long it took. Then run `npx cypress run --spec cypress/e2e/dashboards-per-chart/risk.cy.js,cypress/e2e/dashboard-framework.cy.js,cypress/e2e/all-dashboards.cy.js,cypress/e2e/dashboards.cy.js,cypress/e2e/dashboards-no-scroll.cy.js` against the preview, and record the green run; the framework spec is expected to pass in full now. Stop the preview when done. Story: US16.1.
+- [x] **Step 15: Maintainer review and story records (FR4.3).**
   - Show the dashboard to the maintainer on the local subscriber preview (port 4180), free and subscribed, with any figure that differs from the board listed first (FR2.3). Changes the maintainer asks for are made and re-tested before approval.
   - Then mark Risk approved in `docs/features/epic-01-parliament-dashboards.md` under US-0106. With Risk, every dashboard in US-0106 is approved; the story's status is set by the intent's end, after Build and Test.
   - Add the criteria settled in the review to US16.1 ([Q3]), including the naming decision (FR4.4).
