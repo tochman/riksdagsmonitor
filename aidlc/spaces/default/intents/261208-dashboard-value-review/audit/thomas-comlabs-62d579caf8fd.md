@@ -21652,3 +21652,539 @@
 **Review Finding Dispositions**: {"version":1,"dispositions":[{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-01","fingerprint":"sha256:abdeeb3cc81c6c256d4ea785b4f80e9c1997350a546cb79b8ddc1b330c7164f6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-02","fingerprint":"sha256:9ca636168c963cd687e5d43d86d78a8258ff7cabc373432b9861a7d405e90fd6","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}},{"artifact":"aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u17-risk/code-generation/code-generation-plan.md","id":"R-03","fingerprint":"sha256:16d3a419a090f60f93d8464fa999b059344fb875303389a4d8347a687b98b820","status":"Approved autonomously","decided_at_severity":"Minor","reviewed_record":{"path":".aidlc-engine/reviews/code-generation/units/u17-risk/858c4a0a7942071d/1.json","digest":"sha256:a786b6627e34a0d1f6c9289272e5e957f775fb37e36730e1a99850e73c304ecd"}}]}
 
 ---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:51:17Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Checkpoint**: review-receipt
+**Changed**: .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json, account/index.html, analysis/daily/2026-04-17/realtime-1434/article.md, analysis/daily/2026-04-18/realtime-1705/article.md, analysis/daily/2026-04-18/weekly-review/article.md, analysis/daily/2026-04-19/deep-inspection/article.md, analysis/daily/2026-04-19/month-ahead/article.md, analysis/daily/2026-04-19/monthly-review/article.md, analysis/daily/2026-04-19/realtime-1219/article.md
+**Recorded**: (outside the units)
+**Current**: sha256:fdb703d61f9c5aec1ee3c4acc486942183f44d36f48fba664990ecd8831f9c01
+**Details**: These files changed outside any unit's work in Code Generation: .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json, account/index.html, analysis/daily/2026-04-17/realtime-1434/article.md, analysis/daily/2026-04-18/realtime-1705/article.md, analysis/daily/2026-04-18/weekly-review/article.md, analysis/daily/2026-04-19/deep-inspection/article.md, analysis/daily/2026-04-19/month-ahead/article.md, analysis/daily/2026-04-19/monthly-review/article.md, analysis/daily/2026-04-19/realtime-1219/article.md and 758 more. Kept them.
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-11T08:51:56Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: code-generation
+**Next Stage**: build-and-test
+**Brief Digest**: none
+**Sensor State**: traceability@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u6-government-alignment/code-generation/traceability.json=failed(3) [detail: aidlc/spaces/default/intents/261208-dashboard-value-review/.aidlc-engine/sensors/code-generation/traceability-6803167a.md]; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-generation-plan.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/unit-test-instructions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/code-summary.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u8-parties/code-generation/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-generation-plan.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/unit-test-instructions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/code-summary.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u1-dashboard-framework/code-generation/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u16-anomaly-detection/code-generation/code-generation-plan.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u16-anomaly-detection/code-generation/unit-test-instructions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u16-anomaly-detection/code-generation/code-summary.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u16-anomaly-detection/code-generation/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u9-coalitions/code-generation/code-generation-plan.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u9-coalitions/code-generation/unit-test-instructions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u9-coalitions/code-generation/code-summary.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u9-coalitions/code-generation/traceability.json=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u11-ministers/code-generation/code-generation-plan.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u11-ministers/code-generation/unit-test-instructions.md=passed; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u11-ministers/code-generation/code-summary.md=passed; +65 more
+**Open Decisions**: 0
+**Question Id**: a46aac3d
+**Question Type**: gate
+**Question Chat**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question Shows**: sha256:602afc17c50786fcc4ca1e20f54b36cd8b03a0fb283017def25e23995d7881bc
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T08:53:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Checkpoint**: review-receipt
+**Changed**: .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json, account/index.html, analysis/daily/2026-04-17/realtime-1434/article.md, analysis/daily/2026-04-18/realtime-1705/article.md, analysis/daily/2026-04-18/weekly-review/article.md, analysis/daily/2026-04-19/deep-inspection/article.md, analysis/daily/2026-04-19/month-ahead/article.md, analysis/daily/2026-04-19/monthly-review/article.md, analysis/daily/2026-04-19/realtime-1219/article.md
+**Recorded**: (outside the units)
+**Current**: sha256:e7525554df7d815fbe65cc109867210490e0661cae5d704f84411943b6a607ef
+**Details**: These files changed outside any unit's work in Code Generation: .thadeus/tokens/261208-dashboard-value-review.json, .thadeus/usage/thomas-comlabs-62d579caf8fd.json, account/index.html, analysis/daily/2026-04-17/realtime-1434/article.md, analysis/daily/2026-04-18/realtime-1705/article.md, analysis/daily/2026-04-18/weekly-review/article.md, analysis/daily/2026-04-19/deep-inspection/article.md, analysis/daily/2026-04-19/month-ahead/article.md, analysis/daily/2026-04-19/monthly-review/article.md, analysis/daily/2026-04-19/realtime-1219/article.md and 758 more. Kept them.
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-11T08:53:18Z
+**Event**: GATE_APPROVED
+**Stage**: code-generation
+**Brief Digest**: none
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-11T08:53:18Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Validation Basis**: {"graphContract":"sha256:ac0ef7ae03ae2fcfab9e2a94500d84c4fe00d00384d1f8dcff92c96b2e1f50de","inputs":[{"artifact":"requirements","contentHash":"sha256:623187899223d410683d9052d65ccbc9b102288bf4ce9fb7f4efdfa3fa5e1cb8","instanceCount":1,"presentCount":1,"producer":"requirements-analysis","required":true,"structureHash":"sha256:005c900e254f0fb88d5a7c30e5e1f91538aa748e1f876f6ca808557a6b6417a8"},{"artifact":"unit-of-work","contentHash":"sha256:b5e26ab8c603b2bef54dbb18c3845834b9dd078f75d6fbab8baa3125b92dca93","instanceCount":1,"presentCount":1,"producer":"units-generation","required":true,"structureHash":"sha256:f08b3a667cb8793a85ee932b217e1c98ee526ff20955d2f155d13de776313fa1"}],"outputs":[{"artifact":"code-generation-plan","contentHash":"sha256:3034022d0131e7c59e4db48090bd973a85183f9a2693fa02532f0a04fd1d3729","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:fa1285710f9b9f3d4f7cd354ee061ae5787ae8ba5a71bb6fd80e686c4874c5cf"},{"artifact":"code-summary","contentHash":"sha256:f7cfbee3b30926b8c9da219af6c2b228763c54fa8e6fda13b30627dc55c4ce75","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:e12e630ba64fd3db1ad34da876cf0a3ea04440843e35c6a1344a4de1a8f0f75b"},{"artifact":"traceability","contentHash":"sha256:6baff94b3fac3d3b65e0f91c2e72d7ab9373bf18943112e87c78f28b7e6001a4","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:23e1ada09d1cefebab8b25148286f8a70d086259fe4a72e3bc638d87f32f0c8d"},{"artifact":"unit-test-instructions","contentHash":"sha256:ae52daab2815f3367038b6b9c3d4ce6e48b1a155e3c5c7214852213a9466f2b6","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:e80c11afab73379ba70a49a1e718445000abdb77876d4bcc9e208520e26fc6db"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Code Generation approved by gate
+**Tokens In**: 9902
+**Tokens Out**: 4134246
+**Cache Read**: 1008855970
+**Cache Write**: 20137342
+**Cost USD**: 395.09
+**By Model**: opus-5-5=390.25; sonnet-5-5=4.84; <synthetic>=null
+**By Agent**: main=100.96; aidlc-developer-agent=264.28; aidlc-architecture-reviewer-agent=4.84; Explore=10.46; general-purpose=14.55
+**Tokens By Model**: opus-5-5=9.6k/4.1M/1000.5M/18.8M; sonnet-5-5=280/71.3k/8.4M/1.3M
+**Tokens By Agent**: main=2.2k/688.5k/239.3M/4.9M; aidlc-developer-agent=6.4k/3.1M/705.3M/12.2M; aidlc-architecture-reviewer-agent=280/71.3k/8.4M/1.3M; Explore=500/132k/17.9M/848.5k; general-purpose=486/128.3k/38M/874.8k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-11T08:53:24Z
+**Event**: STAGE_STARTED
+**Stage**: build-and-test
+**Agent**: aidlc-quality-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T08:53:37Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:54:59Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/memory.md
+**Context**: construction > build-and-test > memory.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:55:37Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/build-instructions.md
+**Context**: construction > build-and-test > build-instructions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T08:55:48Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/integration-test-instructions.md
+**Context**: construction > build-and-test > integration-test-instructions.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T08:56:20Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: 752e46b1
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T08:56:36Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/memory.md
+**Context**: construction > build-and-test > memory.md
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T09:04:10Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T09:04:44Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7670e23f
+**Sensor ID**: type-check
+**Stage slug**: build-and-test
+**Output path**: scripts/static-pages-seo-head.ts
+
+---
+
+## Sensor Could Not Run
+**Timestamp**: 2026-12-11T09:04:45Z
+**Event**: SENSOR_COULD_NOT_RUN
+**Fire id**: 7670e23f
+**Sensor ID**: type-check
+**Stage slug**: build-and-test
+**Output path**: scripts/static-pages-seo-head.ts
+**Duration ms**: 199
+**Note**: script-error: exit-1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T09:04:45Z
+**Event**: SENSOR_FIRED
+**Fire id**: 7c4a8e2f
+**Sensor ID**: type-check
+**Stage slug**: build-and-test
+**Output path**: scripts/static-pages-seo-head.ts
+
+---
+
+## Sensor Could Not Run
+**Timestamp**: 2026-12-11T09:04:46Z
+**Event**: SENSOR_COULD_NOT_RUN
+**Fire id**: 7c4a8e2f
+**Sensor ID**: type-check
+**Stage slug**: build-and-test
+**Output path**: scripts/static-pages-seo-head.ts
+**Duration ms**: 196
+**Note**: script-error: exit-1
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T09:07:02Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: 211e5acd
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T09:08:33Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: f3dec464
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T09:09:58Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: a12b8b67
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T09:11:55Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T09:12:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/traceability.json
+**Context**: construction > u3-honest-data > code-generation > traceability.json
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T09:12:54Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/cross-unit-traceability.md
+**Context**: construction > build-and-test > cross-unit-traceability.md
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T09:26:07Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: typed
+**Message Id**: 86dab937
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-11T09:26:19Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: build-and-test
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-11T09:27:10Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a90995c0735285258
+**Message**: <analysis>\n**Where the session started.** It continued an earlier summary. The workflow is AI-DLC intent `261208-dashboard-value-review` (US-0106): a one-at-a-time review of 14 dashboards. Constructio
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T09:27:17Z
+**Event**: SENSOR_FIRED
+**Fire id**: 808dc045
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u6-government-alignment/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T09:27:17Z
+**Event**: SENSOR_PASSED
+**Fire id**: 808dc045
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u6-government-alignment/code-generation/traceability.json
+**Duration ms**: 323
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-11T09:27:22Z
+**Event**: SENSOR_FIRED
+**Fire id**: 3077575d
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/traceability.json
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-11T09:27:22Z
+**Event**: SENSOR_PASSED
+**Fire id**: 3077575d
+**Sensor ID**: traceability
+**Stage slug**: code-generation
+**Output path**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/traceability.json
+**Duration ms**: 227
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-11T09:27:56Z
+**Event**: HOST_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T09:29:58Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/test-results.md
+**Context**: construction > build-and-test > test-results.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-11T09:30:15Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/build-and-test-summary.md
+**Context**: construction > build-and-test > build-and-test-summary.md
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-11T09:30:26Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/memory.md
+**Context**: construction > build-and-test > memory.md
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u3-honest-data
+**Checkpoint**: review-receipt
+**Changed**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-summary.md, aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/traceability.json
+**Recorded**: sha256:0908bfd1f80579957f53d6881d319eb2a86895f812331d06f78ad180ce458dfd
+**Current**: sha256:ac108d8ba9a2c4242ef3b6f8737e17c2f287d33ef21789e65c6c1a17130e83c9
+**Details**: aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/code-summary.md, aidlc/spaces/default/intents/261208-dashboard-value-review/construction/u3-honest-data/code-generation/traceability.json changed after the honest data Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u15-seasonal-patterns
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cypress/e2e/all-dashboards.cy.js, cypress/e2e/dashboards-per-chart/_helpers.js, cypress/e2e/dashboards.cy.js, docs/features/epic-01-parliament-dashboards.md, src/browser/i18n/locales/ar.json, src/browser/i18n/locales/da.json, src/browser/i18n/locales/de.json, src/browser/i18n/locales/en.json, src/browser/i18n/locales/es.json (and 17 more)
+**Recorded**: sha256:23806d1ac1285833529d393abb1d88be71bf601d673f0ce61a16caf4195d47db
+**Current**: sha256:ddc165494e5ca6eff81d7bf80372bfed6eb5e73ec11ce04fba3d5f68930e2370
+**Details**: The seasonal patterns Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u16-anomaly-detection
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/dashboards.cy.js
+**Recorded**: sha256:064657ce0190e031785d80022aa0715c7291507ee57aba2a4095ec7fdc9b9501
+**Current**: sha256:d42b903a3e09d9397e7ff475713888e7a089575c1abc8da899ceaaf189c48727
+**Details**: cypress/e2e/dashboards.cy.js changed after the anomaly detection Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u2-profile-foundation
+**Checkpoint**: review-receipt
+**Changed**: cia-data/summaries/data-dates.json, cia-data/summaries/profile-index.csv, cypress/e2e/profiles.cy.js, docs/features/epic-01-parliament-dashboards.md, profiles/members/0103624617217.html, profiles/members/010392780417.html, profiles/members/0105632258713.html, profiles/members/010643534813.html, profiles/members/0111479807829.html, profiles/members/0111697351426.html (and 399 more)
+**Recorded**: sha256:8980b31875e7e9c0505701cbd308d5d9cad8f28d2f357c28f0f4a1f8cb3fac35
+**Current**: sha256:cb9ea502dea4b28ab0c21c16527cf77319cdadcfcff623d13adb9e2324c2c277
+**Details**: The profile foundation Unit's list of files changed after it was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u9-coalitions
+**Checkpoint**: review-receipt
+**Changed**: vitest.config.js
+**Recorded**: sha256:ff16f928b51cb32e5311d628b898d6582e1043430e85148029ecdec72af4abaf
+**Current**: sha256:39930d581887042ab41047a845f03366eb6db0f70255fb4d6b5aa363b1b60951
+**Details**: vitest.config.js changed after the coalitions Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u12-politician
+**Checkpoint**: review-receipt
+**Changed**: politician-dashboard.html
+**Recorded**: sha256:71345e243409d403dda697d819fecb71fa34f660da600c65811aeee4be892ba7
+**Current**: sha256:d885c71ee29a0f6a73fd258afa736338adba6aca1247c69221bb2654f4b578ce
+**Details**: politician-dashboard.html changed after the politician Unit was reviewed; carrying on.
+
+---
+
+## Change Accepted
+**Timestamp**: 2026-12-11T09:31:06Z
+**Event**: CHANGE_ACCEPTED
+**Stage**: code-generation
+**Unit**: u17-risk
+**Checkpoint**: review-receipt
+**Changed**: cypress/e2e/dashboards-no-scroll.cy.js, cypress/fixtures/csv-contracts.json
+**Recorded**: sha256:fe42ac4fc46921dee77a8446c7b6c660f29065f478f1efd5f235e9ba3cd1857d
+**Current**: sha256:06061eb249cbca12997afac73a64f34df08c6034205c87d7124f3da562c81046
+**Details**: cypress/e2e/dashboards-no-scroll.cy.js, cypress/fixtures/csv-contracts.json changed after the risk Unit was reviewed; carrying on.
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-11T09:31:20Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: build-and-test
+**Next Stage**: none
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/build-instructions.md=not-run; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/build-and-test-summary.md=not-run; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/test-results.md=not-run; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/cross-unit-traceability.md=not-run; required-sections@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/integration-test-instructions.md=not-run; upstream-coverage@aidlc/spaces/default/intents/261208-dashboard-value-review/construction/build-and-test/build-instructions.md=not-run
+**Open Decisions**: 0
+**Question Id**: e063490f
+**Question Type**: gate
+**Question Chat**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question Shows**: sha256:f88f482df64f79bfc186b732122edeb7ade80acdd5b7d05255e62cf78ede24a5
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-11T09:31:52Z
+**Event**: HUMAN_TURN
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: e4c5f8c0
+**Open Questions**: e063490f
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-11T09:31:53Z
+**Event**: QUESTION_REPLIED
+**Session**: 42afb67c-616e-42bb-be3d-61eee8be4fec
+**Question**: Build and Test passed: the build, the full unit and Cypress suites, coverage above the floor, and every requirement covered. Do you approve Build and Test?
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-11T09:32:34Z
+**Event**: GATE_APPROVED
+**Stage**: build-and-test
+**User Input**: Approve
+**Brief Digest**: none
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-11T09:32:34Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+**Validation Basis**: {"graphContract":"sha256:1aed809bd5f1f235d6ab1b1495c41997dd8cc201478d4991c474c4f1638a2b55","inputs":[{"artifact":"code-generation-plan","contentHash":"sha256:3034022d0131e7c59e4db48090bd973a85183f9a2693fa02532f0a04fd1d3729","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:fa1285710f9b9f3d4f7cd354ee061ae5787ae8ba5a71bb6fd80e686c4874c5cf"},{"artifact":"code-summary","contentHash":"sha256:f7cfbee3b30926b8c9da219af6c2b228763c54fa8e6fda13b30627dc55c4ce75","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:e12e630ba64fd3db1ad34da876cf0a3ea04440843e35c6a1344a4de1a8f0f75b"},{"artifact":"unit-test-instructions","contentHash":"sha256:ae52daab2815f3367038b6b9c3d4ce6e48b1a155e3c5c7214852213a9466f2b6","instanceCount":17,"presentCount":17,"producer":"code-generation","required":true,"structureHash":"sha256:e80c11afab73379ba70a49a1e718445000abdb77876d4bcc9e208520e26fc6db"}],"outputs":[{"artifact":"build-and-test-summary","contentHash":"sha256:f806edcd50e28a2ed48ee899d923bb45607447d0f5088198ae03fa43da4a8a8f","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:98efcd4d9ef70c23e12194844239e350c76efc7575780005a629fee124eada0b"},{"artifact":"build-instructions","contentHash":"sha256:d56f7e5e51a07741f4c3dcfe84be25e5399ce547fcd6b547808316b51ef3b72d","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:ebd5ce651b167d9a6053ea8773d7bd17d5fe24d5713cc4c0db4aacb14d71aae6"},{"artifact":"build-test-results","contentHash":"sha256:95a67493892c5135826273d2be6ccc408db65209940e4b0f01e84e4b562688fe","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:829ec62ce75a705f672977113a03ca85cb37ccd149376571ecdf8f4a3ce3c0be"},{"artifact":"cross-unit-traceability","contentHash":"sha256:1e03dbabaf4d82961bd1908c9bee2ba2f02806c4c8a23056f28f01d7cae77024","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":true,"structureHash":"sha256:211ef25c1dea2ddd46d3d1be630abefe06c8b6f9c964f36639ca3e65cccb9945"},{"artifact":"integration-test-instructions","contentHash":"sha256:ff7f8e78148f9271e7e9252bb20b4081e698f7a32deabe9dcbd1994de247a1b1","instanceCount":1,"presentCount":1,"producer":"build-and-test","required":false,"structureHash":"sha256:d9b945a1e5e349b7b58e28082e1c7ea68eb899efc85aa2c4462a1d13f7190cd6"}],"projectType":"brownfield","schema":3}
+**Details**: Stage Build and Test approved by gate
+**Tokens In**: 190
+**Tokens Out**: 47561
+**Cache Read**: 26501176
+**Cache Write**: 156358
+**Cost USD**: 7.50
+**By Model**: opus-5-5=7.50
+**By Agent**: main=7.50
+**Tokens By Model**: opus-5-5=190/47.6k/26.5M/156.4k
+**Tokens By Agent**: main=190/47.6k/26.5M/156.4k
+
+---
+
+## Phase Completion
+**Timestamp**: 2026-12-11T09:32:34Z
+**Event**: PHASE_COMPLETED
+**From phase**: construction
+**To phase**: (end)
+**Stages completed**: 15
+
+---
+
+## Phase Verification
+**Timestamp**: 2026-12-11T09:32:34Z
+**Event**: PHASE_VERIFIED
+**Phase boundary**: construction → end
+
+---
+
+## Workflow Completion
+**Timestamp**: 2026-12-11T09:32:34Z
+**Event**: WORKFLOW_COMPLETED
+**Scope**: ui-redesign
+**Details**: Scope: ui-redesign, 15 stages completed
+**Tokens In**: 11186
+**Tokens Out**: 4786846
+**Cache Read**: 1154644878
+**Cache Write**: 23343565
+**Cost USD**: 456.84
+**By Model**: opus-5-5=449.76; sonnet-5-5=7.09; <synthetic>=null
+**By Agent**: main=150.01; aidlc-product-lead-agent=1.72; aidlc-developer-agent=273.27; general-purpose=16.02; aidlc-architecture-reviewer-agent=5.36; Explore=10.46
+**Tokens By Model**: opus-5-5=10.8k/4.7M/1143.9M/21.4M; sonnet-5-5=356/115k/10.7M/1.9M
+**Tokens By Agent**: main=3.2k/1.1M/362.6M/6.8M; aidlc-product-lead-agent=56/32.6k/1.8M/488k; aidlc-developer-agent=6.6k/3.2M/723.6M/12.7M; general-purpose=532/151.6k/39.9M/999.9k; aidlc-architecture-reviewer-agent=300/82.4k/8.9M/1.5M; Explore=500/132k/17.9M/848.5k
+
+---
