@@ -4,7 +4,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 
 **Stories:** US-0501 to US-0507
 
-**Status (2026-12-11):** 🚧 In progress (4 of 7 stories done; US-0505 to US-0507 planned)
+**Status (2026-12-11):** 🚧 In progress (4 of 7 stories done, 1 in progress; US-0505 and US-0506 planned)
 
 ---
 
@@ -96,7 +96,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Notes:** The picker and empty-state strings were translated during US-0503 and US-0504. The dashboard and profile texts were drafted in the 12 languages during US-0106 (English and Swedish are final); the maintainer added them to this story on 2026-12-11. All other strings were reused from earlier human-reviewed pages.
 - **Dependencies:** US-0504, US-0106.
 
-**US-0507: Retire the article translation workflows** 📋 Planned
+**US-0507: Retire the article translation workflows** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** keep CI free of jobs that no longer apply
@@ -106,5 +106,5 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Complexity:** S
 - **Acceptance Criteria:**
   - [ ] Given `news-translate` and the translation validation workflows, when they are retired or narrowed, then no workflow produces or checks articles outside English and Swedish
-- **Notes:** Workflow changes follow the ISMS change rules.
+- **Notes:** Workflow changes follow the ISMS change rules. On 2026-12-11 the maintainer had the translation check (`translation-validation.yml`, `scripts/validate-translations.ts`) narrowed to the one homepage and English and Swedish articles, on PR #4; `news-translate` and the other translation workflows are still to do.
 - **Dependencies:** US-0502.
