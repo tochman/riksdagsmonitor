@@ -92,21 +92,24 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [ ] Given a finished run, when the publish step runs, then one pull request with the English and Swedish content is opened for the maintainer to review
   - [ ] Given a monthly spend limit set in the Claude Console, when it is reached, then no further AI steps run that month
   - [ ] Given the first runs are started by hand, when they finish, then the tokens and cost of each step are recorded before any schedule is turned on
-- **Notes:** Decided on 2026-12-14: Opus 5.5 for analysis, Sonnet 5.5 for translation, English and Swedish only, starting with one run per weekday. Today each article is one gh-aw run on the Copilot engine with up to 300 turns and a cap of 3,000 AI credits ($30); 13 workflows are scheduled. The steps hand over as workflow artifacts and only the publish step writes to the repository. The prompts still demand HTML in 14 languages (`06-article-generation.md`) and must be fixed first. Worth considering: fetch from the data.riksdagen.se API directly instead of the third-party MCP server on Render. Estimated cost after US-0207: about $1–4 per analysis run (not yet measured). Workflow changes follow the ISMS change rules.
+- **Notes:** Decided on 2026-12-14: Opus 5.5 for analysis (specialist agents and an orchestrator, US-0207), Sonnet 5.5 for translation, English and Swedish only, starting with one run per weekday. Today each article is one gh-aw run on the Copilot engine with up to 300 turns and a cap of 3,000 AI credits ($30); 13 workflows are scheduled. The steps hand over as workflow artifacts and only the publish step writes to the repository. The prompts still demand HTML in 14 languages (`06-article-generation.md`) and must be fixed first. Worth considering: fetch from the data.riksdagen.se API directly instead of the third-party MCP server on Render. Estimated cost after US-0207: about $1–4 per analysis run (not yet measured). Workflow changes follow the ISMS change rules.
 - **Dependencies:** US-0203, US-0207, US-0508.
 
-**US-0207: Slimmer analysis methodology** 📋 Planned
+**US-0207: Specialist analysis agents with an orchestrator** 📋 Planned
 
 - **As a** maintainer
-- **in order to** cut the cost of each analysis run and give readers a focused article
-- **I would like to** have the analysis write only the sections the site shows, from one short guide, in one pass
+- **in order to** get a comprehensive analysis at a cost I can control
+- **I would like to** have specialist agents each analyse one aspect of the day's documents and hand their findings to an orchestrator that writes the article
 - **Epic:** 02 Newsroom
 - **Priority:** High
-- **Complexity:** M
+- **Complexity:** L
 - **Acceptance Criteria:**
-  - [ ] Given an analysis run, when it starts, then the agent reads one guide of about 15–20 KB instead of the 1.8 MB of templates and methodology
-  - [ ] Given an analysis run, when it finishes, then it has written in one pass the executive brief, why it matters, key findings, notes on the top 3–5 documents, what to watch and the risks
+  - [ ] Given a data bundle, when the analysis step runs, then each specialist agent (for example documents, votes and coalitions, economy, outlook and risks) reads only its part of the bundle and a short guide for its role
+  - [ ] Given a specialist has finished, when it reports back, then its handoff follows one shared schema: findings, evidence with document references and links, confidence, and open questions
+  - [ ] Given all handoffs, when the orchestrator runs, then Claude Opus 5.5 writes in English the executive brief, why it matters, key findings, notes on the top 3–5 documents, what to watch and the risks, and cites the specialists' evidence
+  - [ ] Given a specialist fails or returns nothing, when the orchestrator runs, then the article is still written, and the gap is named in the run log, not in the article
   - [ ] Given the quality gate, when it runs, then it checks only for stubs, the executive brief's structure, `validate-article` and English-only text
   - [ ] Given a run folder holding files outside the aggregation order, when the article is assembled, then those files are not published
-- **Notes:** A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Still to decide: whether stakeholders and coalition maths, and the election 2026 analysis, stay as sections.
+  - [ ] Given a run, when it finishes, then the tokens and cost of each specialist and of the orchestrator are recorded
+- **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Still to decide: the exact set of specialists, which model each uses, how they run (a TypeScript orchestrator calling the Claude API, or Claude Managed Agents), and whether stakeholders and coalition maths, and the election 2026 analysis, stay as sections.
 - **Dependencies:** US-0203.
