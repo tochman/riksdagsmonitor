@@ -358,9 +358,11 @@ Repository → Settings → Environments → `production`:
 2. Approve the deploy and watch the run: the harden-runner report lists any network host that was blocked and is needed; add it by name in the workflow.
 3. If the publish step fails because the CLI cannot publish a draft, change the workflow to the fallback `netlify deploy --prod --no-build --dir dist --json` (the same `dist/`, no rebuild) in a follow-up pull request.
 
-### 5. Supabase project (rollout step 2, maintainer only)
+### 5. Supabase project (rollout step 2)
 
-1. Create the project in region **Stockholm (`eu-north-1`)**.
+Migrations, functions and auth settings are deployed with the Supabase CLI by the maintainer, or by Claude when the maintainer asks; never by a workflow. Secrets are set only by the maintainer.
+
+1. The project is `riksdagsmonitor` (ref `sgjqjmsrxdpoesejfqea`) in region **Ireland (`eu-west-1`, EU)**, created 2026-12-14 and used for riksdagsmonitor only. Link it with `supabase link --project-ref sgjqjmsrxdpoesejfqea`.
 2. Apply `supabase/migrations/` and deploy the functions in `supabase/functions/` with the Supabase CLI.
 3. Set the function secrets with the Supabase CLI, including `SITE_ORIGIN=https://riksdagsmonitor.netlify.app` and the Stripe **live** keys.
 4. Auth: Site URL `https://riksdagsmonitor.netlify.app`, redirect `https://riksdagsmonitor.netlify.app/api/auth-callback`.

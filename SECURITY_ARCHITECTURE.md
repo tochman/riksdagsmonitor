@@ -3492,7 +3492,7 @@ All agentic workflows execute behind a **Squid proxy** with domain allow-list en
 | Supply chain | Actions pinned to full SHAs; Netlify CLI pinned by lockfile, `--ignore-scripts`, Dependabot |
 | Integrity | Draft probed before publish; published deploy id verified; production probed; newest-wins guard |
 | Response headers | `netlify.toml`: HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`; CSP stays in each page's `<meta>` |
-| Same-origin API | `/api/*` forwarded by Netlify to the Supabase Edge Functions on the same address, so the HttpOnly session cookies (no `Domain` attribute) reach them; Supabase deployed only by the maintainer with the Supabase CLI, in region `eu-north-1` |
+| Same-origin API | `/api/*` forwarded by Netlify to the Supabase Edge Functions on the same address, so the HttpOnly session cookies (no `Domain` attribute) reach them; Supabase project `sgjqjmsrxdpoesejfqea` in region `eu-west-1` (Ireland, EU), used for riksdagsmonitor only; migrations, functions and auth settings deployed with the Supabase CLI by the maintainer or by Claude at the maintainer's request, never by a workflow; secrets set only by the maintainer |
 | Recovery | Manual one-click restore of the previous Netlify deploy, no rebuild; the run summary names the restore target |
 | Testing | Weekly OWASP ZAP and Lighthouse target `riksdagsmonitor.netlify.app`; `/api/` is excluded from the ZAP active scan before `/api/*` is enabled |
 
