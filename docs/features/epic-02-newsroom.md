@@ -2,9 +2,9 @@
 
 An automated newsroom that writes analysis articles about the Riksdag's and the Government's work. Scheduled GitHub agentic workflows download the source documents, write the analysis under `analysis/daily/`, pass an automatic quality check and turn the result into articles in English and Swedish. The newsroom has been paused on purpose since June 2026; the archive stays online.
 
-**Stories:** US-0201 to US-0207
+**Stories:** US-0201 to US-0208
 
-**Status (2026-12-14):** 📋 Planned (5 of 7 stories done; newsroom paused since June 2026; US-0206 and US-0207 planned)
+**Status (2026-12-14):** 📋 Planned (5 of 8 stories done; newsroom paused since June 2026; US-0206 to US-0208 planned)
 
 ---
 
@@ -104,12 +104,27 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Priority:** High
 - **Complexity:** L
 - **Acceptance Criteria:**
-  - [ ] Given a data bundle, when the analysis step runs in GitHub Actions, then a TypeScript orchestrator starts the specialist agents in parallel through the Claude API, and each specialist agent (Claude Sonnet 5.5) (for example documents, votes and coalitions, economy, outlook and risks) reads only its part of the bundle and a short guide for its role
+  - [ ] Given a data bundle, when the analysis step runs in GitHub Actions with the documents, votes and coalitions, economy, outlook and risks, and stakeholders specialists, then a TypeScript orchestrator starts the specialist agents in parallel through the Claude API, and each specialist agent (Claude Sonnet 5.5) reads only its part of the bundle and a short guide for its role
   - [ ] Given a specialist has finished, when it reports back, then its handoff follows one shared schema: findings, evidence with document references and links, confidence, and open questions
   - [ ] Given all handoffs, when the orchestrator runs, then Claude Opus 5.5 writes in English the executive brief, why it matters, key findings, notes on the top 3–5 documents, what to watch and the risks, and cites the specialists' evidence
   - [ ] Given a specialist fails or returns nothing, when the orchestrator runs, then the article is still written, and the gap is named in the run log, not in the article
   - [ ] Given the quality gate, when it runs, then it checks only for stubs, the executive brief's structure, `validate-article` and English-only text
   - [ ] Given a run folder holding files outside the aggregation order, when the article is assembled, then those files are not published
   - [ ] Given a run, when it finishes, then the tokens and cost of each specialist and of the orchestrator are recorded
-- **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Decided on 2026-12-14: a TypeScript orchestrator, Sonnet 5.5 specialists, Opus 5.5 for the orchestrator. GitHub Actions rather than a Supabase Edge Function, because a run takes several minutes, well past an Edge Function's time limit, and it needs the repository's scripts and a pull request. Still to decide: the exact set of specialists, and whether stakeholders and coalition maths, and the election 2026 analysis, stay as sections.
+- **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Decided on 2026-12-14: a TypeScript orchestrator, Sonnet 5.5 specialists, Opus 5.5 for the orchestrator. GitHub Actions rather than a Supabase Edge Function, because a run takes several minutes, well past an Edge Function's time limit, and it needs the repository's scripts and a pull request. Specialists in every run, decided on 2026-12-14: documents, votes and coalitions, economy, outlook and risks, and stakeholders. The election 2026 specialist runs once only (US-0208).
 - **Dependencies:** US-0203.
+
+**US-0208: One analysis of the 2026 election** 📋 Planned
+
+- **As a** reader
+- **in order to** understand the result of the September 2026 election and what it means for the Riksdag
+- **I would like to** read one article that looks back at the election, written once with an election specialist
+- **Epic:** 02 Newsroom
+- **Priority:** Medium
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given the maintainer starts the analysis by hand with the election option, when it runs, then an election 2026 specialist (Claude Sonnet 5.5) joins the other specialists and hands over the result, seat changes, government formation and what they mean for the coming term, with sources such as val.se and data.riksdagen.se
+  - [ ] Given the handoffs, when the orchestrator (Claude Opus 5.5) runs, then it writes one article in English, translated into Swedish (US-0508), and opens one pull request
+  - [ ] Given the scheduled daily runs, when they run, then the election specialist is not part of them
+- **Notes:** Decided on 2026-12-14: the election is over, so one run is enough. The archive stops on 2026-06-13, before the election, so this article bridges the gap. The `news-election-cycle` workflow is already started by hand only and is replaced by this run.
+- **Dependencies:** US-0206, US-0207, US-0508.
