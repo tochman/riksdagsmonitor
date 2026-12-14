@@ -19,6 +19,8 @@
 **📋 Document Owner:** CEO | **📄 Version:** 1.0 | **📅 Last Updated:** 2026-02-18 (UTC)  
 **🔄 Review Cycle:** Per release | **🏢 Owner:** Hack23 AB (Org.nr 559534-7807) | **🏷️ Classification:** 🟢 Public
 
+> **⚠️ Superseded (2026-12-14, US-0906).** This is the earlier release and deploy process, for AWS S3/CloudFront at riksdagsmonitor.com. The project no longer deploys there: `riksdagsmonitor.netlify.app` is the only deploy. The current process is [RELEASE_PROCESS.md](RELEASE_PROCESS.md). `deploy-s3.yml` stays in the repository, untouched and unused. This copy is kept for reference.
+
 This guide describes how to create releases for Riksdagsmonitor with full attestations and documentation-as-code.
 
 ## Table of Contents
