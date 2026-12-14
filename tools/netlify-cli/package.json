@@ -1,0 +1,9 @@
+{
+  "name": "riksdagsmonitor-netlify-cli",
+  "private": true,
+  "description": "Pinned Netlify CLI for .github/workflows/deploy-netlify.yml. Installed with npm ci --ignore-scripts from the lockfile beside it; updated through Dependabot pull requests.",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "netlify-cli": "27.29.0"
+  }
+}

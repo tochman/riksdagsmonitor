@@ -3464,6 +3464,29 @@ The RiR follow-up tracker matches government *skrivelse* responses against Natio
 
 ---
 
+## ☁️ Netlify Hosting — STRIDE Threats (US-0906)
+
+From 2026-12-14 the site is deployed only to Netlify (`https://riksdagsmonitor.netlify.app`) by `.github/workflows/deploy-netlify.yml`; AWS S3/CloudFront is no longer used by this project. Process: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+
+| STRIDE | Threat | Control | Residual |
+|---|---|---|---|
+| Spoofing | A workflow run deploys unapproved or unreviewed code | Deploy job runs only on `main`, in the GitHub environment `production` with the maintainer as required reviewer and a `main`-only branch policy; no `pull_request` trigger | Low |
+| Tampering | A partial or broken build is published | Build verification and Mermaid checks before upload; the draft is probed before publish; the published deploy id is compared with the probed one; production probed after publish | Low |
+| Tampering | An older commit is published after a newer one ("stale approval") | Newest-wins guard ends a run whose commit is no longer the head of `main` | Low |
+| Information disclosure | The Netlify access token leaks (it has whole-account access) | Token only in `production` environment secrets, mapped only on the steps that call Netlify; 90-day expiry; the CLI's JSON is never printed whole; harden-runner `block` egress | **Accepted, see below** |
+| Denial of service | Netlify credits run out and the site stops until next month | Personal plan (about 50 production deploys a month); one approval per deploy acts as a throttle; usage checked by hand | Low |
+| Elevation of privilege | A compromised Netlify CLI release | CLI pinned in `tools/netlify-cli/package-lock.json` with integrity hashes, installed with `--ignore-scripts`; updates only through reviewed Dependabot pull requests | Medium (accepted, see below) |
+
+### Accepted risk: `*.netlify.app` egress while the deploy job holds the token
+
+Each draft deploy has its own `*.netlify.app` address, which the deploy job must probe before publishing. The job therefore allows outbound traffic to any `*.netlify.app` host while the Netlify token is in its environment. A compromised package inside the pinned CLI could send the token to an attacker-controlled Netlify site. Moving the probes into a job without the token would need a second approval for every merge. The maintainer accepted this risk on 2026-12-14 (US-0906, infrastructure design Q1). The risk is limited by:
+- the integrity-pinned lockfile;
+- `--ignore-scripts`;
+- reviewed Dependabot updates;
+- the 90-day token, which the maintainer revokes in Netlify at once if a leak is suspected.
+
+---
+
 ## 🔗 Hack23 Ecosystem
 
 <table>

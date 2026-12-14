@@ -44,3 +44,24 @@ updates:
     exclude: ["*"]
   exclude-paths:
     - "docs/**"
+
+# Pinned Netlify CLI for .github/workflows/deploy-netlify.yml (US-0906).
+# Same settings as the root npm entry; each update is a reviewed pull request,
+# and merging it runs an ordinary deploy, the first real test of the new CLI.
+- directory: /tools/netlify-cli
+  groups:
+    production-dependencies:
+      dependency-type: production
+      update-types:
+      - minor
+      - patch
+  labels:
+  - dependencies
+  - npm
+  open-pull-requests-limit: 10
+  package-ecosystem: npm
+  schedule:
+    interval: daily
+  cooldown:
+    default-days: 1
+    exclude: ["*"]

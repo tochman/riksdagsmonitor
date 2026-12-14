@@ -47,15 +47,15 @@
 # Email link: the magic-link email template must link to the callback with
 # the token hash, for example
 #   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
-# (RedirectTo is https://riksdagsmonitor.com/api/auth-callback?returnTo=...).
+# (RedirectTo is https://riksdagsmonitor.netlify.app/api/auth-callback?returnTo=...).
 
 project_id = "riksdagsmonitor"
 
 [auth]
 enabled = true
-site_url = "https://riksdagsmonitor.com"
+site_url = "https://riksdagsmonitor.netlify.app"
 # The email link lands on the auth-callback function only.
-additional_redirect_urls = ["https://riksdagsmonitor.com/api/auth-callback"]
+additional_redirect_urls = ["https://riksdagsmonitor.netlify.app/api/auth-callback"]
 # Access tokens live one hour (matches the rm_access cookie).
 jwt_expiry = 3600
 enable_refresh_token_rotation = true
@@ -73,6 +73,9 @@ enable_signup = true
 enable_confirmations = false
 double_confirm_changes = true
 otp_expiry = 3600
+# At most one sign-in email per address per minute (the CLI default for
+# local development is one second, which would let anyone flood an inbox).
+max_frequency = "1m0s"
 
 # Cookie-based functions: the session lives in HttpOnly cookies, not in an
 # Authorization header, so the platform JWT check is off and each function

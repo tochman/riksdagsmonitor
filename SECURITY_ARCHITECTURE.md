@@ -3478,6 +3478,26 @@ All agentic workflows execute behind a **Squid proxy** with domain allow-list en
 
 ---
 
+## ☁️ Netlify Hosting Security Architecture (US-0906)
+
+**Status (2026-12-14):** the site is deployed only to Netlify (`https://riksdagsmonitor.netlify.app`). AWS S3/CloudFront and the GitHub OIDC role are no longer used by this project, and `deploy-s3.yml` stays in the repository unused. Threats: [THREAT_MODEL.md](THREAT_MODEL.md) § Netlify Hosting. Process: [RELEASE_PROCESS.md](RELEASE_PROCESS.md).
+
+| Layer | Control |
+|---|---|
+| Change control | Pull request, human review, DCO sign-off; Normal change approved by the maintainer |
+| CI gate | Deploy starts only after Quality Checks succeeds on the `main` commit; the build waits for TypeScript & JavaScript Testing on the same commit |
+| Build | GitHub Actions only, no secrets, `contents: read` + `actions: read`, harden-runner `block`; Netlify never builds |
+| Approval | GitHub environment `production`: the maintainer is the required reviewer; `main` only |
+| Secrets | `NETLIFY_AUTH_TOKEN` (90-day personal access token) and `NETLIFY_SITE_ID` only as `production` environment secrets; none in `netlify.toml` or the repository |
+| Supply chain | Actions pinned to full SHAs; Netlify CLI pinned by lockfile, `--ignore-scripts`, Dependabot |
+| Integrity | Draft probed before publish; published deploy id verified; production probed; newest-wins guard |
+| Response headers | `netlify.toml`: HSTS, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`; CSP stays in each page's `<meta>` |
+| Same-origin API | `/api/*` forwarded by Netlify to the Supabase Edge Functions on the same address, so the HttpOnly session cookies (no `Domain` attribute) reach them; Supabase project `sgjqjmsrxdpoesejfqea` in region `eu-west-1` (Ireland, EU), used for riksdagsmonitor only; migrations, functions and auth settings deployed with the Supabase CLI by the maintainer or by Claude at the maintainer's request, never by a workflow; secrets set only by the maintainer |
+| Recovery | Manual one-click restore of the previous Netlify deploy, no rebuild; the run summary names the restore target |
+| Testing | Weekly OWASP ZAP and Lighthouse target `riksdagsmonitor.netlify.app`; `/api/` is excluded from the ZAP active scan before `/api/*` is enabled |
+
+---
+
 ## 🔗 Hack23 Ecosystem
 
 <table>

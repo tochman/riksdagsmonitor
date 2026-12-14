@@ -6,20 +6,20 @@
 
 <p align="center">
   <strong>📦 Auditable Releases with Full Supply-Chain Provenance</strong><br>
-  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · GitHub Pages Docs · Separate Manual Production Deploy</em>
+  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · GitHub Pages Docs · Approved Netlify Deploy</em>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Owner-CEO-0A66C2?style=for-the-badge" alt="Owner"/>
-  <img src="https://img.shields.io/badge/Version-1.0-555?style=for-the-badge" alt="Version"/>
-  <img src="https://img.shields.io/badge/Effective-2026--02--18-success?style=for-the-badge" alt="Effective Date"/>
+  <img src="https://img.shields.io/badge/Version-2.0-555?style=for-the-badge" alt="Version"/>
+  <img src="https://img.shields.io/badge/Effective-2026--12--14-success?style=for-the-badge" alt="Effective Date"/>
   <img src="https://img.shields.io/badge/Review-Per_Release-orange?style=for-the-badge" alt="Review Cycle"/>
 </p>
 
-**📋 Document Owner:** CEO | **📄 Version:** 1.0 | **📅 Last Updated:** 2026-02-18 (UTC)  
+**📋 Document Owner:** CEO | **📄 Version:** 2.0 | **📅 Last Updated:** 2026-12-14 (UTC)  
 **🔄 Review Cycle:** Per release | **🏢 Owner:** Hack23 AB (Org.nr 559534-7807) | **🏷️ Classification:** 🟢 Public
 
-This guide describes how to create releases for Riksdagsmonitor with full attestations and documentation-as-code.
+This guide describes how to create releases for Riksdagsmonitor with full attestations and documentation-as-code, and how the site is deployed to Netlify (US-0906). The earlier AWS S3/CloudFront process is kept in [RELEASE_PROCESS-aws.md](RELEASE_PROCESS-aws.md) for reference.
 
 ## Table of Contents
 
@@ -30,8 +30,11 @@ This guide describes how to create releases for Riksdagsmonitor with full attest
 5. [Documentation as Code](#documentation-as-code)
 6. [Security & Attestations](#security--attestations)
 7. [Deployment](#deployment)
-8. [Verification](#verification)
-9. [Troubleshooting](#troubleshooting)
+8. [One-time setup](#one-time-setup)
+9. [Token renewal](#token-renewal)
+10. [Rollback](#rollback)
+11. [Verification](#verification)
+12. [Troubleshooting](#troubleshooting)
 
 ## Overview
 
@@ -95,7 +98,7 @@ The release workflow consists of 3 jobs:
 4. Build and publish npm package with provenance
 5. Display release summary
 
-The release workflow does not deploy to S3/CloudFront. Production is updated by a separate, manual run of `deploy-s3.yml` (see [Deployment](#deployment)).
+The release workflow does not deploy the site. Production is updated by the approved Netlify deploy of `main` (see [Deployment](#deployment)).
 
 **Duration**: ~5-10 minutes
 
@@ -216,11 +219,11 @@ docs/
 
 ### Accessing Documentation
 
-- **Documentation Hub**: https://riksdagsmonitor.com/docs/
-- **API Documentation**: https://riksdagsmonitor.com/docs/api/
-- **Test Coverage**: https://riksdagsmonitor.com/docs/coverage/
-- **E2E Reports**: https://riksdagsmonitor.com/docs/cypress/
-- **Dependencies**: https://riksdagsmonitor.com/docs/dependencies/
+- **Documentation Hub**: https://riksdagsmonitor.netlify.app/docs/
+- **API Documentation**: https://riksdagsmonitor.netlify.app/docs/api/
+- **Test Coverage**: https://riksdagsmonitor.netlify.app/docs/coverage/
+- **E2E Reports**: https://riksdagsmonitor.netlify.app/docs/cypress/
+- **Dependencies**: https://riksdagsmonitor.netlify.app/docs/dependencies/
 
 ## Security & Attestations
 
@@ -273,44 +276,128 @@ sha256sum -c riksdagsmonitor-v1.0.0.zip.sha256
 
 ### A release does not deploy production
 
-`release.yml` builds, tests, attests and publishes a release, and deploys the generated documentation (`docs/`) to GitHub Pages. It does **not** deploy the site to S3/CloudFront.
+`release.yml` builds, tests, attests and publishes a release, and deploys the generated documentation (`docs/`) to GitHub Pages. It does **not** deploy the site.
 
-### Production deploys: a separate manual run of `deploy-s3.yml`
+### Production: Netlify, deployed on merge with the maintainer's approval
 
-Production (https://riksdagsmonitor.com) is updated only when the maintainer (repository owner) manually dispatches `deploy-s3.yml` (`workflow_dispatch`). It authenticates to AWS through the GitHub OIDC role, syncs the build to S3 with the cache headers below, invalidates CloudFront, and then probes the production domain; a failed probe fails the deploy. To roll back, re-dispatch `deploy-s3.yml` from a known-good commit.
+- **URL**: https://riksdagsmonitor.netlify.app (the only deploy; AWS S3/CloudFront and `riksdagsmonitor.com` are no longer used by this project)
+- **Workflow**: `.github/workflows/deploy-netlify.yml`
+- **Plan**: Netlify Personal (1,000 credits a month; a production deploy costs 15 credits)
 
-#### Primary: AWS S3/CloudFront
+How a change reaches production:
 
-- **URL**: https://riksdagsmonitor.com
-- **Infrastructure**: S3 bucket + CloudFront CDN
-- **Benefits**: 
-  - Global CDN (low latency worldwide)
-  - Custom cache headers (1 hour HTML, 1 year assets)
-  - CloudFront edge locations
-  - 99.9% SLA
+1. The pull request is reviewed and squash-merged into `main`.
+2. **Quality Checks** runs on the `main` commit. When it succeeds, `deploy-netlify.yml` starts.
+3. **build** (no secrets) waits for **TypeScript & JavaScript Testing** on the same commit (up to 45 minutes; commits with no code change have no test run), builds the site with the same steps as the old `deploy-s3.yml`, verifies the output and keeps `dist/` for 3 days.
+4. **deploy** waits for the maintainer's approval in the GitHub environment `production` (Actions → the run → *Review deployments* → Approve).
+5. After approval the deploy job:
+   - stops without publishing if a newer commit is already on `main` ("Superseded"; approve the newer run instead);
+   - uploads a **draft** deploy (`netlify deploy --no-build`), which has its own address;
+   - probes the Mermaid runtime on the draft (10 tries, 15 seconds apart); a failure publishes nothing;
+   - records the deploy that is live now as the **restore target**;
+   - publishes the probed draft (`restoreSiteDeploy`, nothing uploaded again), checks that production serves it, and probes production.
+6. The run summary shows the commit, deploy id, draft address, restore target and result.
 
-#### Backup: GitHub Pages (disaster-recovery mirror)
+Only the maintainer approves production. Netlify never builds: builds are stopped in the site settings and every upload uses `--no-build`.
 
-- **URL**: https://hack23.github.io/riksdagsmonitor (via main branch)
-- **Infrastructure**: GitHub Pages
-- **Benefits**:
-  - Free hosting
-  - Automatic SSL
-  - Version control integration
-  - Disaster recovery
+The maintainer can also start the workflow by hand on `main` (Actions → *Deploy to Netlify* → *Run workflow*); the same checks, approval and probes apply.
+
+#### Queued merges
+
+Builds of later merges run in parallel; deploys queue in the group `netlify-production`. While one deploy waits for approval, at most one newer deploy waits behind it, and a still newer one replaces that. Approve or reject the oldest waiting run first: an old run you approve stops as "Superseded" without publishing.
+
+#### Credits
+
+Check Netlify → Team → Usage when merging often. About 50 production deploys fit in a month on the Personal plan. Whether drafts also cost credits is to be confirmed on the account before the first deploy; if they do, about 25 fit. When credits run out, the site stops until the next month.
+
+#### `/api/*` and Supabase
+
+`netlify.toml` forwards `/api/*` to the Supabase Edge Functions once the Supabase project exists (rollout step 3 below). Only the maintainer deploys Supabase functions, migrations and secrets, by hand with the Supabase CLI; no workflow does. A Netlify restore never touches Supabase, so Supabase changes are kept backward-compatible with the previous site deploy.
+
+### Backup: GitHub Pages (documentation)
+
+`release.yml` still deploys `docs/` to GitHub Pages.
 
 ### Cache Strategy
 
-Optimized cache headers for performance:
+Set in `netlify.toml`:
 
-- **HTML files**: `max-age=3600, must-revalidate` (1 hour)
-- **CSS/JS/Images**: `max-age=31536000, immutable` (1 year)
-- **Metadata (XML/JSON)**: `max-age=86400` (1 day)
-- **Documentation**: `max-age=86400` (1 day)
+- **Pages**: Netlify's default (revalidated on every visit)
+- **Fingerprinted build assets (`/assets/*`)**: `public, max-age=31536000, immutable`
+- **Service worker (`/sw.js`)**: `no-cache`
 
-### CloudFront Invalidation
+## One-time setup
 
-After each `deploy-s3.yml` run, CloudFront cache is invalidated (`/*`) to ensure fresh content.
+Done once by the maintainer, in this order. Nothing here is automated.
+
+### 1. Netlify site
+
+1. In the Netlify site **riksdagsmonitor** (`riksdagsmonitor.netlify.app`): Site configuration → Build & deploy → **Stop builds** (the site is not linked to the repository for building).
+2. Note the **Site ID** (Site configuration → General → Site details).
+3. Confirm the plan is **Personal**, and check under Usage how drafts, failed deploys and restores are counted. Record the result here.
+4. Confirm how long the deploy history is kept, since rollback restores from it.
+
+### 2. Netlify access token
+
+1. User settings → Applications → Personal access tokens → **New access token**, expiry **90 days**, named `github-actions-riksdagsmonitor`.
+2. Write the expiry date in [Token renewal](#token-renewal) and set a calendar reminder 7 days before it.
+
+### 3. GitHub environment `production`
+
+Repository → Settings → Environments → `production`:
+
+- **Required reviewers**: the maintainer.
+- **Prevent self-review**: **off** (the maintainer both merges and approves; with it on, nobody could approve).
+- **Deployment branches and tags**: selected branches, `main` only.
+- **Wait timer**: none.
+- **Environment secrets**: `NETLIFY_AUTH_TOKEN` (the token) and `NETLIFY_SITE_ID` (the Site ID). Never as repository secrets, never in `netlify.toml` or any file.
+
+### 4. First deploy (rollout step 1)
+
+1. Merge the US-0906 pull request.
+2. Approve the deploy and watch the run: the harden-runner report lists any network host that was blocked and is needed; add it by name in the workflow.
+3. If the publish step fails because the CLI cannot publish a draft, change the workflow to the fallback `netlify deploy --prod --no-build --dir dist --json` (the same `dist/`, no rebuild) in a follow-up pull request.
+
+### 5. Supabase project (rollout step 2)
+
+Migrations, functions and auth settings are deployed with the Supabase CLI by the maintainer, or by Claude when the maintainer asks; never by a workflow. Secrets are set only by the maintainer.
+
+1. The project is `riksdagsmonitor` (ref `sgjqjmsrxdpoesejfqea`) in region **Ireland (`eu-west-1`, EU)**, created 2026-12-14 and used for riksdagsmonitor only. Link it with `supabase link --project-ref sgjqjmsrxdpoesejfqea`.
+2. Apply `supabase/migrations/` and deploy the functions in `supabase/functions/` with the Supabase CLI.
+3. Set the function secrets with the Supabase CLI, including `SITE_ORIGIN=https://riksdagsmonitor.netlify.app` and the Stripe **live** keys.
+4. Auth: Site URL `https://riksdagsmonitor.netlify.app`, redirect `https://riksdagsmonitor.netlify.app/api/auth-callback`.
+5. Stripe: webhook endpoint `https://riksdagsmonitor.netlify.app/api/stripe-webhook`.
+
+### 6. Enable `/api/*` (rollout step 3)
+
+1. In a pull request: uncomment the `[[redirects]]` rule in `netlify.toml` with the project ref, and set `site_url` and the redirect address in `supabase/config.toml` to `riksdagsmonitor.netlify.app`.
+2. **Before merging it**, exclude `/api/` from the weekly OWASP ZAP active scan (`zap-scan.yml`), so the scan never creates accounts or Stripe checkouts against the live keys.
+3. Merge and approve the deploy.
+
+### 7. End-to-end check (rollout step 4, FR6)
+
+Sign up, sign in, open the members area, start a Stripe checkout and cancel it before paying, sign out. Record the result.
+
+## Token renewal
+
+| Field | Value |
+|---|---|
+| Token name | `github-actions-riksdagsmonitor` |
+| Created | (fill in at setup) |
+| Expires | (fill in at setup, 90 days later) |
+| Reminder | 7 days before expiry |
+
+To renew: create a new 90-day token (step 2 above), replace `NETLIFY_AUTH_TOKEN` in the `production` environment, revoke the old token in Netlify, and update this table. An expired token fails the deploy at *Check the Netlify token* with a message saying so.
+
+## Rollback
+
+| Situation | Action | Rebuild | Credits |
+|---|---|---|---|
+| Production probe failed, or a bad deploy found later | Netlify → Deploys → the **restore target** from the run summary (or the previous deploy) → **Publish deploy** | No | None (to be confirmed) |
+| Netlify UI unavailable | From the maintainer's machine: `netlify api restoreSiteDeploy --data '{"site_id":"<id>","deploy_id":"<restore target>"}'` | No | None |
+| A bad commit must not be deployed again | Revert it on `main`; the next approved run deploys the revert | Yes | 15 |
+
+Restoring is manual on purpose: an automatic restore would be a production change nobody approved. A restore never changes Supabase.
 
 ## Verification
 
@@ -323,27 +410,22 @@ After a release, verify:
 - [ ] Release notes generated
 - [ ] Attestations available
 
-### 2. Primary Deployment (S3/CloudFront, after the separate `deploy-s3.yml` run)
+### 2. Production (Netlify, after the approved deploy of the release commit)
 
-- [ ] Visit https://riksdagsmonitor.com
+- [ ] The `deploy-netlify.yml` run for the commit succeeded, with both probes green
+- [ ] Visit https://riksdagsmonitor.netlify.app
 - [ ] Verify application loads
 - [ ] Check version in footer or version.txt
 - [ ] Test key functionality
 
-### 3. Backup Deployment (GitHub Pages)
+### 3. Documentation
 
-- [ ] Visit GitHub Pages URL
-- [ ] Verify application loads
-- [ ] Compare with primary deployment
-
-### 4. Documentation
-
-- [ ] Visit https://riksdagsmonitor.com/docs/
+- [ ] Visit https://riksdagsmonitor.netlify.app/docs/
 - [ ] Check API documentation
 - [ ] Review coverage report
 - [ ] Verify E2E test reports
 
-### 5. Attestations
+### 4. Attestations
 
 ```bash
 # Verify build provenance
@@ -383,19 +465,22 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 2. Check artifact was uploaded correctly
 3. Review SBOM action logs
 
-### S3 Deployment Failure
+### Netlify Deploy Failure
 
-**Symptom**: A `deploy-s3.yml` run fails during S3 sync (the release workflow itself never syncs to S3)
+**Symptom**: A `deploy-netlify.yml` run fails (GitHub emails the maintainer)
 
-**Common Causes**:
-- AWS credentials expired
-- S3 bucket not accessible
-- CloudFront distribution not found
+| Failed step | Meaning | What to do |
+|---|---|---|
+| Check the tests passed on this commit | The unit tests failed or ran over 45 minutes on that commit | Fix on `main`; the next merge deploys |
+| Verify build artifacts / Mermaid runtime | The build output is incomplete | Fix the build; nothing was uploaded |
+| Download site | The build expired (approval later than 3 days) | Re-run the workflow |
+| Check the Netlify token | The token expired or was revoked | [Token renewal](#token-renewal), then re-run |
+| Upload a draft deploy | Netlify refused the upload (for example credits used up) | Check Netlify → Usage and the log |
+| Probe the draft | The draft does not serve the Mermaid runtime | Nothing was published; investigate the build |
+| Publish the draft / Verify the published deploy | Publishing failed or production serves another deploy | Check Netlify → Deploys; restore the restore target if needed |
+| Probe production | Production does not serve the Mermaid runtime | [Rollback](#rollback) to the restore target |
 
-**Solution**:
-1. Verify AWS OIDC role configuration
-2. Check S3 bucket exists and is accessible
-3. Verify CloudFront distribution ID
+A run that ends as **Superseded** is not a failure: a newer commit is on `main`, so approve that run instead.
 
 ### Documentation Not Generated
 
@@ -437,7 +522,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 
 ### After Release
 
-1. ✅ Once the maintainer has run `deploy-s3.yml`, verify deployment on both primary and backup
+1. ✅ Once the maintainer has approved the Netlify deploy of the release commit, verify https://riksdagsmonitor.netlify.app
 2. ✅ Test key functionality
 3. ✅ Review documentation
 4. ✅ Announce release to stakeholders
@@ -447,7 +532,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 
 - [ ] All GitHub Actions pinned to SHA
 - [ ] Harden-runner enabled
-- [ ] OIDC authentication for AWS (no long-lived credentials)
+- [ ] Netlify token only in the `production` environment, 90-day expiry, renewal date recorded
 - [ ] Least privilege permissions
 - [ ] Attestations generated and verifiable
 - [ ] SBOM included
@@ -481,7 +566,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 </tr>
 <tr>
 <td valign="top">
-🗳️ <a href="https://riksdagsmonitor.com">Riksdagsmonitor</a> — Swedish Parliament intelligence<br>
+🗳️ <a href="https://riksdagsmonitor.netlify.app">Riksdagsmonitor</a> — Swedish Parliament intelligence<br>
 🇪🇺 <a href="https://www.euparliamentmonitor.com">EU Parliament Monitor</a> — European coverage<br>
 🕵️ <a href="https://www.hack23.com/cia">Citizen Intelligence Agency</a> — political-data engine<br>
 🌐 <a href="https://www.hack23.com">Hack23 AB</a> — corporate site<br>

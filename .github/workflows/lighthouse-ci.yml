@@ -12,7 +12,7 @@ on:
       url:
         description: 'URL to audit (default: production site)'
         type: string
-        default: 'https://riksdagsmonitor.com'
+        default: 'https://riksdagsmonitor.netlify.app'
         required: false
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
             nodejs.org:443
             objects.githubusercontent.com:443
             registry.npmjs.org:443
-            riksdagsmonitor.com:443
+            riksdagsmonitor.netlify.app:443
             storage.googleapis.com:443
       
       - name: Checkout repository
@@ -57,14 +57,14 @@ jobs:
       - name: Prepare audit URLs
         id: urls
         run: |
-          TARGET_URL="${{ github.event.inputs.url || 'https://riksdagsmonitor.com' }}"
+          TARGET_URL="${{ github.event.inputs.url || 'https://riksdagsmonitor.netlify.app' }}"
           echo "target_url=$TARGET_URL" >> $GITHUB_OUTPUT
           
           # On the production base, also audit the news list, one article,
           # Learn and the privacy page (U4, AC1.7.1), and the dashboard hub,
           # the party dashboard and one new view (U5, AC1.7.1). index_sv.html
           # no longer exists: the homepage is translated in the browser.
-          PROD_BASE_URL="https://riksdagsmonitor.com"
+          PROD_BASE_URL="https://riksdagsmonitor.netlify.app"
           NORMALIZED_TARGET="${TARGET_URL%/}"
           if [ "$NORMALIZED_TARGET" = "$PROD_BASE_URL" ]; then
             echo "news_url=$NORMALIZED_TARGET/news/" >> $GITHUB_OUTPUT

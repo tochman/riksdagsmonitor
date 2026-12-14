@@ -28,7 +28,7 @@ on:
       url:
         description: 'Target URL to scan (default: production site)'
         type: string
-        default: 'https://riksdagsmonitor.com'
+        default: 'https://riksdagsmonitor.netlify.app'
         required: false
 
 permissions:
@@ -60,7 +60,7 @@ jobs:
       - name: Resolve target URL
         id: target
         run: |
-          TARGET_URL="${{ github.event.inputs.url || 'https://riksdagsmonitor.com' }}"
+          TARGET_URL="${{ github.event.inputs.url || 'https://riksdagsmonitor.netlify.app' }}"
           echo "url=${TARGET_URL}" >> "$GITHUB_OUTPUT"
           echo "🎯 ZAP target: ${TARGET_URL}"
 
