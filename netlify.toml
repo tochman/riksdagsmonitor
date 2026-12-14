@@ -23,6 +23,8 @@
 
 [build.environment]
   NODE_VERSION = "26"
+  # The build needs no Cypress; skipping its binary download saves install time.
+  CYPRESS_INSTALL_BINARY = "0"
 
 # `/api/*` is served by the Supabase Edge Functions in `supabase/functions/`.
 # Once the Supabase project exists, forward it on the same address so the
