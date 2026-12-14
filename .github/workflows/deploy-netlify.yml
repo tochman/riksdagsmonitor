@@ -210,14 +210,16 @@ jobs:
       - name: Build with Vite
         run: npm run build
 
-      # Copied from deploy-s3.yml (wording about S3 adjusted).
+      # Copied from deploy-s3.yml (wording about S3 adjusted). The sitemap
+      # and Political Intelligence pages are generated in English and
+      # Swedish only (articles are EN/SV), so only those two are checked;
+      # deploy-s3.yml still expects the Arabic ones and is left unused.
       - name: Verify build artifacts
         run: |
           echo "Verifying Vite build output..."
           for f in dist/index.html dist/rss.xml dist/sitemap.xml dist/sitemap.html \
-                   dist/sitemap_sv.html dist/sitemap_ar.html \
-                   dist/political-intelligence.html dist/political-intelligence_sv.html \
-                   dist/political-intelligence_ar.html; do
+                   dist/sitemap_sv.html \
+                   dist/political-intelligence.html dist/political-intelligence_sv.html; do
             if [ ! -f "$f" ]; then
               echo "❌ Build verification failed: '$f' is missing."
               exit 1
