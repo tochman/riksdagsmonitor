@@ -301,7 +301,13 @@ jobs:
           fi
           echo "✅ Mermaid runtime OK: entry + $CHUNK_COUNT chunks staged in dist/"
 
+      # Switched off until the CIA app runs again (US-0107 in
+      # docs/features/epic-01-parliament-dashboards.md). With no CIA stats to
+      # bake, the script makes no substitutions and fails the build on
+      # purpose (run 49317476905). Re-enable by removing the `if: false`
+      # line once US-0107 is done.
       - name: Bake CIA stats into start-page HTML
+        if: false
         run: npx tsx scripts/bake-stats-html.ts dist cia-data/extraction_summary_report.csv
 
       - name: Minify HTML/CSS/JS
