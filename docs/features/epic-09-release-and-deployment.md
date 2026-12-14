@@ -4,7 +4,7 @@ How changes reach people: versioned releases with supply-chain evidence, the npm
 
 **Stories:** US-0901 to US-0906
 
-**Status (2026-12-14):** 📋 Planned (4 of 6 stories done; staging and the Netlify deploy planned)
+**Status (2026-12-14):** 🚧 In progress (4 of 6 stories done, 1 in progress; staging planned)
 
 ---
 
@@ -75,7 +75,7 @@ How changes reach people: versioned releases with supply-chain evidence, the npm
 - **Notes:** No staging environment exists yet, and the AWS resources are not described as code in this repository.
 - **Dependencies:** US-0902.
 
-**US-0906: Deploy to Netlify and Supabase on the maintainer's accounts** 📋 Planned
+**US-0906: Deploy to Netlify and Supabase on the maintainer's accounts** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** run the site on accounts I control, at low cost
@@ -89,5 +89,5 @@ How changes reach people: versioned releases with supply-chain evidence, the npm
   - [ ] Given the new address, when the Supabase site origin, auth redirect addresses and the functions' cookie and origin settings are updated, then a user can sign in and stay signed in
   - [ ] Given a pull request, when it is opened, then Netlify gives it a preview address
   - [ ] Given a bad deploy, when the maintainer restores an earlier deploy in Netlify, then the site is rolled back
-- **Notes:** Decided on 2026-12-14 instead of GitHub Pages, which cannot forward `/api/*` to Supabase. `dist/` is 237 MB in 1,870 files and the full build takes over 15 minutes, so it is built in Actions. The build makes no network calls and needs no AI. The domain (a Netlify subdomain or the maintainer's own) is still to decide, and `CNAME` names riksdagsmonitor.com. The maintainer sets the Netlify and Supabase secrets. The new workflow pins actions to commit SHAs and starts with `harden-runner`. Preview addresses may cover part of US-0905.
+- **Notes:** Decided on 2026-12-14 instead of GitHub Pages, which cannot forward `/api/*` to Supabase. `dist/` is 237 MB in 1,870 files and the full build takes over 15 minutes, so it is built in Actions. The build makes no network calls and needs no AI. The domain (a Netlify subdomain or the maintainer's own) is still to decide, and `CNAME` names riksdagsmonitor.com. The maintainer sets the Netlify and Supabase secrets. The new workflow pins actions to commit SHAs and starts with `harden-runner`. Preview addresses may cover part of US-0905. Work started on 2026-12-14: `netlify.toml` builds like `deploy-s3.yml` (merging `js/` and `docs/` into `dist/`, baking the statistics, minifying) and sets security and cache headers. The maintainer's Supabase account has no riksdagsmonitor project yet, so the `/api/*` forwarding waits until one is created, with the migrations, functions and secrets.
 - **Dependencies:** US-0902.

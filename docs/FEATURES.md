@@ -14,5 +14,5 @@ Status markers: 📋 Planned, 🚧 In progress, ✅ Done (merged; "Released in v
 | [06 Search and discovery](features/epic-06-search-and-discovery.md) | Sitemaps, RSS, language alternates and structured data | ✅ Done |
 | [07 Quality and testing](features/epic-07-quality-and-testing.md) | Unit, contract and end-to-end tests, audits and coverage | 📋 Planned |
 | [08 Security and compliance](features/epic-08-security-and-compliance.md) | Scanning, hardened workflows, privacy and ISMS practices | ✅ Done |
-| [09 Release and deployment](features/epic-09-release-and-deployment.md) | Releases, npm package, production deploy, mirror, staging and Netlify | 📋 Planned |
+| [09 Release and deployment](features/epic-09-release-and-deployment.md) | Releases, npm package, production deploy, mirror, staging and Netlify | 🚧 In progress |
 | [10 Documentation](features/epic-10-documentation.md) | README, process documents, feature docs and roadmap | 🚧 In progress |
