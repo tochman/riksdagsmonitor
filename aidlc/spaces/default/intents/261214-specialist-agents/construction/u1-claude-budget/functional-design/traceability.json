@@ -1,0 +1,14 @@
+{
+  "stage": "functional-design",
+  "unit": "u1-claude-budget",
+  "upstream_ids": ["FR4.1", "FR4.2", "FR4.4", "FR4.5", "FR4.6", "FR10.1", "FR10.2"],
+  "coverage": [
+    { "id": "FR4.1", "status": "OK", "target": "BR1.1, BR3.6" },
+    { "id": "FR4.2", "status": "OK", "target": "BR1.2, BR1.5, BR1.6, BR2.1, BR2.2, BR2.3, BR2.4, BR2.6, BR2.9, BR2.10" },
+    { "id": "FR4.4", "status": "OK", "target": "BR2.5" },
+    { "id": "FR4.5", "status": "OK", "target": "BR1.3, BR1.4, BR2.8, BR3.5" },
+    { "id": "FR4.6", "status": "OK", "target": "BR1.7" },
+    { "id": "FR10.1", "status": "OK", "target": "BR3.1, BR3.2, BR3.3" },
+    { "id": "FR10.2", "status": "OK", "target": "BR2.7, BR3.4" }
+  ]
+}
