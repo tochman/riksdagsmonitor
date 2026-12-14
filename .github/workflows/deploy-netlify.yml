@@ -301,8 +301,10 @@ jobs:
           fi
           echo "✅ Mermaid runtime OK: entry + $CHUNK_COUNT chunks staged in dist/"
 
-      - name: Bake CIA stats into start-page HTML
-        run: npx tsx scripts/bake-stats-html.ts dist cia-data/extraction_summary_report.csv
+      # No "Bake CIA stats" step: since US-0106 no page carries the
+      # data-stat-id placeholders it fills in, and the script fails on purpose
+      # when it makes no substitutions. deploy-s3.yml still has the step and
+      # is left unused.
 
       - name: Minify HTML/CSS/JS
         run: npx tsx scripts/minify-dist.ts dist
