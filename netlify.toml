@@ -1,0 +1,63 @@
+# Netlify hosting for riksdagsmonitor (US-0906).
+#
+# The command mirrors the build steps of `.github/workflows/deploy-s3.yml`:
+# `npm run build` alone is not enough, because the deploy also merges `js/`
+# (theme, charts, Mermaid loaders, vendor libraries) and `docs/` into `dist/`,
+# bakes the CIA statistics into the start page and minifies the output.
+# Keep the two in step when either changes.
+#
+# The full build takes over 15 minutes. If Netlify's build time limit stops
+# it, build in GitHub Actions and upload `dist/` with `netlify deploy --prod
+# --dir dist` instead; the settings below (publish, headers) still apply.
+
+[build]
+  publish = "dist"
+  command = """
+    npm run build \
+    && cp -r docs dist/docs \
+    && cp -r js/* dist/js/ \
+    && test -f dist/js/lib/mermaid/mermaid.esm.min.mjs \
+    && npx tsx scripts/bake-stats-html.ts dist cia-data/extraction_summary_report.csv \
+    && npx tsx scripts/minify-dist.ts dist
+  """
+
+[build.environment]
+  NODE_VERSION = "26"
+
+# `/api/*` is served by the Supabase Edge Functions in `supabase/functions/`.
+# Once the Supabase project exists, forward it on the same address so the
+# HttpOnly session cookies reach the functions (replace <project-ref>):
+#
+# [[redirects]]
+#   from = "/api/*"
+#   to = "https://<project-ref>.supabase.co/functions/v1/:splat"
+#   status = 200
+#   force = true
+#
+# Until then the browser's session check fails safe and shows the
+# signed-out header; sign-in, billing and the members area are unavailable.
+
+# Security headers for every response. The Content-Security-Policy lives in
+# each page's <meta> tag; frame-ancestors cannot be set there, so framing is
+# refused here with X-Frame-Options.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Cache rules: Netlify's default already revalidates pages on every visit;
+# fingerprinted build assets are immutable. The service worker must never
+# be cached long, or visitors keep an old one.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
