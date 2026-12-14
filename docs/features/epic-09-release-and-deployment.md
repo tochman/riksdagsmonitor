@@ -2,9 +2,9 @@
 
 How changes reach people: versioned releases with supply-chain evidence, the npm package, the production deploy to AWS and the backup mirror. The maintainer runs releases and production deploys by hand.
 
-**Stories:** US-0901 to US-0905
+**Stories:** US-0901 to US-0906
 
-**Status (2026-12-04):** 📋 Planned (4 of 5 stories done; staging planned)
+**Status (2026-12-14):** 📋 Planned (4 of 6 stories done; staging and the Netlify deploy planned)
 
 ---
 
@@ -73,4 +73,21 @@ How changes reach people: versioned releases with supply-chain evidence, the npm
   - [ ] Given a merge to `main`, when CI finishes, then the site is deployed to staging automatically
   - [ ] Given a staging deploy, when the maintainer approves it, then the same build can be deployed to production
 - **Notes:** No staging environment exists yet, and the AWS resources are not described as code in this repository.
+- **Dependencies:** US-0902.
+
+**US-0906: Deploy to Netlify and Supabase on the maintainer's accounts** 📋 Planned
+
+- **As a** maintainer
+- **in order to** run the site on accounts I control, at low cost
+- **I would like to** have the built site deployed to Netlify, with `/api/*` forwarded to the Supabase Edge Functions
+- **Epic:** 09 Release and deployment
+- **Priority:** High
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given a build in GitHub Actions, when the deploy job runs, then `dist/` is uploaded to Netlify with the Netlify CLI and nothing is built on Netlify
+  - [ ] Given the deployed site, when the browser calls an `/api/*` address, then Netlify forwards it to the Supabase functions on the same address, and sign-in, billing, the members area and saved searches work
+  - [ ] Given the new address, when the Supabase site origin, auth redirect addresses and the functions' cookie and origin settings are updated, then a user can sign in and stay signed in
+  - [ ] Given a pull request, when it is opened, then Netlify gives it a preview address
+  - [ ] Given a bad deploy, when the maintainer restores an earlier deploy in Netlify, then the site is rolled back
+- **Notes:** Decided on 2026-12-14 instead of GitHub Pages, which cannot forward `/api/*` to Supabase. `dist/` is 237 MB in 1,870 files and the full build takes over 15 minutes, so it is built in Actions. The build makes no network calls and needs no AI. The domain (a Netlify subdomain or the maintainer's own) is still to decide, and `CNAME` names riksdagsmonitor.com. The maintainer sets the Netlify and Supabase secrets. The new workflow pins actions to commit SHAs and starts with `harden-runner`. Preview addresses may cover part of US-0905.
 - **Dependencies:** US-0902.

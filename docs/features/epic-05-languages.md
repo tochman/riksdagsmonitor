@@ -2,9 +2,9 @@
 
 Which languages the site speaks and how. Until December 2026 every page and article was copied into 14 languages. Now articles are written in English and Swedish only, and the interface is translated in the browser with i18next into the same 14 languages, keeping the original maintainer's aim of reaching readers in many languages.
 
-**Stories:** US-0501 to US-0507
+**Stories:** US-0501 to US-0508
 
-**Status (2026-12-11):** 🚧 In progress (4 of 7 stories done, 1 in progress; US-0505 and US-0506 planned)
+**Status (2026-12-14):** 🚧 In progress (4 of 8 stories done, 1 in progress; US-0505, US-0506 and US-0508 planned)
 
 ---
 
@@ -108,3 +108,19 @@ Which languages the site speaks and how. Until December 2026 every page and arti
   - [ ] Given `news-translate` and the translation validation workflows, when they are retired or narrowed, then no workflow produces or checks articles outside English and Swedish
 - **Notes:** Workflow changes follow the ISMS change rules. On 2026-12-11 the maintainer had the translation check (`translation-validation.yml`, `scripts/validate-translations.ts`) narrowed to the one homepage and English and Swedish articles, on PR #4; `news-translate` and the other translation workflows are still to do.
 - **Dependencies:** US-0502.
+
+**US-0508: Whole article in Swedish** 📋 Planned
+
+- **As a** Swedish reader
+- **in order to** read the whole analysis in my own language
+- **I would like to** get the full article translated into Swedish, not just the summary at the top
+- **Epic:** 05 Languages and translation
+- **Priority:** High
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given an English article, when the translate step runs, then a script sends it to Claude Sonnet 5.5 in a direct API call, with no agent loop, and writes `article.sv.md` with the whole article in Swedish
+  - [ ] Given `article.sv.md`, when the articles are rendered, then the Swedish page is Swedish throughout, without the note that the rest is in English
+  - [ ] Given a translation, when the validator runs, then its headings, links, document references and figures match the English source
+  - [ ] Given the translate step, when it runs, then it writes English and Swedish only
+- **Notes:** Decided on 2026-12-14. Today the Swedish page shows only the translated executive brief and an English body (`render-articles.ts` passes no localized article). Replaces `news-translate`, which writes 13 languages of which 11 are never shown (US-0507). Estimated cost under $1 per article.
+- **Dependencies:** US-0507, US-0206.
