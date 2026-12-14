@@ -360,7 +360,7 @@ Repository → Settings → Environments → `production`:
 
 ### 5. Supabase project (rollout step 2, maintainer only)
 
-1. Use the existing project `hjordis_gostas` (ref `dlvghthwceqlwccodern`) in region **Ireland (`eu-west-1`, EU)**. Retire its earlier web-shop app first: drop its tables and its `send-order-notification` and `sitemap` functions, and remove its users under Authentication. Then link it with `supabase link --project-ref dlvghthwceqlwccodern`.
+1. Create the project in region **Stockholm (`eu-north-1`)**.
 2. Apply `supabase/migrations/` and deploy the functions in `supabase/functions/` with the Supabase CLI.
 3. Set the function secrets with the Supabase CLI, including `SITE_ORIGIN=https://riksdagsmonitor.netlify.app` and the Stripe **live** keys.
 4. Auth: Site URL `https://riksdagsmonitor.netlify.app`, redirect `https://riksdagsmonitor.netlify.app/api/auth-callback`.
