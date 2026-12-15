@@ -68,7 +68,7 @@ const SWEDISH_WORDS: Readonly<Record<string, string>> = { billion: 'miljarder', 
 /** A text with the same marks, links and figures, and every other word a Swedish one. */
 function inSwedish(text: string): string {
   return text.replace(
-    /<!--.*?-->|\]\([^)]*\)|`[^`]*`|https?:\/\/\S+|\d{4}\/\d{2}:\w+|\b[A-Z]{2}\d\w+|(\d)\.(\d)|[A-Za-z]+(?:['’][a-z]+)?/g,
+    /<!--[\s\S]*?--!?>|\]\([^)]*\)|`[^`]*`|https?:\/\/\S+|\d{4}\/\d{2}:\w+|\b[A-Z]{2}\d\w+|(\d)\.(\d)|[A-Za-z]+(?:['’][a-z]+)?/g,
     (match, whole?: string, decimals?: string) => {
       if (whole !== undefined) return `${whole},${decimals}`;
       return /^[A-Za-z'’]+$/.test(match) ? SWEDISH_WORDS[match] ?? 'ord' : match;

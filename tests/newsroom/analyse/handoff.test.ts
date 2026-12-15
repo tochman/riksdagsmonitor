@@ -90,10 +90,11 @@ describe('the schema (BR1.4)', () => {
   });
 
   it('copies known fields only', () => {
-    const text = reply({
+    const body = reply({
       articleId: 'another', roleId: 'economy', schemaVersion: 9, adjustments: ['mine'], extra: 1,
       findings: [finding({ evidence: [{ source: 'HD01FiU1', excerpt: 'x', url: 'https://evil.example/' }] })],
-    }).replace('{', '{"__proto__":{"polluted":true},');
+    });
+    const text = `{"__proto__":{"polluted":true},${body.slice(1)}`;
     const handoff = accepted(text);
     expect(handoff).toMatchObject({ ...IDENTITY, schemaVersion: 1, adjustments: [] });
     expect(handoff.findings[0].evidence[0].url).toBe(URL_1);

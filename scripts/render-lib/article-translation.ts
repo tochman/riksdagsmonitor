@@ -95,12 +95,23 @@ export interface HtmlHeading {
 
 const HTML_HEADING = /<h([1-6])((?:"[^"]*"|[^">])*)>([\s\S]*?)<\/h\1>/g;
 
+/** The text without tags. Repeated, since removing one tag can leave another. */
+function withoutTags(html: string): string {
+  let text = html;
+  let before: string;
+  do {
+    before = text;
+    text = text.replace(/<(?:"[^"]*"|[^">])*>/g, '');
+  } while (text !== before);
+  return text;
+}
+
 /** The headings of a text that {@link renderMarkdownToHtml} made, in order. */
 export function readHtmlHeadings(html: string): HtmlHeading[] {
   return [...html.matchAll(HTML_HEADING)].map(([, level, attributes, content]) => ({
     level: Number(level),
     id: decodeHtmlEntities(/\sid="([^"]*)"/.exec(attributes)?.[1] ?? ''),
-    text: decodeHtmlEntities(content.replace(/<(?:"[^"]*"|[^">])*>/g, '')).trim(),
+    text: decodeHtmlEntities(withoutTags(content)).trim(),
   }));
 }
 
