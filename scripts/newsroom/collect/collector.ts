@@ -65,7 +65,7 @@ import { BundleCheckError, BundleExistsError, assertNoBundle, nodeWriteOps, writ
 export interface CollectJobOptions {
   runDir: string;
   runId: string;
-  /** The workflow inputs: NEWSROOM_TRIGGER, NEWSROOM_DATE, NEWSROOM_ELECTION. */
+  /** The workflow inputs: NEWSROOM_TRIGGER, NEWSROOM_DATE, NEWSROOM_DAYS, NEWSROOM_ELECTION. */
   env: Readonly<Record<string, string | undefined>>;
   clock: Clock;
   clients: CollectClients;
@@ -152,7 +152,7 @@ async function collectContextFiles(ctx: CollectContext, phases: PhaseContext, wi
 async function runCollect(ctx: CollectContext): Promise<void> {
   const { options, request, log, report } = ctx;
   const { clients, clock } = options;
-  const window = computeWindow(basisDateOf(request, clock));
+  const window = computeWindow(basisDateOf(request, clock), request.days);
   report.window = window;
   report.electionMode = request.election;
   const phases: PhaseContext = { clock, budgetsHit: report.phaseBudgetsHit };

@@ -6,7 +6,7 @@
 #   publish  makes the pages and opens one pull request for the date. It alone may write to the repository.
 # Nothing is merged here. A person reads the pull request and merges it.
 #
-# How to start it: Actions, Newsroom, "Run workflow", on the branch main. Both inputs may stay as they are.
+# How to start it: Actions, Newsroom, "Run workflow", on the branch main. The inputs may stay as they are.
 # If publish fails, use "Re-run failed jobs". Analyse refuses a second attempt, so that it does not cost twice:
 # after a failure there, start a new run.
 #
@@ -31,6 +31,11 @@ on:
     inputs:
       date:
         description: 'Write about the days before this date (YYYY-MM-DD). Empty means today.'
+        type: string
+        required: false
+        default: ''
+      days:
+        description: 'How many days to cover, 1 to 14. Empty means since the last weekday.'
         type: string
         required: false
         default: ''
@@ -179,6 +184,7 @@ jobs:
           NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-run
           NEWSROOM_TRIGGER: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
           NEWSROOM_DATE: ${{ inputs.date }}
+          NEWSROOM_DAYS: ${{ inputs.days }}
           NEWSROOM_ELECTION: ${{ inputs.election }}
         run: npx --no-install tsx scripts/newsroom/collect.ts
 
