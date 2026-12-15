@@ -8,14 +8,7 @@ imports:
   - ../prompts/02-mcp-access.md
   - ../prompts/07-commit-and-pr.md
 on:
-  schedule:
-    # Three runs every day (7 days/week): morning, midday, evening UTC.
-    # Intentional day-of-week range notation (`0-6`) instead of `*`: avoids the
-    # gh-aw fixed-daily-time schedule warning (same pattern as
-    # news-evening-analysis.md `'0 16 * * 6-6'`). Do not simplify to `*`.
-    - cron: "0 9 * * 0-6"
-    - cron: "0 14 * * 0-6"
-    - cron: "0 19 * * 0-6"
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:

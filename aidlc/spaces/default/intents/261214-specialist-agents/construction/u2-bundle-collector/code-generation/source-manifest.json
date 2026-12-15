@@ -1,0 +1,17 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-bundle-collector",
+  "version": 1,
+  "writes": [
+    { "path": "scripts/newsroom/collect.ts" },
+    { "path": "scripts/newsroom/collect/" },
+    { "path": "scripts/newsroom/bundle/" },
+    { "path": "scripts/newsroom/tools/record-search-fixtures.ts" },
+    { "path": "tests/newsroom/collect/" },
+    { "path": "tests/newsroom/bundle/" },
+    { "path": "tests/newsroom/integration/u2-collect.test.ts" },
+    { "path": "tests/fixtures/newsroom/" },
+    { "path": "eslint.config.js" },
+    { "path": "docs/features/epic-02-newsroom.md" }
+  ]
+}

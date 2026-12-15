@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0210
 
-**Status (2026-12-14):** 📋 Planned (5 of 10 stories done; newsroom paused since June 2026; US-0206 to US-0210 planned)
+**Status (2026-12-15):** 🚧 In progress (5 of 10 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 and US-0210 planned)
 
 ---
 
@@ -77,7 +77,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** The list became one page filtered by the chosen language in US-0504.
 - **Dependencies:** US-0204.
 
-**US-0206: Split newsroom pipeline on the maintainer's Anthropic account** 📋 Planned
+**US-0206: Split newsroom pipeline on the maintainer's Anthropic account** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** run the newsroom at a cost I can see and control
@@ -100,7 +100,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Decided on 2026-12-14: a TypeScript orchestrator calling the Claude API, with Sonnet 5.5 specialists and an Opus 5.5 orchestrator (US-0207), and Sonnet 5.5 for translation, English and Swedish only, starting with one run per weekday. Today each article is one gh-aw run on the Copilot engine with up to 300 turns and a cap of 3,000 AI credits ($30); 13 workflows are scheduled. The steps hand over as workflow artifacts and only the publish step writes to the repository. The prompts still demand HTML in 14 languages (`06-article-generation.md`) and must be fixed first. Worth considering: fetch from the data.riksdagen.se API directly instead of the third-party MCP server on Render. Estimated cost after US-0207: about $1–4 per analysis run (not yet measured). Workflow changes follow the ISMS change rules. The per-run budget, the cost estimates, the idempotent publish step and the permission and language tests were added on 2026-12-14 after a review of how FounderOS 2.0 gates spend; the Console limit stays as the monthly backstop.
 - **Dependencies:** US-0203, US-0207, US-0508.
 
-**US-0207: Specialist analysis agents with an orchestrator** 📋 Planned
+**US-0207: Specialist analysis agents with an orchestrator** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** get a comprehensive analysis at a cost I can control
@@ -125,7 +125,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Decided on 2026-12-14: a TypeScript orchestrator, Sonnet 5.5 specialists, Opus 5.5 for the orchestrator. GitHub Actions rather than a Supabase Edge Function, because a run takes several minutes, well past an Edge Function's time limit, and it needs the repository's scripts and a pull request. Specialists in every run, decided on 2026-12-14: documents, votes and coalitions, economy, outlook and risks, and stakeholders. The election 2026 specialist runs once only (US-0208). The fakes, the specialist contract test, the citation existence check and the aggregation test were added on 2026-12-14 after a review of FounderOS 2.0; today's evidence check only verifies that a `dok_id` is present, not that it exists.
 - **Dependencies:** US-0203.
 
-**US-0208: One analysis of the 2026 election** 📋 Planned
+**US-0208: One analysis of the 2026 election** 🚧 In progress
 
 - **As a** reader
 - **in order to** understand the result of the September 2026 election and what it means for the Riksdag

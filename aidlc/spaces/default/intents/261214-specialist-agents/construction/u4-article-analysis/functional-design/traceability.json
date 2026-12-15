@@ -1,0 +1,104 @@
+{
+  "stage": "functional-design",
+  "unit": "u4-article-analysis",
+  "upstream_ids": [
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR2.4",
+    "FR2.5",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR4.3",
+    "FR4.6",
+    "FR5.1",
+    "FR5.2",
+    "FR6.5",
+    "FR9.1",
+    "FR9.3",
+    "FR9.4"
+  ],
+  "coverage": [
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "BR1.2, BR1.3"
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "BR1.4, BR1.5, BR1.6"
+    },
+    {
+      "id": "FR2.4",
+      "status": "OK",
+      "target": "BR1.4, BR1.7, BR2.1, BR4.7"
+    },
+    {
+      "id": "FR2.5",
+      "status": "OK",
+      "target": "BR1.7"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "BR2.1, BR4.1"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "BR2.2, BR2.3, BR2.4"
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "BR2.2, BR3.1, BR3.2"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "BR4.1, BR4.3, BR4.4, BR4.7"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "BR4.5, BR4.8"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "BR3.1, BR3.4, BR3.5, BR3.7"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "BR2.5, BR3.6, BR4.7"
+    },
+    {
+      "id": "FR6.5",
+      "status": "OK",
+      "target": "BR3.3, BR4.6, BR4.7"
+    },
+    {
+      "id": "FR9.1",
+      "status": "OK",
+      "target": "BR1.1"
+    },
+    {
+      "id": "FR9.3",
+      "status": "OK",
+      "target": "BR2.2, BR4.2"
+    },
+    {
+      "id": "FR9.4",
+      "status": "OK",
+      "target": "BR1.1"
+    }
+  ]
+}

@@ -190,7 +190,7 @@ describe('detectCategoryFromFiles', () => {
     ).toBeNull();
   });
 
-  it('returns "content" when only article.<lang>.md is present (forbidden but detected)', async () => {
+  it('returns "content" when only article.<lang>.md is present', async () => {
     const { detectCategoryFromFiles } = await import('../scripts/validate-file-ownership.js');
     expect(
       detectCategoryFromFiles([
@@ -210,13 +210,17 @@ describe('parseWorkflowCategoryArg', () => {
   });
 });
 
-describe('forbidden article.<lang>.md files', () => {
-  it('rejects article.sv.md in content category', () => {
+describe('localized article.<lang>.md files', () => {
+  it('allows article.sv.md in content category, because one run writes both versions', () => {
     const files = ['analysis/daily/2026-05-15/propositions/article.sv.md'];
     const result = validateFileList(files, 'content');
-    expect(result.passed).toBe(false);
-    expect(result.violations).toHaveLength(1);
-    expect(result.violations[0]).toBe('analysis/daily/2026-05-15/propositions/article.sv.md');
+    expect(result).toEqual({ passed: true, violations: [], checkedCount: 1 });
+  });
+
+  it('rejects article.de.md in both categories', () => {
+    const files = ['analysis/daily/2026-05-15/propositions/article.de.md'];
+    expect(validateFileList(files, 'content').violations).toEqual(files);
+    expect(validateFileList(files, 'translation').violations).toEqual(files);
   });
 
   it('rejects article.sv.md in translation category', () => {
@@ -234,14 +238,13 @@ describe('forbidden article.<lang>.md files', () => {
     expect(result.violations).toHaveLength(0);
   });
 
-  it('rejects multiple localized article files', () => {
+  it('rejects every localized article file but the Swedish one', () => {
     const files = [
       'analysis/daily/2026-05-15/propositions/article.sv.md',
-      'analysis/daily/2026-05-15/propositions/article.da.md',
-      'analysis/daily/2026-05-15/propositions/article.no.md',
+      'analysis/daily/2026-05-15/propositions/article.de.md',
     ];
     const result = validateFileList(files, 'content');
     expect(result.passed).toBe(false);
-    expect(result.violations).toHaveLength(3);
+    expect(result.violations).toEqual(['analysis/daily/2026-05-15/propositions/article.de.md']);
   });
 });

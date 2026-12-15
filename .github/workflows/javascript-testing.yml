@@ -17,23 +17,15 @@ on:
       - 'cypress.config.js'
       - 'tests/**'
       - 'cypress/**'
+      - 'scripts/newsroom/**'
+      - '.github/workflows/newsroom.yml'
       - '.github/workflows/javascript-testing.yml'
+  # No path filter here: "Unit Tests (Vitest)" and "Build Test (Vite)" are required before a merge to main,
+  # and a required check that does not start would block the pull request.
   pull_request:
     branches:
       - main
       - develop
-    paths:
-      - '**/*.ts'
-      - '**/*.js'
-      - 'src/browser/**'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'tsconfig*.json'
-      - 'vite.config.js'
-      - 'vitest.config.js'
-      - 'cypress.config.js'
-      - 'tests/**'
-      - 'cypress/**'
   workflow_dispatch:
 
 permissions:

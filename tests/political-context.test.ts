@@ -16,11 +16,12 @@ describe('political-context enrichment', () => {
 });
 
 describe('renderArticleHtml political context block', () => {
+  // Dated before 2026-12-15: later articles get no fixed political facts.
   const md = [
     '---',
     'title: "Propositions"',
     'description: "desc"',
-    'date: 2099-01-01',
+    'date: 2026-06-01',
     '---',
     '',
     '## Executive Brief',
@@ -36,9 +37,9 @@ describe('renderArticleHtml political context block', () => {
     const html = await renderArticleHtml({
       markdown: md,
       lang: 'en',
-      canonicalPath: 'news/2099-01-01-propositions-en.html',
+      canonicalPath: 'news/2026-06-01-propositions-en.html',
       artifactsUsed: ['executive-brief.md'],
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      subfolderRepoRelPath: 'analysis/daily/2026-06-01/propositions',
     });
 
     expect(html).toContain('class="rm-political-context"');
@@ -52,9 +53,9 @@ describe('renderArticleHtml political context block', () => {
     const html = await renderArticleHtml({
       markdown: md,
       lang: 'sv',
-      canonicalPath: 'news/2099-01-01-propositions-sv.html',
+      canonicalPath: 'news/2026-06-01-propositions-sv.html',
       artifactsUsed: ['executive-brief.md'],
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      subfolderRepoRelPath: 'analysis/daily/2026-06-01/propositions',
     });
 
     expect(html).toContain('class="rm-political-context"');

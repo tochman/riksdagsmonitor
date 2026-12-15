@@ -1,0 +1,36 @@
+/**
+ * @module scripts/newsroom/claude/limits
+ * @description Fixed model, input cap, max_tokens and effort per Claude call
+ * kind (BR2.1, NFR7.3), plus the run's ceiling and time limits. Changed only
+ * through a reviewed pull request; `prices.contract.test.ts` checks that the
+ * article worst case still fits the ceiling (NFR1.3).
+ */
+
+import type { CallKind, CallKindLimit } from '../shared/types.js';
+
+/** Limits per call kind (Functional Design Q1, NFR Requirements Q2). */
+export const CALL_KIND_LIMITS: Readonly<Record<CallKind, Readonly<CallKindLimit>>> = Object.freeze({
+  specialist: Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 30_000, maxOutputTokens: 6_000, effort: 'medium' }),
+  writer: Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 16_000, effort: 'high' }),
+  'writer-repair': Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 16_000, effort: 'high' }),
+  translation: Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 20_000, effort: 'low' }),
+  'translation-repair': Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 40_000, maxOutputTokens: 20_000, effort: 'low' }),
+});
+
+/** The run's ceiling: $4.00 in micro-dollars (BR1.1). */
+export const CEILING_MICROS = 4_000_000;
+
+/** Hard wall-clock limit of one call, stream included (NFR2.2). */
+export const CALL_TIMEOUT_MS = 10 * 60 * 1000;
+
+/** Wall-clock limit of one token-count request (NFR2.3). */
+export const COUNT_TIMEOUT_MS = 30 * 1000;
+
+/** A job's deadline after its start; the job timeout is 60 minutes (BR2.10). */
+export const JOB_DEADLINE_MS = 55 * 60 * 1000;
+
+/** First try plus at most two retries (BR2.3). */
+export const MAX_ATTEMPTS = 3;
+
+/** Longest backoff wait before a retry (BR2.3). */
+export const MAX_BACKOFF_MS = 30 * 1000;

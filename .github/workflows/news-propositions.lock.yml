@@ -68,8 +68,6 @@
 
 name: "News: Government Propositions"
 on:
-  schedule:
-    - cron: "30 5 * * 1-5"  # Friendly format: daily around 5:00 on weekdays (scattered)
   workflow_dispatch:
     inputs:
       aw_context:

@@ -94,6 +94,8 @@ import {
 import { enrichArticleMarkdownWithPoliticalContext } from './political-context.js';
 import { applyScannabilityTransforms, transformProgressiveDisclosure } from './article-scannability.js';
 import { localizeExecutiveBriefLead } from './article-brief-lead.js';
+import { isNewsroomDate } from './newsroom-dates.js';
+import { SWEDISH_ARTICLE_FILE, readTranslation, renderTranslatedBody } from './article-translation.js';
 
 /**
  * CSS selectors identifying the voice-assistant TTS-readable regions of
@@ -164,6 +166,13 @@ export interface RenderArticleInput {
    * or names a vote the lookup lacks, fails naming the article and the id.
    */
   readonly ballotVotes?: VoteLookup;
+  /**
+   * The whole `article.sv.md`. When given, the page's title, description,
+   * keywords and body come from it alone, and from `markdown`, the English
+   * article, only the date, the votes and the heading anchors. Give no brief
+   * together with it.
+   */
+  readonly translatedMarkdown?: string;
 }
 
 function canonicalizeMarkdownHrefTarget(
@@ -420,24 +429,21 @@ export function deriveBriefSeoOverrides(input: {
   // contract on this function is `length <= hardMax(lang)` for both
   // title and description. Defense-in-depth: any future extractor
   // upstream that forgets to truncate still ships within budget.
-  if (title !== null) {
-    const { hardMax: titleMax } = titleWindowForLanguage(input.lang);
-    if (title.length > titleMax) {
-      title = capByWordBoundary(title, titleMax);
-    }
-  }
-  if (description !== null) {
-    const { hardMax: descMax } = descriptionWindowForLanguage(input.lang);
-    if (description.length > descMax) {
-      description = capByWordBoundary(description, descMax);
-    }
-  }
-
   return {
-    title: title ?? undefined,
-    description: description ?? undefined,
+    title: title === null ? undefined : capTitle(title, input.lang),
+    description: description === null ? undefined : capDescription(description, input.lang),
     entities: entities.filter((e) => !isAdminLeakEntity(e)),
   };
+}
+
+/** A title within the language's maximum. */
+function capTitle(title: string, lang: Language): string {
+  return capByWordBoundary(title, titleWindowForLanguage(lang).hardMax);
+}
+
+/** A description within the language's maximum. */
+function capDescription(description: string, lang: Language): string {
+  return capByWordBoundary(description, descriptionWindowForLanguage(lang).hardMax);
 }
 
 /**
@@ -536,6 +542,8 @@ function capByWordBoundary(text: string, maxLen: number): string {
 
 export async function renderArticleHtml(input: RenderArticleInput): Promise<string> {
   const parsed = matter(input.markdown);
+  const translationFile = [input.subfolderRepoRelPath, SWEDISH_ARTICLE_FILE].filter(Boolean).join('/');
+  const translation = input.translatedMarkdown === undefined ? undefined : readTranslation(input.translatedMarkdown, translationFile);
   // Cascade-chain step #1+#2 — pull SEO directly from executive-brief.md
   // (localized brief beats EN brief for non-EN, EN brief is canonical
   // for EN). The brief is the single source of truth for `<title>` /
@@ -544,12 +552,18 @@ export async function renderArticleHtml(input: RenderArticleInput): Promise<stri
   // lines are back-compat-only fallback for the 278 pre-`2026-03-26`
   // legacy `news/*-en.html` files whose source directories have been
   // deleted (see `deriveBriefSeoOverrides`).
-  const briefOverrides = deriveBriefSeoOverrides({
-    lang: input.lang,
-    englishBriefMarkdown: input.englishBriefMarkdown,
-    localizedBriefMarkdown: input.localizedBriefMarkdown,
-    subfolderSlug: input.subfolderSlug,
-  });
+  const briefOverrides = translation === undefined
+    ? deriveBriefSeoOverrides({
+      lang: input.lang,
+      englishBriefMarkdown: input.englishBriefMarkdown,
+      localizedBriefMarkdown: input.localizedBriefMarkdown,
+      subfolderSlug: input.subfolderSlug,
+    })
+    : {
+      title: capTitle(translation.title, input.lang),
+      description: capDescription(translation.description, input.lang),
+      entities: [],
+    };
   // Delegate every `<head>`-relevant derivation to the shared helper so
   // the renderer and the `test-article-headers` CLI can never drift.
   const head = computeArticleHeadMetadata({
@@ -558,7 +572,9 @@ export async function renderArticleHtml(input: RenderArticleInput): Promise<stri
     canonicalPath: input.canonicalPath,
     // Pass the already-parsed front-matter data so `computeArticleHeadMetadata`
     // can skip a second `matter()` call on the same string.
-    parsedData: parsed.data as Record<string, unknown>,
+    parsedData: translation === undefined
+      ? parsed.data as Record<string, unknown>
+      : { ...parsed.data as Record<string, unknown>, keywords: translation.keywords },
     briefDerivedTitle: briefOverrides.title,
     briefDerivedDescription: briefOverrides.description,
     briefDerivedEntities: briefOverrides.entities,
@@ -586,28 +602,44 @@ export async function renderArticleHtml(input: RenderArticleInput): Promise<stri
   const modifiedIso = new Date().toISOString();
   const articleType = { type: articleTypeId, label: localizedArticleTypeLabel };
 
-  const cleanedContent = localizeExecutiveBriefLead({
-    content: stripBodyDuplicateSections(parsed.content),
-    lang: input.lang,
-    localizedBriefMarkdown: input.localizedBriefMarkdown,
-    subfolderRepoRelPath: input.subfolderRepoRelPath,
+  // The glossary and the context box hold fixed facts, such as seats, from
+  // before the 2026 election. Articles of the restarted newsroom get none of
+  // them. A page without a date of its own is an old one.
+  const withPoliticalFacts = translation === undefined && (frontMatter.date === undefined || !isNewsroomDate(date));
+  const ownContent = stripBodyDuplicateSections(parsed.content);
+  let enrichedContent = ownContent;
+  if (translation === undefined) {
+    enrichedContent = localizeExecutiveBriefLead({
+      content: ownContent,
+      lang: input.lang,
+      localizedBriefMarkdown: input.localizedBriefMarkdown,
+      subfolderRepoRelPath: input.subfolderRepoRelPath,
+    });
+  }
+  if (withPoliticalFacts) enrichedContent = enrichArticleMarkdownWithPoliticalContext(enrichedContent, input.lang);
+
+  const renderedContent = await renderMarkdownToHtml(enrichedContent);
+  const translated = translation === undefined ? undefined : await renderTranslatedBody({
+    englishBody: parsed.content,
+    renderedEnglish: renderedContent,
+    swedishBody: translation.body,
+    file: translationFile,
   });
-
-  const enrichedContent = enrichArticleMarkdownWithPoliticalContext(cleanedContent, input.lang);
-
-  const bodyHtml = rewriteMarkdownHrefsInHtml(
-    await renderMarkdownToHtml(enrichedContent),
-    input.subfolderRepoRelPath,
-  );
+  const bodyHtml = rewriteMarkdownHrefsInHtml(translated?.html ?? renderedContent, input.subfolderRepoRelPath);
 
   // Apply visual scannability transforms (confidence chips, admiralty
   // badges, timeline indicators). Progressive disclosure is applied after
   // splitting so that wrapping <h2> sections in <details> doesn't interfere
   // with the split logic.
-  const { transformedBody, tocHtml, methodologyFooterHtml } = applyScannabilityTransforms(bodyHtml, input.lang);
+  const { transformedBody, tocHtml, methodologyFooterHtml } = applyScannabilityTransforms(
+    bodyHtml,
+    input.lang,
+    { translated: translated !== undefined },
+  );
 
   const { lead: leadHtml, rest: rawRestHtml } = splitBodyAtSecondH2(transformedBody);
-  const restHtml = transformProgressiveDisclosure(rawRestHtml);
+  // The first level 2 heading is in the lead, so the titles of the rest start at the second.
+  const restHtml = transformProgressiveDisclosure(rawRestHtml, { matchTitles: translated?.englishTitles.slice(1) });
 
   const articleUrl = `${BASE_URL}/${input.canonicalPath}`;
   const langMeta = LANGUAGE_META[input.lang];
@@ -668,10 +700,9 @@ export async function renderArticleHtml(input: RenderArticleInput): Promise<stri
     lang: input.lang,
     artifactsUsed: artifacts,
   });
-  const politicalContextHtml = renderPoliticalContext({
-    lang: input.lang,
-    markdown: enrichedContent,
-  });
+  const politicalContextHtml = withPoliticalFacts
+    ? renderPoliticalContext({ lang: input.lang, markdown: enrichedContent })
+    : '';
   const analysisArtifactsHtml = renderAnalysisArtifactsReference({
     lang: input.lang,
     artifactsUsed: artifacts,

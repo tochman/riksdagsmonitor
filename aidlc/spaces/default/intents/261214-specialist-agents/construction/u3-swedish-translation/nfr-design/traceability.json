@@ -1,0 +1,92 @@
+{
+  "stage": "nfr-design",
+  "unit": "u3-swedish-translation",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR5.1",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR8.1",
+    "NFR9.1"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "security-design §1: injected U1 gateway, existing lint rule"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "security-design §1: two explicit steps, calls-per-outcome table test; length check before the first call"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "security-design §1: constant system part, measured glossary, size test, contract test against limits.ts"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "security-design §3 and §5: 10,000-choice limit, 80,000-character cap, line-based readers, 5-second test"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "security-design §6: fixed file names, removal at start and on failure, rename after a pass"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "security-design §6: one exception in validate-file-ownership.ts with tests"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "security-design §1 and §2: article only in marked user blocks, parseReply, reply handled as text"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "security-design §4: link and image targets counted, HTML tags counted by name"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "security-design §1: pure request builders that get title, description and body only"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "logical-components: pure modules and an injected gateway; rule-to-test table in the code plan"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "security-design §3: search over grouped ambiguous figures in sorted order, fixed report on failure"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "OK",
+      "target": "security-design §7: same check function, title and description from front matter, bodies-only notice"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "security-design §2: one-line bounded mismatch details; TranslationResult reasons in types.ts"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "security-design §7 and check.ts: leftover-English checks; only article.sv.md is written"
+    }
+  ]
+}

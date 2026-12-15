@@ -1,0 +1,1 @@
+npx vitest run tests/newsroom/ && npx tsc --noEmit -p tsconfig.scripts.json && npx eslint scripts/newsroom tests/newsroom

@@ -12,7 +12,7 @@ imports:
   - ../prompts/06-article-generation.md
   - ../prompts/07-commit-and-pr.md
 on:
-  schedule: daily around 5:00 on weekdays
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:

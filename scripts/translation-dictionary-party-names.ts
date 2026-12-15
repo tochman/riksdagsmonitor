@@ -52,9 +52,9 @@ export const PARTY_NAME_TERMS: ReadonlyArray<readonly [string, Record<Language, 
       },
     ],
     [
-      'miljödepartementet',
+      'klimat- och näringslivsdepartementet',
       {
-        sv: 'miljödepartementet', en: 'Ministry of Climate and Enterprise',
+        sv: 'klimat- och näringslivsdepartementet', en: 'Ministry of Climate and Enterprise',
       },
     ],
     [

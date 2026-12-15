@@ -3,8 +3,9 @@
  *
  * Enforces a strict file-ownership contract between content and translation workflows:
  * - Content workflows (news-committee-reports, news-propositions, etc.) own
- *   ALL `news/*.html` files (all 14 languages) **and** the English-master executive brief
- *   `analysis/daily/$DATE/$SUB/executive-brief.md`.
+ *   ALL `news/*.html` files (all 14 languages), the English-master executive brief
+ *   `analysis/daily/$DATE/$SUB/executive-brief.md` **and** the Swedish article
+ *   `analysis/daily/$DATE/$SUB/article.sv.md`. No other `article.<lang>.md` is allowed.
  * - Translation workflow (news-translate) owns all
  *   `analysis/daily/$DATE/$SUB/executive-brief_<lang>.md` files (for the 13
  *   non-English target languages). It does NOT own any `news/*.html` files.
@@ -104,13 +105,22 @@ function isExecutiveBriefTranslation(filepath: string): boolean {
 
 /**
  * Returns `true` if the file path is a localized article Markdown file
- * (`article.<lang>.md`), which is now FORBIDDEN for all workflow categories.
- * 
- * Per-type workflows must NOT write article.<lang>.md. Non-English HTML pages
- * are rendered via the localized executive-brief cascade (mergeLocalizedWithEnglish).
+ * (`article.<lang>.md`).
+ *
+ * Only the Swedish one may be written, and only by the content category (see
+ * {@link isSwedishArticleMd}). Every other language is FORBIDDEN for all
+ * workflow categories.
  */
 function isLocalizedArticleMd(filepath: string): boolean {
   return /\/analysis\/daily\/.+\/article\.[a-z]{2}\.md$/.test('/' + filepath);
+}
+
+/**
+ * Returns `true` if the file path is the Swedish article (`article.sv.md`),
+ * which the newsroom run that writes `article.md` translates and writes too.
+ */
+function isSwedishArticleMd(filepath: string): boolean {
+  return isLocalizedArticleMd(filepath) && filepath.endsWith('/article.sv.md');
 }
 
 /**
@@ -124,11 +134,10 @@ export function isFileOwnedByCategory(
   filepath: string,
   category: WorkflowCategory,
 ): boolean {
-  // article.<lang>.md is now forbidden for ALL workflow categories.
-  // Per-type workflows must NOT write these files. The renderer uses
-  // the localized executive-brief cascade instead (mergeLocalizedWithEnglish).
+  // article.sv.md belongs to content, because one run writes both versions.
+  // article.<lang>.md for any other language is forbidden for ALL categories.
   if (isLocalizedArticleMd(filepath)) {
-    return false;
+    return category === 'content' && isSwedishArticleMd(filepath);
   }
 
   // Executive-brief Markdown ownership: English source vs translation siblings.
@@ -217,7 +226,7 @@ export function validateFileList(
     // Executive-brief markdown (English source + translations)
     if (/\/executive-brief(?:_[a-z]{2})?\.md$/.test('/' + f)
       && f.startsWith('analysis/daily/')) return true;
-    // article.<lang>.md is now forbidden (category-independent violation)
+    // article.<lang>.md: content owns the Swedish one, the rest are forbidden
     if (isLocalizedArticleMd(f)) return true;
     return false;
   });
@@ -240,7 +249,7 @@ export function validateFileList(
  *   - If only translation surface files (`executive-brief_<lang>.md`) are
  *     present → `translation`.
  *   - If only content surface files (news/*.html, English `executive-brief.md`,
- *     or forbidden `article.<lang>.md`) are present → `content`.
+ *     or any `article.<lang>.md`) are present → `content`.
  *   - If BOTH surfaces are present → `null` (mixed PR, skip enforcement).
  *     Mixed PRs typically originate from non-workflow sources (manual edits,
  *     utility/refactor PRs, merge commits carrying passenger files from main)
@@ -268,8 +277,8 @@ export function detectCategoryFromFiles(
       sawContent = true;
       continue;
     }
-    // article.<lang>.md is a category-independent violation — treat it as a
-    // content surface file so the validator can reject it instead of silently skipping.
+    // article.sv.md is content. Any other article.<lang>.md is forbidden — treat it as
+    // a content surface file too, so the validator can reject it instead of silently skipping.
     if (isLocalizedArticleMd(f)) {
       sawContent = true;
       continue;

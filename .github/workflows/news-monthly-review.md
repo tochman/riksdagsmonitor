@@ -13,8 +13,7 @@ imports:
   - ../prompts/07-commit-and-pr.md
   - ../prompts/ext/tier-c-aggregation.md
 on:
-  schedule:
-    - cron: "0 10 28 * *"
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:
