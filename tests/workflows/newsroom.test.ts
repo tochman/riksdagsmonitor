@@ -63,8 +63,8 @@ describe('how it starts', () => {
   it('is by hand only, with an optional date and the election choice', () => {
     expect(Object.keys(WORKFLOW.on)).toEqual(['workflow_dispatch']);
     const { inputs } = WORKFLOW.on.workflow_dispatch as { inputs: Record<string, Record<string, unknown>> };
-    expect(inputs).toMatchObject({ date: { type: 'string', required: false, default: '' }, election: { type: 'boolean', default: false } });
-    expect(Object.keys(inputs)).toEqual(['date', 'election']);
+    expect(inputs).toMatchObject({ date: { type: 'string', required: false, default: '' }, days: { type: 'string', required: false, default: '' }, election: { type: 'boolean', default: false } });
+    expect(Object.keys(inputs)).toEqual(['date', 'days', 'election']);
   });
 
   it('names the schedule to add later in its first comment', () => {
@@ -78,6 +78,7 @@ describe('how it starts', () => {
       NEWSROOM_RUN_DIR: '${{ runner.temp }}/newsroom-run',
       NEWSROOM_TRIGGER: "${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}",
       NEWSROOM_DATE: '${{ inputs.date }}',
+      NEWSROOM_DAYS: '${{ inputs.days }}',
       NEWSROOM_ELECTION: '${{ inputs.election }}',
     });
   });

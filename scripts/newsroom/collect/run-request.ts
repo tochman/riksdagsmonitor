@@ -18,6 +18,8 @@ export interface RunRequest {
   trigger: RunTrigger;
   /** The hand-start date, YYYY-MM-DD; the window's basis date (BR1.2). */
   date?: string;
+  /** The number of days to cover, on a run started by hand; without it the days since the previous weekday run. */
+  days?: number;
   /** Only ever true on a run started by hand (BR1.3). */
   election: boolean;
 }
@@ -69,16 +71,27 @@ function readDate(value: string | undefined, runDate: string): string | undefine
   return value;
 }
 
+/** Two weeks; a longer time has more documents than one run can read. */
+const MAX_DAYS = 14;
+
+function readDays(value: string | undefined): number | undefined {
+  if (value === undefined || value === '') return undefined;
+  if (!/^[1-9]\d?$/.test(value) || Number(value) > MAX_DAYS) throw new InvalidRunRequest('invalid number of days');
+  return Number(value);
+}
+
 /**
- * Reads `NEWSROOM_TRIGGER`, `NEWSROOM_DATE` and `NEWSROOM_ELECTION` and
- * returns a checked request, or throws {@link InvalidRunRequest}. The
- * election flag is ignored on a scheduled run.
+ * Reads `NEWSROOM_TRIGGER`, `NEWSROOM_DATE`, `NEWSROOM_DAYS` and
+ * `NEWSROOM_ELECTION` and returns a checked request, or throws
+ * {@link InvalidRunRequest}. The number of days and the election flag are
+ * ignored on a scheduled run.
  */
 export function parseRunRequest(env: Readonly<Record<string, string | undefined>>, clock: Clock): RunRequest {
   const trigger = readTrigger(env.NEWSROOM_TRIGGER);
   const election = readElection(env.NEWSROOM_ELECTION) && trigger === 'manual';
   const date = readDate(env.NEWSROOM_DATE, stockholmDate(clock.now()));
-  return date === undefined ? { trigger, election } : { trigger, date, election };
+  const days = trigger === 'manual' ? readDays(env.NEWSROOM_DAYS) : undefined;
+  return { trigger, ...(date === undefined ? {} : { date }), ...(days === undefined ? {} : { days }), election };
 }
 
 /** The window's basis date: the hand-start date, else the run date. */
@@ -94,11 +107,13 @@ export function runModeOf(request: RunRequest): RunMode {
 /**
  * The days since the previous weekday run (BR1.1): Monday covers Friday to
  * Sunday, Tuesday to Friday the day before, and a hand-started Saturday or
- * Sunday the previous Friday through the day before.
+ * Sunday the previous Friday through the day before. With `days`, that many
+ * days through the day before.
  */
-export function computeWindow(basisDate: string): RunWindow {
+export function computeWindow(basisDate: string, days?: number): RunWindow {
   const weekday = new Date(`${basisDate}T12:00:00.000Z`).getUTCDay();
   const end = addDays(basisDate, -1);
+  if (days !== undefined) return { start: addDays(basisDate, -days), end, basisDate };
   const daysBackToFriday: Record<number, number> = { 0: 2, 1: 3, 6: 1 };
   const start = addDays(basisDate, -(daysBackToFriday[weekday] ?? 1));
   return { start, end, basisDate };

@@ -39,6 +39,11 @@ describe('computeWindow (BR1.1 worked examples)', () => {
     expect(computeWindow('2026-10-11')).toEqual({ start: '2026-10-09', end: '2026-10-10', basisDate: '2026-10-11' });
   });
 
+  it('covers the number of days asked for, up to the day before', () => {
+    expect(computeWindow('2026-12-15', 7)).toEqual({ start: '2026-12-08', end: '2026-12-14', basisDate: '2026-12-15' });
+    expect(computeWindow('2026-10-05', 1)).toEqual({ start: '2026-10-04', end: '2026-10-04', basisDate: '2026-10-05' });
+  });
+
   it('crosses a month and a year end', () => {
     expect(computeWindow('2027-01-04')).toEqual({ start: '2027-01-01', end: '2027-01-03', basisDate: '2027-01-04' });
   });
@@ -81,6 +86,12 @@ describe('parseRunRequest', () => {
     expect(() => parseRunRequest({ NEWSROOM_TRIGGER: 'manual', NEWSROOM_ELECTION: 'yes' }, tuesdayMorning())).toThrow('invalid election flag');
     expect(() => parseRunRequest({ NEWSROOM_TRIGGER: 'cron' }, tuesdayMorning())).toThrow('invalid trigger');
     expect(() => parseRunRequest({}, tuesdayMorning())).toThrow(InvalidRunRequest);
+  });
+
+  it('reads a number of days from 1 to 14 on a run started by hand only', () => {
+    const daysOf = (value: string, trigger = 'manual'): number | undefined => parseRunRequest({ NEWSROOM_TRIGGER: trigger, NEWSROOM_DAYS: value }, tuesdayMorning()).days;
+    expect([daysOf('1'), daysOf('7'), daysOf('14'), daysOf(''), daysOf('7', 'scheduled')]).toEqual([1, 7, 14, undefined, undefined]);
+    for (const value of ['0', '15', '-1', '1.5', '7 days', '07', '1e1']) expect(() => daysOf(value)).toThrow(new InvalidRunRequest('invalid number of days'));
   });
 
   it('ignores the election flag on a scheduled run (BR1.3)', () => {
