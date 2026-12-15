@@ -59,6 +59,14 @@ import { buildArtifactCoverageReport, buildSourcesAppendix } from './sources-app
 const MAX_SUPPORTING_DATA_ARTIFACTS = 100;
 
 /**
+ * First date whose articles have no coverage report. The restarted newsroom
+ * writes a few files per article, so the report would list some twenty files
+ * as absent. The rule goes by date and not by folder content, because old
+ * folders are assembled again on every build.
+ */
+const FIRST_DATE_WITHOUT_COVERAGE_REPORT = '2026-12-15';
+
+/**
  * Inputs to {@link aggregateAnalysis}. All four required fields provide
  * the filesystem and metadata context; the optional config fields allow
  * callers (e.g. `runArticlePipeline`) to override front-matter values
@@ -370,15 +378,17 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
   }
   const absentOrderedArtifacts = missingFromDisk;
 
-  sections.push(buildArtifactCoverageReport({
-    emittedMarkdownArtifacts: emittedRootMarkdownArtifacts,
-    perDocumentArtifacts,
-    supportingDataArtifacts,
-    supportingDataTruncatedCount,
-    absentOrderedArtifacts,
-    presentButFilteredArtifacts: presentButFiltered,
-    aliasDedupedArtifacts,
-  }));
+  if (date < FIRST_DATE_WITHOUT_COVERAGE_REPORT) {
+    sections.push(buildArtifactCoverageReport({
+      emittedMarkdownArtifacts: emittedRootMarkdownArtifacts,
+      perDocumentArtifacts,
+      supportingDataArtifacts,
+      supportingDataTruncatedCount,
+      absentOrderedArtifacts,
+      presentButFilteredArtifacts: presentButFiltered,
+      aliasDedupedArtifacts,
+    }));
+  }
 
   const sourcesAppendix = buildSourcesAppendix(used, subfolderRepoRelPath, supportingDataArtifacts);
   if (sourcesAppendix) sections.push(sourcesAppendix);

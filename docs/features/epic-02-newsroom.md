@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0208
 
-**Status (2026-12-14):** 🚧 In progress (5 of 8 stories done, 2 in progress; newsroom paused since June 2026; US-0207 and US-0208 in progress, US-0206 planned)
+**Status (2026-12-15):** 🚧 In progress (5 of 8 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
 
 ---
 
@@ -77,7 +77,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** The list became one page filtered by the chosen language in US-0504.
 - **Dependencies:** US-0204.
 
-**US-0206: Split newsroom pipeline on the maintainer's Anthropic account** 📋 Planned
+**US-0206: Split newsroom pipeline on the maintainer's Anthropic account** 🚧 In progress
 
 - **As a** maintainer
 - **in order to** run the newsroom at a cost I can see and control
