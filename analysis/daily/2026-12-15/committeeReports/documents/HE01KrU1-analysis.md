@@ -1,0 +1,3 @@
+# HE01KrU1
+
+HE01KrU1 covers culture, media, religious communities and leisure, at about SEK 17.3 billion. The committee backs the government's appropriations in part and follows motions in part. It supports funding for Sveriges Radio, Sveriges Television and Sveriges Utbildningsradio, and a change to the radio and TV act from 1 February 2027. Three museum foundations may borrow from the National Debt Office: Nordiska museet up to SEK 100 million, Skansen up to SEK 80 million and Tekniska museet up to SEK 115 million. In HE01KrU1, the Sweden Democrats abstain together with the Social Democrats, the Left Party and the Green Party. The decision is planned for 16 December 2026.

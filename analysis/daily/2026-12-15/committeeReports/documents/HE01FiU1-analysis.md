@@ -1,0 +1,3 @@
+# HE01FiU1
+
+HE01FiU1, the Finance Committee report on the state budget for 2027, is the framework decision. The Riksdag adopted it on 9 December 2026. It sets an expenditure ceiling of SEK 2,105 billion for 2029, which includes the old-age pension system. It also approves preliminary frames for 2028 and 2029 as the government proposed. The report contains two reservations from the Social Democrats, the Left Party and the Green Party. It also contains five special statements that together cover all eight parties. The proposed tax laws take effect on 1 January 2027 and 1 January 2028. The [full report](https://data.riksdagen.se/dokument/HE01FiU1.html) sets the limits for every area vote this week.
