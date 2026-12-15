@@ -1,0 +1,15 @@
+{
+  "stage": "code-generation",
+  "unit": "u3-swedish-translation",
+  "version": 1,
+  "writes": [
+    { "path": "scripts/newsroom/translate/" },
+    { "path": "scripts/validate-article-translations.ts" },
+    { "path": "scripts/validate-file-ownership.ts" },
+    { "path": "tests/newsroom/translate/" },
+    { "path": "tests/newsroom/integration/u3-translate.test.ts" },
+    { "path": "tests/validate-file-ownership-exec-brief.test.ts" },
+    { "path": "package.json" },
+    { "path": "docs/features/epic-05-languages.md" }
+  ]
+}

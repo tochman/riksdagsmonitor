@@ -4,7 +4,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 
 **Stories:** US-0501 to US-0508
 
-**Status (2026-12-14):** 🚧 In progress (4 of 8 stories done, 1 in progress; US-0505, US-0506 and US-0508 planned)
+**Status (2026-12-15):** 🚧 In progress (4 of 8 stories done, 2 in progress; US-0505 and US-0506 planned)
 
 ---
 
@@ -109,7 +109,7 @@ Which languages the site speaks and how. Until December 2026 every page and arti
 - **Notes:** Workflow changes follow the ISMS change rules. On 2026-12-11 the maintainer had the translation check (`translation-validation.yml`, `scripts/validate-translations.ts`) narrowed to the one homepage and English and Swedish articles, on PR #4; `news-translate` and the other translation workflows are still to do.
 - **Dependencies:** US-0502.
 
-**US-0508: Whole article in Swedish** 📋 Planned
+**US-0508: Whole article in Swedish** 🚧 In progress
 
 - **As a** Swedish reader
 - **in order to** read the whole analysis in my own language
