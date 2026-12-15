@@ -74,6 +74,18 @@ describe('a good article', () => {
     expect(short.article?.description).toMatch(/^Yes\. The money .*…$/);
   });
 
+  it('passes the opening that the writer is asked for, and refuses one with the id in the next paragraph only', async () => {
+    const sentences = 'The government wants to spend SEK 4.5 billion more on rail upkeep from 2027 to 2030. Trains on the busiest lines would run late less often if parliament agrees.';
+    const rest = 'The proposal is called HD03101, and the Riksdag is to vote on it in the spring of 2027.';
+    const opening = (text: string) => withFile(ORDINARY, 'executive-brief.md', (old) => old.replace(/(## BLUF\n\n).*/, `$1${text}`));
+    const asked = await check(opening(`${sentences} ${rest}`));
+    expect(asked.result.failures).toEqual([]);
+    expect(asked.article?.description).toBe(sentences);
+    const later = await check(opening(`${sentences}\n\n${rest}`));
+    expect(checksOf(later)).toEqual(['validate-article']);
+    expect(later.result.failures[0].message).toContain('0 evidence anchor(s)');
+  });
+
   it('passes for the election as well, with its five extra files', async () => {
     const { result } = await check(goodFiles(subjectOf('election-cycle', DOCUMENTS)), { documentType: 'election-cycle' });
     expect(result.failures).toEqual([]);

@@ -73,7 +73,7 @@ executive-brief.md is the opening. Its first line is "# " and the title. Then co
 ## BLUF
 ## Decisions This Brief Supports
 - The title is the news in one line: who does what, to what. It has 30 to ${MAX_ARTICLE_TITLE_CHARS} characters, never more, spaces included. It names things in words that everybody knows. It holds no date, does not end with punctuation or with a small word such as "and" or "the", and is not just the kind of document.
-- The first paragraph under ## BLUF is plain text of 200 to 600 characters. It gives the most important facts in words, without document ids. Its first two sentences have 140 to 190 characters together and make sense alone, because search engines and link previews show only them. One or two more paragraphs may follow, and the first of them names the id of the most important document, such as HD03123.
+- The first paragraph under ## BLUF is plain text of 200 to 600 characters. It gives the most important facts. Its first two sentences are in words, without document ids. They have 140 to 190 characters together and make sense alone, because search engines and link previews show only them. After them, a later sentence in this same first paragraph must name the id of the most important document, such as HD03123. One or two more paragraphs may follow.
 - Under ## Decisions This Brief Supports, two to four list items say which choices of readers the article helps with, such as a company's plans or a vote a citizen wants to follow.
 Every other file starts with one line "# " and a short heading. It may have more headings at the levels ## and ###.
 - synthesis-summary.md: why it matters. How the documents hang together, and what they change.
