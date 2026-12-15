@@ -2,9 +2,9 @@
 
 An automated newsroom that writes analysis articles about the Riksdag's and the Government's work. Scheduled GitHub agentic workflows download the source documents, write the analysis under `analysis/daily/`, pass an automatic quality check and turn the result into articles in English and Swedish. The newsroom has been paused on purpose since June 2026; the archive stays online.
 
-**Stories:** US-0201 to US-0208
+**Stories:** US-0201 to US-0210
 
-**Status (2026-12-15):** 🚧 In progress (5 of 8 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
+**Status (2026-12-15):** 🚧 In progress (5 of 10 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 and US-0210 planned)
 
 ---
 
@@ -92,7 +92,12 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [ ] Given a finished run, when the publish step runs, then one pull request with the English and Swedish content is opened for the maintainer to review
   - [ ] Given a monthly spend limit set in the Claude Console, when it is reached, then no further AI steps run that month
   - [ ] Given the first runs are started by hand, when they finish, then the tokens and cost of each step are recorded before any schedule is turned on
-- **Notes:** Decided on 2026-12-14: a TypeScript orchestrator calling the Claude API, with Sonnet 5.5 specialists and an Opus 5.5 orchestrator (US-0207), and Sonnet 5.5 for translation, English and Swedish only, starting with one run per weekday. Today each article is one gh-aw run on the Copilot engine with up to 300 turns and a cap of 3,000 AI credits ($30); 13 workflows are scheduled. The steps hand over as workflow artifacts and only the publish step writes to the repository. The prompts still demand HTML in 14 languages (`06-article-generation.md`) and must be fixed first. Worth considering: fetch from the data.riksdagen.se API directly instead of the third-party MCP server on Render. Estimated cost after US-0207: about $1–4 per analysis run (not yet measured). Workflow changes follow the ISMS change rules.
+  - [ ] Given a per-run budget in the orchestrator's configuration, when the next AI call's estimated cost would take the run over it, then the call is refused, the run stops with a plain reason in the run log, and nothing is published
+  - [ ] Given a finished AI call, when its cost is recorded, then the estimate made before the call is stored next to the actual cost from the API's usage figures, and a cost that cannot be determined is logged as not reported, never as zero
+  - [ ] Given a run that is started again for the same date and article type, when the publish step runs, then it updates the existing pull request instead of opening a second one
+  - [ ] Given the repository's workflows, when the tests run, then a test fails if any workflow other than the publish step has write permission to contents or pull requests
+  - [ ] Given the prompts and guides, when the tests run, then a test fails if any of them still asks for a language other than English and Swedish
+- **Notes:** Decided on 2026-12-14: a TypeScript orchestrator calling the Claude API, with Sonnet 5.5 specialists and an Opus 5.5 orchestrator (US-0207), and Sonnet 5.5 for translation, English and Swedish only, starting with one run per weekday. Today each article is one gh-aw run on the Copilot engine with up to 300 turns and a cap of 3,000 AI credits ($30); 13 workflows are scheduled. The steps hand over as workflow artifacts and only the publish step writes to the repository. The prompts still demand HTML in 14 languages (`06-article-generation.md`) and must be fixed first. Worth considering: fetch from the data.riksdagen.se API directly instead of the third-party MCP server on Render. Estimated cost after US-0207: about $1–4 per analysis run (not yet measured). Workflow changes follow the ISMS change rules. The per-run budget, the cost estimates, the idempotent publish step and the permission and language tests were added on 2026-12-14 after a review of how FounderOS 2.0 gates spend; the Console limit stays as the monthly backstop.
 - **Dependencies:** US-0203, US-0207, US-0508.
 
 **US-0207: Specialist analysis agents with an orchestrator** 🚧 In progress
@@ -108,10 +113,16 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [ ] Given a specialist has finished, when it reports back, then its handoff follows one shared schema: findings, evidence with document references and links, confidence, and open questions
   - [ ] Given all handoffs, when the orchestrator runs, then Claude Opus 5.5 writes in English the executive brief, why it matters, key findings, notes on the top 3–5 documents, what to watch and the risks, and cites the specialists' evidence
   - [ ] Given a specialist fails or returns nothing, when the orchestrator runs, then the article is still written, and the gap is named in the run log, not in the article
-  - [ ] Given the quality gate, when it runs, then it checks only for stubs, the executive brief's structure, `validate-article` and English-only text
+  - [ ] Given the quality gate, when it runs, then it checks only for stubs, the executive brief's structure, `validate-article`, English-only text and that every citation exists in the run's sources
   - [ ] Given a run folder holding files outside the aggregation order, when the article is assembled, then those files are not published
   - [ ] Given a run, when it finishes, then the tokens and cost of each specialist and of the orchestrator are recorded
-- **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Decided on 2026-12-14: a TypeScript orchestrator, Sonnet 5.5 specialists, Opus 5.5 for the orchestrator. GitHub Actions rather than a Supabase Edge Function, because a run takes several minutes, well past an Edge Function's time limit, and it needs the repository's scripts and a pull request. Specialists in every run, decided on 2026-12-14: documents, votes and coalitions, economy, outlook and risks, and stakeholders. The election 2026 specialist runs once only (US-0208).
+  - [ ] Given the Claude API client and the `riksdag-regering` MCP client, when tests run, then both sit behind interfaces with fakes that can be set to succeed, be slow, fail or return nothing, and the whole orchestrator runs in CI without any AI spend
+  - [ ] Given a fake set to fail for one specialist, when the test runs, then the article is still written and the gap appears only in the run log
+  - [ ] Given output produced with any fake switched on, when the publish step runs, then it refuses to publish it
+  - [ ] Given the specialist registry, when the tests run, then a test fails for any specialist that does not declare its part of the bundle, its handoff schema, its model and a cost estimate
+  - [ ] Given a finished article, when the gate runs, then every `dok_id` and vote it cites exists in that day's data bundle or in a specialist's evidence, and a citation that does not stops the article
+  - [ ] Given the aggregator, when the tests run, then a test fails if it would publish a file that is not in its aggregation order
+- **Notes:** Asked for by the maintainer on 2026-12-14, replacing the single agent that writes 23 files in two passes. The 1.8 MB of templates and methodology becomes one short guide per role. A mapping on 2026-12-14 found that the aggregator publishes every `.md` file in the run folder, so process files such as `mcp-reliability-audit.md` reach readers; only `executive-brief.md` is required by the renderer; no script reads the templates or the methodology files. Decided on 2026-12-14: a TypeScript orchestrator, Sonnet 5.5 specialists, Opus 5.5 for the orchestrator. GitHub Actions rather than a Supabase Edge Function, because a run takes several minutes, well past an Edge Function's time limit, and it needs the repository's scripts and a pull request. Specialists in every run, decided on 2026-12-14: documents, votes and coalitions, economy, outlook and risks, and stakeholders. The election 2026 specialist runs once only (US-0208). The fakes, the specialist contract test, the citation existence check and the aggregation test were added on 2026-12-14 after a review of FounderOS 2.0; today's evidence check only verifies that a `dok_id` is present, not that it exists.
 - **Dependencies:** US-0203.
 
 **US-0208: One analysis of the 2026 election** 🚧 In progress
@@ -128,3 +139,46 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [ ] Given the scheduled daily runs, when they run, then the election specialist is not part of them
 - **Notes:** Decided on 2026-12-14: the election is over, so one run is enough. The archive stops on 2026-06-13, before the election, so this article bridges the gap. The `news-election-cycle` workflow is already started by hand only and is replaced by this run.
 - **Dependencies:** US-0206, US-0207, US-0508.
+
+**US-0209: Independent review of each article** 📋 Planned
+
+- **As a** maintainer
+- **in order to** publish articles that are accurate, neutral and clear to a reader who knows nothing about the run
+- **I would like to** have agents that did not write an article review it, each within its own mandate, and report to me in the pull request
+- **Epic:** 02 Newsroom
+- **Priority:** High
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given a finished English article, when the review step runs, then two reviewers read it separately and never see each other's reports, and neither is the orchestrator that wrote it
+  - [ ] Given the cold reader, when it reviews, then it receives only the article, nothing from the bundle or the handoffs, and reports what it understood the article to say, where it hesitated and what it could not work out
+  - [ ] Given the source reviewer, when it reviews, then it reads the article against the data bundle and the specialists' evidence and reports every claim that the cited document or vote does not support
+  - [ ] Given either reviewer, when it reads a sentence, then it reports any sentence that tells the reader what to think of a party, a member or the government, praise included, and any sentence whose claim cannot be false
+  - [ ] Given two specialists whose handoffs disagree, when the source reviewer reads the article, then it reports a disagreement the article has smoothed over or left out
+  - [ ] Given the reviewers' briefs, when the review step starts, then they receive pointers to the article, the bundle and the handoffs, never a summary written by the orchestrator
+  - [ ] Given a review, when it finishes, then the reviewers change nothing in the article, and their findings are listed in the pull request description sorted as A (blocks publishing), B or C
+  - [ ] Given a finding at level A, when the publish step runs, then the pull request is opened as a draft and the article is not published until the maintainer has decided
+  - [ ] Given a week of published articles, when the weekly review runs, then one reader reads them in order and reports repeated phrasing, a drift in tone, and an imbalance in how often and how favourably the parties are described, changing nothing
+  - [ ] Given a run, when it finishes, then the tokens and cost of each reviewer are recorded with the rest of the run (US-0206)
+- **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern.
+- **Dependencies:** US-0206, US-0207.
+
+**US-0210: Article feed and notifications for other publications** 📋 Planned
+
+- **As a** publication that builds on Riksdagsmonitor, such as Torgny
+- **in order to** receive each new or corrected analysis with its evidence, without scraping web pages
+- **I would like to** read a machine-readable feed of published articles and be notified when it changes
+- **Epic:** 02 Newsroom
+- **Priority:** Medium
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given a published article, when the deploy finishes, then one JSON file per article sits at a stable URL with its id, version, article type, publication date, covered period, title, summary and body in English and Swedish, every cited `dok_id` and vote with its link, and the specialists' findings, evidence, confidence and open questions
+  - [ ] Given the feed index, when it is read, then it lists every article with its id, version, last change and URL, so a reader can find what changed since its last visit without reading every file
+  - [ ] Given a published article whose content changes, when it is deployed again, then its version changes and the file states the reason, and a withdrawn article keeps its file with the status withdrawn
+  - [ ] Given a deploy that published, changed or withdrew articles, when it finishes, then each configured subscriber receives a webhook holding only the event, the article id and the version, never the content
+  - [ ] Given a webhook, when it is sent, then it carries a timestamp and an HMAC SHA-256 signature over the timestamp and the body, made with that subscriber's own secret from the repository's secrets
+  - [ ] Given a subscriber that does not answer, when the webhook fails, then it is tried again a limited number of times, the failure is logged, and the deploy still succeeds, since the feed remains the source of truth
+  - [ ] Given no subscriber or no secret configured, when the deploy runs, then no webhook is sent and nothing else changes
+  - [ ] Given articles published before this story, when the feed is built, then they are listed with the metadata that exists, and evidence that does not exist is marked as not available, never filled in
+  - [ ] Given the webhook sender, when the tests run, then a fake receiver checks the signature, the timestamp and that no content is sent
+- **Notes:** Asked for by the maintainer on 2026-12-14 so that Torgny can receive Riksdagsmonitor's analyses. Riksdagsmonitor publishes only its neutral analysis; any perspective, such as Torgny's social-liberal one, is written by the receiving publication and never here, so the site's non-partisan promise is not affected. The webhook only says that something changed and the subscriber fetches the content from the known URL, so a forged or replayed call can at most cause a fetch of real data. `data/news-articles.json` already holds the article metadata and can be the starting point for the index. The webhook step belongs to the deploy workflow (US-0906).
+- **Dependencies:** US-0206, US-0207, US-0906.
