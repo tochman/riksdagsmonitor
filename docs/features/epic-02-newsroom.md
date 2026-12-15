@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0210
 
-**Status (2026-12-15):** 🚧 In progress (5 of 10 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 and US-0210 planned)
+**Status (2026-12-15):** 🚧 In progress (6 of 10 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 planned)
 
 ---
 
@@ -162,7 +162,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern.
 - **Dependencies:** US-0206, US-0207.
 
-**US-0210: Article feed and notifications for other publications** 📋 Planned
+**US-0210: Article feed and notifications for other publications** ✅ Done
 
 - **As a** publication that builds on Riksdagsmonitor, such as Torgny
 - **in order to** receive each new or corrected analysis with its evidence, without scraping web pages
@@ -172,13 +172,13 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Complexity:** M
 - **Acceptance Criteria:**
   - [ ] Given a published article, when the deploy finishes, then one JSON file per article sits at a stable URL with its id, version, article type, publication date, covered period, title, summary and body in English and Swedish, every cited `dok_id` and vote with its link, and the specialists' findings, evidence, confidence and open questions
-  - [ ] Given the feed index, when it is read, then it lists every article with its id, version, last change and URL, so a reader can find what changed since its last visit without reading every file
-  - [ ] Given a published article whose content changes, when it is deployed again, then its version changes and the file states the reason, and a withdrawn article keeps its file with the status withdrawn
+  - [x] Given the feed index, when it is read, then it lists every article with its id, version, last change and URL, so a reader can find what changed since its last visit without reading every file
+  - [x] Given a published article whose content changes, when it is deployed again, then its version changes and the file states the reason, and a withdrawn article keeps its file with the status withdrawn
   - [ ] Given a deploy that published, changed or withdrew articles, when it finishes, then each configured subscriber receives a webhook holding only the event, the article id and the version, never the content
-  - [ ] Given a webhook, when it is sent, then it carries a timestamp and an HMAC SHA-256 signature over the timestamp and the body, made with that subscriber's own secret from the repository's secrets
-  - [ ] Given a subscriber that does not answer, when the webhook fails, then it is tried again a limited number of times, the failure is logged, and the deploy still succeeds, since the feed remains the source of truth
-  - [ ] Given no subscriber or no secret configured, when the deploy runs, then no webhook is sent and nothing else changes
-  - [ ] Given articles published before this story, when the feed is built, then they are listed with the metadata that exists, and evidence that does not exist is marked as not available, never filled in
-  - [ ] Given the webhook sender, when the tests run, then a fake receiver checks the signature, the timestamp and that no content is sent
-- **Notes:** Asked for by the maintainer on 2026-12-14 so that Torgny can receive Riksdagsmonitor's analyses. Riksdagsmonitor publishes only its neutral analysis; any perspective, such as Torgny's social-liberal one, is written by the receiving publication and never here, so the site's non-partisan promise is not affected. The webhook only says that something changed and the subscriber fetches the content from the known URL, so a forged or replayed call can at most cause a fetch of real data. `data/news-articles.json` already holds the article metadata and can be the starting point for the index. The webhook step belongs to the deploy workflow (US-0906).
+  - [x] Given a webhook, when it is sent, then it carries a timestamp and an HMAC SHA-256 signature over the timestamp and the body, made with that subscriber's own secret from the repository's secrets
+  - [x] Given a subscriber that does not answer, when the webhook fails, then it is tried again a limited number of times, the failure is logged, and the deploy still succeeds, since the feed remains the source of truth
+  - [x] Given no subscriber or no secret configured, when the deploy runs, then no webhook is sent and nothing else changes
+  - [x] Given articles published before this story, when the feed is built, then they are listed with the metadata that exists, and evidence that does not exist is marked as not available, never filled in
+  - [x] Given the webhook sender, when the tests run, then a fake receiver checks the signature, the timestamp and that no content is sent
+- **Notes:** Asked for by the maintainer on 2026-12-14 so that Torgny can receive Riksdagsmonitor's analyses. Riksdagsmonitor publishes only its neutral analysis; any perspective, such as Torgny's social-liberal one, is written by the receiving publication and never here, so the site's non-partisan promise is not affected. The webhook only says that something changed and the subscriber fetches the content from the known URL, so a forged or replayed call can at most cause a fetch of real data. `data/news-articles.json` already holds the article metadata and can be the starting point for the index. The webhook step belongs to the deploy workflow (US-0906). The two open criteria are built and tested, and are ticked when they have been seen live: the first after the first deploy with the feed, the notification after the first subscriber is added.
 - **Dependencies:** US-0206, US-0207, US-0906.

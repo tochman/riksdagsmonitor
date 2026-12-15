@@ -14,7 +14,7 @@ import {
   type ContextDigest,
   type ElectionRead,
 } from '../bundle/readers.js';
-import { ELECTION_SET_TYPE, type BundleDocument } from '../bundle/types.js';
+import { ELECTION_SET_TYPE, type BundleDocument, type RunWindow } from '../bundle/types.js';
 import { oneLine } from '../translate/types.js';
 import type { ArticleType } from './outcome.js';
 import { isPlainAddress } from './references.js';
@@ -46,6 +46,8 @@ export interface PlannedArticle {
   articleId: string;
   documentType: ArticleType;
   runDate: string;
+  /** The period the run looked at. */
+  window: RunWindow;
   electionMode: boolean;
   /** Documents found for it, the ones left out included. */
   foundCount: number;
@@ -73,6 +75,7 @@ export function planArticles(runDir: string): PlannedArticle[] {
     articleId: `${bundle.runDate}-${documentType}`,
     documentType,
     runDate: bundle.runDate,
+    window: bundle.window,
     electionMode: election !== undefined,
     foundCount: documents.length + leftOutCount,
     nothingToRead: documents.length === 0,

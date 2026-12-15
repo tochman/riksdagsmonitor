@@ -23,7 +23,7 @@ import { makeRunDir, makeRunLog, removeRunDir, writeJson } from '../helpers.js';
 import { DATE, dropped, ready, skipped } from './outcomes.js';
 
 const PREPARED: PublishArticle = {
-  articleId: `${DATE}-motions`, documentType: 'motions', files: ['article.md', 'article.sv.md'], replaces: 'nothing', status: 'prepared',
+  articleId: `${DATE}-motions`, documentType: 'motions', files: ['article.md', 'article.sv.md', 'evidence.json'], replaces: 'nothing', status: 'prepared',
 };
 const LEFT_OUT: PublishArticle = {
   articleId: `${DATE}-propositions`, documentType: 'propositions', files: ['article.md'], replaces: 'nothing', status: 'left-out', leftOutReason: 'files-invalid', detail: 'x.md is a link',
@@ -44,8 +44,8 @@ describe('readyArticles', () => {
   it('gives one article per ready outcome, in the order of the run log', () => {
     const record = makeRunLog({ articles: [ready('motions'), dropped('committeeReports'), ready('propositions'), skipped('interpellations')] });
     expect(readyArticles(record)).toEqual([
-      { articleId: `${DATE}-motions`, documentType: 'motions', files: ['executive-brief.md', 'article.md', 'article.sv.md'] },
-      { articleId: `${DATE}-propositions`, documentType: 'propositions', files: ['executive-brief.md', 'article.md', 'article.sv.md'] },
+      { articleId: `${DATE}-motions`, documentType: 'motions', files: ['executive-brief.md', 'article.md', 'article.sv.md', 'evidence.json'] },
+      { articleId: `${DATE}-propositions`, documentType: 'propositions', files: ['executive-brief.md', 'article.md', 'article.sv.md', 'evidence.json'] },
     ]);
   });
 

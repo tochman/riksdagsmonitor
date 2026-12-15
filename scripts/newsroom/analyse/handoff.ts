@@ -6,9 +6,10 @@
  * from the bundle, and what is too long is cut. Pure functions only.
  */
 
+import { isWebAddress, type ArticleEvidence } from '../../article-feed/evidence.js';
 import { isRecord } from '../bundle/guards.js';
 import type { ElectionRead } from '../bundle/readers.js';
-import type { BundleDocument, ContextFileName } from '../bundle/types.js';
+import type { BundleDocument, ContextFileName, RunWindow } from '../bundle/types.js';
 import { oneLine } from '../translate/types.js';
 import type { RoleId } from './outcome.js';
 
@@ -202,4 +203,41 @@ export function readHandoff(reply: string, identity: { articleId: string; roleId
     if (error instanceof FieldError) return { ok: false, detail: `missing or wrong field: ${error.message}` };
     throw error;
   }
+}
+
+/** What an article's evidence is made from. */
+interface EvidenceArticle {
+  articleId: string;
+  window: Pick<RunWindow, 'start' | 'end'>;
+  documents: readonly BundleDocument[];
+}
+
+/** An address is left out when the check of the evidence would refuse it. */
+const address = (url: string | undefined): { url?: string } => (isWebAddress(url) ? { url } : {});
+
+/**
+ * What the article rests on, as it is published beside it (US-0210: FR3.1).
+ * The adjustments stay behind: they are about the reply and not the article.
+ */
+export function articleEvidence({ articleId, window, documents }: EvidenceArticle, handoffs: readonly Handoff[]): ArticleEvidence {
+  return {
+    schemaVersion: 1,
+    articleId,
+    // An election article also rests on documents from before the run's own period.
+    covers: { start: [window.start, ...documents.map(({ published }) => published)].sort()[0], end: window.end },
+    documents: documents.map(({ dokId, title, published, sourceUrl }) => ({
+      id: dokId, title: oneLine(title, Math.max(title.length, 1)) || dokId, published, ...address(sourceUrl),
+    })),
+    specialists: handoffs.map(({ roleId, summary, confidence, findings, openQuestions }) => ({
+      role: roleId,
+      summary,
+      confidence,
+      findings: findings.map(({ statement, confidence: certainty, evidence }) => ({
+        statement,
+        confidence: certainty,
+        evidence: evidence.map(({ source, excerpt, url }) => ({ source, excerpt, ...address(url) })),
+      })),
+      openQuestions,
+    })),
+  };
 }

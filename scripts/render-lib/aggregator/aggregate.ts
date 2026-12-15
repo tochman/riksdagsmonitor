@@ -29,6 +29,7 @@
 import fs from 'fs';
 import path from 'path';
 
+import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import { buildGithubBlobUrl } from '../url-helpers.js';
 import { buildArticleKeywords } from '../article-seo.js';
 import { isNewsroomDate } from '../newsroom-dates.js';
@@ -227,6 +228,7 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
   //   1. Top-level `*.json` (canonical pipeline outputs:
   //      `pir-status.json`, `economic-data.json`, `_summary.json`, etc.)
   //   2. `documents/*.json` (per-document raw payloads).
+  // The evidence file for the article feed (US-0210) is no source and is left out.
   // Any new pipeline step that emits JSON elsewhere has to be added
   // here explicitly — we deliberately do NOT recurse arbitrary
   // subdirectories so a future intermediate cache directory cannot
@@ -242,6 +244,7 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
         if (!entry.isFile()) continue;
         if (!/\.json$/i.test(entry.name)) continue;
         const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (rel === EVIDENCE_FILE) continue;
         collected.push(rel);
       }
     };

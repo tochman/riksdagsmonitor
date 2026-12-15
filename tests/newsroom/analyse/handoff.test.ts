@@ -7,8 +7,10 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { parseEvidence } from '../../../scripts/article-feed/evidence.js';
 import {
   MAX_HANDOFF_CHARS,
+  articleEvidence,
   handoffSources,
   readHandoff,
   type Handoff,
@@ -137,6 +139,33 @@ describe('evidence (BR1.6)', () => {
     const other = handoffSources({ documents: [], digests: [], election: { context, summary: makeResultSummary({ sourceFile: 'election-cycle/valse/other.json' }) } });
     expect(accepted(text, other).findings[0].evidence).toEqual([{ source: 'election-result', excerpt: 'S 107' }]);
     expect(read(text, handoffSources({ documents: [], digests: [], election: { context } })).ok).toBe(false);
+  });
+});
+
+describe('the evidence of an article (US-0210: FR3.1)', () => {
+  const article = {
+    articleId: IDENTITY.articleId,
+    window: { start: '2026-12-08', end: '2026-12-14' },
+    documents: [
+      makeBundleDocument({ title: `Budget\n${'för staten '.repeat(40)}`, published: '2026-12-09' }),
+      makeBundleDocument({ dokId: 'HE01FiU2', title: ' ', published: '2026-12-10', sourceUrl: 'https://data.riksdagen.se/a"b' }),
+    ],
+  };
+
+  it('is accepted by the check, with whole titles and only addresses that may be published', () => {
+    const evidence = parseEvidence(JSON.stringify(articleEvidence(article, [accepted(reply())])), IDENTITY.articleId);
+    expect(evidence.covers).toEqual({ start: '2026-12-08', end: '2026-12-14' });
+    expect(evidence.documents).toEqual([
+      { id: 'HD01FiU1', title: `Budget ${'för staten '.repeat(40)}`.trim(), published: '2026-12-09', url: URL_1 },
+      { id: 'HE01FiU2', title: 'HE01FiU2', published: '2026-12-10' },
+    ]);
+    expect(evidence.specialists).toHaveLength(1);
+    expect(evidence).not.toHaveProperty('corrections');
+  });
+
+  it('covers the oldest document too, which in an election article is from before the run', () => {
+    const documents = [makeBundleDocument({ published: '2026-09-20' })];
+    expect(articleEvidence({ ...article, documents }, []).covers).toEqual({ start: '2026-09-20', end: '2026-12-14' });
   });
 });
 

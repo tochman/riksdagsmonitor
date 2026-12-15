@@ -1,0 +1,766 @@
+{
+  "schemaVersion": 1,
+  "articleId": "2026-12-15-committeeReports",
+  "covers": {
+    "start": "2026-12-08",
+    "end": "2026-12-14"
+  },
+  "documents": [
+    {
+      "id": "HE01FiU1",
+      "title": "Statens budget 2027 – Rambeslutet",
+      "published": "2026-12-08",
+      "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+    },
+    {
+      "id": "HE01CU1",
+      "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+    },
+    {
+      "id": "HE01KrU1",
+      "title": "Utgiftsområde 17 Kultur, medier, trossamfund och fritid",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+    },
+    {
+      "id": "HE01MJU1",
+      "title": "Utgiftsområde 20 Klimat, miljö och natur",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01MJU1.html"
+    },
+    {
+      "id": "HE01MJU2",
+      "title": "Utgiftsområde 23 Areella näringar, landsbygd och livsmedel",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01MJU2.html"
+    },
+    {
+      "id": "HE01NU1",
+      "title": "Utgiftsområde 24 Näringsliv",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+    },
+    {
+      "id": "HE01NU2",
+      "title": "Utgiftsområde 19 Regional utveckling",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+    },
+    {
+      "id": "HE01NU3",
+      "title": "Utgiftsområde 21 Energi",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+    },
+    {
+      "id": "HE01NU7",
+      "title": "En myndighet för redovisning och revision",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+    },
+    {
+      "id": "HE01SfU1",
+      "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+    },
+    {
+      "id": "HE01SfU2",
+      "title": "Utgiftsområde 11 Ekonomisk trygghet vid ålderdom",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+    }
+  ],
+  "specialists": [
+    {
+      "role": "documents",
+      "summary": "The documents are committee reports in the 2027 budget process, which rests on a budget bill from a caretaker government (övergångsregering). The key one is FiU1, the framework decision: the Riksdag voted on 9 December 2026 for expenditure frameworks and revenue estimates. Four frameworks are higher than the government proposed. The other reports distribute money within the frameworks, mostly following the government. S, V and MP abstain on the budget decision in most of them.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "FiU1 is the central document. The Riksdag said yes on 9 December 2026 to the Finance Committee's proposal for expenditure frameworks and the revenue estimate for the 2027 state budget. The proposal bases itself on the government's bill but raises the frameworks for four expenditure areas above the government's proposal. The bill is approved only in part.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Detta innebär att ramarna för fyra utgiftsområden höjs jämfört med regeringens förslag.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Propositionen bifalls delvis.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "FiU1 proposes tax changes: a higher age limit for the senior employment tax credit (jobbskatteavdraget för seniorer) and an extension through 2027 of the extended reduction of tax on farm diesel. The law changes are proposed to take effect on 1 January 2027 and 1 January 2028. It also proposes an expenditure ceiling of SEK 2,105 billion for 2029 and approves preliminary frameworks for 2028 and 2029 as the government proposed.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "beslutar om höjd åldersgräns för jobbskatteavdraget för seniorer",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "utgiftstaket för staten inklusive ålderspensionssystemet vid sidan av statens budget till 2 105 miljarder kronor för 2029",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The budget bill was submitted by a caretaker government, which applied special principles. The starting point was the 2026 budget the Riksdag decided, with some general adjustments. The government did not set out future policy direction for the areas. Per FiU1, the economic-policy guidelines are therefore limited to an assessment of economic developments and public finances and a follow-up of budget targets.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU2",
+              "excerpt": "Utgångspunkten för förslagen i propositionen har varit den budget som riksdagen har beslutat om för 2026",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "omfattar riktlinjerna för den ekonomiska politiken och budgetpolitiken endast en bedömning av den ekonomiska utvecklingen",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "FiU1 has two reservations (S, V, MP) and five special statements. Most area reports say S, V and MP abstain from the decision on the state budget, giving their reasons in special statements. In KrU1, S, SD, V and MP abstain. In NU2, S, V and MP abstain, and no motions deviating from the bill were submitted for that area.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "I betänkandet finns två reservationer (S, V, MP) och fem särskilda yttranden",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Sverigedemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01NU2",
+              "excerpt": "Det har inte lämnats några motioner som innehåller avvikelser mot förslagen i budgetpropositionen",
+              "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two area reports depart from the government: KrU1 (culture, media; about SEK 17.3 billion) proposes allocations partly following motions and a change to the radio and TV act from 1 February 2027. NU3 (energy; just over SEK 9.6 billion) changes appropriation 1:12 Energistöd. These are committee proposals, not yet Riksdag decisions.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Lagändringen föreslås träda i kraft den 1 februari 2027.",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "föreslår en ändring när det gäller anslaget 1:12 Energistöd",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "Most other area reports back the government's appropriations and reject the motions. Amounts proposed for 2027: about SEK 121.4 billion (area 10 sickness/disability), about 57 billion (area 11 old age), about 22.2 billion (area 23), about 19 billion (area 20), about 10.5 billion (area 24), about 4.6 billion (area 19) and about 2.1 billion (area 18). Decisions on several are planned for 16 or 17 December 2026.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "uppgår till ca 121,4 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01MJU1",
+              "excerpt": "uppgår till ca 19 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU1.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "uppgår till ca 2,1 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "NU7 proposes to transfer the Bokföringsnämnden's tasks to the Revisorsinspektionen, renamed Myndigheten för redovisning och revision, with law changes from 1 January 2027. The government's stated reasons are its ambition to reduce the number of authorities and make state administration more efficient. No motions were submitted; the decision is planned for 16 December 2026.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01NU7",
+              "excerpt": "Revisorsinspektionen byter namn till Myndigheten för redovisning och revision.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            },
+            {
+              "source": "HE01NU7",
+              "excerpt": "regeringens ambition att minska antalet myndigheter",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Which four expenditure areas FiU1 raises, and by how much, is not in the excerpt read.",
+        "What the S, V and MP reservations in FiU1 propose is not in the excerpt read.",
+        "Eight further documents were not included and may matter.",
+        "What NU3 changes in appropriation 1:12 Energistöd, and by how much, is not shown in the excerpt."
+      ]
+    },
+    {
+      "role": "votes-coalitions",
+      "summary": "These are the committee reports on the 2027 budget, which a transitional government proposed. The framework decision (FiU1) was adopted on 9 December 2026, with reservations from S, V and MP. In the spending-area reports, S, V and MP abstain from taking a position on the budget decision, and in KrU1 SD does so as well. The digest gives no vote count, so the margins are unknown.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The framework decision FiU1 was decided on 9 December 2026. The committee proposed raising four spending-area frames above the government's proposal. S, V and MP filed two reservations (on the economic-policy guidelines and on the frames and revenue). The digest says only that votes against were recorded, with no figures or party breakdown.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "I betänkandet finns två reservationer (S, V, MP) och fem särskilda yttranden (S, M, SD, V, C, KD, MP, L).",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Behandling 2026-12-09",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "votes",
+              "excerpt": "2026/27:FiU1 was voted on, with votes against."
+            }
+          ]
+        },
+        {
+          "statement": "In several spending-area reports, the members from S, V and MP abstain from taking a position on the budget decision (the allocations). Examples are CU1, MJU1, MJU2, NU1, NU2, NU3 and SfU1. The reasons are given in special statements. The abstentions are recorded in the committees' member lists.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01NU2",
+              "excerpt": "Fredrik Olovsson (S)*, Jesper Skalberg Karlsson (M), Monica Haider (S)*",
+              "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+            },
+            {
+              "source": "HE01MJU2",
+              "excerpt": "* Avstår från ställningstagande, se särskilda yttranden.",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "In KrU1 (culture and media), SD also abstains from the budget decision alongside S, V and MP. In the other reports seen here, SD has a special statement but is not listed as abstaining. In KrU1 the committee backs the allocations partly according to its own proposal, so the outcome there is less simply the government's proposal.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Sverigedemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Därmed tillstyrker utskottet delvis regeringens förslag till anslag, delvis motionsyrkanden om anslagsfördelning.",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The committees' proposals follow the government's budget in most areas, and M, KD and L back it. In MJU1, MJU2, NU1 and NU3 these parties tabled joint motions with changes to the allocations, which the committee rejects, except in NU3 where parts are approved. M, KD and L signing together shows they cooperate, and likely also that they have agreed changes of their own.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01MJU1",
+              "excerpt": "2026/27:2963 av Oskar Svärd m.fl. (M, KD, L) yrkandena 1 och 7",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU1.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "bifaller riksdagen motionerna 2026/27:2799 av Martin Kinnunen m.fl. (SD) och 2026/27:2960 av Jesper Skalberg Karlsson m.fl. (M, KD, L) yrkandena 1 och 2",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "In NU3 (energy), the committee approves motions from SD and from M, KD and L, and partly the motions from S and V, in the change to the Energy Support appropriation. This is a case where the government-side parties and SD point the same way on one item. S and V's motions are only partly approved.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01NU3",
+              "excerpt": "Utskottet ställer sig i huvudsak bakom förslagen i budgetpropositionen men föreslår en ändring när det gäller anslaget 1:12 Energistöd.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "NU7 (the merger of the Bokföringsnämnden into the Revisorsinspektionen) has no motions and no reservations, and all parties on the committee are listed as taking part without abstaining. NU2 and SfU2 also have no motions on spending. The documents give no sign of conflict on these items.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01NU7",
+              "excerpt": "Inga motioner har väckts i anslutning till propositionen.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            },
+            {
+              "source": "HE01NU2",
+              "excerpt": "Det har inte lämnats några motioner som innehåller avvikelser mot förslagen i budgetpropositionen inom utgiftsområde 19.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Smaller reservations are filed by single parties on specific points. V reserves itself on the housing target in CU1 and on the goal for spending area 10 in SfU1. In NU1, S and V each reserve on the trade-promotion goal, and MP reserves on the reasoning only.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "Reservation (V)",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01SfU1",
+              "excerpt": "Mål för utgiftsområde 10, punkt 1 (V)",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01NU1",
+              "excerpt": "3. Mål för området Utrikeshandel, export- och investeringsfrämjande, punkt 1 – motiveringen (MP)",
+              "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What was the vote count and the party breakdown in the FiU1 vote on 9 December 2026? The digest only says there were votes against.",
+        "Several reports (CU1, MJU2, NU3, SfU1, SfU2) have a decision planned for 16 December 2026 and MJU1, NU1, NU2 for 17 December. How will the chamber vote, and will S, V and MP abstain there too?",
+        "How will the 8 reports not included vote?",
+        "What do the special statements say about the reasons for the abstentions, and why does SD abstain in KrU1?"
+      ]
+    },
+    {
+      "role": "economy",
+      "summary": "The documents are committee reports on the 2027 state budget, mostly spending area by area. Almost all approve the interim government's proposals unchanged. The amounts stated range from about SEK 2.1 billion (area 18) to SEK 121.4 billion (area 10). FiU1 raises the frames for four areas above the government's proposal. The excerpts read give no total cost, no financing and no figure for these increases.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The Riksdag adopted the frame decision on 2026-12-09. The finance committee proposes raising the frames of four spending areas compared with the government's proposal, and a higher age limit for the senior earned-income tax credit and an extended reduction of tax on farm diesel during 2027. The part read gives no amount for these changes and does not say how they are financed.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Detta innebär att ramarna för fyra utgiftsområden höjs jämfört med regeringens förslag.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "beslutar om höjd åldersgräns för jobbskatteavdraget för seniorer",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "förlänga den utökade nedsättningen av skatten på jordbruksdiesel under 2027",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The expenditure ceiling for the state including the old-age pension system is proposed at SEK 2 105 billion for 2029. The ceiling is stated for 2029 and the excerpt does not say it is a new level. Preliminary frames for 2028 and 2029 follow the government's proposal.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "fastställer utgiftstaket för staten inklusive ålderspensionssystemet vid sidan av statens budget till 2 105 miljarder kronor för 2029",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The budget bill comes from a transitional government. It took the 2026 budget decided by the Riksdag as its starting point, with some general adjustments, and did not state the future political direction for the areas. This means the 2027 amounts largely continue the 2026 budget.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU2",
+              "excerpt": "Utgångspunkten för förslagen i propositionen har varit den budget som riksdagen har beslutat om för 2026",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            },
+            {
+              "source": "HE01SfU2",
+              "excerpt": "Regeringen har avstått från att redovisa den framtida politiska inriktningen för utgiftsområdet.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "The largest areas in these reports are area 10, sickness and disability security, at about SEK 121.4 billion for 2027, and area 11, old-age security, at about SEK 57 billion. The frame for area 11 is SEK 57 460 145 000. The committees back the government's proposals. Area 11 also includes a Riksgälden credit of up to SEK 20 000 000 000 for the Pensions Agency's liquidity.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "uppgår till ca 121,4 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01SfU2",
+              "excerpt": "utgiftsramen för 2027 för utgiftsområde 11 Ekonomisk trygghet vid ålderdom till 57 460 145 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            },
+            {
+              "source": "HE01SfU2",
+              "excerpt": "högst 20 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Other areas for 2027: climate, environment and nature about SEK 19 billion (area 20); agriculture, rural areas and food about SEK 22.2 billion (area 23); business about SEK 10.5 billion (area 24); energy just over SEK 9.6 billion (area 21); regional development about SEK 4.6 billion (area 19, frame SEK 4 567 201 000); housing and planning about SEK 2.1 billion (area 18); culture, media and leisure about SEK 17.3 billion (area 17). Areas 17 and 21 depart from the government's proposal, in part.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01MJU2",
+              "excerpt": "uppgår till ca 22,2 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU2.html"
+            },
+            {
+              "source": "HE01NU2",
+              "excerpt": "4 567 201 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+            },
+            {
+              "source": "HE01KrU1",
+              "excerpt": "tillstyrker utskottet delvis regeringens förslag till anslag, delvis motionsyrkanden om anslagsfördelning",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "föreslår en ändring när det gäller anslaget 1:12 Energistöd",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "The reports also authorise commitments that bind later years. Examples: export credit guarantees of up to SEK 650 000 000 000 and investment guarantees of up to SEK 10 000 000 000 in area 24, including earlier guarantees, and housing credit guarantees of up to SEK 8 000 000 000 in area 18. These are ceilings for guarantees, not spending.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01NU1",
+              "excerpt": "kreditgarantier för exportkrediter som inklusive tidigare utfärdade garantier uppgår till högst 650 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "uppgår till högst 8 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The IMF figures for 2026 show GDP growth of 2.5, CPI inflation of 1.1 and unemployment of 8.5 (per cent, as given by the digest), and general government gross debt of 35.1 per cent of GDP. The Riksbank policy rate was 2 per cent on 2026-12-15, up from 1.75 per cent on 2026-11-11. The documents read do not link the frames to these figures.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "imf",
+              "excerpt": "unemployment (LUR) 2026: 8.5"
+            },
+            {
+              "source": "imf",
+              "excerpt": "generalGovGrossDebt (GGXWDG_NGDP) 2026: 35.1"
+            },
+            {
+              "source": "riksbank",
+              "excerpt": "The policy rate was 2 per cent on 2026-12-15. It changed from 1.75 per cent on 2026-11-11."
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Which four spending areas get higher frames than the government proposed, by how much, and how is it financed? The excerpt of FiU1 gives no figures.",
+        "What do the tax changes (senior earned-income tax credit, farm diesel) cost per year? The part read gives none.",
+        "What is the total of the 2027 expenditure frames and the revenue estimate? The excerpts do not state them.",
+        "Does the merger of the Bokföringsnämnden into the Revisorsinspektionen (NU7) save or cost money? The excerpt gives no figure.",
+        "What do the opposition parties' alternative budgets cost compared with the committee's proposals? The excerpts do not show it."
+      ]
+    },
+    {
+      "role": "outlook-risks",
+      "summary": "The Riksdag adopted the budget frames for 2027 on 9 December 2026. The committee reports on the individual expenditure areas are now going through the chamber. Debate on SfU1 and NU3 is in the calendar for 15 December 2026, and final decisions on most areas are planned for 16 and 17 December 2026. The budget bill comes from a transitional government, and several reports say the chamber is asked to decide before the usual two-working-day reading period has passed.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The chamber is scheduled to debate SfU1 (expenditure area 10, about SEK 121.4 billion) and NU3 (area 21 Energy, about SEK 9.6 billion) on 15 December 2026 at 09:00. The decisions on both are planned for 16 December 2026. The planned dates could still move.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "calendar",
+              "excerpt": "2026-12-15 09:00 Debatt om förslag 2026/27:SfU1 Utgiftsområde 10 ... 2026/27:NU3 Utgiftsområde 21 Energi"
+            },
+            {
+              "source": "HE01SfU1",
+              "excerpt": "Beslut 2026-12-16 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "Behandling 2026-12-15 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "Decisions on several other areas are planned for 16 December 2026: CU1 (area 18), KrU1 (17), MJU2 (23) and SfU2 (11). NU7, the merger of the Bokföringsnämnden into the Revisorsinspektionen, is also set for 16 December. MJU1 (area 20), NU1 (area 24) and NU2 (area 19) are planned for 17 December 2026. Each report follows the committee's proposal, which the committees have already adopted.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "Beslut 2026-12-16 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01MJU1",
+              "excerpt": "Behandling 2026-12-17 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU1.html"
+            },
+            {
+              "source": "HE01NU1",
+              "excerpt": "Beslut 2026-12-17 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+            },
+            {
+              "source": "HE01NU7",
+              "excerpt": "Behandling 2026-12-16 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            }
+          ]
+        },
+        {
+          "statement": "The next steps are very likely to follow the committees' proposals. The frame decision on 9 December 2026 already set the ceilings, and the committees base their allocations on them. The S, V and MP members abstain on the budget decision in most reports, and they give their reasons in special statements. Abstentions do not by themselves block the proposals. The reports carry few reservations, and only a handful of motions are bifallna (accepted) or bifallna delvis. This is my judgement from the…",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Riksdagen sa ja till utskottets förslag till utgiftsramar och inkomstberäkning i statens budget för år 2027.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01MJU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "In two areas the committee departs from the government's bill, so the final allocation differs from the transitional government's proposal. In FiU1 the frames for four expenditure areas are raised compared with the government's proposal. In NU3 the committee proposes a change to the appropriation 1:12 Energistöd. Watch whether the chamber backs these changes on 16 December 2026.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Detta innebär att ramarna för fyra utgiftsområden höjs jämfört med regeringens förslag.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "föreslår en ändring när det gäller anslaget 1:12 Energistöd",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "Several reports ask the chamber to decide although the report has been available for less than two working days before treatment. Examples are FiU1, KrU1, MJU2 and SfU2. The reports say this themselves. The risk is to the time for members to prepare. The rule is that the chamber may allow it, and the reports do not say whether any party objects.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Utskottet föreslår att ärendet avgörs trots att betänkandet har varit tillgängligt kortare tid än två vardagar",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01SfU2",
+              "excerpt": "Utskottet föreslår att ärendet får avgöras trots att betänkandet har varit tillgängligt kortare tid än två vardagar",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "The budget is built on special principles because a transitional government made the bill. It starts from the 2026 budget with general adjustments, and the government has not stated the future political direction of the expenditure areas. One consequence is that the budget may be changed later, but the material does not say whether any change is planned.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01NU2",
+              "excerpt": "Regeringen har avstått från att redovisa den framtida politiska inriktningen för utgiftsområdet.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU2.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Budgetpropositionen för 2027 har lämnats av en övergångsregering.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The laws in the package are proposed to start on fixed dates. The agency merger in NU7 and the Transportstyrelsen accident database change in NU1 start on 1 January 2027. The radio and TV law change in KrU1 starts on 1 February 2027. The tax changes in FiU1 start on 1 January 2027 and 1 January 2028. The late-December timetable leaves little room if a decision slips.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01NU7",
+              "excerpt": "Lagändringarna föreslås träda i kraft den 1 januari 2027.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            },
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Lagändringen föreslås träda i kraft den 1 februari 2027.",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "Lagändringarna föreslås träda i kraft den 1 januari 2027 och den 1 januari 2028.",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What exactly are the four raised expenditure frames in FiU1 and the change to Energistöd in NU3? The excerpts do not give the amounts.",
+        "Will the planned dates of 16 and 17 December 2026 hold? Only the 15 December debate is in the calendar.",
+        "How will the parties vote on the reservations (S, V, MP)? The material does not say.",
+        "What do the 8 documents that were not included say?",
+        "Is there a final vote on the budget as a whole, and when? It is not in this material."
+      ]
+    },
+    {
+      "role": "stakeholders",
+      "summary": "The documents are committee reports on the 2027 state budget, drawn up under a caretaker government. Most changes are narrow. The ones with a named group are a higher age limit for the senior earned income tax credit, an extended tax cut on farm diesel, the merger of the Accounting Standards Board into the Revisorsinspektionen, and a changed energy support appropriation. The S, V and MP committee members abstain on the budget decisions and give their reasons in special statements the excerpts do not reproduce.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The finance committee proposes a higher age limit for the earned income tax credit for seniors, and an extended reduction of tax on farm diesel during 2027. Seniors who work and farmers are therefore touched. The excerpt gives no figures or amounts for either group. The legal changes are proposed to take effect on 1 January 2027 and 1 January 2028.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01FiU1",
+              "excerpt": "beslutar om höjd åldersgräns för jobbskatteavdraget för seniorer",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            },
+            {
+              "source": "HE01FiU1",
+              "excerpt": "förlänga den utökade nedsättningen av skatten på jordbruksdiesel under 2027",
+              "url": "https://data.riksdagen.se/dokument/HE01FiU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Bokföringsnämndens tasks are to be moved into the Revisorsinspektionen, which will be renamed Myndigheten för redovisning och revision from 1 January 2027. Both authorities must reorganise. Auditors, audit firms and companies that deal with the two authorities are touched. The government justifies the change by its ambition to reduce the number of authorities and to raise efficiency. The excerpt shows no consultation opinions and no funding for the merger. No motions were submitted.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01NU7",
+              "excerpt": "Organisationsförändringen motiveras med regeringens ambition att minska antalet myndigheter",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            },
+            {
+              "source": "HE01NU7",
+              "excerpt": "Inga motioner har väckts i anslutning till propositionen.",
+              "url": "https://data.riksdagen.se/dokument/HE01NU7.html"
+            }
+          ]
+        },
+        {
+          "statement": "Broadcasters and the cultural sector are touched by the culture budget for 2027. The Kulturutskottet proposes about SEK 17.3 billion. It also supports an amendment to the radio and TV act, planned to take effect on 1 February 2027, and funding for Sveriges Radio, Sveriges Television and Sveriges Utbildningsradio. The foundations Nordiska museet, Skansen and Tekniska museet may borrow from the Riksgäldskontoret up to SEK 100 million, SEK 80 million and SEK 115 million respectively.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Lagändringen föreslås träda i kraft den 1 februari 2027.",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            },
+            {
+              "source": "HE01KrU1",
+              "excerpt": "Stiftelsen Skansen får ta upp lån i Riksgäldskontoret",
+              "url": "https://data.riksdagen.se/dokument/HE01KrU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The energy committee departs from the government on the energy support appropriation 1:12 and backs motions from SD and from M, KD and L. It also approves Svenska kraftnät's investment plan for 2027–2029 and the electricity preparedness fee for 2027. Recipients of energy support and the grid operator are touched. The excerpt does not say what the change to the appropriation is.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01NU3",
+              "excerpt": "föreslår en ändring när det gäller anslaget 1:12 Energistöd",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            },
+            {
+              "source": "HE01NU3",
+              "excerpt": "tillstyrker utskottet regeringens förslag dels till investeringsplan för perioden 2027–2029",
+              "url": "https://data.riksdagen.se/dokument/HE01NU3.html"
+            }
+          ]
+        },
+        {
+          "statement": "Housing builders, co-operative rental associations and municipalities with guarantees are touched by the housing budget. The civil committee accepts the government's authority to issue credit guarantees for new housing, replacement of municipal guarantees and loans taken by co-operative rental associations, up to SEK 8 billion including earlier guarantees. V reserves against the committee on the housing policy goal.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "högst 8 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "Reservation (V)",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Exporters and investors are touched by the credit guarantee ceilings for 2027: SEK 650 billion for export credits, SEK 10 billion for investments and SEK 12 billion for securing raw materials. S, V and MP reserved against the committee on the trade promotion goal.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01NU1",
+              "excerpt": "kreditgarantier för exportkrediter som inklusive tidigare utfärdade garantier uppgår till högst 650 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+            },
+            {
+              "source": "HE01NU1",
+              "excerpt": "Reservation 3 (MP) – motiveringen",
+              "url": "https://data.riksdagen.se/dokument/HE01NU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Several other budget areas are largely kept at the government's proposal, without new rules for named groups. Sickness and disability insurance gets about SEK 121.4 billion, with a Försäkringskassan credit of up to SEK 170 million for care in other countries. Old-age security gets about SEK 57 billion. Farming, rural areas and food get about SEK 22.2 billion, and climate and environment about SEK 19 billion. The government says it has not set out future policy direction for these areas.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "uppgår till ca 121,4 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01SfU2",
+              "excerpt": "Regeringen har avstått från att redovisa den framtida politiska inriktningen för utgiftsområdet.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU2.html"
+            },
+            {
+              "source": "HE01MJU2",
+              "excerpt": "uppgår till ca 22,2 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01MJU2.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What reasons do S, V and MP give in their special statements for abstaining on the budget?",
+        "Which four expenditure areas does the finance committee raise above the government's proposal, and who benefits?",
+        "What do the consulted bodies and the affected authorities say about the merger of Bokföringsnämnden into the Revisorsinspektionen?",
+        "How large are the senior tax credit and farm diesel changes, and who is affected?",
+        "What exactly changes in the energy support appropriation 1:12?"
+      ]
+    }
+  ]
+}

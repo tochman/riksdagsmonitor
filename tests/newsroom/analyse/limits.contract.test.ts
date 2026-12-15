@@ -45,6 +45,7 @@ describe('request sizes against the input caps', () => {
       articleId: '2026-12-15-motions',
       documentType: 'motions',
       runDate: '2026-12-15',
+      window: { start: '2026-12-14', end: '2026-12-14', basisDate: '2026-12-15' },
       electionMode: false,
       foundCount: 500,
       nothingToRead: false,

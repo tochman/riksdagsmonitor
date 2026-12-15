@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import { SWEDISH_ARTICLE_FILE } from '../translate/types.js';
 import { ARTICLE_FILE, ARTICLE_TYPES, ROLE_IDS, type ArticleType, type RoleId } from './outcome.js';
 
@@ -62,9 +63,9 @@ export function emptyArticleFolder(runDir: string, documentType: ArticleType, op
   return folder;
 }
 
-/** The files to publish: the parts and the two articles, each there and not empty, and nothing else. */
+/** The files to publish: the parts, the two articles and their evidence, each there and not empty, and nothing else. */
 export function listPublished(folder: string, parts: readonly string[], ops: FileOps = nodeFileOps): string[] {
-  const expected = [...parts, ARTICLE_FILE, SWEDISH_ARTICLE_FILE];
+  const expected = [...parts, ARTICLE_FILE, SWEDISH_ARTICLE_FILE, EVIDENCE_FILE];
   const found = ops.readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => !entry.isDirectory())
     .map((entry) => path.relative(folder, path.join(entry.parentPath, entry.name)).split(path.sep).join('/'));

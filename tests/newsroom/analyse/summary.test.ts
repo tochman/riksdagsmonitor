@@ -15,7 +15,7 @@ const READY: ArticleOutcome = {
   documentType: 'motions',
   status: 'ready',
   folder: 'articles/motions',
-  files: ['article.md', 'article.sv.md'],
+  files: ['article.md', 'article.sv.md', 'evidence.json'],
   title: 'More money | for `rail`, says @name',
   words: 2_140,
   specialists: [{ roleId: 'documents', status: 'answered' }, { roleId: 'economy', status: 'failed', failure: 'empty-reply' }],

@@ -10,16 +10,20 @@
 #   2. build (no secrets): waits for "TypeScript & JavaScript Testing" on the
 #      same commit, runs the same build steps as deploy-s3.yml, verifies the
 #      output and uploads dist/ as the site-dist artifact (kept 3 days).
-#   3. deploy (environment "production", the maintainer's approval): stops if a
-#      newer commit is on main, uploads a draft, probes the Mermaid runtime on
-#      the draft, publishes that same deploy, verifies the published id and
-#      probes production.
+#   3. deploy (environment "production", main only): starts by itself after the
+#      build; merging to main is the decision to publish. Stops if a
+#      newer commit is on main, uploads a draft with the headers of
+#      netlify.toml, probes the Mermaid runtime and the headers on the draft,
+#      publishes that same deploy, verifies the published id, probes production
+#      and notifies the article feed's subscribers (US-0210), if there are any.
 #
 # Rollback is manual and needs no rebuild: Netlify -> Deploys -> the restore
 # target named in the run summary -> "Publish deploy" (see RELEASE_PROCESS.md).
 #
 # Secrets NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID exist only in the GitHub
 # environment "production" and are mapped only on the steps that call Netlify.
+# The optional FEED_SUBSCRIBERS is kept there too and is mapped only on the
+# step that notifies; without it nothing is sent.
 # This workflow never runs a Supabase command: the maintainer deploys Supabase
 # by hand with the Supabase CLI.
 #
@@ -218,7 +222,7 @@ jobs:
         run: |
           echo "Verifying Vite build output..."
           for f in dist/index.html dist/rss.xml dist/sitemap.xml dist/sitemap.html \
-                   dist/sitemap_sv.html \
+                   dist/sitemap_sv.html dist/feed/v1/index.json \
                    dist/political-intelligence.html dist/political-intelligence_sv.html; do
             if [ ! -f "$f" ]; then
               echo "❌ Build verification failed: '$f' is missing."
@@ -318,8 +322,8 @@ jobs:
         with:
           name: site-dist
           path: dist/
-          # The deploy job waits for the maintainer's approval; an approval
-          # after 3 days needs a re-run (a new build).
+          # A failed deploy can be run again from this build for 3 days; after
+          # that it needs a new build.
           retention-days: 3
           if-no-files-found: error
 
@@ -333,7 +337,7 @@ jobs:
             echo "- Trigger: \`${{ github.event_name }}\`"
             echo "- Result: ${{ job.status }}"
             echo ""
-            echo "Next: approve the **production** deployment to publish this build."
+            echo "Next: the deploy job checks this build on a draft address and publishes it."
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
@@ -362,6 +366,8 @@ jobs:
           egress-policy: block
           # *.netlify.app is an accepted risk (THREAT_MODEL.md): the draft
           # address has a new name for every deploy and must be probed.
+          # api.netlifysdk.com is Netlify's extension service: the CLI asks it
+          # before a deploy, and says "Project not found" when it is blocked.
           allowed-endpoints: >
             api.github.com:443
             codeload.github.com:443
@@ -369,11 +375,12 @@ jobs:
             objects.githubusercontent.com:443
             registry.npmjs.org:443
             api.netlify.com:443
+            api.netlifysdk.com:443
             riksdagsmonitor.netlify.app:443
             *.netlify.app:443
 
       # ── Newest wins ──────────────────────────────────────────────
-      # An approval can come after newer commits reached main. Publishing an
+      # A deploy can start after newer commits reached main. Publishing an
       # old commit then would roll the site back, so stop here instead.
       - name: Stop if a newer commit is on main
         id: newest
@@ -390,7 +397,7 @@ jobs:
               echo ""
               echo "Nothing was published. \`main\` is now at \`$HEAD_SHA\`; this run was for \`$DEPLOY_SHA\`."
               echo ""
-              echo "Approve the newer run's deploy. If the newer run has no deploy job (its checks or build failed or were cancelled), fix that run, or start this workflow by hand on main."
+              echo "The newer run deploys by itself. If it has no deploy job (its checks or build failed or were cancelled), fix that run, or start this workflow by hand on main."
             } >> "$GITHUB_STEP_SUMMARY"
             echo "ℹ️ Superseded by $HEAD_SHA; nothing published."
           else
@@ -398,14 +405,18 @@ jobs:
             echo "✅ $DEPLOY_SHA is the head of main."
           fi
 
-      - name: Checkout (Netlify CLI pin and probe script only)
+      # Without netlify.toml here, the upload would carry none of its headers.
+      - name: Checkout (Netlify CLI pin, netlify.toml and the deploy scripts only)
         if: steps.newest.outputs.superseded == 'false'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.DEPLOY_SHA }}
           sparse-checkout: |
             tools/netlify-cli
+            /netlify.toml
             scripts/probe-mermaid.sh
+            scripts/probe-headers.ts
+            scripts/notify-article-feed.ts
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -474,6 +485,13 @@ jobs:
           BASE_URL: ${{ steps.draft.outputs.deploy_url }}
         run: scripts/probe-mermaid.sh "$BASE_URL" dist
 
+      # A site without its security headers is not published (US-0210).
+      - name: Check the security headers on the draft
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          BASE_URL: ${{ steps.draft.outputs.deploy_url }}
+        run: node scripts/probe-headers.ts "$BASE_URL"
+
       # The deploy that is live now, so a failed production probe can be undone.
       - name: Record the restore target
         id: before
@@ -486,6 +504,17 @@ jobs:
           PREVIOUS=$(netlify api getSite --data "{\"site_id\":\"$NETLIFY_SITE_ID\"}" | jq -r '.published_deploy.id // "none"')
           echo "restore_target=$PREVIOUS" >> "$GITHUB_OUTPUT"
           echo "Restore target (live before this deploy): $PREVIOUS"
+
+      # The feed as readers have it now (US-0210), to see afterwards what this
+      # deploy changed. The first deploy with a feed finds none.
+      - name: Keep the live article feed index
+        if: steps.newest.outputs.superseded == 'false'
+        run: |
+          if ! curl --fail --silent --show-error --max-time 30 --retry 2 \
+            --output "$RUNNER_TEMP/feed-before.json" "$SITE_URL/feed/v1/index.json"; then
+            rm -f "$RUNNER_TEMP/feed-before.json"
+            echo "ℹ️ No article feed is live yet, or it did not answer. Nobody is notified of this deploy."
+          fi
 
       # Publishes the exact deploy that was probed: nothing is uploaded again.
       - name: Publish the draft
@@ -518,6 +547,19 @@ jobs:
       - name: Probe production
         if: steps.newest.outputs.superseded == 'false'
         run: scripts/probe-mermaid.sh "$SITE_URL" dist
+
+      # Tells other publications which articles changed, and warns about a
+      # change without a recorded reason (US-0210). Without the secret
+      # FEED_SUBSCRIBERS nothing is sent. A subscriber's host must also be
+      # added to allowed-endpoints above (RELEASE_PROCESS.md). The site is
+      # already live here, so this step never fails the deploy.
+      - name: Notify the article feed's subscribers
+        if: steps.newest.outputs.superseded == 'false'
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          FEED_SUBSCRIBERS: ${{ secrets.FEED_SUBSCRIBERS }}
+        run: node scripts/notify-article-feed.ts "$RUNNER_TEMP/feed-before.json" dist/feed/v1/index.json
 
       - name: Summary
         if: always() && steps.newest.outputs.superseded == 'false'
