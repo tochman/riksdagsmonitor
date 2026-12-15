@@ -119,6 +119,12 @@ describe('the first request', () => {
     for (const phrase of PHRASES) expect(system).toContain(phrase);
   });
 
+  it('asks for a document id in the first paragraph, where the check looks for it, and after the sentences that search engines show', () => {
+    const { system } = buildWriterRequest(makeInput());
+    expect(system).toMatch(/first two sentences .* without document ids/);
+    expect(system).toContain('a later sentence in this same first paragraph must name the id of the most important document');
+  });
+
   it('says nothing of internal rules', () => {
     expect(systemOf(buildWriterRequest(makeInput()))).not.toMatch(/\b(?:BR|FR|NFR)\d|US-\d/);
   });

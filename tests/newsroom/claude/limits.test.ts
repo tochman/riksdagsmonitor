@@ -19,17 +19,17 @@ describe('CALL_KIND_LIMITS', () => {
   it('holds the model, input cap and max_tokens of every kind', () => {
     expect(CALL_KIND_LIMITS).toEqual({
       specialist: { model: 'claude-sonnet-5-5', maxInputTokens: 30_000, maxOutputTokens: 6_000, effort: 'medium' },
-      writer: { model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 16_000, effort: 'high' },
-      'writer-repair': { model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 16_000, effort: 'high' },
+      writer: { model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 16_000, effort: 'medium' },
+      'writer-repair': { model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 16_000, effort: 'medium' },
       translation: { model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 20_000, effort: 'low' },
       'translation-repair': { model: 'claude-sonnet-5-5', maxInputTokens: 40_000, maxOutputTokens: 20_000, effort: 'low' },
     });
   });
 
-  it('sets effort medium for specialists, high for the writer and low for translation (NFR7.3)', () => {
+  it('sets effort medium for specialists and the writer, and low for translation (NFR7.3)', () => {
     expect(CALL_KIND_LIMITS.specialist.effort).toBe('medium');
-    expect(CALL_KIND_LIMITS.writer.effort).toBe('high');
-    expect(CALL_KIND_LIMITS['writer-repair'].effort).toBe('high');
+    expect(CALL_KIND_LIMITS.writer.effort).toBe('medium');
+    expect(CALL_KIND_LIMITS['writer-repair'].effort).toBe('medium');
     expect(CALL_KIND_LIMITS.translation.effort).toBe('low');
     expect(CALL_KIND_LIMITS['translation-repair'].effort).toBe('low');
   });
