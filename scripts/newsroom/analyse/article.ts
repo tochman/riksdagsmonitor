@@ -7,13 +7,17 @@
  * end is an outcome; an exception is a file error or a fault in the code.
  */
 
+import path from 'node:path';
+
+import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import type { CallResult, ClaudeGateway, ClaudeRequest } from '../claude/gateway.js';
+import { redact } from '../run-log/redact.js';
 import type { Outcome } from '../shared/types.js';
 import { translateArticle } from '../translate/translator.js';
 import { mismatchLines, type TranslationResult } from '../translate/types.js';
 import { articleFolder, articleFolderName, handoffFile, listPublished, writeFile, type FileOps } from './files.js';
 import { checkAttempt, type CheckedAttempt } from './gate.js';
-import type { Handoff } from './handoff.js';
+import { articleEvidence, type Handoff } from './handoff.js';
 import {
   MAX_TITLE_CHARS,
   outcomeText,
@@ -141,7 +145,7 @@ interface Finishing {
   drop: (reason: DropReason, detail: string) => ArticleOutcome;
 }
 
-/** Has the accepted article translated; only then is it ready (BR4.6). */
+/** Has the accepted article translated and saves its evidence (US-0210); only then is it ready (BR4.6). */
 async function translate({ files, article: assembled }: CheckedAttempt, { article, handoffs, deps, outcome, drop }: Finishing): Promise<ArticleOutcome> {
   if (assembled === undefined) throw new Error('an article passed the gate without being assembled');
   const { markdown, title, description } = assembled;
@@ -150,6 +154,7 @@ async function translate({ files, article: assembled }: CheckedAttempt, { articl
   const translated = await translateArticle({ articleId: article.articleId, folder, title, description, markdown, originals }, { gateway: deps.gateway });
   outcome.translation = translationSummary(translated);
   if (!translated.ok) return drop('translation-failed', translated.reason === 'call-failed' ? translated.callOutcome : translated.reason);
+  writeFile(path.join(folder, EVIDENCE_FILE), `${JSON.stringify(redact(articleEvidence(article, handoffs)), null, 2)}\n`, deps.ops);
   return {
     ...outcome,
     status: 'ready',

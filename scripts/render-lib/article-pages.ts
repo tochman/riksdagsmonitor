@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { EVIDENCE_FILE } from '../article-feed/evidence.js';
 import type { Language } from '../types/language.js';
 import { AGGREGATION_ORDER } from './aggregator/index.js';
 import { mergeLocalizedWithEnglish } from './article-merge.js';
@@ -52,7 +53,8 @@ function canonicalPathFor(date: string, subfolder: string, language: Language): 
 
 /**
  * The files a page names in its guide and its sources. Assembled articles
- * and translated briefs are versions of the files here and no sources.
+ * and translated briefs are versions of the files here and no sources, and the
+ * evidence file belongs to the article feed (US-0210).
  */
 function listArtifacts(folder: string, date: string): readonly string[] {
   const files: string[] = [];
@@ -62,7 +64,7 @@ function listArtifacts(folder: string, date: string): readonly string[] {
       const name = prefix === '' ? entry.name : `${prefix}/${entry.name}`;
       if (entry.isDirectory()) {
         if (name !== 'pass1') walk(path.join(dir, entry.name), name);
-      } else if (/\.(md|json)$/i.test(entry.name) && !/^(?:article(?:\.[a-z-]+)?|executive-brief_[a-z-]+)\.md$/i.test(entry.name)) {
+      } else if (/\.(md|json)$/i.test(entry.name) && !/^(?:article(?:\.[a-z-]+)?|executive-brief_[a-z-]+)\.md$/i.test(entry.name) && name !== EVIDENCE_FILE) {
         files.push(name);
       }
     }

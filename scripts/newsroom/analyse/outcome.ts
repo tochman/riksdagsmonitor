@@ -6,6 +6,7 @@
  * other part of analyse and nothing of the Claude client.
  */
 
+import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import { isCount, isRecord } from '../bundle/guards.js';
 import { DOCUMENT_TYPES, ELECTION_SET_TYPE } from '../bundle/types.js';
 import { redactString } from '../run-log/redact.js';
@@ -148,9 +149,9 @@ function isTranslationSummary(value: unknown): value is TranslationSummary {
 
 const PUBLISHED_FILE = /^(?:documents\/)?[A-Za-z0-9_-]+(?:\.sv)?\.md$/;
 
-/** True for a file name U5 may publish: in the folder or its `documents/`, never outside it. */
+/** True for a file name U5 may publish: the evidence, or a text in the folder or its `documents/`, never outside it. */
 export function isPublishedFile(value: unknown): value is string {
-  return typeof value === 'string' && PUBLISHED_FILE.test(value);
+  return typeof value === 'string' && (value === EVIDENCE_FILE || PUBLISHED_FILE.test(value));
 }
 
 /** A ready outcome has everything that is published, and proof that it passed. */
@@ -161,6 +162,7 @@ function isReady(value: Record<string, unknown>): boolean {
     && isListOf(files, MAX_FILES, isPublishedFile)
     && files.includes(ARTICLE_FILE)
     && files.includes(SWEDISH_ARTICLE_FILE)
+    && files.includes(EVIDENCE_FILE)
     && title !== undefined
     && Array.isArray(gate) && isRecord(gate.at(-1)) && (gate.at(-1) as Record<string, unknown>).passed === true
     && isRecord(translation) && translation.ok === true;

@@ -292,10 +292,12 @@ How a change reaches production:
 4. **deploy** waits for the maintainer's approval in the GitHub environment `production` (Actions → the run → *Review deployments* → Approve).
 5. After approval the deploy job:
    - stops without publishing if a newer commit is already on `main` ("Superseded"; approve the newer run instead);
-   - uploads a **draft** deploy (`netlify deploy --no-build`), which has its own address;
+   - uploads a **draft** deploy (`netlify deploy --no-build`) with the headers of `netlify.toml`, which has its own address;
    - probes the Mermaid runtime on the draft (10 tries, 15 seconds apart); a failure publishes nothing;
-   - records the deploy that is live now as the **restore target**;
-   - publishes the probed draft (`restoreSiteDeploy`, nothing uploaded again), checks that production serves it, and probes production.
+   - checks the security headers on the draft ([below](#security-headers)); a missing or wrong one publishes nothing;
+   - records the deploy that is live now as the **restore target**, and keeps the live index of the article feed;
+   - publishes the probed draft (`restoreSiteDeploy`, nothing uploaded again), checks that production serves it, and probes production;
+   - notifies the article feed's subscribers, if there are any ([below](#article-feed-for-other-publications)).
 6. The run summary shows the commit, deploy id, draft address, restore target and result.
 
 Only the maintainer approves production. Netlify never builds: builds are stopped in the site settings and every upload uses `--no-build`.
@@ -313,6 +315,53 @@ Check Netlify → Team → Usage when merging often. About 50 production deploys
 #### `/api/*` and Supabase
 
 `netlify.toml` forwards `/api/*` to the Supabase Edge Functions once the Supabase project exists (rollout step 3 below). Only the maintainer deploys Supabase functions, migrations and secrets, by hand with the Supabase CLI; no workflow does. A Netlify restore never touches Supabase, so Supabase changes are kept backward-compatible with the previous site deploy.
+
+### Security headers
+
+`netlify.toml` sets `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` for every page, and `Access-Control-Allow-Origin: *` for `/feed/` only. The deploy job fetches that file before it uploads, since the Netlify CLI reads the headers from it.
+
+`scripts/probe-headers.ts` checks them on the draft (5 tries, 10 seconds apart) and names what is missing or wrong. To check an address by hand: `node scripts/probe-headers.ts https://riksdagsmonitor.netlify.app`. When a header changes in `netlify.toml`, change it in the script too; a test compares the two.
+
+### Article feed for other publications
+
+Every deploy publishes the articles as data (US-0210). The feed is public and needs no key.
+
+- **Index**: `https://riksdagsmonitor.netlify.app/feed/v1/index.json` lists every article, the newest first, with `id`, `version`, `status`, `type`, dates, titles, `hasBody`, `hasEvidence`, `changes` (the number of recorded corrections and withdrawals) and `url`.
+- **Article**: `https://riksdagsmonitor.netlify.app/feed/v1/articles/<id>.json` holds the title, summary and Markdown text in English and Swedish, the documents with their links, and the specialists' findings.
+- **Reading it**: fetch the index, compare each `version` with the one you have, and fetch the files that differ. The version follows from the content, so it changes only when the content does. It says nothing about order.
+- **Articles from before 15 December 2026** have titles, summaries, documents and page links. Their text is `null` and their evidence is `not-available`.
+- **Evidence** is the specialists' working notes, in English. They are not reviewed, and the feed says so. If they differ from the article, the article goes first.
+- **The format** is agreed with Torgny. Fields may be added; any other change must be agreed first.
+
+#### Corrections and withdrawals
+
+Record each one in `data/article-changes.json`, by article id and with the oldest first, in the same pull request as the change itself:
+
+```json
+{ "2026-12-15-motions": [{ "on": "2026-12-16", "kind": "corrected", "reason": "The date of the vote was wrong." }] }
+```
+
+- The reasons are public: the article's file in the feed shows all of them.
+- With `"kind": "withdrawn"` the article keeps its file in the feed, without its text and evidence. Removing the page from the site is a separate change.
+- If the id has only a month (`2026-02-week-ahead`) and its pages are removed, also add `"publishedOn": "2026-02-07"` to the entry.
+- An entry that does not fit stops the site build and says why.
+- The deploy shows a warning when an article with text changed and no new reason was recorded. It does not stop the deploy.
+
+To correct a statement in the specialists' notes, change it in the article's `evidence.json`, and add it as it now stands to the list `corrections` in that file: `{ "role": "stakeholders", "statement": "…", "reason": "…" }`.
+
+#### Subscribers
+
+Notifications are off until the secret `FEED_SUBSCRIBERS` exists. To add a subscriber:
+
+1. Make a secret of at least 32 characters (`openssl rand -hex 32`) and give it to the subscriber over a safe channel. Each subscriber has its own.
+2. Set `FEED_SUBSCRIBERS` in the GitHub environment `production`, never as a repository secret: `[{ "name": "…", "url": "https://…", "secret": "…" }]`. The name is shown in the log and may hold letters, digits, spaces, `-` and `_`. The address and the secret are never logged.
+3. Add the subscriber's host to `allowed-endpoints` of the deploy job, or the request is blocked. The workflow is public, so the host is too.
+
+To stop, remove the subscriber from the secret and its host from the workflow.
+
+A notification is a POST of `{ "event", "id", "version" }`, where the event is `published`, `changed` or `withdrawn`. It never holds the article. Its headers are `X-Feed-Source: riksdagsmonitor`, `X-Feed-Timestamp` (seconds) and `X-Feed-Signature: sha256=<hex>`, the HMAC SHA-256 of `<timestamp>.<body>` with the subscriber's secret. It is tried three times, and a failure is logged and never fails the deploy.
+
+Notifications can be lost, so subscribers should also read the index now and then. None are sent for the first deploy with a feed, when more than 50 articles differ at once, when a deploy fails after publishing, or after a Netlify restore.
 
 ### Backup: GitHub Pages (documentation)
 
@@ -350,7 +399,7 @@ Repository → Settings → Environments → `production`:
 - **Prevent self-review**: **off** (the maintainer both merges and approves; with it on, nobody could approve).
 - **Deployment branches and tags**: selected branches, `main` only.
 - **Wait timer**: none.
-- **Environment secrets**: `NETLIFY_AUTH_TOKEN` (the token) and `NETLIFY_SITE_ID` (the Site ID). Never as repository secrets, never in `netlify.toml` or any file.
+- **Environment secrets**: `NETLIFY_AUTH_TOKEN` (the token) and `NETLIFY_SITE_ID` (the Site ID), and `FEED_SUBSCRIBERS` only when the article feed has [subscribers](#subscribers). Never as repository secrets, never in `netlify.toml` or any file.
 
 ### 4. First deploy (rollout step 1)
 

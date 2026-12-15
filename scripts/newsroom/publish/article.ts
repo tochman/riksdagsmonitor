@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { EVIDENCE_FILE, parseEvidence } from '../../article-feed/evidence.js';
 import { aggregateAnalysis } from '../../render-lib/aggregator/index.js';
 import { renderArticlePages } from '../../render-lib/article-pages.js';
 import { ArticleTranslationError } from '../../render-lib/article-translation.js';
@@ -73,6 +74,18 @@ function checkedFiles(runDir: string, { documentType, files }: ReadyArticle): { 
   });
 }
 
+/** The evidence is published as it is, so it must be there, fit, and be this article's (US-0210: FR3.5). */
+function checkEvidence(articleId: string, files: readonly { name: string; file: string }[]): void {
+  const file = files.find(({ name }) => name === EVIDENCE_FILE)?.file;
+  if (file === undefined) throw new LeftOut('files-invalid', `${EVIDENCE_FILE} is missing`);
+  const json = fs.readFileSync(file, 'utf8');
+  try {
+    parseEvidence(json, articleId);
+  } catch (error) {
+    throw new LeftOut('files-invalid', error instanceof Error ? error.message : `${EVIDENCE_FILE} cannot be read`);
+  }
+}
+
 /** Empties the article's places and copies its files. */
 function replaceFiles(root: string, date: string, article: ReadyArticle, files: readonly { name: string; file: string }[]): void {
   for (const place of articlePaths(date, article.documentType)) fs.rmSync(path.join(root, place), { recursive: true, force: true });
@@ -112,7 +125,9 @@ export async function prepareArticle(article: ReadyArticle, { runDir, root, date
   const { documentType } = article;
   const existed = articlePaths(date, documentType).some((place) => fs.existsSync(path.join(root, place)));
   try {
-    replaceFiles(root, date, article, checkedFiles(runDir, article));
+    const files = checkedFiles(runDir, article);
+    checkEvidence(article.articleId, files);
+    replaceFiles(root, date, article, files);
     await siteCode('assembly-differs', () => checkAssembly(root, date, documentType));
     await makePages(root, date, documentType);
     return { ...article, status: 'prepared', replaces: existed ? 'published-article' : 'nothing' };

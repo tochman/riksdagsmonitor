@@ -4,7 +4,9 @@
 # site in GitHub Actions and uploads `dist/` with `netlify deploy --no-build`,
 # and builds are stopped in the Netlify site settings (RELEASE_PROCESS.md).
 # The publish directory, headers and redirects below still apply to every
-# uploaded deploy.
+# uploaded deploy, because the deploy job fetches this file before it uploads.
+# `scripts/probe-headers.ts` checks the security headers on every draft; change
+# both together.
 #
 # The command is kept only as a record of the build steps, mirroring the
 # build job of `deploy-netlify.yml`: `npm run build` alone is not enough,
@@ -61,6 +63,13 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The article feed (US-0210) is public data for other publications, so a page
+# on another site may read it. Nothing else may be read that way.
+[[headers]]
+  for = "/feed/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
 
 [[headers]]
   for = "/sw.js"

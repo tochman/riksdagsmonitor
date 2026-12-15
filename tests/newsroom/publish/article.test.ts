@@ -119,6 +119,29 @@ describe('files that cannot be trusted', () => {
   });
 });
 
+describe('evidence that does not fit (US-0210: FR3.5)', () => {
+  const change = (edit: (text: string) => string): void => {
+    const text = fs.readFileSync(source('evidence.json'), 'utf8');
+    fs.writeFileSync(source('evidence.json'), edit(text));
+    expect(edit(text)).not.toBe(text);
+  };
+
+  it.each<[string, (text: string) => string, RegExp]>([
+    ['is no JSON', () => '{', /not JSON/],
+    ['belongs to another article', (text) => text.replace(`"articleId": "${DATE}-motions"`, `"articleId": "${DATE}-propositions"`), /another article/],
+    ['holds an unknown field', (text) => text.replace('"articleId"', '"token": "x", "articleId"'), /unknown field/],
+  ])('leaves the article out when it %s', async (_name, edit, detail) => {
+    change(edit);
+    await expectLeftOut('files-invalid', detail);
+  });
+
+  it('leaves the article out when the file is not there, or not named', async () => {
+    await expectLeftOut('files-invalid', /evidence\.json is missing/, { files: article.files.filter((name) => name !== 'evidence.json') });
+    fs.rmSync(source('evidence.json'));
+    await expectLeftOut('files-invalid', /evidence\.json is missing/);
+  });
+});
+
 describe('an article that cannot be published', () => {
   it('is left out when the site build would make another English text', async () => {
     fs.appendFileSync(source('article.md'), '\nOne more line.\n');

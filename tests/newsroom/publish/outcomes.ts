@@ -15,7 +15,7 @@ export function ready(documentType: ArticleType, change: Partial<ArticleOutcome>
     documentType,
     status: 'ready',
     folder: `articles/${documentType}`,
-    files: ['executive-brief.md', 'article.md', 'article.sv.md'],
+    files: ['executive-brief.md', 'article.md', 'article.sv.md', 'evidence.json'],
     title: `Title of ${documentType}`,
     words: 1_000,
     specialists: [{ roleId: 'documents', status: 'answered' }],

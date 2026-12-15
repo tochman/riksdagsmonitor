@@ -11,14 +11,16 @@ import path from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { parseEvidence } from '../../../scripts/article-feed/evidence.js';
 import { produceArticle } from '../../../scripts/newsroom/analyse/article.js';
 import { nodeFileOps, type FileOps } from '../../../scripts/newsroom/analyse/files.js';
-import { isArticleOutcome, type ArticleOutcome, type RoleId } from '../../../scripts/newsroom/analyse/outcome.js';
+import type { Handoff } from '../../../scripts/newsroom/analyse/handoff.js';
+import { isArticleOutcome,type ArticleOutcome, type RoleId } from '../../../scripts/newsroom/analyse/outcome.js';
 import { planArticles } from '../../../scripts/newsroom/analyse/plan.js';
 import { readGuides } from '../../../scripts/newsroom/analyse/roles.js';
 import { OUTCOMES, type Outcome } from '../../../scripts/newsroom/shared/types.js';
 import { loadBannedPhrases } from '../../../scripts/validators/article/index.js';
-import { makeRunDir, readJson, readText, removeRunDir } from '../helpers.js';
+import { FAKE_KEY, makeRunDir, readJson, readText, removeRunDir } from '../helpers.js';
 import { makeDocuments } from './articles.js';
 import { writeTestBundle } from './bundles.js';
 import { FakeGateway, blockOf, goodArticle, goodHandoff, messageOf, type Answer, type GatewayCall } from './fake-claude.js';
@@ -73,7 +75,7 @@ describe('a good run', () => {
       translation: { ok: true, attempts: 1 },
     });
     expect(outcome.specialists).toHaveLength(5);
-    expect(outcome.files).toHaveLength(12);
+    expect(outcome.files).toHaveLength(13);
     for (const file of outcome.files ?? []) expect(readText(runDir, `articles/motions/${file}`)).not.toBe('');
     expect(readJson(runDir, 'handoffs/motions/documents.json')).toMatchObject({ roleId: 'documents', articleId: '2026-12-15-motions' });
   });
@@ -81,9 +83,35 @@ describe('a good run', () => {
   it('runs six specialists at once in an election run', async () => {
     const { outcome, gateway } = await run(undefined, { election: true });
     expect(outcome.status).toBe('ready');
-    expect(outcome.files).toHaveLength(17);
+    expect(outcome.files).toHaveLength(18);
     expect(gateway.kinds).toEqual({ specialist: 6, writer: 1, translation: 1 });
     expect(gateway.mostOpen).toBe(6);
+  });
+});
+
+describe('the evidence for the article feed (US-0210: FR3.1)', () => {
+  it('is saved with the article: the period, the documents and what each specialist found', async () => {
+    const { outcome } = await run();
+    expect(outcome.files).toContain('evidence.json');
+    const evidence = parseEvidence(readText(runDir, 'articles/motions/evidence.json'), '2026-12-15-motions');
+    expect(evidence.covers).toEqual({ start: '2026-12-14', end: '2026-12-14' });
+    expect(evidence.documents).toHaveLength(6);
+    expect(evidence.documents[0]).toEqual({
+      id: 'HD03101', title: 'Proposition 2026/27:101 om järnvägsunderhåll', published: '2026-12-14', url: 'https://data.riksdagen.se/dokument/HD03101.html',
+    });
+    expect(evidence.specialists).toHaveLength(5);
+    const { findings, openQuestions, confidence, summary } = readJson(runDir, 'handoffs/motions/documents.json') as Handoff;
+    expect(evidence.specialists[0]).toEqual({ role: 'documents', summary, confidence, findings, openQuestions });
+  });
+
+  it('never holds a key', async () => {
+    const { outcome } = await run(({ kind, request }) => (
+      kind === 'specialist' ? goodHandoff(request).replace('Who pays for the buses?', `Who has ${FAKE_KEY}?`) : undefined
+    ));
+    expect(outcome.status).toBe('ready');
+    const text = readText(runDir, 'articles/motions/evidence.json');
+    expect(text).not.toContain(FAKE_KEY);
+    expect(text).toContain('[redacted]');
   });
 });
 

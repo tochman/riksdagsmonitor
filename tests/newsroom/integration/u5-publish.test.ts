@@ -82,7 +82,7 @@ describe('publishing', () => {
     expect(github.open).toHaveLength(1);
 
     const changes = repositories.changes(BRANCH);
-    expect(changes).toEqual(expect.arrayContaining([page('motions', 'en'), page('motions', 'sv'), part('motions', 'article.md'), part('motions', 'article.sv.md')]));
+    expect(changes).toEqual(expect.arrayContaining([page('motions', 'en'), page('motions', 'sv'), part('motions', 'article.md'), part('motions', 'article.sv.md'), part('motions', 'evidence.json')]));
     expect(changes.every((file) => file.startsWith(part('motions', '')) || file.startsWith(`news/${DATE}-motions-`))).toBe(true);
 
     // The same shared function is what the command render-articles.ts writes its pages with.

@@ -1,0 +1,744 @@
+{
+  "schemaVersion": 1,
+  "articleId": "2026-12-15-interpellations",
+  "covers": {
+    "start": "2026-12-08",
+    "end": "2026-12-14"
+  },
+  "documents": [
+    {
+      "id": "HE1054",
+      "title": "Regeringens strategi för det framtida ANDTS-arbetet",
+      "published": "2026-12-14",
+      "url": "https://data.riksdagen.se/dokument/HE1054.html"
+    },
+    {
+      "id": "HE1055",
+      "title": "Handlingsplan för minoritetspolitiken",
+      "published": "2026-12-14",
+      "url": "https://data.riksdagen.se/dokument/HE1055.html"
+    },
+    {
+      "id": "HE1056",
+      "title": "Vattenfalls försäljning av värmeverk",
+      "published": "2026-12-14",
+      "url": "https://data.riksdagen.se/dokument/HE1056.html"
+    },
+    {
+      "id": "HE1052",
+      "title": "Införande av tre timmars undervisning i minoritetsspråk per vecka",
+      "published": "2026-12-11",
+      "url": "https://data.riksdagen.se/dokument/HE1052.html"
+    },
+    {
+      "id": "HE1053",
+      "title": "Välfärdsbrottslighet och lagen om valfrihetssystem",
+      "published": "2026-12-11",
+      "url": "https://data.riksdagen.se/dokument/HE1053.html"
+    },
+    {
+      "id": "HE1050",
+      "title": "En jämlik välfärd i hela landet",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE1050.html"
+    },
+    {
+      "id": "HE1051",
+      "title": "Barnkonventionen, rättssäkerhet och fängelse för barn",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE1051.html"
+    },
+    {
+      "id": "HE1042",
+      "title": "Åtgärder för att stärka rättigheter för hbtqi-personer",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1042.html"
+    },
+    {
+      "id": "HE1043",
+      "title": "Prestationsbaserade medel och rätten till vård efter behov",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1043.html"
+    },
+    {
+      "id": "HE1044",
+      "title": "Kringgående av sanktioner mot Ryssland",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1044.html"
+    },
+    {
+      "id": "HE1045",
+      "title": "Åtgärder för minskning av snabbväxande kycklingraser",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1045.html"
+    },
+    {
+      "id": "HE1046",
+      "title": "Trafiken nattetid på färjeleden Sund-Jaren",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1046.html"
+    },
+    {
+      "id": "HE1047",
+      "title": "En ny renmarksutredning",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1047.html"
+    },
+    {
+      "id": "HE1048",
+      "title": "Centralisering av offentlig verksamhet",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1048.html"
+    },
+    {
+      "id": "HE1049",
+      "title": "Statens skyldighet att förmedla kunskap vid tillsyn av myndighetsutövning inom LSS",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE1049.html"
+    },
+    {
+      "id": "HE1027",
+      "title": "Svenska modellen",
+      "published": "2026-12-08",
+      "url": "https://data.riksdagen.se/dokument/HE1027.html"
+    },
+    {
+      "id": "HE1028",
+      "title": "Sveriges agerande mot våldet på Västbanken",
+      "published": "2026-12-08",
+      "url": "https://data.riksdagen.se/dokument/HE1028.html"
+    },
+    {
+      "id": "HE1029",
+      "title": "Brådskande åtgärder gällande barn i samhällets vård",
+      "published": "2026-12-08",
+      "url": "https://data.riksdagen.se/dokument/HE1029.html"
+    }
+  ],
+  "specialists": [
+    {
+      "role": "documents",
+      "summary": "All fifteen documents are interpellations (questions to ministers) from opposition and some government-party members. None changes a law or decides anything. They ask ministers whether they will act on several issues: minority-language policy, district heating sales, health-care funding rules, municipal equalisation, child imprisonment, Russia sanctions and LGBTQ rights. Most have a planned answer date of 12 January 2027 or earlier. Two were withdrawn.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Interpellation 2026/27:53 by Eva Lindh (S) asks Health and Elderly Care Minister Jakob Forssmed (KD) whether he will make it voluntary, rather than mandatory, for regions to apply the Act on Freedom of Choice Systems (LOV) in primary care. She relies on the Productivity Commission's assessment, as she describes it, that LOV has not worked as intended. Its dates list it as withdrawn (Återtagen), planned for 2026-12-15, so it may not be answered.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1053",
+              "excerpt": "Är ministern beredd att avskaffa skyldigheten för regionerna att tillämpa LOV i primärvården och i stället göra det frivilligt?",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            },
+            {
+              "source": "HE1053",
+              "excerpt": "Återtagen 2026-12-15 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:29 by Ulrika Westerlund (MP) on children in societal care (Sis, HVB, foster homes) was withdrawn on 2026-12-14. It asked Social Minister Lina Nordquist which concrete measures she would take soon, and which proposals from earlier inquiries she would carry forward.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1029",
+              "excerpt": "Återtagen 2026-12-14",
+              "url": "https://data.riksdagen.se/dokument/HE1029.html"
+            },
+            {
+              "source": "HE1029",
+              "excerpt": "Vilka av förslagen i de utredningar som presenterats om Sis, HVB, familjehemsvården och barns rättigheter avser ministern att ta vidare?",
+              "url": "https://data.riksdagen.se/dokument/HE1029.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two interpellations from Mirja Räihä (S) concern national minority languages. 2026/27:55 asks Culture and Democracy Minister Niels Paarup-Petersen (C) whether he will start work on a new action plan for minority policy; the previous plan applied 2022–2024. 2026/27:52 asks Education Minister Simona Mohamsson (L) whether the government will introduce three hours a week of minority-language teaching during the term. The author says that two government ministers promised this during the election ca…",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1055",
+              "excerpt": "Kommer ministern att initiera ett arbete med att ta fram en handlingsplan för minoritetspolitiken?",
+              "url": "https://data.riksdagen.se/dokument/HE1055.html"
+            },
+            {
+              "source": "HE1052",
+              "excerpt": "Avser ministern och regeringen att införa minoritetsspråksundervisning i tre timmar per vecka under mandatperioden?",
+              "url": "https://data.riksdagen.se/dokument/HE1052.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:56 by Gustaf Lantz (S) asks Energy Minister Carl-Oskar Bohlin (M) whether the government will act so that residents of Uppsala and other affected municipalities do not face higher costs, weaker preparedness and more uncertainty if Vattenfall sells its district heating production. The author says that many analysts expect higher prices. About ten municipalities are affected, according to the author.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1056",
+              "excerpt": "Uppsala är en av ett tiotal kommuner som berörs av Vattenfalls planerade försäljning av sin fjärrvärmeproduktion.",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            },
+            {
+              "source": "HE1056",
+              "excerpt": "Sista svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:54 by Karin Sundin (S) asks Social Minister Lina Nordquist whether she intends to start a new joint strategy for alcohol, narkotics, doping and tobacco policy and gambling (ANDTS). The author says the last strategy covered 2022–2025 and that from 2026 Sweden has no joint strategy. The planned answer date is 2027-01-12.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1054",
+              "excerpt": "Från och med 2026 står Sverige utan en samlad strategi för ANDTS-arbetet.",
+              "url": "https://data.riksdagen.se/dokument/HE1054.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:51 by Carina Örgård (V) asks Justice Minister Gunnar Strömmer (M) how the government's tougher youth sanctions fit with the Convention on the Rights of the Child. It also asks whether he will analyse them and take initiatives. The author's claim is that more children risk prison. The planned answer date is 2026-12-18.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1051",
+              "excerpt": "Avser ministern att göra en samlad analys av hur de genomförda straffskärpningarna för barn förhåller sig till Sveriges internationella åtaganden enligt barnkonventionen?",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            },
+            {
+              "source": "HE1051",
+              "excerpt": "Svarsdatum 2026-12-18 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:44 by Jacob Risberg (MP) asks Foreign Minister Ebba Busch (KD) about Russia sanctions being circumvented. It cites an Ekot report of 8 December 2026 that Sandvik products worth about 350 million kronor reached Russia via third countries in 2024 and early 2025. Those are the report's and the author's claims. It asks what Sweden will do nationally and in the EU. Planned answer date: 2026-12-21.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1044",
+              "excerpt": "Senast den 8 december 2026 avslöjade Ekot att produkter från den svenska industrikoncernen Sandvik till ett värde av omkring 350 miljoner kronor importerats till Ryssland",
+              "url": "https://data.riksdagen.se/dokument/HE1044.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:50 by Eva Lindh (S) asks Rural Affairs Minister Hanna Mattsson Wagenius (C) whether she will present a proposal for a reformed municipal equalisation system. The author notes that the inquiry's final report came in summer 2024 and the consultation round is done. A related interpellation, 2026/27:48 by Emil Högberg (S), asks how the government statement's reforms may affect municipal self-government.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1050",
+              "excerpt": "Avser ministern att agera och lägga fram ett förslag på förnyat utjämningssystem",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            },
+            {
+              "source": "HE1048",
+              "excerpt": "Hur bedömer ministern att reformerna i regeringsförklaringen kan påverka den kommunala självstyrelsen",
+              "url": "https://data.riksdagen.se/dokument/HE1048.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Twelve lower-scored documents were not included, so other items of the day are unknown.",
+        "Only the beginning of each text was seen; the ministers' answers are not in the material.",
+        "HE1053 shows a planned withdrawal on 2026-12-15 without a stated reason.",
+        "HE1055 has a planned answer date of 2026-12-21, but whether the answer will come then is unknown."
+      ]
+    },
+    {
+      "role": "votes-coalitions",
+      "summary": "All the documents are interpellations, which are questions to ministers. They decide nothing and involve no vote, so no majority or coalition is at stake. Each is signed by a single member: mostly S, plus V, MP and SD. The only vote in the digest, FiU1, has no stated subject, margin or party positions, so it gives no basis for judging coalitions on these topics.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The interpellations are questions to individual ministers and decide nothing. No committee or chamber majority is needed. In HE1054 the answer date is 12 January 2027 (planned), while HE1055 has a planned answer date of 21 December 2026. These dates may move.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1054",
+              "excerpt": "Svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1054.html"
+            },
+            {
+              "source": "HE1055",
+              "excerpt": "Svarsdatum 2026-12-21 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1055.html"
+            }
+          ]
+        },
+        {
+          "statement": "Each interpellation has one author, so none shows cross-party cooperation. S authors HE1054, HE1055, HE1056, HE1052, HE1053, HE1050 and HE1048. MP authors HE1042, HE1043, HE1044, HE1045, HE1047 and HE1029. V authors HE1051 and HE1028. SD authors HE1046 and HE1049.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1054",
+              "excerpt": "av Karin Sundin (S) till Socialminister Lina Nordquist (L)",
+              "url": "https://data.riksdagen.se/dokument/HE1054.html"
+            },
+            {
+              "source": "HE1044",
+              "excerpt": "av Jacob Risberg (MP) till Utrikesminister Ebba Busch (KD)",
+              "url": "https://data.riksdagen.se/dokument/HE1044.html"
+            },
+            {
+              "source": "HE1051",
+              "excerpt": "av Carina Örgård (V) till Justitieminister Gunnar Strömmer (M)",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two SD members put questions to ministers in the new government. Terje Skaarnes (SD) asked Parisa Liljestrand (M) about night ferry traffic on the Sund–Jaren route. Kevin Sahlin (SD) asked Lina Nordquist (L) about how well the state agencies Ivo and Socialstyrelsen pass on knowledge on LSS. Kevin Sahlin's text cites a Riksrevisionen audit that found Ivo had not done this since 2016. The material does not say whether SD is in the government or supports it, so these cannot be read as a clash or a…",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1046",
+              "excerpt": "av Terje Skaarnes (SD) till Infrastruktur- och bostadsminister Parisa Liljestrand (M)",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            },
+            {
+              "source": "HE1049",
+              "excerpt": "Ivo har underlåtit att upprätthålla denna viktiga del i sitt uppdrag och att detta inte har genomförts sedan 2016",
+              "url": "https://data.riksdagen.se/dokument/HE1049.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two interpellations (HE1050, HE1051) say that the government has acted with support from the Sverigedemokraterna. HE1050 is by Eva Lindh (S) and HE1051 by Carina Örgård (V). These are the authors' claims, not facts established by a vote. HE1051 refers to tougher youth sentences, and HE1050 to cuts in state service and in support for rural areas.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1051",
+              "excerpt": "regeringen, med stöd av Sverigedemokraterna, genomfört genomgripande förändringar av ungdomspåföljdssystemet",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            },
+            {
+              "source": "HE1050",
+              "excerpt": "regeringen och Sverigedemokraterna har fört en politik som på flera områden försvårar för kommuner utanför storstäderna",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            }
+          ]
+        },
+        {
+          "statement": "Mirja Räihä (S) says that two ministers in the current government promised during the election campaign three hours of minority-language teaching a week. This is her claim, and the material holds no other source for it. Her question to Simona Mohamsson (L) is whether the government will introduce it during the term.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1052",
+              "excerpt": "två av den nuvarande regeringens ministrar under valrörelsen lovat att finska elever ska kunna ha tre timmar undervisning per vecka i minoritetsspråk",
+              "url": "https://data.riksdagen.se/dokument/HE1052.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two interpellations were withdrawn or are planned to be. HE1029 (MP, Ulrika Westerlund) has the step Återtagen 2026-12-14, and HE1053 (S, Eva Lindh) has Återtagen 2026-12-15 (planned). The material does not give the reason.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1029",
+              "excerpt": "Återtagen 2026-12-14",
+              "url": "https://data.riksdagen.se/dokument/HE1029.html"
+            },
+            {
+              "source": "HE1053",
+              "excerpt": "Återtagen 2026-12-15 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What was FiU1 about, who voted against it, and by what margin? The digest gives only \"with votes against\".",
+        "Which parties belong to the government and which support it? The material does not state it.",
+        "Why were HE1029 and HE1053 withdrawn?",
+        "Do the 12 documents left out show cross-party cooperation or party positions on these subjects?"
+      ]
+    },
+    {
+      "role": "economy",
+      "summary": "These are interpellations, which are questions to ministers, not proposals with budgets. None in the excerpts gives a cost estimate or financing plan. The most economically relevant ones deal with Vattenfall's planned sale of district heating (HE1056), health-care funding rules (HE1043, HE1053), the municipal equalisation system (HE1050) and the ferry Sund–Jaren (HE1046). The only amount is a SEK 350 million figure on Sandvik exports (HE1044).",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Interpellation 2026/27:56 from Gustaf Lantz (S) asks Energy Minister Carl-Oskar Bohlin (M) about Vattenfall's planned sale of its district heating production, which affects about ten municipalities including Uppsala. Lantz says that, according to many assessors, the sale will lead to higher prices for residents. The excerpt gives no price figure or sale value, and the minister's answer is not yet given.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1056",
+              "excerpt": "Detta kommer enligt många bedömare att leda till högre priser för invånarna i dessa kommuner.",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:43 from Nils Seye Larsen (MP) criticises performance-based state money for shortening health-care queues. He cites SVT's review in which 16 of 21 regions said it had crowded out other care or risked doing so. He asks whether it will be replaced by long-term grants. The excerpt gives no amount for the queue funding, only that the budget holds funds for continued queue initiatives.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1043",
+              "excerpt": "16 av 21 regioner uppgav, enligt SVT:s genomgång av deras redovisningar till Socialstyrelsen, att satsningen på prestationsbaserade medel hade trängt undan annan vård",
+              "url": "https://data.riksdagen.se/dokument/HE1043.html"
+            },
+            {
+              "source": "HE1043",
+              "excerpt": "I budgeten finns medel för fortsatta kösatsningar.",
+              "url": "https://data.riksdagen.se/dokument/HE1043.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:53 from Eva Lindh (S), which is marked as withdrawn (planned 2026-12-15), describes the Productivity Commission as criticising the choice-of-provider law (LOV) in primary care. Lindh says the commission points to weak cost control and risks of welfare crime, and that online-doctor companies expanded quickly under LOV together with the compensation system for care across regional borders. These are Lindh's account of the commission's view. No sums are given.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1053",
+              "excerpt": "Kommissionen pekar på bristande kostnadskontroll och betydande risker för välfärdsbrottslighet.",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            },
+            {
+              "source": "HE1053",
+              "excerpt": "Återtagen 2026-12-15 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:50 from Eva Lindh (S) says the inquiry on a reformed municipal equalisation system delivered its final report in summer 2024 and the consultation round is done, but no proposal has come. She says municipalities and regions struggle with rising costs. No amounts are given for the system or for the gaps between municipalities.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1050",
+              "excerpt": "Utredningen om ett reformerat utjämningssystem presenterade sitt slutbetänkande sommaren 2024. Remissrundan är genomförd.",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:48 from Emil Högberg (S) says the government declaration contains reforms that risk far-reaching centralisation. He names a weaker basic financing of municipalities and regions, proposals limiting their right to tax, and more earmarked state grants. These are his claims; the excerpt gives no figures.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1048",
+              "excerpt": "En försvagning av kommuners och regioners grundfinansiering är en sådan; förslag om inskränkningar i beskattningsrätten och en ökning av antalet riktade statsbidrag en annan.",
+              "url": "https://data.riksdagen.se/dokument/HE1048.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:44 from Jacob Risberg (MP) cites Ekot's report of 8 December 2026 that Sandvik products worth about 350 million kronor reached Russia during 2024 and the first three months of 2025 via China and Turkey. It also cites a 2024 proposal by Kommerskollegium for earmarked resources and heavy company fines against sanctions breaches. This is a media report and the interpellator's account, not an established finding.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1044",
+              "excerpt": "produkter från den svenska industrikoncernen Sandvik till ett värde av omkring 350 miljoner kronor importerats till Ryssland under 2024 och de första tre månaderna av 2025",
+              "url": "https://data.riksdagen.se/dokument/HE1044.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:46 from Terje Skaarnes (SD) says Trafikverket is reviewing the Sund–Jaren ferry, aiming to stop traffic between 22.00 and 06.00 from the turn of the year 2027/2028. This is a possible saving, which the interpellation says must be weighed against costs for shift work, recruitment, alternative routes and emergency response times. No saving amount is given.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1046",
+              "excerpt": "Inriktningen är att färjan inte ska trafikeras mellan klockan 22.00 och 06.00 från årsskiftet 2027/2028.",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            },
+            {
+              "source": "HE1046",
+              "excerpt": "Eventuella besparingar måste vägas mot de kostnader och försämringar som kan uppstå för boende och näringsliv.",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            }
+          ]
+        },
+        {
+          "statement": "Economic backdrop from the digests: the IMF expects 2026 GDP growth of 2.5, CPI inflation of 1.1 and unemployment of 8.5, with general government gross debt at 35.1 per cent of GDP (the digest gives no unit beyond the series codes). The Riksbank policy rate was 2 per cent on 2026-12-15, up from 1.75 per cent on 2026-11-11. These bear on the municipal and regional finance questions only in general; no interpellation cites them.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "imf",
+              "excerpt": "unemployment (LUR) 2026: 8.5"
+            },
+            {
+              "source": "riksbank",
+              "excerpt": "The policy rate was 2 per cent on 2026-12-15. It changed from 1.75 per cent on 2026-11-11."
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What does the Vattenfall district heating sale cost households, and what price is the sale?",
+        "How large are the performance-based queue funds, and how large is the municipal equalisation system?",
+        "How much would the Sund–Jaren night closure save for Trafikverket?",
+        "What do the minority-language lessons (HE1052) and the minority action plan (HE1055) cost? The excerpts give no amount.",
+        "Are the IMF debt and inflation figures forecasts or outcomes, and in what unit is debt given?"
+      ]
+    },
+    {
+      "role": "outlook-risks",
+      "summary": "These are interpellations (formal questions from MPs to ministers). Each has a last answer date of 12 January 2027. Some have an earlier planned answer date: 18 December 2026 (HE1051, HE1042) and 21 December 2026 (HE1055, HE1043, HE1044, HE1028). Two have been or are planned to be withdrawn (HE1029, HE1053). An interpellation is a question, not a proposal, so the main thing to watch is whether and when the minister answers, and whether the answer commits to action.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Interpellation 2026/27:51 (Carina Örgård, V, to Justice Minister Gunnar Strömmer) on child imprisonment and the Convention on the Rights of the Child has a planned answer date of 18 December 2026. The last answer date is 12 January 2027. The planned date can move.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1051",
+              "excerpt": "Svarsdatum 2026-12-18 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            },
+            {
+              "source": "HE1051",
+              "excerpt": "Sista svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1051.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:42 (Ulrika Westerlund, MP, to Minister Romina Pourmokhtari) on LGBTQI rights has a planned answer date of 18 December 2026. It asks about a general plan, including whether earlier inquiry proposals on parenthood law and surrogacy will be taken forward. The material does not show the minister's position.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1042",
+              "excerpt": "Svarsdatum 2026-12-18 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1042.html"
+            },
+            {
+              "source": "HE1042",
+              "excerpt": "Vad är ministerns och regeringens samlade plan för att stärka hbtqi-personers rättigheter?",
+              "url": "https://data.riksdagen.se/dokument/HE1042.html"
+            }
+          ]
+        },
+        {
+          "statement": "Four interpellations have a planned answer date of 21 December 2026: HE1055 (minority policy action plan, to Niels Paarup-Petersen), HE1043 (performance-based queue-reduction funds, to Jakob Forssmed), HE1044 (circumvention of Russia sanctions, to Ebba Busch) and HE1028 (West Bank violence, to Ebba Busch). Each has a last answer date of 12 January 2027, so the answer could slip to that date.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1055",
+              "excerpt": "Svarsdatum 2026-12-21 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1055.html"
+            },
+            {
+              "source": "HE1043",
+              "excerpt": "Svarsdatum 2026-12-21 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1043.html"
+            },
+            {
+              "source": "HE1044",
+              "excerpt": "Svarsdatum 2026-12-21 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1044.html"
+            },
+            {
+              "source": "HE1028",
+              "excerpt": "Svarsdatum 2026-12-21 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1028.html"
+            }
+          ]
+        },
+        {
+          "statement": "Most of the others have a planned answer date of 12 January 2027, which is also the last answer date. These are HE1054 (ANDTS strategy), HE1052 (minority language teaching), HE1050 (municipal equalisation), HE1045 (fast-growing chicken breeds), HE1046 (Sund–Jaren ferry), HE1047 (reindeer-land inquiry), HE1048 (centralisation), HE1049 (LSS supervision) and HE1027 (Swedish model). HE1056 (Vattenfall heating plants) has only the last answer date. The calendar digest shown does not list these answe…",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1054",
+              "excerpt": "Svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1054.html"
+            },
+            {
+              "source": "HE1050",
+              "excerpt": "Svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            },
+            {
+              "source": "HE1056",
+              "excerpt": "Sista svarsdatum 2027-01-12 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:53 on LOV in primary care (Eva Lindh, S, to Jakob Forssmed) is shown as withdrawn on 15 December 2026, marked as planned. Interpellation 2026/27:29 on children in public care (Ulrika Westerlund, MP) was withdrawn on 14 December 2026. Neither is likely to be answered in the chamber. The material gives no reason for either withdrawal, and withdrawn questions can be tabled again.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1053",
+              "excerpt": "Återtagen 2026-12-15 (planned)",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            },
+            {
+              "source": "HE1029",
+              "excerpt": "Återtagen 2026-12-14",
+              "url": "https://data.riksdagen.se/dokument/HE1029.html"
+            }
+          ]
+        },
+        {
+          "statement": "Several questions concern a timetable risk for decisions already under way. HE1046 says Trafikverket's intention is that the Sund–Jaren ferry will not run between 22:00 and 06:00 from the turn of 2027/2028. The sawmill Vida warns of consequences for shift work. HE1050 says the equalisation inquiry's final report (summer 2024) and the consultation round are done but the matter is stalled. A ministerial answer is the first sign of whether either will move.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1046",
+              "excerpt": "Inriktningen är att färjan inte ska trafikeras mellan klockan 22.00 och 06.00 från årsskiftet 2027/2028.",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            },
+            {
+              "source": "HE1050",
+              "excerpt": "Remissrundan är genomförd. Underlaget finns på regeringens bord. Ändå har frågan blivit liggande.",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            }
+          ]
+        },
+        {
+          "statement": "HE1056 raises risks from Vattenfall's planned sale of district heating production in about ten municipalities. The author, Gustaf Lantz (S), claims that many observers expect higher prices and that preparedness and security are affected. These are the author's claims and the material shows no calculation. The minister's answer is due by 12 January 2027 at the latest.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1056",
+              "excerpt": "Detta kommer enligt många bedömare att leda till högre priser för invånarna i dessa kommuner.",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Will the planned answer dates of 18 and 21 December 2026 hold, given that the calendar digest shown does not list the answers?",
+        "Why were HE1029 and HE1053 withdrawn, and will they be tabled again?",
+        "What will the ministers actually say? The material contains only the questions, not the answers.",
+        "Which of the 12 documents not included have earlier answer dates?"
+      ]
+    },
+    {
+      "role": "stakeholders",
+      "summary": "The interpellations show groups whose daily life or work an issue touches: district-heating customers in municipalities where Vattenfall plans a sale, ferry users and a sawmill in Dalsland, national-minority communities, and the regions under performance-based funding. They are questions from opposition and other members to ministers, not decisions. The answers, and any position from the groups themselves, are not in the material.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Interpellation 2026/27:56 (Gustaf Lantz, S) says Uppsala is one of about ten municipalities affected by Vattenfall's planned sale of its district-heating production. Lantz says many assessors expect higher prices for residents, and he raises questions about preparedness and security. He asks energy minister Carl-Oskar Bohlin whether the government will act so residents do not face higher costs.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1056",
+              "excerpt": "Uppsala är en av ett tiotal kommuner som berörs av Vattenfalls planerade försäljning av sin fjärrvärmeproduktion.",
+              "url": "https://data.riksdagen.se/dokument/HE1056.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:46 (Terje Skaarnes, SD) says Trafikverket is reviewing the Sund–Jaren ferry in Dalsland. The aim reported is no sailings 22.00–06.00 from the turn of 2027/2028. Per the interpellation, the municipal leaders of Dals-Ed and Bengtsfors and the chief executive of the sawmill Vida in Nössemark (shifts set by ferry times) have written to Trafikverket about the proposal. Skaarnes also asks that ambulance, rescue-service and home-care travel times be assessed.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1046",
+              "excerpt": "Inriktningen är att färjan inte ska trafikeras mellan klockan 22.00 och 06.00 från årsskiftet 2027/2028.",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            },
+            {
+              "source": "HE1046",
+              "excerpt": "Enligt företagets vd är arbetsskiften i dag anpassade efter färjans tider.",
+              "url": "https://data.riksdagen.se/dokument/HE1046.html"
+            }
+          ]
+        },
+        {
+          "statement": "Mirja Räihä (S) raises the position of the national minorities in two interpellations. One asks education minister Simona Mohamsson whether three hours a week of minority-language teaching will be introduced this term. Räihä says two government ministers promised it for Finnish pupils during the campaign and that it raised hopes among Sweden Finns. The other asks culture minister Niels Paarup-Petersen to start a new action plan for minority policy. She says the Sverigefinska delegationen stress…",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1052",
+              "excerpt": "Det har väckt stora förhoppningar i synnerhet i den sverigefinska gruppen.",
+              "url": "https://data.riksdagen.se/dokument/HE1052.html"
+            },
+            {
+              "source": "HE1055",
+              "excerpt": "Bland annat påpekar Sverigefinska delegationen vikten av en handlingsplan",
+              "url": "https://data.riksdagen.se/dokument/HE1055.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:43 (Nils Seye Larsen, MP) says that 16 of 21 regions told Socialstyrelsen that performance-based queue funding displaced or risked displacing other care (per an SVT review). It argues that regions with weak finances are most likely to go without funds. It asks forsjukvård minister Jakob Forssmed to replace the funding with long-term grants and cut reporting demands, which would affect regions and patients with the greatest medical need.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1043",
+              "excerpt": "16 av 21 regioner uppgav, enligt SVT:s genomgång av deras redovisningar till Socialstyrelsen, att satsningen på prestationsbaserade medel hade trängt undan annan vård",
+              "url": "https://data.riksdagen.se/dokument/HE1043.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:53 (Eva Lindh, S) cites the Produktivitetskommissionen's criticism of LOV in primary care. It asks Forssmed whether he will make LOV voluntary instead of an obligation for regions. This touches regions, which must apply it, and primary-care providers including online-doctor companies. The interpellation shows only the interpellant's view. It was withdrawn (Återtagen) with a planned date of 15 December 2026.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE1053",
+              "excerpt": "Trots detta är regionerna skyldiga att tillämpa LOV i primärvården.",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            },
+            {
+              "source": "HE1053",
+              "excerpt": "Är ministern beredd att avskaffa skyldigheten för regionerna att tillämpa LOV i primärvården och i stället göra det frivilligt?",
+              "url": "https://data.riksdagen.se/dokument/HE1053.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:50 (Eva Lindh, S) says the report on a reformed municipal equalisation system was delivered in summer 2024 and the consultation round is done. It says municipalities, especially rural and sparsely populated ones, increasingly struggle to fund welfare. It asks landsbygdsminister Hanna Mattsson Wagenius for a proposal and for interim support.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1050",
+              "excerpt": "För många kommuner, inte minst på landsbygden och i glesbygden, är det allt svårare att få resurserna att räcka till välfärden.",
+              "url": "https://data.riksdagen.se/dokument/HE1050.html"
+            }
+          ]
+        },
+        {
+          "statement": "Jan Riise (MP) says that after the Girjas ruling and the previous government's November 2024 closure of the Renmarkskommittén, no word has been given on a new inquiry. He claims legal uncertainty for Sami villages is growing and that more have sued the state. He asks landsbygdsminister Wagenius whether a new inquiry will be appointed.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1047",
+              "excerpt": "Under tiden växer rättsosäkerheten för samebyarna.",
+              "url": "https://data.riksdagen.se/dokument/HE1047.html"
+            }
+          ]
+        },
+        {
+          "statement": "Interpellation 2026/27:49 (Kevin Sahlin, SD) cites Riksrevisionen (RiR 2026:6) as finding that Ivo has not passed on LSS supervision knowledge since 2016. It says municipalities apply LSS differently depending on where they are. This touches municipalities and, indirectly, LSS recipients.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE1049",
+              "excerpt": "Ivo har underlåtit att upprätthålla denna viktiga del i sitt uppdrag och att detta inte har genomförts sedan 2016.",
+              "url": "https://data.riksdagen.se/dokument/HE1049.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "No minister's answer is in the material, so the government's position on each issue is unknown.",
+        "The sale terms, buyers and affected municipalities in the Vattenfall district-heating plan are not given beyond Uppsala.",
+        "Do Vattenfall, Trafikverket, the regions or the minority organisations have their own positions beyond those quoted by the interpellants?",
+        "Why was interpellation 2026/27:53 withdrawn, and why was 2026/27:29 on children in care withdrawn?",
+        "12 further interpellations were not included, so other affected groups may be missing."
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "role": "stakeholders",
+      "statement": "Interpellation 2026/27:46 (Terje Skaarnes, SD) says Trafikverket is reviewing the Sund–Jaren ferry in Dalsland. The aim reported is no sailings 22.00–06.00 from the turn of 2027/2028. Per the interpellation, the municipal leaders of Dals-Ed and Bengtsfors and the chief executive of the sawmill Vida in Nössemark (shifts set by ferry times) have written to Trafikverket about the proposal. Skaarnes also asks that ambulance, rescue-service and home-care travel times be assessed.",
+      "reason": "The note said that they have objected. The interpellation says that they have written to Trafikverket."
+    },
+    {
+      "role": "stakeholders",
+      "statement": "Jan Riise (MP) says that after the Girjas ruling and the previous government's November 2024 closure of the Renmarkskommittén, no word has been given on a new inquiry. He claims legal uncertainty for Sami villages is growing and that more have sued the state. He asks landsbygdsminister Wagenius whether a new inquiry will be appointed.",
+      "reason": "The note said that the government closed the committee. The interpellation says that it was the previous government."
+    }
+  ]
+}

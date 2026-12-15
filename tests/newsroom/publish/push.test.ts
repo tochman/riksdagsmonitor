@@ -78,7 +78,7 @@ function prepared(types: readonly ArticleType[], { text = 'new', runId = RUN, ou
     runId,
     runDate: DATE,
     articles: types.map((documentType): PublishArticle => ({
-      articleId: `${DATE}-${documentType}`, documentType, files: ['executive-brief.md', 'article.md', 'article.sv.md'], replaces: 'nothing', status: 'prepared',
+      articleId: `${DATE}-${documentType}`, documentType, files: ['executive-brief.md', 'article.md', 'article.sv.md', 'evidence.json'], replaces: 'nothing', status: 'prepared',
     })),
   });
 }

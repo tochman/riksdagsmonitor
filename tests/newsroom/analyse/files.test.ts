@@ -88,9 +88,14 @@ describe('emptying the article folder', () => {
 });
 
 describe('the files to publish', () => {
-  it('lists the parts and the two articles', () => {
+  it('lists the parts, the two articles and their evidence', () => {
+    writeAll(...PARTS, 'article.md', 'article.sv.md', 'evidence.json');
+    expect(listPublished(folder, PARTS)).toEqual([...PARTS, 'article.md', 'article.sv.md', 'evidence.json']);
+  });
+
+  it('fails without the evidence', () => {
     writeAll(...PARTS, 'article.md', 'article.sv.md');
-    expect(listPublished(folder, PARTS)).toEqual([...PARTS, 'article.md', 'article.sv.md']);
+    expect(() => listPublished(folder, PARTS)).toThrow('article folder: evidence.json is missing');
   });
 
   it('fails on a missing file', () => {
@@ -99,13 +104,13 @@ describe('the files to publish', () => {
   });
 
   it('fails on an empty file', () => {
-    writeAll(...PARTS, 'article.md', 'article.sv.md');
+    writeAll(...PARTS, 'article.md', 'article.sv.md', 'evidence.json');
     fs.writeFileSync(path.join(folder, PARTS[1]), '');
     expect(() => listPublished(folder, PARTS)).toThrow(`article folder: ${PARTS[1]} is empty`);
   });
 
   it.each(['notes.json', 'documents/HD03124-analysis.md', 'article.sv.md.tmp'])('fails on the extra file %s', (name) => {
-    writeAll(...PARTS, 'article.md', 'article.sv.md', name);
+    writeAll(...PARTS, 'article.md', 'article.sv.md', 'evidence.json', name);
     expect(() => listPublished(folder, PARTS)).toThrow(`article folder: ${name} does not belong there`);
   });
 });

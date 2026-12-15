@@ -166,6 +166,8 @@ const INTRO = [
   '- Check the claims against the sources, in both languages. Nothing merges on its own.',
   '- Change class: Normal.',
   '- To correct an article, change its part files and `article.sv.md`, not `article.md` or the pages: the site build makes those again.',
+  '- `evidence.json` holds the specialists\' working notes, which other publications can read. To correct a statement there, also add it to `corrections` with the reason.',
+  '- To correct an article that is already published, also add the reason to `data/article-changes.json`.',
 ].join('\n');
 
 const OLDER_LEFT_OUT = '_The sections of older runs were left out, because the text would be too long._';

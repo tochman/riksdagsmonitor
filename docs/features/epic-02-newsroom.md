@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0210
 
-**Status (2026-12-15):** 🚧 In progress (5 of 10 stories done, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 and US-0210 planned)
+**Status (2026-12-15):** 🚧 In progress (5 of 10 stories done, 4 in progress; newsroom paused since June 2026; US-0206, US-0207, US-0208 and US-0210 in progress; US-0209 planned)
 
 ---
 
@@ -162,7 +162,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern.
 - **Dependencies:** US-0206, US-0207.
 
-**US-0210: Article feed and notifications for other publications** 📋 Planned
+**US-0210: Article feed and notifications for other publications** 🚧 In progress
 
 - **As a** publication that builds on Riksdagsmonitor, such as Torgny
 - **in order to** receive each new or corrected analysis with its evidence, without scraping web pages

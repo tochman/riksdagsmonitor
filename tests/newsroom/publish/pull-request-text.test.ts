@@ -140,6 +140,8 @@ describe('the whole text', () => {
     expect(start).toMatch(/Change class: Normal/);
     expect(start).toMatch(/Nothing merges on its own/);
     expect(start).toMatch(/article\.sv\.md/);
+    expect(start).toMatch(/evidence\.json/);
+    expect(start).toMatch(/already published.*data\/article-changes\.json/);
   });
 
   it('has each run once, the newest first', () => {
