@@ -9,6 +9,7 @@
     "scripts/data-transformers/**/*.ts",
     "scripts/generate-news-indexes/**/*.ts",
     "scripts/mcp-client/**/*.ts",
+    "scripts/newsroom/tools/**/*.ts",
     "scripts/parliamentary-data/**/*.ts",
     "scripts/political-intelligence/**/*.ts",
     "scripts/render-lib/**/*.ts",

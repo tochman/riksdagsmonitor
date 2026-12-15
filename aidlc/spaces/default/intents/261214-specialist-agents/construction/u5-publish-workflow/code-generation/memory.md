@@ -6,6 +6,7 @@
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->
+- 2026-12-15T13:51:02Z — Step R1: the developer agent got the brief's markers, its file rules and the open step, and read the full approved plan and test instructions from their files instead of from the message
 
 ## Tradeoffs
 <!-- example: 2026-05-29T10:14:32Z — picked TDD over BDD this run; the team is unit-first and the domain is well-understood -->

@@ -182,8 +182,8 @@ describe('actions and hosts', () => {
     expect(new Set(storage).size).toBe(storage.length);
     for (const host of storage) expect(host).toMatch(/^productionresultssa\d+\.blob\.core\.windows\.net:443$/);
     const shared = [
-      'api.github.com', 'codeload.github.com', 'github.com', 'nodejs.org', 'objects.githubusercontent.com', 'registry.npmjs.org',
-      'results-receiver.actions.githubusercontent.com',
+      'api.github.com', 'codeload.github.com', 'github.com', 'nodejs.org', 'objects.githubusercontent.com',
+      'raw.githubusercontent.com', 'registry.npmjs.org', 'release-assets.githubusercontent.com', 'results-receiver.actions.githubusercontent.com',
     ].map((host) => `${host}:443`);
     const expected: Record<string, string[]> = { collect: ALLOWED_HOSTS.map((host) => `${host}:443`), analyse: ['api.anthropic.com:443'], publish: [] };
     for (const [name, job] of JOBS) {

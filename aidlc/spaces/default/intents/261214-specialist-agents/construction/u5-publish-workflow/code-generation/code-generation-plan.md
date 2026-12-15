@@ -2,9 +2,9 @@
 
 ## Summary
 
-- Builds: the newsroom workflow on GitHub (collect, analyse, publish), started by hand, and the publish job that checks the finished articles and opens or updates one pull request per date. Swedish pages are made from the Swedish article, with no English left in them.
-- Touches: new `.github/workflows/newsroom.yml` and `scripts/newsroom/publish/`; the page renderer and aggregator (archived pages stay as they are); small changes in the collect and analyse code; the schedules removed from 13 old newsroom workflows; workflow docs. No new dependency.
-- Tests: about 130 Vitest tests in about 18 new files, against a local git repository and a fake GitHub. Building and testing cost nothing and publish nothing. The first real run is yours to start, after you have set up the `newsroom` environment.
+- Builds: a small repair of the finished newsroom workflow. Two GitHub download hosts are added to the list of allowed hosts in all three jobs, so that the first real run is not blocked while it sets up Node. Everything else is built and stays as it is.
+- Touches: for the repair (Step R1), only `.github/workflows/newsroom.yml` and `tests/workflows/newsroom.test.ts`. The other steps below are done and are not built again.
+- Tests: one existing Vitest test is changed first, so that it expects the two hosts. No new dependency and no cost. The first real run is still yours to start, after you have set up the `newsroom` environment.
 
 Upstream: `construction/u5-publish-workflow/functional-design/` (functional-spec, rules BR1.1 to BR5.9, entities), `nfr-requirements/`, `nfr-design/` (security-design, performance-design, scalability-design, reliability-design, observability-design, logical-components), `inception/units-generation/unit-of-work.md` (U5) and `inception/requirements-analysis/requirements.md`. U5 traces to FR5.3, FR6.2, FR7.1 to FR7.5, FR8.1 to FR8.5, FR10.2 and FR10.3.
 
@@ -108,6 +108,15 @@ Tests are in `tests/newsroom/publish/` unless a path is given.
   - Update `.github/workflows/README.md` and `WORKFLOWS.md`: the new workflow, and the old ones without schedules.
   - Write `code-summary.md` (with the setup list for the maintainer), `source-manifest.json` and `traceability.json`, and correct U4's `code-summary.md`.
   - The stories' status in `docs/` changes to Done only after the full test run and the maintainer's approval, in Build and Test.
+
+### Repair after Build and Test
+
+- [x] **Step R1: Two missing hosts (BR5.7, NFR4.4, review finding R-01).** Each job blocks every host that is not listed. `quality-checks.yml` allows `release-assets.githubusercontent.com` and `raw.githubusercontent.com` for the same checkout, Node and install steps; this workflow does not.
+  - Red: add the two hosts to the shared list in `tests/workflows/newsroom.test.ts`, and see "reach exactly the hosts each job needs" fail.
+  - Green: add `raw.githubusercontent.com:443` and `release-assets.githubusercontent.com:443` to the list of `collect`, `analyse` and `publish` in `.github/workflows/newsroom.yml`.
+  - Refactor: none expected. Then bring `code-summary.md` up to date.
+  - The analyse job, which has the Claude key, can then reach these two hosts as well. Both belong to GitHub.
+  - The review also names `pipelines.actions.githubusercontent.com`. It is left out, because no step here is known to need it. The first real run shows whether the lists are enough.
 
 ## Rule-to-test table
 

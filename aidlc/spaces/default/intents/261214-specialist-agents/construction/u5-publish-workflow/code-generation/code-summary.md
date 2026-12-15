@@ -81,6 +81,18 @@ The last row is a real fault that the other tests did not see. `htmlhint` is a C
 
 The integration test came after the code it joins together, as the plan orders. It compares the pages with the shared function `renderArticlePages`, which the command `render-articles.ts` calls, and not with the command itself.
 
+## Repair after Build and Test (Step R1)
+
+Each job's host list lacked two GitHub hosts that "Quality Checks" allows for the same setup steps. `raw.githubusercontent.com:443` and `release-assets.githubusercontent.com:443` are now allowed in all three jobs.
+
+- **Changed**: `.github/workflows/newsroom.yml` (six lines added) and `tests/workflows/newsroom.test.ts` (the expected list).
+- **Failing first**: 1 failed, 18 passed. "reach exactly the hosts each job needs" lacked these two hosts in `collect`. The test stops at the first job that fails, so `analyse` and `publish` gave no failing output of their own.
+- **After**: 19 passed. ESLint on the test file is clean. The other tests were not run again, because no code they use has changed.
+- **Security**: the job with the Claude key can now reach these two hosts as well. Both belong to GitHub. No wildcard was added.
+- **Left out**: `pipelines.actions.githubusercontent.com`, which "Quality Checks" also allows. No step here is known to need it.
+
+The tables above are from the first build, before this repair. The file that Knip reported is since listed in `knip.json`, done in Build and Test.
+
 ## Deviations from the plan and the design
 
 1. **Small modules the design does not name**: `publish/step.ts`, `shared/origin.ts`, `markdown/rehype-heading-ids.ts` and `scripts/types/htmlhint.d.ts`.
@@ -100,7 +112,7 @@ The integration test came after the code it joins together, as the plan orders. 
 
 ## Open issues
 
-- **The first real run shows what no test can**: whether the host lists are complete, how long the publish job takes (target: under 10 minutes), and whether the writer passes the gate. `setup-node` may want `raw.githubusercontent.com` or `release-assets.githubusercontent.com`, which "Quality Checks" allows and the design does not name. A blocked host shows in harden-runner's report.
+- **The first real run shows what no test can**: whether the host lists are complete, how long the publish job takes (target: under 10 minutes), and whether the writer passes the gate. A blocked host shows in harden-runner's report.
 - **The list of 140 storage hosts can go out of date.** The workflow's opening comment says how to renew it.
 - **The old workflows' compiled files no longer match their sources.** Starting one by hand may be refused until they are compiled again. All 13 are switched off in GitHub today.
 - **Documents**: the totals of workflow files in `README.md` and `WORKFLOWS.md` were already wrong and differ from each other, and the long-horizon sections of `WORKFLOWS.md` still draw a cron trigger. I did not change these.
