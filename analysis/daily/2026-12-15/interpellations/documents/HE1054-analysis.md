@@ -1,0 +1,3 @@
+# HE1054
+
+Interpellation HE1054 (2026/27:54) by Karin Sundin (S) asks Social Affairs Minister Lina Nordquist (L) whether she intends to start a new joint strategy for alcohol, narcotics, doping, tobacco and gambling policy, known in Sweden as ANDTS. Sundin says the last strategy ran from 2022 to 2025 and that Sweden has had none since 2026. The question names no cost and proposes no content for a new strategy. It matters because a joint strategy sets common goals for the many bodies working on these harms. Next, Nordquist is due to answer in the chamber. No date has been set. The full text is at [the Riksdag's site](https://data.riksdagen.se/dokument/HE1054.html).

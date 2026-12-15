@@ -1,0 +1,3 @@
+# HE1056
+
+Interpellation HE1056 (2026/27:56) by Gustaf Lantz (S) asks Energy Minister Carl-Oskar Bohlin (M) whether the government will act after Vattenfall's planned sale of its district heating production. Lantz says about ten municipalities, including Uppsala, are affected. He claims that many assessors expect higher prices. He names no assessor and gives no figures for prices, the buyer or the timing. He also raises preparedness and security. The question matters to households and landlords whose heating bills depend on the plants' owner. Next, Bohlin is due to answer in the chamber. No date has been set. The text is at [the Riksdag's site](https://data.riksdagen.se/dokument/HE1056.html).

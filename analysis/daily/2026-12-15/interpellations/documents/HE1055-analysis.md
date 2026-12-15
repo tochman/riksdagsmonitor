@@ -1,0 +1,3 @@
+# HE1055
+
+Interpellation HE1055 (2026/27:55) by Mirja Räihä (S) asks Minister for Culture and Democracy Niels Paarup-Petersen (C) whether he will start work on a new action plan for minority policy. The previous plan covered 2022–2024 and was drawn up by Isof, the Institute for Language and Folklore, with civil society. Räihä suggests Isof lead again and says the minorities' representatives must have influence. She credits the government with making state grants to the minority language centres permanent. The question matters to the national minorities, whose language and culture work had a joint plan until 2024. Next, the minister is due to answer. No date has been set. The text is at [the Riksdag's site](https://data.riksdagen.se/dokument/HE1055.html).
