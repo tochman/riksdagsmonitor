@@ -117,7 +117,7 @@ export class FakeClients implements CollectClients {
 
   fetchRiksbank(): Promise<RiksbankPage[]> {
     this.calls.push('riksbank');
-    return settle(this.options.riksbank ?? [{ kind: 'repo-rate-path', url: 'https://www.riksbank.se/en-gb/monetary-policy/the-policy-rate/', title: 'The policy rate', text: 'The policy rate is 1.75 per cent.' }]);
+    return settle(this.options.riksbank ?? [{ kind: 'policy-rate', url: 'https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/policy-rate-deposit-and-lending-rate/', title: 'Riksbank policy rate', text: 'The policy rate is 1.75 per cent.' }]);
   }
 
   fetchValse(url: string): Promise<Uint8Array> {

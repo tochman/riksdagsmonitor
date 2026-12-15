@@ -77,7 +77,7 @@ describe('host allow-list', () => {
     const { fn, calls } = fakeFetch(() => ok());
     const guarded = createGuardedFetch(fn);
     expect((await guarded(MCP)).status).toBe(200);
-    expect((await guarded(new URL('https://www.riksbank.se/en-gb/'))).status).toBe(200);
+    expect((await guarded(new URL('https://api.riksbank.se/swea/v1/'))).status).toBe(200);
     expect((await guarded(new Request('https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/SWE'))).status).toBe(200);
     expect(calls).toHaveLength(3);
     expect(calls.every((call) => call.init?.redirect === 'manual')).toBe(true);
@@ -89,7 +89,7 @@ describe('redirects (review-02 R-10)', () => {
 
   it('passes a 3xx through when the caller asked for manual redirects', async () => {
     const guarded = createGuardedFetch(fakeFetch(redirect).fn);
-    const response = await guarded(new URL('https://www.riksbank.se/a'), { redirect: 'manual' });
+    const response = await guarded(new URL('https://api.riksbank.se/a'), { redirect: 'manual' });
     expect(response.status).toBe(302);
     expect(response.headers.get('location')).toBe('https://evil.example.org/');
   });

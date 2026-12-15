@@ -2,7 +2,7 @@
  * @module scripts/newsroom/collect/hosts
  * @description The hosts collect may reach (US-0207, U2: NFR4.6,
  * security-design §3): the Riksdag MCP server, the SCB MCP server, the IMF
- * APIs, the Riksbank site and val.se. Every request of the collect process
+ * APIs, the Riksbank's data service and val.se. Every request of the collect process
  * goes through the guarded fetch, which refuses any other host and any
  * address that is not `https:`.
  */
@@ -13,8 +13,7 @@ export const ALLOWED_HOSTS = [
   'scb-mcp.onrender.com',
   'www.imf.org',
   'api.imf.org',
-  'www.riksbank.se',
-  'riksbank.se',
+  'api.riksbank.se',
   'www.val.se',
   'resultat.val.se',
 ] as const;

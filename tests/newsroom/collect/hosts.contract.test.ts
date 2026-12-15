@@ -2,8 +2,7 @@
  * @module tests/newsroom/collect/hosts.contract.test
  * @description Every address collect's clients use is on the allow-list
  * (US-0207, U2: NFR4.6, security-design §3): the MCP address, the IMF and SCB
- * defaults, the Riksbank page, which also passes the Riksbank target check,
- * and the val.se addresses. The MCP address is `https:`.
+ * defaults, the Riksbank's data service and the val.se addresses. The MCP address is `https:`.
  */
 
 import fs from 'node:fs';
@@ -13,8 +12,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DATAMAPPER_BASE_URL, DEFAULT_SDMX_BASE_URL } from '../../../scripts/imf/config/defaults.js';
 import { DIRECT_MCP_SERVER_URL } from '../../../scripts/mcp-client/index.js';
-import { assertRiksbankFetchTarget } from '../../../scripts/riksbank-fetch.js';
-import { MCP_URL, RIKSBANK_URL, SCB_MCP_URL } from '../../../scripts/newsroom/collect/clients.js';
+import { MCP_URL, RIKSBANK_API_URL, SCB_MCP_URL } from '../../../scripts/newsroom/collect/clients.js';
 import { VALSE_URLS } from '../../../scripts/newsroom/collect/election-sources.js';
 import { ALLOWED_HOSTS, isAllowedUrl } from '../../../scripts/newsroom/collect/hosts.js';
 
@@ -37,10 +35,9 @@ describe('client addresses (NFR4.6)', () => {
     expect(isAllowedUrl(SCB_MCP_URL)).toBe(true);
   });
 
-  it('allows the Riksbank page, which also passes the Riksbank target check', () => {
-    expect(() => assertRiksbankFetchTarget(RIKSBANK_URL)).not.toThrow();
-    expect(isAllowedUrl(RIKSBANK_URL)).toBe(true);
-    expect(ALLOWED_HOSTS).toEqual(expect.arrayContaining(['www.riksbank.se', 'riksbank.se']));
+  it('allows the data service of the Riksbank, and not its site, which collect does not read', () => {
+    expect(isAllowedUrl(RIKSBANK_API_URL)).toBe(true);
+    expect(ALLOWED_HOSTS.filter((host) => host.endsWith('riksbank.se'))).toEqual(['api.riksbank.se']);
   });
 
   it('allows every configured val.se address, and at most 3 are configured', () => {
