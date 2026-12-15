@@ -40,6 +40,12 @@ function without(value: object, field: string): Record<string, unknown> {
 }
 
 describe('isBundleDocument', () => {
+  it('accepts a list of dates and nothing else in its place', () => {
+    expect(isBundleDocument(makeBundleDocument({ dates: ['Svarsdatum 2026-12-21 (planned)'] }))).toBe(true);
+    expect(isBundleDocument({ ...makeBundleDocument(), dates: 'Svarsdatum' })).toBe(false);
+    expect(isBundleDocument({ ...makeBundleDocument(), dates: [1] })).toBe(false);
+  });
+
   it('accepts a valid document and one without its optional fields', () => {
     expect(isBundleDocument(makeBundleDocument())).toBe(true);
     expect(isBundleDocument(without(without(makeBundleDocument(), 'organ'), 'fullTextExcerpt'))).toBe(true);

@@ -34,7 +34,9 @@ export interface WriterDocument {
   title: string;
   organ?: string;
   authors?: string[];
-  date: string;
+  /** The day it was published, which is seldom the day it was handed in. */
+  published: string;
+  dates?: string[];
   /** Missing when the source gave none that an article may hold. */
   address?: string;
 }
@@ -102,7 +104,8 @@ export function writerDocuments(documents: readonly BundleDocument[]): WriterDoc
       title: oneLine(doc.title, MAX_LISTED_TITLE_CHARS),
       ...(doc.organ === undefined ? {} : { organ: oneLine(doc.organ) }),
       ...(doc.authors === undefined ? {} : { authors: doc.authors.slice(0, MAX_LISTED_AUTHORS).map((author) => oneLine(author)) }),
-      date: doc.published,
+      published: doc.published,
+      ...(doc.dates === undefined ? {} : { dates: doc.dates }),
       // An address that the check would refuse would only make the article fail.
       ...(isPlainAddress(doc.sourceUrl) ? { address: doc.sourceUrl } : {}),
     };

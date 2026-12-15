@@ -86,8 +86,8 @@ describe('the documents the writer gets (BR2.1)', () => {
   it('lists the most significant first', () => {
     const [low, high] = [makeBundleDocument({ dokId: 'A1', significance: 1, organ: undefined, authors: undefined }), makeBundleDocument({ dokId: 'A2', significance: 9 })];
     expect(writerDocuments([low, high])).toEqual([
-      { dokId: 'A2', title: 'Statens budget 2027', organ: 'FiU', authors: ['Finansutskottet'], date: '2026-10-05', address: high.sourceUrl },
-      { dokId: 'A1', title: 'Statens budget 2027', date: '2026-10-05', address: low.sourceUrl },
+      { dokId: 'A2', title: 'Statens budget 2027', organ: 'FiU', authors: ['Finansutskottet'], published: '2026-10-05', address: high.sourceUrl },
+      { dokId: 'A1', title: 'Statens budget 2027', published: '2026-10-05', address: low.sourceUrl },
     ]);
   });
 
@@ -99,6 +99,12 @@ describe('the documents the writer gets (BR2.1)', () => {
       expect(entry).not.toHaveProperty('address');
     },
   );
+
+  it('names the day a document was published as that, and gives its steps with their own dates', () => {
+    const [entry] = writerDocuments([makeBundleDocument({ published: '2026-12-14', dates: ['Inlämnad 2026-12-11', 'Svarsdatum 2026-12-21 (planned)'] })]);
+    expect(entry).toMatchObject({ published: '2026-12-14', dates: ['Inlämnad 2026-12-11', 'Svarsdatum 2026-12-21 (planned)'] });
+    expect(entry).not.toHaveProperty('date');
+  });
 
   it('lists at most 30', () => {
     const documents = Array.from({ length: 31 }, (_value, index) => makeBundleDocument({ dokId: `A${index}`, title: 'T', authors: [] }));

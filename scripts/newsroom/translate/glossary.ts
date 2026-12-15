@@ -58,7 +58,10 @@ export function glossaryLines(entries: readonly GlossaryEntry[]): string {
   return entries.map(({ english, swedish }) => `${english} = ${swedish.join(' / ')}`).join('\n');
 }
 
+/** A heading inside a section, which the aggregator writes and the site has no translation of. */
+const OTHER_HEADINGS: readonly GlossaryEntry[] = [{ english: 'What this helps you decide', swedish: ['Det här kan artikeln hjälpa dig att avgöra'] }];
+
 /** The glossary as it stands in the instructions. */
 export function glossaryText(): string {
-  return `Terms:\n${glossaryLines(buildGlossary())}\n\nSection titles:\n${glossaryLines(sectionTitleEntries())}`;
+  return `Terms:\n${glossaryLines(buildGlossary())}\n\nSection titles:\n${glossaryLines([...sectionTitleEntries(), ...OTHER_HEADINGS])}`;
 }

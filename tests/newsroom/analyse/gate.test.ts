@@ -65,6 +65,15 @@ describe('a good article', () => {
     expect(article?.markdown).not.toContain('Coverage Report');
   });
 
+  it('gives the translator a description of whole sentences', async () => {
+    const first = 'The state would spend SEK 4.5 billion more on rail upkeep from 2027 to 2030, HD03101.';
+    const brief = (text: string) => withFile(ORDINARY, 'executive-brief.md', (old) => old.replace(/(## BLUF\n\n).*/, `$1${text}`));
+    const cut = await check(brief(`${first} The money ${'goes to lines where trains run late '.repeat(6)}.`));
+    expect(cut.article?.description).toBe(first);
+    const short = await check(brief(`Yes. The money ${'goes to lines where trains run late, says HD03101, '.repeat(6)}.`));
+    expect(short.article?.description).toMatch(/^Yes\. The money .*…$/);
+  });
+
   it('passes for the election as well, with its five extra files', async () => {
     const { result } = await check(goodFiles(subjectOf('election-cycle', DOCUMENTS)), { documentType: 'election-cycle' });
     expect(result.failures).toEqual([]);

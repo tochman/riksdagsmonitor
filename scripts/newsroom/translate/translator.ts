@@ -66,22 +66,23 @@ async function attempt(
   articleId: string,
   english: ArticleTexts,
   request: ReturnType<typeof buildRequest>,
+  originals?: readonly string[],
 ): Promise<Attempt> {
   const result = await gateway.callClaude(kind, AGENT, articleId, request);
   if (!result.ok) return { status: 'call-failed', outcome: result.outcome };
   const outputTokens = result.reply.usage.output_tokens;
   const parsed = parseReply(result.text);
   if (!parsed.ok) return { status: 'check-failed', outputTokens, differences: { mismatches: [parsed.mismatch], leftOut: 0 } };
-  const { passed, mismatches, leftOut } = checkTranslation(english, parsed.texts);
+  const { passed, mismatches, leftOut } = checkTranslation(english, parsed.texts, originals);
   if (passed) return { status: 'passed', swedish: parsed.texts };
   return { status: 'check-failed', swedish: parsed.texts, outputTokens, differences: { mismatches, leftOut } };
 }
 
 /** The second request, with as much of the first attempt as is of use (BR1.6, security-design §1). */
-function repairRequest(english: ArticleTexts, first: Exclude<Attempt, { status: 'passed' }>): ReturnType<typeof buildRequest> {
-  if (first.status === 'call-failed' || first.swedish === undefined) return buildRepairRequest(english);
+function repairRequest(english: ArticleTexts, first: Exclude<Attempt, { status: 'passed' }>, originals?: readonly string[]): ReturnType<typeof buildRequest> {
+  if (first.status === 'call-failed' || first.swedish === undefined) return buildRepairRequest(english, undefined, undefined, originals);
   const swedish = first.outputTokens > MAX_REPAIR_SWEDISH_TOKENS ? undefined : first.swedish;
-  return buildRepairRequest(english, swedish, first.differences);
+  return buildRepairRequest(english, swedish, first.differences, originals);
 }
 
 /** Writes through a temporary file, and removes it when that fails. */
@@ -105,7 +106,7 @@ function writeFile(file: string, temporary: string, data: string, ops: FileOps):
  * written.
  */
 export async function translateArticle(article: EnglishArticle, { gateway, ops = nodeFileOps }: TranslatorDeps): Promise<TranslationResult> {
-  const { articleId, folder, title, description, markdown } = article;
+  const { articleId, folder, title, description, markdown, originals } = article;
   const file = path.join(folder, SWEDISH_ARTICLE_FILE);
   const temporary = `${file}.tmp`;
   ops.removeSync(file);
@@ -119,13 +120,13 @@ export async function translateArticle(article: EnglishArticle, { gateway, ops =
     return { ok: true, article: { articleId, path: file, attempt: attempts }, attempts };
   };
 
-  const first = await attempt(gateway, 'translation', articleId, english, buildRequest(english));
+  const first = await attempt(gateway, 'translation', articleId, english, buildRequest(english, originals), originals);
   if (first.status === 'passed') return finish(first.swedish, 1);
   if (first.status === 'call-failed' && FINAL_OUTCOMES.has(first.outcome)) {
     return { ok: false, reason: 'call-failed', attempts: 1, callOutcome: first.outcome };
   }
 
-  const second = await attempt(gateway, 'translation-repair', articleId, english, repairRequest(english, first));
+  const second = await attempt(gateway, 'translation-repair', articleId, english, repairRequest(english, first, originals), originals);
   if (second.status === 'passed') return finish(second.swedish, 2);
   if (second.status === 'call-failed') return { ok: false, reason: 'call-failed', attempts: 2, callOutcome: second.outcome };
   return { ok: false, reason: 'check-failed', attempts: 2, ...second.differences };

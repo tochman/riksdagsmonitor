@@ -2,7 +2,7 @@
  * @module scripts/newsroom/translate/check
  * @description Checks a Swedish article against its English source (BR2.1 to
  * BR2.8): headings, link targets, document references, figures, blocks,
- * length and leftover English. It is a pure comparison of two texts, with no
+ * length, quotations and leftover English. It is a pure comparison of two texts, with no
  * file, network or clock access. Every check runs and reports, in a fixed
  * order; only a text over {@link MAX_CHECK_CHARS} is not read at all. The
  * translator and the command both use {@link checkTranslation}.
@@ -13,6 +13,7 @@ import { extractDokIds } from '../../validators/executive-brief-translations/ext
 import { findBannedEnglishPhrases } from '../../validators/executive-brief-translations/rules/banned-english.js';
 import { readMarkdown, type Fence, type Heading, type MarkdownText } from '../../render-lib/markdown/markdown-readers.js';
 import { compareFigures, readFigures, type FigureLanguage, type FigureToken } from './figures.js';
+import { checkQuotations } from './quotations.js';
 import {
   MAX_CHECK_CHARS,
   boundMismatches,
@@ -136,20 +137,20 @@ const HEAD_FIELDS = ['title', 'description'] as const;
 /** A Markdown link target or a web address; bounded, because the text may be hostile. */
 const HEAD_LINK = /\]\([^)\s]{0,300}\)?|(?:https?:\/\/|www\.)[^\s<>"]{0,300}/gi;
 const HEAD_HTML = /<[a-z/!][^<>]{0,300}>?/gi;
-/** A title or description of at most this many characters is never too long. */
-const MIN_HEAD_CHARS = 80;
+/** What the page shows of each; it cuts off the rest. */
+const MAX_HEAD_CHARS = { title: 70, description: 200 } as const;
 
 /**
  * The title and description are plain text in the front matter, so links and
  * HTML are read as written, not as Markdown. A Swedish one is checked also
- * when there is no English one; only its length needs that comparison.
+ * when there is no English one.
  */
 function checkHeadTexts(english: CheckedTexts, swedish: CheckedTexts, check: 'links' | 'blocks' | 'length'): Mismatch[] {
   return HEAD_FIELDS.flatMap((field) => {
     const [source, translated] = [english[field], swedish[field]];
     if (translated === undefined) return [];
     if (check === 'length') {
-      const limit = Math.max(MIN_HEAD_CHARS, (source?.length ?? Infinity) * 2);
+      const limit = MAX_HEAD_CHARS[field];
       if (translated.length <= limit) return [];
       return [makeMismatch('length', 'different', `${field} of ${translated.length} characters, at most ${limit}`)];
     }
@@ -196,10 +197,11 @@ function checkSize(english: CheckedTexts, swedish: CheckedTexts): Mismatch[] {
 
 /**
  * Compares a Swedish text with its English source and reports every
- * difference. A title or description takes part in the reference, figure and
- * length checks only when both versions have it.
+ * difference. A title or description takes part in the reference and figure
+ * checks only when both versions have it. Quotations are checked only when the
+ * original words are given.
  */
-export function checkTranslation(english: CheckedTexts, swedish: CheckedTexts): TranslationCheckResult {
+export function checkTranslation(english: CheckedTexts, swedish: CheckedTexts, originals?: readonly string[]): TranslationCheckResult {
   const tooLong = checkSize(english, swedish);
   if (tooLong.length > 0) return { passed: false, ...boundMismatches(tooLong) };
 
@@ -224,6 +226,7 @@ export function checkTranslation(english: CheckedTexts, swedish: CheckedTexts): 
     ...checkHeadTexts(english, swedish, 'blocks'),
     ...checkLength(source, translated),
     ...checkHeadTexts(english, swedish, 'length'),
+    ...(originals === undefined ? [] : checkQuotations([swedish.title ?? '', swedish.description ?? '', translated.body.prose].join('\n\n'), originals)),
     ...checkEnglishLeft(source.body, translated.body, swedish),
   ];
   return { passed: all.length === 0, ...boundMismatches(all) };

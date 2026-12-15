@@ -97,6 +97,8 @@ export interface BundleDocument {
   published: string;
   organ?: string;
   authors?: string[];
+  /** The steps of its handling, e.g. `Svarsdatum 2026-12-21 (planned)`, in the source's words and order. */
+  dates?: string[];
   /** The collector's score (BR2.5). */
   significance: number;
   /** Why it scored as it did, e.g. `committee motion +2`. */

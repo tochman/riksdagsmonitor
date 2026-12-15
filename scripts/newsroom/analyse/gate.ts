@@ -87,6 +87,16 @@ function countWords(text: string): number {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
+/** A description cut off in a sentence is of no use to a reader, unless the rest would be too little. */
+const MIN_DESCRIPTION_CHARS = 60;
+
+/** Drops a last sentence that the page's limit cut off. */
+function wholeSentences(description: string): string {
+  if (!description.endsWith('…')) return description;
+  const end = [...description.matchAll(/[.!?](?= \p{Lu})/gu)].at(-1)?.index ?? -1;
+  return end + 1 >= MIN_DESCRIPTION_CHARS ? description.slice(0, end + 1) : description;
+}
+
 /** A file that could not be read or written; it stops the run. */
 function isFileError(error: unknown): boolean {
   return error instanceof Error && 'code' in error && 'syscall' in error;
@@ -170,7 +180,7 @@ export async function checkAttempt(input: GateInput, deps: GateDeps = {}): Promi
     const { title = '', description = '' } = seo ?? {};
     if (seo !== undefined && title === '') failures.add('executive-brief', `${BRIEF_FILE}: the page would have no title`);
     if (seo !== undefined && description === '') failures.add('executive-brief', `${BRIEF_FILE}: the page would have no description, which is read from the text under ## BLUF`);
-    article = { markdown, title, description, words: [...files.values()].reduce((sum, text) => sum + countWords(text), 0) };
+    article = { markdown, title, description: wholeSentences(description), words: [...files.values()].reduce((sum, text) => sum + countWords(text), 0) };
     const violations = await failures.run('the article check', () => validateArticle(path.join(folder, ARTICLE_FILE)));
     for (const { message } of violations ?? []) failures.add('validate-article', message);
   }

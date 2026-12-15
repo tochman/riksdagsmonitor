@@ -75,6 +75,31 @@ describe('toBundleDocument', () => {
     expect(hasFullText({ text: { text: `Utskottets förslag ${'a'.repeat(300)}` } })).toBe(true);
   });
 
+  it('takes over the steps with their own dates, and says which are only planned', () => {
+    const aktiviteter = [
+      { namn: 'Inlämnad', datum: '2026-12-11', status: 'inträffat' },
+      { namn: '<b>Svarsdatum</b>', datum: '2026-12-21 00:00:00', status: 'planerat', intern: 'x' },
+      { namn: 'Sista svarsdatum', datum: '2027-01-12', status: 'planerat' },
+    ];
+    const doc = toBundleDocument(makeRow(), { aktiviteter }, SCORE);
+    expect(doc?.dates).toEqual(['Inlämnad 2026-12-11', 'Svarsdatum 2026-12-21 (planned)', 'Sista svarsdatum 2027-01-12 (planned)']);
+    expect(isBundleDocument(doc)).toBe(true);
+  });
+
+  it('leaves out a step without a name or a date, and the field when no step is left', () => {
+    const aktiviteter = [{ namn: 'Svarsdatum', datum: 'senare' }, { datum: '2026-12-21' }, null, 'text'];
+    expect(toBundleDocument(makeRow(), { aktiviteter }, SCORE)).not.toHaveProperty('dates');
+    expect(toBundleDocument(makeRow(), { aktiviteter: 'okänt' }, SCORE)).not.toHaveProperty('dates');
+    expect(toBundleDocument(makeRow(), undefined, SCORE)).not.toHaveProperty('dates');
+  });
+
+  it('keeps the last steps when there are very many', () => {
+    const aktiviteter = Array.from({ length: 50 }, (_value, index) => ({ namn: `Steg ${index}`, datum: '2026-12-11', status: 'inträffat' }));
+    const dates = toBundleDocument(makeRow(), { aktiviteter }, SCORE)?.dates;
+    expect(dates).toHaveLength(8);
+    expect(dates?.at(-1)).toBe('Steg 49 2026-12-11');
+  });
+
   it('returns nothing for a bad dokId or a row with no date', () => {
     expect(toBundleDocument(makeRow({ dok_id: '../../etc/passwd' }), undefined, SCORE)).toBeUndefined();
     expect(toBundleDocument(makeRow({ datum: undefined }), undefined, SCORE)).toBeUndefined();

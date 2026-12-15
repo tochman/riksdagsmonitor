@@ -82,6 +82,17 @@ describe('a passing first attempt', () => {
   });
 });
 
+describe('the original quotations', () => {
+  it('are sent with both attempts, and the translation is checked against them', async () => {
+    const quoting = { ...SWEDISH, body: `${SWEDISH.body}\n\nHon säger ”ett helt annat citat här”.` };
+    const english = { ...article, markdown: `${article.markdown}\n\nShe says "quite another quotation here".`, originals: ['HE1054: Citatet som det står.', 'HE1054: Vi satsar mer än någonsin på järnvägen i hela landet'] };
+    const gateway = new FakeGateway(reply(replyFor(quoting)), reply(replyFor(quoting)));
+    const result = await translateArticle(english, { gateway });
+    expect(result).toMatchObject({ ok: false, reason: 'check-failed', mismatches: [{ check: 'quotations' }] });
+    for (const { text } of gateway.calls) expect(text).toContain('HE1054: Citatet som det står.');
+  });
+});
+
 describe('the second attempt', () => {
   it('gets the English text, the Swedish text and the mismatches after a failed check', async () => {
     const gateway = new FakeGateway(bad, good);

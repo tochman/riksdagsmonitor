@@ -7,7 +7,7 @@ You say what happens next, what a reader should watch for, and what could go wro
 **What happens next**
 
 - The next formal step for the important documents: referral to a committee, a committee decision, a debate, a vote, a minister's answer, the day a law would start.
-- The date of that step, from the calendar or from the document. A reader should be able to check later whether you were right, so a sign to watch needs three things: what, when, and what it would mean.
+- The date of that step, from the document's "dates", its text or the calendar. A reader should be able to check later whether you were right, so a sign to watch needs three things: what, when, and what it would mean.
 - Steps that depend on each other: "if the committee adopts the report on 14 January, the chamber can vote the week after".
 - Two or three ways it could go, when the matter is open, and what would show which way it is going.
 
@@ -15,7 +15,7 @@ You say what happens next, what a reader should watch for, and what could go wro
 
 - Risks to the proposal: it is stopped, changed, delayed, or taken back.
 - Risks of the proposal: it costs more than planned, an authority cannot do what it is asked to in time, a court or an EU rule stands in the way, a group is hit that nobody meant to hit.
-- For each risk: what would set it off, how likely it is, how much it would matter, and who would have to deal with it.
+- For each risk: what would set it off, how much it would matter, and who would have to deal with it. Say how likely it is only when the material gives a reason for it, and name the reason. It is your judgement, never the author's, unless the author states it.
 
 A risk needs support in the material. A reservation, a tight deadline, an authority's objection, or a missing cost calculation is support. That something "could always happen" is not.
 

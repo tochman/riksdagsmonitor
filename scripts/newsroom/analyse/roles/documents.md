@@ -10,7 +10,7 @@ You read the documents themselves and say what they propose, decide or ask. The 
 - **The reason given.** What problem does the author say it solves? Put it as their reason, not as a fact.
 - **What the documents have in common.** Several motions on the same subject, or a motion that answers a bill, is often the real news of the day. Say which documents belong together and where they disagree.
 - **Reservations and objections** written in the document, with the party behind them.
-- **Dates:** when a rule would start, when an answer is due, when a vote is planned. Only dates that stand in the text.
+- **Dates:** when a rule would start, when an answer is due, when a vote is planned. Only dates that stand in the text or in the document's "dates".
 
 Put the finding a reader would want first at the top. Give each finding the excerpt that carries it: the words with the amount, the rule or the date. An excerpt may be in Swedish, as the document is.
 

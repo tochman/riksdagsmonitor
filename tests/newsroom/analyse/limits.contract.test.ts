@@ -70,6 +70,7 @@ describe('request sizes against the input caps', () => {
     documents,
     parts: articleParts({ electionMode: true, dokIds: documents.map(({ dokId }) => dokId) }),
     handoffs: ROLE_IDS.map(handoff),
+    materialChars: 100_000,
     bannedPhrases: [],
   };
 

@@ -23,6 +23,7 @@ export const BUNDLE_DOCUMENT_FIELDS = [
   'published',
   'organ',
   'authors',
+  'dates',
   'significance',
   'significanceParts',
   'summary',
@@ -69,6 +70,23 @@ function authorsOf(row: SourceRow): string[] | undefined {
   if (line === undefined) return undefined;
   const author = cutText(stripMarkup(line).replace(/^av\s+/i, ''), TITLE_MAX_CHARS);
   return author === '' ? undefined : [author];
+}
+
+/** Most steps kept; the last ones say what comes next. */
+const MAX_DATES = 8;
+const STEP_MAX_CHARS = 60;
+
+/** The steps in the details, each with its own date; a planned one says so. */
+function datesOf(details: SourceRow | undefined): string[] {
+  const steps: unknown = details?.aktiviteter;
+  if (!Array.isArray(steps)) return [];
+  return steps.flatMap((step: unknown) => {
+    if (typeof step !== 'object' || step === null) return [];
+    const row = step as SourceRow;
+    const name = cutText(stripMarkup(text(row, ['namn']) ?? ''), STEP_MAX_CHARS);
+    const date = readPublished(row);
+    return name === '' || date === undefined ? [] : [`${name} ${date}${row.status === 'planerat' ? ' (planned)' : ''}`];
+  }).slice(-MAX_DATES);
 }
 
 /** A left-out reference to a row, or undefined when its `dokId` is unsafe. */
@@ -126,6 +144,8 @@ export function toBundleDocument(row: SourceRow, details: SourceRow | undefined,
   if (organ !== undefined) doc.organ = cutText(stripMarkup(organ), TITLE_MAX_CHARS);
   const authors = authorsOf(row);
   if (authors !== undefined) doc.authors = authors;
+  const dates = datesOf(details);
+  if (dates.length > 0) doc.dates = dates;
   const fullText = fullTextOf(details);
   if (fullText !== undefined && hasFullText(details)) doc.fullTextExcerpt = cutFullText(stripMarkup(fullText));
   return doc;
