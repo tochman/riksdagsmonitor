@@ -137,7 +137,7 @@ jobs:
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: block
-          # The last eight are ALLOWED_HOSTS in scripts/newsroom/collect/hosts.ts. A test compares the two lists.
+          # The last seven are ALLOWED_HOSTS in scripts/newsroom/collect/hosts.ts. A test compares the two lists.
           allowed-endpoints: >-
             ${{ env.STORAGE_HOSTS }}
             api.github.com:443
@@ -153,8 +153,7 @@ jobs:
             scb-mcp.onrender.com:443
             www.imf.org:443
             api.imf.org:443
-            www.riksbank.se:443
-            riksbank.se:443
+            api.riksbank.se:443
             www.val.se:443
             resultat.val.se:443
 

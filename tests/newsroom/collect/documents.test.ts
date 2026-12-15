@@ -74,4 +74,16 @@ describe('rows and types', () => {
     expect(checked.rows.map((row) => [row.dokId, row.documentType])).toEqual([['HD03045', 'propositions']]);
     expect([...billRefsOf(checked.rows)]).toEqual(['2026/27:45']);
   });
+
+  it('leaves out a report that is only planned, and says so', () => {
+    const rows = [
+      { dok_id: 'HE01SfU7', datum: '2026-11-30', status: 'planerat' },
+      { dok_id: 'HE01SfU1', datum: '2026-11-30', status: 'Webbpublicering' },
+      { dok_id: 'HE01SfU2', datum: '2026-11-30' },
+    ];
+    const checked = rowsInRange(rows, 'committeeReports', '2026-11-30', '2026-11-30');
+    expect(checked.rows.map((row) => row.dokId)).toEqual(['HE01SfU1', 'HE01SfU2']);
+    expect(checked.notes).toEqual(['planned:committeeReports']);
+    expect(checked.outOfRange).toBe(false);
+  });
 });

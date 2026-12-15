@@ -81,14 +81,23 @@ export function typeOfDoktyp(doktyp: unknown): DocumentType | undefined {
   return DOCUMENT_TYPES.find((type) => DOKTYP_BY_TYPE[type] === doktyp);
 }
 
-/** Checks rows and keeps those published from `start` to `end`. */
+/**
+ * True for a document the Riksdag has only announced. It has a title and no
+ * text. Once it is published it gets the date of that day, and is found then.
+ */
+function isPlanned({ status }: SourceRow): boolean {
+  return typeof status === 'string' && status.trim().toLowerCase() === 'planerat';
+}
+
+/** Checks rows and keeps those published from `start` to `end`, without the ones that are only planned. */
 export function rowsInRange(rows: readonly SourceRow[], documentType: DocumentType, start: string, end: string): { rows: TypedRow[]; notes: string[]; outOfRange: boolean } {
   const projected = projectRows(rows, documentType);
-  const kept = projected.rows.filter((row) => row.published >= start && row.published <= end);
+  const inRange = projected.rows.filter((row) => row.published >= start && row.published <= end);
+  const kept = inRange.filter(({ row }) => !isPlanned(row));
   return {
     rows: kept.map((row) => ({ ...row, documentType })),
-    notes: projected.notes,
-    outOfRange: kept.length < projected.rows.length,
+    notes: kept.length < inRange.length ? [...projected.notes, `planned:${documentType}`] : projected.notes,
+    outOfRange: inRange.length < projected.rows.length,
   };
 }
 

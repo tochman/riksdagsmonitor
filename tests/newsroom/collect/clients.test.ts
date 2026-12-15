@@ -1,7 +1,7 @@
 /**
  * @module tests/newsroom/collect/clients.test
  * @description The real `CollectClients` over the existing MCP, IMF, SCB and
- * Riksbank clients (US-0207, U2: BR2.1, BR3.3, BR3.4, NFR3.3). The existing
+ * Riksbank sources (US-0207, U2: BR2.1, BR3.3, BR3.4, NFR3.3). The existing
  * clients are replaced by small fakes, so nothing reaches the network. The
  * MCP arguments are the ones the live server takes today (recorded in
  * `tests/fixtures/newsroom/`), and a reply without its expected list is a
@@ -13,6 +13,8 @@ import { describe, expect, it } from 'vitest';
 import {
   MCP_URL,
   McpReplyError,
+  RIKSBANK_API_URL,
+  RIKSBANK_URL,
   createCollectClients,
   type RealClientDeps,
 } from '../../../scripts/newsroom/collect/clients.js';
@@ -148,11 +150,43 @@ describe('figures', () => {
     await expect(createCollectClients(deps({ scb: empty })).fetchScb()).rejects.toThrow('scb-no-data');
   });
 
-  it('reads the Riksbank page and fails on a no-data payload', async () => {
-    const ok: RealClientDeps['riksbank'] = (kind, url) => Promise.resolve({ kind, url, status: 'ok', title: 'Rate', text: 'The policy rate is 1.75 per cent.' });
-    expect((await createCollectClients(deps({ riksbank: ok })).fetchRiksbank())[0]).toMatchObject({ title: 'Rate' });
-    const outage: RealClientDeps['riksbank'] = (kind, url) => Promise.resolve({ kind, url, status: 'no-data' });
-    await expect(createCollectClients(deps({ riksbank: outage })).fetchRiksbank()).rejects.toThrow('riksbank-no-data');
+  /** Answers with `body`, and keeps the addresses asked for. */
+  function riksbankAnswers(body: string, status = 200): { fetchFn: FetchFn; seen: string[] } {
+    const seen: string[] = [];
+    return {
+      seen,
+      fetchFn: (input) => {
+        seen.push(String(input));
+        return Promise.resolve(new Response(body, { status }));
+      },
+    };
+  }
+
+  it('gives the policy rate, when it last changed and a page a reader can open', async () => {
+    const { fetchFn, seen } = riksbankAnswers('[{"date":"2026-09-29","value":1.75},{"date":"2026-09-30","value":2},{"date":"2026-10-01","value":2}]');
+    const clock = new TestClock(Date.parse('2026-10-02T06:00:00Z'));
+    expect(await createCollectClients({ fetchFn, clock }).fetchRiksbank()).toEqual([{
+      kind: 'policy-rate',
+      url: RIKSBANK_URL,
+      title: 'Riksbank policy rate',
+      text: 'The policy rate was 2 per cent on 2026-10-01. It changed from 1.75 per cent on 2026-09-30.',
+    }]);
+    expect(seen).toEqual([`${RIKSBANK_API_URL}/2025-10-02/2026-10-02`]);
+  });
+
+  it('says that the rate has not changed when it is the same all year', async () => {
+    const { fetchFn } = riksbankAnswers('[{"date":"2026-09-30","value":2},{"date":"2026-10-01","value":2}]');
+    expect((await createCollectClients(deps({ fetchFn })).fetchRiksbank())[0].text).toBe('The policy rate was 2 per cent on 2026-10-01. It has not changed since 2026-09-30 or earlier.');
+  });
+
+  it.each([
+    ['an error page', '<html>404</html>', 404, 'riksbank-status-404'],
+    ['no observation', '[]', 200, 'riksbank-no-data'],
+    ['another shape', '{"date":"2026-10-01","value":2}', 200, 'riksbank-no-data'],
+    ['values of the wrong kind', '[{"date":"2026-10-01","value":"2"},{"date":"today","value":2}]', 200, 'riksbank-no-data'],
+  ])('fails on %s, so that the source is never marked as read', async (_name, body, status, message) => {
+    const { fetchFn } = riksbankAnswers(body, status);
+    await expect(createCollectClients(deps({ fetchFn })).fetchRiksbank()).rejects.toThrow(message);
   });
 });
 

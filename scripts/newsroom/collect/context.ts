@@ -2,7 +2,7 @@
  * @module scripts/newsroom/collect/context
  * @description The context sources of a bundle (US-0207, U2: BR3.2, BR3.4,
  * FR1.5): the window's votes, the coming two weeks of the Riksdag calendar,
- * IMF figures for Sweden, SCB tables and the Riksbank policy-rate page. Each
+ * IMF figures for Sweden, SCB tables and the Riksbank's policy rate. Each
  * source that answers becomes a `context/<name>.json` file with a plain-text
  * digest of at most 3,000 characters and the client's response as `raw`. A
  * source that fails is recorded as failed with a short reason, never a

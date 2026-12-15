@@ -45,9 +45,9 @@ interface ParsedArgs {
 }
 
 const DEFAULT_URLS: Readonly<Record<RiksbankArtifactKind, string>> = Object.freeze({
-  'repo-rate-path': 'https://www.riksbank.se/en-gb/monetary-policy/the-policy-rate/',
-  minutes: 'https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-minutes/',
-  'fuel-price-context': 'https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-reports/',
+  'repo-rate-path': 'https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/policy-rate-deposit-and-lending-rate/',
+  minutes: 'https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/minutes-of-the-executive-boards-monetary-policy-meetings/',
+  'fuel-price-context': 'https://www.riksbank.se/en-gb/monetary-policy/monetary-policy-report/monetary-policy-reports-and-updates/',
 });
 
 const HELP = `tsx scripts/riksbank-fetch.ts <command> [flags]

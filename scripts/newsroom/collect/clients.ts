@@ -4,8 +4,8 @@
  * (US-0207, U2: BR2.1, BR3.3, BR3.4, BR4.1, NFR3.3, NFR4.6). The collector
  * only sees {@link CollectClients}, so its tests use a fake; the real
  * implementation, {@link createCollectClients}, uses the existing clients
- * unchanged: `MCPClient.request` for the Riksdag MCP server, `ImfClient`,
- * `SCBClient` and `fetchRiksbankPayload`.
+ * unchanged: `MCPClient.request` for the Riksdag MCP server, `ImfClient` and
+ * `SCBClient`. The policy rate comes from the Riksbank's data service.
  *
  * The MCP tools are called with the arguments the live server takes today
  * (recorded in `tests/fixtures/newsroom/`): `search_dokument` takes the
@@ -20,7 +20,6 @@
 import { ImfClient } from '../../imf/client.js';
 import { IMF_WEO_INDICATORS } from '../../imf/indicators/weo.js';
 import { DIRECT_MCP_SERVER_URL, MCPClient } from '../../mcp-client/index.js';
-import { fetchRiksbankPayload, type RiksbankArtifactKind, type RiksbankFetchPayload } from '../../riksbank-fetch.js';
 import { SCBClient } from '../../scb-client.js';
 import { systemClock, type Clock } from '../shared/clock.js';
 import type { FetchFn } from './guarded-fetch.js';
@@ -31,8 +30,10 @@ import { wakeMcp, type WakeResult } from './wake.js';
 export const MCP_URL = DIRECT_MCP_SERVER_URL;
 /** The SCB MCP server's direct address, the one `SCBClient` falls back to. */
 export const SCB_MCP_URL = 'https://scb-mcp.onrender.com/mcp';
-/** The Riksbank page for the policy rate. */
-export const RIKSBANK_URL = 'https://www.riksbank.se/en-gb/monetary-policy/the-policy-rate/';
+/** The Riksbank's policy rate by day, as data. Its web pages start with menus, so they are not read. */
+export const RIKSBANK_API_URL = 'https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF';
+/** The Riksbank page with the same figures, for readers. */
+export const RIKSBANK_URL = 'https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/policy-rate-deposit-and-lending-rate/';
 
 /** Rows per `search_dokument` page; the server's maximum. */
 export const SEARCH_PAGE_SIZE = 100;
@@ -89,7 +90,7 @@ export interface ScbFigure {
   period: string;
 }
 
-/** One Riksbank page as text. */
+/** What the Riksbank says, as text, with the page a reader can open. */
 export interface RiksbankPage {
   kind: string;
   url: string;
@@ -123,7 +124,6 @@ export interface RealClientDeps {
   mcp: { request(tool: string, params?: Record<string, unknown>): Promise<Record<string, unknown>> };
   imf: { getLatestWeoIndicator(iso3: string, code: string): Promise<{ date: string; value: number; projection: boolean } | null> };
   scb: { getTableData(tableId: string): Promise<readonly ScbFigure[]> };
-  riksbank: (kind: RiksbankArtifactKind, url: string) => Promise<Pick<RiksbankFetchPayload, 'kind' | 'url' | 'status' | 'title' | 'text'>>;
   fetchFn: FetchFn;
   clock: Clock;
 }
@@ -162,13 +162,36 @@ function stringField(row: SourceRow, key: string): string {
   return typeof value === 'string' ? value : '';
 }
 
+interface RateObservation {
+  date: string;
+  value: number;
+}
+
+/** The days in a reply of the Riksbank, oldest first; anything else in it is dropped. */
+function rateObservations(reply: unknown): RateObservation[] {
+  if (!Array.isArray(reply)) return [];
+  return reply
+    .filter((item: unknown): item is RateObservation => isRow(item) && typeof item.value === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(stringField(item, 'date')))
+    .sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+/** The latest policy rate and when it last changed, in words. */
+function policyRateText(days: readonly RateObservation[]): string {
+  const latest = days.at(-1);
+  if (latest === undefined) throw new Error('riksbank-no-data');
+  const before = days.findLastIndex(({ value }) => value !== latest.value);
+  const rate = `The policy rate was ${latest.value} per cent on ${latest.date}.`;
+  return before === -1
+    ? `${rate} It has not changed since ${days[0].date} or earlier.`
+    : `${rate} It changed from ${days[before].value} per cent on ${days[before + 1].date}.`;
+}
+
 /** Builds the real clients; each dependency can be replaced, for tests. */
 export function createCollectClients(overrides: Partial<RealClientDeps> = {}): CollectClients {
   const deps: RealClientDeps = {
     mcp: overrides.mcp ?? new MCPClient({ baseURL: MCP_URL }),
     imf: overrides.imf ?? new ImfClient(),
     scb: overrides.scb ?? new SCBClient({ serverUrl: SCB_MCP_URL }),
-    riksbank: overrides.riksbank ?? ((kind, url) => fetchRiksbankPayload(kind, url)),
     fetchFn: overrides.fetchFn ?? ((input, init) => globalThis.fetch(input, init)),
     clock: overrides.clock ?? systemClock,
   };
@@ -238,9 +261,15 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
   }
 
   async function fetchRiksbank(): Promise<RiksbankPage[]> {
-    const payload = await deps.riksbank('repo-rate-path', RIKSBANK_URL);
-    if (payload.status !== 'ok') throw new Error('riksbank-no-data');
-    return [{ kind: payload.kind, url: payload.url, title: payload.title ?? '', text: payload.text ?? '' }];
+    const today = new Date(deps.clock.now());
+    const yearAgo = new Date(today);
+    yearAgo.setUTCFullYear(today.getUTCFullYear() - 1);
+    const response = await deps.fetchFn(`${RIKSBANK_API_URL}/${yearAgo.toISOString().slice(0, 10)}/${today.toISOString().slice(0, 10)}`);
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`riksbank-status-${response.status}`);
+    }
+    return [{ kind: 'policy-rate', url: RIKSBANK_URL, title: 'Riksbank policy rate', text: policyRateText(rateObservations(await response.json())) }];
   }
 
   async function fetchValse(url: string): Promise<Uint8Array> {

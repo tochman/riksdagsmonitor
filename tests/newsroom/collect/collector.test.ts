@@ -206,6 +206,14 @@ describe('context (BR3.2, BR3.4)', () => {
 });
 
 describe('stops (BR2.4, BR3.1)', () => {
+  it('stops with no-new-documents on a day with only planned reports', async () => {
+    const clients = new FakeClients({ rows: { bet: makeRows('bet', 3).map((row) => ({ ...row, status: 'planerat' })) } });
+    const { exitCode } = await run(clients);
+    expect(exitCode).toBe(0);
+    expect(runLog().stopReason).toBe('no-new-documents');
+    expect(runLog().notes).toContain('planned:committeeReports');
+  });
+
   it('stops with no-new-documents, fetches no context and still writes the bundle', async () => {
     const clients = new FakeClients({ rows: {} });
     const { report, exitCode } = await run(clients);
