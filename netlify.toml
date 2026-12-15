@@ -1,14 +1,17 @@
-# Netlify hosting for riksdagsmonitor (US-0906).
+# Netlify hosting for riksdagsmonitor (US-0906), https://riksdagsmonitor.netlify.app.
 #
-# The command mirrors the build steps of `.github/workflows/deploy-s3.yml`:
-# `npm run build` alone is not enough, because the deploy also merges `js/`
-# (theme, charts, Mermaid loaders, vendor libraries) and `docs/` into `dist/`,
-# bakes the CIA statistics into the start page and minifies the output.
-# Keep the two in step when either changes.
+# Netlify builds nothing. `.github/workflows/deploy-netlify.yml` builds the
+# site in GitHub Actions and uploads `dist/` with `netlify deploy --no-build`,
+# and builds are stopped in the Netlify site settings (RELEASE_PROCESS.md).
+# The publish directory, headers and redirects below still apply to every
+# uploaded deploy.
 #
-# The full build takes over 15 minutes. If Netlify's build time limit stops
-# it, build in GitHub Actions and upload `dist/` with `netlify deploy --prod
-# --dir dist` instead; the settings below (publish, headers) still apply.
+# The command is kept only as a record of the build steps, mirroring the
+# build job of `deploy-netlify.yml`: `npm run build` alone is not enough,
+# because the deploy also merges `js/` (theme, charts, Mermaid loaders,
+# vendor libraries) and `docs/` into `dist/`, bakes the CIA statistics into
+# the start page and minifies the output. Keep the two in step.
+# No secret ever goes into this file.
 
 [build]
   publish = "dist"

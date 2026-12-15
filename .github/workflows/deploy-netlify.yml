@@ -1,0 +1,544 @@
+# Deploy riksdagsmonitor to Netlify (US-0906).
+#
+# Builds the static site in GitHub Actions and publishes it to
+# https://riksdagsmonitor.netlify.app. Netlify builds nothing: its own builds
+# are stopped in the site settings, and every upload uses --no-build.
+#
+# Flow (design: aidlc/.../261214-netlify-hosting/construction/infrastructure-design/cicd-pipeline.md):
+#   1. "Quality Checks" succeeds on a push to main (or the maintainer starts
+#      this workflow by hand on main).
+#   2. build (no secrets): waits for "TypeScript & JavaScript Testing" on the
+#      same commit, runs the same build steps as deploy-s3.yml, verifies the
+#      output and uploads dist/ as the site-dist artifact (kept 3 days).
+#   3. deploy (environment "production", the maintainer's approval): stops if a
+#      newer commit is on main, uploads a draft, probes the Mermaid runtime on
+#      the draft, publishes that same deploy, verifies the published id and
+#      probes production.
+#
+# Rollback is manual and needs no rebuild: Netlify -> Deploys -> the restore
+# target named in the run summary -> "Publish deploy" (see RELEASE_PROCESS.md).
+#
+# Secrets NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID exist only in the GitHub
+# environment "production" and are mapped only on the steps that call Netlify.
+# This workflow never runs a Supabase command: the maintainer deploys Supabase
+# by hand with the Supabase CLI.
+#
+# Accepted risk (THREAT_MODEL.md): the deploy job may reach *.netlify.app
+# while it holds the whole-account token, because each draft has its own
+# address. Limited by the integrity-pinned CLI lockfile, --ignore-scripts,
+# reviewed Dependabot updates and the 90-day token.
+#
+# The build steps are copied from deploy-s3.yml, which stays in the
+# repository unused. Keep the two in step if deploy-s3.yml is ever used again.
+
+name: Deploy to Netlify
+
+on:
+  workflow_run:
+    workflows: ["Quality Checks"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: "https://riksdagsmonitor.netlify.app"
+  # The commit under deploy: the commit Quality Checks ran on, or the
+  # dispatched commit. A workflow_run job otherwise sees the newest main.
+  DEPLOY_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  build:
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        (github.event_name == 'workflow_run'
+          && github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'push')
+        || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-26.04
+    # Full prebuild + Vite + minify routinely runs >15 minutes as the article
+    # corpus grows, so keep explicit headroom (as deploy-s3.yml).
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      # Read-only: lets the CI gate read the test runs for DEPLOY_SHA.
+      actions: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            release-assets.githubusercontent.com:443
+            registry.npmjs.org:443
+            nodejs.org:443
+
+      # ── CI gate: the unit tests must have passed on this commit ──
+      # "TypeScript & JavaScript Testing" is path-filtered: a commit that
+      # changes only HTML, content or docs has no run, and deploys after
+      # Quality Checks alone. A run that is still going is waited for (up to
+      # 45 minutes); any other result than success stops the deploy.
+      - name: Check the tests passed on this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          check_workflow() {
+            local file="$1" label="$2" required="$3"
+            local deadline=$(( $(date +%s) + 45 * 60 ))
+            while true; do
+              local run
+              run=$(gh api "repos/$REPO/actions/workflows/$file/runs?head_sha=$DEPLOY_SHA&event=push&per_page=1" \
+                --jq '.workflow_runs[0] // empty | {status, conclusion, html_url}')
+              if [ -z "$run" ]; then
+                if [ "$required" = "yes" ]; then
+                  echo "❌ $label has no run for $DEPLOY_SHA."
+                  exit 1
+                fi
+                echo "ℹ️ $label did not run for $DEPLOY_SHA (path filter); continuing."
+                return 0
+              fi
+              local status conclusion url
+              status=$(jq -r '.status' <<<"$run")
+              conclusion=$(jq -r '.conclusion' <<<"$run")
+              url=$(jq -r '.html_url' <<<"$run")
+              if [ "$status" = "completed" ]; then
+                if [ "$conclusion" = "success" ]; then
+                  echo "✅ $label passed on $DEPLOY_SHA: $url"
+                  return 0
+                fi
+                echo "❌ Tests did not pass on $DEPLOY_SHA: $label concluded '$conclusion': $url"
+                exit 1
+              fi
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "❌ $label still '$status' on $DEPLOY_SHA after 45 minutes: $url"
+                exit 1
+              fi
+              echo "⏳ $label is '$status' on $DEPLOY_SHA; checking again in 60s."
+              sleep 60
+            done
+          }
+          check_workflow javascript-testing.yml "TypeScript & JavaScript Testing" no
+          # A manual start did not come through Quality Checks: check it too.
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            check_workflow quality-checks.yml "Quality Checks" yes
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+          fetch-depth: 0  # Need full history to restore mtimes
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            .github/workflows/deploy-netlify.yml
+
+      - name: Install dependencies
+        env:
+          # A deploy build needs no Cypress; skip its binary download.
+          CYPRESS_INSTALL_BINARY: '0'
+        run: npm ci
+
+      # Copied unchanged from deploy-s3.yml.
+      - name: Guard against broken HTML regressions
+        run: |
+          echo "🔍 Checking committed news articles for known bad patterns…"
+          FAIL=0
+
+          # No raw TypeScript script references in articles
+          COUNT=$(grep -rl 'src="[^"]*back-to-top\.ts"' news/ 2>/dev/null | wc -l)
+          if [ "$COUNT" -gt 0 ]; then
+            echo "❌ $COUNT article(s) still reference back-to-top.ts"
+            grep -rl 'src="[^"]*back-to-top\.ts"' news/ | head -5
+            FAIL=1
+          fi
+
+          # No non-existent news-article.js references
+          COUNT=$(grep -rl 'news-article\.js' news/ 2>/dev/null | wc -l)
+          if [ "$COUNT" -gt 0 ]; then
+            echo "❌ $COUNT article(s) still reference news-article.js"
+            FAIL=1
+          fi
+
+          # No absolute /js/lib/ paths
+          COUNT=$(grep -rl 'src="/js/lib/' news/ 2>/dev/null | wc -l)
+          if [ "$COUNT" -gt 0 ]; then
+            echo "❌ $COUNT article(s) use absolute /js/lib/ path"
+            FAIL=1
+          fi
+
+          # No legacy static <script src="…js/theme-toggle.js"> /
+          # <script src="…js/back-to-top.js"> tags anywhere in committed
+          # HTML. The shared chrome injects both runtimes (plus
+          # mermaid-init) dynamically from the footer.
+          LEGACY_FILES=$(grep -rlE 'src="(\.\./)?js/(theme-toggle|back-to-top)\.js"' \
+            --include="*.html" \
+            --exclude-dir=dist \
+            --exclude-dir=node_modules \
+            --exclude-dir=coverage \
+            --exclude-dir=test-results \
+            . 2>/dev/null || true)
+          if [ -n "$LEGACY_FILES" ]; then
+            COUNT=$(echo "$LEGACY_FILES" | wc -l)
+            echo "❌ $COUNT page(s) still carry legacy <script src=\"…js/theme-toggle.js\"> / back-to-top.js tag"
+            echo "$LEGACY_FILES" | head -10
+            FAIL=1
+          fi
+
+          if [ "$FAIL" -eq 0 ]; then
+            echo "✅ No broken HTML patterns found in news articles."
+          else
+            exit 1
+          fi
+
+      - name: Build with Vite
+        run: npm run build
+
+      # Copied from deploy-s3.yml (wording about S3 adjusted). The sitemap
+      # and Political Intelligence pages are generated in English and
+      # Swedish only (articles are EN/SV), so only those two are checked;
+      # deploy-s3.yml still expects the Arabic ones and is left unused.
+      - name: Verify build artifacts
+        run: |
+          echo "Verifying Vite build output..."
+          for f in dist/index.html dist/rss.xml dist/sitemap.xml dist/sitemap.html \
+                   dist/sitemap_sv.html \
+                   dist/political-intelligence.html dist/political-intelligence_sv.html; do
+            if [ ! -f "$f" ]; then
+              echo "❌ Build verification failed: '$f' is missing."
+              exit 1
+            fi
+          done
+          for d in dist/news dist/cia-data; do
+            if [ ! -d "$d" ]; then
+              echo "❌ Build verification failed: '$d/' directory is missing."
+              exit 1
+            fi
+          done
+
+          # Dashboard pages must exist AND contain the hashed Vite bundle.
+          # The dev-only /src/browser/main.ts path is not served, so the
+          # browser would reject it and every chart would stay empty.
+          DASH_FAIL=0
+          for slug in parties pre-election coalitions committees seasonal-patterns anomaly-detection risk ministers election-cycle; do
+            f="dist/dashboards/${slug}.html"
+            if [ ! -f "$f" ]; then
+              echo "❌ Dashboard missing: $f"
+              DASH_FAIL=1
+              continue
+            fi
+            if grep -q '/src/browser/main.ts' "$f"; then
+              echo "❌ $f still references dev-only /src/browser/main.ts"
+              DASH_FAIL=1
+            fi
+            if ! grep -qE 'src="/assets/js/main-[A-Za-z0-9_-]+\.js"' "$f"; then
+              echo "❌ $f missing hashed main-*.js bundle"
+              DASH_FAIL=1
+            fi
+          done
+          if [ "$DASH_FAIL" -ne 0 ]; then
+            echo "❌ Dashboard verification failed — aborting deploy."
+            exit 1
+          fi
+          echo "✅ Build artifacts verified."
+
+      - name: Copy documentation to build output
+        run: |
+          if [ -d "docs" ]; then
+            cp -r docs dist/docs
+            echo "✅ Documentation copied to dist/docs/"
+          else
+            echo "ℹ️ No docs directory found, skipping"
+          fi
+
+      # js/ is merged ON TOP of Vite's public/js copy so the repository's
+      # js/* sources win (see deploy-s3.yml for the history).
+      - name: Copy JS libraries to build output
+        run: |
+          if [ -d "js" ]; then
+            cp -r js/* dist/js/
+            echo "✅ JS directory merged into dist/js/ (js/ takes precedence)"
+          else
+            echo "⚠️  No js/ directory found — skipping"
+          fi
+
+      # If any Mermaid chunk is missing, every diagram on an article page
+      # silently disappears. Fail here, before anything is uploaded.
+      - name: Verify Mermaid runtime is staged in dist
+        run: |
+          set -euo pipefail
+          ENTRY="dist/js/lib/mermaid/mermaid.esm.min.mjs"
+          CHUNKS_DIR="dist/js/lib/mermaid/chunks/mermaid.esm.min"
+          if [ ! -f "$ENTRY" ]; then
+            echo "❌ Missing Mermaid entry point: $ENTRY"
+            exit 1
+          fi
+          if [ ! -d "$CHUNKS_DIR" ]; then
+            echo "❌ Missing Mermaid chunks directory: $CHUNKS_DIR"
+            exit 1
+          fi
+          CHUNK_COUNT=$(find "$CHUNKS_DIR" -name '*.mjs' -type f | wc -l)
+          MIN_CHUNKS=50
+          if [ "$CHUNK_COUNT" -lt "$MIN_CHUNKS" ]; then
+            echo "❌ Mermaid chunks directory has only $CHUNK_COUNT .mjs files (expected ≥$MIN_CHUNKS)"
+            exit 1
+          fi
+          echo "✅ Mermaid runtime OK: entry + $CHUNK_COUNT chunks staged in dist/"
+
+      # Switched off until the CIA app runs again (US-0107 in
+      # docs/features/epic-01-parliament-dashboards.md). With no CIA stats to
+      # bake, the script makes no substitutions and fails the build on
+      # purpose (run 49317476905). Re-enable by removing the `if: false`
+      # line once US-0107 is done.
+      - name: Bake CIA stats into start-page HTML
+        if: false
+        run: npx tsx scripts/bake-stats-html.ts dist cia-data/extraction_summary_report.csv
+
+      - name: Minify HTML/CSS/JS
+        run: npx tsx scripts/minify-dist.ts dist
+
+      - name: Upload site
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site-dist
+          path: dist/
+          # The deploy job waits for the maintainer's approval; an approval
+          # after 3 days needs a re-run (a new build).
+          retention-days: 3
+          if-no-files-found: error
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Build for Netlify"
+            echo ""
+            echo "- Commit: \`${DEPLOY_SHA}\`"
+            echo "- Trigger: \`${{ github.event_name }}\`"
+            echo "- Result: ${{ job.status }}"
+            echo ""
+            echo "Next: approve the **production** deployment to publish this build."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: https://riksdagsmonitor.netlify.app
+    # Deploys queue; at most one waits behind the run holding the group, and a
+    # newer one replaces it. A deploy already running is never cancelled.
+    concurrency:
+      group: netlify-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    env:
+      # Turns off the Netlify CLI's telemetry (blocked by harden-runner anyway).
+      NETLIFY_TELEMETRY_DISABLED: '1'
+      DO_NOT_TRACK: '1'
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          # *.netlify.app is an accepted risk (THREAT_MODEL.md): the draft
+          # address has a new name for every deploy and must be probed.
+          allowed-endpoints: >
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            api.netlify.com:443
+            riksdagsmonitor.netlify.app:443
+            *.netlify.app:443
+
+      # ── Newest wins ──────────────────────────────────────────────
+      # An approval can come after newer commits reached main. Publishing an
+      # old commit then would roll the site back, so stop here instead.
+      - name: Stop if a newer commit is on main
+        id: newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          HEAD_SHA=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          if [ "$HEAD_SHA" != "$DEPLOY_SHA" ]; then
+            echo "superseded=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "## Superseded"
+              echo ""
+              echo "Nothing was published. \`main\` is now at \`$HEAD_SHA\`; this run was for \`$DEPLOY_SHA\`."
+              echo ""
+              echo "Approve the newer run's deploy. If the newer run has no deploy job (its checks or build failed or were cancelled), fix that run, or start this workflow by hand on main."
+            } >> "$GITHUB_STEP_SUMMARY"
+            echo "ℹ️ Superseded by $HEAD_SHA; nothing published."
+          else
+            echo "superseded=false" >> "$GITHUB_OUTPUT"
+            echo "✅ $DEPLOY_SHA is the head of main."
+          fi
+
+      - name: Checkout (Netlify CLI pin and probe script only)
+        if: steps.newest.outputs.superseded == 'false'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.DEPLOY_SHA }}
+          sparse-checkout: |
+            tools/netlify-cli
+            scripts/probe-mermaid.sh
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Setup Node.js
+        if: steps.newest.outputs.superseded == 'false'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+
+      - name: Download site
+        if: steps.newest.outputs.superseded == 'false'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site-dist
+          path: dist
+
+      # Installed from the integrity-pinned lockfile, with no install scripts.
+      - name: Install the Netlify CLI
+        if: steps.newest.outputs.superseded == 'false'
+        run: |
+          set -euo pipefail
+          npm ci --prefix tools/netlify-cli --ignore-scripts --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/tools/netlify-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          tools/netlify-cli/node_modules/.bin/netlify --version
+
+      - name: Check the Netlify token
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          set -euo pipefail
+          if ! netlify api getCurrentUser > /dev/null 2>&1; then
+            echo "❌ The Netlify token was refused. It has probably expired (90-day token):"
+            echo "   renew it as RELEASE_PROCESS.md describes and update NETLIFY_AUTH_TOKEN in the production environment."
+            exit 1
+          fi
+          echo "✅ Netlify token accepted."
+
+      - name: Upload a draft deploy
+        id: draft
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          set -euo pipefail
+          # Only named fields leave this step; the CLI's whole JSON is never printed.
+          OUT=$(netlify deploy --no-build --dir dist --json \
+            --message "${DEPLOY_SHA:0:12} (run ${{ github.run_id }})")
+          DEPLOY_ID=$(jq -r '.deploy_id' <<<"$OUT")
+          DEPLOY_URL=$(jq -r '.deploy_url' <<<"$OUT")
+          if [ -z "$DEPLOY_ID" ] || [ "$DEPLOY_ID" = "null" ] || [ -z "$DEPLOY_URL" ] || [ "$DEPLOY_URL" = "null" ]; then
+            echo "❌ The draft deploy returned no deploy id or address."
+            exit 1
+          fi
+          echo "deploy_id=$DEPLOY_ID" >> "$GITHUB_OUTPUT"
+          echo "deploy_url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
+          echo "✅ Draft $DEPLOY_ID at $DEPLOY_URL"
+
+      # Probes the Mermaid runtime (loader, entry module, first chunk): if it
+      # is missing, every diagram on an article page silently disappears.
+      - name: Probe the draft
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          BASE_URL: ${{ steps.draft.outputs.deploy_url }}
+        run: scripts/probe-mermaid.sh "$BASE_URL" dist
+
+      # The deploy that is live now, so a failed production probe can be undone.
+      - name: Record the restore target
+        id: before
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          set -euo pipefail
+          PREVIOUS=$(netlify api getSite --data "{\"site_id\":\"$NETLIFY_SITE_ID\"}" | jq -r '.published_deploy.id // "none"')
+          echo "restore_target=$PREVIOUS" >> "$GITHUB_OUTPUT"
+          echo "Restore target (live before this deploy): $PREVIOUS"
+
+      # Publishes the exact deploy that was probed: nothing is uploaded again.
+      - name: Publish the draft
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          DEPLOY_ID: ${{ steps.draft.outputs.deploy_id }}
+        run: |
+          set -euo pipefail
+          netlify api restoreSiteDeploy \
+            --data "{\"site_id\":\"$NETLIFY_SITE_ID\",\"deploy_id\":\"$DEPLOY_ID\"}" > /dev/null
+          echo "✅ Published $DEPLOY_ID"
+
+      - name: Verify the published deploy
+        if: steps.newest.outputs.superseded == 'false'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          DEPLOY_ID: ${{ steps.draft.outputs.deploy_id }}
+        run: |
+          set -euo pipefail
+          PUBLISHED=$(netlify api getSite --data "{\"site_id\":\"$NETLIFY_SITE_ID\"}" | jq -r '.published_deploy.id // ""')
+          if [ "$PUBLISHED" != "$DEPLOY_ID" ]; then
+            echo "❌ Production serves '$PUBLISHED', not the probed deploy '$DEPLOY_ID'."
+            exit 1
+          fi
+          echo "✅ Production serves $DEPLOY_ID"
+
+      - name: Probe production
+        if: steps.newest.outputs.superseded == 'false'
+        run: scripts/probe-mermaid.sh "$SITE_URL" dist
+
+      - name: Summary
+        if: always() && steps.newest.outputs.superseded == 'false'
+        env:
+          DEPLOY_ID: ${{ steps.draft.outputs.deploy_id }}
+          DEPLOY_URL: ${{ steps.draft.outputs.deploy_url }}
+          RESTORE_TARGET: ${{ steps.before.outputs.restore_target }}
+        run: |
+          {
+            echo "## Netlify deploy"
+            echo ""
+            echo "| Field | Value |"
+            echo "|---|---|"
+            echo "| Commit | \`${DEPLOY_SHA}\` |"
+            echo "| Deploy id | \`${DEPLOY_ID:-none}\` |"
+            echo "| Draft address | ${DEPLOY_URL:-none} |"
+            echo "| Restore target | \`${RESTORE_TARGET:-not recorded}\` |"
+            echo "| Result | ${{ job.status }} |"
+            if [ "${{ job.status }}" != "success" ]; then
+              echo ""
+              echo "**The deploy failed.** If production was already published, restore the restore target:"
+              echo "Netlify → Deploys → \`${RESTORE_TARGET:-previous deploy}\` → Publish deploy (no rebuild). See RELEASE_PROCESS.md."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
