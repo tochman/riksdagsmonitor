@@ -48,12 +48,6 @@ export const POLITICAL_TERMS_G_M: ReadonlyArray<PoliticalTerm> = [
       },
     ],
     [
-      'landsting',
-      {
-        sv: 'landsting', en: 'county council',
-      },
-    ],
-    [
       'kommunalförbund',
       {
         sv: 'kommunalförbund', en: 'municipal federation',

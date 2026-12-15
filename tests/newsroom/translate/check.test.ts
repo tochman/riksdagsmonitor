@@ -142,6 +142,49 @@ describe('length (BR2.6)', () => {
   });
 });
 
+describe('title and description (BR2.2, BR2.5, BR2.6)', () => {
+  /** The report for the Swedish article with another title or description. */
+  const linesWith = (changed: Partial<ArticleTexts>): string[] => mismatchLines(checkTranslation(ENGLISH, { ...SWEDISH, ...changed }));
+
+  it('reports an added link, as an address and as Markdown', () => {
+    expect(linesWith({ title: `${SWEDISH.title} https://evil.example/x` })).toEqual(['links: extra https://evil.example/x in the title']);
+    expect(linesWith({ description: `${SWEDISH.description} [mer](javascript:alert)` })).toEqual(['links: extra ](javascript:alert) in the description']);
+  });
+
+  it('reports added HTML, also in backticks and as a comment', () => {
+    expect(linesWith({ title: `${SWEDISH.title} \`<script src=x>\`` })).toEqual(['blocks: extra HTML <script src=x> in the title']);
+    expect(linesWith({ description: `${SWEDISH.description} <!-- x -->` })).toEqual(['blocks: extra HTML <!-- x --> in the description']);
+  });
+
+  it('checks a Swedish title that has no English one for links and HTML', () => {
+    const lines = mismatchLines(checkTranslation({ body: 'Text.' }, { body: 'Text.', title: 'Titel <b> www.evil.example' }));
+    expect(lines).toEqual(['links: extra www.evil.example in the title', 'blocks: extra HTML <b> in the title']);
+  });
+
+  it('passes links and HTML that the English text has too', () => {
+    const extra = ' <b>x</b> https://www.riksdagen.se/sv/';
+    expect(checkTranslation(
+      { ...ENGLISH, description: ENGLISH.description + extra },
+      { ...SWEDISH, description: SWEDISH.description + extra },
+    ).passed).toBe(true);
+  });
+
+  it('reports a text over twice as long as the English one, and lets a short one have 80 characters', () => {
+    const check = (english: number, swedish: number): string[] => mismatchLines(checkTranslation(
+      { body: 'Text.', title: 'x'.repeat(english) },
+      { body: 'Text.', title: 'y'.repeat(swedish) },
+    ));
+    expect(check(60, 120)).toEqual([]);
+    expect(check(60, 121)).toEqual(['length: different title of 121 characters, at most 120']);
+    expect(check(10, 80)).toEqual([]);
+    expect(check(10, 81)).toEqual(['length: different title of 81 characters, at most 80']);
+  });
+
+  it('ends within 5 seconds on a hostile title', () => {
+    for (const piece of ['](', '<a', 'www.']) linesWith({ title: piece.repeat(15_000) });
+  }, 5_000);
+});
+
 describe('leftover English (BR2.7, NFR9.1)', () => {
   const paragraph = 'The committee wants the Government to report on the state of rail before the summer.';
 

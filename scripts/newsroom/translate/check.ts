@@ -132,6 +132,36 @@ function checkLength(english: Side, swedish: Side): Mismatch[] {
   return [makeMismatch('length', 'different', `${translated} words, English ${source}`)];
 }
 
+const HEAD_FIELDS = ['title', 'description'] as const;
+/** A Markdown link target or a web address; bounded, because the text may be hostile. */
+const HEAD_LINK = /\]\([^)\s]{0,300}\)?|(?:https?:\/\/|www\.)[^\s<>"]{0,300}/gi;
+const HEAD_HTML = /<[a-z/!][^<>]{0,300}>?/gi;
+/** A title or description of at most this many characters is never too long. */
+const MIN_HEAD_CHARS = 80;
+
+/**
+ * The title and description are plain text in the front matter, so links and
+ * HTML are read as written, not as Markdown. A Swedish one is checked also
+ * when there is no English one; only its length needs that comparison.
+ */
+function checkHeadTexts(english: CheckedTexts, swedish: CheckedTexts, check: 'links' | 'blocks' | 'length'): Mismatch[] {
+  return HEAD_FIELDS.flatMap((field) => {
+    const [source, translated] = [english[field], swedish[field]];
+    if (translated === undefined) return [];
+    if (check === 'length') {
+      const limit = Math.max(MIN_HEAD_CHARS, (source?.length ?? Infinity) * 2);
+      if (translated.length <= limit) return [];
+      return [makeMismatch('length', 'different', `${field} of ${translated.length} characters, at most ${limit}`)];
+    }
+    const read = (text: string): Map<string, number> => (
+      countEach((text.match(check === 'links' ? HEAD_LINK : HEAD_HTML) ?? []).map((found) => found.replace(/[.,;:!?]$/, '')))
+    );
+    return differences(read(source ?? ''), read(translated)).map(({ kind, key }) => (
+      makeMismatch(check, kind, `${check === 'links' ? '' : 'HTML '}${oneLine(key, 150)} in the ${field}`)
+    ));
+  });
+}
+
 /** Common English words that are no common Swedish ones. */
 const FUNCTION_WORDS = /\b(?:the|of|and|to|is|was|were|are|with|that|this|these|which|from|for|on|as|it|its|their|has|have|had|will|would|not|but|or)\b/gi;
 const MIN_UNTRANSLATED_WORDS = 12;
@@ -166,14 +196,14 @@ function checkSize(english: CheckedTexts, swedish: CheckedTexts): Mismatch[] {
 
 /**
  * Compares a Swedish text with its English source and reports every
- * difference. A title or description takes part in the reference and figure
- * checks only when both versions have it.
+ * difference. A title or description takes part in the reference, figure and
+ * length checks only when both versions have it.
  */
 export function checkTranslation(english: CheckedTexts, swedish: CheckedTexts): TranslationCheckResult {
   const tooLong = checkSize(english, swedish);
   if (tooLong.length > 0) return { passed: false, ...boundMismatches(tooLong) };
 
-  const shared = (['title', 'description'] as const).filter((field) => english[field] !== undefined && swedish[field] !== undefined);
+  const shared = HEAD_FIELDS.filter((field) => english[field] !== undefined && swedish[field] !== undefined);
   const read = (texts: CheckedTexts): Side => {
     const body = readMarkdown(texts.body);
     return {
@@ -187,10 +217,13 @@ export function checkTranslation(english: CheckedTexts, swedish: CheckedTexts): 
   const all = [
     ...checkHeadings(source.body.headings, translated.body.headings),
     ...countMismatches('links', source.body.links, translated.body.links),
+    ...checkHeadTexts(english, swedish, 'links'),
     ...checkReferences(source, translated),
     ...checkFigures(source, translated),
     ...checkBlocks(source.body, translated.body),
+    ...checkHeadTexts(english, swedish, 'blocks'),
     ...checkLength(source, translated),
+    ...checkHeadTexts(english, swedish, 'length'),
     ...checkEnglishLeft(source.body, translated.body, swedish),
   ];
   return { passed: all.length === 0, ...boundMismatches(all) };

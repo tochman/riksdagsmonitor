@@ -72,6 +72,12 @@ export const POLITICAL_TERMS_N_R: ReadonlyArray<PoliticalTerm> = [
       },
     ],
     [
+      'region',
+      {
+        sv: 'region', en: 'county council',
+      },
+    ],
+    [
       'replik',
       {
         sv: 'replik', en: 'reply',

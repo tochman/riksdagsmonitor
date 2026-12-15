@@ -181,6 +181,15 @@ rules:
     violation: mismatch length
     source: FR6.3
 
+  - id: BR2.9
+    statement: The Swedish title and description add no link or HTML and are not much longer than the English ones.
+    category: validation
+    applies_to: TranslationCheckResult
+    trigger: every check
+    logic: >
+      Compare the links and the HTML tags and comments of each text as written, with or without an English counterpart.
+      IF a text is longer than 80 characters AND longer than twice the English one THEN mismatch.
+    violation: mismatch links, blocks or length, naming the title or the description
   - id: BR2.7
     statement: No English is left in the Swedish article.
     category: validation
@@ -264,4 +273,5 @@ A scale word after a number multiplies it, so "1.5 billion" equals "1,5 miljarde
 | BR2.1 to BR2.4 | Headings, links, document references and figures must match |
 | BR2.5 to BR2.7 | Tables and diagrams keep their shape, length within 25 %, no English left |
 | BR2.8 | Pure, complete and repeatable |
+| BR2.9 | Title and description: no added links or HTML, and not over twice as long (added after the code review, finding R-01) |
 | BR3.1, BR3.2 | The command, and the file-ownership change |

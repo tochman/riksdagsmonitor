@@ -95,3 +95,12 @@ The check was run by hand on the 205 pairs of English and Swedish executive brie
 - **Long titles.** The repair request fits U1's cap with a title of 100 characters and a description of 200. Much longer ones, with everything else at its limit, could be refused as `input-too-large`.
 - **Two assumptions to check in the first measured runs**: 3 characters per token, and Swedish at 1.4 times the English tokens.
 - **Old names in the shared dictionaries**, which the glossary passes on: "Ministry of Climate and Enterprise = miljödepartementet" and "county council = landsting". They are used by the site too, so they were left for the maintainer.
+
+## Changed after the code review (2026-12-15)
+
+The maintainer asked for two of the review's findings to be fixed:
+
+- **R-01**: the check now compares the links, HTML and length of the Swedish title and description with the English ones (BR2.9).
+- **R-02**: the dictionaries now say "klimat- och näringslivsdepartementet" for the Ministry of Climate and Enterprise, and "region" for county council. In the repository only the translator's glossary imports these dictionaries, so no page on the site changes.
+
+Findings R-03 to R-07 are still open. Tests for hostile titles and descriptions, part of R-07, came with R-01.

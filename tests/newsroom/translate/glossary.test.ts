@@ -17,6 +17,12 @@ describe('buildGlossary', () => {
     expect(glossary.get('rejection')).toContain('avslag');
   });
 
+  it('uses the current names of the climate ministry and the regions', () => {
+    const glossary = new Map(buildGlossary().map((entry) => [entry.english, entry.swedish]));
+    expect(glossary.get('Ministry of Climate and Enterprise')).toEqual(['klimat- och näringslivsdepartementet']);
+    expect(glossary.get('county council')).toEqual(['region']);
+  });
+
   it('lists an English term once, with every Swedish form it has', () => {
     const entries = buildGlossary();
     expect(new Set(entries.map((entry) => entry.english)).size).toBe(entries.length);
