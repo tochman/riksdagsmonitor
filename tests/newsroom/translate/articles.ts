@@ -47,7 +47,7 @@ pie title Votes on the report
 
 /** A correct Swedish translation of {@link ENGLISH}. */
 export const SWEDISH: ArticleTexts = {
-  title: 'Riksdagen säger ja till 1,5 miljarder kronor till järnvägen: det betyder beslutet',
+  title: 'Riksdagen ger järnvägen 1,5 miljarder kronor',
   description: 'Omröstningen om betänkande 2025/26:TU12 slutade 176 mot 173.',
   body: `## Vad som hände
 

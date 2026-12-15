@@ -15,7 +15,10 @@ export const MAX_ENGLISH_CHARS = 36_000;
 export const MAX_CHECK_CHARS = 80_000;
 
 /** Largest first reply, in output tokens, whose Swedish text is sent back for repair (security-design §1). */
-export const MAX_REPAIR_SWEDISH_TOKENS = 19_000;
+export const MAX_REPAIR_SWEDISH_TOKENS = 17_500;
+
+/** Largest list of original quotations sent with an article; it fits beside the longest article. */
+export const MAX_ORIGINALS_CHARS = 4_000;
 
 /** Size limit of the instructions and glossary together (NFR1.3). */
 export const MAX_SYSTEM_CHARS = 10_500;
@@ -38,6 +41,11 @@ export interface EnglishArticle {
   description: string;
   /** May start with a front matter block, which is neither counted nor sent. */
   markdown: string;
+  /**
+   * Swedish words from the documents, one line each as `<dokId>: <words>`.
+   * When given, a longer quotation in the translation must stand in them.
+   */
+  originals?: readonly string[];
 }
 
 /** The three texts that are translated. */
@@ -66,6 +74,7 @@ export type MismatchCheck =
   | 'figures'
   | 'blocks'
   | 'length'
+  | 'quotations'
   | 'english-left';
 
 /** One difference between the two versions. */

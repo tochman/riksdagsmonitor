@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { descriptionWindowForLanguage, titleWindowForLanguage } from '../../../scripts/render-lib/aggregator/seo/serp-budgets.js';
 import { checkTranslation } from '../../../scripts/newsroom/translate/check.js';
 import { MAX_ENGLISH_CHARS, mismatchLines, type ArticleTexts } from '../../../scripts/newsroom/translate/types.js';
 import { ENGLISH, SWEDISH, repeatTo } from './articles.js';
@@ -169,19 +170,58 @@ describe('title and description (BR2.2, BR2.5, BR2.6)', () => {
     ).passed).toBe(true);
   });
 
-  it('reports a text over twice as long as the English one, and lets a short one have 80 characters', () => {
-    const check = (english: number, swedish: number): string[] => mismatchLines(checkTranslation(
-      { body: 'Text.', title: 'x'.repeat(english) },
-      { body: 'Text.', title: 'y'.repeat(swedish) },
-    ));
-    expect(check(60, 120)).toEqual([]);
-    expect(check(60, 121)).toEqual(['length: different title of 121 characters, at most 120']);
-    expect(check(10, 80)).toEqual([]);
-    expect(check(10, 81)).toEqual(['length: different title of 81 characters, at most 80']);
+  it('reports a title or description that the page would cut off', () => {
+    const check = (field: 'title' | 'description', length: number): string[] => (
+      mismatchLines(checkTranslation({ body: 'Text.', [field]: 'x'.repeat(60) }, { body: 'Text.', [field]: 'y'.repeat(length) }))
+    );
+    expect(check('title', 70)).toEqual([]);
+    expect(check('title', 71)).toEqual(['length: different title of 71 characters, at most 70']);
+    expect(check('description', 200)).toEqual([]);
+    expect(check('description', 201)).toEqual(['length: different description of 201 characters, at most 200']);
+    expect([titleWindowForLanguage('sv').hardMax, descriptionWindowForLanguage('sv').hardMax]).toEqual([70, 200]);
   });
 
   it('ends within 5 seconds on a hostile title', () => {
     for (const piece of ['](', '<a', 'www.']) linesWith({ title: piece.repeat(15_000) });
+  }, 5_000);
+});
+
+describe('quotations', () => {
+  const ORIGINALS = ['HE1054: Från och med 2026 står Sverige utan en samlad strategi för ANDTS-arbetet.', 'HE1056: Detta kommer enligt många bedömare att leda till högre priser.'];
+  const english = 'She writes: "Since 2026 Sweden has no joint strategy for the work" (translated).';
+  const check = (swedish: string, originals: readonly string[] | undefined = ORIGINALS): string[] => (
+    mismatchLines(checkTranslation({ body: english }, { body: swedish }, originals))
+  );
+
+  it('accepts the words of the original, whole or in part, with other marks and spaces', () => {
+    expect(check('Hon skriver: ”Från och med 2026 står Sverige utan en samlad strategi för ANDTS-arbetet.”')).toEqual([]);
+    expect(check('Från och med 2026 står Sverige ”utan en *samlad*\nstrategi för ANDTS-arbetet”, skriver hon.')).toEqual([]);
+    expect(check('Hon skriver: "Från och med 2026 … utan en samlad strategi för ANDTS‑arbetet".')).toEqual([]);
+  });
+
+  it('reports a quotation that was translated back', () => {
+    expect(check('Hon skriver: ”Sedan 2026 saknar Sverige en gemensam strategi för arbetet”.')).toEqual([
+      'quotations: different not the original words: "Sedan 2026 saknar Sverige en gemensam strategi för arbetet"',
+    ]);
+    expect(check('Hon skriver: ”Sedan 2026 saknar Sverige en gemensam strategi för arbetet”.', [])).toHaveLength(1);
+  });
+
+  it('reports a Swedish quotation that is called translated', () => {
+    expect(check('Hon skriver: ”Från och med 2026 står Sverige utan en samlad strategi” (översatt).')).toEqual(['quotations: extra (översatt)']);
+  });
+
+  it('lets single words and short names stand in quotation marks', () => {
+    expect(check('Strategin kallas ”ANDTS”, och sedan 2026 finns ”ingen ny plan” för det arbetet i landet.')).toEqual([]);
+  });
+
+  it('is left out when the originals are not known', () => {
+    const body = 'Hon skriver: ”Sedan 2026 saknar Sverige en gemensam strategi för arbetet” (översatt).';
+    expect(checkTranslation({ body: english }, { body }).passed).toBe(true);
+  });
+
+  it('ends within 5 seconds on a hostile text', () => {
+    check('”a b c d e'.repeat(8_000));
+    check('”'.repeat(79_000));
   }, 5_000);
 });
 

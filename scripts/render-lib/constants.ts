@@ -31,6 +31,9 @@ export const GITHUB_BLOB = 'https://github.com/Hack23/riksdagsmonitor/blob/main'
 /** GitHub tree prefix for linking at a directory. */
 export const GITHUB_TREE = 'https://github.com/Hack23/riksdagsmonitor/tree/main';
 
+/** The repository that holds the articles of the restarted newsroom; the older ones are in the one above. */
+export const NEWSROOM_GITHUB = 'https://github.com/tochman/riksdagsmonitor';
+
 /** Repository root (../../ from this file). */
 export const ROOT_DIR = path.join(__dirname, '..', '..');
 

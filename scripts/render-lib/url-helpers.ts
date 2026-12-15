@@ -19,7 +19,14 @@
  * @license Apache-2.0
  */
 
-import { GITHUB_BLOB, GITHUB_TREE } from './constants.js';
+import { GITHUB_BLOB, GITHUB_TREE, NEWSROOM_GITHUB } from './constants.js';
+import { isNewsroomDate } from './newsroom-dates.js';
+
+/** True for a file of an article that only the restarted newsroom's repository holds. */
+function isNewsroomPath(repoRelativePath: string): boolean {
+  const date = /^analysis\/daily\/(\d{4}-\d{2}-\d{2})(?:\/|$)/.exec(repoRelativePath)?.[1];
+  return date !== undefined && isNewsroomDate(date);
+}
 
 /**
  * Build an absolute GitHub `blob` URL for a repo-relative path. Leading
@@ -33,7 +40,8 @@ import { GITHUB_BLOB, GITHUB_TREE } from './constants.js';
  * ```
  */
 export function buildGithubBlobUrl(repoRelativePath: string): string {
-  return `${GITHUB_BLOB}/${repoRelativePath.replace(/^\/+/, '')}`;
+  const file = repoRelativePath.replace(/^\/+/, '');
+  return `${isNewsroomPath(file) ? `${NEWSROOM_GITHUB}/blob/main` : GITHUB_BLOB}/${file}`;
 }
 
 /**
@@ -47,5 +55,6 @@ export function buildGithubBlobUrl(repoRelativePath: string): string {
  * ```
  */
 export function buildGithubTreeUrl(repoRelativePath: string): string {
-  return `${GITHUB_TREE}/${repoRelativePath.replace(/^\/+/, '')}`;
+  const folder = repoRelativePath.replace(/^\/+/, '');
+  return `${isNewsroomPath(folder) ? `${NEWSROOM_GITHUB}/tree/main` : GITHUB_TREE}/${folder}`;
 }

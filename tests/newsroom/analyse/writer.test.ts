@@ -51,6 +51,7 @@ function makeInput(documentType: ArticleType = 'motions'): WriterInput {
     documents,
     parts: articleParts({ electionMode: documentType === 'election-cycle', dokIds: documents.map(({ dokId }) => dokId) }),
     handoffs: [makeHandoff('documents'), makeHandoff('economy'), makeHandoff('stakeholders')],
+    materialChars: 30_000,
     bannedPhrases: PHRASES,
   };
 }
@@ -93,6 +94,21 @@ describe('the first request', () => {
 
   it.each([['motions', '1,500 to 2,500 words'], ['election-cycle', 'at most 3,600 words']] as const)('asks for the length of %s', (documentType, length) => {
     expect(messageOf(buildWriterRequest(makeInput(documentType)))).toContain(length);
+  });
+
+  it.each([[3_500, '600 to 900 words'], [7_999, '600 to 900 words'], [8_000, '1,000 to 1,500 words'], [24_999, '1,000 to 1,500 words'], [25_000, '1,500 to 2,500 words']])(
+    'asks for no longer an article than %d characters of material carry',
+    (materialChars, length) => {
+      expect(messageOf(buildWriterRequest({ ...makeInput(), materialChars }))).toContain(length);
+      expect(messageOf(buildWriterRequest({ ...makeInput('election-cycle'), materialChars }))).toContain('at most 3,600 words');
+    },
+  );
+
+  it('tells what the dates are, and not to make more of the material than it holds', () => {
+    const system = systemOf(buildWriterRequest(makeInput()));
+    expect(system).toContain('"dates"');
+    expect(system).toContain('Svarsdatum');
+    expect(system).toMatch(/"first", "only"/);
   });
 
   it('has the same system part for every article and for a repair, within its limit', () => {

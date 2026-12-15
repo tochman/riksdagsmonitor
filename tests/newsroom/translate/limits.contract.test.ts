@@ -16,6 +16,7 @@ import {
   MAX_ENGLISH_CHARS,
   MAX_MISMATCHES,
   MAX_MISMATCH_CHARS,
+  MAX_ORIGINALS_CHARS,
   MAX_REPAIR_SWEDISH_TOKENS,
   MAX_SYSTEM_CHARS,
   makeMismatch,
@@ -27,6 +28,8 @@ const CHARS_PER_TOKEN = 3;
 const MARGIN = 1.05;
 
 const longest: ArticleTexts = { title: 't'.repeat(100), description: 'd'.repeat(200), body: 'e'.repeat(MAX_ENGLISH_CHARS) };
+
+const originals = ['o'.repeat(MAX_ORIGINALS_CHARS)];
 
 /** The tokens of a request whose system part is as large as it may become. */
 function tokens({ messages }: ClaudeRequest): number {
@@ -41,7 +44,7 @@ function fits(kind: CallKind, request: ClaudeRequest): void {
 
 describe('request sizes against the input caps', () => {
   it('fits the longest article in a translation call', () => {
-    fits('translation', buildRequest(longest));
+    fits('translation', buildRequest(longest, originals));
   });
 
   it('fits the longest article, the largest Swedish text and a full mismatch list in a repair call', () => {
@@ -50,6 +53,6 @@ describe('request sizes against the input caps', () => {
     swedish.body = 's'.repeat(room - replyFor(swedish).length);
     expect(replyFor(swedish)).toHaveLength(room);
     const mismatches = Array.from({ length: MAX_MISMATCHES }, () => makeMismatch('english-left', 'different', 'x'.repeat(MAX_MISMATCH_CHARS)));
-    fits('translation-repair', buildRepairRequest(longest, swedish, { mismatches, leftOut: 100_000 }));
+    fits('translation-repair', buildRepairRequest(longest, swedish, { mismatches, leftOut: 100_000 }, originals));
   });
 });

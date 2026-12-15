@@ -14,6 +14,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { aggregateAnalysis } from '../../scripts/render-lib/aggregator/index.js';
 import { renderArticleHtml } from '../../scripts/render-lib/article.js';
 import { isNewsroomDate } from '../../scripts/render-lib/newsroom-dates.js';
+import { buildGithubBlobUrl, buildGithubTreeUrl } from '../../scripts/render-lib/url-helpers.js';
 import type { Language } from '../../scripts/types/language.js';
 import { makeRunDir, removeRunDir } from '../newsroom/helpers.js';
 
@@ -71,6 +72,38 @@ describe('files outside the order list (BR2.1)', () => {
     const { markdown } = assemble(FIRST_NEW);
     expect(markdown).toContain('Text of the note.');
     for (const name of election) expect(markdown).toContain(`Text of ${name}.`);
+  });
+});
+
+describe('links to the files behind an article', () => {
+  beforeEach(() => {
+    write('synthesis-summary.md', '# Why\n\nThe state pays more, and [the note on the bill](documents/HE03101-analysis.md#top) tells how much.\n');
+    write('documents/HE03101-analysis.md', '# HE03101\n\nText of the note.\n');
+  });
+
+  it('go to the repository that holds them', () => {
+    const older = assemble(LAST_OLD).markdown;
+    const newer = assemble(FIRST_NEW).markdown;
+    expect(older).toContain(`https://github.com/Hack23/riksdagsmonitor/blob/main/analysis/daily/${LAST_OLD}/motions/executive-brief.md`);
+    expect(older).not.toContain('github.com/tochman/');
+    for (const name of ['executive-brief.md', 'documents/HE03101-analysis.md', 'documents/HE03101-analysis.md#top']) {
+      expect(newer).toContain(`(https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/${FIRST_NEW}/motions/${name})`);
+    }
+    expect(newer).not.toContain('github.com/Hack23/');
+  });
+
+  it('keep the old repository for files that are no article of a day', () => {
+    expect(buildGithubBlobUrl('/analysis/methodologies/x.md')).toBe('https://github.com/Hack23/riksdagsmonitor/blob/main/analysis/methodologies/x.md');
+    expect(buildGithubTreeUrl(`analysis/daily/${FIRST_NEW}/motions`)).toBe(`https://github.com/tochman/riksdagsmonitor/tree/main/analysis/daily/${FIRST_NEW}/motions`);
+  });
+});
+
+describe('the heading over what readers can decide', () => {
+  it('says so in plain words in a newer article', () => {
+    write('executive-brief.md', '# Riksdag backs more money\n\n## BLUF\n\nOne line.\n\n## Decisions This Brief Supports\n\n- Whether to wait.\n');
+    expect(assemble(LAST_OLD).markdown).toContain('### Decisions and confidence context\n');
+    expect(assemble(FIRST_NEW).markdown).toContain('### What this helps you decide\n');
+    expect(assemble(FIRST_NEW).markdown).not.toContain('confidence context');
   });
 });
 

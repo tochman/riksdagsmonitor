@@ -19,7 +19,7 @@
 
 import path from 'path';
 
-import { GITHUB_BLOB } from '../../constants.js';
+import { buildGithubBlobUrl } from '../../url-helpers.js';
 
 /**
  * Rewrite relative `[label](path.md)` links in the aggregated markdown to
@@ -37,7 +37,7 @@ export function rewriteRelativeLinks(body: string, subfolderRepoRelPath: string)
       const resolved = path.posix.normalize(
         path.posix.join(subfolderRepoRelPath, pathPart),
       );
-      const href = `${GITHUB_BLOB}/${resolved}` + (anchor ? `#${anchor}` : '');
+      const href = buildGithubBlobUrl(resolved) + (anchor ? `#${anchor}` : '');
       return `](${href})`;
     },
   );

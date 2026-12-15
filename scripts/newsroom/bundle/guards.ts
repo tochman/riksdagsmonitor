@@ -93,6 +93,7 @@ export function isBundleDocument(value: unknown): value is BundleDocument {
     && isIsoDate(value.published)
     && isOptional(value.organ, (inner) => typeof inner === 'string')
     && isOptional(value.authors, isStringList)
+    && isOptional(value.dates, isStringList)
     && isCount(value.significance)
     && isStringList(value.significanceParts)
     && typeof value.summary === 'string'

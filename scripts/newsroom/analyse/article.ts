@@ -13,6 +13,7 @@ import { translateArticle } from '../translate/translator.js';
 import { mismatchLines, type TranslationResult } from '../translate/types.js';
 import { articleFolder, articleFolderName, handoffFile, listPublished, writeFile, type FileOps } from './files.js';
 import { checkAttempt, type CheckedAttempt } from './gate.js';
+import type { Handoff } from './handoff.js';
 import {
   MAX_TITLE_CHARS,
   outcomeText,
@@ -22,6 +23,7 @@ import {
   type SpecialistOutcome,
   type TranslationSummary,
 } from './outcome.js';
+import { originalQuotations } from './originals.js';
 import { articleParts } from './parts.js';
 import { writerDocuments, type PlannedArticle } from './plan.js';
 import { runSpecialist, type SpecialistResult } from './specialist.js';
@@ -96,7 +98,8 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
 
   const documents = writerDocuments(article.documents);
   const parts = articleParts({ electionMode, dokIds: documents.map(({ dokId }) => dokId) });
-  const input: WriterInput = { documentType, runDate, documents, parts, handoffs, bannedPhrases };
+  const materialChars = article.documents.reduce((sum, { summary, fullTextExcerpt = '' }) => sum + Math.max(summary.length, fullTextExcerpt.length), 0);
+  const input: WriterInput = { documentType, runDate, documents, parts, handoffs, materialChars, bannedPhrases };
   const given = writerGiven(input);
   const write = (kind: 'writer' | 'writer-repair', request: ClaudeRequest): Promise<CallResult> => gateway.callClaude(kind, 'writer', articleId, request);
   const check = async (attempt: 1 | 2, reply: string): Promise<CheckedAttempt> => {
@@ -114,7 +117,7 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   let failed: FirstAttempt;
   if (first.ok) {
     const checked = await check(1, first.text);
-    if (checked.result.passed) return translate(checked, { article, deps, outcome, drop });
+    if (checked.result.passed) return translate(checked, { article, handoffs, deps, outcome, drop });
     failed = { reply: first.text, files: checked.files, gate: checked.result };
   } else {
     if (FINAL_OUTCOMES.has(first.outcome)) return drop('writer-failed', first.outcome);
@@ -124,7 +127,7 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   const second = await write('writer-repair', buildRepairRequest(input, failed));
   if (!second.ok) return drop('writer-failed', second.outcome);
   const checked = await check(2, second.text);
-  if (checked.result.passed) return translate(checked, { article, deps, outcome, drop });
+  if (checked.result.passed) return translate(checked, { article, handoffs, deps, outcome, drop });
   const count = checked.result.failures.length + checked.result.leftOut;
   return drop('gate-failed', `${count} ${count === 1 ? 'failure' : 'failures'} after the repair`);
 }
@@ -132,17 +135,19 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
 /** What the last step takes from the steps before it. */
 interface Finishing {
   article: PlannedArticle;
+  handoffs: readonly Handoff[];
   deps: ArticleDeps;
   outcome: ArticleOutcome;
   drop: (reason: DropReason, detail: string) => ArticleOutcome;
 }
 
 /** Has the accepted article translated; only then is it ready (BR4.6). */
-async function translate({ files, article: assembled }: CheckedAttempt, { article, deps, outcome, drop }: Finishing): Promise<ArticleOutcome> {
+async function translate({ files, article: assembled }: CheckedAttempt, { article, handoffs, deps, outcome, drop }: Finishing): Promise<ArticleOutcome> {
   if (assembled === undefined) throw new Error('an article passed the gate without being assembled');
   const { markdown, title, description } = assembled;
   const folder = articleFolder(deps.runDir, article.documentType);
-  const translated = await translateArticle({ articleId: article.articleId, folder, title, description, markdown }, { gateway: deps.gateway });
+  const originals = originalQuotations(markdown, article.documents, handoffs);
+  const translated = await translateArticle({ articleId: article.articleId, folder, title, description, markdown, originals }, { gateway: deps.gateway });
   outcome.translation = translationSummary(translated);
   if (!translated.ok) return drop('translation-failed', translated.reason === 'call-failed' ? translated.callOutcome : translated.reason);
   return {

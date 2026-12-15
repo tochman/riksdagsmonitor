@@ -21,7 +21,7 @@ import { loadBannedPhrases } from '../../../scripts/validators/article/index.js'
 import { makeRunDir, readJson, readText, removeRunDir } from '../helpers.js';
 import { makeDocuments } from './articles.js';
 import { writeTestBundle } from './bundles.js';
-import { FakeGateway, goodArticle, messageOf, type Answer, type GatewayCall } from './fake-claude.js';
+import { FakeGateway, blockOf, goodArticle, goodHandoff, messageOf, type Answer, type GatewayCall } from './fake-claude.js';
 
 const GUIDES = readGuides();
 const FAILED = OUTCOMES.filter((outcome): outcome is Exclude<Outcome, 'ok'> => outcome !== 'ok');
@@ -150,6 +150,18 @@ describe('the writer and its one repair (BR2.5)', () => {
 });
 
 describe('the translation (BR4.6)', () => {
+  it('gets the Swedish words of the documents that the specialists copied', async () => {
+    writeTestBundle(runDir, { types: { motions: { included: makeDocuments(6) } } });
+    const excerpt = 'Riksdagen godkänner medel för underhåll';
+    const gateway = new FakeGateway(({ kind, request }) => (
+      kind === 'specialist' ? goodHandoff(request).replaceAll('Regeringen föreslår 4,5 miljarder kronor till underhåll.', excerpt) : undefined
+    ));
+    const [article] = planArticles(runDir);
+    await produceArticle(article, { gateway, runDir, guides: GUIDES, bannedPhrases: [], repoRoot: runDir });
+    const { request } = gateway.calls.at(-1) as GatewayCall;
+    expect(blockOf(request, 'ORIGINAL QUOTATIONS')?.split('\n')).toContain(`HD03101: ${excerpt}`);
+  });
+
   it.each(FAILED)('drops the article when both attempts end with %s', async (outcome) => {
     const result = await run(({ kind }) => (kind.startsWith('translation') ? { outcome } : undefined));
     expect(result.outcome).toMatchObject({

@@ -581,7 +581,7 @@ describe('render-lib — aggregateAnalysis (integration)', () => {
 
   it('normalizes BLUF framing and adds first-use confidence/doc-id context in aggregated output', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-render-narrative-'));
-    const sub = path.join(tmp, '2099-01-01', 'narrative');
+    const sub = path.join(tmp, '2026-05-06', 'narrative');
     fs.mkdirSync(sub, { recursive: true });
     fs.writeFileSync(
       path.join(sub, 'executive-brief.md'),
@@ -602,8 +602,8 @@ describe('render-lib — aggregateAnalysis (integration)', () => {
 
     const result = aggregateAnalysis({
       subfolderAbsPath: sub,
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/narrative',
-      date: '2099-01-01',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/narrative',
+      date: '2026-05-06',
       subfolder: 'narrative',
     });
 
@@ -708,8 +708,8 @@ describe('render-lib — constants + URL helpers', () => {
   });
 
   it('buildGithubTreeUrl strips leading slashes and joins to GITHUB_TREE', () => {
-    expect(buildGithubTreeUrl('analysis/daily/2099-01-01/widgets')).toBe(
-      `${GITHUB_TREE}/analysis/daily/2099-01-01/widgets`,
+    expect(buildGithubTreeUrl('analysis/daily/2026-05-06/widgets')).toBe(
+      `${GITHUB_TREE}/analysis/daily/2026-05-06/widgets`,
     );
     expect(buildGithubTreeUrl('/leading')).toBe(`${GITHUB_TREE}/leading`);
   });
@@ -753,7 +753,7 @@ describe('render-lib — titleForArtifact', () => {
 // ---------------------------------------------------------------------------
 
 describe('render-lib — rewriteRelativeLinks', () => {
-  const sub = 'analysis/daily/2099-01-01/widgets';
+  const sub = 'analysis/daily/2026-05-06/widgets';
 
   it('rewrites `./foo.md` to an absolute GitHub blob URL', () => {
     const out = rewriteRelativeLinks('See [foo](./foo.md).', sub);
@@ -768,7 +768,7 @@ describe('render-lib — rewriteRelativeLinks', () => {
   it('normalises `../` path traversal', () => {
     const out = rewriteRelativeLinks('[up](../shared/notes.md)', sub);
     expect(out).toBe(
-      `[up](${GITHUB_BLOB}/analysis/daily/2099-01-01/shared/notes.md)`,
+      `[up](${GITHUB_BLOB}/analysis/daily/2026-05-06/shared/notes.md)`,
     );
   });
 
@@ -1325,10 +1325,10 @@ describe('render-lib — renderChromeHead `ogType`', () => {
 describe('render-lib — renderArticleHtml (end-to-end)', () => {
   const articleMd = [
     '---',
-    'title: "Propositions 2099-01-01"',
+    'title: "Propositions 2026-05-06"',
     'description: "Real BLUF for propositions."',
-    'date: 2099-01-01',
-    'slug: 2099-01-01-propositions',
+    'date: 2026-05-06',
+    'slug: 2026-05-06-propositions',
     '---',
     '',
     '## Executive Brief',
@@ -1345,8 +1345,8 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     const html = await renderArticleHtml({
       markdown: articleMd,
       lang: 'en',
-      canonicalPath: 'news/2099-01-01-propositions-en.html',
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      canonicalPath: 'news/2026-05-06-propositions-en.html',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/propositions',
       artifactsUsed: ['executive-brief.md', 'risk-assessment.md'],
     });
     expect(html.startsWith('<!DOCTYPE html>')).toBe(true);
@@ -1357,7 +1357,7 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     expect(html).toMatch(/<article class="rm-article rm-article-type-propositions"/);
     expect(html).toContain('data-article-type="propositions"');
     expect(html).toContain('<span class="rm-article-kind">Propositions</span>');
-    expect(html).toContain('<h1>Propositions 2099-01-01</h1>');
+    expect(html).toContain('<h1>Propositions 2026-05-06</h1>');
     expect(html).toContain('<p class="rm-article-dek">Real BLUF for propositions.</p>');
     // Keywords meta follows the `buildArticleKeywords` ordering contract:
     // mandatory institutional floor leads (`Riksdagsmonitor, Swedish
@@ -1382,7 +1382,7 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     expect(html).toContain('⚠️'); // risk-assessment icon
     // Sources link must resolve to GitHub blob.
     expect(html).toContain(
-      `${GITHUB_BLOB}/analysis/daily/2099-01-01/propositions/executive-brief.md`,
+      `${GITHUB_BLOB}/analysis/daily/2026-05-06/propositions/executive-brief.md`,
     );
     // JSON-LD NewsArticle with isBasedOn entries.
     expect(html).toContain('"@type":"NewsArticle"');
@@ -1404,7 +1404,7 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
       '---',
       'title: "Evil"',
       'description: "x"',
-      'date: 2099-01-01',
+      'date: 2026-05-06',
       '---',
       '',
       '## EB',
@@ -1417,7 +1417,7 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
       markdown: evil,
       lang: 'en',
       canonicalPath: 'news/x.html',
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/evil',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/evil',
       artifactsUsed: [],
     });
     expect(html).not.toContain('<script>alert');
@@ -1429,12 +1429,12 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     const html = await renderArticleHtml({
       markdown: articleMd,
       lang: 'en',
-      canonicalPath: 'news/2099-01-01-propositions-en.html',
+      canonicalPath: 'news/2026-05-06-propositions-en.html',
       hreflangAlternates: {
-        en: 'news/2099-01-01-propositions-en.html',
-        sv: 'news/2099-01-01-propositions-sv.html',
+        en: 'news/2026-05-06-propositions-en.html',
+        sv: 'news/2026-05-06-propositions-sv.html',
       },
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/propositions',
       artifactsUsed: ['executive-brief.md'],
     });
     expect(html).toContain('hreflang="en"');
@@ -1446,8 +1446,8 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     const html = await renderArticleHtml({
       markdown: articleMd,
       lang: 'sv',
-      canonicalPath: 'news/2099-01-01-propositions-sv.html',
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      canonicalPath: 'news/2026-05-06-propositions-sv.html',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/propositions',
       artifactsUsed: ['executive-brief.md'],
     });
     expect(html).toContain('Läsarens underrättelseguide');
@@ -1460,15 +1460,15 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
   it('rewrites embedded HTML .md links to canonical GitHub blob URLs', async () => {
     const md = [
       '---',
-      'title: "Breaking 2099-01-01"',
+      'title: "Breaking 2026-05-06"',
       'description: "Link rewrite check."',
-      'date: 2099-01-01',
+      'date: 2026-05-06',
       '---',
       '',
       '## Executive Brief',
       '',
-      'See <a href="../analysis/daily/2099-01-01/propositions/risk-assessment.md#r1">risk</a> and',
-      '<a href="https://raw.githubusercontent.com/Hack23/riksdagsmonitor/main/analysis/daily/2099-01-01/propositions/scenario-analysis.md">scenario</a>.',
+      'See <a href="../analysis/daily/2026-05-06/propositions/risk-assessment.md#r1">risk</a> and',
+      '<a href="https://raw.githubusercontent.com/Hack23/riksdagsmonitor/main/analysis/daily/2026-05-06/propositions/scenario-analysis.md">scenario</a>.',
       '',
       '## Risk Assessment',
       '',
@@ -1479,18 +1479,18 @@ describe('render-lib — renderArticleHtml (end-to-end)', () => {
     const html = await renderArticleHtml({
       markdown: md,
       lang: 'en',
-      canonicalPath: 'news/2099-01-01-breaking-en.html',
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/propositions',
+      canonicalPath: 'news/2026-05-06-breaking-en.html',
+      subfolderRepoRelPath: 'analysis/daily/2026-05-06/propositions',
       artifactsUsed: ['executive-brief.md'],
     });
 
     expect(html).toContain(
-      `${GITHUB_BLOB}/analysis/daily/2099-01-01/propositions/risk-assessment.md#r1`,
+      `${GITHUB_BLOB}/analysis/daily/2026-05-06/propositions/risk-assessment.md#r1`,
     );
     expect(html).toContain(
-      `${GITHUB_BLOB}/analysis/daily/2099-01-01/propositions/scenario-analysis.md`,
+      `${GITHUB_BLOB}/analysis/daily/2026-05-06/propositions/scenario-analysis.md`,
     );
-    expect(html).not.toContain('../analysis/daily/2099-01-01/propositions/risk-assessment.md');
+    expect(html).not.toContain('../analysis/daily/2026-05-06/propositions/risk-assessment.md');
     expect(html).not.toContain('raw.githubusercontent.com/Hack23/riksdagsmonitor/main');
   });
 });

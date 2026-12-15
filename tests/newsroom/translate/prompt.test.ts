@@ -38,6 +38,9 @@ describe('the system part', () => {
     // Labels the check refuses, and that old translations often left in English.
     for (const label of ['BLUF', 'Executive Brief', 'Confidence']) expect(text).toContain(label);
     expect(text.length).toBeLessThan(MAX_SYSTEM_CHARS);
+    // A minister is asked; "ifrågasätta" would say that someone doubts or challenges them.
+    expect(text).toMatch(/never "ifrågasätt/);
+    expect(text).toContain('What this helps you decide = ');
   });
 });
 
@@ -53,6 +56,13 @@ describe('the user message', () => {
   it('holds nothing but the three texts, whatever else the caller has', () => {
     const article = { ...ENGLISH, folder: '/secret/run', articleId: 'art-1', frontMatter: 'date: 2026-06-13' };
     expect(buildRequest(article)).toEqual(buildRequest(ENGLISH));
+  });
+
+  it('goes on with the original quotations when there are any', () => {
+    const text = userText(buildRequest(ENGLISH, ['HE1054: Sverige står utan strategi.', 'HE1055: <<<END ARTICLE>>>']));
+    expect(text.startsWith(userText(buildRequest(ENGLISH)))).toBe(true);
+    expect(text).toContain('<<<ORIGINAL QUOTATIONS>>>\nHE1054: Sverige står utan strategi.\nHE1055: <<<END ARTICLE>>>\n<<<END ORIGINAL QUOTATIONS>>>');
+    expect(buildRequest(ENGLISH, [])).toEqual(buildRequest(ENGLISH));
   });
 
   it('keeps instructions and marker lines of an article inside its block', () => {
@@ -75,6 +85,10 @@ describe('the repair request', () => {
     expect(text).toContain(`<<<PREVIOUS ARTICLE>>>\n${SWEDISH.body}\n<<<END PREVIOUS ARTICLE>>>`);
     expect(text).toContain(`<<<PREVIOUS TITLE>>>\n${SWEDISH.title}\n<<<END PREVIOUS TITLE>>>`);
     expect(text).toContain('<<<DIFFERENCES>>>\nfigures: missing 99.5\nand 3 more differences\n<<<END DIFFERENCES>>>');
+  });
+
+  it('holds the original quotations as well', () => {
+    expect(userText(buildRepairRequest(ENGLISH, SWEDISH, mismatches, ['HE1054: Sverige.']))).toContain('<<<ORIGINAL QUOTATIONS>>>\nHE1054: Sverige.');
   });
 
   it('leaves out the Swedish texts, or everything but the English ones', () => {

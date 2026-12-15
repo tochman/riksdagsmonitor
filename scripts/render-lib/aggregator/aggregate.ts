@@ -152,10 +152,13 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
       return;
     }
     const raw = fs.readFileSync(abs, 'utf8');
-    const clean = normalizeNarrativeTerminology(
+    const normalized = normalizeNarrativeTerminology(
       rewriteRelativeLinks(cleanArtifactBody(raw), subfolderRepoRelPath),
       narrativeState,
     );
+    const clean = isNewsroomDate(date)
+      ? normalized.replace(/^(#{2,6}) Decisions and confidence context$/gm, '$1 What this helps you decide')
+      : normalized;
     if (!clean) {
       cleanedToEmpty.add(fileName);
       return;
