@@ -1,0 +1,9 @@
+{
+  "stage": "code-generation",
+  "unit": "u5-publish-workflow",
+  "version": 1,
+  "writes": [
+    { "path": ".github/workflows/newsroom.yml" },
+    { "path": "tests/workflows/newsroom.test.ts" }
+  ]
+}

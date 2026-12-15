@@ -57,13 +57,21 @@ This directory holds **50 workflow files** (22 standard `.yml` + 14 agentic Mark
 |------|---------|---------|
 | [`update-cia-csv-data.yml`](update-cia-csv-data.yml) | Nightly 03:30 UTC, manual | Refresh every tracked `data/cia/**` + `cia-data/**` CSV from upstream `Hack23/cia`; refresh `production-stats.json`; inject counts into 14× `index*.html`; open a single PR on changes |
 
+## 📰 Newsroom (1)
+
+| File | Trigger | Purpose |
+|------|---------|---------|
+| [`newsroom.yml`](newsroom.yml) | Manual dispatch on `main` | Three jobs: `collect` reads new documents, `analyse` lets Claude write and translate the articles, `publish` opens one pull request for the date, in English and Swedish. A person reads and merges it. No schedule yet; the file's opening comment says how to add one. |
+
 ## 🤖 Agentic News Generation (14 × 2 = 28 files)
+
+> **No schedules any more.** `newsroom.yml` replaced these workflows in December 2026, and the 13 that had a schedule lost it. The tables show the earlier schedule. The files can still be started by hand, but a start may be refused until [`compile-agentic-workflows.yml`](compile-agentic-workflows.yml) has been run, because the compiled files were edited by hand.
 
 Each agentic workflow is a **pair**: an authored `.md` source + a compiled `.lock.yml`. The source imports bounded-context prompt modules from [`.github/prompts/`](../prompts/). The compiled lock file is hardened (SHA-pinned actions, egress firewall, five-layer safe-outputs) and is what GitHub Actions actually runs.
 
 ### Article-type workflows (single-type, 23-artifact baseline)
 
-| # | Source (`.md`) | Lock (`.lock.yml`) | Schedule | Primary MCP data |
+| # | Source (`.md`) | Lock (`.lock.yml`) | Earlier schedule | Primary MCP data |
 |---|----------------|---------------------|----------|------------------|
 | 1 | [`news-committee-reports.md`](news-committee-reports.md) | [`news-committee-reports.lock.yml`](news-committee-reports.lock.yml) | Mon–Fri 04:00 UTC | `get_betankanden`, `search_voteringar`, `search_anforanden`, `get_propositioner` |
 | 2 | [`news-propositions.md`](news-propositions.md) | [`news-propositions.lock.yml`](news-propositions.lock.yml) | Mon–Fri 05:00 UTC | `get_propositioner`, `search_dokument_fulltext`, `search_anforanden` |
@@ -72,7 +80,7 @@ Each agentic workflow is a **pair**: an authored `.md` source + a compiled `.loc
 
 ### Aggregation & prospective workflows (Tier-C, 23-artifact baseline; year-ahead gate-blocking = 24, mandated = 26; election-cycle gate-blocking = 28)
 
-| # | Source (`.md`) | Lock (`.lock.yml`) | Schedule | Purpose |
+| # | Source (`.md`) | Lock (`.lock.yml`) | Earlier schedule | Purpose |
 |---|----------------|---------------------|----------|---------|
 | 5 | [`news-realtime-monitor.md`](news-realtime-monitor.md) | [`news-realtime-monitor.lock.yml`](news-realtime-monitor.lock.yml) | Mon–Fri 10:00 + 14:00 UTC, weekends 12:00 | Breaking events, urgency classification |
 | 6 | [`news-evening-analysis.md`](news-evening-analysis.md) | [`news-evening-analysis.lock.yml`](news-evening-analysis.lock.yml) | Mon–Fri 18:00, Sat 16:00 UTC | Daily parliamentary pulse, coalition cohesion |
@@ -86,7 +94,7 @@ Each agentic workflow is a **pair**: an authored `.md` source + a compiled `.loc
 
 ### Manual & translation workflows
 
-| # | Source (`.md`) | Lock (`.lock.yml`) | Schedule | Purpose |
+| # | Source (`.md`) | Lock (`.lock.yml`) | Earlier schedule | Purpose |
 |---|----------------|---------------------|----------|---------|
 | 14 | [`news-translate.md`](news-translate.md) | [`news-translate.lock.yml`](news-translate.lock.yml) | Daily 09:00 + 14:00 + 19:00 UTC | Translate `analysis/daily/**/executive-brief.md` into `executive-brief_<lang>.md` for the 13 non-English target languages (default batch: 3 sources × 13 languages = 39 files/run) |
 
@@ -186,15 +194,7 @@ flowchart LR
   subgraph "⏰ Cron"
     C1[Every 15 min → uptime-monitor]
     C2[Nightly 03:30 UTC → update-cia-csv-data]
-    C3[Mon-Fri 04:00-18:00 → news-* article + analysis]
-    C4[Daily 09 + 14 + 19 UTC → news-translate (exec-brief markdown)]
-    C5[Fri 07:00 → news-week-ahead]
-    C6[Sat 09:00 → news-weekly-review]
-    C7[28th 10:00 → news-monthly-review]
-    C8[1st 08:00 → news-month-ahead]
-    C9[1st + 15th 09:00 → news-quarter-ahead]
-    C10[5 Jan + 5 Jul 09:00 → news-year-ahead]
-    C11[Weekly → codeql + scorecards + lighthouse-ci]
+    C3[Weekly → codeql + scorecards + lighthouse-ci]
   end
   subgraph "🔀 Event"
     E1[push/PR → quality-checks + knip + javascript-testing + translation-validation + codeql + test-*]
@@ -204,9 +204,9 @@ flowchart LR
   end
   subgraph "👆 Manual"
     M1[workflow_dispatch → any workflow]
-    M2[news-election-cycle → dispatch-only initially, until runtime measured]
+    M2[newsroom → articles and one pull request]
   end
-  style C3 fill:#0a0e27,stroke:#00d9ff,color:#e0e0e0
+  style M2 fill:#0a0e27,stroke:#00d9ff,color:#e0e0e0
   style E2 fill:#1a1e3d,stroke:#ffbe0b,color:#e0e0e0
 ```
 

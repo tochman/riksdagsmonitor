@@ -14,8 +14,7 @@ imports:
   - ../prompts/ext/tier-c-aggregation.md
   - ../prompts/ext/long-horizon-forecasting.md
 on:
-  schedule:
-    - cron: "0 8 1 * *"
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:

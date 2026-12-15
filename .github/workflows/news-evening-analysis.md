@@ -13,11 +13,7 @@ imports:
   - ../prompts/07-commit-and-pr.md
   - ../prompts/ext/tier-c-aggregation.md
 on:
-  schedule:
-    # Run weekday evenings at 18:00 UTC (19:00 CET / 20:00 CEST)
-    - cron: '0 18 * * 1-5'
-    # Saturday: weekly wrap-up summarizing the full parliamentary week at 16:00 UTC (17:00 CET / 18:00 CEST)
-    - cron: '0 16 * * 6-6'  # Intentional range notation: avoids the gh-aw schedule validation warning; do not simplify to `6`.
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:

@@ -9,9 +9,9 @@ function read(relativePath: string): string {
 }
 
 describe('agentic news workflow pass-2 and budget contracts', () => {
-  it('realtime monitor is scheduled for the 15:30 UTC catch-up window', () => {
-    const src = read('.github/workflows/news-realtime-monitor.md');
-    expect(src).toContain("cron: '30 15 * * 1-5'");
+  it('realtime monitor has no schedule, since newsroom.yml replaced it', () => {
+    expect(read('.github/workflows/news-realtime-monitor.md')).not.toContain('cron:');
+    expect(read('.github/workflows/news-realtime-monitor.lock.yml')).not.toMatch(/^\s+- cron:/m);
   });
 
   it('content-generating news workflows use the claude-opus-5 reasoning model', () => {

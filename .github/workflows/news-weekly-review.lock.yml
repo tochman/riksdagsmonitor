@@ -69,8 +69,6 @@
 
 name: "News: Weekly Review"
 on:
-  schedule:
-    - cron: "39 8 * * 6"  # Friendly format: weekly on saturday around 9:00 (scattered)
   workflow_dispatch:
     inputs:
       aw_context:

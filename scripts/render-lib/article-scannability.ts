@@ -219,8 +219,14 @@ const PROGRESSIVE_DISCLOSURE_HEADINGS: readonly RegExp[] = [
 /**
  * Wrap deep-dive H2 sections in `<details class="rm-disclosure">` elements.
  * Each section runs from its H2 heading to (but not including) the next H2.
+ * `matchTitles` gives each H2, by position, the title that decides; a
+ * translated article passes the English ones, and so folds the same sections
+ * as its original.
  */
-export function transformProgressiveDisclosure(html: string): string {
+export function transformProgressiveDisclosure(
+  html: string,
+  { matchTitles }: { readonly matchTitles?: readonly string[] } = {},
+): string {
   // Collect every H2 heading with its position in the ORIGINAL html in a single
   // pass. Boundaries are resolved against this immutable snapshot — the previous
   // implementation mutated the output while reusing original-html indices and
@@ -250,7 +256,8 @@ export function transformProgressiveDisclosure(html: string): string {
   let cursor = 0;
   for (let i = 0; i < headings.length; i++) {
     const heading = headings[i];
-    const shouldDisclose = PROGRESSIVE_DISCLOSURE_HEADINGS.some((re) => re.test(heading.title));
+    const matchTitle = matchTitles?.[i] ?? heading.title;
+    const shouldDisclose = PROGRESSIVE_DISCLOSURE_HEADINGS.some((re) => re.test(matchTitle));
     if (!shouldDisclose) continue;
 
     const sectionEnd = i + 1 < headings.length ? headings[i + 1].start : html.length;
@@ -447,8 +454,14 @@ function sectionMetaForId(id: string): { icon: string; layer: TocLayer } {
  * the article in any of the 14 supported languages.
  *
  * Returns an empty string for very short articles (fewer than two H2s).
+ * With `ownTitles` an entry shows the heading as it stands in the text, which
+ * a translated article needs: its headings are already in the page's language.
  */
-export function generateArticleToc(bodyHtml: string, lang: Language): string {
+export function generateArticleToc(
+  bodyHtml: string,
+  lang: Language,
+  { ownTitles = false }: { readonly ownTitles?: boolean } = {},
+): string {
   const headingRegex = /<h2[^>]*id="([^"]*)"[^>]*>([\s\S]*?)<\/h2>/gi;
   const entries: Array<{ id: string; text: string }> = [];
   let match: RegExpExecArray | null;
@@ -474,7 +487,7 @@ export function generateArticleToc(bodyHtml: string, lang: Language): string {
       // navigation chrome reads in the article's own language. The English
       // body heading itself is intentionally left unchanged; fall back to the
       // heading text for sections without a curated localisation.
-      const localized = localizedSectionTitle(normalizeSlug(e.id), lang);
+      const localized = ownTitles ? undefined : localizedSectionTitle(normalizeSlug(e.id), lang);
       const text = localized ?? e.text;
       return `<li data-layer="${layer}"><a href="#${escapeHtml(e.id)}">` +
         `<span class="rm-toc-icon" aria-hidden="true">${icon}</span> ` +
@@ -566,18 +579,27 @@ export function renderMethodologyFooter(lang: Language): string {
  * "rest" chunk **after** splitting.
  *
  * TOC and methodology footer are returned separately for template placement.
+ *
+ * A `translated` article skips the inline transforms, because their hidden
+ * texts are English, and its table of contents has its own headings.
  */
-export function applyScannabilityTransforms(bodyHtml: string, lang: Language): {
+export function applyScannabilityTransforms(
+  bodyHtml: string,
+  lang: Language,
+  { translated = false }: { readonly translated?: boolean } = {},
+): {
   readonly transformedBody: string;
   readonly tocHtml: string;
   readonly methodologyFooterHtml: string;
 } {
   let transformed = bodyHtml;
-  transformed = transformConfidenceChips(transformed);
-  transformed = transformAdmiraltyBadges(transformed);
-  transformed = transformTimelineIndicators(transformed);
+  if (!translated) {
+    transformed = transformConfidenceChips(transformed);
+    transformed = transformAdmiraltyBadges(transformed);
+    transformed = transformTimelineIndicators(transformed);
+  }
 
-  const tocHtml = generateArticleToc(transformed, lang);
+  const tocHtml = generateArticleToc(transformed, lang, { ownTitles: translated });
   const methodologyFooterHtml = renderMethodologyFooter(lang);
 
   return { transformedBody: transformed, tocHtml, methodologyFooterHtml };

@@ -1,0 +1,15 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-article-analysis",
+  "version": 1,
+  "writes": [
+    { "path": "scripts/newsroom/analyse/" },
+    { "path": "scripts/newsroom/analyse.ts" },
+    { "path": "scripts/render-lib/aggregator/aggregate.ts" },
+    { "path": "tests/newsroom/analyse/" },
+    { "path": "tests/newsroom/integration/u4-analyse.test.ts" },
+    { "path": "tests/render-lib/coverage-report-date.test.ts" },
+    { "path": "tests/render-lib.test.ts" },
+    { "path": "docs/features/epic-02-newsroom.md" }
+  ]
+}

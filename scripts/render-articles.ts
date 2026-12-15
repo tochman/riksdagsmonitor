@@ -18,13 +18,11 @@
  * Mermaid diagrams in the markdown survive as `<pre class="mermaid">`
  * blocks and are rendered on the client by `js/lib/mermaid-init.mjs`.
  *
- * Translation of the markdown body is the responsibility of the dedicated
- * `news-translate` agentic workflow (it produces
- * `executive-brief_<lang>.md`). This renderer composes the English
- * `article.md` body with the localized brief via
- * `mergeLocalizedWithEnglish` and emits chrome-wrapped HTML per language.
- * Historical `article.<lang>.md` files are forbidden and intentionally
- * ignored — see `scripts/validate-file-ownership.ts:isLocalizedArticleMd`.
+ * The pages themselves are made by `render-lib/article-pages.ts`, which the
+ * newsroom's publish job calls too. From 2026-12-15 the Swedish page comes
+ * from `article.sv.md`, the newsroom's translation of the whole article.
+ * Older articles combine the English `article.md` with the localized brief
+ * (`executive-brief_<lang>.md`), and any `article.<lang>.md` is ignored.
  *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
@@ -41,14 +39,10 @@ import type { Language } from './types/language.js';
 import {
   LANGUAGES,
   ROOT_DIR,
-  renderArticleHtml,
   aggregateAnalysis,
   DAILY_DIR,
-  mergeLocalizedWithEnglish,
 } from './render-lib/index.js';
-import { loadBallotVotes, type VoteLookup } from './render-lib/article-votes.js';
-// Registry is consumed inside render-lib/article.ts (called by renderArticleHtml)
-// — no direct usage needed here but the import documents the dependency chain.
+import { renderArticlePages } from './render-lib/article-pages.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const execFileAsync = promisify(execFile);
@@ -99,25 +93,9 @@ function ensureDir(dir: string): void {
   fs.mkdirSync(dir, { recursive: true });
 }
 
-/** The CIA ballot export that article `votes:` ids resolve against (U4, AC2.3.2). */
-const BALLOT_CSV = path.join(ROOT_DIR, 'cia-data', 'view_riksdagen_committee_ballot_decision_party_summary.csv');
-let ballotVotesCache: VoteLookup | undefined;
-
-/**
- * The ballot votes, read once per run and only when an article names
- * votes, so articles without `votes:` never need the export.
- */
-function ballotVotesFor(markdown: string): VoteLookup | undefined {
-  if (!/^votes:/m.test(markdown)) return undefined;
-  ballotVotesCache ??= loadBallotVotes(BALLOT_CSV);
-  return ballotVotesCache;
-}
-
 interface RenderCase {
   readonly date: string;
   readonly subfolder: string;
-  readonly articleMdPath: string;
-  readonly subfolderRepoRelPath: string;
 }
 
 function locateArticleMd(date: string, subfolder: string): string | null {
@@ -125,11 +103,6 @@ function locateArticleMd(date: string, subfolder: string): string | null {
   const primary = path.join(base, 'article.md');
   if (fs.existsSync(primary)) return primary;
   return null;
-}
-
-function canonicalPathFor(_date: string, subfolder: string, lang: Language, date: string): string {
-  const flatSubfolder = subfolder.replace(/\//g, '-');
-  return `news/${date}-${flatSubfolder}-${lang}.html`;
 }
 
 function allCaseDates(): RenderCase[] {
@@ -146,11 +119,7 @@ function allCaseDates(): RenderCase[] {
         .filter((e) => e.isDirectory());
       for (const entry of entries) {
         const subfolder = prefix ? `${prefix}/${entry.name}` : entry.name;
-        const subRepoRel = `analysis/daily/${date}/${subfolder}`;
-        const md = locateArticleMd(date, subfolder);
-        if (md) {
-          out.push({ date, subfolder, articleMdPath: md, subfolderRepoRelPath: subRepoRel });
-        }
+        if (locateArticleMd(date, subfolder)) out.push({ date, subfolder });
         discoverSubfolders(path.join(dir, entry.name), subfolder);
       }
     };
@@ -164,105 +133,14 @@ async function renderOne(
   langs: readonly Language[],
   quiet: boolean,
 ): Promise<number> {
-  const markdown = fs.readFileSync(rc.articleMdPath, 'utf8');
-  const hreflangAlternates: Partial<Record<Language, string>> = {};
-  for (const l of LANGUAGES) {
-    hreflangAlternates[l] = canonicalPathFor(rc.date, rc.subfolder, l, rc.date);
-  }
-
-  const artifactsUsed = resolveArtifactList(rc);
-
-  // Cascade chain step #1 — load the English `executive-brief.md`
-  // adjacent to `article.md`. The renderer derives `<title>` and
-  // `<meta description>` **directly from the brief** (post-2026-05-24
-  // SEO contract); `article.md` frontmatter `title:` / `description:`
-  // lines are no longer emitted by the aggregator and only matter as
-  // back-compat fallback for the 278 pre-`2026-03-26` legacy
-  // `news/*-en.html` files whose source directories have been deleted.
-  const articleDir = path.dirname(rc.articleMdPath);
-  const briefPath = path.join(articleDir, 'executive-brief.md');
-  const englishBriefMarkdown = fs.existsSync(briefPath)
-    ? fs.readFileSync(briefPath, 'utf8')
-    : undefined;
-
-  let count = 0;
-  for (const lang of langs) {
-    // Cascade chain step #2 — `executive-brief_<lang>.md` provides the
-    // localized SEO. The renderer reads it directly via
-    // `localizedBriefMarkdown`; the merger is only needed when a body
-    // overlay is required (now a no-op since `article.<lang>.md` is a
-    // forbidden artifact — see `validate-file-ownership.ts`). The
-    // merger no longer rewrites title/description from the brief; that
-    // moved to the renderer in `deriveBriefSeoOverrides`.
-    let mdForLang: string;
-    let localizedBriefMarkdown: string | undefined;
-    if (lang === 'en') {
-      mdForLang = markdown;
-    } else {
-      const briefLangPath = path.join(articleDir, `executive-brief_${lang}.md`);
-      localizedBriefMarkdown = fs.existsSync(briefLangPath)
-        ? fs.readFileSync(briefLangPath, 'utf8')
-        : undefined;
-      // The merger still runs to force `language: <lang>` in the
-      // front-matter (so JSON-LD `inLanguage` matches `<html lang>`)
-      // and to apply the body overlay when a localized body exists.
-      // Title/description/keywords frontmatter overlay has been removed
-      // — the renderer now owns those via the brief inputs below.
-      mdForLang = mergeLocalizedWithEnglish({
-        englishMarkdown: markdown,
-        localizedMarkdown: '',
-        lang,
-      });
-    }
-    const canonicalPath = canonicalPathFor(rc.date, rc.subfolder, lang, rc.date);
-    const html = await renderArticleHtml({
-      markdown: mdForLang,
-      lang,
-      canonicalPath,
-      hreflangAlternates,
-      subfolderRepoRelPath: rc.subfolderRepoRelPath,
-      artifactsUsed,
-      englishBriefMarkdown,
-      localizedBriefMarkdown,
-      subfolderSlug: rc.subfolder,
-      ballotVotes: ballotVotesFor(mdForLang),
-    });
-    const outPath = path.join(ROOT_DIR, canonicalPath);
+  const pages = await renderArticlePages({ root: ROOT_DIR, ...rc, languages: langs });
+  for (const page of pages) {
+    const outPath = path.join(ROOT_DIR, page.path);
     ensureDir(path.dirname(outPath));
-    fs.writeFileSync(outPath, html, 'utf8');
-    count += 1;
-    if (!quiet) console.log(`✅ ${canonicalPath}`);
+    fs.writeFileSync(outPath, page.html, 'utf8');
+    if (!quiet) console.log(`✅ ${page.path}`);
   }
-  return count;
-}
-
-function resolveArtifactList(rc: RenderCase): readonly string[] {
-  const analysisAbs = path.join(ROOT_DIR, rc.subfolderRepoRelPath);
-  if (!fs.existsSync(analysisAbs)) return [];
-  const out: string[] = [];
-  const walk = (dir: string, prefix: string): void => {
-    for (const e of fs.readdirSync(dir, { withFileTypes: true })
-      .sort((a, b) => a.name.localeCompare(b.name))) {
-      const full = path.join(dir, e.name);
-      const rel = prefix ? `${prefix}/${e.name}` : e.name;
-      if (e.isDirectory()) {
-        if (rel === 'pass1' || rel.startsWith('pass1/')) continue;
-        walk(full, rel);
-      } else if (/\.(md|json)$/i.test(e.name) && !/^article(?:\.[a-z-]+)?\.md$/i.test(e.name)) {
-        // Skip localized executive-brief translation carriers
-        // (`executive-brief_<lang>.md`). They are translations of the
-        // English `executive-brief.md` — consumed by the SEO cascade and
-        // the localized on-page lead — not independent analytical
-        // artifacts, so they must not appear in the Reader Intelligence
-        // Guide, the Article Sources provenance grid, or JSON-LD
-        // `isBasedOn`.
-        if (/^executive-brief_[a-z-]+\.md$/i.test(e.name)) continue;
-        out.push(rel);
-      }
-    }
-  };
-  walk(analysisAbs, '');
-  return out;
+  return pages.length;
 }
 
 async function main(): Promise<void> {
@@ -282,8 +160,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  let md = locateArticleMd(args.date, args.subfolder);
-  if (!md) {
+  if (!locateArticleMd(args.date, args.subfolder)) {
     const subAbs = path.join(DAILY_DIR, args.date, args.subfolder);
     if (fs.existsSync(subAbs)) {
       const result = aggregateAnalysis({
@@ -292,9 +169,7 @@ async function main(): Promise<void> {
         date: args.date,
         subfolder: args.subfolder,
       });
-      md = path.join(subAbs, 'article.md');
-      ensureDir(path.dirname(md));
-      fs.writeFileSync(md, result.markdown, 'utf8');
+      fs.writeFileSync(path.join(subAbs, 'article.md'), result.markdown, 'utf8');
       if (!args.quiet) console.log(`📦 Auto-aggregated missing article.md (${result.artifactsUsed.length} artifacts)`);
     } else {
       console.error(`❌ No analysis folder at ${subAbs} and no article.md found.`);
@@ -303,13 +178,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const rc: RenderCase = {
-    date: args.date,
-    subfolder: args.subfolder,
-    articleMdPath: md,
-    subfolderRepoRelPath: `analysis/daily/${args.date}/${args.subfolder}`,
-  };
-  await renderOne(rc, args.langs, args.quiet);
+  await renderOne({ date: args.date, subfolder: args.subfolder }, args.langs, args.quiet);
 }
 
 /**

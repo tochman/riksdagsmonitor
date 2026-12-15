@@ -1,0 +1,25 @@
+{
+  "stage": "nfr-design",
+  "unit": "u1-claude-budget",
+  "upstream_ids": ["NFR1.1", "NFR1.2", "NFR1.4", "NFR1.3", "NFR2.1", "NFR2.2", "NFR2.3", "NFR3.1", "NFR4.1", "NFR4.2", "NFR4.3", "NFR4.4", "NFR5.1", "NFR5.2", "NFR7.1", "NFR7.2", "NFR7.3", "NFR8.1"],
+  "coverage": [
+    { "id": "NFR1.1", "status": "OK", "target": "security-design §1: single client.ts, no-restricted-imports lint rule, import test" },
+    { "id": "NFR1.2", "status": "OK", "target": "security-design §2: admission lock, write-ahead journal with per-attempt callId, fold-in rules" },
+    { "id": "NFR1.4", "status": "OK", "target": "security-design §2: reservation uses ceil(countedInput x 1.05), integer micro-dollars" },
+    { "id": "NFR1.3", "status": "OK", "target": "security-design §2: prices.contract.test.ts over prices.json and limits.ts" },
+    { "id": "NFR2.1", "status": "OK", "target": "security-design §3: 55-minute deadline check before admission with injected clock" },
+    { "id": "NFR2.2", "status": "OK", "target": "security-design §3: 10-minute AbortController over the whole stream" },
+    { "id": "NFR2.3", "status": "OK", "target": "security-design §3: 30-second count abort, deadline check before each count" },
+    { "id": "NFR3.1", "status": "OK", "target": "security-design §4: error classes and capped backoff with jitter" },
+    { "id": "NFR4.1", "status": "OK", "target": "security-design §5: key read once in client.ts, SDK errors mapped to status and type" },
+    { "id": "NFR4.2", "status": "OK", "target": "security-design §5: redact() on every file write and console line" },
+    { "id": "NFR4.3", "status": "OK", "target": "security-design §6: run-folder writes only; job permissions in U5's workflow" },
+    { "id": "NFR4.4", "status": "OK", "target": "security-design §6: exact SDK pin, dependency review, CodeQL" },
+    { "id": "NFR5.1", "status": "OK", "target": "security-design §6: no inference_geo, request-key snapshot test" },
+    { "id": "NFR5.2", "status": "OK", "target": "security-design §6: no metadata field" },
+    { "id": "NFR7.1", "status": "OK", "target": "security-design §9: rule-to-test table in the code plan, fake client and clock" },
+    { "id": "NFR7.2", "status": "OK", "target": "security-design §8: guards.ts; §2 torn last line skipped" },
+    { "id": "NFR7.3", "status": "OK", "target": "security-design §7: effort per kind in limits.ts, adaptive thinking" },
+    { "id": "NFR8.1", "status": "OK", "target": "security-design §9: one-line reason per outcome value, tested" }
+  ]
+}

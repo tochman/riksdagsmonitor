@@ -1,0 +1,147 @@
+{
+  "recordedAt": "2026-12-14T20:27:33.830Z",
+  "tool": "search_dokument",
+  "query": {
+    "doktyp": [
+      "ip"
+    ],
+    "from": "2026-12-01",
+    "tom": "2026-12-11",
+    "antal": 100,
+    "sida": 1,
+    "sortering": "datum"
+  },
+  "traffar": 52,
+  "rows": [
+    {
+      "dok_id": "HE1053",
+      "titel": "Välfärdsbrottslighet och lagen om valfrihetssystem",
+      "undertitel": "Eva Lindh (S)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "53",
+      "datum": "2026-12-11",
+      "organ": "S",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:53 Välfärdsbrottslighet och lagen om valfrihetssystem av Eva Lindh (S) till Sjukvårds- och äldreminister Jakob Forssmed (KD) Lagen om valfrihetssystem (LOV) infördes med ambitionen att öka valfriheten och konkurrensen inom välfärden. Men erfarenheterna…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1053/"
+    },
+    {
+      "dok_id": "HE1052",
+      "titel": "Införande av tre timmars undervisning i minoritetsspråk per vecka",
+      "undertitel": "Mirja Räihä (S)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "52",
+      "datum": "2026-12-11",
+      "organ": "S",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:52 Införande av tre timmars undervisning i minoritetsspråk per vecka av Mirja Räihä (S) till Utbildningsminister Simona Mohamsson (L) Under våren 2026 avskrev den dåvarande regeringen utredningen om nationella minoritetsspråk i skolan utan motivering eller…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1052/"
+    },
+    {
+      "dok_id": "HE1051",
+      "titel": "Barnkonventionen, rättssäkerhet och fängelse för barn",
+      "undertitel": "Carina Örgård (V)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "51",
+      "datum": "2026-12-10",
+      "organ": "V",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:51 Barnkonventionen, rättssäkerhet och fängelse för barn av Carina Örgård (V) till Justitieminister Gunnar Strömmer (M) Sverige har sedan 2020 inkorporerat FN:s barnkonvention i svensk lag. En grundläggande princip är att barnets bästa ska komma i främsta…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1051/"
+    },
+    {
+      "dok_id": "HE1050",
+      "titel": "En jämlik välfärd i hela landet",
+      "undertitel": "Eva Lindh (S)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "50",
+      "datum": "2026-12-10",
+      "organ": "S",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:50 En jämlik välfärd i hela landet av Eva Lindh (S) till Landsbygdsminister Hanna Mattsson Wagenius (C) Sverige behöver ett nytt kommunalt utjämningssystem. Utredningen om ett reformerat utjämningssystem presenterade sitt slutbetänkande sommaren 2024.…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1050/"
+    },
+    {
+      "dok_id": "HE1049",
+      "titel": "Statens skyldighet att förmedla kunskap vid tillsyn av myndighetsutövning inom LSS",
+      "undertitel": "Kevin Sahlin (SD)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "49",
+      "datum": "2026-12-09",
+      "organ": "SD",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:49 Statens skyldighet att förmedla kunskap vid tillsyn av myndighetsutövning inom LSS av Kevin Sahlin (SD) till Socialminister Lina Nordquist (L) Inspektionen för vård och omsorg (Ivo) har sedan en lång tid inom sitt uppdragsområde ett särskilt ansvar att…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1049/"
+    },
+    {
+      "dok_id": "HE1048",
+      "titel": "Centralisering av offentlig verksamhet",
+      "undertitel": "Emil Högberg (S)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "48",
+      "datum": "2026-12-09",
+      "organ": "S",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:48 Centralisering av offentlig verksamhet av Emil Högberg (S) till Landsbygdsminister Hanna Mattsson Wagenius (C) Den kommunala självstyrelsen är en av grundpelarna i den svenska demokratin. När viktiga politiska beslut fattas nära de medborgare och det…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1048/"
+    },
+    {
+      "dok_id": "HE1047",
+      "titel": "En ny renmarksutredning",
+      "undertitel": "Jan Riise (MP)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "47",
+      "datum": "2026-12-09",
+      "organ": "MP",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:47 En ny renmarksutredning av Jan Riise (MP) till Landsbygdsminister Hanna Wagenius (C) Girjasdomen (NJA 2020 s. 3) har tydliggjort att samebyar kan ha ensamrätt på att upplåta småviltsjakt och fiske på statens mark men att dagens rennäringslag inte ger…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1047/"
+    },
+    {
+      "dok_id": "HE1046",
+      "titel": "Trafiken nattetid på färjeleden Sund-Jaren",
+      "undertitel": "Terje Skaarnes (SD)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "46",
+      "datum": "2026-12-09",
+      "organ": "SD",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:46 Trafiken nattetid på färjeleden Sund–Jaren av Terje Skaarnes (SD) till Infrastruktur- och bostadsminister Parisa Liljestrand (M) Fungerande kommunikationer är en förutsättning för att människor ska kunna bo och arbeta i hela landet. De behövs också för…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1046/"
+    },
+    {
+      "dok_id": "HE1045",
+      "titel": "Åtgärder för minskning av snabbväxande kycklingraser ",
+      "undertitel": "Rebecka Le Moine (MP)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "45",
+      "datum": "2026-12-09",
+      "organ": "MP",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:45 Åtgärder för minskning av snabbväxande kycklingraser av Rebecka Le Moine (MP) till Jord- och skogsbruksminister Peter Kullgren (KD) I den svenska kycklingproduktionen används nästan uteslutande snabbväxande kycklinghybrider. Dessa benämns ofta…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1045/"
+    },
+    {
+      "dok_id": "HE1044",
+      "titel": "Kringgående av sanktioner mot Ryssland",
+      "undertitel": "Jacob Risberg (MP)",
+      "doktyp": "ip",
+      "rm": "2026/27",
+      "beteckning": "44",
+      "datum": "2026-12-09",
+      "organ": "MP",
+      "status": "Skickad",
+      "sammanfattning": "Interpellation 2026/27:44 Kringgående av sanktioner mot Ryssland av Jacob Risberg (MP) till Utrikesminister Ebba Busch (KD) Att begränsa Rysslands förmåga att bedriva sitt brutala anfallskrig mot Ukraina är en av Sveriges och EU:s absolut viktigaste säkerhetspolitiska uppgifter.…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE1044/"
+    }
+  ]
+}

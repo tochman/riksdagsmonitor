@@ -1,0 +1,131 @@
+{
+  "recordedAt": "2026-12-14T20:27:33.651Z",
+  "tool": "search_dokument",
+  "query": {
+    "doktyp": [
+      "bet"
+    ],
+    "from": "2026-12-01",
+    "tom": "2026-12-11",
+    "antal": 100,
+    "sida": 1,
+    "sortering": "datum"
+  },
+  "traffar": 44,
+  "rows": [
+    {
+      "dok_id": "HE01UU1",
+      "titel": "Utgiftsområde 5 Internationell samverkan",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "UU1",
+      "datum": "2026-12-10",
+      "organ": "UU",
+      "status": "Webbpublicering",
+      "sammanfattning": "Totalt cirka 5,2 miljarder kronor ur statens budget för 2027 går till utgiftsområdet Internationell samverkan. Utrikesutskottet föreslår att riksdagen säger ja till regeringens förslag i budgetpropositionen för 2027 om hur pengarna inom utgiftsområdet ska fördelas. Därmed…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01UU1/"
+    },
+    {
+      "dok_id": "HE01TU6",
+      "titel": "Europeisk digital identitetsplånbok",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU6",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU6/"
+    },
+    {
+      "dok_id": "HE01TU5",
+      "titel": "Järnvägs- och kollektivtrafikfrågor",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU5",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU5/"
+    },
+    {
+      "dok_id": "HE01TU4",
+      "titel": "Luftfartsfrågor",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU4",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU4/"
+    },
+    {
+      "dok_id": "HE01TU3",
+      "titel": "Yrkestrafik och taxi",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU3",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU3/"
+    },
+    {
+      "dok_id": "HE01TU2",
+      "titel": "Cykelfrågor",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU2",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU2/"
+    },
+    {
+      "dok_id": "HE01TU1",
+      "titel": "Utgiftsområde 22 Kommunikationer",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "TU1",
+      "datum": "2026-12-10",
+      "organ": "TU",
+      "status": "Webbpublicering",
+      "sammanfattning": "Totalt cirka 113 miljarder kronor ur statens budget för 2027 går till utgiftsområdet Kommunikationer. Trafikutskottet föreslår att riksdagen säger ja till ett motionsyrkande och delvis ja till regeringens förslag i budgetpropositionen för 2027 samt till förslag i motioner om hur…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01TU1/"
+    },
+    {
+      "dok_id": "HE01SoU1",
+      "titel": "Utgiftsområde 9 Hälsovård, sjukvård och social omsorg",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "SoU1",
+      "datum": "2026-12-10",
+      "organ": "SoU",
+      "status": "Webbpublicering",
+      "sammanfattning": "Totalt cirka 128,9 miljarder kronor ur statens budget för 2027 går till utgiftsområdet Hälsovård, sjukvård och social omsorg. Socialutskottet föreslår att riksdagen säger delvis ja till regeringens förslag i budgetpropositionen för 2027 och delvis ja till förslag i en motion om…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01SoU1/"
+    },
+    {
+      "dok_id": "HE01SkU1",
+      "titel": "Utgiftsområde 3 Skatt, tull och exekution",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "SkU1",
+      "datum": "2026-12-10",
+      "organ": "SkU",
+      "status": "Webbpublicering",
+      "sammanfattning": "Totalt cirka 15,9 miljarder kronor ur statens budget för 2027 går till utgiftsområdet Skatt, tull och exekution. Skatteutskottet föreslår att riksdagen säger ja till regeringens förslag i budgetpropositionen för 2027 om hur pengarna inom utgiftsområdet ska fördelas. Därmed…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01SkU1/"
+    },
+    {
+      "dok_id": "HE01SfU15",
+      "titel": "Riksrevisionens rapport om Försäkringskassans hantering av förmåner för familjer som bor eller arbetar i olika EU-länder",
+      "doktyp": "bet",
+      "rm": "2026/27",
+      "beteckning": "SfU15",
+      "datum": "2026-12-10",
+      "organ": "SfU",
+      "status": "planerat",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE01SfU15/"
+    }
+  ]
+}

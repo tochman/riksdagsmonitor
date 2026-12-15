@@ -1,0 +1,59 @@
+{
+  "recordedAt": "2026-12-14T20:27:33.258Z",
+  "tool": "search_dokument",
+  "query": {
+    "doktyp": [
+      "mot"
+    ],
+    "from": "2026-12-01",
+    "tom": "2026-12-11",
+    "antal": 100,
+    "sida": 1,
+    "sortering": "datum"
+  },
+  "traffar": 3,
+  "rows": [
+    {
+      "dok_id": "HE022990",
+      "titel": "med anledning av prop. 2026/27:20 Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
+      "undertitel": "av Åsa Lindhagen m.fl. (MP)",
+      "doktyp": "mot",
+      "subtyp": "Kommittémotion",
+      "rm": "2026/27",
+      "beteckning": "2990",
+      "datum": "2026-12-09",
+      "organ": "NU",
+      "status": "Granskad",
+      "sammanfattning": "Motion till riksdagen 2026/27:2990 av Åsa Lindhagen m.fl. (MP) med anledning av prop. 2026/27:20 Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn Förslag till riksdagsbeslut Riksdagen ställer sig bakom det som anförs i motionen om att regeringen skyndsamt bör…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE022990/"
+    },
+    {
+      "dok_id": "HE022989",
+      "titel": "med anledning av prop. 2026/27:21 Lättnader i kraven på hållbarhetsrapportering",
+      "undertitel": "av Ilyas Hassan m.fl. (V)",
+      "doktyp": "mot",
+      "subtyp": "Kommittémotion",
+      "rm": "2026/27",
+      "beteckning": "2989",
+      "datum": "2026-12-09",
+      "organ": "CU",
+      "status": "Granskad",
+      "sammanfattning": "Motion till riksdagen 2026/27:2989 av Ilyas Hassan m.fl. (V) med anledning av prop. 2026/27:21 Lättnader i kraven på hållbarhetsrapportering Förslag till riksdagsbeslut Riksdagen avslår regeringens förslag till lag om ändring i årsredovisningslagen (1995:1554) i de delar som…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE022989/"
+    },
+    {
+      "dok_id": "HE022988",
+      "titel": "med anledning av prop. 2026/27:20 Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn",
+      "undertitel": "av Fredrik Olovsson m.fl. (S)",
+      "doktyp": "mot",
+      "subtyp": "Kommittémotion",
+      "rm": "2026/27",
+      "beteckning": "2988",
+      "datum": "2026-12-09",
+      "organ": "NU",
+      "status": "Granskad",
+      "sammanfattning": "Motion till riksdagen 2026/27:2988 av Fredrik Olovsson m.fl. (S) med anledning av prop. 2026/27:20 Energieffektivitet i företag och i fjärrvärme- och fjärrkylesektorn Förslag till riksdagsbeslut Riksdagen ställer sig bakom det som anförs i motionen om behovet av en oberoende…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE022988/"
+    }
+  ]
+}

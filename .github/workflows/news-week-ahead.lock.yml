@@ -70,8 +70,6 @@
 
 name: "News: Week Ahead"
 on:
-  schedule:
-    - cron: "34 7 * * 5"  # Friendly format: weekly on friday around 7:00 (scattered)
   workflow_dispatch:
     inputs:
       aw_context:

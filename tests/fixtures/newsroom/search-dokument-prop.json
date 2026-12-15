@@ -1,0 +1,100 @@
+{
+  "recordedAt": "2026-12-14T20:27:33.135Z",
+  "tool": "search_dokument",
+  "query": {
+    "doktyp": [
+      "prop"
+    ],
+    "from": "2026-12-01",
+    "tom": "2026-12-11",
+    "antal": 100,
+    "sida": 1,
+    "sortering": "datum"
+  },
+  "traffar": 7,
+  "rows": [
+    {
+      "dok_id": "HE0328",
+      "titel": "Riksrevisionens rapport om Försäkringskassans hantering av förmåner för familjer som bor eller arbetar i olika EU-länder",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "28",
+      "datum": "2026-12-09",
+      "organ": "Socialdepartementet",
+      "sammanfattning": "Regeringens skrivelse 2026/27:28 Riksrevisionens rapport om Försäkringskassans Skr. hantering av förmåner för familjer som bor eller 2026/27:28 arbetar i olika EU-länder Regeringen överlämnar denna skrivelse till riksdagen. Stockholm den 3 december 2026 UIf Kristersson Anna…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0328/"
+    },
+    {
+      "dok_id": "HE0330",
+      "titel": "Sveriges genomförande av Agenda 2030",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "30",
+      "datum": "2026-12-08",
+      "organ": "Klimat- och näringslivsdepartementet",
+      "sammanfattning": "Regeringens skrivelse 2026/27:30 Sveriges genomförande av Agenda 2030 Skr. 2026/27:30 Regeringen överlämnar denna skrivelse till riksdagen. Stockholm den 3 december 2026 Ulf Kristersson Romina Pourmokhtari (Klimat- och näringslivsdepartementet) Skrivelsens huvudsakliga innehåll…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0330/"
+    },
+    {
+      "dok_id": "HE0327",
+      "titel": "Riksrevisionens rapport om statsbidrag till svenska utlandsskolor",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "27",
+      "datum": "2026-12-08",
+      "organ": "Utbildningsdepartementet",
+      "sammanfattning": "Regeringens skrivelse 2026/27:27 Riksrevisionens rapport om statsbidrag till Skr. svenska utlandsskolor 2026/27:27 Regeringen överlämnar denna skrivelse till riksdagen. Stockholm den 3 december 2026 Ulf Kristersson Lotta Edholm (Utbildningsdepartementet) Skrivelsens huvudsakliga…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0327/"
+    },
+    {
+      "dok_id": "HE0323",
+      "titel": "2026 års redogörelse för tillämpningen av lagen om särskild kontroll av vissa utlänningar",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "23",
+      "datum": "2026-12-08",
+      "organ": "Justitiedepartementet",
+      "sammanfattning": "Regeringens skrivelse 2026/27:23 2026 års redogörelse för tillämpningen av lagen Skr. om särskild kontroll av vissa utlänningar 2026/27:23 Regeringen överlämnar denna skrivelse till riksdagen. Stockholm den 3 december 2026 Ulf Kristersson Gunnar Strömmer (Justitiedepartementet)…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0323/"
+    },
+    {
+      "dok_id": "HE0329",
+      "titel": "Utökat skydd för vissa civila vapentransporter",
+      "doktyp": "prop",
+      "rm": "2026/27",
+      "beteckning": "29",
+      "datum": "2026-12-03",
+      "organ": "Försvarsdepartementet",
+      "sammanfattning": "Regeringens proposition 2026/27:29 Utökat skydd för vissa civila vapentransporter Prop. 2026/27:29 Regeringen överlämnar denna proposition till riksdagen. Stockholm den 3 december 2026 Ulf Kristersson Pål Jonson (Försvarsdepartementet) Propositionens huvudsakliga innehåll Det…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0329/"
+    },
+    {
+      "dok_id": "HE0370",
+      "titel": "Integritetsskydd vid signalspaning i försvarsunderrättelseverksamhet",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "70",
+      "datum": "2026-12-01",
+      "organ": "Försvarsdepartementet",
+      "sammanfattning": "Regeringens skrivelse 2026/27:70 Integritetsskydd vid signalspaning i Skr. försvarsunderrättelseverksamhet 2026/27:70 Regeringen överlämnar denna skrivelse till riksdagen. Stockholm den 26 november 2026 Ebba Busch Pål Jonson (Försvarsdepartementet) Skrivelsens huvudsakliga…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0370/"
+    },
+    {
+      "dok_id": "HE0322",
+      "titel": "Riksrevisionens rapport om fastställande av sjukpenninggrundande inkomst",
+      "doktyp": "prop",
+      "subtyp": "skr",
+      "rm": "2026/27",
+      "beteckning": "22",
+      "datum": "2026-12-01",
+      "organ": "Socialdepartementet",
+      "sammanfattning": "Riksrevisionens rapport om fastställande av sjukpenninggrundande inkomst R e g eri n g e n s s kri v el s e 2 0 2 6/ 2 7: 2 2 Ri k sr e vi si o n e n s r a p p ort o m f a st st äll a n d e a v S kr. sj u k p e n ni n g gr u n d a n d e i n k o m st 2 0 2 6/ 2 7: 2 2 R e g eri n…",
+      "url": "https://www.riksdagen.se/sv/dokument-och-lagar/dokument/_HE0322/"
+    }
+  ]
+}

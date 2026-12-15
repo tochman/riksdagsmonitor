@@ -1555,8 +1555,9 @@ describe('render-lib — aggregateAnalysis edge cases', () => {
   });
 
   it('classifies a sibling that exists on disk + alias-suppressed as alias-de-duped (not present-but-empty) in the coverage report', () => {
+    // Dated before 2026-12-15: later articles have no coverage report.
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-render-alias-'));
-    const sub = path.join(tmp, '2099-01-01', 'alias-dedup');
+    const sub = path.join(tmp, '2026-06-01', 'alias-dedup');
     fs.mkdirSync(sub, { recursive: true });
     fs.writeFileSync(path.join(sub, 'executive-brief.md'), '# EB\n\nLede.\n');
     // Both alias members present + non-empty: stakeholder-perspectives.md
@@ -1574,8 +1575,8 @@ describe('render-lib — aggregateAnalysis edge cases', () => {
     );
     const result = aggregateAnalysis({
       subfolderAbsPath: sub,
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/alias-dedup',
-      date: '2099-01-01',
+      subfolderRepoRelPath: 'analysis/daily/2026-06-01/alias-dedup',
+      date: '2026-06-01',
       subfolder: 'alias-dedup',
     });
     expect(result.markdown).toContain('Alias-de-duped canonical artifacts');
@@ -1584,15 +1585,16 @@ describe('render-lib — aggregateAnalysis edge cases', () => {
 
   it('appends unknown supplementary *.md after the core order alphabetically', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-render-edge-'));
-    const sub = path.join(tmp, '2099-01-01', 'supp');
+    // Dated before 2026-12-15: later articles publish no unknown files.
+    const sub = path.join(tmp, '2026-06-01', 'supp');
     fs.mkdirSync(sub, { recursive: true });
     fs.writeFileSync(path.join(sub, 'executive-brief.md'), '# EB\n\nLede.\n');
     fs.writeFileSync(path.join(sub, 'zebra-appendix.md'), '# Z\n\nzebra content.\n');
     fs.writeFileSync(path.join(sub, 'pestle-analysis.md'), '# P\n\npestle content.\n');
     const result = aggregateAnalysis({
       subfolderAbsPath: sub,
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/supp',
-      date: '2099-01-01',
+      subfolderRepoRelPath: 'analysis/daily/2026-06-01/supp',
+      date: '2026-06-01',
       subfolder: 'supp',
     });
     // Both unknown artifacts appear.

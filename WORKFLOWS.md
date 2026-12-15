@@ -161,46 +161,29 @@ graph LR
 
 ---
 
-## 🕐 Agentic Workflow Daily Schedule
+## 🕐 News Workflows and Their Schedule
 
-The agentic news workflows run on a precisely orchestrated daily schedule (all times UTC):
+None of the 14 agentic news workflows has a schedule any more. Their schedules were removed in December 2026, when [`newsroom.yml`](.github/workflows/newsroom.yml) replaced them. The files stay in the repository. Starting one by hand may be refused until "Compile Agentic Workflows" has been run, because the compiled files were edited by hand.
+
+### The newsroom (`newsroom.yml`)
+
+It writes news articles in English and Swedish and opens one pull request for each date. It is an ordinary workflow, not an agentic one.
 
 ```mermaid
-flowchart TD
-    subgraph Morning["🌅 Morning Analysis"]
-        A["CIA Stats Update<br/>02:00 · 60 min"]
-        B["Committee Reports<br/>04:00 · 90 min"]
-        C["Government Propositions<br/>05:00 · 90 min"]
-        D["Opposition Motions<br/>06:00 · 90 min"]
-        E["Interpellation Debates<br/>07:00 · 90 min"]
-    end
-
-    subgraph Midday["📰 Midday Monitoring"]
-        F["Realtime Monitor AM<br/>10:00 · 120 min"]
-        G["Translation Batch AM<br/>11:00 · 90 min"]
-    end
-
-    subgraph Evening["🌆 Afternoon / Evening"]
-        H["Realtime Monitor PM<br/>14:00 · 120 min"]
-        I["Translation Batch PM<br/>17:00 · 90 min"]
-        J["Evening Analysis<br/>18:00 · 120 min"]
-    end
-
-    A --> B --> C --> D --> E --> F --> G --> H --> I --> J
+flowchart LR
+    Start["Started by hand on main"] --> Collect
+    Collect["collect<br/>reads public sources<br/>no key, no write access"] -->|run folder| Analyse
+    Analyse["analyse<br/>Claude writes, the code checks<br/>the only job with the Claude key"] -->|run folder| Publish
+    Publish["publish<br/>makes the pages<br/>the only job that may write"] --> PR["One pull request for the date"]
+    PR --> Person["A person reads and merges"]
 ```
 
-### Weekend Schedule Variations
+In words: collect, analyse and publish run one after another and hand over the run folder. Publish opens or updates the date's pull request. Nothing is merged without a person.
 
-| Day | Active Workflows | Schedule Difference |
-|-----|-----------------|---------------------|
-| **Saturday** | Weekly Review (09:00) · Realtime Monitor (12:00) · Evening/Weekly Wrap-up (16:00) · Translation (14:00) | Reduced frequency; weekly synthesis |
-| **Sunday** | Realtime Monitor (12:00) · Translation (14:00) | Minimal coverage |
-| **1st of Month** | Month Ahead (08:00) · Quarter Ahead (09:00) | Monthly + quarterly strategic outlook |
-| **15th of Month** | Quarter Ahead (09:00) | Mid-month quarterly refresh |
-| **28th of Month** | Monthly Review (10:00) | Monthly retrospective |
-| **Friday** | Week Ahead (07:00) | Weekly prospective outlook |
-| **5 Jan / 5 Jul** | Year Ahead (09:00) | Semi-annual strategic outlook anchored in IMF WEO vintage |
-| **13 Mar / 13 Sep** | Election Cycle (dispatch-only) | Delivered: semi-annual election-cycle deep intelligence (cron declared but disabled) |
+- **Start**: Actions, Newsroom, "Run workflow", on `main`. `date` and `election` may stay as they are.
+- **Schedule**: none yet. The file's opening comment says which lines to add after three measured runs under $4 each.
+- **After a failure**: repeat a failed publish job with "Re-run failed jobs". After a failure in analyse, start a new run.
+- **Code**: `scripts/newsroom/`. **Contract test**: `tests/workflows/newsroom.test.ts`.
 
 ---
 
@@ -381,7 +364,7 @@ flowchart TB
 
     subgraph "🤖 Agentic News Generation"
         direction TB
-        AgenticTrigger[⏰ Scheduled / Manual] --> NewsGen[📰 14 News Workflows]
+        AgenticTrigger[👆 Manual] --> NewsGen[📰 14 News Workflows]
         NewsGen --> Translate[🌍 Translation]
         Translate --> ContentDeploy[📤 Content Deploy]
     end
@@ -708,12 +691,14 @@ flowchart TD
 
 ### 🤖 Stage 6: Agentic News Generation
 
+> Replaced by [`newsroom.yml`](.github/workflows/newsroom.yml) in December 2026. These workflows have no schedule and stay for reference.
+
 Fourteen agentic workflows use the `gh-aw` (GitHub Agentic Workflows) framework to generate political-intelligence content following OSINT/INTOP editorial standards and the 23-artifact analysis baseline. The **13 analysis/article-generating workflows run on `claude-opus-5`** (strongest reasoning for the analysis pipeline), while the high-volume **`news-translate` workflow stays on `claude-sonnet-4.6`** for translation-fan-out throughput.
 
 ```mermaid
 flowchart TD
     subgraph "📰 News Generation Pipeline"
-        Trigger[⏰ Scheduled / Manual] --> PreAnalysis[📊 Pre-Article Analysis]
+        Trigger[👆 Manual] --> PreAnalysis[📊 Pre-Article Analysis]
         PreAnalysis --> Download[📥 Download Riksdag Data]
         Download --> AIAnalysis[🤖 AI Analysis - claude-opus-5.5]
         AIAnalysis --> Generate[📝 Generate Article]
@@ -1364,6 +1349,12 @@ flowchart LR
 | 4.1 | 🚀 Release with Attestations | `release.yml` | Push tags (v*), manual | SLSA + dual deploy |
 | 4.2 | ☁️ Deploy to S3 | `deploy-s3.yml` | Push to main | AWS S3/CloudFront |
 | 4.3 | 🔆 Lighthouse CI | `lighthouse-ci.yml` | Push/PR, weekly | Performance audit |
+
+### 📰 Newsroom (1 workflow)
+
+| # | Workflow | File | Trigger | Purpose |
+| --- | --- | --- | --- | --- |
+| 4.4 | 📰 Newsroom | `newsroom.yml` | Manual dispatch on `main` | Collects new documents, lets Claude write articles in English and Swedish, checks them, and opens one pull request for the date |
 
 ### 🤖 Agentic Workflows (14 workflows × 2 files each = 28 files)
 

@@ -1,0 +1,176 @@
+{
+  "stage": "nfr-design",
+  "unit": "u4-article-analysis",
+  "upstream_ids": [
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR5.1",
+    "NFR6.1",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR9.1",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR1.5",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR3.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "gateway as argument, single-door test: performance-design Calls and cost"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "explicit steps, table test: performance-design Calls and cost"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "articleFits before each article, retry refusal: performance-design Calls and cost"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "plan and minimum before calls: performance-design Calls and cost"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "U1 deadline and stop reason: performance-design Time"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "expectation compared with measured runs: performance-design Time"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "5-second bound: performance-design Work on the text"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "size limits and 2-second bound: performance-design Work on the text"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "dataBlock and constant system part: security-design 1"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "allowed names and path functions: security-design 2 and 5"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "run folder required, writes inside it: security-design 5"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "allow-list for links, no tags: security-design 3"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "U1 client, safeConsole: security-design 6"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "typed builders: security-design 1"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "import test: security-design 7"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "rule-to-test table in the code plan: security-design 7"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "two end-to-end tests: security-design 7"
+    },
+    {
+      "id": "NFR9.1",
+      "status": "OK",
+      "target": "English-only check in the gate: security-design 7"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "table of maximum sizes, contract test: scalability-design"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "allSettled per article, articles in sequence: scalability-design"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "maximum sizes: scalability-design"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "plan cut at first that does not fit: scalability-design"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "results, no timer or retry: reliability-design"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "results instead of exceptions: reliability-design"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "allSettled: reliability-design"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "job ending table: reliability-design"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "file list from the folder: reliability-design Ready means complete"
+    },
+    {
+      "id": "NFR3.6",
+      "status": "OK",
+      "target": "rerun-refused stop: reliability-design Job ending"
+    }
+  ]
+}

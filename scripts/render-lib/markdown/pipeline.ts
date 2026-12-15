@@ -31,7 +31,14 @@ import { unified } from 'unified';
 import { preprocessMermaidFences } from './mermaid-preprocess.js';
 import { rehypeSlugWithPrefix } from './rehype-slug-prefixed.js';
 import { rehypeWrapTables } from './rehype-wrap-tables.js';
+import { rehypeHeadingIds } from './rehype-heading-ids.js';
 import { sanitizeSchema } from './sanitize-schema.js';
+
+/** The texts that footnotes get in a Swedish article; the defaults are English. */
+const SWEDISH_FOOTNOTES = {
+  footnoteLabel: 'Fotnoter',
+  footnoteBackLabel: (index: number): string => `Tillbaka till hänvisning ${index + 1}`,
+};
 
 /**
  * Convert the Markdown body to sanitised HTML.
@@ -53,16 +60,24 @@ import { sanitizeSchema } from './sanitize-schema.js';
  * 9. `rehype-stringify` — serialise HAST → HTML with
  *    `allowDangerousHtml: false`
  *
+ * With `headingIds` the text is a Swedish translation: between steps 4 and 5
+ * its headings get these ids by position, and the labels that GFM adds to
+ * footnotes are Swedish.
+ *
  * @returns sanitised HTML string
  */
-export async function renderMarkdownToHtml(markdownBody: string): Promise<string> {
+export async function renderMarkdownToHtml(
+  markdownBody: string,
+  { headingIds }: { readonly headingIds?: readonly string[] } = {},
+): Promise<string> {
   const preProcessed = preprocessMermaidFences(markdownBody);
 
   const processor = unified()
     .use(remarkParse)
     .use(remarkGfm)
-    .use(remarkRehype, { allowDangerousHtml: true })
+    .use(remarkRehype, { allowDangerousHtml: true, ...(headingIds === undefined ? {} : SWEDISH_FOOTNOTES) })
     .use(rehypeRaw)
+    .use(rehypeHeadingIds, { ids: headingIds ?? [] })
     .use(rehypeSlugWithPrefix)
     .use(rehypeAutolinkHeadings, {
       behavior: 'append',

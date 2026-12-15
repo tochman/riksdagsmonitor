@@ -31,6 +31,7 @@ import path from 'path';
 
 import { buildGithubBlobUrl } from '../url-helpers.js';
 import { buildArticleKeywords } from '../article-seo.js';
+import { isNewsroomDate } from '../newsroom-dates.js';
 import {
   cleanArtifactBody,
   createNarrativeNormalizationState,
@@ -283,7 +284,9 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
     .filter((f) => f !== 'README.md')
     .filter((f) => !/^article(?:\.[a-z-]+)?\.md$/i.test(f))
     .sort();
-  for (const f of allMd) {
+  // The restarted newsroom publishes nothing by accident: a file that is not
+  // in the order list is no part of its articles.
+  for (const f of isNewsroomDate(date) ? [] : allMd) {
     if (used.includes(f)) continue;
     if (AGGREGATION_ORDER.includes(f)) continue;
     readSection(f, true);
@@ -370,15 +373,19 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
   }
   const absentOrderedArtifacts = missingFromDisk;
 
-  sections.push(buildArtifactCoverageReport({
-    emittedMarkdownArtifacts: emittedRootMarkdownArtifacts,
-    perDocumentArtifacts,
-    supportingDataArtifacts,
-    supportingDataTruncatedCount,
-    absentOrderedArtifacts,
-    presentButFilteredArtifacts: presentButFiltered,
-    aliasDedupedArtifacts,
-  }));
+  // The restarted newsroom writes a few files per article, so the report
+  // would list some twenty files as absent.
+  if (!isNewsroomDate(date)) {
+    sections.push(buildArtifactCoverageReport({
+      emittedMarkdownArtifacts: emittedRootMarkdownArtifacts,
+      perDocumentArtifacts,
+      supportingDataArtifacts,
+      supportingDataTruncatedCount,
+      absentOrderedArtifacts,
+      presentButFilteredArtifacts: presentButFiltered,
+      aliasDedupedArtifacts,
+    }));
+  }
 
   const sourcesAppendix = buildSourcesAppendix(used, subfolderRepoRelPath, supportingDataArtifacts);
   if (sourcesAppendix) sections.push(sourcesAppendix);
