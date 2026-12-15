@@ -69,9 +69,10 @@ describe('safety', () => {
     expect(secretsIn([step(HEADERS), step(KEEP)])).toEqual([]);
   });
 
-  it('reaches no subscriber yet (FR5.4)', () => {
+  // Without api.netlifysdk.com the Netlify CLI says "Project not found".
+  it('reaches only these hosts, and no subscriber yet (FR5.4)', () => {
     expect(String(deploy.steps[0].with?.['allowed-endpoints']).trim().split(/\s+/).sort()).toEqual([
-      '*.netlify.app:443', 'api.github.com:443', 'api.netlify.com:443', 'codeload.github.com:443', 'github.com:443',
+      '*.netlify.app:443', 'api.github.com:443', 'api.netlify.com:443', 'api.netlifysdk.com:443', 'codeload.github.com:443', 'github.com:443',
       'objects.githubusercontent.com:443', 'registry.npmjs.org:443', 'riksdagsmonitor.netlify.app:443',
     ]);
   });

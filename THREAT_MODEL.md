@@ -3477,6 +3477,10 @@ From 2026-12-14 the site is deployed only to Netlify (`https://riksdagsmonitor.n
 | Denial of service | Netlify credits run out and the site stops until next month | Personal plan (about 50 production deploys a month); every merge that passes its checks deploys, with no approval as a throttle since 2026-12-15; queued deploys replace each other; usage checked by hand | Low-Medium |
 | Elevation of privilege | A compromised Netlify CLI release | CLI pinned in `tools/netlify-cli/package-lock.json` with integrity hashes, installed with `--ignore-scripts`; updates only through reviewed Dependabot pull requests | Medium (accepted, see below) |
 
+### Allowed host: `api.netlifysdk.com`
+
+The deploy job may reach `api.netlifysdk.com` from 2026-12-15 (US-0906). It is Netlify's own service for extensions, and the Netlify CLI asks it before every deploy which extensions the site has. The CLI sends the site and team IDs, and can send the Netlify token if Netlify has turned that on for the site. The risk is low: it is the same supplier that issued the token, the host is listed by name without a wildcard, and every other host stays blocked. The maintainer approved it on 2026-12-15.
+
 ### Accepted risk: `*.netlify.app` egress while the deploy job holds the token
 
 Each draft deploy has its own `*.netlify.app` address, which the deploy job must probe before publishing. The job therefore allows outbound traffic to any `*.netlify.app` host while the Netlify token is in its environment. A compromised package inside the pinned CLI could send the token to an attacker-controlled Netlify site. Moving the probes into a job without the token would have needed a second approval for every merge while deploys were approved by hand. The maintainer accepted this risk on 2026-12-14 (US-0906, infrastructure design Q1). The risk is limited by:

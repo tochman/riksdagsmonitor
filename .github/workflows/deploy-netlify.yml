@@ -366,6 +366,8 @@ jobs:
           egress-policy: block
           # *.netlify.app is an accepted risk (THREAT_MODEL.md): the draft
           # address has a new name for every deploy and must be probed.
+          # api.netlifysdk.com is Netlify's extension service: the CLI asks it
+          # before a deploy, and says "Project not found" when it is blocked.
           allowed-endpoints: >
             api.github.com:443
             codeload.github.com:443
@@ -373,6 +375,7 @@ jobs:
             objects.githubusercontent.com:443
             registry.npmjs.org:443
             api.netlify.com:443
+            api.netlifysdk.com:443
             riksdagsmonitor.netlify.app:443
             *.netlify.app:443
 

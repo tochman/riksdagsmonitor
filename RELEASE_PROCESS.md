@@ -524,7 +524,7 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 | Verify build artifacts / Mermaid runtime | The build output is incomplete | Fix the build; nothing was uploaded |
 | Download site | The build expired (the deploy was run again later than 3 days after it) | Re-run the workflow |
 | Check the Netlify token | The token expired or was revoked | [Token renewal](#token-renewal), then re-run |
-| Upload a draft deploy | Netlify refused the upload (for example credits used up) | Check Netlify → Usage and the log |
+| Upload a draft deploy | Netlify refused the upload (for example credits used up). "Project not found" can also mean that a host the CLI needs is blocked | Check Netlify → Usage and the log. Search the log for `domain not allowed`, and add the host by name if it is Netlify's own |
 | Probe the draft | The draft does not serve the Mermaid runtime | Nothing was published; investigate the build |
 | Publish the draft / Verify the published deploy | Publishing failed or production serves another deploy | Check Netlify → Deploys; restore the restore target if needed |
 | Probe production | Production does not serve the Mermaid runtime | [Rollback](#rollback) to the restore target |
