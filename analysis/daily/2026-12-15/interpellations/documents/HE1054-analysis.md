@@ -1,0 +1,3 @@
+# HE1054
+
+Interpellation HE1054, numbered 2026/27:54, asks Social Minister Lina Nordquist (L) whether she will start work on a new joint strategy for policy on alcohol, narcotics, doping, tobacco and gambling. Such a strategy sets shared national goals for prevention and treatment. Organisations in addiction care and public health, and the authorities that follow such goals, are the groups most directly touched. The planned answer date is 12 January 2027, which is also the last day for an answer. A clear yes or no from the minister would show whether the field keeps working without a joint plan in 2027.

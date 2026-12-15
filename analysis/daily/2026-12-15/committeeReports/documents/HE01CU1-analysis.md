@@ -1,0 +1,3 @@
+# HE01CU1
+
+HE01CU1 covers community planning, housing supply, construction and consumer policy, at about SEK 2.1 billion for 2027. The committee accepts that the government may issue credit guarantees of up to SEK 8 billion, counting earlier guarantees. These cover new housing, the replacement of municipal guarantees and loans to co-operative rental associations. Builders, these associations and municipalities with guarantees are affected. The Left Party files a reservation on the housing target in HE01CU1. The Social Democrats, the Left Party and the Green Party abstain on the budget decision. The chamber decision is planned for 16 December 2026.
