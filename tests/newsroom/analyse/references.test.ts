@@ -67,6 +67,18 @@ describe('links', () => {
   });
 });
 
+describe('an e-mail address in running text', () => {
+  // The renderer makes a link of it, so it is an address nobody gave the writer.
+  it.each(['Write to anna.andersson@riksdagen.se today', 'Mail (a+b@example.co.uk).', '**x_y@example.se**', '| a@example.se |', 'mailto:a@example.se'])('is refused: %s', (text) => {
+    expect(check(text)).toHaveLength(1);
+    expect(check(text)[0]).toMatch(/^risk-assessment\.md: the e-mail address \S+@\S+[a-z] is not allowed$/);
+  });
+
+  it.each(['@riksdagen', 'a @ b.se', 'user@localhost', 'See https://data.riksdagen.se/@a.b/x', 'at 5@3.'])('is not seen in %s', (text) => {
+    expect(check(text).filter((line) => line.includes('e-mail'))).toEqual([]);
+  });
+});
+
 describe('form', () => {
   it.each([
     ['a tag', 'Text with <b>bold</b>.', 'HTML tags are not allowed: b, /b'],
@@ -97,7 +109,7 @@ describe('the title', () => {
 });
 
 describe('hostile texts of 120,000 characters', () => {
-  it.each(['<', '[', '](', '<<<', '(', 'h', 'h1', '2026/27:', '9', 'https://', '<a ', '`', '![', '<!--', '> ', 'www.', '[x]: ', '```\n', '&#', '# ', '2026/27:a'])(
+  it.each(['<', '[', '](', '<<<', '(', 'h', 'h1', '2026/27:', '9', 'https://', '<a ', '`', '![', '<!--', '> ', 'www.', '[x]: ', '```\n', '&#', '# ', '2026/27:a', 'a@', '@', 'a@b.', 'a@b-'])(
     'handles a run of %j within 2 seconds',
     (piece) => {
       const text = piece.repeat(Math.floor(120_000 / piece.length));

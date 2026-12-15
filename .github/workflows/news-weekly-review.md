@@ -13,7 +13,7 @@ imports:
   - ../prompts/07-commit-and-pr.md
   - ../prompts/ext/tier-c-aggregation.md
 on:
-  schedule: weekly on saturday around 9:00
+  # Schedule removed: newsroom.yml replaces this workflow. It can still be started by hand.
   workflow_dispatch:
     inputs:
       article_date:

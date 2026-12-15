@@ -1585,15 +1585,16 @@ describe('render-lib — aggregateAnalysis edge cases', () => {
 
   it('appends unknown supplementary *.md after the core order alphabetically', () => {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rm-render-edge-'));
-    const sub = path.join(tmp, '2099-01-01', 'supp');
+    // Dated before 2026-12-15: later articles publish no unknown files.
+    const sub = path.join(tmp, '2026-06-01', 'supp');
     fs.mkdirSync(sub, { recursive: true });
     fs.writeFileSync(path.join(sub, 'executive-brief.md'), '# EB\n\nLede.\n');
     fs.writeFileSync(path.join(sub, 'zebra-appendix.md'), '# Z\n\nzebra content.\n');
     fs.writeFileSync(path.join(sub, 'pestle-analysis.md'), '# P\n\npestle content.\n');
     const result = aggregateAnalysis({
       subfolderAbsPath: sub,
-      subfolderRepoRelPath: 'analysis/daily/2099-01-01/supp',
-      date: '2099-01-01',
+      subfolderRepoRelPath: 'analysis/daily/2026-06-01/supp',
+      date: '2026-06-01',
       subfolder: 'supp',
     });
     // Both unknown artifacts appear.

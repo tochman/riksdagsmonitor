@@ -1,0 +1,325 @@
+# Newsroom: writes news articles about the Riksdag in English and Swedish.
+#
+# Three jobs follow each other. Each one hands the run folder to the next.
+#   collect  reads new documents from the Riksdag and other public sources. No key, no write access.
+#   analyse  lets Claude write the articles, checks them and translates them. It alone has the Claude key.
+#   publish  makes the pages and opens one pull request for the date. It alone may write to the repository.
+# Nothing is merged here. A person reads the pull request and merges it.
+#
+# How to start it: Actions, Newsroom, "Run workflow", on the branch main. Both inputs may stay as they are.
+# If publish fails, use "Re-run failed jobs". Analyse refuses a second attempt, so that it does not cost twice:
+# after a failure there, start a new run.
+#
+# What must be set up once:
+#   - The environment "newsroom", limited to the branch main, with the secret ANTHROPIC_API_KEY.
+#   - Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests".
+#
+# The schedule: there is none yet. After three measured runs that each cost less than $4, add this below "on:"
+# and change the test in tests/workflows/newsroom.test.ts to expect it. It means 06:00 UTC, Monday to Friday.
+#   schedule:
+#     - cron: '0 6 * * 1-5'
+#
+# The list of hosts: every job may reach only the hosts it names. STORAGE_HOSTS is where GitHub keeps the run
+# folder between the jobs. It was read on 2026-12-15 from https://api.github.com/meta, under
+# domains.actions_inbound.full_domains: the names that start with "productionresultssa". If an upload or a
+# download fails because a host is blocked, read the list again and replace it here.
+
+name: Newsroom
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Write about the days before this date (YYYY-MM-DD). Empty means today.'
+        type: string
+        required: false
+        default: ''
+      election:
+        description: 'Write one article about the election and the forming of a government instead.'
+        type: boolean
+        required: false
+        default: false
+
+# Each job asks for exactly what it needs.
+permissions: {}
+
+# One run at a time. A second one waits, so that two runs never work on the same pull request.
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+
+env:
+  STORAGE_HOSTS: >-
+    productionresultssa0.blob.core.windows.net:443 productionresultssa1.blob.core.windows.net:443
+    productionresultssa2.blob.core.windows.net:443 productionresultssa3.blob.core.windows.net:443
+    productionresultssa4.blob.core.windows.net:443 productionresultssa5.blob.core.windows.net:443
+    productionresultssa6.blob.core.windows.net:443 productionresultssa7.blob.core.windows.net:443
+    productionresultssa8.blob.core.windows.net:443 productionresultssa9.blob.core.windows.net:443
+    productionresultssa10.blob.core.windows.net:443 productionresultssa11.blob.core.windows.net:443
+    productionresultssa12.blob.core.windows.net:443 productionresultssa13.blob.core.windows.net:443
+    productionresultssa14.blob.core.windows.net:443 productionresultssa15.blob.core.windows.net:443
+    productionresultssa16.blob.core.windows.net:443 productionresultssa17.blob.core.windows.net:443
+    productionresultssa18.blob.core.windows.net:443 productionresultssa19.blob.core.windows.net:443
+    productionresultssa30.blob.core.windows.net:443 productionresultssa31.blob.core.windows.net:443
+    productionresultssa32.blob.core.windows.net:443 productionresultssa33.blob.core.windows.net:443
+    productionresultssa34.blob.core.windows.net:443 productionresultssa35.blob.core.windows.net:443
+    productionresultssa36.blob.core.windows.net:443 productionresultssa37.blob.core.windows.net:443
+    productionresultssa38.blob.core.windows.net:443 productionresultssa39.blob.core.windows.net:443
+    productionresultssa40.blob.core.windows.net:443 productionresultssa41.blob.core.windows.net:443
+    productionresultssa42.blob.core.windows.net:443 productionresultssa43.blob.core.windows.net:443
+    productionresultssa44.blob.core.windows.net:443 productionresultssa45.blob.core.windows.net:443
+    productionresultssa46.blob.core.windows.net:443 productionresultssa47.blob.core.windows.net:443
+    productionresultssa48.blob.core.windows.net:443 productionresultssa49.blob.core.windows.net:443
+    productionresultssa100.blob.core.windows.net:443 productionresultssa101.blob.core.windows.net:443
+    productionresultssa102.blob.core.windows.net:443 productionresultssa103.blob.core.windows.net:443
+    productionresultssa104.blob.core.windows.net:443 productionresultssa105.blob.core.windows.net:443
+    productionresultssa106.blob.core.windows.net:443 productionresultssa107.blob.core.windows.net:443
+    productionresultssa108.blob.core.windows.net:443 productionresultssa109.blob.core.windows.net:443
+    productionresultssa110.blob.core.windows.net:443 productionresultssa111.blob.core.windows.net:443
+    productionresultssa112.blob.core.windows.net:443 productionresultssa113.blob.core.windows.net:443
+    productionresultssa114.blob.core.windows.net:443 productionresultssa115.blob.core.windows.net:443
+    productionresultssa116.blob.core.windows.net:443 productionresultssa117.blob.core.windows.net:443
+    productionresultssa118.blob.core.windows.net:443 productionresultssa119.blob.core.windows.net:443
+    productionresultssa120.blob.core.windows.net:443 productionresultssa121.blob.core.windows.net:443
+    productionresultssa122.blob.core.windows.net:443 productionresultssa123.blob.core.windows.net:443
+    productionresultssa124.blob.core.windows.net:443 productionresultssa125.blob.core.windows.net:443
+    productionresultssa126.blob.core.windows.net:443 productionresultssa127.blob.core.windows.net:443
+    productionresultssa128.blob.core.windows.net:443 productionresultssa129.blob.core.windows.net:443
+    productionresultssa130.blob.core.windows.net:443 productionresultssa131.blob.core.windows.net:443
+    productionresultssa132.blob.core.windows.net:443 productionresultssa133.blob.core.windows.net:443
+    productionresultssa134.blob.core.windows.net:443 productionresultssa135.blob.core.windows.net:443
+    productionresultssa136.blob.core.windows.net:443 productionresultssa137.blob.core.windows.net:443
+    productionresultssa138.blob.core.windows.net:443 productionresultssa139.blob.core.windows.net:443
+    productionresultssa140.blob.core.windows.net:443 productionresultssa141.blob.core.windows.net:443
+    productionresultssa142.blob.core.windows.net:443 productionresultssa143.blob.core.windows.net:443
+    productionresultssa144.blob.core.windows.net:443 productionresultssa145.blob.core.windows.net:443
+    productionresultssa146.blob.core.windows.net:443 productionresultssa147.blob.core.windows.net:443
+    productionresultssa148.blob.core.windows.net:443 productionresultssa149.blob.core.windows.net:443
+    productionresultssa150.blob.core.windows.net:443 productionresultssa151.blob.core.windows.net:443
+    productionresultssa152.blob.core.windows.net:443 productionresultssa153.blob.core.windows.net:443
+    productionresultssa154.blob.core.windows.net:443 productionresultssa155.blob.core.windows.net:443
+    productionresultssa156.blob.core.windows.net:443 productionresultssa157.blob.core.windows.net:443
+    productionresultssa158.blob.core.windows.net:443 productionresultssa159.blob.core.windows.net:443
+    productionresultssa160.blob.core.windows.net:443 productionresultssa161.blob.core.windows.net:443
+    productionresultssa162.blob.core.windows.net:443 productionresultssa163.blob.core.windows.net:443
+    productionresultssa164.blob.core.windows.net:443 productionresultssa165.blob.core.windows.net:443
+    productionresultssa166.blob.core.windows.net:443 productionresultssa167.blob.core.windows.net:443
+    productionresultssa168.blob.core.windows.net:443 productionresultssa169.blob.core.windows.net:443
+    productionresultssa170.blob.core.windows.net:443 productionresultssa171.blob.core.windows.net:443
+    productionresultssa172.blob.core.windows.net:443 productionresultssa173.blob.core.windows.net:443
+    productionresultssa174.blob.core.windows.net:443 productionresultssa175.blob.core.windows.net:443
+    productionresultssa176.blob.core.windows.net:443 productionresultssa177.blob.core.windows.net:443
+    productionresultssa178.blob.core.windows.net:443 productionresultssa179.blob.core.windows.net:443
+    productionresultssa180.blob.core.windows.net:443 productionresultssa181.blob.core.windows.net:443
+    productionresultssa182.blob.core.windows.net:443 productionresultssa183.blob.core.windows.net:443
+    productionresultssa184.blob.core.windows.net:443 productionresultssa185.blob.core.windows.net:443
+    productionresultssa186.blob.core.windows.net:443 productionresultssa187.blob.core.windows.net:443
+    productionresultssa188.blob.core.windows.net:443 productionresultssa189.blob.core.windows.net:443
+    productionresultssa190.blob.core.windows.net:443 productionresultssa191.blob.core.windows.net:443
+    productionresultssa192.blob.core.windows.net:443 productionresultssa193.blob.core.windows.net:443
+    productionresultssa194.blob.core.windows.net:443 productionresultssa195.blob.core.windows.net:443
+    productionresultssa196.blob.core.windows.net:443 productionresultssa197.blob.core.windows.net:443
+    productionresultssa198.blob.core.windows.net:443 productionresultssa199.blob.core.windows.net:443
+
+# The run folder is outside the checkout, so that its files never count as changes to the repository. Packages
+# are installed without their install scripts: the newsroom works without them, and they are the easiest way in
+# for a hostile package.
+jobs:
+  collect:
+    name: Collect documents
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          # The last eight are ALLOWED_HOSTS in scripts/newsroom/collect/hosts.ts. A test compares the two lists.
+          allowed-endpoints: >-
+            ${{ env.STORAGE_HOSTS }}
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            results-receiver.actions.githubusercontent.com:443
+            riksdag-regering-ai.onrender.com:443
+            scb-mcp.onrender.com:443
+            www.imf.org:443
+            api.imf.org:443
+            www.riksbank.se:443
+            riksbank.se:443
+            www.val.se:443
+            resultat.val.se:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # The inputs are passed as environment variables, never as part of a command. Collect checks them.
+      - name: Collect
+        env:
+          NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-run
+          NEWSROOM_TRIGGER: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
+          NEWSROOM_DATE: ${{ inputs.date }}
+          NEWSROOM_ELECTION: ${{ inputs.election }}
+        run: npx --no-install tsx scripts/newsroom/collect.ts
+
+      - name: Keep the run folder
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: newsroom-collect
+          path: ${{ runner.temp }}/newsroom-run
+          overwrite: true
+          retention-days: 90
+
+  analyse:
+    name: Write and check articles
+    needs: collect
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    environment: newsroom
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >-
+            ${{ env.STORAGE_HOSTS }}
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            results-receiver.actions.githubusercontent.com:443
+            api.anthropic.com:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Get the run folder from collect
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: newsroom-collect
+          path: ${{ runner.temp }}/newsroom-run
+
+      # The only step that gets the key.
+      - name: Analyse
+        env:
+          NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-run
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npx --no-install tsx scripts/newsroom/analyse.ts
+
+      - name: Keep the run folder
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: newsroom-analyse
+          path: ${{ runner.temp }}/newsroom-run
+          overwrite: true
+          retention-days: 90
+
+  publish:
+    name: Open the pull request
+    needs: analyse
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >-
+            ${{ env.STORAGE_HOSTS }}
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            registry.npmjs.org:443
+            results-receiver.actions.githubusercontent.com:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # Always what analyse left, also when this job is started again after a failure.
+      - name: Get the run folder from analyse
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: newsroom-analyse
+          path: ${{ runner.temp }}/newsroom-run
+
+      # Makes the pages from the articles' text. It gets no token, because it runs the site's code on that text.
+      - name: Prepare the articles
+        id: prepare
+        env:
+          NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-run
+        run: npx --no-install tsx scripts/newsroom/publish/prepare.ts
+
+      # The only step that gets the token. It runs git and gh, and nothing that reads an article.
+      - name: Push and open the pull request
+        if: steps.prepare.outputs.ready == 'true'
+        env:
+          NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-run
+          GH_TOKEN: ${{ github.token }}
+        run: npx --no-install tsx scripts/newsroom/publish/push.ts
+
+      - name: Keep the run folder
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: newsroom-publish
+          path: ${{ runner.temp }}/newsroom-run
+          overwrite: true
+          retention-days: 90

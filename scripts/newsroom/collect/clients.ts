@@ -264,3 +264,6 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     fetchValse,
   };
 }
+
+/** Says that the clients reach the real sources; only then may the articles be published. */
+createCollectClients.origin = 'live' as const;

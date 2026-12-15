@@ -31,6 +31,7 @@ import path from 'path';
 
 import { buildGithubBlobUrl } from '../url-helpers.js';
 import { buildArticleKeywords } from '../article-seo.js';
+import { isNewsroomDate } from '../newsroom-dates.js';
 import {
   cleanArtifactBody,
   createNarrativeNormalizationState,
@@ -57,14 +58,6 @@ import { buildArtifactCoverageReport, buildSourcesAppendix } from './sources-app
 // of intermediate JSON files) from bloating the rendered article and
 // the `artifactsUsed` payload.
 const MAX_SUPPORTING_DATA_ARTIFACTS = 100;
-
-/**
- * First date whose articles have no coverage report. The restarted newsroom
- * writes a few files per article, so the report would list some twenty files
- * as absent. The rule goes by date and not by folder content, because old
- * folders are assembled again on every build.
- */
-const FIRST_DATE_WITHOUT_COVERAGE_REPORT = '2026-12-15';
 
 /**
  * Inputs to {@link aggregateAnalysis}. All four required fields provide
@@ -291,7 +284,9 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
     .filter((f) => f !== 'README.md')
     .filter((f) => !/^article(?:\.[a-z-]+)?\.md$/i.test(f))
     .sort();
-  for (const f of allMd) {
+  // The restarted newsroom publishes nothing by accident: a file that is not
+  // in the order list is no part of its articles.
+  for (const f of isNewsroomDate(date) ? [] : allMd) {
     if (used.includes(f)) continue;
     if (AGGREGATION_ORDER.includes(f)) continue;
     readSection(f, true);
@@ -378,7 +373,9 @@ export function aggregateAnalysis(input: AggregationInput): AggregationResult {
   }
   const absentOrderedArtifacts = missingFromDisk;
 
-  if (date < FIRST_DATE_WITHOUT_COVERAGE_REPORT) {
+  // The restarted newsroom writes a few files per article, so the report
+  // would list some twenty files as absent.
+  if (!isNewsroomDate(date)) {
     sections.push(buildArtifactCoverageReport({
       emittedMarkdownArtifacts: emittedRootMarkdownArtifacts,
       perDocumentArtifacts,

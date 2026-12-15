@@ -146,15 +146,19 @@ function isTranslationSummary(value: unknown): value is TranslationSummary {
     && (value.mismatches === undefined || isListOf(value.mismatches, MAX_MISMATCH_LINES, (line) => isText(line, MAX_DETAIL_CHARS)));
 }
 
-/** A file name U5 may publish: in the folder or its `documents/`, never outside it. */
 const PUBLISHED_FILE = /^(?:documents\/)?[A-Za-z0-9_-]+(?:\.sv)?\.md$/;
+
+/** True for a file name U5 may publish: in the folder or its `documents/`, never outside it. */
+export function isPublishedFile(value: unknown): value is string {
+  return typeof value === 'string' && PUBLISHED_FILE.test(value);
+}
 
 /** A ready outcome has everything that is published, and proof that it passed. */
 function isReady(value: Record<string, unknown>): boolean {
   const { documentType, folder, files, title, gate, translation } = value;
   return value.reason === undefined
     && folder === `articles/${String(documentType)}`
-    && isListOf(files, MAX_FILES, (file) => typeof file === 'string' && PUBLISHED_FILE.test(file))
+    && isListOf(files, MAX_FILES, isPublishedFile)
     && files.includes(ARTICLE_FILE)
     && files.includes(SWEDISH_ARTICLE_FILE)
     && title !== undefined

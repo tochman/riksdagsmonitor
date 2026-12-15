@@ -42,6 +42,7 @@ export async function main(env: Readonly<Record<string, string | undefined>> = p
     env,
     clock,
     clients: createCollectClients(),
+    origin: createCollectClients.origin,
   });
   if (env.GITHUB_STEP_SUMMARY !== undefined && env.GITHUB_STEP_SUMMARY !== '') fs.appendFileSync(env.GITHUB_STEP_SUMMARY, result.summary);
   safeConsole.info(`newsroom collect: ${result.report.outcome}${result.report.reason === undefined ? '' : ` (${result.report.reason})`}`);

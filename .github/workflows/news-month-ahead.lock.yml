@@ -70,8 +70,6 @@
 
 name: "News: Month Ahead"
 on:
-  schedule:
-    - cron: "0 8 1 * *"
   workflow_dispatch:
     inputs:
       aw_context:

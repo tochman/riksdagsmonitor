@@ -95,3 +95,6 @@ export function createGateway(options: CreateGatewayOptions): ClaudeGateway {
   const sdk = new Anthropic({ apiKey, maxRetries: 0, timeout: CALL_TIMEOUT_MS });
   return new ClaudeGateway({ ...options, client: wrapSdk(sdk) });
 }
+
+/** Says that the gateway reaches the real Claude; only then may the articles be published. */
+createGateway.origin = 'live' as const;

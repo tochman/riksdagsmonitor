@@ -28,6 +28,15 @@ describe('redactString', () => {
     expect(redactString('token=custom-secret-value-1234;')).toBe(REDACTED);
   });
 
+  it('replaces a string holding any one of several secrets', () => {
+    setRedactionSecret('first-secret', undefined, '', 'second-secret');
+    expect(redactString('a first-secret b')).toBe(REDACTED);
+    expect(redactString('a second-secret b')).toBe(REDACTED);
+    expect(redactString('neither')).toBe('neither');
+    setRedactionSecret('third-secret');
+    expect(redactString('a first-secret b')).toBe('a first-secret b');
+  });
+
   it('leaves other strings unchanged', () => {
     expect(redactString('rate_limit_error')).toBe('rate_limit_error');
     expect(redactString('')).toBe('');

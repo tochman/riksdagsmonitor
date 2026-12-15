@@ -34,7 +34,7 @@ Tests: `tests/newsroom/analyse/` (16 test files and 3 helpers), `tests/newsroom/
 
 - **The steps of an article are written out one by one**, with no loop, so the number of calls can be read in the code: one per role, one writer call, at most one repair, and U3's one or two.
 - **Everything that can be wrong before the first call is read first**: bundle, guides, banned phrases and prices. Such an error costs nothing.
-- **The writer's instructions state what the gate checks**, with some margin: a reference in every 120 words (the gate allows 160), a title of 30 to 70 characters, an opening paragraph of 200 to 600.
+- **The writer's instructions state what the gate checks**, with some margin: a reference in every 120 words (the check starts from one in 200), a title of 30 to 70 characters, an opening paragraph of 200 to 600.
 - **Outcomes are recorded after every article**, always the whole list, so an error later keeps the finished ones.
 - **After a refusal that is final for the run** (budget, monthly limit, time) no repair call is tried.
 

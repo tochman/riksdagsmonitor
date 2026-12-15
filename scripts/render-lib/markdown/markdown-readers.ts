@@ -1,18 +1,25 @@
 /**
- * @module scripts/newsroom/translate/markdown-readers
- * @description Reads from an article's Markdown what the check compares
- * (BR2.1, BR2.2, BR2.5, NFR4.4). The text is read once, line by line: first
+ * @module Infrastructure/RenderLib/Markdown/MarkdownReaders
+ * @description Reads from an article's Markdown what the newsroom's
+ * translation check compares, and where its headings stand, so that the
+ * renderer and the check agree on them. It stands here because the renderer
+ * must not import the newsroom. The text is read once, line by line: first
  * fences and comments are taken out, then the rest is cut into segments
  * (headings, table rows, paragraphs, list items), and links and tags are read
  * from those. Where Markdown is ambiguous, the reader counts rather than
  * hides, so a doubt shows up as a mismatch. All work is linear or bounded,
- * because the text may be hostile (NFR2.1, security-design §5).
+ * because the text may be hostile.
  */
 
 /** One heading, with its level from 1 to 6. */
 export interface Heading {
   level: number;
   text: string;
+}
+
+/** A heading with the line it starts on, counted from 0. */
+export interface HeadingLine extends Heading {
+  line: number;
 }
 
 /** One fenced block. `firstLine` and `labels` are read for diagrams only. */
@@ -183,7 +190,7 @@ function isThematicBreak(line: string): boolean {
 }
 
 interface Structure {
-  headings: Heading[];
+  headings: HeadingLine[];
   tableRows: number;
   segments: Segment[];
 }
@@ -193,7 +200,7 @@ const STARTS_WITH_TAG = /^\s*<\/?[A-Za-z][A-Za-z0-9-]*(?:[\s/>]|$)/;
 /** Cuts the lines into headings, table rows, paragraphs and list items. */
 function readStructure(lines: readonly string[]): Structure {
   const structure: Structure = { headings: [], tableRows: 0, segments: [] };
-  let open: { lines: string[]; listItem: boolean; quoted: boolean } | undefined;
+  let open: { lines: string[]; first: number; listItem: boolean; quoted: boolean } | undefined;
 
   const addSegment = (text: string, block: boolean): void => {
     structure.segments.push({ text, block, html: STARTS_WITH_TAG.test(text) });
@@ -202,12 +209,12 @@ function readStructure(lines: readonly string[]): Structure {
     if (open !== undefined) addSegment(open.lines.join('\n'), true);
     open = undefined;
   };
-  const addHeading = (level: number, text: string): void => {
-    structure.headings.push({ level, text });
+  const addHeading = (level: number, text: string, line: number): void => {
+    structure.headings.push({ level, text, line });
     addSegment(text, false);
   };
 
-  for (const line of lines) {
+  for (const [index, line] of lines.entries()) {
     // A tag broken over two lines: this `>` ends it and starts no quote.
     if (line.trimStart().startsWith('>') && /<[A-Za-z/][^<>]*$/.test(open?.lines.at(-1) ?? '')) {
       open?.lines.push(line);
@@ -220,9 +227,9 @@ function readStructure(lines: readonly string[]): Structure {
     }
     const underline = /^ {0,3}(=+|-+)[ \t]*$/.exec(content);
     if (underline !== null && open !== undefined && !open.listItem && !listItem && quoted === open.quoted) {
-      const title = open.lines.join(' ').trim();
+      const { lines: title, first } = open;
       open = undefined;
-      addHeading(underline[1][0] === '=' ? 1 : 2, title);
+      addHeading(underline[1][0] === '=' ? 1 : 2, title.join(' ').trim(), first);
       continue;
     }
     if (isThematicBreak(line) || isThematicBreak(content)) {
@@ -232,7 +239,7 @@ function readStructure(lines: readonly string[]): Structure {
     const heading = /^ {0,3}(#{1,6})(?:[ \t]|$)/.exec(content);
     if (heading !== null) {
       flush();
-      addHeading(heading[1].length, content.slice(heading[0].length).trim());
+      addHeading(heading[1].length, content.slice(heading[0].length).trim(), index);
       continue;
     }
     if (content.trimStart().startsWith('|')) {
@@ -242,7 +249,7 @@ function readStructure(lines: readonly string[]): Structure {
       continue;
     }
     if (listItem || (quoted && open?.quoted !== true) || STARTS_WITH_TAG.test(content)) flush();
-    open ??= { lines: [], listItem, quoted };
+    open ??= { lines: [], first: index, listItem, quoted };
     open.lines.push(text);
   }
   flush();
@@ -380,6 +387,11 @@ function readFence({ language, lines }: Regions['fences'][number]): Fence {
   return { language, firstLine: firstLine.split(/\stitle\s/)[0].trim(), numbers, labels: diagramLabels(lines) };
 }
 
+/** The headings of a text in order, each with its line. */
+export function readHeadingLines(text: string): HeadingLine[] {
+  return readStructure(splitRegions(text).lines).headings;
+}
+
 /** Reads everything the check compares from one Markdown text. */
 export function readMarkdown(text: string): MarkdownText {
   const regions = splitRegions(text);
@@ -393,7 +405,7 @@ export function readMarkdown(text: string): MarkdownText {
   takeLinks(regions.comments.join('\n'), links);
   for (const fence of regions.fences) takeAddresses(fence.lines.join('\n'), links);
   return {
-    headings,
+    headings: headings.map(({ level, text: title }) => ({ level, text: title })),
     links,
     tags,
     tableRows,

@@ -14,6 +14,7 @@ import { openJournal } from '../run-log/journal.js';
 import { safeConsole } from '../run-log/redact.js';
 import { withRunLog, type RunLog } from '../run-log/run-log.js';
 import type { Clock } from '../shared/clock.js';
+import { originOf } from '../shared/origin.js';
 import type { RunLogRecord, StopReason } from '../shared/types.js';
 import { produceArticle, type ArticleDeps } from './article.js';
 import type { FileOps } from './files.js';
@@ -21,6 +22,7 @@ import type { ArticleOutcome, SkipReason } from './outcome.js';
 import { planArticles, type PlannedArticle } from './plan.js';
 import { readGuides } from './roles.js';
 import { renderAnalyseSummary } from './summary.js';
+import { writerInstructions } from './writer.js';
 
 /** What a gateway is built from. */
 export interface GatewayParts {
@@ -29,14 +31,17 @@ export interface GatewayParts {
   stopReason: () => StopReason;
 }
 
+/** Builds the gateway; the real one carries `origin: 'live'`, and a test's carries none. */
+export type GatewayFactory = ((parts: GatewayParts) => Pick<ClaudeGateway, 'callClaude'>) & { origin?: 'live' };
+
 /** What the job needs. */
 export interface AnalyseJobOptions {
   runDir: string;
   clock: Clock;
   /** GITHUB_RUN_ATTEMPT; above 1 the run log allows no Claude call. */
   runAttempt?: number;
-  /** Builds the gateway; called only when there is something to write. */
-  createGateway: (parts: GatewayParts) => Pick<ClaudeGateway, 'callClaude'>;
+  /** Called only when there is something to write. */
+  createGateway: GatewayFactory;
   /** Where the published articles are. */
   repoRoot?: string;
   ops?: FileOps;
@@ -111,6 +116,7 @@ async function analyse(log: RunLog, options: AnalyseJobOptions): Promise<void> {
   const guides = readGuides();
   const bannedPhrases = loadBannedPhrases();
   if (bannedPhrases === null) throw new Error('the list of banned phrases cannot be read');
+  writerInstructions(bannedPhrases);
   const prices = loadPriceTable();
 
   const journal = openJournal(runDir);
@@ -133,6 +139,8 @@ export async function runAnalyseJob(options: AnalyseJobOptions): Promise<Analyse
     await withRunLog({ runDir, job: 'analyse', clock, runAttempt }, (log) => {
       // The log is closed, and its calls folded in, when withRunLog returns or throws.
       record = log.record;
+      // Before anything can stop the job: publish refuses a ready article without this mark.
+      log.setFields({ claudeFrom: originOf(options.createGateway.origin) });
       return analyse(log, options);
     });
     return { exitCode: 0, summary: renderAnalyseSummary(record) };

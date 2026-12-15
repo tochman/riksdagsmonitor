@@ -69,8 +69,6 @@
 
 name: "News: Monthly Review"
 on:
-  schedule:
-    - cron: "0 10 28 * *"
   workflow_dispatch:
     inputs:
       aw_context:

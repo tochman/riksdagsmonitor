@@ -17,7 +17,8 @@ import {
 import { ELECTION_SET_TYPE, type BundleDocument } from '../bundle/types.js';
 import { oneLine } from '../translate/types.js';
 import type { ArticleType } from './outcome.js';
-import { rolesFor, type RoleDefinition } from './roles.js';
+import { isPlainAddress } from './references.js';
+import { rolesFor,type RoleDefinition } from './roles.js';
 
 /** Most documents in the writer's list, and its most characters as one JSON line per document. */
 export const MAX_WRITER_DOCUMENTS = 30;
@@ -34,7 +35,8 @@ export interface WriterDocument {
   organ?: string;
   authors?: string[];
   date: string;
-  address: string;
+  /** Missing when the source gave none that an article may hold. */
+  address?: string;
 }
 
 /** One article to write. */
@@ -101,7 +103,8 @@ export function writerDocuments(documents: readonly BundleDocument[]): WriterDoc
       ...(doc.organ === undefined ? {} : { organ: oneLine(doc.organ) }),
       ...(doc.authors === undefined ? {} : { authors: doc.authors.slice(0, MAX_LISTED_AUTHORS).map((author) => oneLine(author)) }),
       date: doc.published,
-      address: doc.sourceUrl,
+      // An address that the check would refuse would only make the article fail.
+      ...(isPlainAddress(doc.sourceUrl) ? { address: doc.sourceUrl } : {}),
     };
     length += JSON.stringify(entry).length + (list.length === 0 ? 0 : 1);
     if (length > MAX_WRITER_LIST_CHARS) break;

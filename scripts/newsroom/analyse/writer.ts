@@ -13,7 +13,7 @@ import type { Handoff } from './handoff.js';
 import type { ArticleType, GateResult } from './outcome.js';
 import { MAX_NOTES, type ArticleParts } from './parts.js';
 import type { WriterDocument } from './plan.js';
-import { MAX_ARTICLE_TITLE_CHARS, givenReferences, type References } from './references.js';
+import { MAX_ARTICLE_TITLE_CHARS, givenReferences, isPlainAddress, type References } from './references.js';
 
 /** Largest system part, the list of phrases included. */
 export const MAX_WRITER_SYSTEM_CHARS = 12_000;
@@ -123,6 +123,11 @@ function lengthText(documentType: ArticleType): string {
     : 'Length: 1,500 to 2,500 words over all files together.';
 }
 
+/** A handoff as the writer sees it, without an evidence address that the check would refuse. */
+function handoffText(handoff: Handoff): string {
+  return JSON.stringify(handoff, (key, value: unknown) => (key === 'url' && typeof value === 'string' && !isPlainAddress(value) ? undefined : value));
+}
+
 function firstMessage({ documentType, runDate, documents, parts, handoffs }: WriterInput): string {
   const { required, notes, minNotes } = parts;
   return [
@@ -133,13 +138,25 @@ function firstMessage({ documentType, runDate, documents, parts, handoffs }: Wri
     ]),
     lengthText(documentType),
     dataBlock('DOCUMENTS', documents.map((entry) => JSON.stringify(entry)).join('\n')),
-    ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, JSON.stringify(handoff))),
+    ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, handoffText(handoff))),
   ].join('\n\n');
 }
 
-function request({ bannedPhrases }: WriterInput, parts: readonly string[]): ClaudeRequest {
+/**
+ * The writer's instructions with the phrases to avoid. The job asks for them
+ * before its first call, because a longer list of phrases can make them too
+ * long for the caps the calls are planned with.
+ */
+export function writerInstructions(bannedPhrases: readonly string[]): string {
   const system = INSTRUCTIONS.replace('%PHRASES%', () => bannedPhrases.map((phrase) => `"${phrase}"`).join(', '));
-  return { system, messages: [{ role: 'user', content: parts.join('\n\n') }] };
+  if (system.length > MAX_WRITER_SYSTEM_CHARS) {
+    throw new Error(`the writer's instructions have ${system.length} characters, and at most ${MAX_WRITER_SYSTEM_CHARS} are allowed`);
+  }
+  return system;
+}
+
+function request({ bannedPhrases }: WriterInput, parts: readonly string[]): ClaudeRequest {
+  return { system: writerInstructions(bannedPhrases), messages: [{ role: 'user', content: parts.join('\n\n') }] };
 }
 
 /** The request of the first attempt (BR2.1). */
@@ -202,6 +219,7 @@ export function writerGiven({ documents, handoffs }: WriterInput): References {
       ...handoffs.flatMap(({ summary, findings, openQuestions }) => [summary, ...findings.map(({ statement }) => statement), ...openQuestions]),
       ...evidence.flatMap(({ source, excerpt }) => [source, excerpt]),
     ],
-    addresses: [...documents.map(({ address }) => address), ...evidence.flatMap(({ url }) => (url === undefined ? [] : [url]))],
+    addresses: [...documents.map(({ address }) => address), ...evidence.map(({ url }) => url)]
+      .filter((address): address is string => address !== undefined && isPlainAddress(address)),
   });
 }

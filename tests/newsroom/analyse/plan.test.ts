@@ -91,6 +91,15 @@ describe('the documents the writer gets (BR2.1)', () => {
     ]);
   });
 
+  it.each(['https://data.riksdagen.se/a b', 'https://data.riksdagen.se/a​b', 'https://data.riksdagen.se/a&#47;b', 'javascript:alert(1)'])(
+    'lists a document without its address when the check would refuse it: %j',
+    (sourceUrl) => {
+      const [entry] = writerDocuments([makeBundleDocument({ dokId: 'A1', sourceUrl })]);
+      expect(entry.dokId).toBe('A1');
+      expect(entry).not.toHaveProperty('address');
+    },
+  );
+
   it('lists at most 30', () => {
     const documents = Array.from({ length: 31 }, (_value, index) => makeBundleDocument({ dokId: `A${index}`, title: 'T', authors: [] }));
     expect(writerDocuments(documents)).toHaveLength(30);

@@ -28,6 +28,7 @@ import {
 } from '../bundle/types.js';
 import { openRunLog, writeRunLogError, type RunLog } from '../run-log/run-log.js';
 import { isoNow, type Clock } from '../shared/clock.js';
+import { originOf } from '../shared/origin.js';
 import type { RunMode } from '../shared/types.js';
 import type { CollectClients, VoteFact } from './clients.js';
 import { CONTEXT_PHASE_SOURCES, contextOutput, errorTypeOf, fetchContext, votesContext, type ContextResult } from './context.js';
@@ -68,6 +69,8 @@ export interface CollectJobOptions {
   env: Readonly<Record<string, string | undefined>>;
   clock: Clock;
   clients: CollectClients;
+  /** `live` when `clients` come from the factory of the real ones; a test leaves it out. */
+  origin?: string;
   /** The val.se files of an election run; the configured ones by default. */
   valseUrls?: readonly string[];
   writeOps?: WriteOps;
@@ -269,6 +272,8 @@ export async function runCollectJob(options: CollectJobOptions): Promise<Collect
   }
 
   const log = openRunLog({ runDir, job: 'collect', clock, runId: options.runId, mode: request === undefined ? fallbackMode(options.env) : runModeOf(request) });
+  // Before anything can stop the job: publish refuses a ready article without this mark.
+  log.setFields({ sourcesFrom: originOf(options.origin) });
   let errorType: string | undefined;
   try {
     if (request === undefined) throw requestError ?? new InvalidRunRequest('invalid request');

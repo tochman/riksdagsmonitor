@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { main } from '../../../scripts/newsroom/analyse.js';
 import { nodeFileOps, type FileOps } from '../../../scripts/newsroom/analyse/files.js';
@@ -24,6 +24,13 @@ import { makeCallRecord, makeRunDir, makeRunLog, readJson, removeRunDir, writeJs
 import { makeDocuments } from './articles.js';
 import { leftOut, writeTestBundle } from './bundles.js';
 import { FakeClient } from './fake-claude.js';
+import { loadBannedPhrases } from '../../../scripts/validators/article/index.js';
+
+// The real list, except where a test puts another in its place.
+vi.mock('../../../scripts/validators/article/index.js', async (original) => {
+  const real = await original<typeof import('../../../scripts/validators/article/index.js')>();
+  return { ...real, loadBannedPhrases: vi.fn(real.loadBannedPhrases) };
+});
 
 const MINUTE = 60_000;
 
@@ -180,6 +187,16 @@ describe('errors that end the job (BR4.8)', () => {
     expect(exitCode).toBe(1);
     expect(client.sent).toHaveLength(0);
     expect(log.jobs).toMatchObject([{ exit: 'error', errorType: 'BundleReadError' }]);
+  });
+
+  it('fails before any call when the phrases make the writer\'s instructions too long', async () => {
+    prepare(['propositions']);
+    vi.mocked(loadBannedPhrases).mockReturnValueOnce(Array.from({ length: 300 }, (_value, index) => `a banned phrase ${index}`));
+    const client = new FakeClient();
+    const { exitCode, log } = await run(client);
+    expect(exitCode).toBe(1);
+    expect(client.sent).toHaveLength(0);
+    expect(log.jobs).toMatchObject([{ exit: 'error' }]);
   });
 
   it('keeps the articles so far when a file cannot be written', async () => {

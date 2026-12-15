@@ -8,7 +8,7 @@
  */
 
 import { extractDokIds } from '../../agentic/gate-checks/per-document-coverage.js';
-import { readMarkdown, type MarkdownText } from '../translate/markdown-readers.js';
+import { readMarkdown, type MarkdownText } from '../../render-lib/markdown/markdown-readers.js';
 import { oneLine } from '../translate/types.js';
 import { BRIEF_FILE } from './parts.js';
 
@@ -57,11 +57,14 @@ export function givenReferences({ texts, addresses }: { texts: readonly string[]
 }
 
 /** An address that a browser and a person read alike: no other scheme, no space, no hidden character. */
-function isPlainAddress(address: string): boolean {
+export function isPlainAddress(address: string): boolean {
   return /^https?:\/\/[^\s\p{C}]+$/u.test(address) && !address.includes('&#');
 }
 
-const FENCE = /^[ \t]*(?:```|~~~)/m;
+/** An e-mail address in running text, which the renderer turns into a link. It starts only where a name can start, so that a long run of letters is read once. */
+const EMAIL = /(?<![\w.+-])[\w.+-]+@(?:[\w-]+\.)+[\w-]*[A-Za-z]/g;
+
+const FENCE =/^[ \t]*(?:```|~~~)/m;
 
 /** What one file of the article must not hold, one line each (BR2.3). */
 export function checkText(file: string, text: string, given: References): string[] {
@@ -75,6 +78,7 @@ export function checkText(file: string, text: string, given: References): string
     if (!isPlainAddress(address)) messages.push(`the address ${show(address)} is not a plain web address`);
     else if (!given.addresses.has(address)) messages.push(`the address ${show(address)} was not given to you`);
   }
+  for (const email of new Set(markdown.prose.match(EMAIL))) messages.push(`the e-mail address ${show(email)} is not allowed`);
   if (markdown.tags.size > 0) messages.push(`HTML tags are not allowed: ${show([...markdown.tags.keys()].join(', '))}`);
   if (text.includes('<!--')) messages.push('HTML comments are not allowed');
   if (markdown.fences.length > 0 || FENCE.test(text)) messages.push('code blocks and diagrams are not allowed');

@@ -70,6 +70,19 @@ describe('the first request', () => {
     expect(message).toContain('at least 3');
   });
 
+  it('leaves out an address that the check would refuse, in the list and in the evidence', () => {
+    const sourceUrl = 'https://data.riksdagen.se/dokument/HD03101 .html';
+    const finding = { statement: 'The state pays.', confidence: 'high' as const, evidence: [{ source: 'HD03101', excerpt: 'It pays.', url: sourceUrl }] };
+    const input: WriterInput = {
+      ...makeInput(),
+      documents: writerDocuments(makeDocuments(4).map((doc) => ({ ...doc, sourceUrl }))),
+      handoffs: [makeHandoff('documents', { findings: [finding] })],
+    };
+    expect(messageOf(buildWriterRequest(input))).not.toContain(sourceUrl);
+    expect(messageOf(buildWriterRequest(input))).toContain('It pays.');
+    expect(writerGiven(input).addresses.size).toBe(0);
+  });
+
   it('never names a role that gave no answer', () => {
     const request = buildWriterRequest(makeInput());
     for (const roleId of ['votes-coalitions', 'outlook-risks', 'election']) {

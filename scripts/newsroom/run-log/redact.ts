@@ -4,7 +4,8 @@
  * before it is written to `run-log.json`, `call-journal.jsonl`,
  * `run-log.error.json` or the console (NFR4.2, BR3.4). The exact API key is
  * handed in once by `claude/client.ts` through {@link setRedactionSecret}, so
- * no other module reads the environment variable.
+ * no other module reads the environment variable. `publish/push.ts` hands in
+ * the GitHub token the same way.
  */
 
 /** The text that replaces a value holding a secret. */
@@ -12,17 +13,21 @@ export const REDACTED = '[redacted]';
 
 const KEY_PATTERN = /sk-ant-/;
 
-let secret: string | undefined;
+let secrets: readonly string[] = [];
 
-/** Sets the exact key to redact; `undefined` or '' clears it. */
-export function setRedactionSecret(value: string | undefined): void {
-  secret = value ? value : undefined;
+/**
+ * Sets the exact texts to redact, in place of those set before; `undefined`
+ * and '' are left out, so a call with only these clears the list. The publish
+ * job needs several, because its token is also sent in an encoded form.
+ */
+export function setRedactionSecret(...values: readonly (string | undefined)[]): void {
+  secrets = values.filter((value) => value !== undefined && value !== '') as string[];
 }
 
 /** Returns `[redacted]` when the text holds a secret, else the text. */
 export function redactString(text: string): string {
   if (KEY_PATTERN.test(text)) return REDACTED;
-  if (secret !== undefined && text.includes(secret)) return REDACTED;
+  if (secrets.some((secret) => text.includes(secret))) return REDACTED;
   return text;
 }
 

@@ -11,8 +11,8 @@
 import { countWords } from '../../validators/executive-brief-translations/counters/words.js';
 import { extractDokIds } from '../../validators/executive-brief-translations/extractors/dok-ids.js';
 import { findBannedEnglishPhrases } from '../../validators/executive-brief-translations/rules/banned-english.js';
+import { readMarkdown, type Fence, type Heading, type MarkdownText } from '../../render-lib/markdown/markdown-readers.js';
 import { compareFigures, readFigures, type FigureLanguage, type FigureToken } from './figures.js';
-import { readMarkdown, type Fence, type Heading, type MarkdownText } from './markdown-readers.js';
 import {
   MAX_CHECK_CHARS,
   boundMismatches,

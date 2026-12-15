@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { readMarkdown } from '../../../scripts/newsroom/translate/markdown-readers.js';
+import { readHeadingLines, readMarkdown } from '../../../scripts/render-lib/markdown/markdown-readers.js';
 
 const links = (text: string): Record<string, number> => Object.fromEntries(readMarkdown(text).links);
 const tags = (text: string): Record<string, number> => Object.fromEntries(readMarkdown(text).tags);
@@ -27,6 +27,15 @@ describe('headings', () => {
   it('reads none from fences, comments, thematic breaks or tables', () => {
     const text = '```text\n# in a fence\n```\n<!-- # one\n## two -->\n\n---\n\n| a |\n---\n~~~\n## tilde\n~~~\n## Real';
     expect(readMarkdown(text).headings).toEqual([{ level: 2, text: 'Real' }]);
+  });
+
+  it('says on which line each one starts', () => {
+    const text = '# One\n\n```\n# in a fence\n```\nTwo\nlines\n---\n<!-- a\nb -->\r\n> ### Three';
+    expect(readHeadingLines(text)).toEqual([
+      { level: 1, text: 'One', line: 0 },
+      { level: 2, text: 'Two lines', line: 5 },
+      { level: 3, text: 'Three', line: 10 },
+    ]);
   });
 
   it('takes a comment mark in inline code as text', () => {
