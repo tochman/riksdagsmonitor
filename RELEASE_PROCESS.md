@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>📦 Auditable Releases with Full Supply-Chain Provenance</strong><br>
-  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · GitHub Pages Docs · Approved Netlify Deploy</em>
+  <em>🔐 SLSA Attestations · SBOM (SPDX) · SHA-256 · GitHub Pages Docs · Automatic Netlify Deploy</em>
 </p>
 
 <p align="center">
@@ -98,7 +98,7 @@ The release workflow consists of 3 jobs:
 4. Build and publish npm package with provenance
 5. Display release summary
 
-The release workflow does not deploy the site. Production is updated by the approved Netlify deploy of `main` (see [Deployment](#deployment)).
+The release workflow does not deploy the site. Production is updated by the automatic Netlify deploy of `main` (see [Deployment](#deployment)).
 
 **Duration**: ~5-10 minutes
 
@@ -278,7 +278,7 @@ sha256sum -c riksdagsmonitor-v1.0.0.zip.sha256
 
 `release.yml` builds, tests, attests and publishes a release, and deploys the generated documentation (`docs/`) to GitHub Pages. It does **not** deploy the site.
 
-### Production: Netlify, deployed on merge with the maintainer's approval
+### Production: Netlify, deployed on merge
 
 - **URL**: https://riksdagsmonitor.netlify.app (the only deploy; AWS S3/CloudFront and `riksdagsmonitor.com` are no longer used by this project)
 - **Workflow**: `.github/workflows/deploy-netlify.yml`
@@ -289,9 +289,9 @@ How a change reaches production:
 1. The pull request is reviewed and squash-merged into `main`.
 2. **Quality Checks** runs on the `main` commit. When it succeeds, `deploy-netlify.yml` starts.
 3. **build** (no secrets) waits for **TypeScript & JavaScript Testing** on the same commit (up to 45 minutes; commits with no code change have no test run), builds the site with the same steps as the old `deploy-s3.yml`, verifies the output and keeps `dist/` for 3 days.
-4. **deploy** waits for the maintainer's approval in the GitHub environment `production` (Actions → the run → *Review deployments* → Approve).
-5. After approval the deploy job:
-   - stops without publishing if a newer commit is already on `main` ("Superseded"; approve the newer run instead);
+4. **deploy** starts by itself when the build has succeeded, in the GitHub environment `production` (`main` only). There is no separate approval since 2026-12-15: merging to `main` is the decision to publish.
+5. The deploy job:
+   - stops without publishing if a newer commit is already on `main` ("Superseded"; the newer run deploys instead);
    - uploads a **draft** deploy (`netlify deploy --no-build`) with the headers of `netlify.toml`, which has its own address;
    - probes the Mermaid runtime on the draft (10 tries, 15 seconds apart); a failure publishes nothing;
    - checks the security headers on the draft ([below](#security-headers)); a missing or wrong one publishes nothing;
@@ -300,17 +300,17 @@ How a change reaches production:
    - notifies the article feed's subscribers, if there are any ([below](#article-feed-for-other-publications)).
 6. The run summary shows the commit, deploy id, draft address, restore target and result.
 
-Only the maintainer approves production. Netlify never builds: builds are stopped in the site settings and every upload uses `--no-build`.
+Whatever is merged to `main` goes live, so review it before the merge. To bring the approval back, add a required reviewer to the environment `production`. Netlify never builds: builds are stopped in the site settings and every upload uses `--no-build`.
 
-The maintainer can also start the workflow by hand on `main` (Actions → *Deploy to Netlify* → *Run workflow*); the same checks, approval and probes apply.
+The maintainer can also start the workflow by hand on `main` (Actions → *Deploy to Netlify* → *Run workflow*); the same checks and probes apply.
 
 #### Queued merges
 
-Builds of later merges run in parallel; deploys queue in the group `netlify-production`. While one deploy waits for approval, at most one newer deploy waits behind it, and a still newer one replaces that. Approve or reject the oldest waiting run first: an old run you approve stops as "Superseded" without publishing.
+Builds of later merges run in parallel; deploys queue in the group `netlify-production`. While one deploy runs, at most one newer deploy waits behind it, and a still newer one replaces that. A deploy whose commit is no longer the newest on `main` stops as "Superseded" without publishing.
 
 #### Credits
 
-Check Netlify → Team → Usage when merging often. About 50 production deploys fit in a month on the Personal plan. Whether drafts also cost credits is to be confirmed on the account before the first deploy; if they do, about 25 fit. When credits run out, the site stops until the next month.
+Every merge to `main` that passes its checks is a production deploy, so check Netlify → Team → Usage when merging often. About 50 production deploys fit in a month on the Personal plan. Whether drafts also cost credits is to be confirmed on the account before the first deploy; if they do, about 25 fit. When credits run out, the site stops until the next month.
 
 #### `/api/*` and Supabase
 
@@ -395,8 +395,8 @@ Done once by the maintainer, in this order. Nothing here is automated.
 
 Repository → Settings → Environments → `production`:
 
-- **Required reviewers**: the maintainer.
-- **Prevent self-review**: **off** (the maintainer both merges and approves; with it on, nobody could approve).
+- **Required reviewers**: none since 2026-12-15; every merge to `main` deploys by itself.
+- **Prevent self-review**: **off** (it only matters if a required reviewer is added again).
 - **Deployment branches and tags**: selected branches, `main` only.
 - **Wait timer**: none.
 - **Environment secrets**: `NETLIFY_AUTH_TOKEN` (the token) and `NETLIFY_SITE_ID` (the Site ID), and `FEED_SUBSCRIBERS` only when the article feed has [subscribers](#subscribers). Never as repository secrets, never in `netlify.toml` or any file.
@@ -404,7 +404,7 @@ Repository → Settings → Environments → `production`:
 ### 4. First deploy (rollout step 1)
 
 1. Merge the US-0906 pull request.
-2. Approve the deploy and watch the run: the harden-runner report lists any network host that was blocked and is needed; add it by name in the workflow.
+2. Watch the deploy run: the harden-runner report lists any network host that was blocked and is needed; add it by name in the workflow.
 3. If the publish step fails because the CLI cannot publish a draft, change the workflow to the fallback `netlify deploy --prod --no-build --dir dist --json` (the same `dist/`, no rebuild) in a follow-up pull request.
 
 ### 5. Supabase project (rollout step 2)
@@ -421,7 +421,7 @@ Migrations, functions and auth settings are deployed with the Supabase CLI by th
 
 1. In a pull request: uncomment the `[[redirects]]` rule in `netlify.toml` with the project ref, and set `site_url` and the redirect address in `supabase/config.toml` to `riksdagsmonitor.netlify.app`.
 2. **Before merging it**, exclude `/api/` from the weekly OWASP ZAP active scan (`zap-scan.yml`), so the scan never creates accounts or Stripe checkouts against the live keys.
-3. Merge and approve the deploy.
+3. Merge, and follow the deploy.
 
 ### 7. End-to-end check (rollout step 4, FR6)
 
@@ -444,9 +444,9 @@ To renew: create a new 90-day token (step 2 above), replace `NETLIFY_AUTH_TOKEN`
 |---|---|---|---|
 | Production probe failed, or a bad deploy found later | Netlify → Deploys → the **restore target** from the run summary (or the previous deploy) → **Publish deploy** | No | None (to be confirmed) |
 | Netlify UI unavailable | From the maintainer's machine: `netlify api restoreSiteDeploy --data '{"site_id":"<id>","deploy_id":"<restore target>"}'` | No | None |
-| A bad commit must not be deployed again | Revert it on `main`; the next approved run deploys the revert | Yes | 15 |
+| A bad commit must not be deployed again | Revert it on `main`; the next run deploys the revert | Yes | 15 |
 
-Restoring is manual on purpose: an automatic restore would be a production change nobody approved. A restore never changes Supabase.
+Restoring is manual on purpose: an automatic restore would be a production change nobody decided on. A restore never changes Supabase.
 
 ## Verification
 
@@ -459,7 +459,7 @@ After a release, verify:
 - [ ] Release notes generated
 - [ ] Attestations available
 
-### 2. Production (Netlify, after the approved deploy of the release commit)
+### 2. Production (Netlify, after the deploy of the release commit)
 
 - [ ] The `deploy-netlify.yml` run for the commit succeeded, with both probes green
 - [ ] Visit https://riksdagsmonitor.netlify.app
@@ -522,14 +522,14 @@ gh attestation verify riksdagsmonitor-v1.0.0.zip -R Hack23/riksdagsmonitor
 |---|---|---|
 | Check the tests passed on this commit | The unit tests failed or ran over 45 minutes on that commit | Fix on `main`; the next merge deploys |
 | Verify build artifacts / Mermaid runtime | The build output is incomplete | Fix the build; nothing was uploaded |
-| Download site | The build expired (approval later than 3 days) | Re-run the workflow |
+| Download site | The build expired (the deploy was run again later than 3 days after it) | Re-run the workflow |
 | Check the Netlify token | The token expired or was revoked | [Token renewal](#token-renewal), then re-run |
 | Upload a draft deploy | Netlify refused the upload (for example credits used up) | Check Netlify → Usage and the log |
 | Probe the draft | The draft does not serve the Mermaid runtime | Nothing was published; investigate the build |
 | Publish the draft / Verify the published deploy | Publishing failed or production serves another deploy | Check Netlify → Deploys; restore the restore target if needed |
 | Probe production | Production does not serve the Mermaid runtime | [Rollback](#rollback) to the restore target |
 
-A run that ends as **Superseded** is not a failure: a newer commit is on `main`, so approve that run instead.
+A run that ends as **Superseded** is not a failure: a newer commit is on `main`, and its own run deploys it.
 
 ### Documentation Not Generated
 
@@ -571,7 +571,7 @@ A run that ends as **Superseded** is not a failure: a newer commit is on `main`,
 
 ### After Release
 
-1. ✅ Once the maintainer has approved the Netlify deploy of the release commit, verify https://riksdagsmonitor.netlify.app
+1. ✅ Once the Netlify deploy of the release commit has succeeded, verify https://riksdagsmonitor.netlify.app
 2. ✅ Test key functionality
 3. ✅ Review documentation
 4. ✅ Announce release to stakeholders

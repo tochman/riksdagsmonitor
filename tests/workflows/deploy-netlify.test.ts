@@ -60,7 +60,7 @@ describe('safety', () => {
     expect(deploy.permissions).toEqual({ contents: 'read' });
   });
 
-  it('has exactly these secrets, only on the steps of the approved job that need them', () => {
+  it('has exactly these secrets, only on the steps of the deploy job that need them', () => {
     expect(deploy.environment?.name).toBe('production');
     expect([...new Set(secretsIn(WORKFLOW))].sort()).toEqual(['FEED_SUBSCRIBERS', 'NETLIFY_AUTH_TOKEN', 'NETLIFY_SITE_ID']);
     expect(secretsIn([WORKFLOW.env, build, deploy.env ?? null])).toEqual([]);

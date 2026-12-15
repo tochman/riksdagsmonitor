@@ -10,7 +10,8 @@
 #   2. build (no secrets): waits for "TypeScript & JavaScript Testing" on the
 #      same commit, runs the same build steps as deploy-s3.yml, verifies the
 #      output and uploads dist/ as the site-dist artifact (kept 3 days).
-#   3. deploy (environment "production", the maintainer's approval): stops if a
+#   3. deploy (environment "production", main only): starts by itself after the
+#      build; merging to main is the decision to publish. Stops if a
 #      newer commit is on main, uploads a draft with the headers of
 #      netlify.toml, probes the Mermaid runtime and the headers on the draft,
 #      publishes that same deploy, verifies the published id, probes production
@@ -321,8 +322,8 @@ jobs:
         with:
           name: site-dist
           path: dist/
-          # The deploy job waits for the maintainer's approval; an approval
-          # after 3 days needs a re-run (a new build).
+          # A failed deploy can be run again from this build for 3 days; after
+          # that it needs a new build.
           retention-days: 3
           if-no-files-found: error
 
@@ -336,7 +337,7 @@ jobs:
             echo "- Trigger: \`${{ github.event_name }}\`"
             echo "- Result: ${{ job.status }}"
             echo ""
-            echo "Next: approve the **production** deployment to publish this build."
+            echo "Next: the deploy job checks this build on a draft address and publishes it."
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
@@ -376,7 +377,7 @@ jobs:
             *.netlify.app:443
 
       # ── Newest wins ──────────────────────────────────────────────
-      # An approval can come after newer commits reached main. Publishing an
+      # A deploy can start after newer commits reached main. Publishing an
       # old commit then would roll the site back, so stop here instead.
       - name: Stop if a newer commit is on main
         id: newest
@@ -393,7 +394,7 @@ jobs:
               echo ""
               echo "Nothing was published. \`main\` is now at \`$HEAD_SHA\`; this run was for \`$DEPLOY_SHA\`."
               echo ""
-              echo "Approve the newer run's deploy. If the newer run has no deploy job (its checks or build failed or were cancelled), fix that run, or start this workflow by hand on main."
+              echo "The newer run deploys by itself. If it has no deploy job (its checks or build failed or were cancelled), fix that run, or start this workflow by hand on main."
             } >> "$GITHUB_STEP_SUMMARY"
             echo "ℹ️ Superseded by $HEAD_SHA; nothing published."
           else

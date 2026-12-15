@@ -3487,7 +3487,7 @@ All agentic workflows execute behind a **Squid proxy** with domain allow-list en
 | Change control | Pull request, human review, DCO sign-off; Normal change approved by the maintainer |
 | CI gate | Deploy starts only after Quality Checks succeeds on the `main` commit; the build waits for TypeScript & JavaScript Testing on the same commit |
 | Build | GitHub Actions only, no secrets, `contents: read` + `actions: read`, harden-runner `block`; Netlify never builds |
-| Approval | GitHub environment `production`: the maintainer is the required reviewer; `main` only |
+| Approval | The merge to `main` is the decision to publish; since 2026-12-15 there is no separate deploy approval (the maintainer's decision). GitHub environment `production`: `main` only |
 | Secrets | `NETLIFY_AUTH_TOKEN` (90-day personal access token) and `NETLIFY_SITE_ID` only as `production` environment secrets; none in `netlify.toml` or the repository |
 | Supply chain | Actions pinned to full SHAs; Netlify CLI pinned by lockfile, `--ignore-scripts`, Dependabot |
 | Integrity | Draft probed before publish; published deploy id verified; production probed; newest-wins guard |
