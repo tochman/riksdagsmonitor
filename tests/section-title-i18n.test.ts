@@ -148,6 +148,7 @@ describe('localizedSectionTitle', () => {
 
   it('localises journalist-framed and Deep Dive sections', () => {
     expect(localizedSectionTitle('what-happened', 'sv')).toBe('Vad som hände');
+    expect(localizedSectionTitle('cycle-trajectory', 'sv')).toBe('Valcykelns utveckling');
     expect(localizedSectionTitle('deep-dive-cross-reference-map', 'sv')).toBe(
       'Fördjupning: Korsreferenskarta',
     );

@@ -95,7 +95,7 @@ const JOURNALIST_SECTION_TITLE_I18N: Record<string, SectionLangMap> = {
     en: 'Political STRIDE Assessment', sv: 'Politisk STRIDE-bedömning',
   },
   'cycle-trajectory': {
-    en: 'Cycle Trajectory', sv: 'Cykelbana',
+    en: 'Cycle Trajectory', sv: 'Valcykelns utveckling',
   },
   'election-cycle-analysis': {
     en: 'Election Cycle Analysis', sv: 'Valcykelanalys',
