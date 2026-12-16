@@ -3477,6 +3477,16 @@ From 2026-12-14 the site is deployed only to Netlify (`https://riksdagsmonitor.n
 | Denial of service | Netlify credits run out and the site stops until next month | Personal plan (about 50 production deploys a month); every merge that passes its checks deploys, with no approval as a throttle since 2026-12-15; queued deploys replace each other; usage checked by hand | Low-Medium |
 | Elevation of privilege | A compromised Netlify CLI release | CLI pinned in `tools/netlify-cli/package-lock.json` with integrity hashes, installed with `--ignore-scripts`; updates only through reviewed Dependabot pull requests | Medium (accepted, see below) |
 
+### Same-origin API: `/api/*`
+
+Netlify forwards `/api/*` on the site's own address to the 15 Supabase Edge Functions (US-0906). The functions could already be called directly at Supabase, so the rule opens no new one.
+
+- **Cookies:** the session cookies are `HttpOnly`, `Secure` and `SameSite`, and are sent only because the address is the site's own.
+- **Requests from other sites:** the functions that change something for a signed-in reader check the `Origin` header.
+- **Netlify sees the traffic:** session cookies and sign-in addresses now pass through Netlify, which terminates TLS. It already serves every page, so it was trusted before. Accepted.
+- **Sign-in emails:** anyone can ask for one to any address. Supabase allows one per address per minute and limits the total per hour.
+- **Security scan:** the weekly ZAP scan leaves `/api/` and the sign-in page out, so these are not covered by an active scan. The functions have unit tests instead. Residual risk: low to medium.
+
 ### Allowed host: `api.netlifysdk.com`
 
 The deploy job may reach `api.netlifysdk.com` from 2026-12-15 (US-0906). It is Netlify's own service for extensions, and the Netlify CLI asks it before every deploy which extensions the site has. The CLI sends the site and team IDs, and can send the Netlify token if Netlify has turned that on for the site. The risk is low: it is the same supplier that issued the token, the host is listed by name without a wildcard, and every other host stays blocked. The maintainer approved it on 2026-12-15.

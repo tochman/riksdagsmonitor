@@ -314,7 +314,7 @@ Every merge to `main` that passes its checks is a production deploy, so check Ne
 
 #### `/api/*` and Supabase
 
-`netlify.toml` forwards `/api/*` to the Supabase Edge Functions once the Supabase project exists (rollout step 3 below). Only the maintainer deploys Supabase functions, migrations and secrets, by hand with the Supabase CLI; no workflow does. A Netlify restore never touches Supabase, so Supabase changes are kept backward-compatible with the previous site deploy.
+`netlify.toml` forwards `/api/*` to the Supabase Edge Functions (rollout step 3 below). Supabase is deployed by hand with the Supabase CLI, by the maintainer or by Claude when the maintainer asks; no workflow does it. A Netlify restore never touches Supabase, so Supabase changes are kept backward-compatible with the previous site deploy.
 
 ### Security headers
 
@@ -416,12 +416,16 @@ Migrations, functions and auth settings are deployed with the Supabase CLI by th
 3. Set the function secrets with the Supabase CLI, including `SITE_ORIGIN=https://riksdagsmonitor.netlify.app` and the Stripe **live** keys.
 4. Auth: Site URL `https://riksdagsmonitor.netlify.app`, redirect `https://riksdagsmonitor.netlify.app/api/auth-callback`.
 5. Stripe: webhook endpoint `https://riksdagsmonitor.netlify.app/api/stripe-webhook`.
+6. Sign-in email: `supabase config push` uploads `supabase/templates/sign-in-link.html`. The callback accepts only the link in that template, so nobody can sign in with Supabase's default email.
+7. Email to readers: set up custom SMTP in Supabase (Authentication → Emails). Supabase's built-in service sends only to the members of the Supabase organization, and only a few emails an hour.
 
 ### 6. Enable `/api/*` (rollout step 3)
 
-1. In a pull request: uncomment the `[[redirects]]` rule in `netlify.toml` with the project ref, and set `site_url` and the redirect address in `supabase/config.toml` to `riksdagsmonitor.netlify.app`.
-2. **Before merging it**, exclude `/api/` from the weekly OWASP ZAP active scan (`zap-scan.yml`), so the scan never creates accounts or Stripe checkouts against the live keys.
-3. Merge, and follow the deploy.
+1. The `[[redirects]]` rule in `netlify.toml` names the project ref.
+2. The weekly OWASP ZAP scan (`zap-scan.yml`) leaves `/api/` and the sign-in page alone, and opens no browser that fills in forms, so it never creates accounts, sends emails or starts Stripe checkouts.
+3. Merge, and follow the deploy. `https://riksdagsmonitor.netlify.app/api/session` then answers `{"signedIn":false}`.
+
+To turn it off again, remove the rule in a pull request, or restore the previous deploy in Netlify. Visitors then see the signed-out site.
 
 ### 7. End-to-end check (rollout step 4, FR6)
 

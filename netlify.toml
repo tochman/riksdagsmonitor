@@ -32,17 +32,14 @@
   CYPRESS_INSTALL_BINARY = "0"
 
 # `/api/*` is served by the Supabase Edge Functions in `supabase/functions/`.
-# Once the Supabase project exists, forward it on the same address so the
-# HttpOnly session cookies reach the functions (replace <project-ref>):
-#
-# [[redirects]]
-#   from = "/api/*"
-#   to = "https://<project-ref>.supabase.co/functions/v1/:splat"
-#   status = 200
-#   force = true
-#
-# Until then the browser's session check fails safe and shows the
-# signed-out header; sign-in, billing and the members area are unavailable.
+# It is forwarded on the site's own address, so the HttpOnly session cookies
+# reach the functions. If Supabase is down, the browser's session check fails
+# safe and shows the signed-out header.
+[[redirects]]
+  from = "/api/*"
+  to = "https://sgjqjmsrxdpoesejfqea.supabase.co/functions/v1/:splat"
+  status = 200
+  force = true
 
 # Security headers for every response. The Content-Security-Policy lives in
 # each page's <meta> tag; frame-ancestors cannot be set there, so framing is
