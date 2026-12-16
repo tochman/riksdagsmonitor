@@ -94,7 +94,7 @@ describe('collect over the recorded fixtures', () => {
     expect(total).toBeGreaterThan(0);
 
     const digests = readContext(runDir, bundle);
-    expect(digests.map((digest) => digest.name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank']);
+    expect(digests.map((digest) => digest.name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe']);
     expect(log.callRecords).toEqual([]);
     expect(log.stopReason).toBe('none');
   });

@@ -47,7 +47,7 @@ function electionFiles({ formation = [], included = [], result = true }: NonNull
 }
 
 /** Writes the bundle of a run on {@link RUN_DATE}. */
-export function writeTestBundle(runDir: string, { types = {}, digests = ['votes', 'calendar', 'imf', 'scb', 'riksbank'], election }: TestBundle): void {
+export function writeTestBundle(runDir: string, { types = {}, digests = ['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe'], election }: TestBundle): void {
   writeBundleFolder(runDir, {
     header: {
       bundleId: 'run-1',

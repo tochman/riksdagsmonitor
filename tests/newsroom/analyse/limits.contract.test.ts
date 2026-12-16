@@ -52,7 +52,7 @@ describe('request sizes against the input caps', () => {
       roles: rolesFor(false),
       documents: Array.from({ length: count }, () => doc),
       leftOutCount: 100,
-      digests: (['votes', 'calendar', 'imf', 'scb', 'riksbank'] as const).map((name) => ({ name, digest: 'x'.repeat(DIGEST_MAX_CHARS) })),
+      digests: (['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe'] as const).map((name) => ({ name, digest: 'x'.repeat(DIGEST_MAX_CHARS) })),
     };
     const role = ROLES.find((item) => item.roleId === roleId) ?? ROLES[0];
     const request = buildSpecialistRequest(role, 'g', article);

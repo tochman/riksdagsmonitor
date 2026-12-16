@@ -28,7 +28,7 @@ export interface RoleDefinition {
 /** The roles, in the order they are started and reported. */
 export const ROLES: readonly RoleDefinition[] = [
   { roleId: 'documents', guide: 'documents.md', contextParts: [], electionOnly: false },
-  { roleId: 'votes-coalitions', guide: 'votes-coalitions.md', contextParts: ['votes'], electionOnly: false },
+  { roleId: 'votes-coalitions', guide: 'votes-coalitions.md', contextParts: ['votes', 'europe'], electionOnly: false },
   { roleId: 'economy', guide: 'economy.md', contextParts: ['imf', 'scb', 'riksbank'], electionOnly: false },
   { roleId: 'outlook-risks', guide: 'outlook-risks.md', contextParts: ['calendar'], electionOnly: false },
   { roleId: 'stakeholders', guide: 'stakeholders.md', contextParts: [], electionOnly: false },

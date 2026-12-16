@@ -8,9 +8,9 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { ROLES } from '../../../scripts/newsroom/analyse/roles.js';
 import { CALL_KIND_LIMITS } from '../../../scripts/newsroom/claude/limits.js';
 import {
-  CONTEXT_FILE_NAMES,
   DIGEST_MAX_CHARS,
   DOCUMENT_SET_TOKEN_BUDGET,
   SPECIALIST_INPUT_BUDGET,
@@ -32,8 +32,8 @@ describe('specialist input budget (BR2.6)', () => {
     expect(DOCUMENT_SET_TOKEN_BUDGET).toBe(SPECIALIST_INPUT_BUDGET.documentSet);
   });
 
-  it('keeps the five context digests, each at its character cap, inside the context part', () => {
-    const worstCase = CONTEXT_FILE_NAMES.length * estimateTextTokens('x'.repeat(DIGEST_MAX_CHARS));
+  it('keeps the digests of every role, each at its character cap, inside the context part', () => {
+    const worstCase = Math.max(...ROLES.map(({ contextParts }) => contextParts.length)) * estimateTextTokens('x'.repeat(DIGEST_MAX_CHARS));
     expect(DIGEST_MAX_CHARS).toBeLessThanOrEqual(4_000);
     expect(worstCase).toBeLessThanOrEqual(SPECIALIST_INPUT_BUDGET.contextDigests);
   });

@@ -88,7 +88,7 @@ describe('the source reviewer\'s request', () => {
     const request = buildSourceReviewRequest('SOURCE GUIDE', TEXT, planArticles(runDir)[0], handoffs);
     expect(systemOf(request).endsWith('SOURCE GUIDE')).toBe(true);
     expect(blocks(messageOf(request))).toEqual([
-      'DOCUMENTS', 'DIGEST votes', 'DIGEST calendar', 'DIGEST imf', 'DIGEST scb', 'DIGEST riksbank', 'HANDOFF documents', 'HANDOFF economy', 'ARTICLE',
+      'DOCUMENTS', 'DIGEST votes', 'DIGEST calendar', 'DIGEST imf', 'DIGEST scb', 'DIGEST riksbank', 'DIGEST europe', 'HANDOFF documents', 'HANDOFF economy', 'ARTICLE',
     ]);
     expect((blockOf(request, 'DOCUMENTS') ?? '').split('\n').map((line) => JSON.parse(line) as unknown)).toEqual(documents);
     expect(blockOf(request, 'DIGEST imf')).toBe('Digest of imf: 1.9');

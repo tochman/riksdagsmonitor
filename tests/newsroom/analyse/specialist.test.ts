@@ -55,7 +55,7 @@ describe('the request', () => {
     const [article] = plan({ digests: ['imf'] });
     const message = messageOf(build('economy', article));
     expect(message).toContain('Not available for this run: the digests scb, riksbank.');
-    expect(messageOf(build('votes-coalitions', article))).toContain('Not available for this run: the digest votes.');
+    expect(messageOf(build('votes-coalitions', article))).toContain('Not available for this run: the digests votes, europe.');
   });
 
   it('holds the election result and the formation documents in an election run', () => {

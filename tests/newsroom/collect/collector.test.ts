@@ -190,7 +190,7 @@ describe('context (BR3.2, BR3.4)', () => {
     expect(report.failedSources).toEqual(['imf']);
     const bundle = readBundle(runDir);
     expect(bundle.contextSources.map((source) => [source.name, source.status])).toEqual([
-      ['votes', 'ok'], ['calendar', 'ok'], ['imf', 'failed'], ['scb', 'ok'], ['riksbank', 'ok'],
+      ['votes', 'ok'], ['calendar', 'ok'], ['imf', 'failed'], ['scb', 'ok'], ['riksbank', 'ok'], ['europe', 'ok'],
     ]);
     expect(fs.existsSync(path.join(runDir, 'context/imf.json'))).toBe(false);
     expect(fs.existsSync(path.join(runDir, 'context/scb.json'))).toBe(true);
@@ -220,10 +220,10 @@ describe('stops (BR2.4, BR3.1)', () => {
     expect(exitCode).toBe(0);
     expect(runLog().stopReason).toBe('no-new-documents');
     expect(report.outcome).toBe('stopped');
-    expect(clients.calls.some((call) => ['calendar', 'imf', 'scb', 'riksbank'].includes(call))).toBe(false);
+    expect(clients.calls.some((call) => ['calendar', 'imf', 'scb', 'riksbank', 'europe'].includes(call))).toBe(false);
     const bundle = readBundle(runDir);
     expect(bundle.documentSets.every((entry) => entry.foundCount === 0)).toBe(true);
-    expect(bundle.contextSources.filter((source) => source.status === 'skipped').map((source) => source.name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank']);
+    expect(bundle.contextSources.filter((source) => source.status === 'skipped').map((source) => source.name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe']);
   });
 
   it('asks a context source once more when it fails', async () => {

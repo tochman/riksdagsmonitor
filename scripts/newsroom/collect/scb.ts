@@ -8,6 +8,7 @@
  */
 
 import type { FetchFn } from './guarded-fetch.js';
+import { callOwnServer, isRow } from './mcp-tool.js';
 
 /** The project's MCP server for SCB's open data. */
 export const SCB_MCP_URL = 'https://sgjqjmsrxdpoesejfqea.supabase.co/functions/v1/mcp-scb';
@@ -45,34 +46,10 @@ export interface ScbFigure {
   period: string;
 }
 
-type Row = Record<string, unknown>;
-
-function isRow(value: unknown): value is Row {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-/** The JSON a tool answered with, or undefined for an error or another shape. */
-function toolAnswer(reply: unknown): Row | undefined {
-  const result = isRow(reply) ? reply.result : undefined;
-  if (!isRow(result) || result.isError === true || !Array.isArray(result.content)) return undefined;
-  const first: unknown = result.content[0];
-  if (!isRow(first) || typeof first.text !== 'string') return undefined;
-  const answer: unknown = JSON.parse(first.text);
-  return isRow(answer) ? answer : undefined;
-}
-
 async function readTable(fetchFn: FetchFn, token: string, { tableId, label, unit, selection }: ScbTable): Promise<ScbFigure[]> {
   const chosen = { ...Object.fromEntries(Object.entries(selection).map(([name, code]) => [name, [code]])), Tid: [`TOP(${PERIODS})`] };
-  const response = await fetchFn(SCB_MCP_URL, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream' },
-    body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'scb_get_table_data', arguments: { tableId, language: 'en', selection: chosen } } }),
-  });
-  if (!response.ok) {
-    await response.body?.cancel();
-    throw new Error(`scb-status-${response.status}`);
-  }
-  const records = toolAnswer(await response.json())?.records;
+  const answer = await callOwnServer(fetchFn, { name: 'scb', url: SCB_MCP_URL, token }, 'scb_get_table_data', { tableId, language: 'en', selection: chosen });
+  const records = answer?.records;
   if (!Array.isArray(records)) return [];
   // More rows than periods means that SCB has changed the table, and a row would no longer be the total.
   if (records.length > PERIODS) return [];

@@ -16,6 +16,7 @@ import type {
   VoteFact,
 } from '../../../scripts/newsroom/collect/clients.js';
 import type { SourceRow } from '../../../scripts/newsroom/collect/projection.js';
+import type { EuropeNews } from '../../../scripts/newsroom/collect/europe.js';
 import type { ScbFigure } from '../../../scripts/newsroom/collect/scb.js';
 import type { WakeResult } from '../../../scripts/newsroom/collect/wake.js';
 
@@ -36,6 +37,7 @@ export interface FakeOptions {
   imf?: Scripted<ImfFigure[]>;
   scb?: Scripted<ScbFigure[]>;
   riksbank?: Scripted<RiksbankPage[]>;
+  europe?: Scripted<EuropeNews>;
   valse?: (url: string) => Scripted<Uint8Array>;
 }
 
@@ -125,6 +127,11 @@ export class FakeClients implements CollectClients {
   fetchRiksbank(): Promise<RiksbankPage[]> {
     this.calls.push('riksbank');
     return settle(this.options.riksbank ?? [{ kind: 'policy-rate', url: 'https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/policy-rate-deposit-and-lending-rate/', title: 'Riksbank policy rate', text: 'The policy rate is 1.75 per cent.' }]);
+  }
+
+  fetchEurope(to: string): Promise<EuropeNews> {
+    this.calls.push(`europe:${to}`);
+    return settle(this.options.europe ?? { from: '2026-09-15', to, total: 1, texts: [{ id: 'TA-10-2026-0300', date: '2026-09-24', title: 'Batteries' }], votes: [] });
   }
 
   fetchValse(url: string): Promise<Uint8Array> {
