@@ -5,5 +5,10 @@
   "license": "Apache-2.0",
   "dependencies": {
     "netlify-cli": "27.29.0"
+  },
+  "overrides": {
+    "glob": "14.0.9",
+    "minimatch": "11.0.13",
+    "tar": "8.1.9"
   }
 }
