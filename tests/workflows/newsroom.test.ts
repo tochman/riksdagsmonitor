@@ -73,7 +73,7 @@ describe('how it starts', () => {
     expect(comment).toContain('https://api.github.com/meta');
   });
 
-  it('gives the inputs and the SCB key to collect through the environment', () => {
+  it('gives the inputs and the keys of our own servers to collect through the environment', () => {
     expect(stepWith(collect, 'collect.ts').env).toEqual({
       NEWSROOM_RUN_DIR: '${{ runner.temp }}/newsroom-run',
       NEWSROOM_TRIGGER: "${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}",
@@ -81,6 +81,7 @@ describe('how it starts', () => {
       NEWSROOM_DAYS: '${{ inputs.days }}',
       NEWSROOM_ELECTION: '${{ inputs.election }}',
       SCB_MCP_TOKEN: '${{ secrets.SCB_MCP_TOKEN }}',
+      EP_MCP_TOKEN: '${{ secrets.EP_MCP_TOKEN }}',
     });
   });
 
@@ -146,8 +147,8 @@ describe('permissions and secrets', () => {
     ]);
   });
 
-  it('give each key to one step: Claude\'s to analyse from the environment, SCB\'s to collect', () => {
-    expect(SOURCE.match(/secrets\.\w+/g)).toEqual(['secrets.SCB_MCP_TOKEN', 'secrets.ANTHROPIC_API_KEY']);
+  it('give each key to one step: Claude\'s to analyse from the environment, our own servers\' to collect', () => {
+    expect(SOURCE.match(/secrets\.\w+/g)).toEqual(['secrets.SCB_MCP_TOKEN', 'secrets.EP_MCP_TOKEN', 'secrets.ANTHROPIC_API_KEY']);
     expect(stepWith(analyse, 'analyse.ts').env).toEqual({ NEWSROOM_RUN_DIR: '${{ runner.temp }}/newsroom-run', ANTHROPIC_API_KEY: '${{ secrets.ANTHROPIC_API_KEY }}' });
     expect(JOBS.map(([name, { environment }]) => [name, environment])).toEqual([['collect', undefined], ['analyse', 'newsroom'], ['publish', undefined]]);
   });

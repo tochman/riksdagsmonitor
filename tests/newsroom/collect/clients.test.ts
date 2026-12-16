@@ -153,6 +153,16 @@ describe('figures', () => {
     expect(new Set(keys)).toEqual(new Set(['Bearer key-1']));
   });
 
+  it('reads the European Parliament with its own key', async () => {
+    const keys: (string | null)[] = [];
+    const fetchFn: FetchFn = (_input, init) => {
+      keys.push(new Headers(init?.headers).get('Authorization'));
+      return Promise.resolve(new Response('', { status: 503 }));
+    };
+    await expect(createCollectClients(deps({ fetchFn, scbToken: 'key-1', europeToken: 'key-2' })).fetchEurope('2026-12-16')).rejects.toThrow('europe-status-503');
+    expect(keys).toEqual(['Bearer key-2']);
+  });
+
   /** Answers with `body`, and keeps the addresses asked for. */
   function riksbankAnswers(body: string, status = 200): { fetchFn: FetchFn; seen: string[] } {
     const seen: string[] = [];

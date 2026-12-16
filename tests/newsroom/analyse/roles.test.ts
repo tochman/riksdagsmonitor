@@ -35,7 +35,7 @@ describe('roles', () => {
   it('gives each role its own digests', () => {
     expect(Object.fromEntries(ROLES.map((role) => [role.roleId, role.contextParts]))).toEqual({
       documents: [],
-      'votes-coalitions': ['votes'],
+      'votes-coalitions': ['votes', 'europe'],
       economy: ['imf', 'scb', 'riksbank'],
       'outlook-risks': ['calendar'],
       stakeholders: [],

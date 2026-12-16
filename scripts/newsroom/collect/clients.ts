@@ -5,8 +5,8 @@
  * only sees {@link CollectClients}, so its tests use a fake; the real
  * implementation, {@link createCollectClients}, uses the existing clients
  * unchanged: `MCPClient.request` for the Riksdag MCP server and `ImfClient`.
- * SCB is read through the project's own server, and the policy rate comes from
- * the Riksbank's data service.
+ * SCB and the European Parliament are read through the project's own servers,
+ * and the policy rate comes from the Riksbank's data service.
  *
  * The MCP tools are called with the arguments the live server takes today
  * (recorded in `tests/fixtures/newsroom/`): `search_dokument` takes the
@@ -22,6 +22,7 @@ import { ImfClient } from '../../imf/client.js';
 import { IMF_WEO_INDICATORS } from '../../imf/indicators/weo.js';
 import { DIRECT_MCP_SERVER_URL, MCPClient } from '../../mcp-client/index.js';
 import { systemClock, type Clock } from '../shared/clock.js';
+import { fetchEuropeNews, type EuropeNews } from './europe.js';
 import type { FetchFn } from './guarded-fetch.js';
 import type { SourceRow } from './projection.js';
 import { fetchScbFigures, type ScbFigure } from './scb.js';
@@ -105,6 +106,8 @@ export interface CollectClients {
   fetchImf(): Promise<ImfFigure[]>;
   fetchScb(): Promise<ScbFigure[]>;
   fetchRiksbank(): Promise<RiksbankPage[]>;
+  /** What the European Parliament decided in the three weeks up to a date. */
+  fetchEurope(to: string): Promise<EuropeNews>;
   fetchValse(url: string): Promise<Uint8Array>;
 }
 
@@ -122,6 +125,8 @@ export interface RealClientDeps {
   imf: { getLatestWeoIndicator(iso3: string, code: string): Promise<{ date: string; value: number; projection: boolean } | null> };
   /** The key of the project's SCB server; the source fails without one. */
   scbToken: string | undefined;
+  /** The key of the project's server for the European Parliament; the source fails without one. */
+  europeToken: string | undefined;
   fetchFn: FetchFn;
   clock: Clock;
 }
@@ -190,6 +195,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     mcp: overrides.mcp ?? new MCPClient({ baseURL: MCP_URL }),
     imf: overrides.imf ?? new ImfClient(),
     scbToken: overrides.scbToken ?? process.env.SCB_MCP_TOKEN,
+    europeToken: overrides.europeToken ?? process.env.EP_MCP_TOKEN,
     fetchFn: overrides.fetchFn ?? ((input, init) => globalThis.fetch(input, init)),
     clock: overrides.clock ?? systemClock,
   };
@@ -287,6 +293,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     fetchImf,
     fetchScb: () => fetchScbFigures(deps.fetchFn, deps.scbToken),
     fetchRiksbank,
+    fetchEurope: (to) => fetchEuropeNews(deps.fetchFn, deps.europeToken, to),
     fetchValse,
   };
 }

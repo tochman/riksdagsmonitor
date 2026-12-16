@@ -2,8 +2,8 @@
  * @module scripts/newsroom/collect/context
  * @description The context sources of a bundle (US-0207, U2: BR3.2, BR3.4,
  * FR1.5): the window's votes, the coming two weeks of the Riksdag calendar,
- * IMF figures for Sweden, SCB tables and the Riksbank's policy rate. Each
- * source that answers becomes a `context/<name>.json` file with a plain-text
+ * IMF figures for Sweden, SCB tables, the Riksbank's policy rate and what the
+ * European Parliament has decided lately (US-0211). Each source that answers becomes a `context/<name>.json` file with a plain-text
  * digest of at most 3,000 characters and the client's response as `raw`. A
  * source that fails is recorded as failed with a short reason, never a
  * response body, and the run goes on.
@@ -12,6 +12,7 @@
 import { DEFAULT_DATAMAPPER_BASE_URL } from '../../imf/config/defaults.js';
 import {
   CONTEXT_FILE_NAMES,
+  DIGEST_MAX_CHARS,
   contextFile,
   type ContextFile,
   type ContextFileName,
@@ -23,6 +24,7 @@ import type { Clock } from '../shared/clock.js';
 import { MCP_URL, type CollectClients, type VoteFact } from './clients.js';
 import { digestLines, toDigest } from './digest.js';
 import { retryOnce } from './documents.js';
+import { EUROPE_URL, europeDigest } from './europe.js';
 import { addDays } from './run-request.js';
 import { SCB_URL } from './scb.js';
 
@@ -30,7 +32,7 @@ import { SCB_URL } from './scb.js';
 export const CALENDAR_DAYS_AHEAD = 14;
 
 /** The sources fetched in the context phase; votes come earlier. */
-export const CONTEXT_PHASE_SOURCES = ['calendar', 'imf', 'scb', 'riksbank'] as const;
+export const CONTEXT_PHASE_SOURCES = ['calendar', 'imf', 'scb', 'riksbank', 'europe'] as const;
 export type ContextPhaseSource = (typeof CONTEXT_PHASE_SOURCES)[number];
 
 /** A source's content before it is written. */
@@ -83,6 +85,10 @@ const FETCHERS: Readonly<Record<ContextPhaseSource, (clients: CollectClients, wi
   async riksbank(clients) {
     const pages = await clients.fetchRiksbank();
     return { digest: toDigest(pages.map((page) => `${page.title}. ${page.text}`).join(' ')), raw: pages, sourceUrls: pages.map((page) => page.url) };
+  },
+  async europe(clients, window) {
+    const news = await clients.fetchEurope(window.basisDate);
+    return { digest: digestLines(europeDigest(news, DIGEST_MAX_CHARS).split('\n')), raw: news, sourceUrls: [EUROPE_URL] };
   },
 };
 

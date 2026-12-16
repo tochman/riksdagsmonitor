@@ -44,7 +44,7 @@ describe('an ordinary run (BR4.1)', () => {
     ]);
     expect(articles[0]).toMatchObject({ documentType: 'motions', runDate: '2026-12-15', electionMode: false, leftOutCount: 4, nothingToRead: false });
     expect(articles[0].roles).toHaveLength(5);
-    expect(articles[0].digests.map(({ name }) => name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank']);
+    expect(articles[0].digests.map(({ name }) => name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe']);
   });
 
   it('marks a type where nothing could be included', () => {

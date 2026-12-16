@@ -26,11 +26,11 @@ export const DOKTYP_BY_TYPE: Readonly<Record<DocumentType, string>> = Object.fre
 export const ELECTION_SET_TYPE = 'election-cycle';
 
 /** Every context source the bundle records (entities.md ContextSource). */
-export const CONTEXT_SOURCE_NAMES = ['votes', 'calendar', 'imf', 'scb', 'riksbank', 'valse', 'formation', 'electionDocuments'] as const;
+export const CONTEXT_SOURCE_NAMES = ['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe', 'valse', 'formation', 'electionDocuments'] as const;
 export type ContextSourceName = (typeof CONTEXT_SOURCE_NAMES)[number];
 
 /** The sources written as `context/<name>.json`, in the fixed reading order. */
-export const CONTEXT_FILE_NAMES = ['votes', 'calendar', 'imf', 'scb', 'riksbank'] as const;
+export const CONTEXT_FILE_NAMES = ['votes', 'calendar', 'imf', 'scb', 'riksbank', 'europe'] as const;
 export type ContextFileName = (typeof CONTEXT_FILE_NAMES)[number];
 
 /** How fetching a context source went. */
@@ -54,8 +54,9 @@ export const DOCUMENT_SET_TOKEN_BUDGET = SPECIALIST_INPUT_BUDGET.documentSet;
 
 /**
  * A context digest's length cap in characters (BR3.4: at most 4,000). Set to
- * 3,000 so the five digests stay inside the 5,000-token context part under
- * the same characters / 3 estimate the sets use (5 x 1,000).
+ * 3,000 so five digests stay inside the 5,000-token context part under the
+ * same characters / 3 estimate the sets use (5 x 1,000). No specialist reads
+ * more than three of the six.
  */
 export const DIGEST_MAX_CHARS = 3_000;
 
