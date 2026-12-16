@@ -1,7 +1,7 @@
 # API Documentation: riksdagsmonitor
 
 The public site **exposes no server-side API of its own**; it is a static site. Its API surfaces are:
-(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call, (6) the page markup contracts the browser modules rely on and (7) the CIA data exports the dashboards read. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06), extended by the focused scan at `5e114186` (2026-12-08), which also wrote section 7; sections 1 to 4 come from the full scan at `7013442c`.
+(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call, (6) the page markup contracts the browser modules rely on and (7) the CIA data exports the dashboards read. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06), extended by the focused scan at `5e114186` (2026-12-08), which also wrote section 7; sections 1 to 4 come from the full scan at `7013442c`, with sections 1.1 and 4 and the new section 8 updated by the focused newsroom scan at `418f9b25` (2026-12-14, marked *(2026-12-14)*).
 
 ## 1. Consumed (outbound) APIs
 
@@ -24,6 +24,10 @@ The public site **exposes no server-side API of its own**; it is a static site. 
 | `search_voteringar`, `get_voting_group` | votes | Votes and grouped vote results |
 | `search_anforanden` | speeches | Chamber speeches |
 | `get_calendar_events` | calendar | Riksdag calendar. Falls back to a riksdagen.se scrape (`scripts/fetch-calendar/scraper`). |
+| *(2026-12-14)* `get_g0v_document_content` | documents | Government document content via g0v.se |
+| *(2026-12-14)* `get_sync_status` | none (prompts, `mcp-query-cli.ts`) | Health gate before a run |
+
+- *(2026-12-14)* **Resolution order and anonymous use**: `MCP_SERVER_URL`, else the AWF gateway path `/mcp/riksdag-regering` when a gateway key or config is detected, else the direct Render URL. With no token, `initializeSession` returns at once, so a plain Actions job sends stateless `tools/call` posts with `Accept: application/json, text/event-stream` and parses either JSON or SSE. Timeout `MCP_CLIENT_TIMEOUT_MS` (default 30 s); 3 attempts with `2000 · 2^n` ms backoff; session errors re-initialise up to twice. Results are `content[0].text` JSON; a gateway `payloadPath` is followed only under the temp dir. The pre-warm action and `mcp-query-cli.ts` prove `tools/list` and `tools/call` work without a session. The client header says the server has 32 tools; 16 are called from code or prompts.
 
 - **Errors and resilience**: classified errors (`error-classification/`), retry with backoff, and a persisted retry queue (`data/mcp-retry-queue.json`, `scripts/parliamentary-data/mcp-retry-queue/`). Render.com cold starts are mitigated by the pre-warm action (`.github/actions/news-prewarm`).
 - **Validation**: `scripts/validate-mcp-reliability.ts` and the `mcp-reliability-audit` analysis template.
@@ -93,11 +97,11 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 
 | Output | Producer | Format |
 |---|---|---|
-| `rss.xml`, `rss_<lang>.xml` (14) | `scripts/generate-rss.ts`, `scripts/rss/` | RSS 2.0 |
+| `rss.xml`, `rss_<lang>.xml` (14) | `scripts/generate-rss.ts`, `scripts/rss/` | RSS 2.0. *(2026-12-15)* Now two files, `rss.xml` and `rss_sv.xml`, with the 50 newest articles each (section 9.4) |
 | `sitemap.xml` (13.5 MB) | `scripts/generate-sitemap.ts`, `scripts/sitemap-xml/` | Sitemap XML with `hreflang` |
 | `sitemap*.html` (14) | `scripts/generate-sitemap-html.ts`, `scripts/sitemap-html/` | HTML |
 | Article JSON-LD (`NewsArticle`, `isBasedOn`, breadcrumbs, FAQ) | `scripts/render-lib/jsonld.ts`, `article-head-metadata.ts` | schema.org JSON-LD |
-| `data/news-articles.json` | `scripts/extract-news-metadata.ts` | JSON index of articles |
+| `data/news-articles.json` | `scripts/extract-news-metadata.ts` | JSON index of articles. *(2026-12-15)* Committed and rebuilt in `prebuild`, but not copied to `dist/`, so it is not public on the site (section 9.4) |
 | `news/metadata/*.json` | newsroom workflows | quality metrics and workflow state (schemas `quality-metrics.schema.json`, `workflow-state.schema.json`) |
 | `manifest.json`, `public/site.webmanifest`, `public/robots.txt` | static | PWA manifest, robots |
 | *(2026-12-08)* `cia-data/**/*.csv`, `cia-data/summaries/*.csv` | CIA Data Sync, Dashboard Summaries Builder | CSV, public open data (section 7) |
@@ -106,9 +110,9 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 
 | Command (`package.json`) | Script | Input to output |
 |---|---|---|
-| `npm run download-data[:today/:weekly]` | `download-parliamentary-data.ts` | MCP to `analysis/daily/<date>/<sub>/documents/` plus manifest |
+| `npm run download-data[:today/:weekly]` | `download-parliamentary-data.ts` | MCP to `analysis/daily/<date>/<sub>/documents/` plus manifest. *(2026-12-14)* Flags and outputs in section 8 |
 | `npm run aggregate-analysis` | `aggregate-analysis.ts --date --subfolder / --all` | `analysis/daily/<date>/<sub>/*.md` to `article.md` |
-| `npm run render-articles` / `generate-news` | `render-articles.ts --all --lang all` | `article.md` to `news/*.html` (14 languages) |
+| `npm run render-articles` / `generate-news` | `render-articles.ts --all --lang all` | `article.md` to `news/*.html` (14 languages). *(2026-12-14)* Without `--lang` the CLI renders `en,sv` |
 | `npm run generate-news-indexes` | `generate-news-indexes.ts` (prebuild uses `generate-news-indexes/index.ts`) | news to `news/index*.html` |
 | `npm run generate-rss`, `generate-sitemap`, `generate-sitemap-html`, `generate-political-intelligence` | see section 3 | |
 | `npm run validate-article`, `validate-news`, `validate-translations`, `validate-exec-brief-translations`, `validate:mermaid`, `check:*` | validators | exit code gate |
@@ -116,7 +120,7 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 | *(2026-12-08)* prebuild step 13 | `npx tsx scripts/build-dashboard-summaries.ts` | five CIA exports to `cia-data/summaries/*.csv`; exit 0, or 1 naming the failing file with no file written |
 | *(2026-12-08)* nightly members' content | `scripts/build-members-content/cli.ts` (`nightly-members-content.yml`) | `view_riksdagen_politician_sample.csv`, `view_riksdagen_committee_decisions.csv` and the Riksdag votes API to `forecasts.json`, `voting-history/index.json`, `voting-history/<person id>.json` in the private bucket; non-zero exit on any failure |
 
-The article-type registry (`analysis/article-types.json`, schema `schemas/article-types.schema.json`) is the declared single source of truth for article types. Per its own description, only `horizon-context.ts` and `render-lib/aggregator/order.ts` consume it so far.
+The article-type registry (`analysis/article-types.json`, schema `schemas/article-types.schema.json`) is the declared single source of truth for article types. Per its own description, only `horizon-context.ts` and `render-lib/aggregator/order.ts` consume it so far. *(2026-12-14)* That description is out of date: `aggregate-analysis.ts` reads `articleWordFloor` (warning only) and the article validator reads `extraArtifacts` through `render-lib/article-types.ts`.
 
 ## 5. Account and billing API consumed by the pages *(2026-12-06)*
 
@@ -224,3 +228,84 @@ All files are public CSV under `cia-data/` (comma-separated, header row, UTF-8).
 | Member profile voting record and votes by subject | members' `voting-history/<person id>.json` (server-checked) | Record supported; "by subject" needs a join to committee or ballot data |
 | Minister profile (ministry, time in office, bills) | minister roles export, ministry decision impact | Supported |
 | Minister profile: questions answered on time, interpellations answered | none | Not supported |
+
+## 8. Newsroom file contracts *(2026-12-14)*
+
+From the focused scan at `418f9b25`. These are the on-disk contracts between the old newsroom's steps; a new orchestrator that reuses the CLIs inherits them.
+
+### 8.1 Download CLI
+
+`npx tsx scripts/download-parliamentary-data.ts [--date YYYY-MM-DD|today] [--limit N] [--doc-type T] [--document-ids a,b] [--auto-full-text-top-n N | --full-text-for-all] [--aggregate weekly] [--rm]`
+
+| Flag | Meaning |
+|---|---|
+| `--doc-type` | `propositions`, `motions`, `committeeReports`, `votes`, `speeches`, `questions`, `interpellations`; without it all types go into `analysis/daily/<date>/` |
+| `--limit` | per-type cap, default 20; the long-horizon floor applies from 30 |
+| `--auto-full-text-top-n`, `--full-text-for-all` | full-text fetch for the top N or every document |
+| `--aggregate weekly` | writes `analysis/weekly/<YYYY-WNN>/weekly-data-summary.md` instead |
+
+Outputs per run folder: `data-download-manifest.md` (sections Document Counts by Type, Data Quality Notes, MCP Query Diagnostics, MCP Coverage State, Full-Text Fetch Outcomes, Deferred Retrieval Queue), `documents/<dok_id>.json` (collision-suffixed), full-text sidecars. Side outputs: `analysis/data/mcp-responses/<server>/<tool>/<id>.json`, `data/mcp-retry-queue.json`. With no documents on the date it looks back up to `MAX_LOOKBACK_BUSINESS_DAYS` (5) business days.
+
+### 8.2 Analysis folder
+
+`analysis/daily/<date>/<sub>/` holds, at a full run: 23 required root artifacts (`README.md`, `executive-brief.md`, `synthesis-summary.md`, `significance-scoring.md`, `classification-results.md`, `swot-analysis.md`, `risk-assessment.md`, `threat-analysis.md`, `stakeholder-perspectives.md`, `data-download-manifest.md`, `cross-reference-map.md`, `scenario-analysis.md`, `comparative-international.md`, `devils-advocate.md`, `intelligence-assessment.md`, `methodology-reflection.md`, `election-2026-analysis.md`, `voter-segmentation.md`, `coalition-mathematics.md`, `historical-parallels.md`, `media-framing-analysis.md`, `implementation-feasibility.md`, `forward-indicators.md`), `documents/<dok_id>.json` and `documents/<dok_id>-analysis.md`, optional supplementary files, `executive-brief_<lang>.md` (13, from translation), `article.md` (aggregator) and `pass1/` (gitignored). Subfolder names are not uniform: the downloader uses `committeeReports`, the registry `committee-reports`; realtime runs wrote `realtime-HHMM` and `realtime-pulse` folders while the registry says `realtime-monitor`.
+
+### 8.3 Aggregator and renderer
+
+- `npx tsx scripts/aggregate-analysis.ts --date D --subfolder S` (or `--all`): fails for a folder without `executive-brief.md`; writes `article.md` with front matter `date`, `subfolder`, `slug`, `source_folder`, `generated_at`, `language`, `layout`.
+- `npx tsx scripts/render-articles.ts --date D --subfolder S [--lang en,sv|core|all | --core] [--all]`: aggregates first if `article.md` is missing; writes `news/<date>-<sub with / as ->-<lang>.html`; reads `executive-brief_<lang>.md` for a non-English lead and metadata.
+- `npx tsx scripts/validate-article.ts [path]`: no path walks `analysis/daily/**/article.md`; exit 1 on any violation.
+- `npx tsx scripts/check-analysis-language.ts [dir]`: default `analysis/daily`; exit 1 when an artifact reads as Swedish.
+
+## 9. Newsroom run files, published articles and article lists *(2026-12-15)*
+
+From the focused scan at `3febb0f3`. Facts marked **[origin/main]** come from `3f45a81a13`.
+
+### 9.1 Run files (workflow artifacts only, 90 days)
+
+| File | Main fields |
+|---|---|
+| `bundle.json` | `bundleVersion` 1, `bundleId`, `runDate`, `window` (`start`, `end`, `basisDate`), `documentSets` with `sha256`, `contextSources`, `election` |
+| `<type>/documents.json` | per document: `dokId`, `title`, `published`, `organ`, `authors`, `significance`, `summary`, `fullTextExcerpt`, `sourceUrl` (https); **[origin/main]** optional `dates` |
+| `context/<name>.json` | `name`, `fetchedAt`, `sourceUrls`, `digest`, `raw` |
+| `handoffs/<type>/<role>.json` | see below |
+| `run-log.json` | `schemaVersion` 1, `runId`, `mode`, `stopReason`, `callRecords`, `articles` (outcomes), `jobs`, `notes`, `totals` |
+
+A handoff (`analyse/handoff.ts`) is:
+
+```text
+schemaVersion 1, articleId, roleId, summary, confidence,
+findings[]: statement, confidence (high | medium | low),
+            evidence[]: source, excerpt, url (optional)
+openQuestions[], adjustments[]
+```
+
+- `articleId` is `<runDate>-<documentType>`. `source` is a `dokId`, a digest name (`votes`, `calendar`, `imf`, `scb`, `riksbank`) or `election-result`.
+- `url` is looked up in the bundle, never taken from the reply. Evidence from a digest has no `url`.
+- At most 8 findings, 4 pieces of evidence each, and 12,000 characters. Evidence that names a source the role was not given is dropped.
+- The excerpt is what the model copied, and it is kept in the handoff without being compared with the document. **[origin/main]** `analyse/originals.ts` makes that comparison (title, summary and the beginning of the text), but only to choose quotations for the translator; the handoff is not changed.
+
+### 9.2 Published article folder
+
+`analysis/daily/<date>/<type>/` holds the parts (`executive-brief.md`, `synthesis-summary.md`, `intelligence-assessment.md`, `forward-indicators.md`, `risk-assessment.md`; another five for the election article), `documents/<dokId>-analysis.md`, `article.md` and `article.sv.md`.
+
+- `article.md` front matter: `date`, `subfolder`, `slug`, `source_folder`, `generated_at` (build time), `language`, `layout`. It has no title or description; those come from `executive-brief.md`.
+- `article.sv.md` front matter has its own title and description.
+- Only `.md` files are accepted, at most 30 per article.
+
+### 9.3 Article page metadata
+
+JSON-LD `NewsArticle`: `headline`, `description`, `datePublished` (the article date), `dateModified` (build time), `inLanguage`, `url`, `mainEntityOfPage` (a plain address), `isBasedOn`, `keywords`, `articleSection`. Headline and description are the shortened search versions. Addresses start with `https://riksdagsmonitor.com`, not the Netlify address the site is served from.
+
+### 9.4 Article lists
+
+| List | Source | Content | Limits |
+|---|---|---|---|
+| `rss.xml`, `rss_sv.xml` | top level of `news/` | title, description, link, date, category, language alternates | 50 newest; no text, evidence, version or change date |
+| `data/news-articles.json` | JSON-LD of `news/**/*.html` | `slug`, `file`, `lang`, `headline`, `description`, `datePublished`, `dateModified`, `articleSection`, `wordCount`, `inLanguage`, `keywords`, `image`, `url` | one entry per page and language; not deployed |
+
+In the copy of `data/news-articles.json` on **[origin/main]** (1,035 entries, generated 2026-12-08), `url` is empty in 571 entries, because the script reads `mainEntityOfPage['@id']` and current pages write a string. `keywords` is a list in 559 entries and a string in 476.
+
+### 9.5 Outgoing notices
+
+None exist. The only signed-message code is the check of incoming Stripe webhooks in `supabase/functions/_shared/billing/webhook-signature.ts`: HMAC-SHA256 over `<timestamp>.<raw body>`, header `t=…,v1=…`, 300 seconds' tolerance.

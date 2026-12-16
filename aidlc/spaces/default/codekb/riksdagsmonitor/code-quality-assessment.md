@@ -1,6 +1,6 @@
 # Code Quality Assessment: riksdagsmonitor
 
-Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`), and the Dashboard Findings and the TD-21 to TD-30 debt items from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
+Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`), the Dashboard Findings and the TD-21 to TD-30 debt items from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`), and the Newsroom Findings and the TD-31 to TD-38 debt items from the focused scan at commit `418f9b25` (2026-12-14, intent `specialist-agents`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
 
 ## Summary Scorecard
 
@@ -17,7 +17,7 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 | CSS architecture *(2026-12-06)* | Poor | Two design systems in one cascade; the newer one is imported first and loses ties (see Presentation Layer Findings) |
 | Duplication | Poor | Duplicated `js/` and `public/js/`, legacy IIFE dashboards duplicating TS dashboards, two CIA data trees, at least eight card systems. *(2026-12-06)* The 14 HTML copies per page family were removed on 2026-12-04. *(2026-12-08)* Party colours, translation tables and CSV fetching repeated per dashboard module; several CIA exports copied into two or three folders |
 | Data integrity in dashboards *(2026-12-08)* | Poor | Random values shown as data in Risk indicators; mock fallbacks in Coalitions and Unusual activity; "Last updated" set to today's date (see Dashboard Findings) |
-| Dead code | Fair | Knip in CI, but at least 9 orphan or legacy scripts remain (see `component-inventory.md`, Legacy and Orphan Scripts) |
+| Dead code | Fair | Knip in CI, but at least 9 orphan or legacy scripts remain (see `component-inventory.md`, Legacy and Orphan Scripts). *(2026-12-14)* Also `scripts/analysis-references.ts` (no importer) and the parsers of `scripts/analysis-reader.ts` (only three types are imported) |
 | Repository hygiene | Poor | 27,591 tracked files, most generated; about 84 MB of `political-intelligence*.html`, a 13.5 MB `sitemap.xml`, committed coverage and TypeDoc output |
 | Documentation volume | Very high | 35 root Markdown files (about 44k lines) plus agents, skills, prompts, and methodologies |
 | Documentation accuracy | Fair to poor | Version drift, dangling references, overdue reviews (details below) |
@@ -29,6 +29,33 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 - **E2E**: Cypress against `vite preview` (port 4173). Specs cover homepage, accessibility, every dashboard per chart, CSV contracts, news, sitemap, and multi-language sanity. `retries: 0` (fail fast).
 - **Coverage**: v8, `all: true`, thresholds lines 80 / statements 80 / functions 70 / branches 70. The committed report (`docs/coverage/`, v1.0.102) shows statements 86.88%, branches 77.4%, functions 91.3%, and lines 87.94%. **Caveat**: 159 exclude entries remove browser-only and CLI glue from the denominator, with the rationale that Cypress or the workflows exercise them. Large browser dashboards are therefore mostly outside the unit coverage figure.
 - **Gaps**: no tests for the 4 Python scripts or for the shell deploy scripts (`deploy-s3.sh` has 357 lines). No IaC means no infrastructure tests are possible.
+
+### Tests that cover the newsroom *(2026-12-14)*
+
+| Area | Tests (file names only; not run) |
+|---|---|
+| MCP client | `tests/mcp-client/` (15), `tests/mcp-client-*.test.ts` (4) |
+| Downloader | `tests/auto-full-text-top-n.test.ts` (args), `tests/parliamentary-data/` |
+| Fetch CLIs | `tests/scb-fetch.test.ts`, `riksbank-fetch.test.ts`, `imf-fetch-cli.test.ts`, `tests/imf-fetch/` (6), `fetch-voting-records.test.ts`, `tests/fetch-calendar/` (9), `calendar-fetch.test.ts` |
+| Aggregator and renderer | `tests/render-lib*.test.ts`, `article-pipeline.test.ts`, `render-lib-leaf-modules.test.ts`, `render-lib-architecture.test.ts` |
+| Validators | `tests/validate-article.test.ts`, `tests/validators/article/rules.test.ts`, `validators-article-rules.test.ts`, `tests/validators/news-translations/` (7), `check-analysis-language.test.ts` |
+| Gate | `tests/agentic/` (24) |
+| Indexes | `tests/generate-news-indexes/` (9) |
+| Workflows and actions | `news-prewarm-context-scripts.test.ts`, `news-resolve-inputs*.test.ts`, `news-translate-*.test.ts`, `news-workflow-pass2-budget-contract.test.ts`, `news-workflows-imf-secret.test.ts`, `gh-aw-pat-pr-fallback.test.ts`, `network-diagnostics.test.ts`, `agentic-workflow-*.test.ts` |
+| Registry | `article-types.test.ts`, `render-lib-article-types.test.ts` |
+
+Not covered: the `aggregate-analysis.ts` and `render-articles.ts` CLIs, `mcp-query-cli.ts`, the download orchestrator `pre-article-analysis/`, `analysis-reader.ts` parsers, `analysis-references.ts`. `tests/workflows/` (the workflow contract-test folder named in `team.md`) holds email and members workflows only.
+
+### Tests that cover the newsroom pipeline and article output *(2026-12-15)*
+
+| Area | Tests (read or listed; not run) |
+|---|---|
+| Newsroom Pipeline | `tests/newsroom/` (89 files with fixtures), counted in coverage |
+| Workflow | `tests/workflows/newsroom.test.ts` (exact steps, environment, hosts, permissions, artifact names and retention), `newsroom-ci.test.ts` |
+| Article text and pages | `tests/render-lib/` (`article-pages`, `article-translation`, `newsroom-date-rules`, `coverage-report-date`, and `archive-pages`, which compares older pages with stored copies) |
+| RSS and page sets | `tests/generate-rss.test.ts`, `rss-leaf-modules.test.ts`, `vite-config-page-sets.test.ts` |
+
+No test was found by file name for `deploy-netlify.yml` **[origin/main]**, `netlify.toml`, `extract-news-metadata.ts` or `minify-dist.ts`. The last two are also excluded from coverage.
 
 ### Tests that cover the dashboards *(2026-12-08)*
 
@@ -105,6 +132,38 @@ Not covered by any test found: whether a shown figure is real (no test fails on 
 | TD-28 *(2026-12-08)* | Stale data manifest and page metadata | `cia-data/data-manifest.json` 2026-02-18, 69 files; dashboard `<meta name="description">` and `og:` texts with "50+ years of CIA platform data"; politician page "Work In Progress - Demo Data" banner | Regenerate or delete the manifest; rewrite the meta texts; remove the banner when the page uses real data only |
 | TD-29 *(2026-12-08)* | Duplicate copies of exports | coalition alignment in `coalition/`, `distribution/`, `party/`; ministry and risk files in two folders | One path per export, declared in `csv-contracts.ts` |
 | TD-30 *(2026-12-08)* | Missing CSV contracts for framework sources | the 5 summaries and several framework view sources are not in `csv-contracts.ts` | Add contracts so a renamed column fails a test |
+| TD-31 *(2026-12-14)* | Aggregator publishes every root Markdown file | `render-lib/aggregator/aggregate.ts:281-290` appends every root `*.md` not in `AGGREGATION_ORDER`; only `executive-brief.md` is required | Restrict publishing to the order list, or make the gate reject unknown root files. *(2026-12-15)* **Resolved** for articles from 2026-12-15 on; older ones keep the old rule on purpose |
+| TD-32 *(2026-12-14)* | Header and prompt drift in the article pipeline | `aggregate-analysis.ts:9` and `render-articles.ts:11` say `news/$YYYY/$MM/$DD/$SUB/article.md`; `06-article-generation.md` order differs from `order.ts`, says "always all 14" while the CLI default is `en,sv`, and both aborts (line 81) and skips (line 44) missing artifacts | Correct the headers; generate the prompt's order table from `order.ts` |
+| TD-33 *(2026-12-14)* | Gate exists twice | inline bash in `05-analysis-gate.md` (13 checks) and `scripts/agentic/` (TypeScript mirror, skimmed); the prompt says "No dedicated validator script exists yet" | One gate implementation, called as a CLI |
+| TD-34 *(2026-12-14)* | No whole-article translation carrier | `article.<lang>.md` forbidden by `validate-file-ownership.ts`; non-English pages keep the English body (`render-articles.ts:186-209`) | Decide the Swedish article file and change renderer and validator together. *(2026-12-15)* **Resolved**: `article.sv.md` is allowed and rendered for articles from 2026-12-15 on |
+| TD-35 *(2026-12-14)* | Pause not recorded in code | 13 of 14 `news-*.md` and `.lock.yml` keep a `schedule:` | Remove schedules in the source and recompile the locks. *(2026-12-15)* **Resolved**: no file declares a schedule |
+| TD-36 *(2026-12-14)* | Collect outputs in three trees | `analysis/daily/`, `analysis/data/mcp-responses/` and `analysis/data/{imf,scb,riksbank}/`, `data/` (`voteringar/`, `calendar/`, `runtime/`, `mcp-retry-queue.json`) | One run bundle directory, or an explicit commit list |
+| TD-37 *(2026-12-14)* | Dead analysis readers | `scripts/analysis-references.ts` (419 lines, no importer); `scripts/analysis-reader.ts` (81-line shim) with `scripts/analysis-reader/` (922 lines in all; only three types are used, by `scripts/types/article.ts`) | Move the types; delete the rest after confirming |
+| TD-38 *(2026-12-14)* | Stale artifact counts and folder names | Analysis Gate notes "9 or 14" while prompts require 23; `committeeReports` vs `committee-reports`, `realtime-monitor` vs `realtime-pulse` vs `realtime-HHMM` | One count and one subfolder name per type, taken from the registry |
+| TD-39 *(2026-12-15)* | Empty `url` and mixed `keywords` in the article list | `extract-news-metadata.ts:126` reads `mainEntityOfPage['@id']`, `jsonld.ts:197` writes a string; 571 of 1,035 entries have no `url` and 476 have `keywords` as a string **[origin/main]** | Read both forms; write one type |
+| TD-40 *(2026-12-15)* | Build time shown as change time | `render-lib/article.ts:602` (`dateModified`), `generated_at` in `article.md` | Take the date from the content or its history |
+| TD-41 *(2026-12-15)* | Site address is the unused domain | `BASE_URL` `https://riksdagsmonitor.com` in `render-lib/constants.ts` and `rss/render/feed.ts`; the site is served from `riksdagsmonitor.netlify.app` | One setting for the address |
+| TD-42 *(2026-12-15)* | `netlify.toml` may not reach the deploy (**hypothesis**, not checked live) | The deploy job's sparse checkout leaves it out, and `dist/` has no `_headers` or `_redirects` **[origin/main]** | Check the headers on the live site |
+
+## Article Publishing Findings *(2026-12-15)*
+
+From the focused scan at `3febb0f3`. Evidence lines are in `aidlc/spaces/default/intents/261215-article-feed/inception/reverse-engineering/developer-scan.md`.
+
+- **The path from run to pull request is strict and well tested.** File names, paths, the rebuilt text and the pages are all checked, and a failing article is left out without stopping the others.
+- **The evidence is thrown away.** Findings, sources, excerpts and the covered period are structured and checked during the run, then expire with the workflow artifacts after 90 days.
+- **Changes cannot be traced from the output.** There is no version, correction or withdrawal state, and both "modified" times change with every build.
+- **Lists are made from HTML.** RSS and `data/news-articles.json` read the finished pages, so they carry shortened titles and lose what the source folders know.
+
+## Newsroom Findings *(2026-12-14)*
+
+From the focused scan at `418f9b25`. Evidence lines are in the scan handoff (`aidlc/spaces/default/intents/261214-specialist-agents/inception/reverse-engineering/developer-scan.md`).
+
+- **Deterministic parts are solid and tested.** The MCP client, download CLI, fetch CLIs, aggregator library, renderer library and validators are typed, modular (shim-to-folder) and covered by unit tests; error handling at the network boundary has timeouts, classified retries and a retry queue.
+- **Orchestration lives in prompts.** Step order, budgets, the gate's execution, retries and the PR call are instructions to one agent (about 2.4k prompt lines plus about 14.5k methodology lines), not code. Nothing tests that order, and the gate exists both as prompt bash and as a TypeScript mirror.
+- **Publishing rules are split.** What reaches the article depends on three places: the gate (prompt), the aggregator (publishes every root file) and `validate-article.ts`. Stubs are caught only by the gate's `grep` and the validator's placeholder rule.
+- **Translation covers the brief only.** Thirteen `executive-brief_<lang>.md` files per article, picked by a commit-SHA drift marker; the article body is never translated.
+- **Recovery is good.** A failed safe-output PR is recovered from a git bundle by a host-side workflow, and the job fails visibly when no PR is created.
+- **Cost controls are per run, not per month.** `max-ai-credits: 1500` and `max-turns` cap one run; nothing in the code tracks spend across runs.
 
 ## Dashboard Findings *(2026-12-08)*
 

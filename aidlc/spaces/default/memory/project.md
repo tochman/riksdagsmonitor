@@ -15,6 +15,8 @@
 <!-- This monorepo requires package-scoped branch names and a package owner -->
 <!-- review in addition to the team's normal merge policy. -->
 
+- ALWAYS let the maintainer alone approve Normal changes to `.github/agents/*`, `.github/copilot-mcp*.json` and `copilot-setup-steps.yml`; the CEO approval no longer applies to this repository. This replaces the 2026-12-04 rule that those changes need the CEO's approval. (learned 2026-12-14) <!-- cid:261214-specialist-agents:intent-capture:f142c871a6b098b80dadec5d5f8a443d4dff76ca1da62bf765edce250ec61792 -->
+
 ## Walking Skeleton
 
 <!-- Project-specific specialisation. Example: -->
@@ -32,6 +34,10 @@
 ## Deployment
 
 <!-- Project-specific specialisation. -->
+
+- ALWAYS treat AWS and S3 as no longer used by this project: Netlify (`riksdagsmonitor.netlify.app`) is the only deploy, and `deploy-s3.yml` stays in the repository untouched and unused. (learned 2026-12-14) <!-- cid:261214-netlify-hosting:nfr-design:c7ff7058e8e419d6a3dbbc464e764fbcacba9eea258d84a9dd5c169d0a4e2263 -->
+
+- ALWAYS let Claude deploy Supabase migrations, functions, auth settings and secrets with the Supabase CLI when the maintainer asks; a workflow never deploys Supabase. This replaces the 2026-12-14 rule that only the maintainer deploys Supabase. (learned 2026-12-14) <!-- cid:261214-netlify-hosting:environment-provisioning:710756ed9990278acba3f6185b81f63be2a97065a20dbacc49bc6d6fe3b03682 -->
 
 ## Code Style
 
@@ -64,6 +70,8 @@
 
 - NEVER make a Normal change to `.github/agents/*`, `.github/copilot-mcp*.json`, or `copilot-setup-steps.yml` without the CEO's approval. [Q11, Q2; `.github/copilot-instructions.md`] (affirmed 2026-12-04)
 
+- NEVER deploy Supabase functions, migrations or secrets from a workflow or an AI agent; only the maintainer does, with the Supabase CLI. [Q4] (affirmed 2026-12-14)
+
 ## Mandated
 
 <!-- Populated by practices-discovery affirmation gate. -->
@@ -89,6 +97,8 @@
 - ALWAYS keep the feature docs current: put a new story the person describes into the right `docs/features/epic-XX-<slug>.md` file right away; when work on a story starts, set it to 🚧 In progress in its status marker, its epic's **Status (…)** line and its row in `docs/FEATURES.md`; when it is built and approved, set it to ✅ Done in those three places and tick its met acceptance criteria; when it is deployed, set it to 🚀 Deployed in the same three places; a delivered story never stays in progress. (story-lifecycle: continuous v1) (learned 2026-12-04) <!-- cid:261204-legacy-discovery:build-and-test:14eca2bef84ec70bc7b18d4294ffada8c6cb0935909ff25ce6206bf60a13438d -->
 
 - ALWAYS run only new or edited tests while work is in progress (unit test commands, named Cypress specs, unit checkpoint verification and reviews included); run the full test suite only once, at the end of the intent. This is a hard rule. (learned 2026-12-09) <!-- cid:261208-dashboard-value-review:code-generation:a8afb76a65038e32c970f54303ab3ef0c2ab21192694f673d77452235920300a -->
+
+- ALWAYS leave the Netlify production deploy (promotion through the approved GitHub `production` environment) to the maintainer. [Q2, Q4] (affirmed 2026-12-14)
 
 ## Corrections
 

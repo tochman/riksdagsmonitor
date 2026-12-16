@@ -1,6 +1,6 @@
 # Technology Stack: riksdagsmonitor
 
-Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)* and the dashboard checks from the focused scan at `5e114186` (2026-12-08) marked *(2026-12-08)*. The versions `README.md` states differ in several places; see the drift table at the end.
+Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)* the dashboard checks from the focused scan at `5e114186` (2026-12-08) marked *(2026-12-08)*, and the newsroom checks from the focused scan at `418f9b25` (2026-12-14) marked *(2026-12-14)*. The versions `README.md` states differ in several places; see the drift table at the end.
 
 ## Languages
 
@@ -100,6 +100,31 @@ Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK 
 | @jarib/pxweb-mcp | 2.0.0 | `.github/copilot-mcp.json` (npx) |
 | @playwright/mcp | `latest` (unpinned) | `.github/copilot-mcp.json` |
 | riksdag-regering MCP | hosted (onrender.com) | `.github/copilot-mcp.json`, `scripts/mcp-client/config/gateway-resolver.ts` |
+| *(2026-12-14)* SCB MCP | hosted (`scb-mcp.onrender.com`) | `scripts/scb-client.ts` (direct use by `scb-fetch.ts`) |
+
+### Agentic newsroom runtime *(2026-12-14)*
+
+| Name | Version or value | Where declared |
+|---|---|---|
+| gh-aw (GitHub Agentic Workflows) | v0.74.3 cited by `00-base-contract.md`; lock files from v0.90.1 with MCP Gateway v0.4.27 (`02-mcp-access.md:88`) | `.github/workflows/news-*.lock.yml` |
+| Agent engine | `copilot` | each `news-*.md` frontmatter |
+| Analysis model | `claude-opus-5.5` | 13 `news-*.md` |
+| Translation model | `claude-sonnet-4.6` | `news-translate.md` |
+| Budgets | `timeout-minutes: 60`, `max-turns: ${{ vars.NEWS_MAX_TURNS \|\| 300 }}`, `max-ai-credits: 1500` | `news-realtime-monitor.md` (same pattern in the others, not re-read) |
+| Runner Node | 26 (`runtimes.node.version`) | `news-*.md` |
+| Anthropic SDK | none | no `@anthropic-ai/*` package in `package.json`. *(2026-12-15)* Now 1.20.0, see below |
+
+### Newsroom pipeline and site hosting *(2026-12-15)*
+
+From the focused scan at `3febb0f3`. `package.json` is the same on `origin/main`.
+
+| Name | Version or value | Where declared |
+|---|---|---|
+| `@anthropic-ai/sdk` | 1.20.0 | `package.json` `dependencies`; used in `scripts/newsroom/claude/` |
+| tsx / Node | 4.23.15 / 26 or later | `package.json`; runs the newsroom and the `prebuild` scripts |
+| Runner | `ubuntu-26.04`, 60 minutes per job | `.github/workflows/newsroom.yml` |
+| Netlify | static hosting; publish folder `dist`, nothing built there | `netlify.toml`, `deploy-netlify.yml` **[origin/main]** |
+| Netlify CLI | pinned in `tools/netlify-cli/` (version not read) | **[origin/main]** |
 
 ### npm overrides
 
