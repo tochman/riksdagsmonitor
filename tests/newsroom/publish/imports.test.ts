@@ -50,6 +50,10 @@ describe('the push step', () => {
   it('loads nothing that handles an article\'s text', () => {
     expect(modules.filter((name) => /^render-lib\/|^validators\/|claude\/(?:client|gateway)|translator|publish\/(?:article|page-check|prepare)/.test(name))).toEqual([]);
   });
+
+  it('loads of the reviews only what an outcome is, and not how one is made (US-0209)', () => {
+    expect(modules.filter((name) => name.startsWith('newsroom/review/'))).toEqual(['newsroom/review/outcome.ts']);
+  });
 });
 
 describe('the prepare step', () => {

@@ -3,14 +3,16 @@
  * @description One article, from the specialists to the Swedish version
  * (US-0207, U4: BR1.7, BR2.5, BR4.6, NFR1.4, NFR3.1 to NFR3.5). The steps are
  * written out one by one, so that the number of calls can be read: one per
- * role, one writer call, at most one repair, and U3's own one or two. Every
- * end is an outcome; an exception is a file error or a fault in the code.
+ * role, one writer call, at most one repair, U3's own one or two, and one per
+ * reviewer (US-0209). Every end is an outcome; an exception is a file error or a fault in the code.
  */
 
 import path from 'node:path';
 
 import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import type { CallResult, ClaudeGateway, ClaudeRequest } from '../claude/gateway.js';
+import type { Reviewer } from '../review/outcome.js';
+import { reviewArticle } from '../review/review.js';
 import { redact } from '../run-log/redact.js';
 import type { Outcome } from '../shared/types.js';
 import { translateArticle } from '../translate/translator.js';
@@ -47,6 +49,7 @@ export interface ArticleDeps {
   gateway: Pick<ClaudeGateway, 'callClaude'>;
   runDir: string;
   guides: ReadonlyMap<RoleId, string>;
+  reviewGuides: ReadonlyMap<Reviewer, string>;
   bannedPhrases: readonly string[];
   /** Where the published articles are. */
   repoRoot?: string;
@@ -145,7 +148,7 @@ interface Finishing {
   drop: (reason: DropReason, detail: string) => ArticleOutcome;
 }
 
-/** Has the accepted article translated and saves its evidence (US-0210); only then is it ready (BR4.6). */
+/** Has the accepted article translated, saves its evidence (US-0210) and has it reviewed (US-0209); only then is it ready (BR4.6). */
 async function translate({ files, article: assembled }: CheckedAttempt, { article, handoffs, deps, outcome, drop }: Finishing): Promise<ArticleOutcome> {
   if (assembled === undefined) throw new Error('an article passed the gate without being assembled');
   const { markdown, title, description } = assembled;
@@ -155,10 +158,14 @@ async function translate({ files, article: assembled }: CheckedAttempt, { articl
   outcome.translation = translationSummary(translated);
   if (!translated.ok) return drop('translation-failed', translated.reason === 'call-failed' ? translated.callOutcome : translated.reason);
   writeFile(path.join(folder, EVIDENCE_FILE), `${JSON.stringify(redact(articleEvidence(article, handoffs)), null, 2)}\n`, deps.ops);
+  // The last calls, so that a lack of money or time costs a review and never the article.
+  const { gateway, runDir, reviewGuides, ops } = deps;
+  const reviews = await reviewArticle({ article, handoffs, title, markdown }, { gateway, runDir, guides: reviewGuides, ops });
   return {
     ...outcome,
     status: 'ready',
     folder: articleFolderName(article.documentType),
     files: listPublished(folder, [...files.keys()], deps.ops),
+    reviews,
   };
 }

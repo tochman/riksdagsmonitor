@@ -168,14 +168,15 @@ describe('articleFits', () => {
     expect(guard.articleFits(6)).toBe(true);
   });
 
-  it('does not fit after $1.65 has been spent', () => {
-    const guard = makeGuard(spent(1_650_000));
+  it('does not fit after $1.29 has been spent', () => {
+    expect(makeGuard(spent(1_280_000)).articleFits(5)).toBe(true);
+    const guard = makeGuard(spent(1_290_000));
     expect(guard.articleFits(5)).toBe(false);
     expect(guard.articleFits(6)).toBe(false);
   });
 
   it('counts open reservations and changes nothing', async () => {
-    // $1.20 spent + $2.36 fits; with a $0.4775 reservation open it does not.
+    // $1.20 spent + $2.72 fits; with a $0.4775 reservation open it does not.
     const guard = makeGuard(spent(1_200_000));
     expect(guard.articleFits(5)).toBe(true);
     await guard.admit(request({ countedInput: 30_000 }));

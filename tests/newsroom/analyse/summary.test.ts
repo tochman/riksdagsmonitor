@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import type { ArticleOutcome } from '../../../scripts/newsroom/analyse/outcome.js';
 import { markdownCell, renderAnalyseSummary } from '../../../scripts/newsroom/analyse/summary.js';
 import { makeCallRecord, makeRunLog } from '../helpers.js';
+import { cleanReviews, makeFinding, makeReview, missingReview } from '../review/reviews.js';
 
 const READY: ArticleOutcome = {
   articleId: '2026-12-15-motions',
@@ -21,6 +22,7 @@ const READY: ArticleOutcome = {
   specialists: [{ roleId: 'documents', status: 'answered' }, { roleId: 'economy', status: 'failed', failure: 'empty-reply' }],
   gate: [{ attempt: 1, passed: false, failures: [{ check: 'length', message: 'x' }], leftOut: 0 }, { attempt: 2, passed: true, failures: [], leftOut: 0 }],
   translation: { ok: true, attempts: 1 },
+  reviews: cleanReviews(),
 };
 const SKIPPED: ArticleOutcome = { articleId: '2026-12-15-propositions', documentType: 'propositions', status: 'skipped', reason: 'cost', specialists: [], gate: [] };
 
@@ -39,6 +41,15 @@ describe('renderAnalyseSummary', () => {
       '|---|---|---|---|---|---|---|---|',
       "| motions | `More money \\| for 'rail', says @name` | ready | – | 1 of 2 | 2 | 2,140 | $0.52 |",
       '| propositions | – | skipped | cost | – | – | – | $0.00 |',
+    ]);
+  });
+
+  it('has one line for the reviews of each ready article, where a missing one never looks clean (US-0209)', () => {
+    const reviews = [missingReview('cold-reader', 'x | <b>'), makeReview('source-reviewer', { findings: [makeFinding({ grade: 'A' }), makeFinding(), makeFinding()] })];
+    const summary = renderAnalyseSummary(makeRunLog({ articles: [READY, { ...READY, documentType: 'interpellations', folder: 'articles/interpellations', reviews }, SKIPPED] }));
+    expect(summary.split('\n').filter((line) => line.startsWith('- '))).toEqual([
+      '- Review of motions: cold reader 0 A, 0 B, 0 C; source reviewer 0 A, 0 B, 0 C',
+      '- Review of interpellations: cold reader missing, `x \\| <b>`; source reviewer 1 A, 2 B, 0 C',
     ]);
   });
 

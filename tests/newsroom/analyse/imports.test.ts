@@ -45,6 +45,7 @@ describe('the imports of analyse', () => {
       const files = [...reach(path.join(ANALYSE, name))];
       const inAnalyse = files.filter((file) => file.startsWith(ANALYSE)).map((file) => path.basename(file)).sort();
       expect(inAnalyse).toEqual(name === 'outcome.ts' ? ['outcome.ts'] : ['outcome.ts', 'summary.ts']);
+      expect(files.filter((file) => file.includes('/newsroom/review/')).map((file) => path.basename(file))).toEqual(['outcome.ts']);
       expect(files.filter((file) => file.includes('/claude/') || file.includes('/collect/') || file.includes('/render-lib/'))).toEqual([]);
       for (const file of files) for (const specifier of importsOf(file)) expect(specifier).not.toMatch(/^node:fs/);
     }

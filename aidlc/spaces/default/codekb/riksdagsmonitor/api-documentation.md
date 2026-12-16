@@ -1,7 +1,7 @@
 # API Documentation: riksdagsmonitor
 
 The public site **exposes no server-side API of its own**; it is a static site. Its API surfaces are:
-(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call, (6) the page markup contracts the browser modules rely on and (7) the CIA data exports the dashboards read. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06), extended by the focused scan at `5e114186` (2026-12-08), which also wrote section 7; sections 1 to 4 come from the full scan at `7013442c`, with sections 1.1 and 4 and the new section 8 updated by the focused newsroom scan at `418f9b25` (2026-12-14, marked *(2026-12-14)*).
+(1) outbound APIs it consumes at build and run time, (2) the npm library API it publishes, (3) static machine-readable outputs that third parties may consume, (4) internal CLI contracts between pipeline steps, and, since 2026-12, (5) the account and billing API the pages call, (6) the page markup contracts the browser modules rely on and (7) the CIA data exports the dashboards read. Sections 5 and 6 come from the focused scan at commit `418d9609` (2026-12-06), extended by the focused scan at `5e114186` (2026-12-08), which also wrote section 7; sections 1 to 4 come from the full scan at `7013442c`, with sections 1.1 and 4 and the new section 8 updated by the focused newsroom scan at `418f9b25` (2026-12-14, marked *(2026-12-14)*). Section 9 comes from the scan at `3febb0f3` (2026-12-15); its updates and section 10 come from the scan at `bf9cce72` (2026-12-16).
 
 ## 1. Consumed (outbound) APIs
 
@@ -102,6 +102,7 @@ Built by `npm run build:lib` (`tsconfig.lib.json`, from `src/browser` to `dist/l
 | `sitemap*.html` (14) | `scripts/generate-sitemap-html.ts`, `scripts/sitemap-html/` | HTML |
 | Article JSON-LD (`NewsArticle`, `isBasedOn`, breadcrumbs, FAQ) | `scripts/render-lib/jsonld.ts`, `article-head-metadata.ts` | schema.org JSON-LD |
 | `data/news-articles.json` | `scripts/extract-news-metadata.ts` | JSON index of articles. *(2026-12-15)* Committed and rebuilt in `prebuild`, but not copied to `dist/`, so it is not public on the site (section 9.4) |
+| *(2026-12-16)* `feed/v1/index.json`, `feed/v1/articles/<id>.json` | `scripts/build-article-feed.ts`, `scripts/article-feed/` | Article feed for other publications (section 9.4) |
 | `news/metadata/*.json` | newsroom workflows | quality metrics and workflow state (schemas `quality-metrics.schema.json`, `workflow-state.schema.json`) |
 | `manifest.json`, `public/site.webmanifest`, `public/robots.txt` | static | PWA manifest, robots |
 | *(2026-12-08)* `cia-data/**/*.csv`, `cia-data/summaries/*.csv` | CIA Data Sync, Dashboard Summaries Builder | CSV, public open data (section 7) |
@@ -257,18 +258,18 @@ Outputs per run folder: `data-download-manifest.md` (sections Document Counts by
 - `npx tsx scripts/validate-article.ts [path]`: no path walks `analysis/daily/**/article.md`; exit 1 on any violation.
 - `npx tsx scripts/check-analysis-language.ts [dir]`: default `analysis/daily`; exit 1 when an artifact reads as Swedish.
 
-## 9. Newsroom run files, published articles and article lists *(2026-12-15)*
-
-From the focused scan at `3febb0f3`. Facts marked **[origin/main]** come from `3f45a81a13`.
+## 9. Newsroom run files, published articles and article lists *(2026-12-15, updated 2026-12-16)*
 
 ### 9.1 Run files (workflow artifacts only, 90 days)
 
 | File | Main fields |
 |---|---|
 | `bundle.json` | `bundleVersion` 1, `bundleId`, `runDate`, `window` (`start`, `end`, `basisDate`), `documentSets` with `sha256`, `contextSources`, `election` |
-| `<type>/documents.json` | per document: `dokId`, `title`, `published`, `organ`, `authors`, `significance`, `summary`, `fullTextExcerpt`, `sourceUrl` (https); **[origin/main]** optional `dates` |
-| `context/<name>.json` | `name`, `fetchedAt`, `sourceUrls`, `digest`, `raw` |
+| `<type>/documents.json` | per document: `dokId`, `title`, `published`, `organ`, `authors`, `significance`, `summary`, `fullTextExcerpt`, `sourceUrl` (https); optional `dates` |
+| `context/<name>.json` | `name`, `fetchedAt`, `sourceUrls`, `digest` (at most 3,000 characters), `raw` |
 | `handoffs/<type>/<role>.json` | see below |
+| `articles/<type>/` | the parts, `article.md`, `article.sv.md` and `evidence.json`. Any other file there stops the job (`analyse/files.ts:67-79`) |
+| `call-journal.jsonl` | one line when a call is reserved and one when it ends |
 | `run-log.json` | `schemaVersion` 1, `runId`, `mode`, `stopReason`, `callRecords`, `articles` (outcomes), `jobs`, `notes`, `totals` |
 
 A handoff (`analyse/handoff.ts`) is:
@@ -283,15 +284,18 @@ openQuestions[], adjustments[]
 - `articleId` is `<runDate>-<documentType>`. `source` is a `dokId`, a digest name (`votes`, `calendar`, `imf`, `scb`, `riksbank`) or `election-result`.
 - `url` is looked up in the bundle, never taken from the reply. Evidence from a digest has no `url`.
 - At most 8 findings, 4 pieces of evidence each, and 12,000 characters. Evidence that names a source the role was not given is dropped.
-- The excerpt is what the model copied, and it is kept in the handoff without being compared with the document. **[origin/main]** `analyse/originals.ts` makes that comparison (title, summary and the beginning of the text), but only to choose quotations for the translator; the handoff is not changed.
+- The excerpt is what the model copied, and it is kept in the handoff without being compared with the document. `analyse/originals.ts` makes that comparison (title, summary and the beginning of the text), but only to choose quotations for the translator; the handoff is not changed.
+
+An article's outcome (`analyse/outcome.ts:88-105`) holds `articleId`, `documentType`, `status` (`ready`, `dropped`, `skipped`), `reason`, `detail`, `folder`, `files`, `title`, `words`, `specialists`, `gate` and `translation`. Every text and list has a maximum, and publish refuses a run log with an outcome that does not pass the check. Unknown extra fields are not refused.
 
 ### 9.2 Published article folder
 
-`analysis/daily/<date>/<type>/` holds the parts (`executive-brief.md`, `synthesis-summary.md`, `intelligence-assessment.md`, `forward-indicators.md`, `risk-assessment.md`; another five for the election article), `documents/<dokId>-analysis.md`, `article.md` and `article.sv.md`.
+`analysis/daily/<date>/<type>/` holds the parts (`executive-brief.md`, `synthesis-summary.md`, `intelligence-assessment.md`, `forward-indicators.md`, `risk-assessment.md`; another five for the election article), `documents/<dokId>-analysis.md`, `article.md`, `article.sv.md` and, since #16, `evidence.json`.
 
 - `article.md` front matter: `date`, `subfolder`, `slug`, `source_folder`, `generated_at` (build time), `language`, `layout`. It has no title or description; those come from `executive-brief.md`.
 - `article.sv.md` front matter has its own title and description.
-- Only `.md` files are accepted, at most 30 per article.
+- Only `.md` files and `evidence.json` are accepted, at most 30 files per article.
+- `evidence.json` (`scripts/article-feed/evidence.ts`): `schemaVersion` 1, `articleId`, `covers` (`start`, `end`), `documents` (`id`, `title`, `published`, `url`), `specialists` (`role`, `summary`, `confidence`, `findings` with evidence, `openQuestions`) and optional `corrections` (`role`, `statement`, `reason`). An unknown field makes the file invalid.
 
 ### 9.3 Article page metadata
 
@@ -303,9 +307,50 @@ JSON-LD `NewsArticle`: `headline`, `description`, `datePublished` (the article d
 |---|---|---|---|
 | `rss.xml`, `rss_sv.xml` | top level of `news/` | title, description, link, date, category, language alternates | 50 newest; no text, evidence, version or change date |
 | `data/news-articles.json` | JSON-LD of `news/**/*.html` | `slug`, `file`, `lang`, `headline`, `description`, `datePublished`, `dateModified`, `articleSection`, `wordCount`, `inLanguage`, `keywords`, `image`, `url` | one entry per page and language; not deployed |
+| *(2026-12-16)* `feed/v1/index.json` (skimmed) | the list above, the source folders and `data/article-changes.json` | per article `id`, `version`, `status` (`published`, `withdrawn`), `type`, `publishedOn`, `changedOn`, `title`, `hasBody`, `hasEvidence`, number of `changes`, `url` | newest first; `schemaVersion` 1 |
+| *(2026-12-16)* `feed/v1/articles/<id>.json` (skimmed) | the same | `covers`, `languages` (title, summary, page address, body as Markdown), `documents`, `evidence`, `changes`, `aiGenerated: true` | the body is `null` for articles from before 2026-12-15. `evidence.reviewed` is always `false`, with a note that the evidence is AI working notes that nobody has reviewed. New fields may be added; other changes need an agreement with Torgny (`feed.ts:8-9`) |
 
-In the copy of `data/news-articles.json` on **[origin/main]** (1,035 entries, generated 2026-12-08), `url` is empty in 571 entries, because the script reads `mainEntityOfPage['@id']` and current pages write a string. `keywords` is a list in 559 entries and a string in 476.
+In the copy of `data/news-articles.json` read on 2026-12-15 (1,035 entries, generated 2026-12-08), `url` is empty in 571 entries, because the script reads `mainEntityOfPage['@id']` and current pages write a string. `keywords` is a list in 559 entries and a string in 476.
 
 ### 9.5 Outgoing notices
 
-None exist. The only signed-message code is the check of incoming Stripe webhooks in `supabase/functions/_shared/billing/webhook-signature.ts`: HMAC-SHA256 over `<timestamp>.<raw body>`, header `t=…,v1=…`, 300 seconds' tolerance.
+*(2026-12-16)* After a deploy, `scripts/notify-article-feed.ts` (skimmed) compares the feed index before and after and sends each subscriber a `POST` of `{ event, id, version }`, where `event` is `published`, `changed` or `withdrawn`. The signature is HMAC-SHA256 over `<timestamp>.<body>` with the subscriber's secret. Subscribers are a JSON list in the secret `FEED_SUBSCRIBERS`; without it nothing is sent. A failure here does not fail the deploy.
+
+Incoming Stripe webhooks are checked the same way in `supabase/functions/_shared/billing/webhook-signature.ts`: HMAC-SHA256 over `<timestamp>.<raw body>`, header `t=…,v1=…`, 300 seconds' tolerance.
+
+## 10. Newsroom: Claude calls, cost records and pull requests *(2026-12-16)*
+
+From the focused scan at `bf9cce72`.
+
+### 10.1 Claude calls
+
+Every call goes through `callClaude(kind, agent, articleId, request)` in `scripts/newsroom/claude/gateway.ts:207-230`. A request is system text and a prompt; **no tools are offered to the model**. The answer is `ok` with a text, or an outcome from a closed list. It never throws.
+
+| Kind | Model | Input, at most | Output, at most | Effort | Agent name |
+|---|---|---:|---:|---|---|
+| `specialist` | Sonnet 5.5 | 30,000 | 6,000 | medium | the role, such as `documents` |
+| `writer` | Opus 5.5 | 40,000 | 16,000 | medium | `writer` |
+| `writer-repair` | Opus 5.5 | 60,000 | 16,000 | medium | `writer` |
+| `translation` | Sonnet 5.5 | 18,000 | 20,000 | low | `translator` |
+| `translation-repair` | Sonnet 5.5 | 40,000 | 20,000 | low | `translator` |
+
+Sizes are in tokens (`claude/limits.ts:17-23`). Other limits: $4.00 per run, 10 minutes per call, 3 attempts, and no new calls 55 minutes after the job started. The worst case of an article is $2.36, or $2.495 with the election specialist (`tests/newsroom/claude/prices.contract.test.ts`).
+
+A new kind of call needs an entry in `CALL_KINDS` (`shared/types.ts:10`), in `CALL_KIND_LIMITS`, and in `articleWorstCaseMicros` (`claude/prices.ts:95-99`), which has its own list.
+
+### 10.2 Cost records
+
+Each attempt is one `CallRecord` (`shared/types.ts:91-112`): `callId`, `requestId`, `articleId`, `agent`, `kind`, `model`, `attempt`, tokens in, out and cached, `reservedMicros`, `costMicros`, `estimatedCostUsd`, `outcome`, `errorType`. Money is whole millionths of a dollar. `totals.byAgent` is worked out from the records every time the run log is written, and the pull request's cost table is made from it.
+
+### 10.3 Pull requests
+
+Through `gh api`, as the workflow's built-in user (`publish/github.ts`):
+
+| Call | Sends | Use |
+|---|---|---|
+| `GET /repos/{repo}/pulls?state=open&head=…` | nothing | Find the date's pull request. One opened by someone else stops the job |
+| `POST /repos/{repo}/pulls` | `title`, `body`, `head`, `base: main` | Open it. Not as a draft |
+| `PATCH /repos/{repo}/pulls/{number}` | `title`, `body` | Update it |
+| `GET /repos/{repo}/compare/main...{commit}` | nothing | Find the common commit |
+
+The branch is `newsroom/<date>`. The text has one section per run between hidden marks, so a repeated job replaces its own section. It is at most 60,000 characters, and the oldest sections are left out first (`publish/pull-request-text.ts:210-230`).

@@ -40,9 +40,14 @@ Three jobs follow each other. Ordinary code decides the steps, and Claude is cal
 | 3. Write | One writer makes the article from the specialists' answers and a list of at most 30 documents | Opus 5.5 |
 | 4. Check | Code checks the article. If it fails, the writer gets one chance to repair it | None (a repair uses Opus 5.5) |
 | 5. Translate | The whole article is translated to Swedish and checked, with at most one second attempt | Sonnet 5.5 |
-| 6. Publish | Makes the pages and opens one pull request, which a person reads and merges | None |
+| 6. Review | Two reviewers that did not write the article read it at the same time: one sees only the article, the other also the documents and the specialists' answers. They report and change nothing | Sonnet 5.5 |
+| 7. Publish | Makes the pages and opens one pull request with the reviewers' findings, which a person reads and merges. It is a draft when there is a serious finding or a review is missing | None |
 
 A run about the election adds a sixth specialist.
+
+Step 6 was added after the two runs below, so the measured amounts in this document do not include it. By the limits, it adds at most about $0.36 for each article.
+
+A review of a whole week is a workflow of its own, `newsroom-weekly-review.yml`. It is started by hand and reads the week's published articles in one call.
 
 ### Limits that keep the cost down
 
@@ -53,8 +58,12 @@ A run about the election adds a sixth specialist.
 | Writer, repair | 60,000 | 16,000 |
 | Translation | 18,000 | 20,000 |
 | Translation, repair | 40,000 | 20,000 |
+| Review, article only | 18,000 | 6,000 |
+| Review, with the sources | 70,000 | 8,000 |
+| Weekly review | 160,000 | 8,000 |
 
-- **Per run:** at most $4.00. Each call's highest possible cost is reserved before it starts, and an article starts only if its worst case still fits.
+- **Per run:** at most $4.00. Each call's highest possible cost is reserved before it starts, and an article starts only if its worst case still fits. With both reviews, the worst case is about $2.72 for an article, and about $2.86 in a run about the election.
+- **Per weekly review:** at most $0.50, outside the $4.00.
 - **Per month:** the plan is a $100 limit in the Claude Console. It has not been confirmed that it is set.
 
 The limits are in `scripts/newsroom/claude/limits.ts` and the prices in `scripts/newsroom/claude/prices.json`.

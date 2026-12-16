@@ -24,12 +24,19 @@ import { makeCallRecord, makeRunDir, makeRunLog, readJson, removeRunDir, writeJs
 import { makeDocuments } from './articles.js';
 import { leftOut, writeTestBundle } from './bundles.js';
 import { FakeClient } from './fake-claude.js';
+import { RoleGuideError } from '../../../scripts/newsroom/analyse/roles.js';
+import { readReviewGuides } from '../../../scripts/newsroom/review/guides.js';
 import { loadBannedPhrases } from '../../../scripts/validators/article/index.js';
 
 // The real list, except where a test puts another in its place.
 vi.mock('../../../scripts/validators/article/index.js', async (original) => {
   const real = await original<typeof import('../../../scripts/validators/article/index.js')>();
   return { ...real, loadBannedPhrases: vi.fn(real.loadBannedPhrases) };
+});
+
+vi.mock('../../../scripts/newsroom/review/guides.js', async (original) => {
+  const real = await original<typeof import('../../../scripts/newsroom/review/guides.js')>();
+  return { ...real, readReviewGuides: vi.fn(real.readReviewGuides) };
 });
 
 const MINUTE = 60_000;
@@ -83,7 +90,10 @@ describe('articles one after another', () => {
     expect(endsOf(outcomes)).toEqual(['propositions ready', 'motions dropped gate-failed', 'interpellations ready']);
     expect(log).toMatchObject({ stopReason: 'none', jobs: [{ name: 'analyse', exit: 'ok' }] });
     expect(new Set(log.callRecords.map(({ articleId }) => articleId))).toEqual(new Set(outcomes.map(({ articleId }) => articleId)));
-    expect(Object.keys(log.totals?.byAgent ?? {}).sort()).toEqual(['documents', 'economy', 'outlook-risks', 'stakeholders', 'translator', 'votes-coalitions', 'writer']);
+    expect(Object.keys(log.totals?.byAgent ?? {}).sort()).toEqual([
+      'cold-reader', 'documents', 'economy', 'outlook-risks', 'source-reviewer', 'stakeholders', 'translator', 'votes-coalitions', 'writer',
+    ]);
+    expect(log.totals?.byAgent['cold-reader']).toMatchObject({ calls: 2 });
     expect(lines[0]).toBe('newsroom analyse: propositions started (13 documents)');
     expect(lines[1]).toMatch(/^newsroom analyse: propositions ready \((?:\d,)?\d{3} words, 0 s\)$/);
     expect(lines[3]).toBe('newsroom analyse: motions dropped, gate-failed (0 s)');
@@ -122,8 +132,8 @@ describe('the budget (BR4.3)', () => {
   });
 
   it('drops an article whose repair no longer fits, and stays under the ceiling', async () => {
-    prepare(['propositions'], { callRecords: [makeCallRecord({ costMicros: 1_600_000 })] });
-    const client = new FakeClient((kind) => (kind === 'writer' ? { text: 'no files', usage: { output_tokens: 100_000 } } : undefined));
+    prepare(['propositions'], { callRecords: [makeCallRecord({ costMicros: 1_200_000 })] });
+    const client = new FakeClient((kind) => (kind === 'writer' ? { text: 'no files', usage: { output_tokens: 130_000 } } : undefined));
     const { outcomes, log } = await run(client);
     expect(outcomes).toMatchObject([{ status: 'dropped', reason: 'writer-failed', detail: 'refused-by-budget' }]);
     expect(log.totals?.run.costMicros).toBeLessThanOrEqual(CEILING_MICROS);
@@ -187,6 +197,16 @@ describe('errors that end the job (BR4.8)', () => {
     expect(exitCode).toBe(1);
     expect(client.sent).toHaveLength(0);
     expect(log.jobs).toMatchObject([{ exit: 'error', errorType: 'BundleReadError' }]);
+  });
+
+  it('fails on a reviewer\'s guide that cannot be read, before any call', async () => {
+    prepare(['propositions']);
+    vi.mocked(readReviewGuides).mockImplementationOnce(() => { throw new RoleGuideError('role guide cold-reader.md is empty'); });
+    const client = new FakeClient();
+    const { exitCode, log } = await run(client);
+    expect(exitCode).toBe(1);
+    expect(client.sent).toHaveLength(0);
+    expect(log.jobs).toMatchObject([{ exit: 'error', errorType: 'RoleGuideError' }]);
   });
 
   it('fails before any call when the phrases make the writer\'s instructions too long', async () => {

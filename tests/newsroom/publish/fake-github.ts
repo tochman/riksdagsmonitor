@@ -17,6 +17,8 @@ export interface FakePullRequest {
   user: { login: string };
   head: { ref: string; repo: { full_name: string } | null };
   base: { ref: string };
+  draft: boolean;
+  node_id: string;
 }
 
 /** One call of `gh api`. */
@@ -52,14 +54,17 @@ export class FakeGitHub {
 
   /** Adds a pull request from the date's branch, opened by the workflow unless told otherwise. */
   add(ref: string, change: Partial<FakePullRequest> = {}): FakePullRequest {
+    const number = 40 + this.pullRequests.length + 1;
     const pullRequest: FakePullRequest = {
-      number: 40 + this.pullRequests.length + 1,
+      number,
       state: 'open',
       title: 'Newsroom',
       body: '',
       user: { login: 'github-actions[bot]' },
       head: { ref, repo: { full_name: REPOSITORY } },
       base: { ref: 'main' },
+      draft: false,
+      node_id: `PR_${number}`,
       ...change,
     };
     this.pullRequests.push(pullRequest);
@@ -73,7 +78,7 @@ export class FakeGitHub {
   readonly run: RunCommand = async (file, args, options = {}) => {
     if (file !== 'gh') return this.next(file, args, options);
     const method = args.includes('--method') ? args[args.indexOf('--method') + 1] : 'GET';
-    const path = args.find((arg) => arg.startsWith('repos/')) ?? '';
+    const path = args.find((arg) => arg.startsWith('repos/') || arg === 'graphql') ?? '';
     const call: GitHubCall = {
       method, path, args, env: options.env ?? {}, body: options.input === undefined ? undefined : JSON.parse(options.input) as Record<string, unknown>,
     };
@@ -86,7 +91,17 @@ export class FakeGitHub {
     return { stdout: answer, stderr: '' };
   };
 
+  /** The one GraphQL change that the newsroom may ask for. */
+  private convertToDraft(body: GitHubCall['body']): unknown {
+    const { id } = body?.variables as { id?: unknown };
+    const pullRequest = this.open.find((candidate) => candidate.node_id === id);
+    if (!String(body?.query).includes('convertPullRequestToDraft') || pullRequest === undefined) throw refusal(200, 'Could not resolve to a node');
+    pullRequest.draft = true;
+    return { data: { convertPullRequestToDraft: { pullRequest: { isDraft: true } } } };
+  }
+
   private answer({ method, path, body }: GitHubCall): unknown {
+    if (method === 'POST' && path === 'graphql') return this.convertToDraft(body);
     const url = new URL(`https://api.github.com/${path}`);
     const rest = url.pathname.slice(`/repos/${REPOSITORY}/`.length);
     if (method === 'GET' && rest === 'pulls') {
@@ -101,7 +116,7 @@ export class FakeGitHub {
     if (method === 'POST' && rest === 'pulls') {
       const ref = String(body?.head);
       if (this.open.some(({ head }) => head.ref === ref && head.repo?.full_name === REPOSITORY)) throw refusal(422, 'A pull request already exists');
-      return this.add(ref, { title: String(body?.title), body: String(body?.body), base: { ref: String(body?.base) } });
+      return this.add(ref, { title: String(body?.title), body: String(body?.body), base: { ref: String(body?.base) }, draft: body?.draft === true });
     }
     const pullRequest = this.pullRequests.find(({ number }) => rest === `pulls/${number}`);
     if (method === 'PATCH' && pullRequest !== undefined) return Object.assign(pullRequest, body);

@@ -6,6 +6,7 @@
  * for the pull request.
  */
 
+import { REVIEWER_NAMES, REVIEW_GRADES, gradeCounts, type ReviewOutcome } from '../review/outcome.js';
 import type { RunLogRecord } from '../shared/types.js';
 import { readArticleOutcomes, type ArticleOutcome } from './outcome.js';
 
@@ -38,6 +39,14 @@ function row({ articleId, documentType, title, status, reason, specialists, gate
   return `| ${cells.join(' | ')} |`;
 }
 
+/** How one review ended, in a few words (US-0209). */
+function reviewText(review: ReviewOutcome): string {
+  const name = REVIEWER_NAMES[review.reviewer];
+  if (review.status === 'missing') return `${name} missing, ${markdownCell(review.detail ?? '')}`;
+  const counts = gradeCounts(review);
+  return `${name} ${REVIEW_GRADES.map((grade) => `${counts[grade]} ${grade}`).join(', ')}`;
+}
+
 /** The job summary from the closed run log, or without one when the log could not be read. */
 export function renderAnalyseSummary(record: RunLogRecord | undefined, { failed = false }: { failed?: boolean } = {}): string {
   const outcomes = record === undefined ? [] : readArticleOutcomes(record);
@@ -49,6 +58,7 @@ export function renderAnalyseSummary(record: RunLogRecord | undefined, { failed 
       '|---|---|---|---|---|---|---|---|',
       ...outcomes.map((outcome) => row(outcome, record)),
       '',
+      ...outcomes.flatMap(({ documentType, reviews }) => (reviews === undefined ? [] : [`- Review of ${documentType}: ${reviews.map(reviewText).join('; ')}`, ''])),
       'Costs are estimates from list prices.',
       '',
     );

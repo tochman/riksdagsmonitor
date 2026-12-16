@@ -85,11 +85,11 @@ export function handoffSources({ documents, digests, election }: GivenMaterial):
 /** A checked handoff, or the first thing wrong with the reply. */
 export type HandoffResult = { ok: true; handoff: Handoff } | { ok: false; detail: string };
 
-/** A field is missing or has the wrong type. */
-class FieldError extends Error {}
+/** A field is missing or has the wrong type; the message is the field's place, never a text from the reply. */
+export class FieldError extends Error {}
 
 /** The reply's one JSON object; text around it is ignored. */
-function readObject(reply: string): Record<string, unknown> | undefined {
+export function readObject(reply: string): Record<string, unknown> | undefined {
   const start = reply.indexOf('{');
   const end = reply.lastIndexOf('}');
   if (start === -1 || end < start) return undefined;
@@ -101,12 +101,14 @@ function readObject(reply: string): Record<string, unknown> | undefined {
   }
 }
 
-function readText(value: unknown, field: string): string {
+/** A field that must hold a text. */
+export function readText(value: unknown, field: string): string {
   if (typeof value !== 'string' || value.trim() === '') throw new FieldError(field);
   return value;
 }
 
-function readList(value: unknown, field: string): unknown[] {
+/** A field that must hold a list. */
+export function readList(value: unknown, field: string): unknown[] {
   if (!Array.isArray(value)) throw new FieldError(field);
   return value;
 }

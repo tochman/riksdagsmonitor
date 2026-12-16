@@ -173,7 +173,7 @@ It writes news articles in English and Swedish and opens one pull request for ea
 flowchart LR
     Start["Started by hand on main"] --> Collect
     Collect["collect<br/>reads public sources<br/>no key, no write access"] -->|run folder| Analyse
-    Analyse["analyse<br/>Claude writes, the code checks<br/>the only job with the Claude key"] -->|run folder| Publish
+    Analyse["analyse<br/>Claude writes, the code checks,<br/>two other Claude calls review<br/>the only job with the Claude key"] -->|run folder| Publish
     Publish["publish<br/>makes the pages<br/>the only job that may write"] --> PR["One pull request for the date"]
     PR --> Person["A person reads and merges"]
 ```
@@ -182,8 +182,18 @@ In words: collect, analyse and publish run one after another and hand over the r
 
 - **Start**: Actions, Newsroom, "Run workflow", on `main`. `date` and `election` may stay as they are.
 - **Schedule**: none yet. The file's opening comment says which lines to add after three measured runs under $4 each.
+- **Reviews**: two reviewers read each finished article, and their findings stand in the pull request, graded A, B or C. An A finding or a missing review makes the pull request a draft. The workflow never marks a draft as ready: a person does, after reading the findings.
 - **After a failure**: repeat a failed publish job with "Re-run failed jobs". After a failure in analyse, start a new run.
 - **Code**: `scripts/newsroom/`. **Contract test**: `tests/workflows/newsroom.test.ts`.
+
+### The weekly review (`newsroom-weekly-review.yml`)
+
+It lets Claude read all the newsroom's published English articles of one week together, and reports repeated phrases, drift in tone, and the balance between the parties. It may only read the repository and changes nothing.
+
+- **Start**: Actions, "Newsroom weekly review", "Run workflow", on `main`, with a week such as `2026-W51`. It has no schedule.
+- **Result**: the report and its cost are on the run's page. They are also in the run folder, which is kept for 90 days.
+- **Cost**: at most $0.50. A week with fewer than two articles makes no call.
+- **Code**: `scripts/newsroom/review/weekly/`. **Contract test**: `tests/workflows/newsroom-weekly-review.test.ts`.
 
 ---
 
@@ -1350,11 +1360,12 @@ flowchart LR
 | 4.2 | ☁️ Deploy to S3 | `deploy-s3.yml` | Push to main | AWS S3/CloudFront |
 | 4.3 | 🔆 Lighthouse CI | `lighthouse-ci.yml` | Push/PR, weekly | Performance audit |
 
-### 📰 Newsroom (1 workflow)
+### 📰 Newsroom (2 workflows)
 
 | # | Workflow | File | Trigger | Purpose |
 | --- | --- | --- | --- | --- |
-| 4.4 | 📰 Newsroom | `newsroom.yml` | Manual dispatch on `main` | Collects new documents, lets Claude write articles in English and Swedish, checks them, and opens one pull request for the date |
+| 4.4 | 📰 Newsroom | `newsroom.yml` | Manual dispatch on `main` | Collects new documents, lets Claude write articles in English and Swedish, checks and reviews them, and opens one pull request for the date |
+| 4.5 | 📰 Newsroom weekly review | `newsroom-weekly-review.yml` | Manual dispatch on `main` | Lets Claude read a week's published articles together, and reports repeated phrases, drift in tone and party balance |
 
 ### 🤖 Agentic Workflows (14 workflows × 2 files each = 28 files)
 

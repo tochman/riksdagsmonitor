@@ -1,0 +1,168 @@
+# Newsroom, weekly review: lets Claude read all the articles of one week together.
+#
+# A single article can be good and still say the same thing in the same words as the others. This job reads the
+# published English articles of a week and reports repeated phrases, drift in tone, and the balance between the
+# parties. It changes nothing in the repository: the report is on the run's page, and in the run folder.
+#
+# How to start it: Actions, "Newsroom weekly review", "Run workflow", on the branch main, with a week such as
+# 2026-W51. A week with fewer than two articles costs nothing. Any other week costs at most $0.50.
+#
+# What must be set up once: the environment "newsroom", limited to the branch main, with the secret
+# ANTHROPIC_API_KEY. It is the same environment as in newsroom.yml.
+#
+# The list of hosts: the job may reach only the hosts it names. STORAGE_HOSTS is where GitHub keeps the run folder,
+# and newsroom.yml says where the list comes from. When it changes there, change it here too: a test compares them.
+
+name: Newsroom weekly review
+
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'The week to review, as year and ISO week number, such as 2026-W51.'
+        type: string
+        required: true
+
+# The job asks for exactly what it needs.
+permissions: {}
+
+# One review at a time. It has its own group, so that it never holds up the newsroom.
+concurrency:
+  group: newsroom-weekly-review
+  cancel-in-progress: false
+
+env:
+  STORAGE_HOSTS: >-
+    productionresultssa0.blob.core.windows.net:443 productionresultssa1.blob.core.windows.net:443
+    productionresultssa2.blob.core.windows.net:443 productionresultssa3.blob.core.windows.net:443
+    productionresultssa4.blob.core.windows.net:443 productionresultssa5.blob.core.windows.net:443
+    productionresultssa6.blob.core.windows.net:443 productionresultssa7.blob.core.windows.net:443
+    productionresultssa8.blob.core.windows.net:443 productionresultssa9.blob.core.windows.net:443
+    productionresultssa10.blob.core.windows.net:443 productionresultssa11.blob.core.windows.net:443
+    productionresultssa12.blob.core.windows.net:443 productionresultssa13.blob.core.windows.net:443
+    productionresultssa14.blob.core.windows.net:443 productionresultssa15.blob.core.windows.net:443
+    productionresultssa16.blob.core.windows.net:443 productionresultssa17.blob.core.windows.net:443
+    productionresultssa18.blob.core.windows.net:443 productionresultssa19.blob.core.windows.net:443
+    productionresultssa30.blob.core.windows.net:443 productionresultssa31.blob.core.windows.net:443
+    productionresultssa32.blob.core.windows.net:443 productionresultssa33.blob.core.windows.net:443
+    productionresultssa34.blob.core.windows.net:443 productionresultssa35.blob.core.windows.net:443
+    productionresultssa36.blob.core.windows.net:443 productionresultssa37.blob.core.windows.net:443
+    productionresultssa38.blob.core.windows.net:443 productionresultssa39.blob.core.windows.net:443
+    productionresultssa40.blob.core.windows.net:443 productionresultssa41.blob.core.windows.net:443
+    productionresultssa42.blob.core.windows.net:443 productionresultssa43.blob.core.windows.net:443
+    productionresultssa44.blob.core.windows.net:443 productionresultssa45.blob.core.windows.net:443
+    productionresultssa46.blob.core.windows.net:443 productionresultssa47.blob.core.windows.net:443
+    productionresultssa48.blob.core.windows.net:443 productionresultssa49.blob.core.windows.net:443
+    productionresultssa100.blob.core.windows.net:443 productionresultssa101.blob.core.windows.net:443
+    productionresultssa102.blob.core.windows.net:443 productionresultssa103.blob.core.windows.net:443
+    productionresultssa104.blob.core.windows.net:443 productionresultssa105.blob.core.windows.net:443
+    productionresultssa106.blob.core.windows.net:443 productionresultssa107.blob.core.windows.net:443
+    productionresultssa108.blob.core.windows.net:443 productionresultssa109.blob.core.windows.net:443
+    productionresultssa110.blob.core.windows.net:443 productionresultssa111.blob.core.windows.net:443
+    productionresultssa112.blob.core.windows.net:443 productionresultssa113.blob.core.windows.net:443
+    productionresultssa114.blob.core.windows.net:443 productionresultssa115.blob.core.windows.net:443
+    productionresultssa116.blob.core.windows.net:443 productionresultssa117.blob.core.windows.net:443
+    productionresultssa118.blob.core.windows.net:443 productionresultssa119.blob.core.windows.net:443
+    productionresultssa120.blob.core.windows.net:443 productionresultssa121.blob.core.windows.net:443
+    productionresultssa122.blob.core.windows.net:443 productionresultssa123.blob.core.windows.net:443
+    productionresultssa124.blob.core.windows.net:443 productionresultssa125.blob.core.windows.net:443
+    productionresultssa126.blob.core.windows.net:443 productionresultssa127.blob.core.windows.net:443
+    productionresultssa128.blob.core.windows.net:443 productionresultssa129.blob.core.windows.net:443
+    productionresultssa130.blob.core.windows.net:443 productionresultssa131.blob.core.windows.net:443
+    productionresultssa132.blob.core.windows.net:443 productionresultssa133.blob.core.windows.net:443
+    productionresultssa134.blob.core.windows.net:443 productionresultssa135.blob.core.windows.net:443
+    productionresultssa136.blob.core.windows.net:443 productionresultssa137.blob.core.windows.net:443
+    productionresultssa138.blob.core.windows.net:443 productionresultssa139.blob.core.windows.net:443
+    productionresultssa140.blob.core.windows.net:443 productionresultssa141.blob.core.windows.net:443
+    productionresultssa142.blob.core.windows.net:443 productionresultssa143.blob.core.windows.net:443
+    productionresultssa144.blob.core.windows.net:443 productionresultssa145.blob.core.windows.net:443
+    productionresultssa146.blob.core.windows.net:443 productionresultssa147.blob.core.windows.net:443
+    productionresultssa148.blob.core.windows.net:443 productionresultssa149.blob.core.windows.net:443
+    productionresultssa150.blob.core.windows.net:443 productionresultssa151.blob.core.windows.net:443
+    productionresultssa152.blob.core.windows.net:443 productionresultssa153.blob.core.windows.net:443
+    productionresultssa154.blob.core.windows.net:443 productionresultssa155.blob.core.windows.net:443
+    productionresultssa156.blob.core.windows.net:443 productionresultssa157.blob.core.windows.net:443
+    productionresultssa158.blob.core.windows.net:443 productionresultssa159.blob.core.windows.net:443
+    productionresultssa160.blob.core.windows.net:443 productionresultssa161.blob.core.windows.net:443
+    productionresultssa162.blob.core.windows.net:443 productionresultssa163.blob.core.windows.net:443
+    productionresultssa164.blob.core.windows.net:443 productionresultssa165.blob.core.windows.net:443
+    productionresultssa166.blob.core.windows.net:443 productionresultssa167.blob.core.windows.net:443
+    productionresultssa168.blob.core.windows.net:443 productionresultssa169.blob.core.windows.net:443
+    productionresultssa170.blob.core.windows.net:443 productionresultssa171.blob.core.windows.net:443
+    productionresultssa172.blob.core.windows.net:443 productionresultssa173.blob.core.windows.net:443
+    productionresultssa174.blob.core.windows.net:443 productionresultssa175.blob.core.windows.net:443
+    productionresultssa176.blob.core.windows.net:443 productionresultssa177.blob.core.windows.net:443
+    productionresultssa178.blob.core.windows.net:443 productionresultssa179.blob.core.windows.net:443
+    productionresultssa180.blob.core.windows.net:443 productionresultssa181.blob.core.windows.net:443
+    productionresultssa182.blob.core.windows.net:443 productionresultssa183.blob.core.windows.net:443
+    productionresultssa184.blob.core.windows.net:443 productionresultssa185.blob.core.windows.net:443
+    productionresultssa186.blob.core.windows.net:443 productionresultssa187.blob.core.windows.net:443
+    productionresultssa188.blob.core.windows.net:443 productionresultssa189.blob.core.windows.net:443
+    productionresultssa190.blob.core.windows.net:443 productionresultssa191.blob.core.windows.net:443
+    productionresultssa192.blob.core.windows.net:443 productionresultssa193.blob.core.windows.net:443
+    productionresultssa194.blob.core.windows.net:443 productionresultssa195.blob.core.windows.net:443
+    productionresultssa196.blob.core.windows.net:443 productionresultssa197.blob.core.windows.net:443
+    productionresultssa198.blob.core.windows.net:443 productionresultssa199.blob.core.windows.net:443
+
+# The run folder is outside the checkout, and packages are installed without their install scripts, as in
+# newsroom.yml.
+jobs:
+  review:
+    name: Review the week's articles
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    environment: newsroom
+    permissions:
+      contents: read
+    steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: block
+          allowed-endpoints: >-
+            ${{ env.STORAGE_HOSTS }}
+            api.github.com:443
+            codeload.github.com:443
+            github.com:443
+            nodejs.org:443
+            objects.githubusercontent.com:443
+            raw.githubusercontent.com:443
+            registry.npmjs.org:443
+            release-assets.githubusercontent.com:443
+            results-receiver.actions.githubusercontent.com:443
+            api.anthropic.com:443
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # The only step that gets the key. The week is an environment variable, never part of the command, and the
+      # script refuses everything but a real week.
+      - name: Review the week
+        env:
+          NEWSROOM_RUN_DIR: ${{ runner.temp }}/newsroom-weekly-run
+          NEWSROOM_WEEK: ${{ inputs.week }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npx --no-install tsx scripts/newsroom/weekly-review.ts
+
+      - name: Keep the run folder
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: newsroom-weekly-review
+          path: ${{ runner.temp }}/newsroom-weekly-run
+          overwrite: true
+          retention-days: 90

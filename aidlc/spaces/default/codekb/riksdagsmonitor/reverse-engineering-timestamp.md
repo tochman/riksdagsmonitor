@@ -2,18 +2,19 @@
 
 ## Run Record
 
-- Date: 2026-12-15
-- Commit: 3febb0f3ce63c6601f0ec26e14c8206dcd46ddd6
-- Intent: article-feed (US-0210: a machine-readable feed of published articles with evidence, and signed change notices sent by the deploy, for the publication Torgny; scope express, depth Minimal)
-- Store status before run: STALE (focused scan by intent specialist-agents at commit `418f9b25`, 2026-12-14); breadth: focused scan of the newsroom pipeline, the article aggregator and pages, the article list, RSS, the build steps and the newsroom workflow
+- Date: 2026-12-16
+- Commit: bf9cce72db8f0cc08193a2b224e9bc07ea784c34
+- Intent: article-review (US-0209: independent AI review of each article, findings in the pull request, a draft on a serious finding, and a weekly reading; scope express, depth Minimal)
+- Store status before run: STALE (focused scan by intent article-feed at commit `3febb0f3`, 2026-12-15); breadth: focused scan of the newsroom's analyse, Claude, budget, run log, bundle and publish code, the article aggregator and pages, the newsroom and deploy workflows, and the tests and fakes for them
 - Performed by: developer agent alone (collaborators off), covering both the scan and the synthesis
-- Scan handoff: `aidlc/spaces/default/intents/261215-article-feed/inception/reverse-engineering/developer-scan.md`
-- Write behaviour: focused merge. Prose from the earlier runs is kept outside the re-scanned area; sections, rows and notes marked *(2026-12-15)* come from this run. The 2026-12-14 analyzed paths that this run did not read are now recorded under `shallow.paths` together with the earlier shallow paths.
-- Branch note: the checkout was behind `origin/main` (`3f45a81a13`), where the work will be built. Facts marked **[origin/main]** were read there with git and are not covered by the fingerprint. `.github/workflows/deploy-netlify.yml` and `scripts/probe-mermaid.sh` exist only there and were skimmed.
+- Scan handoff: `aidlc/spaces/default/intents/261216-article-review/inception/reverse-engineering/developer-scan.md`
+- Write behaviour: focused merge. Prose from the earlier runs is kept outside the re-scanned area; sections, rows and notes marked *(2026-12-16)* come from this run. The 2026-12-15 analyzed paths that this run did not read are now recorded under `shallow.paths` together with the earlier shallow paths.
+- Branch note: the notes marked **[origin/main]** by the 2026-12-15 run describe code that is now in the checkout. Those in the re-scanned area were checked and the mark removed.
 - Working tree note: none of the analyzed paths had uncommitted changes. No tests, builds or project programs were run.
 
 ### Previous runs
 
+- 2026-12-15, commit `3febb0f3ce63c6601f0ec26e14c8206dcd46ddd6`, intent article-feed, focused scan of the newsroom pipeline, the article aggregator and pages, the article list, RSS, the build steps and the newsroom workflow (fingerprint `53bc346d745b12fda55e58d75a2df65c47cb1bbd`).
 - 2026-12-14, commit `418f9b2590a073208d5c5a6e8efcb69eedf5f273`, intent specialist-agents, focused scan of the old newsroom: the download and fetch CLIs, the MCP client, the aggregator, validators and renderer, the news index generator, the gh-aw prompts, three news workflows, the PR fallback, the pre-warm action, the MCP config and the article-type registry (fingerprint `781266ef450d50cb86504786ac18d645d912d668`).
 - 2026-12-08, commit `5e1141860464b7215e1f0afc279873f4404ce7df`, intent dashboard-value-review, focused scan of the dashboard pages, the dashboard framework and views, the older dashboard modules, the subscriber gate, the dashboard summaries step and the shape of the CIA exports (fingerprint `42b7cce76f66e31992839964c89eeee81932b5d3`).
 - 2026-12-06, commit `418d96093858c2b8689ea61f419ffc44a1be436b`, intent design-overhaul, focused scan of the pages, styles, page frame and interface languages (fingerprint `fa97771a0666c360ae5145bd436ec11a07baf8cc`).
@@ -24,48 +25,82 @@
 ```yaml
 scope_version: 1
 kind: partial
-intent: article-feed
-fingerprint: 53bc346d745b12fda55e58d75a2df65c47cb1bbd
+intent: article-review
+fingerprint: 329006b84b627931d39f792409fc8d6424f45b6b
 analyzed:
   paths:
     - scripts/newsroom/analyse.ts
-    - scripts/newsroom/collect.ts
     - scripts/newsroom/analyse/
-    - scripts/newsroom/publish/
+    - scripts/newsroom/claude/
+    - scripts/newsroom/budget/
     - scripts/newsroom/bundle/
     - scripts/newsroom/shared/
-    - scripts/newsroom/run-log/run-log.ts
-    - scripts/newsroom/run-log/journal.ts
-    - scripts/newsroom/translate/translator.ts
+    - scripts/newsroom/run-log/
+    - scripts/newsroom/publish/
     - scripts/newsroom/translate/types.ts
+    - scripts/newsroom/translate/translator.ts
+    - scripts/newsroom/translate/quotations.ts
+    - scripts/newsroom/translate/glossary.ts
     - scripts/newsroom/translate/front-matter.ts
-    - scripts/newsroom/translate/check.ts
+    - scripts/newsroom/translate/prompt.ts
     - scripts/render-lib/article-pages.ts
     - scripts/render-lib/article-translation.ts
-    - scripts/render-lib/article.ts
     - scripts/render-lib/newsroom-dates.ts
+    - scripts/render-lib/aggregator/index.ts
+    - scripts/render-lib/aggregator/pipeline.ts
+    - scripts/render-lib/aggregator/frontmatter.ts
     - scripts/render-lib/aggregator/aggregate.ts
     - scripts/render-lib/aggregator/order.ts
     - scripts/render-lib/aggregator/sources-appendix.ts
-    - scripts/render-lib/aggregator/per-document.ts
-    - scripts/render-lib/aggregator/frontmatter.ts
-    - scripts/render-lib/aggregator/pipeline.ts
-    - scripts/render-lib/aggregator/cleaning/link-rewriting.ts
-    - scripts/aggregate-analysis.ts
     - scripts/render-articles.ts
-    - scripts/extract-news-metadata.ts
-    - scripts/generate-rss.ts
-    - scripts/rss/
-    - scripts/minify-dist.ts
+    - scripts/aggregate-analysis.ts
     - .github/workflows/newsroom.yml
-    - netlify.toml
-    - package.json
-    - vite.config.js
+    - .github/workflows/deploy-netlify.yml
+    - tests/newsroom/helpers.ts
+    - tests/newsroom/analyse/fake-claude.ts
+    - tests/newsroom/analyse/articles.ts
+    - tests/newsroom/analyse/imports.test.ts
+    - tests/newsroom/analyse/limits.contract.test.ts
+    - tests/newsroom/claude/limits.test.ts
+    - tests/newsroom/claude/prices.contract.test.ts
+    - tests/newsroom/claude/single-door.test.ts
+    - tests/newsroom/integration/u4-analyse.test.ts
+    - tests/newsroom/integration/u5-publish.test.ts
+    - tests/newsroom/publish/fake-github.ts
+    - tests/newsroom/publish/finished-run.ts
+    - tests/newsroom/publish/imports.test.ts
+    - tests/newsroom/publish/outcomes.ts
+    - tests/newsroom/publish/pull-request-text.test.ts
+    - tests/newsroom/publish/push.test.ts
+    - tests/workflows/newsroom.test.ts
+    - tests/workflows/newsroom-ci.test.ts
+    - tests/workflows/deploy-netlify.test.ts
+    - vitest.config.js
   components:
     - Newsroom Pipeline
     - Article Aggregator and Renderer
 shallow:
   paths:
+    - scripts/newsroom/collect.ts
+    - scripts/newsroom/collect/
+    - scripts/newsroom/translate/check.ts
+    - scripts/newsroom/translate/figures.ts
+    - scripts/article-feed/
+    - scripts/build-article-feed.ts
+    - scripts/notify-article-feed.ts
+    - data/article-changes.json
+    - docs/features/
+    - docs/NEWSROOM_COST.md
+    - scripts/render-lib/article.ts
+    - scripts/render-lib/aggregator/per-document.ts
+    - scripts/render-lib/aggregator/cleaning/link-rewriting.ts
+    - scripts/extract-news-metadata.ts
+    - scripts/generate-rss.ts
+    - scripts/rss/
+    - scripts/minify-dist.ts
+    - netlify.toml
+    - package.json
+    - vite.config.js
     - scripts/newsroom/
     - scripts/render-lib/aggregator/
     - scripts/render-lib/jsonld.ts
@@ -73,7 +108,6 @@ shallow:
     - scripts/render-lib/url-helpers.ts
     - scripts/vite-plugin-static-pages.js
     - data/news-articles.json
-    - .github/workflows/deploy-netlify.yml
     - scripts/probe-mermaid.sh
     - RELEASE_PROCESS.md
     - tests/newsroom/
@@ -200,7 +234,6 @@ shallow:
     - political-intelligence.html
     - sitemap.html
     - supabase/functions/
-    - vitest.config.js
     - tests/design-foundation/
     - tests/public-pages/
     - tests/dashboard-framework/

@@ -12,7 +12,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { ArticleOutcome, ArticleType } from '../../../scripts/newsroom/analyse/outcome.js';
 import { CommandError, type RunCommand } from '../../../scripts/newsroom/publish/command.js';
-import { writePlan, type PublishArticle } from '../../../scripts/newsroom/publish/plan.js';
+import { writePlan, type PublishArticle, type PublishPlan } from '../../../scripts/newsroom/publish/plan.js';
+import { DRAFT_REFUSED } from '../../../scripts/newsroom/publish/pull-request-text.js';
 import { main, pushRun } from '../../../scripts/newsroom/publish/push.js';
 import type { StepResult } from '../../../scripts/newsroom/publish/step.js';
 import { setRedactionSecret } from '../../../scripts/newsroom/run-log/redact.js';
@@ -20,7 +21,8 @@ import { RUN_LOG_FILE } from '../../../scripts/newsroom/run-log/run-log.js';
 import { TestClock } from '../../../scripts/newsroom/shared/clock.js';
 import type { RunLogRecord } from '../../../scripts/newsroom/shared/types.js';
 import { makeRunDir, makeRunLog, readJson, readText, removeRunDir, writeJson } from '../helpers.js';
-import { FakeGitHub, REPOSITORY, type Trouble } from './fake-github.js';
+import { makeFinding, makeReview, missingReview } from '../review/reviews.js';
+import { FakeGitHub, REPOSITORY, type GitHubCall, type Trouble } from './fake-github.js';
 import { DATE, ready } from './outcomes.js';
 import { Repositories, putFiles } from './repositories.js';
 
@@ -248,6 +250,123 @@ describe('a step that fails, and the repeated job', () => {
     expect(log().publish).toMatchObject({ reason: 'branch-moved' });
     expect(repositories.tip(BRANCH)).toBe(theirs);
     expect(github.open).toHaveLength(0);
+  });
+});
+
+describe('a draft (US-0209)', () => {
+  const SERIOUS = { reviews: [makeReview('cold-reader'), makeReview('source-reviewer', { findings: [makeFinding({ grade: 'A', kind: 'unsupported' })] })] };
+  const MINOR = { reviews: [makeReview('cold-reader', { findings: [makeFinding()] }), makeReview('source-reviewer')] };
+  const MISSING = { reviews: [missingReview('cold-reader'), makeReview('source-reviewer')] };
+  const isConvert = ({ path: target }: GitHubCall): boolean => target === 'graphql';
+  const converted = (): number => github.calls.filter(isConvert).length;
+
+  it.each<[string, Partial<ArticleOutcome>, boolean]>([
+    ['an A finding', SERIOUS, true],
+    ['a missing review', MISSING, true],
+    ['only a B finding', MINOR, false],
+  ])('of a new pull request with %s', async (_name, outcome, draft) => {
+    prepared(['motions'], { outcome });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open).toMatchObject([{ draft }]);
+    expect(/This run asked for a draft/.test(github.open[0].body ?? '')).toBe(draft);
+    expect(converted()).toBe(0);
+  });
+
+  it('is made of an open pull request before its text is changed, and never unmade', async () => {
+    prepared(['motions'], { outcome: MINOR });
+    await push();
+    expect(github.open[0].draft).toBe(false);
+    prepared(['propositions'], { runId: '7002', outcome: SERIOUS });
+    github.calls.length = 0;
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open).toMatchObject([{ draft: true }]);
+    expect(github.calls.filter(({ method }) => method !== 'GET').map(({ method, path: target }) => `${method} ${target.split('/').at(-1)}`)).toEqual(['POST graphql', 'PATCH 41']);
+    prepared(['interpellations'], { runId: '7003', outcome: MINOR });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open).toMatchObject([{ draft: true }]);
+  });
+
+  it('stays away when the same run is published again after the maintainer marked it ready, and comes back with a later run', async () => {
+    prepared(['motions'], { outcome: SERIOUS });
+    await push();
+    github.open[0].draft = false;
+    prepared(['motions'], { outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open[0].draft).toBe(false);
+    prepared(['motions'], { runId: '7002', outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open[0].draft).toBe(true);
+  });
+
+  it('is not asked for by an article that is not in the pull request', async () => {
+    prepared(['motions', 'propositions']);
+    writeJson(runDir, RUN_LOG_FILE, { ...log(), articles: [ready('motions'), ready('propositions', SERIOUS)] });
+    const plan = readJson(runDir, 'publish-plan.json') as PublishPlan;
+    plan.articles[1] = { ...plan.articles[1], status: 'left-out', leftOutReason: 'page-check-failed' };
+    writePlan(runDir, plan);
+    await push();
+    expect(github.open[0].draft).toBe(false);
+  });
+
+  it('that GitHub refuses for an open pull request fails the job with the findings in the text, until it is made', async () => {
+    prepared(['motions'], { outcome: MINOR });
+    await push();
+    github.trouble = (call) => (isConvert(call) ? { status: 403, message: 'Resource not accessible by integration' } : undefined);
+    for (let attempt = 1; attempt <= 2; attempt += 1) {
+      prepared(['motions'], { runId: '7002', outcome: SERIOUS });
+      const result = await push();
+      expect(result.exitCode).toBe(1);
+      expect(result.summary).toContain('Do not merge it yet');
+      expect(log().publish).toMatchObject({ outcome: 'failed', reason: 'pull-request-draft' });
+      expect(github.open).toMatchObject([{ draft: false }]);
+      expect(github.open[0].body).toContain(DRAFT_REFUSED);
+      expect(github.open[0].body).toContain('| A | unsupported |');
+      expect(converted()).toBe(attempt);
+    }
+    github.trouble = () => undefined;
+    prepared(['motions'], { runId: '7002', outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open).toMatchObject([{ draft: true }]);
+    expect(github.open[0].body).not.toContain(DRAFT_REFUSED);
+  });
+
+  it('whose answer was lost ends in the same place after the repeat', async () => {
+    prepared(['motions'], { outcome: MINOR });
+    await push();
+    github.trouble = (call) => (isConvert(call) ? 'lost' : undefined);
+    prepared(['motions'], { runId: '7002', outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 1 });
+    prepared(['motions'], { runId: '7002', outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(converted()).toBe(1);
+    expect(github.open[0].draft).toBe(true);
+    expect(github.open[0].body).not.toContain(DRAFT_REFUSED);
+  });
+
+  it('that GitHub refuses for a new pull request opens an ordinary one with the warning, and fails', async () => {
+    github.trouble = ({ body }) => (body?.draft === true ? { status: 422, message: 'Draft pull requests are not supported in this repository.' } : undefined);
+    prepared(['motions'], { outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 1 });
+    expect(log().publish).toMatchObject({ reason: 'pull-request-draft' });
+    expect(github.open).toMatchObject([{ draft: false }]);
+    expect(github.open[0].body).toContain(DRAFT_REFUSED);
+    prepared(['motions'], { outcome: SERIOUS });
+    expect(await push()).toMatchObject({ exitCode: 0 });
+    expect(github.open).toMatchObject([{ draft: true }]);
+    expect(github.open[0].body).not.toContain(DRAFT_REFUSED);
+  });
+
+  it('that GitHub says yes to and does not make fails the job too', async () => {
+    const run: RunCommand = async (file, args, options) => {
+      const answer = await github.run(file, args, options);
+      for (const pullRequest of github.open) pullRequest.draft = false;
+      return file === 'gh' && args.includes('POST') ? { ...answer, stdout: answer.stdout.replace('"draft":true', '"draft":false') } : answer;
+    };
+    prepared(['motions'], { outcome: SERIOUS });
+    expect(await push(run)).toMatchObject({ exitCode: 1 });
+    expect(log().publish).toMatchObject({ reason: 'pull-request-draft' });
+    expect(github.open).toHaveLength(1);
+    expect(github.open[0].body).toContain(DRAFT_REFUSED);
   });
 });
 

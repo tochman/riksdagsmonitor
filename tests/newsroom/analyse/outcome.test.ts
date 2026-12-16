@@ -15,6 +15,7 @@ import {
   type ArticleOutcome,
 } from '../../../scripts/newsroom/analyse/outcome.js';
 import { FAKE_KEY, makeRunLog } from '../helpers.js';
+import { cleanReviews } from '../review/reviews.js';
 
 const READY: ArticleOutcome = {
   articleId: '2026-12-15-motions',
@@ -30,12 +31,13 @@ const READY: ArticleOutcome = {
     { attempt: 2, passed: true, failures: [], leftOut: 0 },
   ],
   translation: { ok: true, attempts: 1 },
+  reviews: cleanReviews(),
 };
 
 const without = (...keys: (keyof ArticleOutcome)[]): Record<string, unknown> => (
   Object.fromEntries(Object.entries(READY).filter(([key]) => !(keys as string[]).includes(key)))
 );
-const dropped = (change: Record<string, unknown> = {}): Record<string, unknown> => ({ ...without('folder', 'files'), status: 'dropped', reason: 'gate-failed', ...change });
+const dropped = (change: Record<string, unknown> = {}): Record<string, unknown> => ({ ...without('folder', 'files', 'reviews'), status: 'dropped', reason: 'gate-failed', ...change });
 
 describe('isArticleOutcome', () => {
   it('accepts a ready outcome', () => {
@@ -66,6 +68,9 @@ describe('isArticleOutcome', () => {
     ['ready without a title', without('title')],
     ['ready without a passed check', { ...READY, gate: [READY.gate[0]] }],
     ['ready without a passed translation', { ...READY, translation: { ok: false, attempts: 2 } }],
+    ['ready without its reviews', without('reviews')],
+    ['ready with one review only', { ...READY, reviews: cleanReviews().slice(0, 1) }],
+    ['dropped with reviews', dropped({ reviews: cleanReviews() })],
     ['dropped without a reason', dropped({ reason: undefined })],
     ['dropped with a reason of a skipped one', dropped({ reason: 'cost' })],
     ['a detail that is too long', dropped({ detail: 'x'.repeat(201) })],

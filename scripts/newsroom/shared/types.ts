@@ -6,8 +6,17 @@
  * are derived from.
  */
 
-/** The five kinds of Claude call, each with fixed limits (BR2.1). */
-export const CALL_KINDS = ['specialist', 'writer', 'writer-repair', 'translation', 'translation-repair'] as const;
+/** The kinds of Claude call, each with fixed limits (BR2.1); the last three are the reviews (US-0209). */
+export const CALL_KINDS = [
+  'specialist',
+  'writer',
+  'writer-repair',
+  'translation',
+  'translation-repair',
+  'cold-review',
+  'source-review',
+  'weekly-review',
+] as const;
 export type CallKind = (typeof CALL_KINDS)[number];
 
 /** The two priced models the newsroom may call (BR2.6, BR2.8). */

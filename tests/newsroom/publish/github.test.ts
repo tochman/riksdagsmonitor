@@ -28,10 +28,12 @@ beforeEach(() => {
 });
 
 describe('finding the open pull request', () => {
-  it('gives its number and text', async () => {
+  it('gives its number and text, and whether it is a draft', async () => {
     expect(await github.findPullRequest(DATE)).toBeUndefined();
-    fake.add(BRANCH, { body: null });
-    expect(await github.findPullRequest(DATE)).toEqual({ number: 41, body: '' });
+    const found = fake.add(BRANCH, { body: null });
+    expect(await github.findPullRequest(DATE)).toEqual({ number: 41, body: '', draft: false, nodeId: 'PR_41' });
+    found.draft = true;
+    expect(await github.findPullRequest(DATE)).toMatchObject({ draft: true });
   });
 
   it('sees no closed one, and none from a fork', async () => {
@@ -77,9 +79,51 @@ describe('the common commit', () => {
   });
 });
 
+describe('drafts (US-0209)', () => {
+  it('opens one, and says what GitHub made of it', async () => {
+    expect(await github.openPullRequest(DATE, { ...TEXT, draft: true })).toEqual({ number: 41, draft: true });
+    expect(fake.open).toMatchObject([{ draft: true }]);
+  });
+
+  it('tells a refused draft from any other refusal', async () => {
+    fake.trouble = () => ({ status: 422, message: 'Draft pull requests are not supported in this repository.' });
+    await expect(github.openPullRequest(DATE, { ...TEXT, draft: true })).rejects.toMatchObject({ code: 'pull-request-draft' });
+    await expect(github.openPullRequest(DATE, TEXT)).rejects.toMatchObject({ code: 'pull-request-open' });
+    fake.trouble = () => ({ status: 422, message: 'Validation Failed' });
+    await expect(github.openPullRequest(DATE, { ...TEXT, draft: true })).rejects.toMatchObject({ code: 'pull-request-open' });
+  });
+
+  it('makes an open one a draft, with everything on standard input', async () => {
+    const { node_id: nodeId } = fake.add(BRANCH);
+    await github.convertToDraft(nodeId);
+    expect(fake.open[0].draft).toBe(true);
+    const [{ args, body, env }] = fake.calls;
+    expect(body).toMatchObject({ variables: { id: nodeId }, query: expect.stringContaining('convertPullRequestToDraft') as string });
+    expect(args.join(' ')).not.toContain(nodeId);
+    expect(env.GH_TOKEN).toBe(TOKEN);
+  });
+
+  it.each<[string, string]>([
+    ['an error', '{"errors":[{"message":"Resource not accessible by integration"}]}'],
+    ['a pull request that is no draft', '{"data":{"convertPullRequestToDraft":{"pullRequest":{"isDraft":false}}}}'],
+    ['no JSON', '<html>'],
+  ])('does not believe an answer with %s', async (_name, stdout) => {
+    const odd = createGitHub({ repository: REPOSITORY, token: TOKEN, run: () => Promise.resolve({ stdout, stderr: '' }), clock });
+    await expect(odd.convertToDraft('PR_41')).rejects.toMatchObject({ code: 'pull-request-draft' });
+  });
+
+  it('tries only once, and not at all without the pull request\'s id', async () => {
+    fake.trouble = () => 'network';
+    await expect(github.convertToDraft('PR_41')).rejects.toMatchObject({ code: 'pull-request-draft' });
+    await expect(github.convertToDraft('')).rejects.toMatchObject({ code: 'pull-request-draft' });
+    expect(fake.calls).toHaveLength(1);
+  });
+});
+
 describe('opening and changing', () => {
   it('sends title and text on standard input only, and the token in the environment only', async () => {
-    const number = await github.openPullRequest(DATE, TEXT);
+    const { number, draft } = await github.openPullRequest(DATE, TEXT);
+    expect(draft).toBe(false);
     await github.updatePullRequest(number, { ...TEXT, body: 'Second text' });
     expect(fake.open).toMatchObject([{ number, title: TEXT.title, body: 'Second text', base: { ref: 'main' }, head: { ref: BRANCH } }]);
     expect(fake.calls.map(({ method, path }) => `${method} ${path}`)).toEqual([`POST repos/${REPOSITORY}/pulls`, `PATCH repos/${REPOSITORY}/pulls/${number}`]);
@@ -99,6 +143,12 @@ describe('opening and changing', () => {
     await expect(github.openPullRequest(DATE, TEXT)).rejects.toMatchObject({ code: 'pull-request-open' });
     await expect(github.updatePullRequest(41, TEXT)).rejects.toMatchObject({ code: 'pull-request-update' });
     expect(fake.calls).toHaveLength(2);
+  });
+
+  it('never marks a pull request as ready, closes it or merges it', async () => {
+    await github.openPullRequest(DATE, { ...TEXT, draft: true });
+    await github.convertToDraft('PR_41');
+    expect(JSON.stringify(fake.calls.map(({ path, body }) => ({ path, body })))).not.toMatch(/ReadyForReview|closed|merge/i);
   });
 
   it('is never asked of a repository with an odd name', () => {
