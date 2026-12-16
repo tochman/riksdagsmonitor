@@ -15,7 +15,7 @@ name: Update CIA CSV Data
 #
 # After the CSV refresh it runs the production-stats pipeline
 # (scripts/load-cia-stats.ts + scripts/update-stats-from-cia.ts) so the
-# homepage statistics (index*.html) stay in sync with
+# homepage statistics (index.html) stay in sync with
 # cia-data/production-stats.json derived from extraction_summary_report.csv.
 #
 # When either stage produces changes, a single pull request is opened.
@@ -383,7 +383,7 @@ jobs:
             echo "last_updated=$last_updated"
           } >> "$GITHUB_OUTPUT"
 
-          echo "🖊  Injecting statistics into index*.html (14 language variants)"
+          echo "🖊  Injecting statistics into index.html"
           npx --no-install tsx scripts/update-stats-from-cia.ts
 
           {
@@ -403,7 +403,7 @@ jobs:
         run: |
           set -e
           # Paths touched by this workflow: CSV trees + stats JSON + injected HTML
-          paths=(data/cia cia-data/production-stats.json cia-data/*.csv cia-data/*/*.csv index.html index_*.html)
+          paths=(data/cia cia-data/production-stats.json cia-data/*.csv cia-data/*/*.csv index.html)
           if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
             echo "📝 Changes detected"
@@ -422,7 +422,6 @@ jobs:
             data/cia/**
             cia-data/**
             index.html
-            index_*.html
           commit-message: |
             data(cia): refresh CSV sample data + production stats from ${{ env.UPSTREAM_REPO }}@${{ steps.resolve.outputs.sha }}
 
