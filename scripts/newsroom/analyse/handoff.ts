@@ -77,7 +77,8 @@ export function handoffSources({ documents, digests, election }: GivenMaterial):
   for (const name of digests) sources.set(name, undefined);
   if (election?.summary !== undefined) {
     const { sourceFile } = election.summary;
-    sources.set(ELECTION_RESULT_SOURCE, election.context.resultFiles.find((file) => file.file === sourceFile)?.url);
+    const file = election.context.resultFiles.find((item) => item.file === sourceFile);
+    sources.set(ELECTION_RESULT_SOURCE, file?.pageUrl ?? file?.url);
   }
   return sources;
 }

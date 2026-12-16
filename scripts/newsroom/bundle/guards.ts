@@ -163,6 +163,7 @@ export function isContextFile(value: unknown): value is ContextFile {
 function isSourceFile(value: unknown): value is SourceFile {
   return isRecord(value)
     && isHttpsUrl(value.url)
+    && isOptional(value.pageUrl, isHttpsUrl)
     && typeof value.file === 'string' && RELATIVE_FILE.test(value.file)
     && typeof value.sha256 === 'string' && SHA256.test(value.sha256)
     && isDateTime(value.fetchedAt);
@@ -172,6 +173,7 @@ function isPartyResult(value: unknown): value is PartyResult {
   return isRecord(value)
     && typeof value.party === 'string' && value.party.length > 0
     && typeof value.voteShare === 'number' && Number.isFinite(value.voteShare) && value.voteShare >= 0
+    && isOptional(value.voteShareChange, Number.isFinite)
     && isCount(value.seats)
     && typeof value.seatChange === 'number' && Number.isInteger(value.seatChange);
 }
@@ -181,6 +183,8 @@ export function isResultSummary(value: unknown): value is ResultSummary {
     && value.bundleVersion === 1
     && isIsoDate(value.electionDay)
     && Array.isArray(value.parties) && value.parties.length > 0 && value.parties.every(isPartyResult)
+    && isOptional(value.turnout, Number.isFinite)
+    && isOptional(value.turnoutChange, Number.isFinite)
     && typeof value.sourceFile === 'string' && RELATIVE_FILE.test(value.sourceFile);
 }
 

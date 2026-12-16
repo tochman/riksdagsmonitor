@@ -40,7 +40,8 @@ describe('client addresses (NFR4.6)', () => {
     expect(ALLOWED_HOSTS.filter((host) => host.endsWith('riksbank.se'))).toEqual(['api.riksbank.se']);
   });
 
-  it('allows every configured val.se address, and at most 3 are configured', () => {
+  it('allows every configured val.se address, and 1 to 3 are configured', () => {
+    expect(VALSE_URLS.length).toBeGreaterThan(0);
     expect(VALSE_URLS.length).toBeLessThanOrEqual(3);
     for (const url of VALSE_URLS) expect(isAllowedUrl(url)).toBe(true);
   });

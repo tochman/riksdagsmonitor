@@ -268,6 +268,7 @@ describe('election run (BR4.1 to BR4.3)', () => {
   function electionClients(): FakeClients {
     return new FakeClients({
       valse: () => RESULT,
+      text: () => ({ text: '§ 1 Bordläggning av förslag till statsminister\n\nTalmannen föreslår en statsminister.\n\n§ 2 Val' }),
       search: (params) => {
         if (params.sok !== undefined) return { rows: makeRows('prot', 1, '2026-10-01', { dok_id: `PROT${params.sok.length}`, titel: params.sok }), resultCount: 1 };
         if (params.from_date === '2026-09-13') return { rows: makeRows(params.doktyp, 30, '2026-09-20').map((row) => ({ ...row, dok_id: `E${String(row.dok_id)}` })), resultCount: 30 };

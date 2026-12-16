@@ -177,6 +177,8 @@ export interface ContextFile {
 /** A downloaded file kept as it is. */
 export interface SourceFile {
   url: string;
+  /** The page with the same content, for readers. */
+  pageUrl?: string;
   file: string;
   sha256: string;
   fetchedAt: string;
@@ -186,6 +188,8 @@ export interface SourceFile {
 export interface PartyResult {
   party: string;
   voteShare: number;
+  /** In percentage points since the previous election. */
+  voteShareChange?: number;
   seats: number;
   seatChange: number;
 }
@@ -195,6 +199,9 @@ export interface ResultSummary {
   bundleVersion: 1;
   electionDay: string;
   parties: PartyResult[];
+  /** Per cent of those entitled to vote, and the change in percentage points. */
+  turnout?: number;
+  turnoutChange?: number;
   sourceFile: string;
 }
 

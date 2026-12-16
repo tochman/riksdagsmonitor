@@ -190,6 +190,17 @@ describe('figures', () => {
   });
 });
 
+describe('fetchText', () => {
+  it('asks for one page from the offset, and says where the next one starts', async () => {
+    const asked: unknown[] = [];
+    const reply = (text: unknown) => ({ mcp: { request: (_tool: string, params?: Record<string, unknown>) => (asked.push(params), Promise.resolve({ dok_id: 'HE098', text })) } });
+    expect(await createCollectClients(deps(reply({ text: 'a\nb', next_offset: 100_000 }))).fetchText('HE098', 50_000)).toEqual({ text: 'a\nb', nextOffset: 100_000 });
+    expect(asked).toEqual([{ dok_id: 'HE098', inkludera_text: true, max_tecken: 50_000, offset: 50_000 }]);
+    expect(await createCollectClients(deps(reply({ text: 'end' }))).fetchText('HE098', 0)).toEqual({ text: 'end' });
+    await expect(createCollectClients(deps(reply(undefined))).fetchText('HE098', 0)).rejects.toThrow('get_dokument');
+  });
+});
+
 describe('fetchValse and wake', () => {
   it('returns the file bytes, and throws on an error status', async () => {
     const fetchFn: FetchFn = (input) => Promise.resolve(String(input).endsWith('ok.json') ? new Response('{"a":1}') : new Response('no', { status: 404 }));

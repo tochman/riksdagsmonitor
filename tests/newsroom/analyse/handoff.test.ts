@@ -133,6 +133,13 @@ describe('evidence (BR1.6)', () => {
     expect(accepted(text, sources).findings[0].evidence.map((item) => item.url)).toEqual([URL_1, 'https://resultat.val.se/rd/result.json']);
   });
 
+  it('gives the election result the address of its page for readers, when there is one', () => {
+    const base = makeElectionContext();
+    const context = { ...base, resultFiles: base.resultFiles.map((file) => ({ ...file, pageUrl: 'https://resultat.val.se/val2026/RD?r=S' })) };
+    const sources = handoffSources({ documents: [], digests: [], election: { context, summary: makeResultSummary() } });
+    expect(sources.get('election-result')).toBe('https://resultat.val.se/val2026/RD?r=S');
+  });
+
   it('gives the election result no address when no file matches, and refuses it without a summary', () => {
     const text = reply({ findings: [finding({ evidence: [{ source: 'election-result', excerpt: 'S 107' }] })] });
     const context = makeElectionContext();

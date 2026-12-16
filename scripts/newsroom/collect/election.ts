@@ -41,13 +41,13 @@ import {
   type TypedRow,
 } from './documents.js';
 import { DETAILS_FETCH_TARGET_TOKENS, estimateTextTokens, fillSet } from './fill.js';
-import { FORMATION_DOKTYP, FORMATION_QUERIES, FORMATION_ROWS_PER_QUERY, VALSE_URLS_MAX } from './election-sources.js';
-import { projectRows, toBundleDocument } from './projection.js';
+import { VALSE_PAGE_URL, VALSE_RESULT_URL, VALSE_URLS_MAX } from './election-sources.js';
+import { collectFormation } from './formation.js';
 import { parseResultSummary } from './result-summary.js';
 import type { ElectionFiles } from './write.js';
 
 /** The formation documents' share of the 18,000 tokens, at most. */
-export const FORMATION_TOKEN_BUDGET = 3_000;
+export const FORMATION_TOKEN_BUDGET = 6_000;
 
 /** One val.se file as downloaded. */
 export interface ValseFile {
@@ -112,22 +112,10 @@ async function fetchValse(options: ElectionOptions, state: ElectionState): Promi
 }
 
 async function fetchFormation(options: ElectionOptions, state: ElectionState): Promise<void> {
-  const found = new Map<string, BundleDocument>();
-  let failures = 0;
-  for (const sok of FORMATION_QUERIES) {
-    try {
-      const result = await options.clients.searchDocuments({ doktyp: FORMATION_DOKTYP, from_date: ELECTION_DAY, to_date: options.window.end, limit: FORMATION_ROWS_PER_QUERY, sok });
-      for (const row of projectRows(result.rows, 'formation').rows) {
-        const doc = toBundleDocument(row.row, undefined, { significance: 0, parts: [] });
-        if (doc !== undefined && !found.has(doc.dokId)) found.set(doc.dokId, doc);
-      }
-    } catch (error) {
-      failures += 1;
-      state.formationError ??= errorTypeOf(error);
-    }
-  }
-  if (failures < FORMATION_QUERIES.length) state.formationError = undefined;
-  state.formation = fillSet([...found.values()], { budget: FORMATION_TOKEN_BUDGET }).included;
+  const { documents, error } = await collectFormation(options.clients, options.window.end);
+  const filled = fillSet(documents, { budget: FORMATION_TOKEN_BUDGET });
+  state.formation = filled.included;
+  state.formationError = error ?? (filled.leftOut.length > 0 ? 'formation-budget' : undefined);
   state.done.add('formation');
 }
 
@@ -187,7 +175,7 @@ export function electionOutput(state: ElectionState, scoreContext: ScoreContext,
     leftOut: filled.leftOut,
     estimatedTokens: filled.estimatedTokens,
   };
-  const resultFiles: SourceFile[] = state.valse.map((file) => ({ url: file.url, file: file.file, sha256: sha256Hex(file.bytes), fetchedAt: file.fetchedAt }));
+  const resultFiles: SourceFile[] = state.valse.map((file) => ({ url: file.url, ...(file.url === VALSE_RESULT_URL ? { pageUrl: VALSE_PAGE_URL } : {}), file: file.file, sha256: sha256Hex(file.bytes), fetchedAt: file.fetchedAt }));
   const files: ElectionFiles = {
     context: {
       bundleVersion: 1,
