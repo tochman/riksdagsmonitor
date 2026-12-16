@@ -268,3 +268,15 @@ export function createStripeFetchPort(options: {
     },
   };
 }
+
+/**
+ * The Stripe port from the `STRIPE_*` secrets. While one of them is not set
+ * (billing is not set up yet), every call is `unavailable` and nothing is
+ * sent to Stripe, so a function that can answer without Stripe still starts.
+ */
+export function createStripePortFromEnv(getEnv: (name: string) => string | undefined, fetchFn?: FetchLike): StripePort {
+  const [secretKey, monthly, yearly] = ['STRIPE_SECRET_KEY', 'STRIPE_PRICE_MONTHLY', 'STRIPE_PRICE_YEARLY'].map((name) => getEnv(name)?.trim());
+  if (secretKey && monthly && yearly) return createStripeFetchPort({ secretKey, prices: { monthly, yearly }, fetchFn });
+  const notSetUp: FetchLike = () => Promise.reject(new Error('Stripe is not set up'));
+  return createStripeFetchPort({ secretKey: '', prices: { monthly: '', yearly: '' }, fetchFn: notSetUp });
+}

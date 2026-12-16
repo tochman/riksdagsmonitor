@@ -449,21 +449,23 @@ function statusBody(record: SubscriptionRecord | null, now: Date): Record<string
 }
 
 /**
- * `GET /api/subscription-status`. Checks that the database and Stripe both
- * answer, so the Subscribe page can say sign-up is temporarily unavailable
- * (503 `{ available: false }`, AC8.9.2); otherwise the signed-in visitor's
- * plan, status, dates and message (AC8.7.1, AC8.8.1).
+ * `GET /api/subscription-status`. An active subscriber gets the plan,
+ * status, dates and message from the database alone, so a Stripe outage
+ * never closes the dashboards they pay for (AC8.7.1, AC8.8.1). For everyone
+ * else, who may want to subscribe, Stripe must answer too; if not, the
+ * Subscribe page says sign-up is temporarily unavailable (503
+ * `{ available: false }`, AC8.9.2).
  */
 export async function handleStatus(request: IncomingRequest, deps: BillingDeps): Promise<HttpResult> {
   if (request.method !== 'GET') return methodNotAllowed('GET');
   const session = await resolveSession(request, deps);
   if (session.kind === 'unavailable') return statusUnavailable(deps, { reason: 'auth_unavailable' });
-  const [stored, stripe] = await Promise.all([
-    session.kind === 'signed_in' ? deps.store.findByAccount(session.user.id) : deps.store.ping(),
-    deps.stripe.ping(),
-  ]);
+  const stored = session.kind === 'signed_in' ? await deps.store.findByAccount(session.user.id) : await deps.store.ping();
   if (!stored.ok) return statusUnavailable(deps, stored);
-  if (!stripe.ok) return statusUnavailable(deps, stripe);
+  if (!isActive(stored.value, deps.now())) {
+    const stripe = await deps.stripe.ping();
+    if (!stripe.ok) return statusUnavailable(deps, stripe);
+  }
   if (session.kind === 'signed_out') return jsonResult(200, { available: true, signedIn: false });
   return jsonResult(200, statusBody(stored.value, deps.now()), setCookieHeaders(session.cookies));
 }
