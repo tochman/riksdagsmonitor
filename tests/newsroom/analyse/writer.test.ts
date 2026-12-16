@@ -108,6 +108,7 @@ describe('the first request', () => {
     const system = systemOf(buildWriterRequest(makeInput()));
     expect(system).toContain('"dates"');
     expect(system).toContain('Svarsdatum');
+    expect(system).toContain('the earliest date in the DOCUMENTS and the HANDOFFS that is not before the day of the article');
     expect(system).toMatch(/"first", "only"/);
   });
 

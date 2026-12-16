@@ -19,8 +19,10 @@ import {
   type RunWindow,
 } from '../bundle/types.js';
 import { redactString } from '../run-log/redact.js';
+import type { Clock } from '../shared/clock.js';
 import { MCP_URL, SCB_MCP_URL, type CollectClients, type VoteFact } from './clients.js';
 import { digestLines, toDigest } from './digest.js';
+import { retryOnce } from './documents.js';
 import { addDays } from './run-request.js';
 
 /** Days of calendar ahead of the run date. */
@@ -83,11 +85,11 @@ const FETCHERS: Readonly<Record<ContextPhaseSource, (clients: CollectClients, wi
   },
 };
 
-/** Fetches every context-phase source at once; each result is stored as it comes. */
-export async function fetchContext(clients: CollectClients, window: RunWindow, results: Map<ContextFileName, ContextResult>): Promise<void> {
+/** Fetches every context-phase source at once, each with one retry; each result is stored as it comes. */
+export async function fetchContext(clients: CollectClients, window: RunWindow, clock: Clock, results: Map<ContextFileName, ContextResult>): Promise<void> {
   await Promise.all(CONTEXT_PHASE_SOURCES.map(async (name) => {
     try {
-      results.set(name, { status: 'ok', value: await FETCHERS[name](clients, window) });
+      results.set(name, { status: 'ok', value: await retryOnce(() => FETCHERS[name](clients, window), clock) });
     } catch (error) {
       results.set(name, { status: 'failed', errorType: errorTypeOf(error) });
     }

@@ -3,7 +3,8 @@
  * @description The election part of a run started by hand with the election
  * option (US-0208, U2: BR4.1 to BR4.3, FR9.2): the val.se result files kept
  * as downloaded with their sha256 and a parsed seat summary, the government
- * formation documents since election day, and one combined set of the four
+ * formation documents and the budget decision since election day, and one
+ * combined set of the four
  * types since election day. The result summary, the formation documents and
  * the combined set together stay within one specialist's 18,000 tokens.
  * Each part records its source as ok or failed, and a failed part never
@@ -40,13 +41,14 @@ import {
   type ScoreContext,
   type TypedRow,
 } from './documents.js';
-import { DETAILS_FETCH_TARGET_TOKENS, estimateTextTokens, fillSet } from './fill.js';
+import { DETAILS_FETCH_TARGET_TOKENS, estimateTextTokens, fillSet, rankDocuments } from './fill.js';
 import { VALSE_PAGE_URL, VALSE_RESULT_URL, VALSE_URLS_MAX } from './election-sources.js';
+import { collectBudgetDecision } from './budget-decision.js';
 import { collectFormation } from './formation.js';
 import { parseResultSummary } from './result-summary.js';
 import type { ElectionFiles } from './write.js';
 
-/** The formation documents' share of the 18,000 tokens, at most. */
+/** The share of the formation documents and the budget decision of the 18,000 tokens, at most. */
 export const FORMATION_TOKEN_BUDGET = 6_000;
 
 /** One val.se file as downloaded. */
@@ -113,9 +115,11 @@ async function fetchValse(options: ElectionOptions, state: ElectionState): Promi
 
 async function fetchFormation(options: ElectionOptions, state: ElectionState): Promise<void> {
   const { documents, error } = await collectFormation(options.clients, options.window.end);
-  const filled = fillSet(documents, { budget: FORMATION_TOKEN_BUDGET });
+  const budget = await collectBudgetDecision(options.clients, options.window.end);
+  const found = budget.document === undefined ? documents : rankDocuments([...documents, budget.document]);
+  const filled = fillSet(found, { budget: FORMATION_TOKEN_BUDGET });
   state.formation = filled.included;
-  state.formationError = error ?? (filled.leftOut.length > 0 ? 'formation-budget' : undefined);
+  state.formationError = error ?? budget.error ?? (filled.leftOut.length > 0 ? 'formation-budget' : undefined);
   state.done.add('formation');
 }
 

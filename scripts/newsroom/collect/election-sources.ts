@@ -28,6 +28,9 @@ export const FORMATION_QUERIES: readonly string[] = [
   'regeringsförklaring',
 ];
 
+/** The search for the chamber's decision on the state budget; only a few records hold this word. */
+export const BUDGET_DECISION_QUERY = '"Rambeslutet"';
+
 /** The doktyp searched for the formation documents. */
 export const FORMATION_DOKTYP = 'prot';
 
