@@ -143,11 +143,14 @@ describe('figures', () => {
     await expect(createCollectClients(deps({ imf: none })).fetchImf()).rejects.toThrow('imf-no-data');
   });
 
-  it('reads SCB tables and fails when every table came back empty', async () => {
-    const scb: RealClientDeps['scb'] = { getTableData: (tableId: string) => Promise.resolve([{ tableId, label: 'x', value: 1, unit: 'u', period: 'p' }]) };
-    expect((await createCollectClients(deps({ scb })).fetchScb()).length).toBeGreaterThan(0);
-    const empty: RealClientDeps['scb'] = { getTableData: () => Promise.resolve([]) };
-    await expect(createCollectClients(deps({ scb: empty })).fetchScb()).rejects.toThrow('scb-no-data');
+  it('reads SCB with the key it was given', async () => {
+    const keys: (string | null)[] = [];
+    const fetchFn: FetchFn = (_input, init) => {
+      keys.push(new Headers(init?.headers).get('Authorization'));
+      return Promise.resolve(new Response('', { status: 503 }));
+    };
+    await expect(createCollectClients(deps({ fetchFn, scbToken: 'key-1' })).fetchScb()).rejects.toThrow('scb-status-503');
+    expect(new Set(keys)).toEqual(new Set(['Bearer key-1']));
   });
 
   /** Answers with `body`, and keeps the addresses asked for. */

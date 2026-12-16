@@ -1,7 +1,8 @@
 # Newsroom: writes news articles about the Riksdag in English and Swedish.
 #
 # Three jobs follow each other. Each one hands the run folder to the next.
-#   collect  reads new documents from the Riksdag and other public sources. No key, no write access.
+#   collect  reads new documents from the Riksdag and other public sources. No write access. Its only
+#            key is for our own server for Statistics Sweden's public figures.
 #   analyse  lets Claude write the articles, checks them and translates them. Two other Claude calls then review
 #            each article and change nothing in it. It alone has the Claude key.
 #   publish  makes the pages and opens one pull request for the date, with the reviewers' findings. A serious
@@ -14,6 +15,7 @@
 #
 # What must be set up once:
 #   - The environment "newsroom", limited to the branch main, with the secret ANTHROPIC_API_KEY.
+#   - The repository secret SCB_MCP_TOKEN, the same value as in Supabase. Without it, articles lack SCB's figures.
 #   - Settings, Actions, General: "Allow GitHub Actions to create and approve pull requests".
 #
 # The schedule: there is none yet. After three measured runs that each cost less than $4, add this below "on:"
@@ -157,7 +159,7 @@ jobs:
             release-assets.githubusercontent.com:443
             results-receiver.actions.githubusercontent.com:443
             riksdag-regering-ai.onrender.com:443
-            scb-mcp.onrender.com:443
+            sgjqjmsrxdpoesejfqea.supabase.co:443
             www.imf.org:443
             api.imf.org:443
             api.riksbank.se:443
@@ -188,6 +190,7 @@ jobs:
           NEWSROOM_DATE: ${{ inputs.date }}
           NEWSROOM_DAYS: ${{ inputs.days }}
           NEWSROOM_ELECTION: ${{ inputs.election }}
+          SCB_MCP_TOKEN: ${{ secrets.SCB_MCP_TOKEN }}
         run: npx --no-install tsx scripts/newsroom/collect.ts
 
       - name: Keep the run folder

@@ -6,15 +6,15 @@
  */
 
 import fs from 'node:fs';
-import path from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
 import { DEFAULT_DATAMAPPER_BASE_URL, DEFAULT_SDMX_BASE_URL } from '../../../scripts/imf/config/defaults.js';
 import { DIRECT_MCP_SERVER_URL } from '../../../scripts/mcp-client/index.js';
-import { MCP_URL, RIKSBANK_API_URL, SCB_MCP_URL } from '../../../scripts/newsroom/collect/clients.js';
+import { MCP_URL, RIKSBANK_API_URL } from '../../../scripts/newsroom/collect/clients.js';
 import { VALSE_URLS } from '../../../scripts/newsroom/collect/election-sources.js';
 import { ALLOWED_HOSTS, isAllowedUrl } from '../../../scripts/newsroom/collect/hosts.js';
+import { SCB_MCP_URL } from '../../../scripts/newsroom/collect/scb.js';
 
 describe('client addresses (NFR4.6)', () => {
   it('builds the MCP client with the fixed https address, never the gateway', () => {
@@ -28,11 +28,10 @@ describe('client addresses (NFR4.6)', () => {
     expect(isAllowedUrl(DEFAULT_SDMX_BASE_URL)).toBe(true);
   });
 
-  it('allows the SCB direct address, which is the one the SCB client falls back to', () => {
-    const source = fs.readFileSync(path.join(process.cwd(), 'scripts/scb-client.ts'), 'utf8');
-    const direct = /const DIRECT_SCB_SERVER_URL = '([^']+)'/.exec(source)?.[1];
-    expect(direct).toBe(SCB_MCP_URL);
+  it('allows the address of our own SCB server, the same project as the site uses', () => {
     expect(isAllowedUrl(SCB_MCP_URL)).toBe(true);
+    const project = /https:\/\/([a-z]+\.supabase\.co)\//.exec(fs.readFileSync('netlify.toml', 'utf8'))?.[1];
+    expect(new URL(SCB_MCP_URL).host).toBe(project);
   });
 
   it('allows the data service of the Riksbank, and not its site, which collect does not read', () => {

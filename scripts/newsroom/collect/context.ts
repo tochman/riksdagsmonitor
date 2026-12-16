@@ -20,10 +20,11 @@ import {
 } from '../bundle/types.js';
 import { redactString } from '../run-log/redact.js';
 import type { Clock } from '../shared/clock.js';
-import { MCP_URL, SCB_MCP_URL, type CollectClients, type VoteFact } from './clients.js';
+import { MCP_URL, type CollectClients, type VoteFact } from './clients.js';
 import { digestLines, toDigest } from './digest.js';
 import { retryOnce } from './documents.js';
 import { addDays } from './run-request.js';
+import { SCB_URL } from './scb.js';
 
 /** Days of calendar ahead of the run date. */
 export const CALENDAR_DAYS_AHEAD = 14;
@@ -77,7 +78,7 @@ const FETCHERS: Readonly<Record<ContextPhaseSource, (clients: CollectClients, wi
   async scb(clients) {
     const figures = await clients.fetchScb();
     const lines = figures.map((figure) => `${figure.label} ${figure.period}: ${figure.value} ${figure.unit}`);
-    return { digest: digestLines(lines), raw: figures, sourceUrls: [SCB_MCP_URL] };
+    return { digest: digestLines(lines), raw: figures, sourceUrls: [SCB_URL] };
   },
   async riksbank(clients) {
     const pages = await clients.fetchRiksbank();
