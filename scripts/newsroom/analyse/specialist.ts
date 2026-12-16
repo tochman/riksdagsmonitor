@@ -84,12 +84,12 @@ function notAvailable(missing: readonly ContextFileName[], election: ElectionRea
   return parts.length === 0 ? [] : [`Not available for this run: ${parts.join(', and ')}.`];
 }
 
-/** The request for one role: its guide, the documents and only its own digests (BR1.2). */
-export function buildSpecialistRequest(role: RoleDefinition, guide: string, article: PlannedArticle): ClaudeRequest {
+/** An article's documents, the named digests and the election result as data, whole, with a line about what is not there. */
+export function materialParts(article: PlannedArticle, contextParts: readonly ContextFileName[]): string[] {
   const { documents, leftOutCount, election } = article;
-  const digests = article.digests.filter(({ name }) => role.contextParts.includes(name));
-  const missing = role.contextParts.filter((name) => !digests.some((digest) => digest.name === name));
-  const parts = [
+  const digests = article.digests.filter(({ name }) => contextParts.includes(name));
+  const missing = contextParts.filter((name) => !digests.some((digest) => digest.name === name));
+  return [
     `The documents are from the Riksdag and the Government, found for ${article.runDate}. Kind of documents: ${article.documentType}.`,
     dataBlock('DOCUMENTS', documents.map((doc) => JSON.stringify(doc)).join('\n')),
     ...(leftOutCount === 0 ? [] : [`${leftOutCount} more documents were found and are not included, because they scored lower.`]),
@@ -97,7 +97,11 @@ export function buildSpecialistRequest(role: RoleDefinition, guide: string, arti
     ...digests.map(({ name, digest }) => dataBlock(`DIGEST ${name}`, digest)),
     ...notAvailable(missing, election),
   ];
-  return { system: INSTRUCTIONS + guide, messages: [{ role: 'user', content: parts.join('\n\n') }] };
+}
+
+/** The request for one role: its guide, the documents and only its own digests (BR1.2). */
+export function buildSpecialistRequest(role: RoleDefinition, guide: string, article: PlannedArticle): ClaudeRequest {
+  return { system: INSTRUCTIONS + guide, messages: [{ role: 'user', content: materialParts(article, role.contextParts).join('\n\n') }] };
 }
 
 /** How a specialist ended, with its handoff when it answered. */

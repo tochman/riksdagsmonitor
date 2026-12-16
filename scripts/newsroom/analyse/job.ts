@@ -10,6 +10,7 @@ import { loadBannedPhrases } from '../../validators/article/index.js';
 import { BudgetGuard } from '../budget/budget-guard.js';
 import type { ClaudeGateway } from '../claude/gateway.js';
 import { loadPriceTable } from '../claude/prices.js';
+import { readReviewGuides } from '../review/guides.js';
 import { openJournal } from '../run-log/journal.js';
 import { safeConsole } from '../run-log/redact.js';
 import { withRunLog, type RunLog } from '../run-log/run-log.js';
@@ -114,6 +115,7 @@ async function analyse(log: RunLog, options: AnalyseJobOptions): Promise<void> {
   const articles = planArticles(runDir);
   if (articles.length === 0) return;
   const guides = readGuides();
+  const reviewGuides = readReviewGuides();
   const bannedPhrases = loadBannedPhrases();
   if (bannedPhrases === null) throw new Error('the list of banned phrases cannot be read');
   writerInstructions(bannedPhrases);
@@ -125,7 +127,7 @@ async function analyse(log: RunLog, options: AnalyseJobOptions): Promise<void> {
       prices, journal, clock, deadline: log.deadline, priorRecords: log.record.callRecords, onStop: (reason) => log.setStopReason(reason),
     });
     const gateway = createGateway({ guard, clock, stopReason: () => log.stopReason });
-    await makeArticles(articles, log, guard, { gateway, runDir, guides, bannedPhrases, repoRoot, ops }, options);
+    await makeArticles(articles, log, guard, { gateway, runDir, guides, reviewGuides, bannedPhrases, repoRoot, ops }, options);
   } finally {
     journal.close();
   }

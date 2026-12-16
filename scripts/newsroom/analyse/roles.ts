@@ -47,7 +47,8 @@ export class RoleGuideError extends Error {
 
 const GUIDE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'roles');
 
-function readGuide(dir: string, file: string): string {
+/** Reads one guide; fails when it is missing, empty or longer than `max`. */
+export function readGuide(dir: string, file: string, max: number = MAX_GUIDE_CHARS): string {
   let text: string;
   try {
     text = fs.readFileSync(path.join(dir, file), 'utf8').trim();
@@ -55,7 +56,7 @@ function readGuide(dir: string, file: string): string {
     throw new RoleGuideError(`role guide ${file} cannot be read`, { cause: error });
   }
   if (text === '') throw new RoleGuideError(`role guide ${file} is empty`);
-  if (text.length > MAX_GUIDE_CHARS) throw new RoleGuideError(`role guide ${file} is over ${MAX_GUIDE_CHARS} characters`);
+  if (text.length > max) throw new RoleGuideError(`role guide ${file} is over ${max} characters`);
   return text;
 }
 

@@ -1,6 +1,6 @@
 # Technology Stack: riksdagsmonitor
 
-Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)* the dashboard checks from the focused scan at `5e114186` (2026-12-08) marked *(2026-12-08)*, and the newsroom checks from the focused scan at `418f9b25` (2026-12-14) marked *(2026-12-14)*. The versions `README.md` states differ in several places; see the drift table at the end.
+Versions come from `package.json` (exact pins) at commit `7013442c`, with the front-end additions from the focused scan at `418d9609` (2026-12-06) marked *(2026-12-06)* the dashboard checks from the focused scan at `5e114186` (2026-12-08) marked *(2026-12-08)*, and the newsroom checks from the focused scan at `418f9b25` (2026-12-14) marked *(2026-12-14)*. Notes marked *(2026-12-16)* come from the focused scan at `bf9cce72`. The versions `README.md` states differ in several places; see the drift table at the end.
 
 ## Languages
 
@@ -20,7 +20,7 @@ Versions come from `package.json` (exact pins) at commit `7013442c`, with the fr
 
 - **Node.js**: `>=26` (`engines`, `.nvmrc` = 26). CI uses `node-version: '26'` plus a Node nightly canary job.
 - **Browser target**: ES2025 (`tsconfig.browser.json`), DOM, ES modules, IntersectionObserver, `localStorage`, Service Worker. *(2026-12-08)* Also `sessionStorage` (access cache), `Intl.NumberFormat` (figures by interface language) and `Intl.ListFormat` (free-dashboard list in the gate, with a fallback).
-- **Hosting**: AWS S3 (us-east-1 bucket `riksdagsmonitor-frontend-us-east-1-172017021075`) with CloudFront (stack `riksdagsmonitor-frontend`), deployed through GitHub OIDC (`GithubWorkFlowRole`). GitHub Pages is the DR mirror. No IaC is in the repo.
+- **Hosting**: AWS S3 (us-east-1 bucket `riksdagsmonitor-frontend-us-east-1-172017021075`) with CloudFront (stack `riksdagsmonitor-frontend`), deployed through GitHub OIDC (`GithubWorkFlowRole`). GitHub Pages is the DR mirror. No IaC is in the repo. *(2026-12-16)* AWS is no longer used; the site is on Netlify, see below.
 - **CI/CD**: GitHub Actions with SHA-pinned actions, `step-security/harden-runner`, runner `ubuntu-26.04`.
 - **AI**: GitHub Agentic Workflows (`gh-aw`, CLI v0.93.2 per commit history) with Claude `claude-opus-5.5` (13 workflows) and `claude-sonnet-4.6` (translate). GitHub Copilot coding agent with custom agents and skills.
 - **Dev container**: `mcr.microsoft.com/devcontainers/javascript-node:24-trixie` with the Node 26 feature.
@@ -114,17 +114,19 @@ Fonts are self-hosted (`tests/no-external-cdn.test.ts`); Arabic, Hebrew and CJK 
 | Runner Node | 26 (`runtimes.node.version`) | `news-*.md` |
 | Anthropic SDK | none | no `@anthropic-ai/*` package in `package.json`. *(2026-12-15)* Now 1.20.0, see below |
 
-### Newsroom pipeline and site hosting *(2026-12-15)*
-
-From the focused scan at `3febb0f3`. `package.json` is the same on `origin/main`.
+### Newsroom pipeline and site hosting *(2026-12-15, updated 2026-12-16)*
 
 | Name | Version or value | Where declared |
 |---|---|---|
-| `@anthropic-ai/sdk` | 1.20.0 | `package.json` `dependencies`; used in `scripts/newsroom/claude/` |
+| `@anthropic-ai/sdk` | 1.20.0 | `package.json` `dependencies`; imported only by `scripts/newsroom/claude/client.ts` |
+| Claude models | `claude-opus-5-5` (writer), `claude-sonnet-5-5` (specialists, translator) | `scripts/newsroom/claude/limits.ts`; the closed list is `MODEL_IDS` in `shared/types.ts` |
+| Prices per million tokens, in and out | Sonnet $2 and $10, Opus $4 and $20 | `scripts/newsroom/claude/prices.json` |
 | tsx / Node | 4.23.15 / 26 or later | `package.json`; runs the newsroom and the `prebuild` scripts |
 | Runner | `ubuntu-26.04`, 60 minutes per job | `.github/workflows/newsroom.yml` |
-| Netlify | static hosting; publish folder `dist`, nothing built there | `netlify.toml`, `deploy-netlify.yml` **[origin/main]** |
-| Netlify CLI | pinned in `tools/netlify-cli/` (version not read) | **[origin/main]** |
+| Netlify | static hosting; publish folder `dist`, nothing built there | `netlify.toml`, `deploy-netlify.yml` |
+| Netlify CLI | pinned in `tools/netlify-cli/` (version not read), installed without install scripts | `deploy-netlify.yml` |
+
+Limits per kind of call are in `api-documentation.md` section 10.1.
 
 ### npm overrides
 

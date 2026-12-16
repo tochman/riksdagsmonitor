@@ -2,9 +2,11 @@
 #
 # Three jobs follow each other. Each one hands the run folder to the next.
 #   collect  reads new documents from the Riksdag and other public sources. No key, no write access.
-#   analyse  lets Claude write the articles, checks them and translates them. It alone has the Claude key.
-#   publish  makes the pages and opens one pull request for the date. It alone may write to the repository.
-# Nothing is merged here. A person reads the pull request and merges it.
+#   analyse  lets Claude write the articles, checks them and translates them. Two other Claude calls then review
+#            each article and change nothing in it. It alone has the Claude key.
+#   publish  makes the pages and opens one pull request for the date, with the reviewers' findings. A serious
+#            finding or a missing review makes it a draft. It alone may write to the repository.
+# Nothing is merged or marked as ready here. A person reads the pull request and merges it.
 #
 # How to start it: Actions, Newsroom, "Run workflow", on the branch main. The inputs may stay as they are.
 # If publish fails, use "Re-run failed jobs". Analyse refuses a second attempt, so that it does not cost twice:

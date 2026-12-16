@@ -121,6 +121,13 @@ describe('a run that must not be published', () => {
     expect(await changed()).toEqual([]);
   });
 
+  it('is refused as test output also when its articles have complete reviews (US-0209)', async () => {
+    useFinished({ claudeFrom: 'stand-in' });
+    expect(log().articles).toMatchObject([{ reviews: [{ status: 'reported' }, { status: 'reported' }] }, { reviews: [{ status: 'reported' }, { status: 'reported' }] }]);
+    expect(await prepare()).toMatchObject({ exitCode: 1, ready: false });
+    expect(log().publish).toMatchObject({ reason: 'stand-in' });
+  });
+
   it('fails on a bundle that is missing or has a bad date', async () => {
     useFinished();
     fs.rmSync(path.join(runDir, BUNDLE_FILE));

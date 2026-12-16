@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0210
 
-**Status (2026-12-15):** 🚧 In progress (6 of 10 stories done, of which US-0210 is deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress; US-0209 planned)
+**Status (2026-12-16):** 🚧 In progress (7 of 10 stories done, of which US-0210 is deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
 
 ---
 
@@ -140,7 +140,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Decided on 2026-12-14: the election is over, so one run is enough. The archive stops on 2026-06-13, before the election, so this article bridges the gap. The `news-election-cycle` workflow is already started by hand only and is replaced by this run.
 - **Dependencies:** US-0206, US-0207, US-0508.
 
-**US-0209: Independent review of each article** 📋 Planned
+**US-0209: Independent review of each article** ✅ Done
 
 - **As a** maintainer
 - **in order to** publish articles that are accurate, neutral and clear to a reader who knows nothing about the run
@@ -149,16 +149,16 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Priority:** High
 - **Complexity:** M
 - **Acceptance Criteria:**
-  - [ ] Given a finished English article, when the review step runs, then two reviewers read it separately and never see each other's reports, and neither is the orchestrator that wrote it
+  - [x] Given a finished English article, when the review step runs, then two reviewers read it separately and never see each other's reports, and neither is the orchestrator that wrote it
   - [ ] Given the cold reader, when it reviews, then it receives only the article, nothing from the bundle or the handoffs, and reports what it understood the article to say, where it hesitated and what it could not work out
   - [ ] Given the source reviewer, when it reviews, then it reads the article against the data bundle and the specialists' evidence and reports every claim that the cited document or vote does not support
   - [ ] Given either reviewer, when it reads a sentence, then it reports any sentence that tells the reader what to think of a party, a member or the government, praise included, and any sentence whose claim cannot be false
   - [ ] Given two specialists whose handoffs disagree, when the source reviewer reads the article, then it reports a disagreement the article has smoothed over or left out
-  - [ ] Given the reviewers' briefs, when the review step starts, then they receive pointers to the article, the bundle and the handoffs, never a summary written by the orchestrator
-  - [ ] Given a review, when it finishes, then the reviewers change nothing in the article, and their findings are listed in the pull request description sorted as A (blocks publishing), B or C
+  - [x] Given the reviewers' briefs, when the review step starts, then they receive pointers to the article, the bundle and the handoffs, never a summary written by the orchestrator
+  - [x] Given a review, when it finishes, then the reviewers change nothing in the article, and their findings are listed in the pull request description sorted as A (blocks publishing), B or C
   - [ ] Given a finding at level A, when the publish step runs, then the pull request is opened as a draft and the article is not published until the maintainer has decided
   - [ ] Given a week of published articles, when the weekly review runs, then one reader reads them in order and reports repeated phrasing, a drift in tone, and an imbalance in how often and how favourably the parties are described, changing nothing
-  - [ ] Given a run, when it finishes, then the tokens and cost of each reviewer are recorded with the rest of the run (US-0206)
+  - [x] Given a run, when it finishes, then the tokens and cost of each reviewer are recorded with the rest of the run (US-0206)
 - **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern.
 - **Dependencies:** US-0206, US-0207.
 

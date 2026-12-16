@@ -48,6 +48,7 @@ describe('the messages', () => {
     ['pull-requests-not-permitted', 'Allow GitHub Actions to create and approve pull requests', 'start the failed job again'],
     ['pull-request-update', 'already has the new articles', 'Start the failed job again'],
     ['pull-request-by-someone-else', 'Close it or rename its branch', 'start the failed job again'],
+    ['pull-request-draft', 'Do not merge it yet', 'Start the failed job again'],
     ['branch-read', 'Nothing was pushed', 'Start the failed job again'],
     ['branch-moved', 'Nothing was changed', 'Start the failed job again'],
     ['every-article-left-out', 'left out', 'job summary'],

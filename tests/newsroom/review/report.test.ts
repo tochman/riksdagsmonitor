@@ -1,0 +1,128 @@
+/**
+ * @module tests/newsroom/review/report
+ * @description How a reviewer's reply is read (US-0209: FR2.1 to FR2.6,
+ * FR3.1, FR3.2, FR6.1). What cannot be read is never "no findings".
+ */
+
+import { describe, expect, it } from 'vitest';
+
+import { MAX_EXPLANATION_CHARS, MAX_QUOTE_CHARS, MAX_UNDERSTOOD_CHARS, isReviewList, type Reviewer } from '../../../scripts/newsroom/review/outcome.js';
+import { readReview, reportedOutcome, type ReviewReport } from '../../../scripts/newsroom/review/report.js';
+import { FAKE_KEY } from '../helpers.js';
+import { makeReview } from './reviews.js';
+
+const TEXT = `# More money for rail
+
+## What Happened
+<!-- source: executive-brief.md :: https://example.org/executive-brief.md -->
+
+The state would spend **SEK 4.5 billion** more on [rail upkeep](https://data.riksdagen.se/dokument/HD03101.html), HD03101.
+Late trains cost
+commuters   time.`;
+
+const finding = (change: Record<string, unknown> = {}): Record<string, unknown> => (
+  { grade: 'B', kind: 'unclear', quote: 'Late trains cost commuters time.', explanation: 'It does not say how much.', ...change }
+);
+const reply = (findings: unknown, understood: unknown = 'The state pays more.'): string => JSON.stringify({ understood, findings });
+
+function report(text: string, reviewer: Reviewer = 'cold-reader'): ReviewReport {
+  const read = readReview(text, reviewer, TEXT);
+  if (!read.ok) throw new Error(read.detail);
+  return read.report;
+}
+
+describe('readReview', () => {
+  it('reads the cold reader\'s account and findings', () => {
+    expect(report(`Here it is:\n${reply([finding()])}\n`)).toEqual({
+      understood: 'The state pays more.',
+      findings: [{ grade: 'B', kind: 'unclear', quote: 'Late trains cost commuters time.', quoteFound: true, explanation: 'It does not say how much.' }],
+    });
+  });
+
+  it('reads every kind of finding from the source reviewer, and takes no account from it', () => {
+    const kinds = ['unsupported', 'cannot-be-checked', 'smoothed-disagreement', 'judges-politics', 'cannot-be-false', 'other'];
+    const read = report(reply(kinds.map((kind) => finding({ kind }))), 'source-reviewer');
+    expect(read.findings.map(({ kind }) => kind)).toEqual(kinds);
+    expect(read).not.toHaveProperty('understood');
+  });
+
+  it('reads an empty list as no findings', () => {
+    expect(report(reply([])).findings).toEqual([]);
+  });
+
+  it('lowers "cannot be checked" from A to B, and nothing else', () => {
+    const { findings } = report(reply([finding({ grade: 'A', kind: 'cannot-be-checked' }), finding({ grade: 'A', kind: 'unsupported' })]), 'source-reviewer');
+    expect(findings.map(({ grade, kind }) => [grade, kind])).toEqual([['A', 'unsupported'], ['B', 'cannot-be-checked']]);
+  });
+
+  it.each([
+    ['over a line break and spaces', 'Late trains cost commuters time.', true],
+    ['with its Markdown marks', '**SEK 4.5 billion** more on [rail upkeep](https://data.riksdagen.se/dokument/HD03101.html)', true],
+    ['without its Markdown marks', 'would spend SEK 4.5 billion more on rail upkeep, HD03101', true],
+    ['from the title', 'More money for rail', true],
+    ['with another figure', 'SEK 5.4 billion more on rail upkeep', false],
+    ['that the reviewer made up', 'Commuters are furious.', false],
+    ['of marks only', '**', false],
+    ['that is empty', '', false],
+  ])('keeps a finding with a quotation %s', (_name, quote, quoteFound) => {
+    expect(report(reply([finding({ quote })])).findings).toMatchObject([{ quote, quoteFound }]);
+  });
+
+  it('keeps a finding without a quotation, and one of an unknown kind', () => {
+    expect(report(reply([finding({ quote: undefined, kind: 'praise' })])).findings).toMatchObject([{ kind: 'other', quote: '', quoteFound: false }]);
+  });
+
+  it('finds a quotation that runs past a comment, on one line or several', () => {
+    const text = 'Late trains cost\n<!-- source: a.md -->\ncommuters\n<!-- source:\n  b.md -->\ntime.';
+    const read = readReview(reply([finding()]), 'cold-reader', text);
+    if (!read.ok) throw new Error(read.detail);
+    expect(read.report.findings[0].quoteFound).toBe(true);
+  });
+
+  it('looks a long quotation up before it is cut, and bounds and redacts every text', () => {
+    const long = 'The plan is open. '.repeat(60).trim();
+    const read = readReview(reply([finding({ quote: long, explanation: `${FAKE_KEY}\n${'y'.repeat(900)}` })], 'x'.repeat(2_000)), 'cold-reader', long);
+    if (!read.ok) throw new Error(read.detail);
+    const [only] = read.report.findings;
+    expect(only.quoteFound).toBe(true);
+    expect(only.quote.length).toBeLessThanOrEqual(MAX_QUOTE_CHARS);
+    expect(only.explanation.length).toBeLessThanOrEqual(MAX_EXPLANATION_CHARS);
+    expect(only.explanation).not.toMatch(/sk-ant|\n/);
+    expect(read.report.understood?.length).toBeLessThanOrEqual(MAX_UNDERSTOOD_CHARS);
+  });
+
+  it.each<[string, string, string]>([
+    ['no JSON', 'I found nothing.', 'the reply holds no JSON object'],
+    ['a list', '[]', 'the reply holds no JSON object'],
+    ['a broken object', '{"findings": [', 'the reply holds no JSON object'],
+    ['no findings field', JSON.stringify({ understood: 'x' }), 'missing or wrong field: findings'],
+    ['findings that are no list', reply('none'), 'missing or wrong field: findings'],
+    ['a finding that is no object', reply(['x']), 'missing or wrong field: findings[0]'],
+    ['an unknown grade', reply([finding(), finding({ grade: 'D' })]), 'missing or wrong field: findings[1].grade'],
+    ['a quotation that is no text', reply([finding({ quote: 3 })]), 'missing or wrong field: findings[0].quote'],
+    ['no explanation', reply([finding({ explanation: ' ' })]), 'missing or wrong field: findings[0].explanation'],
+    ['an explanation that cannot be shown', reply([finding({ explanation: '\u0001' })]), 'missing or wrong field: findings[0].explanation'],
+    ['no account from the cold reader', JSON.stringify({ findings: [] }), 'missing or wrong field: understood'],
+    ['a very long reply', 'x'.repeat(60_001), 'the reply is over 60,000 characters and was not read'],
+  ])('refuses %s', (_name, text, detail) => {
+    expect(readReview(text, 'cold-reader', TEXT)).toEqual({ ok: false, detail });
+  });
+});
+
+describe('reportedOutcome', () => {
+  it('sorts A, B, C and keeps 15, so that an A finding is the last to be cut', () => {
+    const grades = [...'CCCBBBBBBBBBBBBBAA'];
+    const all = report(reply(grades.map((grade, index) => finding({ grade, explanation: `Number ${index}.` }))));
+    expect(all.findings).toHaveLength(18);
+    const outcome = reportedOutcome('cold-reader', all);
+    expect(outcome.findings.map(({ grade }) => grade).join('')).toBe('AABBBBBBBBBBBBB');
+    expect(outcome.findings[0].explanation).toBe('Number 16.');
+    expect(outcome.leftOut).toEqual({ A: 0, B: 0, C: 3 });
+    expect(isReviewList([outcome, makeReview('source-reviewer')])).toBe(true);
+  });
+
+  it('counts A findings beyond 15', () => {
+    const outcome = reportedOutcome('cold-reader', report(reply(Array.from({ length: 17 }, () => finding({ grade: 'A' })))));
+    expect(outcome.leftOut).toEqual({ A: 2, B: 0, C: 0 });
+  });
+});

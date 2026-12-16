@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { CALL_KIND_LIMITS, CEILING_MICROS } from '../../../scripts/newsroom/claude/limits.js';
+import { CALL_KIND_LIMITS, CEILING_MICROS, WEEKLY_CEILING_MICROS } from '../../../scripts/newsroom/claude/limits.js';
 import {
   PRICE_FILE,
   actualCostMicros,
@@ -41,21 +41,28 @@ describe('shipped prices.json', () => {
     expect(kindWorstCaseMicros('writer-repair', prices)).toBe(620_000);
     expect(kindWorstCaseMicros('translation', prices)).toBe(245_000);
     expect(kindWorstCaseMicros('translation-repair', prices)).toBe(300_000);
+    expect(kindWorstCaseMicros('cold-review', prices)).toBe(105_000);
+    expect(kindWorstCaseMicros('source-review', prices)).toBe(255_000);
+    expect(kindWorstCaseMicros('weekly-review', prices)).toBe(480_000);
   });
 
-  it('puts an article with 5 specialists at exactly $2.36', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBe(2_360_000);
-    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(2.36);
+  it('puts an article with 5 specialists and both reviews at exactly $2.72', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBe(2_720_000);
+    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(2.72);
   });
 
-  it('puts an election article with 6 specialists at exactly $2.495 ($2.50 rounded to the cent)', () => {
-    expect(articleWorstCaseMicros(6, prices)).toBe(2_495_000);
-    expect(microsToUsd(articleWorstCaseMicros(6, prices)).toFixed(2)).toBe('2.50');
+  it('puts an election article with 6 specialists and both reviews at exactly $2.855', () => {
+    expect(articleWorstCaseMicros(6, prices)).toBe(2_855_000);
   });
 
-  it('keeps both article worst cases at or under the $4.00 ceiling', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(CEILING_MICROS);
+  it('keeps both article worst cases at or under $2.90, and under the $4.00 ceiling (US-0209: NFR1)', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(2_900_000);
+    expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(2_900_000);
     expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(CEILING_MICROS);
+  });
+
+  it('keeps the weekly review under its own ceiling of $0.50 (US-0209: NFR2)', () => {
+    expect(kindWorstCaseMicros('weekly-review', prices)).toBeLessThanOrEqual(WEEKLY_CEILING_MICROS);
   });
 });
 

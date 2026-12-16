@@ -1,6 +1,6 @@
 # Dependencies: riksdagsmonitor
 
-Library versions are in `technology-stack.md`. This file covers **relationships**: the internal component graph, external runtime and service dependencies, and dependency risks. Sections marked *(2026-12-08)* come from the focused scan of the dashboards at commit `5e114186`; sections marked *(2026-12-14)* come from the focused scan of the newsroom at commit `418f9b25`.
+Library versions are in `technology-stack.md`. This file covers **relationships**: the internal component graph, external runtime and service dependencies, and dependency risks. Sections marked *(2026-12-08)* come from the focused scan of the dashboards at commit `5e114186`; sections marked *(2026-12-14)* come from the focused scan of the newsroom at commit `418f9b25`; notes marked *(2026-12-16)* come from the focused scan at commit `bf9cce72`.
 
 ## Internal Component Dependencies
 
@@ -128,14 +128,18 @@ flowchart LR
 
 Text fallback: the compiled workflow runs the pre-warm action and the agent. The agent calls the download CLI, which goes through `scripts/parliamentary-data/` to the MCP client and the Render server; the other fetch CLIs use the MCP client or HTTPS and share `data-persistence.ts`. The aggregator CLI and the renderer both use `render-lib/aggregator/`; the aggregator, the renderer's word-floor and the article validator read the type registry through `render-lib/article-types.ts`. The language check stands alone. The PR leaves through gh-aw safe outputs, and the fallback workflow listens for every news workflow's completion. `scripts/analysis-reader.ts` is used only for three types (`scripts/types/article.ts`), and `scripts/analysis-references.ts` has no importer.
 
-### Newsroom pipeline and article output dependencies *(2026-12-15)*
+### Newsroom pipeline and article output dependencies *(2026-12-15, updated 2026-12-16)*
 
 ```mermaid
 flowchart LR
   COL["newsroom collect"] --> BUN["bundle contract"]
   BUN --> ANA["newsroom analyse"]
+  ANA --> DOOR["claude gateway"]
+  DOOR --> BUD["budget guard"]
+  DOOR --> JRN["journal and run log"]
   ANA --> AGG["render-lib/aggregator"]
   ANA --> TRA["newsroom translate"]
+  TRA --> DOOR
   ANA --> OUT["run log outcomes and article files"]
   OUT --> PUB["newsroom publish"]
   PUB --> AGG
@@ -145,11 +149,20 @@ flowchart LR
   NEWS --> META["extract-news-metadata"]
   NEWS --> RSS["generate-rss"]
   META --> JSON["data/news-articles.json"]
-  RSS --> DIST["dist, deployed"]
+  JSON --> FEED["build-article-feed"]
+  DAILY --> FEED
+  FEED --> DIST["dist, deployed"]
+  RSS --> DIST
   NEWS --> DIST
 ```
 
-Text fallback: collect writes the bundle that analyse reads. Analyse and publish both call the site's own aggregator, so a run and the site build must give the same `article.md`. Publish also renders the pages with the same code as `prebuild`. The article list and RSS are made from the finished pages, not from the source folders. RSS and the pages reach `dist/`; `data/news-articles.json` does not.
+Text fallback: collect writes the bundle that analyse reads. Every Claude call, also the translator's, goes through one gateway, which asks the budget guard and writes the journal and the run log. Analyse and publish both call the site's own aggregator, so a run and the site build must give the same `article.md`. Publish also renders the pages with the same code as `prebuild`. The article list and RSS are made from the finished pages, not from the source folders. The article feed is made from the list, the source folders and `data/article-changes.json`. The feed, RSS and the pages reach `dist/`; `data/news-articles.json` does not.
+
+Import rules that tests enforce *(2026-12-16)*:
+
+- Only `claude/client.ts` may import the Anthropic SDK (`tests/newsroom/claude/single-door.test.ts`).
+- The push step, which holds the GitHub token, may load only Node modules and nothing that handles article text (`tests/newsroom/publish/imports.test.ts:42-53`).
+- `analyse/` has a fixed number of modules, and `outcome.ts`, which publish reads, imports no other module of `analyse/` (`tests/newsroom/analyse/imports.test.ts:33-51`).
 
 ### Module-level notes
 
@@ -165,7 +178,8 @@ Text fallback: collect writes the bundle that analyse reads. Analyse and publish
 | riksdag-regering MCP server (`riksdag-regering-ai.onrender.com`) | Hosted MCP (Render.com) | Parliamentary Data Downloader, agents | **Critical** for the newsroom | Pre-warm, retry, timeout, retry queue; calendar has a scrape fallback. *(2026-12-14)* Reachable anonymously without a session from a plain Actions job |
 | AWF MCP gateway (inside gh-aw) | gh-aw infrastructure | MCP Riksdag Client | Critical in workflows | Falls back to the direct URL when no gateway key is set |
 | Anthropic Claude through GitHub Copilot and gh-aw | AI service | Agentic Newsroom Workflows | Critical for content | `max-turns`, `max-ai-credits`; a failed run produces no PR. *(2026-12-14)* No direct Anthropic API client exists in the repository. *(2026-12-15)* The Newsroom Pipeline now calls the Claude API directly through `@anthropic-ai/sdk` |
-| *(2026-12-15)* Netlify **[origin/main, skimmed]** | Hosting | CI and Release Pipelines | Critical for production | Draft is probed before it is published; a rollback is a restore by hand in Netlify |
+| *(2026-12-16)* Claude API (`api.anthropic.com`) | AI service | Newsroom Pipeline, analyse job only | Critical for new articles | At most 3 attempts per call, 10 minutes per call, $4.00 per run; a call that fails becomes an outcome of the article, not a crash |
+| *(2026-12-15)* Netlify | Hosting | CI and Release Pipelines | Critical for production | Draft is probed before it is published; a rollback is a restore by hand in Netlify |
 | GitHub (Actions, Pages, raw content, API) | Platform | everything; the browser fallback reads `raw.githubusercontent.com` | Critical | GitHub Pages is DR for S3 |
 | Hack23/cia repository CSV exports | Upstream data | CIA Data Sync, browser fallback | High for dashboards | Local `cia-data/` copy committed; nightly PR. *(2026-12-08)* No freshness check: a stale upstream export (the ballot export ends 2025-02-26) passes every gate |
 | IMF (Datamapper and SDMX) | REST | Economic and Agency Data Clients | Medium | Pre-flight gate writes `imf-unavailable.flag`; agents annotate degradation |
@@ -203,3 +217,4 @@ Text fallback: collect writes the bundle that analyse reads. Analyse and publish
 | *(2026-12-08)* Missing exports for drawn figures | no answer timing, no interpellation answers, no per-member document lists, no speeches, no photos | Some board figures cannot be built from current data | Dropped or replaced per review with the maintainer's approval (initiative brief) |
 | *(2026-12-14)* Two Render-hosted MCP servers with cold starts | `riksdag-regering-ai.onrender.com`, `scb-mcp.onrender.com` | A first call after idle can exceed the 30 s client timeout; the old runs spent up to 2 minutes warming | Keep a warm-up step before the collect step |
 | *(2026-12-14)* Collect outputs scattered over three trees | `analysis/daily/`, `analysis/data/`, `data/` | A run's pull request picks up side files unless staging is selective | Decide which outputs a run commits |
+| *(2026-12-16)* One supplier for writing and any review of it | Two priced models, both from Anthropic (`scripts/newsroom/claude/prices.json`) | A reviewer can share the blind spots of the model it reviews | A different model or a clearly different brief, as US-0209 says |

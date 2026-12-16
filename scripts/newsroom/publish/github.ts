@@ -3,7 +3,8 @@
  * @description The date's pull request on GitHub, through `gh api`
  * (US-0207, U5: BR3.1, BR3.5, NFR3.4, NFR4.6). Titles and texts go in on
  * standard input. Reads are tried three times, changes once. Nothing here
- * merges, approves or closes a pull request.
+ * merges, approves or closes a pull request, or marks a draft as ready
+ * (US-0209: FR5.3).
  */
 
 import { isRecord } from '../bundle/guards.js';
@@ -17,10 +18,16 @@ const WORKFLOW_LOGIN = 'github-actions[bot]';
 
 const REPOSITORY = /^[A-Za-z0-9_-][A-Za-z0-9._-]*\/[A-Za-z0-9_-][A-Za-z0-9._-]*$/;
 
+/** GitHub has no other way than GraphQL to make an open pull request a draft. */
+const CONVERT_TO_DRAFT = 'mutation ($id: ID!) { convertPullRequestToDraft(input: { pullRequestId: $id }) { pullRequest { isDraft } } }';
+
 /** The date's open pull request. */
 export interface OpenPullRequest {
   number: number;
   body: string;
+  draft: boolean;
+  /** GraphQL's name for it; empty when GitHub gave none. */
+  nodeId: string;
 }
 
 /** A pull request's title and text. */
@@ -43,9 +50,11 @@ export interface GitHub {
   findPullRequest: (date: string) => Promise<OpenPullRequest | undefined>;
   /** The commit on main that a commit's branch started from. */
   commonCommit: (commit: string) => Promise<string>;
-  /** Opens the date's pull request into main and returns its number. */
-  openPullRequest: (date: string, text: PullRequestText) => Promise<number>;
+  /** Opens the date's pull request into main, and says whether GitHub made it a draft. */
+  openPullRequest: (date: string, text: PullRequestText & { draft?: boolean }) => Promise<{ number: number; draft: boolean }>;
   updatePullRequest: (number: number, text: PullRequestText) => Promise<void>;
+  /** Makes an open pull request a draft; fails unless GitHub says that it is one. */
+  convertToDraft: (nodeId: string) => Promise<void>;
 }
 
 /** The status of GitHub's answer, or undefined when there was none. */
@@ -60,7 +69,17 @@ function mayPass(error: unknown): boolean {
   return error instanceof CommandError && (status === undefined || status >= 500);
 }
 
-function isListed(value: unknown): value is { number: number; body: unknown; user: unknown; head: Record<string, unknown>; base: unknown } {
+/** True when GitHub's answer to a refused command matches; its words are in either output. */
+function says(error: unknown, status: number, words: RegExp): boolean {
+  return statusOf(error) === status && error instanceof CommandError && words.test(error.stderr + error.stdout);
+}
+
+/** The value at the end of a path of fields, or undefined. */
+function fieldAt(value: unknown, path: readonly string[]): unknown {
+  return path.reduce((found: unknown, name) => (isRecord(found) ? found[name] : undefined), value);
+}
+
+function isListed(value: unknown): value is { number: number; body: unknown; user: unknown; head: Record<string, unknown>; base: unknown; draft?: unknown; node_id?: unknown } {
   return isRecord(value) && Number.isInteger(value.number) && isRecord(value.head);
 }
 
@@ -84,7 +103,7 @@ export function createGitHub({ repository, token, run = runCommand, clock }: Git
     }
   }
 
-  const change = (method: 'POST' | 'PATCH', path: string, body: Readonly<Record<string, string>>): Promise<unknown> => (
+  const change = (method: 'POST' | 'PATCH', path: string, body: Readonly<Record<string, unknown>>): Promise<unknown> => (
     api(['--method', method, path, '--input', '-'], JSON.stringify(body))
   );
 
@@ -99,7 +118,12 @@ export function createGitHub({ repository, token, run = runCommand, clock }: Git
         const foreign = own.find(({ user, base }) => !isRecord(user) || user.login !== WORKFLOW_LOGIN || !isRecord(base) || base.ref !== 'main');
         if (foreign !== undefined) throw new PublishError('pull-request-by-someone-else', `It is #${foreign.number}.`);
         const [found] = own;
-        return found === undefined ? undefined : { number: found.number, body: typeof found.body === 'string' ? found.body : '' };
+        return found === undefined ? undefined : {
+          number: found.number,
+          body: typeof found.body === 'string' ? found.body : '',
+          draft: found.draft === true,
+          nodeId: typeof found.node_id === 'string' ? found.node_id : '',
+        };
       });
     },
 
@@ -109,14 +133,14 @@ export function createGitHub({ repository, token, run = runCommand, clock }: Git
       return common;
     }),
 
-    async openPullRequest(date, { title, body }) {
+    async openPullRequest(date, { title, body, draft = false }) {
       try {
-        const answer = await change('POST', `repos/${repository}/pulls`, { title, body, head: branchName(date), base: 'main' });
+        const answer = await change('POST', `repos/${repository}/pulls`, { title, body, head: branchName(date), base: 'main', ...(draft ? { draft } : {}) });
         if (!isRecord(answer) || typeof answer.number !== 'number') throw new TypeError('no number');
-        return answer.number;
+        return { number: answer.number, draft: answer.draft === true };
       } catch (error) {
-        const refused = statusOf(error) === 403 && error instanceof CommandError && /not permitted to create/i.test(error.stderr + error.stdout);
-        throw refused ? new PublishError('pull-requests-not-permitted') : failed('pull-request-open', error);
+        if (says(error, 403, /not permitted to create/i)) throw new PublishError('pull-requests-not-permitted');
+        throw failed(draft && says(error, 422, /draft/i) ? 'pull-request-draft' : 'pull-request-open', error);
       }
     },
 
@@ -125,6 +149,16 @@ export function createGitHub({ repository, token, run = runCommand, clock }: Git
         await change('PATCH', `repos/${repository}/pulls/${number}`, { title, body });
       } catch (error) {
         throw failed('pull-request-update', error);
+      }
+    },
+
+    async convertToDraft(nodeId) {
+      if (nodeId === '') throw new PublishError('pull-request-draft', 'GitHub did not name the pull request.');
+      try {
+        const answer = await change('POST', 'graphql', { query: CONVERT_TO_DRAFT, variables: { id: nodeId } });
+        if (fieldAt(answer, ['data', 'convertPullRequestToDraft', 'pullRequest', 'isDraft']) !== true) throw new TypeError('no draft');
+      } catch (error) {
+        throw failed('pull-request-draft', error);
       }
     },
   };

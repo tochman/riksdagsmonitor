@@ -83,10 +83,23 @@ export function goodTranslation(request: ClaudeRequest): string {
     .join('\n');
 }
 
-/** The good reply to any request of U4 or U3. */
+/** A cold reader's report without findings. */
+const GOOD_COLD_REVIEW = JSON.stringify({ understood: 'The state would pay more for rail upkeep from 2027.', findings: [] });
+
+const GOOD_REPLIES: Readonly<Record<CallKind, (request: ClaudeRequest) => string>> = {
+  specialist: goodHandoff,
+  writer: goodArticle,
+  'writer-repair': goodArticle,
+  translation: goodTranslation,
+  'translation-repair': goodTranslation,
+  'cold-review': () => GOOD_COLD_REVIEW,
+  'source-review': () => JSON.stringify({ findings: [] }),
+  'weekly-review': () => JSON.stringify({ summary: 'The week is even in tone.', findings: [] }),
+};
+
+/** The good reply to any request of the newsroom. */
 export function goodReply(kind: CallKind, request: ClaudeRequest): string {
-  if (kind === 'specialist') return goodHandoff(request);
-  return kind.startsWith('writer') ? goodArticle(request) : goodTranslation(request);
+  return GOOD_REPLIES[kind](request);
 }
 
 /** One call as the gateway got it. */
@@ -135,9 +148,13 @@ export class FakeGateway implements Pick<ClaudeGateway, 'callClaude'> {
 }
 
 /** The call kind of a request as the API client sees it. */
-function kindOf({ model, max_tokens: maxTokens }: SendParams): CallKind {
+function kindOf(params: SendParams): CallKind {
+  const { model, max_tokens: maxTokens } = params;
+  const hasDocuments = blockOf(params, 'DOCUMENTS') !== undefined;
   if (model.includes('opus')) return 'writer';
-  return maxTokens === 6_000 ? 'specialist' : 'translation';
+  if (maxTokens === 6_000) return hasDocuments ? 'specialist' : 'cold-review';
+  if (maxTokens === 8_000) return hasDocuments ? 'source-review' : 'weekly-review';
+  return 'translation';
 }
 
 /** What a test may do with one request to the API. */

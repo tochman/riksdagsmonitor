@@ -121,6 +121,9 @@ describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
     'writer-repair': { model: 'claude-opus-5-5', max_tokens: 16_000, effort: 'medium' },
     translation: { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
     'translation-repair': { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
+    'cold-review': { model: 'claude-sonnet-5-5', max_tokens: 6_000, effort: 'medium' },
+    'source-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
+    'weekly-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
   };
 
   for (const [kind, want] of Object.entries(expected) as Array<[CallKind, (typeof expected)[CallKind]]>) {

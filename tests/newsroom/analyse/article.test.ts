@@ -18,6 +18,7 @@ import type { Handoff } from '../../../scripts/newsroom/analyse/handoff.js';
 import { isArticleOutcome,type ArticleOutcome, type RoleId } from '../../../scripts/newsroom/analyse/outcome.js';
 import { planArticles } from '../../../scripts/newsroom/analyse/plan.js';
 import { readGuides } from '../../../scripts/newsroom/analyse/roles.js';
+import { readReviewGuides } from '../../../scripts/newsroom/review/guides.js';
 import { OUTCOMES, type Outcome } from '../../../scripts/newsroom/shared/types.js';
 import { loadBannedPhrases } from '../../../scripts/validators/article/index.js';
 import { FAKE_KEY, makeRunDir, readJson, readText, removeRunDir } from '../helpers.js';
@@ -26,6 +27,9 @@ import { writeTestBundle } from './bundles.js';
 import { FakeGateway, blockOf, goodArticle, goodHandoff, messageOf, type Answer, type GatewayCall } from './fake-claude.js';
 
 const GUIDES = readGuides();
+const REVIEW_GUIDES = readReviewGuides();
+/** The calls that follow every finished article. */
+const REVIEWS = { 'cold-review': 1, 'source-review': 1 };
 const FAILED = OUTCOMES.filter((outcome): outcome is Exclude<Outcome, 'ok'> => outcome !== 'ok');
 /** After these, U1 refuses every later call of the run. */
 const FINAL: readonly Outcome[] = ['refused-by-budget', 'monthly-limit', 'out-of-time'];
@@ -51,7 +55,7 @@ async function run(answer?: (call: GatewayCall) => Answer, { election = false, o
   const gateway = new FakeGateway(answer);
   const [article] = planArticles(runDir);
   const outcome = await produceArticle(article, {
-    gateway, runDir, guides: GUIDES, bannedPhrases: loadBannedPhrases() ?? [], repoRoot: runDir, ...(ops === undefined ? {} : { ops }),
+    gateway, runDir, guides: GUIDES, reviewGuides: REVIEW_GUIDES, bannedPhrases: loadBannedPhrases() ?? [], repoRoot: runDir, ...(ops === undefined ? {} : { ops }),
   });
   expect(isArticleOutcome(outcome)).toBe(true);
   return { outcome, gateway };
@@ -61,9 +65,9 @@ async function run(answer?: (call: GatewayCall) => Answer, { election = false, o
 const badArticle = ({ request }: GatewayCall): string => goodArticle(request).replace('# Opposition', `# ${'Very long '.repeat(6)}Opposition`);
 
 describe('a good run', () => {
-  it('makes seven calls and leaves a ready article', async () => {
+  it('makes nine calls and leaves a ready article', async () => {
     const { outcome, gateway } = await run();
-    expect(gateway.kinds).toEqual({ specialist: 5, writer: 1, translation: 1 });
+    expect(gateway.kinds).toEqual({ specialist: 5, writer: 1, translation: 1, ...REVIEWS });
     expect(gateway.mostOpen).toBe(5);
     expect(outcome).toMatchObject({
       articleId: '2026-12-15-motions',
@@ -84,7 +88,7 @@ describe('a good run', () => {
     const { outcome, gateway } = await run(undefined, { election: true });
     expect(outcome.status).toBe('ready');
     expect(outcome.files).toHaveLength(18);
-    expect(gateway.kinds).toEqual({ specialist: 6, writer: 1, translation: 1 });
+    expect(gateway.kinds).toEqual({ specialist: 6, writer: 1, translation: 1, ...REVIEWS });
     expect(gateway.mostOpen).toBe(6);
   });
 });
@@ -148,7 +152,7 @@ describe('the writer and its one repair (BR2.5)', () => {
   it.each(FAILED)('after %s tries again only when a call can still be made', async (outcome) => {
     const { outcome: article, gateway } = await run(({ kind }) => (kind === 'writer' ? { outcome } : undefined));
     const final = FINAL.includes(outcome);
-    expect(gateway.kinds).toEqual(final ? { specialist: 5, writer: 1 } : { specialist: 5, writer: 1, 'writer-repair': 1, translation: 1 });
+    expect(gateway.kinds).toEqual(final ? { specialist: 5, writer: 1 } : { specialist: 5, writer: 1, 'writer-repair': 1, translation: 1, ...REVIEWS });
     if (final) expect(article).toMatchObject({ status: 'dropped', reason: 'writer-failed', detail: outcome, gate: [] });
     else expect(article).toMatchObject({ status: 'ready', gate: [{ attempt: 2, passed: true }] });
   });
@@ -156,7 +160,8 @@ describe('the writer and its one repair (BR2.5)', () => {
   it('repairs an article that failed the gate', async () => {
     const { outcome, gateway } = await run((call) => (call.kind === 'writer' ? badArticle(call) : undefined));
     expect(outcome).toMatchObject({ status: 'ready', gate: [{ attempt: 1, passed: false }, { attempt: 2, passed: true }] });
-    expect(messageOf(gateway.calls.at(-2)?.request ?? { messages: [] })).toContain('reply: executive-brief.md: the title has');
+    const repair = gateway.calls.find(({ kind }) => kind === 'writer-repair');
+    expect(messageOf(repair?.request ?? { messages: [] })).toContain('reply: executive-brief.md: the title has');
   });
 
   it('drops an article that failed the gate twice, and never translates it', async () => {
@@ -185,8 +190,8 @@ describe('the translation (BR4.6)', () => {
       kind === 'specialist' ? goodHandoff(request).replaceAll('Regeringen föreslår 4,5 miljarder kronor till underhåll.', excerpt) : undefined
     ));
     const [article] = planArticles(runDir);
-    await produceArticle(article, { gateway, runDir, guides: GUIDES, bannedPhrases: [], repoRoot: runDir });
-    const { request } = gateway.calls.at(-1) as GatewayCall;
+    await produceArticle(article, { gateway, runDir, guides: GUIDES, reviewGuides: REVIEW_GUIDES, bannedPhrases: [], repoRoot: runDir });
+    const { request } = gateway.calls.find(({ kind }) => kind === 'translation') as GatewayCall;
     expect(blockOf(request, 'ORIGINAL QUOTATIONS')?.split('\n')).toContain(`HD03101: ${excerpt}`);
   });
 
@@ -206,12 +211,58 @@ describe('the translation (BR4.6)', () => {
   });
 });
 
+describe('the reviews (US-0209)', () => {
+  const isReview = ({ kind }: GatewayCall): boolean => kind.endsWith('-review');
+
+  it('come last, after the translation has passed', async () => {
+    const { outcome, gateway } = await run();
+    expect(gateway.calls.slice(-3).map(({ kind }) => kind)).toEqual(['translation', 'cold-review', 'source-review']);
+    expect(outcome.reviews?.map(({ reviewer, status }) => [reviewer, status])).toEqual([['cold-reader', 'reported'], ['source-reviewer', 'reported']]);
+    const [cold, source] = gateway.calls.slice(-2).map(({ request }) => request);
+    expect(blockOf(cold, 'ARTICLE')).toContain(outcome.title);
+    expect(blockOf(cold, 'DOCUMENTS')).toBeUndefined();
+    const stored = readJson(runDir, 'handoffs/motions/economy.json');
+    expect(JSON.parse(blockOf(source, 'HANDOFF economy') ?? '')).toEqual(stored);
+  });
+
+  it('never stop the article or change a file of it, also with an A finding and a failed call', async () => {
+    const articleFiles = (): Record<string, string> => Object.fromEntries(
+      fs.readdirSync(path.join(runDir, 'articles/motions'), { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => [path.relative(runDir, path.join(entry.parentPath, entry.name)), fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8')]),
+    );
+    const finding = { grade: 'A', kind: 'unsupported', quote: 'SEK 4.5 billion', explanation: 'The document says SEK 3 billion.' };
+    let before: Record<string, string> = {};
+    const { outcome } = await run(({ kind }) => {
+      if (kind === 'source-review') return JSON.stringify({ findings: [finding] });
+      if (kind !== 'cold-review') return undefined;
+      before = articleFiles();
+      return { outcome: 'monthly-limit' };
+    });
+    expect(outcome).toMatchObject({ status: 'ready', reviews: [{ status: 'missing' }, { status: 'reported', findings: [{ ...finding, quoteFound: true }] }] });
+    expect(Object.keys(before)).toHaveLength(13);
+    expect(articleFiles()).toEqual(before);
+    expect(readJson(runDir, 'reviews/motions/source-reviewer.json')).toMatchObject({ status: 'reported' });
+  });
+
+  it.each<[string, (call: GatewayCall) => Answer]>([
+    ['the specialists', ({ kind }) => (kind === 'specialist' ? 'no handoff' : undefined)],
+    ['the gate', (call) => (call.kind.startsWith('writer') ? badArticle(call) : undefined)],
+    ['the translation', ({ kind }) => (kind.startsWith('translation') ? 'no markers' : undefined)],
+  ])('are not made for an article that was dropped at %s', async (_name, answer) => {
+    const { outcome, gateway } = await run(answer);
+    expect(outcome.status).toBe('dropped');
+    expect(outcome.reviews).toBeUndefined();
+    expect(gateway.calls.some(isReview)).toBe(false);
+  });
+});
+
 describe('exceptions', () => {
   it('wait until every specialist has ended', async () => {
     writeTestBundle(runDir, { types: { motions: { included: makeDocuments(3) } } });
     const gateway = new FakeGateway(({ agent }) => (agent === 'documents' ? new Error('broken') : undefined));
     const [article] = planArticles(runDir);
-    await expect(produceArticle(article, { gateway, runDir, guides: GUIDES, bannedPhrases: [], repoRoot: runDir })).rejects.toThrow('broken');
+    await expect(produceArticle(article, { gateway, runDir, guides: GUIDES, reviewGuides: REVIEW_GUIDES, bannedPhrases: [], repoRoot: runDir })).rejects.toThrow('broken');
     expect(gateway.open).toBe(0);
     expect(gateway.calls).toHaveLength(5);
   });

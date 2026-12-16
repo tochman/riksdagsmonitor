@@ -1,6 +1,6 @@
 # Code Structure: riksdagsmonitor
 
-> Snapshot: commit `7013442c`, 27,591 tracked files (full scan). The page, style, frame and i18n areas were re-scanned at commit `418d9609` (2026-12-06, intent `design-overhaul`). The dashboards, the subscriber gates, the dashboard framework and views, the summaries builder and `cia-data/` were re-scanned at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The newsroom scripts, prompts and workflows were re-scanned at commit `418f9b25` (2026-12-14, intent `specialist-agents`). Rows and trees marked *(2026-12-06)*, *(2026-12-08)* or *(2026-12-14)* come from those scans; everything else is from the full scan. Components are described in `component-inventory.md`; the quality and freshness verdicts on documentation are in `code-quality-assessment.md`. This file maps **where things are**.
+> Snapshot: commit `7013442c`, 27,591 tracked files (full scan). The page, style, frame and i18n areas were re-scanned at commit `418d9609` (2026-12-06, intent `design-overhaul`). The dashboards, the subscriber gates, the dashboard framework and views, the summaries builder and `cia-data/` were re-scanned at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The newsroom scripts, prompts and workflows were re-scanned at commit `418f9b25` (2026-12-14, intent `specialist-agents`). The new newsroom pipeline was scanned at commit `3febb0f3` (2026-12-15, intent `article-feed`) and again at `bf9cce72` (2026-12-16, intent `article-review`). Rows and trees marked with one of these dates come from those scans; everything else is from the full scan. Components are described in `component-inventory.md`; the quality and freshness verdicts on documentation are in `code-quality-assessment.md`. This file maps **where things are**.
 
 ## Repository Composition
 
@@ -73,6 +73,8 @@ js/                       # classic scripts: theme-init, theme-toggle, back-to-t
 public/                   # sw.js, js/ (copies of js/back-to-top, js/theme-toggle), robots, manifest
 scripts/
   *.ts (about 100 top-level CLIs, many are thin shims re-exporting a same-named folder)
+  newsroom/               # (2026-12-15) the new newsroom: collect, analyse, publish; see its own map below
+  article-feed/           # (2026-12-16) article feed and evidence format; see the same map
   mcp-client/             # JSON-RPC MCP client: transport/, methods/, config/, riksmote/, error-classification/
   parliamentary-data/     # downloader core, enrichment/, fetch-tasks/, persistence/, mcp-retry-queue/
   download-parliamentary-data/  # CLI implementation behind the shim
@@ -121,6 +123,7 @@ cypress/                  # e2e/ (22 specs incl. dashboards-per-chart/), support
 schemas/                  # JSON Schemas: article-types, pir-status, polling-context, rir-followups, cia/
 data/                     # runtime-state JSON (news-articles index, polling, RiR, retry queue, glossary)
                           #   plus data/cia/ and data/cia-exports/ (legacy CIA copies)
+                          #   (2026-12-16) article-changes.json: corrections and withdrawals of articles
 .github/
   workflows/              # 25 standard .yml, 14 news-*.md sources, 14 compiled .lock.yml, README
   actions/                # news-prewarm, news-resolve-inputs (composite)
@@ -176,9 +179,9 @@ Where each step of the old newsroom run lives, in run order. Line counts at `418
 
 Registry: `analysis/article-types.json` (14 types with `subfolder`, `lookbackDays`, `articleWordFloor`, `coreLanguages: [en, sv]`, `extraArtifacts`, `cronExpression`, `dispatchOnly`, plus `electionCycles` and `horizonBands`).
 
-## Newsroom Pipeline and Article Output Map *(2026-12-15)*
+## Newsroom Pipeline and Article Output Map *(2026-12-15, updated 2026-12-16)*
 
-From the focused scan at commit `3febb0f3`. The table above describes the old newsroom; this is the one that replaced it.
+The table above describes the old newsroom; this is the one that replaced it.
 
 | Part | Where | Role |
 |---|---|---|
@@ -186,18 +189,25 @@ From the focused scan at commit `3febb0f3`. The table above describes the old ne
 | Entry files | `scripts/newsroom/collect.ts`, `analyse.ts`, `publish/prepare.ts`, `publish/push.ts` | One per job; publish has two steps, and only `push.ts` gets the token |
 | Collect | `scripts/newsroom/collect/` (skimmed) | Documents, context digests, election result |
 | Bundle contract | `scripts/newsroom/bundle/` | Types, guards and readers for the files between collect and analyse |
-| Analyse | `scripts/newsroom/analyse/` | `roles/*.md` guides, `specialist.ts`, `handoff.ts`, `writer.ts`, `gate.ts`, `references.ts`, `parts.ts`, `files.ts`, `outcome.ts` |
+| Analyse | `scripts/newsroom/analyse/` | `job.ts` (articles in order, budget), `article.ts` (one article from specialists to ready), `roles.ts` and `roles/*.md` guides, `specialist.ts`, `handoff.ts`, `writer.ts`, `gate.ts`, `references.ts`, `originals.ts`, `parts.ts`, `plan.ts`, `data-block.ts`, `files.ts`, `outcome.ts`, `summary.ts` |
 | Translate | `scripts/newsroom/translate/` | Swedish text and its comparison with the English one |
+| Claude | `scripts/newsroom/claude/` | `client.ts` (the only SDK import), `gateway.ts` (every call goes through it), `limits.ts`, `prices.ts` with `prices.json` |
+| Budget | `scripts/newsroom/budget/budget-guard.ts` | Reserves the worst case of a call before it starts |
+| Run log | `scripts/newsroom/run-log/` | `journal.ts` (written before and after each call), `run-log.ts` (totals), `redact.ts`, `guards.ts`, `process-guard.ts` |
+| Shared | `scripts/newsroom/shared/` | Types and closed lists, clock, origin (live or fake) |
 | Publish | `scripts/newsroom/publish/` | `plan.ts`, `article.ts`, `page-check.ts`, `paths.ts`, `git.ts`, `github.ts`, `pull-request-text.ts` |
-| Shared | `scripts/newsroom/shared/`, `run-log/`, `budget/`, `claude/` | Types, clock, run log and call journal, cost limit, Claude client |
 | Article text | `scripts/aggregate-analysis.ts`, `scripts/render-lib/aggregator/` | Parts to `article.md` |
 | Article pages | `scripts/render-articles.ts`, `scripts/render-lib/article-pages.ts`, `article-translation.ts`, `article.ts` | `article.md` and `article.sv.md` to `news/*.html` |
 | Cut-off date | `scripts/render-lib/newsroom-dates.ts` | Which rules an article's date gets |
 | Article list | `scripts/extract-news-metadata.ts` | `news/**/*.html` to `data/news-articles.json` |
 | RSS | `scripts/generate-rss.ts`, `scripts/rss/` | `news/*.html` to `rss.xml`, `rss_sv.xml` |
-| Deploy **[origin/main]** | `.github/workflows/deploy-netlify.yml`, `scripts/probe-mermaid.sh`, `tools/netlify-cli/`, `netlify.toml` | Build, approval, draft, probe, publish |
+| Article feed (skimmed) | `scripts/build-article-feed.ts`, `scripts/article-feed/`, `data/article-changes.json` | Published articles as JSON in `dist/feed/v1/`, with evidence, version and changes |
+| Change notices (skimmed) | `scripts/notify-article-feed.ts` | Signed notices to subscribers after a deploy |
+| Deploy | `.github/workflows/deploy-netlify.yml`, `scripts/probe-mermaid.sh`, `tools/netlify-cli/`, `netlify.toml` | Build, draft, probe, publish, notify; starts by itself after a merge |
+| Tests and fakes | `tests/newsroom/` (`helpers.ts`, `analyse/fake-claude.ts`, `publish/fake-github.ts`), `tests/workflows/` | Mirrors `scripts/newsroom/`; the workflows are tested as contracts |
+| Measured cost | `docs/NEWSROOM_COST.md` | What real runs cost, with a table of the limits |
 
-Article names on **[origin/main]**:
+Article names (counts from 2026-12-15):
 
 - 245 source folders `analysis/daily/<date>/<type>/`, 28 of them one or two levels deeper (such as `election-cycle/next`). The page name is the date and the path joined with hyphens.
 - 523 English and 523 Swedish pages at the top of `news/`. 278 English pages (February to April 2026) have no source folder.
@@ -234,6 +244,8 @@ Article names on **[origin/main]**:
 - **Generated regions inside hand-maintained pages** *(2026-12-06)*. `index.html` keeps its `<head>` by hand; `generate-homepage` owns only the region between `<!-- rm-home:start … -->` and `<!-- rm-home:end -->`, and `normalize-static-html-chrome` owns only the frame header and footer.
 - **Shared modules across browser and build** *(2026-12-06)*. Build scripts import browser modules directly: `render-lib/chrome/header.ts` imports `src/browser/frame/current-section.ts`, `generate-homepage` imports `src/browser/cia/csv-utils.ts` and `shared/analytics/periods.ts`, `i18n-static-pages.ts` imports `src/browser/i18n/head-script.ts` and `languages.ts`. *(2026-12-08)* Also `build-dashboard-summaries` (views' summaries, csv-utils, analytics records) and `build-members-content`.
 - **ISMS-flavoured JSDoc.** Module headers carry `@module`, `@intelligence`, `@business`, `@marketing`, plus ISMS and GDPR notes, and TypeDoc renders them.
+- **An AI role is a guide file plus a request builder** *(2026-12-16)*. In `scripts/newsroom/analyse/`, `roles.ts` lists the roles and their inputs, `roles/<role>.md` holds the instructions, and the reply is read by a strict reader that drops or caps what does not fit (`handoff.ts`). Collected text always goes inside a marked data block (`data-block.ts`).
+- **A failed call is a value, not an exception** *(2026-12-16)*. `callClaude` answers `ok` or an outcome from a closed list, and an article ends as ready, dropped or skipped with a reason.
 
 ## Documentation Map
 

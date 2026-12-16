@@ -5,6 +5,7 @@
  */
 
 import type { ArticleOutcome, ArticleType } from '../../../scripts/newsroom/analyse/outcome.js';
+import { cleanReviews } from '../review/reviews.js';
 
 export const DATE = '2026-12-15';
 
@@ -21,6 +22,7 @@ export function ready(documentType: ArticleType, change: Partial<ArticleOutcome>
     specialists: [{ roleId: 'documents', status: 'answered' }],
     gate: [{ attempt: 1, passed: true, failures: [], leftOut: 0 }],
     translation: { ok: true, attempts: 1 },
+    reviews: cleanReviews(),
     ...change,
   };
 }

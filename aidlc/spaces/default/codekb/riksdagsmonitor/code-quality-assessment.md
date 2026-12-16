@@ -1,6 +1,6 @@
 # Code Quality Assessment: riksdagsmonitor
 
-Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`), the Dashboard Findings and the TD-21 to TD-30 debt items from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`), and the Newsroom Findings and the TD-31 to TD-38 debt items from the focused scan at commit `418f9b25` (2026-12-14, intent `specialist-agents`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
+Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Findings and the TD-13 to TD-20 debt items from the focused scan at commit `418d9609` (2026-12-06, intent `design-overhaul`), the Dashboard Findings and the TD-21 to TD-30 debt items from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`), and the Newsroom Findings and the TD-31 to TD-38 debt items from the focused scan at commit `418f9b25` (2026-12-14, intent `specialist-agents`). The Article Review Findings and the TD-43 to TD-47 debt items are from the focused scan at commit `bf9cce72` (2026-12-16, intent `article-review`). No tests or builds were run, so the figures come from configuration and committed reports. Speculation is marked **(hypothesis)**.
 
 ## Summary Scorecard
 
@@ -27,7 +27,7 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 - **Unit**: Vitest 5 with happy-dom, the `forks` pool, and `maxWorkers: 1` (chosen for heap stability, per the config comment). `mockReset`, `restoreMocks`, and `clearMocks` are on. The setup file is `tests/setup.ts`.
 - **Contract tests** are a strong point: `tests/pir-status-contract/`, `cia-dashboard-entry-contract`, `vite-config-page-sets.test.ts`, `article-types.test.ts` (registry parity), `theme-init-ssot.test.ts`, and the gate-check tests. *(2026-12-08)* Also `cia-csv-contracts.test.ts` (29 column contracts), `dashboard-access-policy.test.ts` (hub table against `DASHBOARD_ACCESS`), `dashboard-gate-page.test.ts` (gate markup on every subscriber page).
 - **E2E**: Cypress against `vite preview` (port 4173). Specs cover homepage, accessibility, every dashboard per chart, CSV contracts, news, sitemap, and multi-language sanity. `retries: 0` (fail fast).
-- **Coverage**: v8, `all: true`, thresholds lines 80 / statements 80 / functions 70 / branches 70. The committed report (`docs/coverage/`, v1.0.102) shows statements 86.88%, branches 77.4%, functions 91.3%, and lines 87.94%. **Caveat**: 159 exclude entries remove browser-only and CLI glue from the denominator, with the rationale that Cypress or the workflows exercise them. Large browser dashboards are therefore mostly outside the unit coverage figure.
+- **Coverage**: v8, `all: true`, thresholds lines 80 / statements 80 / functions 70 / branches 70. The committed report (`docs/coverage/`, v1.0.102) shows statements 86.88%, branches 77.4%, functions 91.3%, and lines 87.94%. **Caveat**: 159 exclude entries remove browser-only and CLI glue from the denominator, with the rationale that Cypress or the workflows exercise them. Large browser dashboards are therefore mostly outside the unit coverage figure. *(2026-12-16)* `scripts/newsroom/` is counted; `scripts/render-lib/**` is not.
 - **Gaps**: no tests for the 4 Python scripts or for the shell deploy scripts (`deploy-s3.sh` has 357 lines). No IaC means no infrastructure tests are possible.
 
 ### Tests that cover the newsroom *(2026-12-14)*
@@ -46,16 +46,24 @@ Evidence is from commit `7013442c` (2026-12-04), plus the Presentation Layer Fin
 
 Not covered: the `aggregate-analysis.ts` and `render-articles.ts` CLIs, `mcp-query-cli.ts`, the download orchestrator `pre-article-analysis/`, `analysis-reader.ts` parsers, `analysis-references.ts`. `tests/workflows/` (the workflow contract-test folder named in `team.md`) holds email and members workflows only.
 
-### Tests that cover the newsroom pipeline and article output *(2026-12-15)*
+### Tests that cover the newsroom pipeline and article output *(2026-12-15, updated 2026-12-16)*
 
 | Area | Tests (read or listed; not run) |
 |---|---|
 | Newsroom Pipeline | `tests/newsroom/` (89 files with fixtures), counted in coverage |
 | Workflow | `tests/workflows/newsroom.test.ts` (exact steps, environment, hosts, permissions, artifact names and retention), `newsroom-ci.test.ts` |
+| Deploy | `tests/workflows/deploy-netlify.test.ts` (pins, permissions, exact secrets, hosts and checked-out files, step order), `tests/article-feed/probe-headers.test.ts` |
+| Article feed | `tests/article-feed/` |
 | Article text and pages | `tests/render-lib/` (`article-pages`, `article-translation`, `newsroom-date-rules`, `coverage-report-date`, and `archive-pages`, which compares older pages with stored copies) |
 | RSS and page sets | `tests/generate-rss.test.ts`, `rss-leaf-modules.test.ts`, `vite-config-page-sets.test.ts` |
 
-No test was found by file name for `deploy-netlify.yml` **[origin/main]**, `netlify.toml`, `extract-news-metadata.ts` or `minify-dist.ts`. The last two are also excluded from coverage.
+No test was found by file name for `extract-news-metadata.ts` or `minify-dist.ts`. Both are also excluded from coverage.
+
+How the newsroom is tested *(2026-12-16)*:
+
+- **Fakes instead of mocks.** `tests/newsroom/analyse/fake-claude.ts` has a fake of the gateway and one of the client, `publish/fake-github.ts` a fake of `gh`. The push tests use a real git repository in a temporary folder. No test calls Claude or GitHub.
+- **Limits are tested as a contract.** `analyse/limits.contract.test.ts` builds the largest input each kind of call can get and checks that it fits its cap. `claude/prices.contract.test.ts` checks the exact worst case of an article against the $4.00.
+- **Structure is tested too.** `analyse/imports.test.ts` and `publish/imports.test.ts` fix which modules may import which, and how many modules `analyse/` has.
 
 ### Tests that cover the dashboards *(2026-12-08)*
 
@@ -81,7 +89,7 @@ Not covered by any test found: whether a shown figure is real (no test fails on 
 
 - 25 standard workflows, 14 agentic sources, and 14 compiled lock files (53 workflow files). README and AGENTS state "50 (22 + 14 + 14)", which is stale.
 - Strengths: least-privilege `permissions`, harden-runner egress allow-lists (`deploy-s3.yml` uses `egress-policy: block`), OIDC to AWS (no static keys), CodeQL, ZAP DAST, Lighthouse, Scorecard, release attestations.
-- Concern: `deploy-s3.yml` is manual `workflow_dispatch` only (the push trigger was removed 2026-05-17), and `release.yml` is also manual. Production freshness depends on someone dispatching a deploy. This contrasts with the org default "deploy on merge to staging" (`aidlc/spaces/default/memory/org.md` Deployment). No staging environment is evident.
+- Concern: `deploy-s3.yml` is manual `workflow_dispatch` only (the push trigger was removed 2026-05-17), and `release.yml` is also manual. Production freshness depends on someone dispatching a deploy. This contrasts with the org default "deploy on merge to staging" (`aidlc/spaces/default/memory/org.md` Deployment). No staging environment is evident. *(2026-12-16)* No longer the case: `deploy-netlify.yml` publishes every merge to `main` by itself.
 - Build cost: the deploy timeout is 90 minutes ("full prebuild plus Vite plus minify ... routinely runs >15 minutes as the article corpus grows").
 
 ## Security Observations (code level)
@@ -93,10 +101,11 @@ Not covered by any test found: whether a shown figure is real (no test fails on 
 | No SRI on first-party assets (deliberate) | `vite.config.js` | Accepted risk, documented; contradicts the README claim |
 | Unpinned MCP package | `.github/copilot-mcp.json` `@playwright/mcp@latest` | Low to moderate (supply chain, dev and agent environment only) |
 | Secrets handling | MCP tokens read from env or the gh-aw config file; no hard-coded secrets found in `src`, `scripts`, or `js` by pattern scan | Good |
-| AI-authored content published without a human editor (doc claim) | `.github/workflows/news-*.md` | Reputational and integrity risk, mitigated by the analysis gate, sanitised rendering, and translation validators |
+| AI-authored content published without a human editor (doc claim) | `.github/workflows/news-*.md` | Reputational and integrity risk, mitigated by the analysis gate, sanitised rendering, and translation validators. *(2026-12-16)* The new newsroom publishes only what the maintainer merges |
 | HTML sanitisation of rendered Markdown | `scripts/render-lib/markdown/sanitize-schema.ts` with `rehype-sanitize` | Good |
 | *(2026-12-08)* Subscriber dashboards gated only in the browser | `src/browser/dashboards/gate.ts`; the CSVs are public under `/cia-data/` | Accepted by design (product gate, open data); members' files are enforced on the server (`/api/members-file` allow-list) |
 | *(2026-12-08)* Invented scores attached to named people | `src/browser/dashboards/risk-dashboard.ts:906-916` random "ethics" top 10 with real names | Moderate (integrity and reputational, possibly defamatory for a political site); not a code-execution risk |
+| *(2026-12-16)* Newsroom keys and outside text | The Claude key is in one step of one job and the GitHub token in one step of another; the push step loads no code that handles article text. Collected text is wrapped in a marked data block (`analyse/data-block.ts`), and secrets are removed before anything is logged (`run-log/redact.ts`) | Good. Findings written by a reviewer would be a new kind of model text in the pull request; `markdownCell` (`analyse/summary.ts:18-23`) already makes such text harmless |
 
 ## Technical Debt Register
 
@@ -143,15 +152,30 @@ Not covered by any test found: whether a shown figure is real (no test fails on 
 | TD-39 *(2026-12-15)* | Empty `url` and mixed `keywords` in the article list | `extract-news-metadata.ts:126` reads `mainEntityOfPage['@id']`, `jsonld.ts:197` writes a string; 571 of 1,035 entries have no `url` and 476 have `keywords` as a string **[origin/main]** | Read both forms; write one type |
 | TD-40 *(2026-12-15)* | Build time shown as change time | `render-lib/article.ts:602` (`dateModified`), `generated_at` in `article.md` | Take the date from the content or its history |
 | TD-41 *(2026-12-15)* | Site address is the unused domain | `BASE_URL` `https://riksdagsmonitor.com` in `render-lib/constants.ts` and `rss/render/feed.ts`; the site is served from `riksdagsmonitor.netlify.app` | One setting for the address |
-| TD-42 *(2026-12-15)* | `netlify.toml` may not reach the deploy (**hypothesis**, not checked live) | The deploy job's sparse checkout leaves it out, and `dist/` has no `_headers` or `_redirects` **[origin/main]** | Check the headers on the live site |
+| TD-42 *(2026-12-15)* | `netlify.toml` may not reach the deploy | The deploy job's sparse checkout left it out, and `dist/` has no `_headers` or `_redirects` | *(2026-12-16)* **Resolved**: the deploy checks it out (`deploy-netlify.yml:409-421`) and probes the headers on the draft (`:489`) |
+| TD-43 *(2026-12-16)* | The worst case of an article has its own list of calls | `claude/prices.ts:95-99` names the kinds beside `CALL_KIND_LIMITS`; a kind left out makes the check before each article too low | Add every new kind there, and let `prices.contract.test.ts` fail if one is missing |
+| TD-44 *(2026-12-16)* | Fakes guess what they do not know | `tests/newsroom/analyse/fake-claude.ts:87-90,138-141` takes any other Opus call for the writer and any other kind for a translation | Let an unknown kind fail the test |
+| TD-45 *(2026-12-16)* | The pull request text drops whole old sections | `publish/pull-request-text.ts:210-230` leaves out the oldest runs first to stay under 60,000 characters | Keep anything the maintainer must act on outside the sections that can be dropped |
+| TD-46 *(2026-12-16)* | A failed analysis cannot be repeated alone | `run-log/run-log.ts:234` refuses a second attempt of the analyse job, so that cost is not hidden | Accept, or make later steps separate jobs with their own record |
+| TD-47 *(2026-12-16)* | Project rules and comments behind the deploy | `team.md` describes an approval before production that `deploy-netlify.yml:13-14` no longer has; `:33,453` say that the Netlify token lasts 90 days | Update at the next rules review |
+
+## Article Review Findings *(2026-12-16)*
+
+From the focused scan at `bf9cce72`. Evidence lines are in `aidlc/spaces/default/intents/261216-article-review/inception/reverse-engineering/developer-scan.md`.
+
+- **No step judges the content.** The gate checks form, references and length; the translation check compares figures and quotations. Nothing asks whether the cited document supports a claim, or whether a sentence takes sides.
+- **The pattern for a new AI role is clear and tested**: a guide file, a request builder, a strict reader of the answer, a limit, a fake. Cost per role is recorded without extra code.
+- **The sources have a limit.** A document is kept as a summary and an excerpt, and votes as a digest of at most 3,000 characters, so a check can end in "cannot be verified from what was collected". That is not the same as "wrong".
+- **The pull request is the weak part.** It cannot be a draft, it holds several articles and several runs, and its text can lose the oldest sections (TD-45).
+- **Many tests pin exact numbers** (kinds of calls, price per article, number of modules, number of calls). They will fail on purpose when reviewers are added, and should be changed knowingly.
 
 ## Article Publishing Findings *(2026-12-15)*
 
 From the focused scan at `3febb0f3`. Evidence lines are in `aidlc/spaces/default/intents/261215-article-feed/inception/reverse-engineering/developer-scan.md`.
 
 - **The path from run to pull request is strict and well tested.** File names, paths, the rebuilt text and the pages are all checked, and a failing article is left out without stopping the others.
-- **The evidence is thrown away.** Findings, sources, excerpts and the covered period are structured and checked during the run, then expire with the workflow artifacts after 90 days.
-- **Changes cannot be traced from the output.** There is no version, correction or withdrawal state, and both "modified" times change with every build.
+- ~~**The evidence is thrown away.** Findings, sources, excerpts and the covered period are structured and checked during the run, then expire with the workflow artifacts after 90 days.~~ *(2026-12-16)* They are now published as `evidence.json` (#16).
+- **Changes cannot be traced from the output.** There is no version, correction or withdrawal state, and both "modified" times change with every build. *(2026-12-16)* The article feed now has all three; the pages and RSS still do not.
 - **Lists are made from HTML.** RSS and `data/news-articles.json` read the finished pages, so they carry shortened titles and lose what the source folders know.
 
 ## Newsroom Findings *(2026-12-14)*
@@ -275,3 +299,5 @@ Clean, with 0 missing: `README.md`, `DATA_MODEL.md`, `WORKFLOWS.md`, `CONTRIBUTI
 The hand-written code is disciplined: strict TS, strong CI and supply-chain controls, extensive contract tests, and modular refactors with stable shims. The main quality problems are structural rather than code-level: generated output stored in the source repository, page-level duplication across 14 languages, leftover legacy scripts, and a documentation portfolio whose size (about 44k root lines plus about 16k agent and methodology lines) exceeds the maintenance capacity evident since mid-2026. The result is measurable drift between the documentation and the code.
 
 *(2026-12-08)* For the dashboards specifically: the new framework, views, gate and summaries builder are well built and well tested. The older chart modules carry the debt (size, duplication, `innerHTML`, invented data), and the data itself is the main limit: the ballot-level export stops in February 2025 and several exports are thin, so some board figures cannot be shown with today's data.
+
+*(2026-12-16)* For the new newsroom specifically: the code is small, strict and well tested, and has a clear place for reviewers. What it lacks is a check of the content itself and a pull request that can be held back.

@@ -82,9 +82,10 @@ describe('an ordinary run', () => {
     expect(outcomes[0].specialists).toContainEqual({ roleId: 'economy', status: 'failed', failure: 'invalid-handoff', detail: 'the reply holds no JSON object' });
     expect(outcomes[1].gate[0].failures).toEqual([{ check: 'executive-brief', message: "executive-brief.md: missing 'Decisions' section" }]);
 
-    // Five specialists, a writer, perhaps a repair, and a translation for each article.
-    expect(client.sent.map(({ kind }) => kind)).toHaveLength(7 + 8);
-    expect(log.totals?.run.calls).toBe(15);
+    // Five specialists, a writer, perhaps a repair, a translation and two reviews for each article.
+    expect(client.sent.map(({ kind }) => kind)).toHaveLength(9 + 10);
+    expect(log.totals?.run.calls).toBe(19);
+    for (const { reviews } of outcomes) expect(reviews?.map(({ status }) => status)).toEqual(['reported', 'reported']);
     expect(log.totals?.run.costMicros).toBeLessThan(CEILING_MICROS);
     expect(log.jobs.map(({ name, exit }) => [name, exit])).toEqual([['collect', 'ok'], ['analyse', 'ok'], ['publish', 'ok']]);
     expect(summary).toContain('| motions | `Opposition parties want more money for rail upkeep and nurses` | ready | – | 5 of 5 | 2 |');

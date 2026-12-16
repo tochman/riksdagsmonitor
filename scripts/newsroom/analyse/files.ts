@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
+import { REVIEWERS, type Reviewer } from '../review/outcome.js';
 import { SWEDISH_ARTICLE_FILE } from '../translate/types.js';
 import { ARTICLE_FILE, ARTICLE_TYPES, ROLE_IDS, type ArticleType, type RoleId } from './outcome.js';
 
@@ -41,6 +42,12 @@ export function articleFolder(runDir: string, documentType: ArticleType): string
 export function handoffFile(runDir: string, documentType: ArticleType, roleId: RoleId): string {
   if (!ROLE_IDS.includes(roleId)) throw new ArticleFolderError('unknown role');
   return path.join(runDir, 'handoffs', checkType(documentType), `${roleId}.json`);
+}
+
+/** Where a reviewer's whole report is kept with the run, outside the article's folder, so that it is never published. */
+export function reviewFile(runDir: string, documentType: ArticleType, reviewer: Reviewer): string {
+  if (!REVIEWERS.includes(reviewer)) throw new ArticleFolderError('unknown reviewer');
+  return path.join(runDir, 'reviews', checkType(documentType), `${reviewer}.json`);
 }
 
 /** Writes a text file and makes its folder. */

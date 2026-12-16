@@ -32,6 +32,7 @@ export const PUBLISH_ERRORS = {
   'pull-requests-not-permitted': 'The articles are pushed, but GitHub refused the pull request. Turn on "Allow GitHub Actions to create and approve pull requests", then start the failed job again.',
   'pull-request-open': 'The articles are pushed, but the pull request could not be opened. Start the failed job again.',
   'pull-request-update': 'The pull request already has the new articles, but its text could not be changed. Start the failed job again.',
+  'pull-request-draft': 'The pull request has the articles and the findings, but GitHub refused to make it a draft. Do not merge it yet. Start the failed job again.',
 } as const;
 
 /** One way the job can fail. */

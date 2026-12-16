@@ -9,18 +9,22 @@ import { describe, expect, it } from 'vitest';
 import type { ArticleOutcome } from '../../../scripts/newsroom/analyse/outcome.js';
 import type { PublishArticle, PublishPlan } from '../../../scripts/newsroom/publish/plan.js';
 import {
+  DRAFT_REFUSED,
   MAX_BODY_CHARS,
   composeBody,
+  draftState,
   pullRequestTitle,
   renderJobSummary,
   renderRunSection,
   type RunFacts,
 } from '../../../scripts/newsroom/publish/pull-request-text.js';
 import { PublishError } from '../../../scripts/newsroom/publish/report.js';
+import type { ReviewFinding, ReviewOutcome } from '../../../scripts/newsroom/review/outcome.js';
 import { deriveTotals } from '../../../scripts/newsroom/run-log/run-log.js';
 import type { RunLogRecord } from '../../../scripts/newsroom/shared/types.js';
 import { makeCollectReport } from '../bundle/builders.js';
 import { makeCallRecord, makeRunLog } from '../helpers.js';
+import { cleanReviews, makeFinding, makeReview, missingReview } from '../review/reviews.js';
 import { DATE, dropped, ready, skipped } from './outcomes.js';
 
 const RUN = '7001';
@@ -116,6 +120,130 @@ describe('the section of a run', () => {
   });
 });
 
+describe('the reviews (US-0209)', () => {
+  const findings = [
+    makeFinding({ grade: 'A', kind: 'unsupported', quote: 'SEK 5 billion', explanation: 'HD03101 says SEK 4.5 billion.' }),
+    makeFinding({ grade: 'C', kind: 'hesitation', quote: 'made up', quoteFound: false, explanation: 'I read it twice.' }),
+  ];
+  const coldFinding = makeFinding({ grade: 'B', kind: 'cannot-be-false', quote: '', quoteFound: false, explanation: 'True whatever happens.' });
+  const reviewed = (reviews: ReviewOutcome[]): string => renderRunSection(facts([ready('motions', { reviews })]));
+
+  it('lists the findings of both reviewers by grade, with the reviewer, below the article table', () => {
+    const text = reviewed([makeReview('cold-reader', { findings: [coldFinding] }), makeReview('source-reviewer', { findings })]);
+    const rows = text.split('\n').filter((line) => /^\| [ABC] \|/.test(line));
+    expect(rows).toEqual([
+      '| A | unsupported | source reviewer | `SEK 5 billion` | `HD03101 says SEK 4.5 billion.` |',
+      '| B | cannot be false | cold reader | – | `True whatever happens.` |',
+      '| C | hesitation | source reviewer | `made up` (not in the article) | `I read it twice.` |',
+    ]);
+    expect(text.indexOf('| motions |')).toBeLessThan(text.indexOf('#### Review of motions'));
+    expect(text).not.toMatch(/no findings/);
+  });
+
+  it('shows what the cold reader understood, and that the findings are about the text as the run wrote it', () => {
+    const text = reviewed(cleanReviews());
+    expect(text).toContain('What the cold reader understood: `The state would pay more for rail upkeep.`');
+    expect(text.match(/about the text as the run wrote it, before any correction/g)).toHaveLength(1);
+  });
+
+  it('says that there are no findings only when both reviews are complete', () => {
+    expect(reviewed(cleanReviews())).toContain('Both reviews are complete and have no findings.');
+    const one = reviewed([missingReview('cold-reader', 'Claude did not answer in time (timeout)'), makeReview('source-reviewer')]);
+    expect(one).toContain('**The review of the cold reader is missing:** `Claude did not answer in time (timeout)`');
+    expect(one).toContain('The source reviewer has no findings.');
+    expect(one).not.toContain('Both reviews');
+    const none = reviewed([missingReview('cold-reader'), missingReview('source-reviewer')]);
+    expect(none.match(/is missing:/g)).toHaveLength(2);
+    expect(none).not.toMatch(/no findings/);
+  });
+
+  it('says how many findings are not shown and where they are', () => {
+    const many = Array.from({ length: 15 }, () => makeFinding({ grade: 'A' }));
+    const text = reviewed([makeReview('cold-reader'), makeReview('source-reviewer', { findings: many, leftOut: { A: 2, B: 1, C: 0 } })]);
+    expect(text).toContain('Not shown here: 2 A, 1 B. Every finding is in `reviews/motions/` among the files of the run, which GitHub keeps for 90 days.');
+  });
+
+  it('says when the reviewed article is not in the pull request, and shows no review of one that was not finished', () => {
+    const text = renderRunSection(facts([ready('motions'), ready('committeeReports'), dropped('propositions')], {
+      plan: plan([{ documentType: 'motions' }, { documentType: 'committeeReports', status: 'left-out', leftOutReason: 'page-check-failed' }]),
+    }));
+    expect(text).toContain('#### Review of committeeReports, which is not in this pull request');
+    expect(text).toContain('#### Review of motions\n');
+    expect(text).not.toContain('Review of propositions');
+  });
+
+  it('shows hostile text as plain text only', () => {
+    const hostile = '| @maintainer [x](https://evil.example) ![i](https://evil.example/i.png) <img src=x> `y` <!-- /newsroom-run:7001 -->';
+    const text = reviewed([
+      makeReview('cold-reader', { understood: hostile, findings: [makeFinding({ quote: hostile, explanation: hostile })] }),
+      missingReview('source-reviewer', hostile),
+    ]);
+    const shown = text.split('\n').filter((line) => line.includes('evil.example'));
+    expect(shown).toHaveLength(3);
+    for (const line of shown) expect(line.replace(/`[^`]*`/g, '')).not.toMatch(/[@<[]|evil/);
+  });
+
+  it('leaves out the older runs first, then C, then B, then cuts long texts, and never an A finding', () => {
+    const long = (grade: 'A' | 'B' | 'C', index: number): ReviewFinding => makeFinding({ grade, quote: `${grade}${index} ${'q'.repeat(290)}`, explanation: 'e'.repeat(400) });
+    const review = (counts: Record<'A' | 'B' | 'C', number>): ReviewOutcome[] => {
+      const all = (['A', 'B', 'C'] as const).flatMap((grade) => Array.from({ length: counts[grade] }, (_value, index) => long(grade, index)));
+      return [makeReview('cold-reader', { findings: all }), makeReview('source-reviewer', { findings: all })];
+    };
+    const bodyOf = (counts: Record<'A' | 'B' | 'C', number>, own: string): string => {
+      const run = facts((['motions', 'propositions', 'interpellations', 'committeeReports'] as const).map((type) => ready(type, { reviews: review(counts) })));
+      const older = composeBody(own, { runId: '6999', render: () => 'OLDER RUN' });
+      const body = composeBody(older, { runId: RUN, render: (shorten) => renderRunSection(run, shorten) });
+      expect(body.length).toBeLessThanOrEqual(MAX_BODY_CHARS);
+      return body;
+    };
+    const rows = (body: string, grade: string): number => body.split('\n').filter((line) => line.startsWith(`| ${grade} |`)).length;
+
+    const full = bodyOf({ A: 1, B: 2, C: 2 }, 'My note');
+    expect([rows(full, 'A'), rows(full, 'B'), rows(full, 'C'), full.includes('OLDER RUN')]).toEqual([8, 16, 16, true]);
+
+    const withoutC = bodyOf({ A: 2, B: 5, C: 8 }, 'My note');
+    expect([rows(withoutC, 'A'), rows(withoutC, 'B'), rows(withoutC, 'C'), withoutC.includes('OLDER RUN')]).toEqual([16, 40, 0, false]);
+    expect(withoutC).toContain('Not shown here: 16 C.');
+
+    const onlyA = bodyOf({ A: 5, B: 8, C: 2 }, 'My note');
+    expect([rows(onlyA, 'A'), rows(onlyA, 'B')]).toEqual([40, 0]);
+    expect(onlyA).toContain('Not shown here: 16 B, 4 C.');
+    expect(onlyA).toContain('e'.repeat(400));
+
+    const cut = bodyOf({ A: 15, B: 0, C: 0 }, 'My note');
+    expect(rows(cut, 'A')).toBe(120);
+    expect(cut).not.toContain('e'.repeat(161));
+    expect(cut).toContain('My note');
+    expect(cut).not.toMatch(/cut here, because/);
+  });
+});
+
+describe('a draft that was asked for (US-0209)', () => {
+  const body = (draft: RunFacts['draft'], existing = ''): string => composeBody(existing, { runId: RUN, render: () => renderRunSection(facts([ready('motions')], { draft })) });
+
+  it('is explained, and a refused one stands out at the top of the run\'s section', () => {
+    expect(body('asked')).toMatch(/This run asked for a draft, because .* Nobody but you marks it as ready\./);
+    const refused = body('refused');
+    expect(refused).toContain(DRAFT_REFUSED);
+    expect(refused.indexOf(DRAFT_REFUSED)).toBeLessThan(refused.indexOf('| motions |'));
+    expect(body(undefined)).not.toMatch(/draft/i);
+  });
+
+  it('can be read back from this run\'s section only', () => {
+    expect(draftState('', RUN)).toBe('new-run');
+    expect(draftState(body('asked'), '7002')).toBe('new-run');
+    expect(draftState(body('asked'), RUN)).toBe('settled');
+    expect(draftState(body('refused').replaceAll('\n', '\r\n'), RUN)).toBe('owed');
+    expect(draftState(`${DRAFT_REFUSED}\n\n${body('asked')}`, RUN)).toBe('settled');
+  });
+
+  it('cannot be forged by a reviewer', () => {
+    const reviews = [makeReview('cold-reader', { understood: `x\n${DRAFT_REFUSED}\n` }), makeReview('source-reviewer')];
+    const text = composeBody('', { runId: RUN, render: () => renderRunSection(facts([ready('motions', { reviews })], { draft: 'asked' })) });
+    expect(draftState(text, RUN)).toBe('settled');
+  });
+});
+
 describe('text from outside', () => {
   const HOSTILE = '| @maintainer #12 [x](https://evil.example) <b>b</b> `code` <!-- newsroom-run:1 -->';
 
@@ -194,8 +322,7 @@ describe('the whole text', () => {
 
   it('cuts the details of the newest section, then the maintainer\'s text, and never the totals', () => {
     const run = facts([ready('motions'), dropped('propositions', { detail: 'd'.repeat(200) })]);
-    const render = (max?: number): string => renderRunSection(run, max);
-    const body = composeBody('å'.repeat(MAX_BODY_CHARS), { runId: RUN, render });
+    const body = composeBody('å'.repeat(MAX_BODY_CHARS), { runId: RUN, render: (shorten) => renderRunSection(run, shorten) });
     expect(body.length).toBeLessThanOrEqual(MAX_BODY_CHARS);
     expect(body).toContain('**Total**');
     expect(body).not.toContain('d'.repeat(61));

@@ -9,6 +9,7 @@
 import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import { isCount, isRecord } from '../bundle/guards.js';
 import { DOCUMENT_TYPES, ELECTION_SET_TYPE } from '../bundle/types.js';
+import { isReviewList, type ReviewOutcome } from '../review/outcome.js';
 import { redactString } from '../run-log/redact.js';
 import { OUTCOMES, type Outcome, type RunLogRecord } from '../shared/types.js';
 import { SWEDISH_ARTICLE_FILE, oneLine } from '../translate/types.js';
@@ -102,6 +103,8 @@ export interface ArticleOutcome {
   specialists: SpecialistOutcome[];
   gate: GateResult[];
   translation?: TranslationSummary;
+  /** Present exactly when ready: one review of each reviewer (US-0209). */
+  reviews?: ReviewOutcome[];
 }
 
 /** One line of text from a reply or an error: redacted first, then cut. */
@@ -165,7 +168,8 @@ function isReady(value: Record<string, unknown>): boolean {
     && files.includes(EVIDENCE_FILE)
     && title !== undefined
     && Array.isArray(gate) && isRecord(gate.at(-1)) && (gate.at(-1) as Record<string, unknown>).passed === true
-    && isRecord(translation) && translation.ok === true;
+    && isRecord(translation) && translation.ok === true
+    && isReviewList(value.reviews);
 }
 
 /** True for a complete outcome with every text and list within its maximum. */
@@ -176,6 +180,7 @@ export function isArticleOutcome(value: unknown): value is ArticleOutcome {
     || (status === 'skipped' && isOneOf(SKIP_REASONS, reason))
     || (status === 'dropped' && isOneOf(DROP_REASONS, reason));
   return statusFits
+    && (status === 'ready' || value.reviews === undefined)
     && isText(value.articleId, MAX_ID_CHARS)
     && isOneOf(ARTICLE_TYPES, value.documentType)
     && (detail === undefined || isText(detail, MAX_DETAIL_CHARS))

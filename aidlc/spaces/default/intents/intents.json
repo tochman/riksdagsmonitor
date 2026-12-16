@@ -54,5 +54,13 @@
     "scope": "express",
     "status": "complete",
     "request": "2e0a3a98"
+  },
+  {
+    "uuid": "01a27ee3-9908-787b-93dc-6a190c750110",
+    "slug": "article-review",
+    "dirName": "261216-article-review",
+    "scope": "express",
+    "status": "in-flight",
+    "request": "2130cdb4"
   }
 ]
