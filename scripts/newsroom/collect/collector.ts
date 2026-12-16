@@ -141,7 +141,7 @@ async function searchAll(ctx: CollectContext, phases: PhaseContext, window: RunW
 
 async function collectContextFiles(ctx: CollectContext, phases: PhaseContext, window: RunWindow, votes: ContextResult, fetchedAt: string): Promise<{ files: ContextFile[]; sources: ContextSource[] }> {
   const results = new Map<ContextFileName, ContextResult>([['votes', votes]]);
-  const outcome = await runOptionalPhase(phases, ctx.log.deadline, 'context', PHASE_BUDGETS_MS.context, () => fetchContext(ctx.options.clients, window, results));
+  const outcome = await runOptionalPhase(phases, ctx.log.deadline, 'context', PHASE_BUDGETS_MS.context, () => fetchContext(ctx.options.clients, window, ctx.options.clock, results));
   if (outcome.status === 'skipped') {
     for (const name of CONTEXT_PHASE_SOURCES) results.set(name, { status: 'skipped' });
   }

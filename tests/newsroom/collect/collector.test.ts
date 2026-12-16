@@ -226,6 +226,19 @@ describe('stops (BR2.4, BR3.1)', () => {
     expect(bundle.contextSources.filter((source) => source.status === 'skipped').map((source) => source.name)).toEqual(['votes', 'calendar', 'imf', 'scb', 'riksbank']);
   });
 
+  it('asks a context source once more when it fails', async () => {
+    const clients = new FakeClients({ rows: oneOfEach() });
+    let asked = 0;
+    const calendar = clients.fetchCalendar.bind(clients);
+    clients.fetchCalendar = () => {
+      asked += 1;
+      return asked === 1 ? Promise.reject(new Error('timeout')) : calendar();
+    };
+    await run(clients);
+    expect(asked).toBe(2);
+    expect(readBundle(runDir).contextSources.find((source) => source.name === 'calendar')?.status).toBe('ok');
+  });
+
   it('stops with mcp-unavailable when the server stays down, with no search and no bundle', async () => {
     const clients = new FakeClients({ wake: { ok: false, tries: 6 } });
     const { report, exitCode } = await run(clients);
@@ -268,7 +281,7 @@ describe('election run (BR4.1 to BR4.3)', () => {
   function electionClients(): FakeClients {
     return new FakeClients({
       valse: () => RESULT,
-      text: () => ({ text: '§ 1 Bordläggning av förslag till statsminister\n\nTalmannen föreslår en statsminister.\n\n§ 2 Val' }),
+      text: () => ({ text: '§ 1 Bordläggning av förslag till statsminister\n\nTalmannen föreslår en statsminister.\n\n§ 2 Beslut\n\nFiU1 Statens budget 2027 – Rambeslutet\n\nVotering:\n\n176 för utskottet\n\n§ 3 Val' }),
       search: (params) => {
         if (params.sok !== undefined) return { rows: makeRows('prot', 1, '2026-10-01', { dok_id: `PROT${params.sok.length}`, titel: params.sok }), resultCount: 1 };
         if (params.from_date === '2026-09-13') return { rows: makeRows(params.doktyp, 30, '2026-09-20').map((row) => ({ ...row, dok_id: `E${String(row.dok_id)}` })), resultCount: 30 };
@@ -296,6 +309,7 @@ describe('election run (BR4.1 to BR4.3)', () => {
     await run(clients, { env: ELECTION_ENV, valseUrls: [VALSE] });
     const election = readElection(runDir, readBundle(runDir));
     expect(election?.context.formationDocuments.length).toBeGreaterThan(0);
+    expect(election?.context.formationDocuments.some((doc) => doc.fullTextExcerpt?.includes('176 för utskottet'))).toBe(true);
     expect(election?.context.documentsSinceElection.documentType).toBe('election-cycle');
     expect(election?.context.documentsSinceElection.foundCount).toBe(120);
     expect(election?.context.estimatedTokens).toBeLessThanOrEqual(18_000);
