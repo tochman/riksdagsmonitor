@@ -4581,13 +4581,13 @@
     },
     "01a27ee3-9908-787b-93dc-6a190c750110": {
       "totals": {
-        "usd": 22.7106808,
+        "usd": 25.3338488,
         "tokens": {
-          "input": 196,
-          "output": 337454,
-          "cacheCreate5m": 1782856,
-          "cacheCreate1h": 411000,
-          "cacheRead": 18792684
+          "input": 224,
+          "output": 383452,
+          "cacheCreate5m": 2012062,
+          "cacheCreate1h": 414598,
+          "cacheRead": 21434094
         }
       },
       "byStage": {
@@ -4675,46 +4675,46 @@
         },
         "code-generation": {
           "totals": {
-            "usd": 10.1703954,
+            "usd": 12.793563400000002,
             "tokens": {
-              "input": 90,
-              "output": 141311,
-              "cacheCreate5m": 664864,
-              "cacheCreate1h": 264249,
-              "cacheRead": 9527517
+              "input": 118,
+              "output": 187309,
+              "cacheCreate5m": 894070,
+              "cacheCreate1h": 267847,
+              "cacheRead": 12168927
             }
           },
           "byModel": {
             "opus-5-5": {
-              "usd": 10.1703954,
+              "usd": 12.793563400000002,
               "tokens": {
-                "input": 90,
-                "output": 141311,
-                "cacheCreate5m": 664864,
-                "cacheCreate1h": 264249,
-                "cacheRead": 9527517
+                "input": 118,
+                "output": 187309,
+                "cacheCreate5m": 894070,
+                "cacheCreate1h": 267847,
+                "cacheRead": 12168927
               }
             }
           },
           "byAgent": {
             "main": {
-              "usd": 3.4006482,
+              "usd": 3.4838816,
               "tokens": {
-                "input": 30,
-                "output": 31119,
+                "input": 34,
+                "output": 31921,
                 "cacheCreate5m": 0,
-                "cacheCreate1h": 264249,
-                "cacheRead": 3320781
+                "cacheCreate1h": 267847,
+                "cacheRead": 3512748
               }
             },
             "aidlc-developer-agent": {
-              "usd": 6.769747199999999,
+              "usd": 9.309681800000002,
               "tokens": {
-                "input": 60,
-                "output": 110192,
-                "cacheCreate5m": 664864,
+                "input": 84,
+                "output": 155388,
+                "cacheCreate5m": 894070,
                 "cacheCreate1h": 0,
-                "cacheRead": 6206736
+                "cacheRead": 8656179
               }
             }
           }
@@ -4722,35 +4722,35 @@
       },
       "byModel": {
         "opus-5-5": {
-          "usd": 22.7106808,
+          "usd": 25.3338488,
           "tokens": {
-            "input": 196,
-            "output": 337454,
-            "cacheCreate5m": 1782856,
-            "cacheCreate1h": 411000,
-            "cacheRead": 18792684
+            "input": 224,
+            "output": 383452,
+            "cacheCreate5m": 2012062,
+            "cacheCreate1h": 414598,
+            "cacheRead": 21434094
           }
         }
       },
       "byAgent": {
         "main": {
-          "usd": 5.8964798,
+          "usd": 5.9797132,
           "tokens": {
-            "input": 78,
-            "output": 50920,
+            "input": 82,
+            "output": 51722,
             "cacheCreate5m": 0,
-            "cacheCreate1h": 411000,
-            "cacheRead": 7948839
+            "cacheCreate1h": 414598,
+            "cacheRead": 8140806
           }
         },
         "aidlc-developer-agent": {
-          "usd": 16.814201000000004,
+          "usd": 19.354135600000003,
           "tokens": {
-            "input": 118,
-            "output": 286534,
-            "cacheCreate5m": 1782856,
+            "input": 142,
+            "output": 331730,
+            "cacheCreate5m": 2012062,
             "cacheCreate1h": 0,
-            "cacheRead": 10843845
+            "cacheRead": 13293288
           }
         }
       }
