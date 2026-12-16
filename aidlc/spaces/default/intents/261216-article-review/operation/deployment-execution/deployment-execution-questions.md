@@ -14,3 +14,13 @@ B. Not yet: keep the work uncommitted on this computer
 X. Other (please specify)
 
 [Answer]: A. Yes
+
+## Q2. [Maintainer] How should pull request #27 be merged?
+
+The first run of the checks found one fault, a CodeQL alert in `scripts/newsroom/review/report.ts`. It is fixed in `4d5f331fab`, and CodeQL now passes. Merging to `main` publishes the site by itself.
+
+A. Claude merges it: the maintainer has reviewed the code. Claude squash-merges once every check has passed, then follows the deploy and checks the site
+B. The maintainer merges it: Claude then follows the deploy and checks the site
+X. Other (please specify)
+
+[Answer]: A. Claude merges it

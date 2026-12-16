@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0210
 
-**Status (2026-12-16):** 🚧 In progress (7 of 10 stories done, of which US-0210 is deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
+**Status (2026-12-16):** 🚧 In progress (7 of 10 stories done, of which US-0209 and US-0210 are deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
 
 ---
 
@@ -140,7 +140,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Decided on 2026-12-14: the election is over, so one run is enough. The archive stops on 2026-06-13, before the election, so this article bridges the gap. The `news-election-cycle` workflow is already started by hand only and is replaced by this run.
 - **Dependencies:** US-0206, US-0207, US-0508.
 
-**US-0209: Independent review of each article** ✅ Done
+**US-0209: Independent review of each article** 🚀 Deployed
 
 - **As a** maintainer
 - **in order to** publish articles that are accurate, neutral and clear to a reader who knows nothing about the run
