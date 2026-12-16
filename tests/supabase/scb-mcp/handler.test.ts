@@ -7,7 +7,8 @@
 
 import { describe, expect, it, vi } from 'vitest';
 
-import { handleScbMcp, MAX_BODY_CHARS } from '../../../supabase/functions/_shared/scb-mcp/handler.ts';
+import { MAX_BODY_CHARS } from '../../../supabase/functions/_shared/mcp-http.ts';
+import { handleScbMcp } from '../../../supabase/functions/_shared/scb-mcp/handler.ts';
 import { ScbClient } from '../../../supabase/functions/_shared/scb-mcp/scb/client.ts';
 import { mockFetch } from './fixtures.ts';
 
