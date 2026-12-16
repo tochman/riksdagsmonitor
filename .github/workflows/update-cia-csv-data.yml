@@ -19,6 +19,7 @@ name: Update CIA CSV Data
 # cia-data/production-stats.json derived from extraction_summary_report.csv.
 #
 # When either stage produces changes, a single pull request is opened.
+# A new generation time or commit URL in production-stats.json is not a change.
 
 on:
   schedule:
@@ -404,6 +405,16 @@ jobs:
           set -e
           # Paths touched by this workflow: CSV trees + stats JSON + injected HTML
           paths=(data/cia cia-data/production-stats.json cia-data/*.csv cia-data/*/*.csv index.html)
+
+          # Every run writes a new generated_at and commit URL into the stats
+          # JSON. When nothing else in it differs, restore the committed file so
+          # an unchanged extraction opens no pull request.
+          stats=cia-data/production-stats.json
+          figures='del(.metadata.generated_at, .metadata.source_url)'
+          if [ "$(git show "HEAD:$stats" | jq -S "$figures")" = "$(jq -S "$figures" "$stats")" ]; then
+            git checkout -- "$stats"
+          fi
+
           if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
             echo "📝 Changes detected"
