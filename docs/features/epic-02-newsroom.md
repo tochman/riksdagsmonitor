@@ -196,6 +196,8 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [x] Given the key, when the newsroom collects its context, then it gets the latest unemployment, inflation, GDP, public finances, government debt and housing figures from SCB
   - [x] Given no key or a server that is down, when the newsroom runs, then SCB is listed as a failed source and the run goes on
   - [ ] Given the SCB server is deployed to Supabase, when an article is written, then it can use SCB's figures
-  - [ ] Given the European Parliament server, when it has been tested against the limits of a Supabase function, then the tools that fit are deployed, and those that do not are named
-- **Notes:** Asked for by the maintainer on 2026-12-16, when the public SCB server the newsroom used had been suspended. The SCB server is copied from `isakskogstad/SCB-MCP` (MIT) and reads only SCB's open data. The source of the European Parliament server is `Hack23/European-Parliament-MCP-Server` (Apache 2.0).
+  - [x] Given the European Parliament server, when a caller with the key asks for members, votes, adopted texts, sittings or written questions, then it gets the European Parliament's own data, with the Swedish members named in each roll-call vote
+  - [x] Given something the European Parliament has not published, when it is asked for, then the answer is empty with a note, never 0 and never an estimate
+  - [ ] Given the European Parliament server is deployed to Supabase, when a caller with the key uses it, then it answers within the limits of a Supabase function
+- **Notes:** Asked for by the maintainer on 2026-12-16, when the public SCB server the newsroom used had been suspended. The SCB server is copied from `isakskogstad/SCB-MCP` (MIT) and reads only SCB's open data. The European Parliament server is our own and reads the European Parliament's open data directly. `Hack23/European-Parliament-MCP-Server` was tested on 2026-12-16 and not used: it fits the limits, but gave former members of other countries as Swedish ones and 0 votes for and against in adopted votes. The newsroom does not use the European Parliament server yet.
 - **Dependencies:** US-0207.

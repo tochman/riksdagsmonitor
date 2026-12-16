@@ -180,3 +180,10 @@ import_map = "./functions/deno.json"
 [functions.mcp-scb]
 verify_jwt = false
 import_map = "./functions/deno.json"
+
+# The MCP server for the European Parliament's open data. It checks its own
+# key, and reads no table and no file of the project.
+#   mcp-europe         EP_MCP_TOKEN
+[functions.mcp-europe]
+verify_jwt = false
+import_map = "./functions/deno.json"
