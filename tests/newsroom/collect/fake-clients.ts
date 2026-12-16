@@ -10,13 +10,13 @@ import type {
   CollectClients,
   ImfFigure,
   RiksbankPage,
-  ScbFigure,
   SearchParams,
   SearchResult,
   TextPage,
   VoteFact,
 } from '../../../scripts/newsroom/collect/clients.js';
 import type { SourceRow } from '../../../scripts/newsroom/collect/projection.js';
+import type { ScbFigure } from '../../../scripts/newsroom/collect/scb.js';
 import type { WakeResult } from '../../../scripts/newsroom/collect/wake.js';
 
 /** What a fake method does: give a value, throw, or never answer. */

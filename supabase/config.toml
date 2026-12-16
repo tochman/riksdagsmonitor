@@ -173,3 +173,10 @@ import_map = "./functions/deno.json"
 [functions.account-delete]
 verify_jwt = false
 import_map = "./functions/deno.json"
+
+# The MCP server for Statistics Sweden's open data, called by the newsroom.
+# It checks its own key, and reads no table and no file of the project.
+#   mcp-scb            SCB_MCP_TOKEN (also a GitHub repository secret)
+[functions.mcp-scb]
+verify_jwt = false
+import_map = "./functions/deno.json"

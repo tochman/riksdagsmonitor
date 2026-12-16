@@ -4,8 +4,9 @@
  * (US-0207, U2: BR2.1, BR3.3, BR3.4, BR4.1, NFR3.3, NFR4.6). The collector
  * only sees {@link CollectClients}, so its tests use a fake; the real
  * implementation, {@link createCollectClients}, uses the existing clients
- * unchanged: `MCPClient.request` for the Riksdag MCP server, `ImfClient` and
- * `SCBClient`. The policy rate comes from the Riksbank's data service.
+ * unchanged: `MCPClient.request` for the Riksdag MCP server and `ImfClient`.
+ * SCB is read through the project's own server, and the policy rate comes from
+ * the Riksbank's data service.
  *
  * The MCP tools are called with the arguments the live server takes today
  * (recorded in `tests/fixtures/newsroom/`): `search_dokument` takes the
@@ -20,16 +21,14 @@
 import { ImfClient } from '../../imf/client.js';
 import { IMF_WEO_INDICATORS } from '../../imf/indicators/weo.js';
 import { DIRECT_MCP_SERVER_URL, MCPClient } from '../../mcp-client/index.js';
-import { SCBClient } from '../../scb-client.js';
 import { systemClock, type Clock } from '../shared/clock.js';
 import type { FetchFn } from './guarded-fetch.js';
 import type { SourceRow } from './projection.js';
+import { fetchScbFigures, type ScbFigure } from './scb.js';
 import { wakeMcp, type WakeResult } from './wake.js';
 
 /** The Riksdag MCP server, always the direct `https:` address, never a gateway. */
 export const MCP_URL = DIRECT_MCP_SERVER_URL;
-/** The SCB MCP server's direct address, the one `SCBClient` falls back to. */
-export const SCB_MCP_URL = 'https://scb-mcp.onrender.com/mcp';
 /** The Riksbank's policy rate by day, as data. Its web pages start with menus, so they are not read. */
 export const RIKSBANK_API_URL = 'https://api.riksbank.se/swea/v1/Observations/SECBREPOEFF';
 /** The Riksbank page with the same figures, for readers. */
@@ -46,10 +45,6 @@ export const TEXT_PAGE_CHARS = 50_000;
 
 /** The IMF indicators of the context, for Sweden. */
 const IMF_INDICATORS: readonly (keyof typeof IMF_WEO_INDICATORS)[] = ['gdpGrowth', 'inflationCpi', 'unemployment', 'generalGovGrossDebt'];
-/** SCB tables of the context: unemployment, government finances, housing. */
-const SCB_TABLES: readonly string[] = ['TAB5765', 'TAB1291', 'TAB2052'];
-/** Points kept per SCB table, newest last as SCB returns them. */
-const SCB_POINTS_PER_TABLE = 6;
 
 /** One document search, in the collector's terms. */
 export interface SearchParams {
@@ -81,15 +76,6 @@ export interface ImfFigure {
   date: string;
   value: number;
   projection: boolean;
-}
-
-/** One SCB data point. */
-export interface ScbFigure {
-  tableId: string;
-  label: string;
-  value: number;
-  unit: string;
-  period: string;
 }
 
 /** What the Riksbank says, as text, with the page a reader can open. */
@@ -134,7 +120,8 @@ export class McpReplyError extends Error {
 export interface RealClientDeps {
   mcp: { request(tool: string, params?: Record<string, unknown>): Promise<Record<string, unknown>> };
   imf: { getLatestWeoIndicator(iso3: string, code: string): Promise<{ date: string; value: number; projection: boolean } | null> };
-  scb: { getTableData(tableId: string): Promise<readonly ScbFigure[]> };
+  /** The key of the project's SCB server; the source fails without one. */
+  scbToken: string | undefined;
   fetchFn: FetchFn;
   clock: Clock;
 }
@@ -202,7 +189,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
   const deps: RealClientDeps = {
     mcp: overrides.mcp ?? new MCPClient({ baseURL: MCP_URL }),
     imf: overrides.imf ?? new ImfClient(),
-    scb: overrides.scb ?? new SCBClient({ serverUrl: SCB_MCP_URL }),
+    scbToken: overrides.scbToken ?? process.env.SCB_MCP_TOKEN,
     fetchFn: overrides.fetchFn ?? ((input, init) => globalThis.fetch(input, init)),
     clock: overrides.clock ?? systemClock,
   };
@@ -269,16 +256,6 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     return figures;
   }
 
-  async function fetchScb(): Promise<ScbFigure[]> {
-    const figures: ScbFigure[] = [];
-    for (const tableId of SCB_TABLES) {
-      const points = await deps.scb.getTableData(tableId);
-      figures.push(...points.slice(-SCB_POINTS_PER_TABLE).map(({ label, value, unit, period }) => ({ tableId, label, value, unit, period })));
-    }
-    if (figures.length === 0) throw new Error('scb-no-data');
-    return figures;
-  }
-
   async function fetchRiksbank(): Promise<RiksbankPage[]> {
     const today = new Date(deps.clock.now());
     const yearAgo = new Date(today);
@@ -308,7 +285,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     searchVotes,
     fetchCalendar,
     fetchImf,
-    fetchScb,
+    fetchScb: () => fetchScbFigures(deps.fetchFn, deps.scbToken),
     fetchRiksbank,
     fetchValse,
   };

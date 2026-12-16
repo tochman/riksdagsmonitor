@@ -2,9 +2,9 @@
 
 An automated newsroom that writes analysis articles about the Riksdag's and the Government's work. Scheduled GitHub agentic workflows download the source documents, write the analysis under `analysis/daily/`, pass an automatic quality check and turn the result into articles in English and Swedish. The newsroom has been paused on purpose since June 2026; the archive stays online.
 
-**Stories:** US-0201 to US-0210
+**Stories:** US-0201 to US-0211
 
-**Status (2026-12-16):** 🚧 In progress (7 of 10 stories done, of which US-0209 and US-0210 are deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
+**Status (2026-12-16):** 🚧 In progress (7 of 11 stories done, of which US-0209 and US-0210 are deployed, 4 in progress; newsroom paused since June 2026; US-0206, US-0207, US-0208 and US-0211 in progress)
 
 ---
 
@@ -182,3 +182,20 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [x] Given the webhook sender, when the tests run, then a fake receiver checks the signature, the timestamp and that no content is sent
 - **Notes:** Asked for by the maintainer on 2026-12-14 so that Torgny can receive Riksdagsmonitor's analyses. Riksdagsmonitor publishes only its neutral analysis; any perspective, such as Torgny's social-liberal one, is written by the receiving publication and never here, so the site's non-partisan promise is not affected. The webhook only says that something changed and the subscriber fetches the content from the known URL, so a forged or replayed call can at most cause a fetch of real data. `data/news-articles.json` already holds the article metadata and can be the starting point for the index. The webhook step belongs to the deploy workflow (US-0906). Deployed on 2026-12-15 at https://riksdagsmonitor.netlify.app/feed/v1/index.json. A vote is found through its committee report in the article's list of documents. One criterion is open: the notification is ticked when it has been seen live, after the first subscriber is added.
 - **Dependencies:** US-0206, US-0207, US-0906.
+
+**US-0211: Our own servers for open data** 🚧 In progress
+
+- **As a** maintainer
+- **in order to** keep the newsroom's sources up without paying for servers or depending on a stranger's
+- **I would like to** run the MCP servers for Statistics Sweden and the European Parliament as functions in the Supabase project
+- **Epic:** 02 Newsroom
+- **Priority:** Medium
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [x] Given a caller without the key, when it calls a server, then it is refused before anything is read
+  - [x] Given the key, when the newsroom collects its context, then it gets the latest unemployment, inflation, GDP, public finances, government debt and housing figures from SCB
+  - [x] Given no key or a server that is down, when the newsroom runs, then SCB is listed as a failed source and the run goes on
+  - [ ] Given the SCB server is deployed to Supabase, when an article is written, then it can use SCB's figures
+  - [ ] Given the European Parliament server, when it has been tested against the limits of a Supabase function, then the tools that fit are deployed, and those that do not are named
+- **Notes:** Asked for by the maintainer on 2026-12-16, when the public SCB server the newsroom used had been suspended. The SCB server is copied from `isakskogstad/SCB-MCP` (MIT) and reads only SCB's open data. The source of the European Parliament server is `Hack23/European-Parliament-MCP-Server` (Apache 2.0).
+- **Dependencies:** US-0207.
