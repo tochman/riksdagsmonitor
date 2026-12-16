@@ -28,8 +28,8 @@ describe('page minifier', () => {
     const file = join(folder, 'page.html');
     writeFileSync(file, `<!DOCTYPE html><html lang="en"><head><title>Page</title><script type="application/ld+json">${data}</script></head><body><p>Text</p></body></html>`);
     const html = await minify(file);
-    expect(html.match(/<script/g)).toHaveLength(1);
-    const block = /<script[^>]*>(.*?)<\/script>/s.exec(html)?.[1] ?? '';
-    expect(JSON.parse(block)).toEqual({ headline });
+    const scripts = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('script');
+    expect(scripts).toHaveLength(1);
+    expect(JSON.parse(scripts[0]?.textContent ?? '')).toEqual({ headline });
   });
 });
