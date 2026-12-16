@@ -76,7 +76,7 @@ export function readLine(value: unknown, field: string, max: number): string {
 
 /** The words of a text as its readers see them: without link targets, the added source comments and Markdown marks. */
 export function shownWords(markdown: string): string {
-  return plainWords(markdown.replace(/^<!--.*-->$/gm, ' ').replace(/\]\([^()\s]*\)/g, '] '));
+  return plainWords(markdown.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\]\([^()\s]*\)/g, '] '));
 }
 
 /** A quotation, and whether it stands in the text with these words. It is looked up before it is cut. */

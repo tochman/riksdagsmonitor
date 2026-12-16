@@ -72,6 +72,13 @@ describe('readReview', () => {
     expect(report(reply([finding({ quote: undefined, kind: 'praise' })])).findings).toMatchObject([{ kind: 'other', quote: '', quoteFound: false }]);
   });
 
+  it('finds a quotation that runs past a comment, on one line or several', () => {
+    const text = 'Late trains cost\n<!-- source: a.md -->\ncommuters\n<!-- source:\n  b.md -->\ntime.';
+    const read = readReview(reply([finding()]), 'cold-reader', text);
+    if (!read.ok) throw new Error(read.detail);
+    expect(read.report.findings[0].quoteFound).toBe(true);
+  });
+
   it('looks a long quotation up before it is cut, and bounds and redacts every text', () => {
     const long = 'The plan is open. '.repeat(60).trim();
     const read = readReview(reply([finding({ quote: long, explanation: `${FAKE_KEY}\n${'y'.repeat(900)}` })], 'x'.repeat(2_000)), 'cold-reader', long);
