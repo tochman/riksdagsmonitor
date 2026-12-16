@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 import { parseEvidence } from '../../../scripts/article-feed/evidence.js';
 import {
+  HANDOFF_SCHEMA,
   MAX_HANDOFF_CHARS,
   articleEvidence,
   handoffSources,
@@ -68,12 +69,12 @@ describe('the schema (BR1.4)', () => {
   });
 
   it.each([
-    ['no JSON at all', 'I could not find anything.'],
-    ['broken JSON', '{"summary": "x", '],
-    ['a list', '[1, 2]'],
-    ['two objects', `${reply()} and ${reply()}`],
-  ])('refuses %s', (_name, text) => {
-    expect(read(text)).toEqual({ ok: false, detail: 'the reply holds no JSON object' });
+    ['no JSON at all', 'I could not find anything.', 'the reply holds no JSON object'],
+    ['broken JSON', '{"summary": "x", ', 'the reply holds JSON that cannot be read'],
+    ['a list', '[1, 2]', 'the reply holds no JSON object'],
+    ['two objects', `${reply()} and ${reply()}`, 'the reply holds JSON that cannot be read'],
+  ])('refuses %s', (_name, text, detail) => {
+    expect(read(text)).toEqual({ ok: false, detail });
   });
 
   it.each([
@@ -211,5 +212,19 @@ describe('too long is cut, not refused (BR1.5)', () => {
 
   it('makes every text one line', () => {
     expect(accepted(reply({ summary: `one\ntwo${String.fromCodePoint(0x2028)}three\tfour` })).summary).toBe('one two three four');
+  });
+});
+
+describe('the form of the answer', () => {
+  it('asks for the fields that are read, and closes every object', () => {
+    const whole = JSON.parse(reply()) as Record<string, unknown>;
+    expect(HANDOFF_SCHEMA.required).toEqual(Object.keys(whole));
+    expect(HANDOFF_SCHEMA.properties.findings.items.required).toEqual(Object.keys(finding()));
+    const objects = JSON.stringify(HANDOFF_SCHEMA).match(/"type":"object"/g) ?? [];
+    expect(JSON.stringify(HANDOFF_SCHEMA).match(/"additionalProperties":false/g)).toHaveLength(objects.length);
+  });
+
+  it('reads a confidence also when the capitals differ', () => {
+    expect(read(reply({ confidence: 'High' }))).toMatchObject({ ok: true, handoff: { confidence: 'high' } });
   });
 });

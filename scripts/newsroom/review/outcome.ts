@@ -28,6 +28,7 @@ export const REVIEW_KINDS = [
   'cannot-be-false',
   'unclear',
   'hesitation',
+  'contradiction',
   'other',
 ] as const;
 export type ReviewKind = (typeof REVIEW_KINDS)[number];

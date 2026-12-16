@@ -13,6 +13,7 @@ import { rolesFor } from '../../../scripts/newsroom/analyse/roles.js';
 import { DIGEST_MAX_CHARS, DOCUMENT_SET_TOKEN_BUDGET } from '../../../scripts/newsroom/bundle/types.js';
 import { CALL_KIND_LIMITS } from '../../../scripts/newsroom/claude/limits.js';
 import { MAX_REVIEW_GUIDE_CHARS, readReviewGuides } from '../../../scripts/newsroom/review/guides.js';
+import { REVIEW_SCHEMAS } from '../../../scripts/newsroom/review/report.js';
 import {
   MAX_REVIEW_INSTRUCTION_CHARS,
   buildColdReviewRequest,
@@ -78,6 +79,20 @@ describe('the cold reader\'s request', () => {
     expect(source).not.toContain('# The cold reader');
     expect(source).not.toContain('"understood"');
   });
+
+  it('has each reviewer explain and check a finding before grading it', () => {
+    writeTestBundle(runDir, { types: { motions: { included: makeDocuments(1) } } });
+    const cold = buildColdReviewRequest('g', TEXT);
+    const source = buildSourceReviewRequest('g', TEXT, planArticles(runDir)[0], []);
+    expect(cold.answerSchema).toBe(REVIEW_SCHEMAS['cold-reader']);
+    expect(source.answerSchema).toBe(REVIEW_SCHEMAS['source-reviewer']);
+    for (const request of [cold, source]) {
+      const places = ['"quote":', '"explanation":', '"fault":', '"grade":'].map((field) => systemOf(request).indexOf(field));
+      expect(places).not.toContain(-1);
+      expect(places).toEqual([...places].sort((a, b) => a - b));
+      expect(systemOf(request)).toContain('absent');
+    }
+  });
 });
 
 describe('the source reviewer\'s request', () => {
@@ -129,7 +144,7 @@ describe('request sizes against the input caps (counted as in limits.contract.te
 
   it('fits the longest article for the cold reader', () => {
     const request = buildColdReviewRequest('', longest);
-    expect(systemOf(request).length).toBeLessThanOrEqual(MAX_REVIEW_INSTRUCTION_CHARS);
+    expect(systemOf(request).length + JSON.stringify(request.answerSchema).length).toBeLessThanOrEqual(MAX_REVIEW_INSTRUCTION_CHARS);
     fits('cold-review', messageOf(request));
   });
 
@@ -151,7 +166,7 @@ describe('request sizes against the input caps (counted as in limits.contract.te
       return { ...empty, summary: 'x'.repeat(MAX_HANDOFF_CHARS - JSON.stringify(empty).length) };
     };
     const request = buildSourceReviewRequest('', longest, article, ROLE_IDS.map(full));
-    expect(systemOf(request).length).toBeLessThanOrEqual(MAX_REVIEW_INSTRUCTION_CHARS);
+    expect(systemOf(request).length + JSON.stringify(request.answerSchema).length).toBeLessThanOrEqual(MAX_REVIEW_INSTRUCTION_CHARS);
     expect(messageOf(request).length).toBeGreaterThan(6 * MAX_HANDOFF_CHARS + MAX_ENGLISH_CHARS);
     fits('source-review', messageOf(request));
   });

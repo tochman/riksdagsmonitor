@@ -12,6 +12,7 @@ import type { ClaudeGateway, ClaudeRequest } from '../claude/gateway.js';
 import { dataBlock } from './data-block.js';
 import {
   ELECTION_RESULT_SOURCE,
+  HANDOFF_SCHEMA,
   MAX_EVIDENCE,
   MAX_EXCERPT_CHARS,
   MAX_FINDINGS,
@@ -51,7 +52,7 @@ How to work
 - If the material gives your point of view little to work with, hand over the one or two findings that hold. Do not fill up.
 
 Your answer
-Answer with one JSON object and nothing else, in this form:
+Answer with one JSON object in this form. It has no other fields, so everything you have to say goes into these:
 {
   "summary": "what matters most from your point of view, in two to four sentences",
   "findings": [
@@ -70,7 +71,6 @@ Answer with one JSON object and nothing else, in this form:
 - "confidence" is "high", "medium" or "low", in small letters.
 - "openQuestions" holds at most ${MAX_QUESTIONS}, and may be empty: [].
 - At most ${MAX_SUMMARY_CHARS} characters for the summary, ${MAX_STATEMENT_CHARS} for a statement, ${MAX_EXCERPT_CHARS} for an excerpt and ${MAX_QUESTION_CHARS} for a question. What is longer is cut off.
-- All four fields must be there. Write no line breaks inside a text, and put a backslash before a double quote inside a text.
 
 Your point of view follows.
 
@@ -101,7 +101,11 @@ export function materialParts(article: PlannedArticle, contextParts: readonly Co
 
 /** The request for one role: its guide, the documents and only its own digests (BR1.2). */
 export function buildSpecialistRequest(role: RoleDefinition, guide: string, article: PlannedArticle): ClaudeRequest {
-  return { system: INSTRUCTIONS + guide, messages: [{ role: 'user', content: materialParts(article, role.contextParts).join('\n\n') }] };
+  return {
+    system: INSTRUCTIONS + guide,
+    messages: [{ role: 'user', content: materialParts(article, role.contextParts).join('\n\n') }],
+    answerSchema: HANDOFF_SCHEMA,
+  };
 }
 
 /** How a specialist ended, with its handoff when it answered. */

@@ -4,7 +4,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 
 **Stories:** US-0201 to US-0211
 
-**Status (2026-12-16):** 🚧 In progress (7 of 11 stories done, of which US-0209 and US-0210 are deployed, 4 in progress; newsroom paused since June 2026; US-0206, US-0207, US-0208 and US-0211 in progress)
+**Status (2026-12-16):** 🚧 In progress (8 of 11 stories done, of which US-0209, US-0210 and US-0211 are deployed, 3 in progress; newsroom paused since June 2026; US-0206, US-0207 and US-0208 in progress)
 
 ---
 
@@ -159,7 +159,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [ ] Given a finding at level A, when the publish step runs, then the pull request is opened as a draft and the article is not published until the maintainer has decided
   - [ ] Given a week of published articles, when the weekly review runs, then one reader reads them in order and reports repeated phrasing, a drift in tone, and an imbalance in how often and how favourably the parties are described, changing nothing
   - [x] Given a run, when it finishes, then the tokens and cost of each reviewer are recorded with the rest of the run (US-0206)
-- **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern.
+- **Notes:** Asked for by the maintainer on 2026-12-14, after the review roles in his novel method (romanarbete): the writer never reviews its own work, a cold reader gets only the text, a project reader reads it against the sources, and a reader of the whole block finds what no single review can see. The judgement test and the claim test come from the same method. Reviewers report and never rewrite, because the sources own the facts and a language pass must not change what a party did, voted or proposed. Reviewers should run on a different model or a sharply different brief from the orchestrator, since a reviewer sharing the writer's model shares its blind spots. Review judges one article; it does not replace an evaluation set that tests changes to prompts and models against known days, which is still to be written as a story. The translation (US-0508) is not reviewed by these reviewers; its fidelity is US-0508's concern. Changed on 2026-12-16, after runs whose A findings mostly took the article to be right in their own explanation: a reviewer now explains and checks a finding before it grades it, a finding without a fault is left out, one it is unsure of is never graded A, and the cold reader grades A only for a judgement of politics or for two passages that contradict each other.
 - **Dependencies:** US-0206, US-0207.
 
 **US-0210: Article feed and notifications for other publications** 🚀 Deployed
@@ -183,7 +183,7 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
 - **Notes:** Asked for by the maintainer on 2026-12-14 so that Torgny can receive Riksdagsmonitor's analyses. Riksdagsmonitor publishes only its neutral analysis; any perspective, such as Torgny's social-liberal one, is written by the receiving publication and never here, so the site's non-partisan promise is not affected. The webhook only says that something changed and the subscriber fetches the content from the known URL, so a forged or replayed call can at most cause a fetch of real data. `data/news-articles.json` already holds the article metadata and can be the starting point for the index. The webhook step belongs to the deploy workflow (US-0906). Deployed on 2026-12-15 at https://riksdagsmonitor.netlify.app/feed/v1/index.json. A vote is found through its committee report in the article's list of documents. One criterion is open: the notification is ticked when it has been seen live, after the first subscriber is added.
 - **Dependencies:** US-0206, US-0207, US-0906.
 
-**US-0211: Our own servers for open data** 🚧 In progress
+**US-0211: Our own servers for open data** 🚀 Deployed
 
 - **As a** maintainer
 - **in order to** keep the newsroom's sources up without paying for servers or depending on a stranger's
@@ -195,12 +195,12 @@ An automated newsroom that writes analysis articles about the Riksdag's and the 
   - [x] Given a caller without the key, when it calls a server, then it is refused before anything is read
   - [x] Given the key, when the newsroom collects its context, then it gets the latest unemployment, inflation, GDP, public finances, government debt and housing figures from SCB
   - [x] Given no key or a server that is down, when the newsroom runs, then SCB is listed as a failed source and the run goes on
-  - [ ] Given the SCB server is deployed to Supabase, when an article is written, then it can use SCB's figures
+  - [x] Given the SCB server is deployed to Supabase, when an article is written, then it can use SCB's figures
   - [x] Given the European Parliament server, when a caller with the key asks for members, votes, adopted texts, sittings or written questions, then it gets the European Parliament's own data, with the Swedish members named in each roll-call vote
   - [x] Given something the European Parliament has not published, when it is asked for, then the answer is empty with a note, never 0 and never an estimate
   - [x] Given the European Parliament server is deployed to Supabase, when a caller with the key uses it, then it answers within the limits of a Supabase function
   - [x] Given the key, when the newsroom collects its context, then it gets the texts the European Parliament adopted in the last three weeks and up to four roll-call votes on whole texts, with how the Swedish members voted
   - [x] Given no key or a server that is down, when the newsroom runs, then the European Parliament is listed as a failed source and the run goes on
-  - [ ] Given the European Parliament's key is saved for the newsroom, when an article is written, then it can use the European Parliament's votes and texts
+  - [x] Given the European Parliament's key is saved for the newsroom, when an article is written, then it can use the European Parliament's votes and texts
 - **Notes:** Asked for by the maintainer on 2026-12-16, when the public SCB server the newsroom used had been suspended. The SCB server is copied from `isakskogstad/SCB-MCP` (MIT) and reads only SCB's open data. The European Parliament server is our own and reads the European Parliament's open data directly. `Hack23/European-Parliament-MCP-Server` was tested on 2026-12-16 and not used: it fits the limits, but gave former members of other countries as Swedish ones and 0 votes for and against in adopted votes. The European Parliament server was deployed on 2026-12-16. The newsroom's specialist on votes gets its digest, which is left out of an article when it has no link to the day's documents.
 - **Dependencies:** US-0207.

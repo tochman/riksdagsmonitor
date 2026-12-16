@@ -30,6 +30,36 @@ export const ELECTION_RESULT_SOURCE = 'election-result';
 const CONFIDENCES = ['high', 'medium', 'low'] as const;
 export type Confidence = (typeof CONFIDENCES)[number];
 
+const TEXT = { type: 'string' } as const;
+
+/** The form of a specialist's answer. Numbers and lengths stand in the instructions, since a schema cannot hold them. */
+export const HANDOFF_SCHEMA = {
+  type: 'object',
+  properties: {
+    summary: TEXT,
+    findings: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: {
+          statement: TEXT,
+          confidence: { type: 'string', enum: CONFIDENCES },
+          evidence: {
+            type: 'array',
+            items: { type: 'object', properties: { source: TEXT, excerpt: TEXT }, required: ['source', 'excerpt'], additionalProperties: false },
+          },
+        },
+        required: ['statement', 'confidence', 'evidence'],
+        additionalProperties: false,
+      },
+    },
+    confidence: { type: 'string', enum: CONFIDENCES },
+    openQuestions: { type: 'array', items: TEXT },
+  },
+  required: ['summary', 'findings', 'confidence', 'openQuestions'],
+  additionalProperties: false,
+} as const;
+
 /** What a finding rests on. */
 export interface Evidence {
   /** A dokId, the name of a context digest, or `election-result`. */
@@ -102,6 +132,16 @@ export function readObject(reply: string): Record<string, unknown> | undefined {
   }
 }
 
+/** Why {@link readObject} gave nothing: no JSON at all, or JSON with a fault in it. */
+export function noObject(reply: string): string {
+  return reply.includes('{') ? 'the reply holds JSON that cannot be read' : 'the reply holds no JSON object';
+}
+
+/** The name in the list that a value stands for; the API does not promise the capitals of a schema's names. */
+export function readName<T extends string>(names: readonly T[], value: unknown): T | undefined {
+  return typeof value === 'string' ? names.find((name) => name.toLowerCase() === value.toLowerCase()) : undefined;
+}
+
 /** A field that must hold a text. */
 export function readText(value: unknown, field: string): string {
   if (typeof value !== 'string' || value.trim() === '') throw new FieldError(field);
@@ -115,7 +155,7 @@ export function readList(value: unknown, field: string): unknown[] {
 }
 
 function readConfidence(value: unknown, field: string): Confidence {
-  const known = CONFIDENCES.find((name) => name === value);
+  const known = readName(CONFIDENCES, value);
   if (known === undefined) throw new FieldError(field);
   return known;
 }
@@ -191,7 +231,7 @@ function finish(found: Omit<Handoff, 'adjustments'>, sources: HandoffSources): H
  */
 export function readHandoff(reply: string, identity: { articleId: string; roleId: RoleId }, sources: HandoffSources): HandoffResult {
   const value = readObject(reply);
-  if (value === undefined) return { ok: false, detail: 'the reply holds no JSON object' };
+  if (value === undefined) return { ok: false, detail: noObject(reply) };
   try {
     return finish({
       schemaVersion: 1,
