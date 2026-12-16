@@ -602,6 +602,23 @@ describe('handleStatus', () => {
     });
   });
 
+  it('an active subscriber gets the same answer while Stripe is down, without asking Stripe', async () => {
+    const { deps, store, stripe } = makeDeps();
+    store.findByAccount.mockResolvedValueOnce({ ok: true, value: { ...ACTIVE, stripeCustomerId: null, stripeSubscriptionId: null } });
+    stripe.ping.mockResolvedValue(STRIPE_UNAVAILABLE);
+    const result = await handleStatus(statusRequest(SIGNED_IN), deps);
+    expect(result.status).toBe(200);
+    expect(body(result)).toMatchObject({ available: true, signedIn: true, plan: 'monthly', active: true });
+    expect(stripe.ping).not.toHaveBeenCalled();
+  });
+
+  it('a lapsed subscriber still gets 503 while Stripe is down: renewing needs Stripe', async () => {
+    const { deps, store, stripe } = makeDeps();
+    store.findByAccount.mockResolvedValueOnce({ ok: true, value: { ...ACTIVE, currentPeriodEnd: new Date('2026-11-05T00:00:00.000Z') } });
+    stripe.ping.mockResolvedValueOnce(STRIPE_UNAVAILABLE);
+    expect((await handleStatus(statusRequest(SIGNED_IN), deps)).status).toBe(503);
+  });
+
   it('answers 503 available:false when the database, Stripe or sign-in service is down (AC8.9.2)', async () => {
     const dbDown = makeDeps();
     dbDown.store.ping.mockResolvedValueOnce(STORE_UNAVAILABLE);

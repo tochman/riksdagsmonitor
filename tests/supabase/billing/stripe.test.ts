@@ -12,6 +12,7 @@ import { describe, it, expect, vi } from 'vitest';
 import {
   STRIPE_API_VERSION,
   createStripeFetchPort,
+  createStripePortFromEnv,
   encodeForm,
   parseSubscription,
   type FetchLike,
@@ -189,6 +190,28 @@ describe('createStripeFetchPort', () => {
       planId: 'monthly', email: 'reader@example.org', accountId: 'user-1', successUrl: 'https://riksdagsmonitor.com/a', cancelUrl: 'https://riksdagsmonitor.com/b',
     });
     expect(noUrl).toMatchObject({ ok: false, reason: 'unavailable' });
+  });
+});
+
+describe('createStripePortFromEnv', () => {
+  const SECRETS: Record<string, string> = {
+    STRIPE_SECRET_KEY: SECRET,
+    STRIPE_PRICE_MONTHLY: PRICES.monthly,
+    STRIPE_PRICE_YEARLY: PRICES.yearly,
+  };
+
+  it('uses the Stripe secrets when all three are set', async () => {
+    const { fetchFn, calls } = fakeFetch(200, { id: PRICES.monthly });
+    const port = createStripePortFromEnv((name) => SECRETS[name], fetchFn);
+    expect(await port.ping()).toEqual({ ok: true, value: null });
+    expect(calls[0]?.headers.Authorization).toBe(`Bearer ${SECRET}`);
+  });
+
+  it.each(Object.keys(SECRETS))('without %s: every call is unavailable and nothing is sent to Stripe', async (missing) => {
+    const { fetchFn } = fakeFetch(200, { id: PRICES.monthly });
+    const port = createStripePortFromEnv((name) => (name === missing ? ' ' : SECRETS[name]), fetchFn);
+    expect(await port.ping()).toEqual({ ok: false, reason: 'unavailable', status: 0 });
+    expect(fetchFn).not.toHaveBeenCalled();
   });
 });
 
