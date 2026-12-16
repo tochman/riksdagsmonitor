@@ -2,17 +2,20 @@
 
 ## Run Record
 
-- Date: 2026-12-08
-- Commit: 5e1141860464b7215e1f0afc279873f4404ce7df
-- Intent: dashboard-value-review (US-0106 subscriber value review of each of the 14 dashboards, with partly free member and minister profiles; depth Standard)
-- Store status before run: STALE (focused scan by intent design-overhaul at commit `418d9609`, 2026-12-06); breadth: focused scan of the dashboard pages, the dashboard framework and views, the older dashboard modules, the subscriber gate, the dashboard summaries step and the shape of the CIA exports
+- Date: 2026-12-15
+- Commit: 3febb0f3ce63c6601f0ec26e14c8206dcd46ddd6
+- Intent: article-feed (US-0210: a machine-readable feed of published articles with evidence, and signed change notices sent by the deploy, for the publication Torgny; scope express, depth Minimal)
+- Store status before run: STALE (focused scan by intent specialist-agents at commit `418f9b25`, 2026-12-14); breadth: focused scan of the newsroom pipeline, the article aggregator and pages, the article list, RSS, the build steps and the newsroom workflow
 - Performed by: developer agent alone (collaborators off), covering both the scan and the synthesis
-- Scan handoff: `aidlc/spaces/default/intents/261208-dashboard-value-review/inception/reverse-engineering/developer-scan.md`
-- Write behaviour: focused merge. Prose from the earlier runs is kept outside the re-scanned area; sections, rows and notes marked *(2026-12-08)* come from this run. The 2026-12-06 analyzed paths could not be re-verified by this run, so they are now recorded under `shallow.paths` together with the earlier shallow paths.
-- Working tree note: the scan read files as they are on disk. Only AI-DLC record files were uncommitted at the time; none of the analyzed paths differed from `HEAD`. Data files were read by header line, row count and targeted searches, never opened whole.
+- Scan handoff: `aidlc/spaces/default/intents/261215-article-feed/inception/reverse-engineering/developer-scan.md`
+- Write behaviour: focused merge. Prose from the earlier runs is kept outside the re-scanned area; sections, rows and notes marked *(2026-12-15)* come from this run. The 2026-12-14 analyzed paths that this run did not read are now recorded under `shallow.paths` together with the earlier shallow paths.
+- Branch note: the checkout was behind `origin/main` (`3f45a81a13`), where the work will be built. Facts marked **[origin/main]** were read there with git and are not covered by the fingerprint. `.github/workflows/deploy-netlify.yml` and `scripts/probe-mermaid.sh` exist only there and were skimmed.
+- Working tree note: none of the analyzed paths had uncommitted changes. No tests, builds or project programs were run.
 
 ### Previous runs
 
+- 2026-12-14, commit `418f9b2590a073208d5c5a6e8efcb69eedf5f273`, intent specialist-agents, focused scan of the old newsroom: the download and fetch CLIs, the MCP client, the aggregator, validators and renderer, the news index generator, the gh-aw prompts, three news workflows, the PR fallback, the pre-warm action, the MCP config and the article-type registry (fingerprint `781266ef450d50cb86504786ac18d645d912d668`).
+- 2026-12-08, commit `5e1141860464b7215e1f0afc279873f4404ce7df`, intent dashboard-value-review, focused scan of the dashboard pages, the dashboard framework and views, the older dashboard modules, the subscriber gate, the dashboard summaries step and the shape of the CIA exports (fingerprint `42b7cce76f66e31992839964c89eeee81932b5d3`).
 - 2026-12-06, commit `418d96093858c2b8689ea61f419ffc44a1be436b`, intent design-overhaul, focused scan of the pages, styles, page frame and interface languages (fingerprint `fa97771a0666c360ae5145bd436ec11a07baf8cc`).
 - 2026-12-04, commit `7013442c526d635cef025a1adf1f30262429c29c`, intent legacy-discovery, full scan of `./` at Comprehensive depth.
 
@@ -21,10 +24,90 @@
 ```yaml
 scope_version: 1
 kind: partial
-intent: dashboard-value-review
-fingerprint: 42b7cce76f66e31992839964c89eeee81932b5d3
+intent: article-feed
+fingerprint: 53bc346d745b12fda55e58d75a2df65c47cb1bbd
 analyzed:
   paths:
+    - scripts/newsroom/analyse.ts
+    - scripts/newsroom/collect.ts
+    - scripts/newsroom/analyse/
+    - scripts/newsroom/publish/
+    - scripts/newsroom/bundle/
+    - scripts/newsroom/shared/
+    - scripts/newsroom/run-log/run-log.ts
+    - scripts/newsroom/run-log/journal.ts
+    - scripts/newsroom/translate/translator.ts
+    - scripts/newsroom/translate/types.ts
+    - scripts/newsroom/translate/front-matter.ts
+    - scripts/newsroom/translate/check.ts
+    - scripts/render-lib/article-pages.ts
+    - scripts/render-lib/article-translation.ts
+    - scripts/render-lib/article.ts
+    - scripts/render-lib/newsroom-dates.ts
+    - scripts/render-lib/aggregator/aggregate.ts
+    - scripts/render-lib/aggregator/order.ts
+    - scripts/render-lib/aggregator/sources-appendix.ts
+    - scripts/render-lib/aggregator/per-document.ts
+    - scripts/render-lib/aggregator/frontmatter.ts
+    - scripts/render-lib/aggregator/pipeline.ts
+    - scripts/render-lib/aggregator/cleaning/link-rewriting.ts
+    - scripts/aggregate-analysis.ts
+    - scripts/render-articles.ts
+    - scripts/extract-news-metadata.ts
+    - scripts/generate-rss.ts
+    - scripts/rss/
+    - scripts/minify-dist.ts
+    - .github/workflows/newsroom.yml
+    - netlify.toml
+    - package.json
+    - vite.config.js
+  components:
+    - Newsroom Pipeline
+    - Article Aggregator and Renderer
+shallow:
+  paths:
+    - scripts/newsroom/
+    - scripts/render-lib/aggregator/
+    - scripts/render-lib/jsonld.ts
+    - scripts/render-lib/constants.ts
+    - scripts/render-lib/url-helpers.ts
+    - scripts/vite-plugin-static-pages.js
+    - data/news-articles.json
+    - .github/workflows/deploy-netlify.yml
+    - scripts/probe-mermaid.sh
+    - RELEASE_PROCESS.md
+    - tests/newsroom/
+    - tests/workflows/
+    - tests/render-lib/
+    - scripts/download-parliamentary-data/
+    - scripts/download-parliamentary-data.ts
+    - scripts/mcp-client/
+    - scripts/mcp-client.ts
+    - scripts/mcp-query-cli.ts
+    - scripts/analysis-reader.ts
+    - scripts/validate-article.ts
+    - scripts/generate-news-indexes.ts
+    - scripts/generate-news-indexes/index.ts
+    - scripts/check-analysis-language.ts
+    - scripts/validate-news-translations.ts
+    - scripts/scb-fetch.ts
+    - scripts/riksbank-fetch.ts
+    - scripts/imf-fetch.ts
+    - scripts/fetch-voting-records.ts
+    - scripts/fetch-calendar.ts
+    - .github/workflows/news-realtime-monitor.md
+    - .github/workflows/news-translate.md
+    - .github/workflows/news-election-cycle.md
+    - .github/workflows/news-pat-pr-fallback.yml
+    - .github/actions/news-prewarm/
+    - .github/prompts/README.md
+    - .github/prompts/00-base-contract.md
+    - .github/prompts/02-mcp-access.md
+    - .github/prompts/03-data-download.md
+    - .github/prompts/04-analysis-pipeline.md
+    - .github/prompts/06-article-generation.md
+    - .github/copilot-mcp.json
+    - analysis/article-types.json
     - dashboards/
     - dashboard/
     - politician-dashboard.html
@@ -37,15 +120,6 @@ analyzed:
     - scripts/build-dashboard-summaries/
     - scripts/build-dashboard-summaries.ts
     - cia-data/
-  components:
-    - Dashboard Pages and Hub
-    - Subscriber Access Gates
-    - Dashboard Framework and Views
-    - Dashboard Chart Modules
-    - Dashboard Summaries Builder
-    - CIA Data Exports
-shallow:
-  paths:
     - styles.css
     - styles/foundation/
     - i18n/
@@ -126,9 +200,7 @@ shallow:
     - political-intelligence.html
     - sitemap.html
     - supabase/functions/
-    - vite.config.js
     - vitest.config.js
-    - package.json
     - tests/design-foundation/
     - tests/public-pages/
     - tests/dashboard-framework/
@@ -136,4 +208,19 @@ shallow:
     - tests/dashboard-summaries/
     - tests/members/
     - cypress/e2e/
+    - scripts/render-lib/
+    - scripts/generate-news-indexes/
+    - scripts/analysis-reader/
+    - scripts/analysis-references.ts
+    - scripts/imf-fetch/
+    - scripts/fetch-calendar/
+    - scripts/parliamentary-data/
+    - scripts/validators/article/
+    - scripts/scb-client.ts
+    - scripts/agentic/
+    - .github/prompts/
+    - .github/actions/news-resolve-inputs/
+    - .github/workflows/
+    - analysis/methodologies/
+    - tests/
 ```

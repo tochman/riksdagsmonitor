@@ -1,6 +1,6 @@
 # Architecture: riksdagsmonitor
 
-> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`. The Presentation Layer section and Transactions 4 and 5 come from the focused scan at commit `418d9609` (2026-12-06). The Dashboards Layer section and Transactions 6 to 8 come from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The rest is from the full scan at `7013442c` and was not re-verified.
+> Component names below match `component-inventory.md`. Technology versions are in `technology-stack.md`. Documentation drift against `ARCHITECTURE.md` is assessed in `code-quality-assessment.md`. The Presentation Layer section and Transactions 4 and 5 come from the focused scan at commit `418d9609` (2026-12-06). The Dashboards Layer section and Transactions 6 to 8 come from the focused scan at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The Newsroom Layer section, Transaction 9 and notes marked *(2026-12-14)* come from the focused scan of the paused newsroom at commit `418f9b25` (2026-12-14, intent `specialist-agents`). The Article Publishing and Deploy Layer section, Transaction 10 and notes marked *(2026-12-15)* come from the focused scan at commit `3febb0f3` (2026-12-15, intent `article-feed`); facts marked **[origin/main]** come from `3f45a81a13`, which was ahead of that checkout. The rest is from the full scan at `7013442c` and was not re-verified.
 
 ## Architecture Analysis
 
@@ -12,7 +12,7 @@ Riksdagsmonitor is a **static-site system with a build-time content factory**. T
 2. **The visitor's browser**: TypeScript dashboards fetch CSVs and render charts.
 3. **External data providers**: the `riksdag-regering` MCP server, IMF, World Bank, SCB, Statskontoret, Riksbank, polling sites, and the CIA project's CSV exports on GitHub.
 
-The output is a tree of static files (HTML, CSS, JS bundles, CSV, XML) published to an S3 bucket behind CloudFront in us-east-1, with GitHub Pages as a disaster-recovery mirror deployed by `release.yml`.
+The output is a tree of static files (HTML, CSS, JS bundles, CSV, XML) published to an S3 bucket behind CloudFront in us-east-1, with GitHub Pages as a disaster-recovery mirror deployed by `release.yml`. *(2026-12-15)* The S3 and CloudFront path is no longer used: the only deploy is Netlify (`https://riksdagsmonitor.netlify.app`), through `deploy-netlify.yml` **[origin/main]**.
 
 ### Architectural Style
 
@@ -110,13 +110,13 @@ Text fallback:
 
 ### Data Flow
 
-1. **Parliamentary data in.** `scripts/download-parliamentary-data.ts` (implementation in `scripts/download-parliamentary-data/` and `scripts/parliamentary-data/`) calls MCP tools such as `search_dokument`, `get_dokument_innehall`, and `search_voteringar`. A JSON-RPC 2.0 session runs with retry, timeout, and an error envelope. Results are persisted under `analysis/daily/<date>/<subfolder>/documents/` plus a `data-download-manifest.md`. Failed calls are queued in `data/mcp-retry-queue.json`.
+1. **Parliamentary data in.** `scripts/download-parliamentary-data.ts` (implementation in `scripts/download-parliamentary-data/` and `scripts/parliamentary-data/`) calls MCP tools such as `search_dokument`, `get_dokument_innehall`, and `search_voteringar`. A JSON-RPC 2.0 session runs with retry, timeout, and an error envelope. Results are persisted under `analysis/daily/<date>/<subfolder>/documents/` plus a `data-download-manifest.md`. Failed calls are queued in `data/mcp-retry-queue.json`. *(2026-12-14)* The download is a plain CLI with no AI; it also writes every raw response to `analysis/data/mcp-responses/`. Details in Newsroom Layer.
 2. **Economic context in.** `scripts/check-imf-connectivity.ts` writes `data/imf-context.json` or `data/imf-unavailable.flag` before each run (pre-warm action `.github/actions/news-prewarm`). Other clients (World Bank, SCB, Riksbank, Statskontoret, polling) write context JSON for the agent to cite.
-3. **Analysis.** The Claude agent follows `.github/prompts/00` to `07` and `analysis/methodologies` and `analysis/templates`, writing 9 or 14 or more artifacts per run.
-4. **Gate.** `scripts/agentic/analysis-gate.ts` runs 10 check groups (artifact existence, per-document coverage, no-stubs, evidence citations, Mermaid validity, Pass-2 evidence, Family C and D structure, PIR status, Statskontoret evidence). A failure blocks article generation.
-5. **Publish.** `aggregate-analysis.ts` writes `article.md`. `render-articles.ts` uses unified/remark/rehype with a custom sanitise schema to write `news/<date>-<slug>-<lang>.html`. Index, RSS, sitemap, and chrome normalisers run in `prebuild`. A single PR per article type is opened through safe outputs. `news-pat-pr-fallback.yml` is the host-side PAT fallback.
+3. **Analysis.** The Claude agent follows `.github/prompts/00` to `07` and `analysis/methodologies` and `analysis/templates`, writing 9 or 14 or more artifacts per run. *(2026-12-14)* The prompts at `418f9b25` require 23 artifacts plus one per document.
+4. **Gate.** `scripts/agentic/analysis-gate.ts` runs 10 check groups (artifact existence, per-document coverage, no-stubs, evidence citations, Mermaid validity, Pass-2 evidence, Family C and D structure, PIR status, Statskontoret evidence). A failure blocks article generation. *(2026-12-14)* In the workflows the gate runs as inline bash from `05-analysis-gate.md` (13 checks); `validate-article.ts` and `check-analysis-language.ts` are its checks 12 and 13.
+5. **Publish.** `aggregate-analysis.ts` writes `article.md`. `render-articles.ts` uses unified/remark/rehype with a custom sanitise schema to write `news/<date>-<slug>-<lang>.html`. Index, RSS, sitemap, and chrome normalisers run in `prebuild`. A single PR per article type is opened through safe outputs. `news-pat-pr-fallback.yml` is the host-side PAT fallback. *(2026-12-14)* The aggregator publishes every root `.md` in the folder, not only the ordered ones, and the renderer defaults to English and Swedish; see Newsroom Layer.
 6. **Dashboards data.** `update-cia-csv-data.yml` refreshes `cia-data/**` daily from `Hack23/cia` and opens a PR. At deploy, `bake-stats-html.ts` bakes CIA stats into `index*.html`. In the browser, `src/browser/shared/data-loader.ts` fetches CSVs with 3 retries, exponential backoff, and a `localStorage` cache (default TTL 7 days) with quota eviction. *(2026-12-08)* `prebuild` step 13 (`scripts/build-dashboard-summaries.ts`) turns the 14 MB ballot export, the 11 MB committee decisions, the member export, the minister roles and the yearly committee documents into five small CSVs under `cia-data/summaries/`, which the four free views load; the framework loader asks each URL once (`retries: 1`) and offers Try again.
-7. **Deploy.** `deploy-s3.yml` (manual `workflow_dispatch` since 2026-05-17) runs the full prebuild, the Vite build, `minify-dist.ts`, then `scripts/deploy-s3.sh` (sync with cache headers) using OIDC role `GithubWorkFlowRole`. `release.yml` (manual) builds an SBOM and SLSA attestations, deploys GitHub Pages, and publishes to npm with provenance.
+7. **Deploy.** `deploy-s3.yml` (manual `workflow_dispatch` since 2026-05-17) runs the full prebuild, the Vite build, `minify-dist.ts`, then `scripts/deploy-s3.sh` (sync with cache headers) using OIDC role `GithubWorkFlowRole`. `release.yml` (manual) builds an SBOM and SLSA attestations, deploys GitHub Pages, and publishes to npm with provenance. *(2026-12-15)* Replaced for the site by `deploy-netlify.yml` **[origin/main]**; `deploy-s3.yml` remains unused. See Article Publishing and Deploy Layer.
 
 ### Key Design Decisions
 
@@ -149,6 +149,94 @@ Text fallback:
 - Remove legacy and orphan scripts (see `component-inventory.md`, Legacy and Orphan Scripts).
 - *(2026-12-08)* Extend the `DashboardView` contract (summary, data date, citation, drill-down, related links) so the board parts are built once; move each older module's useful charts into views and delete invented data (Risk, Coalitions, Unusual activity fallbacks).
 - *(2026-12-08)* Carry each source's latest date (for example the newest `vote_date`, `year` or `public_date`) into the summaries, so the data date shown is the data's and never today's.
+- *(2026-12-14)* Make the aggregator publish only what the order list names (or have the gate reject other root files), and give a whole-article translation a sanctioned carrier before a Swedish article body is rendered.
+- *(2026-12-14)* Record the newsroom pause in the workflow files: 13 of 14 `news-*.md` sources and their `.lock.yml` still declare a schedule.
+
+## Newsroom Layer: Collect, Analyse, Gate, Aggregate, Render, PR *(2026-12-14)*
+
+> From the focused scan at commit `418f9b25` (2026-12-14). Covers what intent `specialist-agents` replaces or reuses. `scripts/parliamentary-data/`, `scripts/validators/article/` and `scripts/agentic/` were skimmed only.
+
+### Run shape today
+
+One gh-aw workflow per article type (14 `news-*.md` sources compiled to `.lock.yml`) runs one Copilot-engine agent on `claude-opus-5.5` for up to 60 minutes. The agent does everything: it calls the download CLI and fetch CLIs through `bash`, calls MCP tools through the gh-aw MCP gateway, writes every analysis file with the `edit` tool, runs the gate, the aggregator, the validator and the renderer, commits, and asks safe outputs for one pull request. The deterministic parts are the CLIs; the analysis, the gate's execution and the ordering of steps are prompt-driven (`.github/prompts/00` to `07`, `ext/`).
+
+### Collect
+
+| Source | How it is reached | Output |
+|---|---|---|
+| Riksdag and government documents, votes, speeches | `download-parliamentary-data.ts` → `scripts/parliamentary-data/` → `scripts/mcp-client/` → `riksdag-regering` MCP (Render) | `analysis/daily/<date>/<doc-type>/data-download-manifest.md`, `documents/<dok_id>.json`, full-text sidecars; `analysis/data/mcp-responses/<server>/<tool>/<id>.json` |
+| Votes per committee report | `fetch-voting-records.ts` → MCP `get_voting_group`, `search_voteringar` | `data/voteringar/<date>/<bet>.json`; `analysis/daily/<date>/<docType>/voting-records/` with `--persist` |
+| Calendar | `fetch-calendar.ts` → MCP `get_calendar_events`, riksdagen.se scrape fallback | `data/calendar/<from>_<to>.json`; pre-warm writes `data/runtime/calendar-status.json` |
+| IMF | `imf-fetch.ts` (Datamapper, SDMX with a subscription key) | stdout JSON; `analysis/data/imf/<indicator>/<country>.json` with `--persist` |
+| SCB | `scb-fetch.ts` → `scb-mcp.onrender.com` MCP | `analysis/data/scb/` with `--persist` |
+| Riksbank | `riksbank-fetch.ts` (three riksbank.se pages) | `analysis/data/riksbank/` with `--persist` |
+| World Bank | gh-aw `world-bank` MCP server only (`worldbank-mcp@1.0.1`) | agent-cited values |
+| Polling, Lagrådet, RSS | pre-warm action (`polling-fetch.ts`, `lagradet-fetch.ts`, `rss-watch.ts`) | `data/runtime/*.json` |
+
+The MCP client resolves its endpoint per call: `MCP_SERVER_URL`, else the gh-aw gateway when one is detected, else the Render URL. Outside gh-aw it calls Render directly with no token and no session handshake.
+
+### What gets published
+
+1. The agent writes root `*.md` artifacts and `documents/<dok_id>-analysis.md` into `analysis/daily/<date>/<sub>/`, snapshots Pass 1 into `pass1/` (gitignored) and rewrites in Pass 2.
+2. The bash gate (13 checks) must pass: all 23 files exist, per-document coverage, no stub markers, evidence per item, Mermaid, Pass-2 evidence, executive brief `## BLUF` and `## Decisions` with a publishable H1, Family D structure, PIR sidecar, full-text availability, supplementary artifacts, then `validate-article.ts` (check 12, after aggregation) and `check-analysis-language.ts` (check 13).
+3. `aggregate-analysis.ts` writes `article.md`: executive brief first, the Reader Intelligence Guide, the ordered sections, then every other root `.md` alphabetically, then the sources appendix.
+4. `render-articles.ts` writes `news/<date>-<sub>-<lang>.html` for the requested languages (default `en,sv`; the workflows pass `--lang all`). Non-English pages keep the English body with a localized lead and SEO from `executive-brief_<lang>.md` when it exists.
+5. The agent commits and calls `safeoutputs___create_pull_request` once; a failed call is recovered by `news-pat-pr-fallback.yml` from a git bundle.
+
+### Translation today
+
+`news-translate.md` (Sonnet 4.6, three runs a day) is the only writer of `executive-brief_<lang>.md`. A shell step builds a worklist of English briefs whose 13 targets are missing or lack the `<!-- source-sha: <commit> -->` marker of the brief's last commit; the agent translates, validates with `validate-executive-brief-translations.ts`, post-processes titles and opens one PR. No step translates the article body.
+
+*(2026-12-15)* This section describes the old newsroom. Its workflows no longer have a schedule; the Newsroom Pipeline below replaces them.
+
+## Article Publishing and Deploy Layer *(2026-12-15)*
+
+> From the focused scan at commit `3febb0f3` (2026-12-15, intent `article-feed`). `scripts/newsroom/{budget,claude,collect}/` and everything marked **[origin/main]** about the deploy were skimmed only.
+
+### From documents to a pull request
+
+`newsroom.yml` is started by hand and has three jobs. Each hands its run folder to the next as a workflow artifact, kept 90 days.
+
+| Job | What it does | What it leaves behind |
+|---|---|---|
+| collect | Fetches documents and context for a period; no AI | `bundle.json` (with the covered `window`), `<type>/documents.json`, `context/<name>.json`, `run-log.json` |
+| analyse | Specialists read the bundle, a writer makes the article, a gate checks it with one repair, then it is translated. The only job with the Claude key | `handoffs/<type>/<role>.json`, `articles/<type>/` (parts, `article.md`, `article.sv.md`), outcomes in the run log |
+| publish | Rebuilds and checks the article and its pages, then opens one pull request per date. The only job that may write to the repository | `analysis/daily/<date>/<type>/`, `news/<date>-<type>-{en,sv}.html` on the branch `newsroom/<date>` |
+
+Nothing merges by itself. The pull request text tells the maintainer to correct the part files and `article.sv.md`, not `article.md` or the pages, which are made from them.
+
+### What reaches the repository, and what does not
+
+| Information | During the run | In the repository |
+|---|---|---|
+| Article text, English and Swedish | yes | yes |
+| Title and description | yes | English in `executive-brief.md`, Swedish in the front matter of `article.sv.md` |
+| Findings with confidence, source, excerpt and link | `handoffs/` | no |
+| Covered period | `bundle.json`, `run-log.json` | no, only the run date |
+| Document titles and official links | `<type>/documents.json` | only where the article text has them |
+| Version, correction, withdrawal | none | none |
+
+Four rules decide which files can be published:
+
+- `PUBLISHED_FILE` (`analyse/outcome.ts:149`) accepts only `.md` files, at the top of the folder or in `documents/`.
+- `listPublished` (`analyse/files.ts`) throws on a file that is not a known part.
+- `isAllowedPath` (`publish/paths.ts:46`) stops the job for a change outside the date's article folders and pages.
+- The aggregator lists JSON files found in an article folder as sources, in `article.md` and on the page, so adding one changes the article.
+
+### Newsroom articles and older ones
+
+`isNewsroomDate` (`render-lib/newsroom-dates.ts`) splits the archive at 2026-12-15. From that date only files in the order list are published, and the Swedish page comes from `article.sv.md` alone. Before it, the Swedish page is the English body with a Swedish lead, and an `article.sv.md` is ignored.
+
+### From merge to live site [origin/main]
+
+1. A push to `main` runs Quality Checks. When it passes, `deploy-netlify.yml` starts; it can also be started by hand.
+2. `build` waits for the test workflow on the same commit, builds the whole site with no secrets, and keeps `dist/` for 3 days.
+3. `deploy` waits for the maintainer's approval in the environment `production`. It stops as "Superseded" if a newer commit is on `main`.
+4. It uploads a draft, probes it, records the live deploy as the restore target, publishes the same draft, checks the published id and probes production.
+
+The deploy job checks out only `tools/netlify-cli` and `scripts/probe-mermaid.sh`, installs no project dependencies, and can reach only GitHub, npm and Netlify hosts. It has no knowledge of which articles changed. A rollback is a restore made in Netlify, outside any workflow.
+
+`dist/` gets only what Vite emits, `public/`, and the files `postbuild` copies by name. `rss.xml` is one of them; `data/news-articles.json` is not.
 
 ## Presentation Layer: Pages, Frame, Styles and Languages
 
@@ -300,6 +388,8 @@ sequenceDiagram
 ```
 
 Text fallback: the scheduler triggers the compiled workflow. A pre-warm action installs dependencies, wakes the MCP server, and checks IMF reachability. The Claude agent downloads documents through the MCP client, fetches economic context, and writes analysis artifacts in two passes. The analysis gate validates them; on failure the agent repairs and retries, and on success the aggregator writes `article.md` and the renderer produces sanitised HTML in 14 languages. The changes leave through a single safe-output PR.
+
+*(2026-12-14)* Transaction 9 shows the same run in the detail found at `418f9b25`, including the pre-warm, the gateway, the 23 artifacts, the bash gate and the PR fallback.
 
 ### Transaction 2: Visitor opens the homepage and a dashboard loads
 
@@ -527,3 +617,93 @@ sequenceDiagram
 ```
 
 Text fallback: this is the target flow drawn on the boards, mapped to the parts that exist. Pressing a bar or a name on the Members or Ministers dashboard opens a drill-down panel (to be built) with a link to the full profile (to be built). The profile loads the basics from the public member and role CSVs and shows them to everyone. It then reads the access result: subscribers also get the figures from public CSVs and the member's per-vote record from the server-checked members' file; other visitors get one panel saying the stats and voting record are for subscribers, with Subscribe and Sign in. The figures from public CSVs are hidden only in the interface; the voting record is protected on the server.
+
+### Transaction 9: Old newsroom run, realtime monitor with PR fallback *(2026-12-14)*
+
+```mermaid
+sequenceDiagram
+  participant Sched as GitHub scheduler
+  participant Lock as news-realtime-monitor.lock.yml
+  participant Pre as news-prewarm action
+  participant Agent as Copilot agent (claude-opus-5.5)
+  participant GW as gh-aw MCP gateway
+  participant MCP as riksdag-regering MCP (Render)
+  participant DL as download-parliamentary-data.ts
+  participant FS as analysis/daily/DATE/SUB
+  participant Gate as bash gate (05-analysis-gate.md)
+  participant Agg as aggregate-analysis.ts
+  participant Val as validate-article.ts
+  participant Rend as render-articles.ts
+  participant SO as safe outputs
+  participant FB as news-pat-pr-fallback.yml
+
+  Sched->>Lock: cron 1000 and 1530 UTC weekdays
+  Lock->>Pre: npm ci, tools/list warm-up (6 tries, 20 s apart)
+  Pre->>MCP: JSON-RPC tools/list
+  MCP-->>Pre: tool list (or cold start)
+  Pre-->>Lock: data/imf-context.json, data/runtime/*.json
+  Lock->>Agent: prompts 00-07 plus ext/tier-c-aggregation
+  Agent->>GW: get_sync_status health gate
+  GW->>MCP: tools/call
+  Agent->>DL: bash call with date and limit 20
+  DL->>GW: tools/call get_propositioner, get_motioner, ...
+  GW->>MCP: tools/call
+  MCP-->>DL: documents
+  DL->>FS: data-download-manifest.md, documents/*.json
+  Agent->>FS: Pass 1, 23 artifacts plus documents/*-analysis.md
+  Agent->>FS: Pass 2 read-back and rewrite
+  Agent->>Gate: checks 1-11 and 13
+  alt a check fails
+    Gate-->>Agent: failure lines
+    Agent->>FS: fix artifacts
+  else all pass
+    Agent->>Agg: aggregate to article.md
+    Agg->>FS: article.md
+    Agent->>Val: check 12 on article.md
+    Agent->>Rend: render all 14 languages
+    Rend->>FS: news/DATE-SUB-LANG.html (14 files)
+    Agent->>SO: create_pull_request (max 1)
+  end
+  alt safe output fails or job times out
+    Lock-->>FB: workflow_run completed
+    FB->>FB: fetch bundle from agent artifact, push branch, open PR
+  end
+```
+
+Text fallback: the scheduler starts the compiled realtime-monitor workflow. The pre-warm action installs dependencies, wakes the Render MCP server with up to six `tools/list` calls, and writes IMF and runtime context files. The Opus agent checks MCP health through the gh-aw gateway, runs the download CLI (which calls the MCP tools through the same gateway) and writes the manifest and document JSON. It then writes the 23 artifacts and the per-document analyses in Pass 1, rewrites them in Pass 2, and runs the bash gate. On failure it fixes the artifacts; on success it aggregates `article.md`, validates it, renders 14 language pages and asks safe outputs for one pull request. If that call fails or the job runs out of time, the host-side fallback workflow recovers the commit from the agent's git bundle and opens the pull request.
+
+### Transaction 10: Newsroom article from run to live page *(2026-12-15)*
+
+```mermaid
+sequenceDiagram
+  participant M as Maintainer
+  participant C as newsroom.yml collect
+  participant A as newsroom.yml analyse
+  participant P as newsroom.yml publish
+  participant R as Repository main
+  participant B as deploy-netlify.yml build
+  participant D as deploy-netlify.yml deploy
+  participant N as Netlify
+
+  M->>C: start by hand
+  C->>A: run folder (bundle, documents, context, run log)
+  A->>A: specialists, writer, gate, translation
+  A->>P: run folder (handoffs, article parts, article texts)
+  P->>P: rebuild article and pages, compare, check
+  P->>R: pull request for the date (articles and pages only)
+  M->>R: review, correct, merge
+  R->>B: Quality Checks passed on main
+  B->>B: prebuild, vite build, postbuild, minify
+  B->>D: site-dist artifact
+  M->>D: approve environment production
+  alt a newer commit is on main
+    D->>D: stop as Superseded
+  else this is the newest commit
+    D->>N: upload draft
+    D->>N: probe draft
+    D->>N: publish the same draft
+    D->>N: verify and probe production
+  end
+```
+
+Text fallback: the maintainer starts the newsroom by hand. Collect writes the run folder, analyse adds the specialists' handoffs and the finished article, and publish rebuilds and checks the article before it opens a pull request with only the article folders and pages. The handoffs and the covered period stay in the run's artifacts. After review and merge, the passed Quality Checks run starts the Netlify workflow **[origin/main]**. It builds the whole site, waits for the maintainer's approval, and stops if a newer commit is on `main`. Otherwise it uploads a draft, probes it, publishes that same draft, and checks production.

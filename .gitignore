@@ -95,6 +95,9 @@ builds/
 analysis/daily/*/*/pass1/
 
 
+# Supabase CLI: local working files
+supabase/.temp/
+
 # BEGIN AI-DLC:gitignore
 # AI-DLC: local working files
 aidlc/active-space

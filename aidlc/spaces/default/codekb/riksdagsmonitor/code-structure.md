@@ -1,6 +1,6 @@
 # Code Structure: riksdagsmonitor
 
-> Snapshot: commit `7013442c`, 27,591 tracked files (full scan). The page, style, frame and i18n areas were re-scanned at commit `418d9609` (2026-12-06, intent `design-overhaul`). The dashboards, the subscriber gates, the dashboard framework and views, the summaries builder and `cia-data/` were re-scanned at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). Rows and trees marked *(2026-12-06)* or *(2026-12-08)* come from those scans; everything else is from the full scan. Components are described in `component-inventory.md`; the quality and freshness verdicts on documentation are in `code-quality-assessment.md`. This file maps **where things are**.
+> Snapshot: commit `7013442c`, 27,591 tracked files (full scan). The page, style, frame and i18n areas were re-scanned at commit `418d9609` (2026-12-06, intent `design-overhaul`). The dashboards, the subscriber gates, the dashboard framework and views, the summaries builder and `cia-data/` were re-scanned at commit `5e114186` (2026-12-08, intent `dashboard-value-review`). The newsroom scripts, prompts and workflows were re-scanned at commit `418f9b25` (2026-12-14, intent `specialist-agents`). Rows and trees marked *(2026-12-06)*, *(2026-12-08)* or *(2026-12-14)* come from those scans; everything else is from the full scan. Components are described in `component-inventory.md`; the quality and freshness verdicts on documentation are in `code-quality-assessment.md`. This file maps **where things are**.
 
 ## Repository Composition
 
@@ -153,6 +153,56 @@ Each row is one of the 14 dashboards in hub order. "Framework view" is the secti
 
 Member and minister profiles: no page, module or data step exists. The nearest existing parts are `members/voting-history/index.html` with `src/browser/members/voting-history.ts` and the nightly `scripts/build-members-content/`.
 
+## Newsroom Map *(2026-12-14)*
+
+Where each step of the old newsroom run lives, in run order. Line counts at `418f9b25`.
+
+| Step | Entry | Implementation | Writes |
+|---|---|---|---|
+| Pre-warm | `.github/actions/news-prewarm/action.yml` (419) | curl `tools/list`, `check-imf-connectivity.ts`, `polling-fetch.ts`, `calendar-fetch.ts`, `lagradet-fetch.ts`, `rss-watch.ts` | `data/imf-context.json`, `data/runtime/*.json` |
+| Inputs | `.github/actions/news-resolve-inputs/action.yml` (284) | shell | `ARTICLE_DATE`, `SUBFOLDER`, depth env |
+| Download | `scripts/download-parliamentary-data.ts` (shim) | `scripts/download-parliamentary-data/` (`cli.ts`, `args.ts`, `pre-article-analysis/index.ts`, `output-writer.ts`), `scripts/parliamentary-data/` | `analysis/daily/<date>/<type>/` manifest and `documents/`; `analysis/data/mcp-responses/` |
+| MCP access | `scripts/mcp-client.ts` (shim), `scripts/mcp-query-cli.ts` | `scripts/mcp-client/` (24 files, 2,152 lines: `config/`, `transport/`, `methods/`, `coverage.ts`) | none |
+| Other collectors | `scripts/imf-fetch.ts`, `scb-fetch.ts`, `riksbank-fetch.ts`, `fetch-voting-records.ts`, `fetch-calendar.ts` | `scripts/imf-fetch/` (12 files), `scripts/fetch-calendar/` (11 files), `scripts/scb-client.ts` | `analysis/data/{imf,scb,riksbank}/`, `data/voteringar/`, `data/calendar/` |
+| Analysis | `.github/prompts/04-analysis-pipeline.md` | the agent, with `analysis/methodologies/` (26 files, about 14.5k lines) and `analysis/templates/` (40) | root `*.md`, `documents/<dok_id>-analysis.md`, `pass1/` |
+| Gate | `.github/prompts/05-analysis-gate.md` (inline bash) | mirrored in `scripts/agentic/` | none |
+| Language check | `scripts/check-analysis-language.ts` | single file | none |
+| Aggregate | `scripts/aggregate-analysis.ts` | `scripts/render-lib/aggregator/` (`aggregate.ts`, `order.ts`, `frontmatter.ts`, `per-document.ts`, `reader-guide*.ts`, `sources-appendix.ts`, `cleaning/`, `seo/`) | `analysis/daily/<date>/<sub>/article.md` |
+| Validate | `scripts/validate-article.ts` (shim) | `scripts/validators/article/` | none (exit code) |
+| Render | `scripts/render-articles.ts` | `scripts/render-lib/` (67 files, 12,508 lines: `article.ts`, `article-brief-lead.ts`, `markdown/`, `chrome/`) | `news/<date>-<sub>-<lang>.html` |
+| News index | `scripts/generate-news-indexes.ts` | `scripts/generate-news-indexes/` (34 files) | `news/index.html` |
+| Translate | `.github/workflows/news-translate.md` | worklist shell step, `validate-executive-brief-translations.ts`, `postprocess-translated-brief.ts` | `executive-brief_<lang>.md` |
+| PR | `.github/prompts/07-commit-and-pr.md` | gh-aw safe outputs; `news-pat-pr-fallback.yml` with `scripts/gh-aw-pat-pr-fallback.sh` | one PR |
+
+Registry: `analysis/article-types.json` (14 types with `subfolder`, `lookbackDays`, `articleWordFloor`, `coreLanguages: [en, sv]`, `extraArtifacts`, `cronExpression`, `dispatchOnly`, plus `electionCycles` and `horizonBands`).
+
+## Newsroom Pipeline and Article Output Map *(2026-12-15)*
+
+From the focused scan at commit `3febb0f3`. The table above describes the old newsroom; this is the one that replaced it.
+
+| Part | Where | Role |
+|---|---|---|
+| Workflow | `.github/workflows/newsroom.yml` | Three jobs: collect, analyse, publish; started by hand |
+| Entry files | `scripts/newsroom/collect.ts`, `analyse.ts`, `publish/prepare.ts`, `publish/push.ts` | One per job; publish has two steps, and only `push.ts` gets the token |
+| Collect | `scripts/newsroom/collect/` (skimmed) | Documents, context digests, election result |
+| Bundle contract | `scripts/newsroom/bundle/` | Types, guards and readers for the files between collect and analyse |
+| Analyse | `scripts/newsroom/analyse/` | `roles/*.md` guides, `specialist.ts`, `handoff.ts`, `writer.ts`, `gate.ts`, `references.ts`, `parts.ts`, `files.ts`, `outcome.ts` |
+| Translate | `scripts/newsroom/translate/` | Swedish text and its comparison with the English one |
+| Publish | `scripts/newsroom/publish/` | `plan.ts`, `article.ts`, `page-check.ts`, `paths.ts`, `git.ts`, `github.ts`, `pull-request-text.ts` |
+| Shared | `scripts/newsroom/shared/`, `run-log/`, `budget/`, `claude/` | Types, clock, run log and call journal, cost limit, Claude client |
+| Article text | `scripts/aggregate-analysis.ts`, `scripts/render-lib/aggregator/` | Parts to `article.md` |
+| Article pages | `scripts/render-articles.ts`, `scripts/render-lib/article-pages.ts`, `article-translation.ts`, `article.ts` | `article.md` and `article.sv.md` to `news/*.html` |
+| Cut-off date | `scripts/render-lib/newsroom-dates.ts` | Which rules an article's date gets |
+| Article list | `scripts/extract-news-metadata.ts` | `news/**/*.html` to `data/news-articles.json` |
+| RSS | `scripts/generate-rss.ts`, `scripts/rss/` | `news/*.html` to `rss.xml`, `rss_sv.xml` |
+| Deploy **[origin/main]** | `.github/workflows/deploy-netlify.yml`, `scripts/probe-mermaid.sh`, `tools/netlify-cli/`, `netlify.toml` | Build, approval, draft, probe, publish |
+
+Article names on **[origin/main]**:
+
+- 245 source folders `analysis/daily/<date>/<type>/`, 28 of them one or two levels deeper (such as `election-cycle/next`). The page name is the date and the path joined with hyphens.
+- 523 English and 523 Swedish pages at the top of `news/`. 278 English pages (February to April 2026) have no source folder.
+- Exceptions to `<date>-<type>-<lang>.html`: five slugs with a month and no day (`2026-02-week-ahead` and four more), `2026-05-04-realtime-pulse.html` with `_sv.html`, and the folder `news/2026-05-08-realtime-pulse/`.
+
 ## File Classification (hand-written code)
 
 | Category | Examples | Approx. count |
@@ -206,7 +256,7 @@ The repository holds four documentation layers with different audiences. Line co
 ### Layer 2: Agent and automation documentation (`.github/`)
 
 - `.github/workflows/README.md` plus the 14 `news-*.md` agentic workflow sources (each about 350 lines of prompt and config; `news-translate.md` is 627)
-- `.github/prompts/` (00 to 07 plus `ext/`, `seo-metadata-contract.md`; about 2.8k lines): the binding news-generation contract imported by every news workflow
+- `.github/prompts/` (00 to 07 plus `ext/`, `seo-metadata-contract.md`; about 2.8k lines): the binding news-generation contract imported by every news workflow. *(2026-12-14)* The 10 top-level files are 2,385 lines; with `ext/` there are 13 files.
 - `.github/aw/ECONOMIC_DATA_CONTRACT.md`, `SANDBOX_COMMIT_HANDOFF.md`
 - `.github/agents/` (24 agents plus README) and `.github/skills/` (92 skills plus README, `gh-aw-README.md`): Copilot personas and skill packs (ISMS, journalism, political science, gh-aw)
 - `.github/copilot-instructions.md` (308), `.github/copilot-mcp.README.md`
@@ -215,7 +265,7 @@ The repository holds four documentation layers with different audiences. Line co
 ### Layer 3: Analysis knowledge base (`analysis/`, hand-maintained parts)
 
 - `analysis/README.md` (919): artifact taxonomy and on-disk layout
-- `analysis/methodologies/` (23 files, about 13.4k lines): political risk, SWOT, threat, classification, style guide, OSINT tradecraft, synthesis, IMF and World Bank mappings, and others
+- `analysis/methodologies/` (23 files, about 13.4k lines; *(2026-12-14)* 26 files, about 14.5k lines, including `base-rates/` JSON and `artifact-catalog.md`): political risk, SWOT, threat, classification, style guide, OSINT tradecraft, synthesis, IMF and World Bank mappings, and others
 - `analysis/templates/` (40 files): one template per artifact type
 - `analysis/imf/`, `analysis/worldbank/`, `analysis/statskontoret/`, `analysis/data/`, `analysis/reference/` (ISMS adaptations), `analysis/weekly|monthly/README.md`, `analysis/audits/` (including a 15,898-line generated `headers-footers-inventory.md`)
 - `analysis/article-types.json`: article type registry (machine-read)

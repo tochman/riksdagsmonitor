@@ -28,7 +28,7 @@
     "slug": "dashboard-value-review",
     "dirName": "261208-dashboard-value-review",
     "scope": "ui-redesign",
-    "status": "in-flight",
+    "status": "complete",
     "request": "c70e00b4"
   },
   {
@@ -38,6 +38,14 @@
     "scope": "infra",
     "status": "complete",
     "request": "3b529477"
+  },
+  {
+    "uuid": "01a27534-b4fb-777d-ab15-286001efbe68",
+    "slug": "specialist-agents",
+    "dirName": "261214-specialist-agents",
+    "scope": "feature",
+    "status": "complete",
+    "request": "0f6a9e24"
   },
   {
     "uuid": "01a27a8e-a4f1-7bcd-b868-eed3b5504396",
