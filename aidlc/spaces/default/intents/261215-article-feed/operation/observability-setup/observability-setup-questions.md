@@ -4,6 +4,7 @@ Already settled:
 
 - **During a deploy:** the deploy checks the diagrams, the security headers and the published version, and GitHub emails the maintainer when a run fails.
 - **Between deploys:** Lighthouse runs every Monday. Nothing checks the feed.
+  - Corrected 2026-12-16: Lighthouse is switched off in GitHub, so nothing checks the site between deploys.
 - **Who is told:** the maintainer. There is nobody else to escalate to.
 - **Logs:** the deploy's log in GitHub. The site is static and has no server of its own, so there is nothing to trace.
 

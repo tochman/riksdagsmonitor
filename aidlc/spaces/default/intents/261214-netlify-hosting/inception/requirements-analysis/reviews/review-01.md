@@ -1,0 +1,22 @@
+## Review
+
+**Verdict:** READY
+**Reviewer:** aidlc-product-lead-agent
+**Date:** 2026-12-14T13:00:59Z
+**Iteration:** 1
+**Verdict Dictated:** no
+
+### Findings
+
+| ID | Severity | Location | Finding | Required action | Status |
+|---|---|---|---|---|---|
+| R-01 | Major | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > NFR7 Concurrency, FR1.2 | Every merge waits for the maintainer's approval, which can take days. NFR7 says a later merge "queues behind" an earlier one. GitHub concurrency groups keep only one pending run, so a middle run is silently cancelled. Nothing says what happens if the maintainer approves an older merge after a newer one has landed. Production could be moved back to an older commit, or an approval could be lost. | State the rule for several waiting merges. For example: only the newest `main` commit may publish, an older run that is approved after a newer merge exits without publishing, or the maintainer may deliberately approve an older one. Add a Given/When/Then for it. | New |
+| R-02 | Major | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > Open Questions OQ1, OQ3, OQ4 | Three open questions carry decisions that engineering needs. OQ1 (Stripe live or test keys) decides what the FR6.1 billing-checkout check actually proves. OQ3 (which existing document holds the FR5.1 setup steps) decides where FR5 is delivered. OQ4 (which branch carries the pull request) decides where the work lands. All three are left open, although the stage's own Q&A was the place to settle them. | Answer them with the maintainer at this gate, or record each as an assumption with a default. For example: test keys first, then live keys before the work is called Done. Name the document for FR5. Name the branch. | New |
+| R-03 | Minor | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > FR1.5, NFR4 | "Publish that same draft deploy by its deploy id" is the core integrity promise, but the mechanism is unstated. The Netlify CLI's `deploy` does not publish an existing draft by id, so this probably needs the Netlify API's restore or publish call. If design finds it unavailable, NFR4 breaks. | Add an assumption that the mechanism exists and must be confirmed at design. Say what the fallback is if it does not, for example upload with `--prod` again after the probe, which relaxes NFR4. | New |
+| R-04 | Minor | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > FR1 acceptance criteria (rejected or never approved) | The criterion says "when it times out or is cancelled", but no timeout is defined. GitHub environment approvals wait up to 30 days. NFR6 only covers build time. | Define the maximum wait, or accept the GitHub default and say so. | New |
+| R-05 | Minor | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > FR3.2, FR4 | The `/api/*` rule and the Supabase settings in the repository (`supabase/config.toml` still points at `https://riksdagsmonitor.com`) change only once a real project reference exists. The requirements do not say what is committed before then, or in what order. A merge before the project exists would forward `/api/*` to a dead address. | State the order: the project reference is committed in the same pull request as, or after, the maintainer's Supabase setup. Or state that FR3.2 and FR4.1 are held until then. | New |
+| R-06 | Minor | aidlc/spaces/default/intents/261214-netlify-hosting/inception/requirements-analysis/requirements.md > FR2 and story US-0906 criterion 4 | The story says a pull request gets a preview address when opened. FR2 now requires the maintainer's approval first. This follows the maintainer's answer to Q3, but the story text and the delivered behaviour differ, and FR7 does not call this out. | Note the deliberate difference in FR7 or the story's notes. Then ticking the story's criterion 4 does not raise questions. | New |
+
+### Summary
+
+The requirements are clear and testable, and they trace to the story, the Q&A and the approved practices. Scope and out-of-scope are well bounded, and A3 (no cookie `Domain`) is confirmed by the code. Engineering can start. The two points to weigh before approving are how several merges waiting for approval behave (NFR7) and the unanswered OQ1, OQ3 and OQ4.

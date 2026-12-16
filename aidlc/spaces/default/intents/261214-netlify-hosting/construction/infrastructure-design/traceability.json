@@ -1,0 +1,229 @@
+{
+  "stage": "infrastructure-design",
+  "upstream_ids": [
+    "NFR6.1",
+    "NFR6.3",
+    "NFR6.2",
+    "NFR6.4",
+    "NFR8.1",
+    "NFR8.2",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR2.1",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR2.7",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR10.1",
+    "NFR10.2",
+    "NFR10.3",
+    "NFR7.1",
+    "NFR7.2",
+    "NFR7.3",
+    "NFR7.4",
+    "NFR7.5",
+    "NFR5.1",
+    "NFR5.8",
+    "NFR5.4",
+    "NFR5.7",
+    "NFR5.3",
+    "NFR5.5",
+    "NFR5.6"
+  ],
+  "coverage": [
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "cicd-pipeline: build job on ubuntu-26.04, timeout-minutes 90"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "cicd-pipeline: step 8, approval of environment production between jobs"
+    },
+    {
+      "id": "NFR6.3",
+      "status": "OK",
+      "target": "cicd-pipeline: deploy job timeout-minutes 30, netlify deploy uploads changed files"
+    },
+    {
+      "id": "NFR6.4",
+      "status": "OK",
+      "target": "cicd-pipeline: site-dist retention-days 3 (infrastructure Q3 replaces NFR6.4's 1 day, see Changes to upstream figures), re-run on expiry"
+    },
+    {
+      "id": "NFR8.1",
+      "status": "OK",
+      "target": "infrastructure-specification: Netlify site builds stopped; cicd-pipeline step 13 --no-build"
+    },
+    {
+      "id": "NFR8.2",
+      "status": "OK",
+      "target": "cicd-pipeline: deploy job downloads site-dist, never builds"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "cicd-pipeline: actions pinned to the SHAs already used in .github/workflows"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "cicd-pipeline: Network access table, harden-runner block per job, CYPRESS_INSTALL_BINARY=0; *.netlify.app accepted risk (infrastructure Q1)"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "cicd-pipeline: tools/netlify-cli lockfile, step 11 npm ci --ignore-scripts, Dependabot entry"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "cicd-pipeline: workflow permissions contents: read"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "cicd-pipeline: no job widens permissions"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "infrastructure-specification: GitHub environment production holds NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "cicd-pipeline: step 13 jq takes deploy_id and deploy_url; monitoring-design: named summary fields only"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "cicd-pipeline: 90-day token, step 12 pre-flight, renewal reminder; monitoring-design: token renewal alert"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "infrastructure-specification: /api/* on the same address, cookies without Domain unchanged"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "infrastructure-specification: headers from netlify.toml on the Netlify site"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "cicd-pipeline: environment settings, maintainer reviewer, self-review allowed, main only"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "cicd-pipeline: secrets mapped only on steps 12, 13, 15, 16 of the deploy job"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "N/A",
+      "target": "no pull request previews in this work (nfr-design Q1); no pull_request trigger"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "cicd-pipeline: deploy job if ref is main, push or workflow_dispatch, plus environment branch policy"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "cicd-pipeline: step 15 restoreSiteDeploy with step 13 deploy_id; Publish fallback with the same dist/"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "cicd-pipeline: step 16 getSite published_deploy.id compared; monitoring-design metric"
+    },
+    {
+      "id": "NFR10.1",
+      "status": "OK",
+      "target": "cicd-pipeline: files list; Normal change approved by the maintainer"
+    },
+    {
+      "id": "NFR10.2",
+      "status": "OK",
+      "target": "cicd-pipeline: commits with DCO sign-off, reviewed pull request"
+    },
+    {
+      "id": "NFR10.3",
+      "status": "OK",
+      "target": "infrastructure-specification: Supabase project deployed only by the maintainer with the CLI; no supabase step in the workflow"
+    },
+    {
+      "id": "NFR7.1",
+      "status": "OK",
+      "target": "cicd-pipeline: deploy-job concurrency group netlify-production, cancel-in-progress false; step 10a newest-wins guard"
+    },
+    {
+      "id": "NFR7.2",
+      "status": "OK",
+      "target": "cicd-pipeline: one group for push and workflow_dispatch runs"
+    },
+    {
+      "id": "NFR7.3",
+      "status": "N/A",
+      "target": "no pull request previews in this work (nfr-design Q1)"
+    },
+    {
+      "id": "NFR7.4",
+      "status": "OK",
+      "target": "infrastructure-specification: Personal plan, about 50 production deploys a month (25 if drafts cost credits, to be verified)"
+    },
+    {
+      "id": "NFR7.5",
+      "status": "OK",
+      "target": "monitoring-design: Netlify credits metric checked by hand; RELEASE_PROCESS.md credits section"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "cicd-pipeline: steps 14 and 17 probe draft and production"
+    },
+    {
+      "id": "NFR5.8",
+      "status": "OK",
+      "target": "infrastructure-specification: no AWS service; deploy-s3.yml untouched and unused"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "cicd-pipeline: stages and gates table incl. ported HTML guard and build verification (3a, 4a)"
+    },
+    {
+      "id": "NFR5.7",
+      "status": "OK",
+      "target": "monitoring-design: failed run email alert; no automatic retries"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "cicd-pipeline: step 14 checks 200 and javascript Content-Type"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "cicd-pipeline: step 14a restore target, manual Netlify restore without rebuild"
+    },
+    {
+      "id": "NFR5.6",
+      "status": "OK",
+      "target": "infrastructure-specification: Supabase changes kept backward-compatible; cicd-pipeline rollback note"
+    }
+  ]
+}

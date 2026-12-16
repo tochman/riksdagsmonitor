@@ -32,6 +32,14 @@
     "request": "c70e00b4"
   },
   {
+    "uuid": "01a27495-72c8-7255-a511-443720cd38a7",
+    "slug": "netlify-hosting",
+    "dirName": "261214-netlify-hosting",
+    "scope": "infra",
+    "status": "complete",
+    "request": "3b529477"
+  },
+  {
     "uuid": "01a27a8e-a4f1-7bcd-b868-eed3b5504396",
     "slug": "article-feed",
     "dirName": "261215-article-feed",

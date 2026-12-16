@@ -7,7 +7,7 @@ No dashboard is built. The maintainer chose on 2026-12-16 to add no new monitori
 | Did the last deploy succeed? | GitHub → Actions → **Deploy to Netlify** |
 | Which version is live, and which can be restored? | Netlify → `riksdagsmonitor` → Deploys |
 | Is the feed up, and what does it hold? | https://riksdagsmonitor.netlify.app/feed/v1/index.json |
-| Is the site fast and accessible? | GitHub → Actions → **Lighthouse CI**, every Monday |
+| Is the site fast and accessible? | Not measured now. **Lighthouse CI** is switched off in GitHub (corrected 2026-12-16; this said that it runs every Monday) |
 
 ## When something seems wrong
 
