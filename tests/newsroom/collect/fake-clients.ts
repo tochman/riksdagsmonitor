@@ -13,6 +13,7 @@ import type {
   ScbFigure,
   SearchParams,
   SearchResult,
+  TextPage,
   VoteFact,
 } from '../../../scripts/newsroom/collect/clients.js';
 import type { SourceRow } from '../../../scripts/newsroom/collect/projection.js';
@@ -29,6 +30,7 @@ export interface FakeOptions {
   /** Full control over each search; `attempt` counts calls with the same arguments. */
   search?: (params: SearchParams, attempt: number) => Scripted<SearchResult>;
   details?: (dokId: string) => Scripted<SourceRow>;
+  text?: (dokId: string, offset: number) => Scripted<TextPage>;
   votes?: (attempt: number) => Scripted<VoteFact[]>;
   calendar?: Scripted<SourceRow[]>;
   imf?: Scripted<ImfFigure[]>;
@@ -92,6 +94,11 @@ export class FakeClients implements CollectClients {
   fetchDetails(dokId: string): Promise<SourceRow> {
     this.calls.push(`details:${dokId}`);
     return settle(this.options.details?.(dokId) ?? makeDetails(dokId));
+  }
+
+  fetchText(dokId: string, offset: number): Promise<TextPage> {
+    this.calls.push(`text:${dokId}`);
+    return settle(this.options.text?.(dokId, offset) ?? { text: '' });
   }
 
   searchVotes(): Promise<VoteFact[]> {

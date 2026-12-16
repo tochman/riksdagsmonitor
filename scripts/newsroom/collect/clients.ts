@@ -41,6 +41,8 @@ export const SEARCH_PAGE_SIZE = 100;
 export const VOTE_REPORTS_MAX = 30;
 /** Full text asked of `get_dokument`, in characters. */
 export const DETAILS_MAX_CHARS = 4_000;
+/** One page of a long text, in characters; the server's maximum. */
+export const TEXT_PAGE_CHARS = 50_000;
 
 /** The IMF indicators of the context, for Sweden. */
 const IMF_INDICATORS: readonly (keyof typeof IMF_WEO_INDICATORS)[] = ['gdpGrowth', 'inflationCpi', 'unemployment', 'generalGovGrossDebt'];
@@ -98,11 +100,20 @@ export interface RiksbankPage {
   text: string;
 }
 
+/** A page of a document's text. */
+export interface TextPage {
+  text: string;
+  /** Where the next page starts; absent on the last one. */
+  nextOffset?: number;
+}
+
 /** Every outside service collect uses. */
 export interface CollectClients {
   wake(): Promise<WakeResult>;
   searchDocuments(params: SearchParams): Promise<SearchResult>;
   fetchDetails(dokId: string): Promise<SourceRow>;
+  /** One page of a document's text from `offset`, with its line breaks. */
+  fetchText(dokId: string, offset: number): Promise<TextPage>;
   searchVotes(window: { from_date: string; to_date: string }): Promise<VoteFact[]>;
   fetchCalendar(from: string, tom: string): Promise<SourceRow[]>;
   fetchImf(): Promise<ImfFigure[]>;
@@ -216,6 +227,14 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     return reply;
   }
 
+  async function fetchText(dokId: string, offset: number): Promise<TextPage> {
+    const reply = await mcp.request('get_dokument', { dok_id: dokId, inkludera_text: true, max_tecken: TEXT_PAGE_CHARS, offset });
+    const page = reply.text;
+    if (!isRow(page) || typeof page.text !== 'string') throw new McpReplyError('get_dokument');
+    const next = page.next_offset;
+    return { text: page.text, ...(typeof next === 'number' && next > offset ? { nextOffset: next } : {}) };
+  }
+
   async function searchVotes(window: { from_date: string; to_date: string }): Promise<VoteFact[]> {
     const calendar = await mcp.request('get_kalender', { from: window.from_date, tom: window.to_date, aktivitet: ['vo'], antal: 300 });
     const refs = new Map<string, { rm: string; beteckning: string }>();
@@ -285,6 +304,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     wake: () => wakeMcp(deps.fetchFn, MCP_URL, deps.clock),
     searchDocuments,
     fetchDetails,
+    fetchText,
     searchVotes,
     fetchCalendar,
     fetchImf,
