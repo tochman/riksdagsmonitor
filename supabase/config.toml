@@ -1,9 +1,9 @@
-# Supabase project configuration for riksdagsmonitor.com accounts (unit U1).
+# Supabase project configuration for the site's accounts (unit U1).
 #
 # The browser never talks to Supabase directly: it calls only the Edge
 # Functions below, served under the site's own domain at
-# https://riksdagsmonitor.com/api/<function> through a CloudFront route, so the
-# HttpOnly session cookies reach them. Supabase keys live only in the
+# https://riksdagsmonitor.netlify.app/api/<function> through the rule in
+# netlify.toml, so the HttpOnly session cookies reach them. Supabase keys live only in the
 # functions' secrets.
 #
 # Required Edge Function secrets (values are never committed; set them with
@@ -14,7 +14,7 @@
 #   SUPABASE_SERVICE_ROLE_KEY    service role key, used for sign-out
 #                                revocation and the signal_events table
 #                                (provided by the platform; never in the browser)
-#   SITE_ORIGIN                  https://riksdagsmonitor.com (Origin check,
+#   SITE_ORIGIN                  https://riksdagsmonitor.netlify.app (Origin check,
 #                                redirects, email link base)
 #   OPS_HEALTH_TOKEN             bearer token for /api/ops-health (a long
 #                                random value)
@@ -42,10 +42,10 @@
 #   EMAIL_FROM                   sender, for example
 #                                "Riksdagsmonitor <briefings@example.org>"
 #                                on the domain verified in Resend
-#   SITE_ORIGIN                  https://riksdagsmonitor.com (links in emails)
+#   SITE_ORIGIN                  https://riksdagsmonitor.netlify.app (links in emails)
 #
-# Email link: the magic-link email template must link to the callback with
-# the token hash, for example
+# Email link: supabase/templates/sign-in-link.html links to the callback with
+# the token hash, because the callback accepts nothing else:
 #   {{ .RedirectTo }}&token_hash={{ .TokenHash }}&type=email
 # (RedirectTo is https://riksdagsmonitor.netlify.app/api/auth-callback?returnTo=...).
 
@@ -76,6 +76,16 @@ otp_expiry = 3600
 # At most one sign-in email per address per minute (the CLI default for
 # local development is one second, which would let anyone flood an inbox).
 max_frequency = "1m0s"
+
+# The same email for a new reader and a returning one. Which of the two
+# Supabase sends depends on whether the address has an account.
+[auth.email.template.magic_link]
+subject = "Sign in to Riksdagsmonitor / Logga in på Riksdagsmonitor"
+content_path = "./supabase/templates/sign-in-link.html"
+
+[auth.email.template.confirmation]
+subject = "Sign in to Riksdagsmonitor / Logga in på Riksdagsmonitor"
+content_path = "./supabase/templates/sign-in-link.html"
 
 # Cookie-based functions: the session lives in HttpOnly cookies, not in an
 # Authorization header, so the platform JWT check is off and each function

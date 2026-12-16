@@ -2,11 +2,13 @@ name: ZAP DAST Scan
 
 # OWASP ZAP dynamic application security testing.
 #
-# Riksdagsmonitor is a fully static HTML/CSS site — there are no forms,
-# no authenticated state, and no server-side mutations. Active-scan
-# probes therefore have no destructive effect on the production site,
-# which is why we use `zaproxy/action-full-scan` (active probes + spider)
-# for both the scheduled and on-demand runs.
+# The pages are static, so active probes do them no harm, and we use
+# `zaproxy/action-full-scan` (active probes + spider) for both the scheduled
+# and on-demand runs.
+#
+# `/api/*` is different: it reaches the live accounts and billing (US-0906).
+# The scan leaves it and the sign-in page alone, so that it never creates
+# accounts, sends sign-in emails or starts a checkout.
 #
 # Maps to:
 #   - ISO 27001:2022 A.8.29 (security testing in development & acceptance)
@@ -73,8 +75,11 @@ jobs:
           rules_file_name: '.zap/rules.tsv'
           # `-a` includes the alpha (in-development) passive scan rules
           # in addition to the default release-quality rules.
-          # `-j` enables the Ajax spider for JS-rendered links.
-          cmd_options: '-a -j'
+          # `-z` excludes `/api/` and the sign-in page from the spider and the
+          # active scan, in every language.
+          # `-j` (a spider in a real browser) is left out on purpose: it fills
+          # in forms, and an exclusion may not stop what the page then sends.
+          cmd_options: '-a -z "-config globalexcludeurl.url_list.url(0).regex=^https?://[^/]+/(api|([a-z-]+/)?sign-in)/.*$ -config globalexcludeurl.url_list.url(0).enabled=true"'
           # Issue title and label make it easy to triage scan deltas
           # alongside other security alerts.
           issue_title: 'ZAP DAST scan findings'
