@@ -6,6 +6,7 @@
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
+import { HANDOFF_SCHEMA } from '../../../scripts/newsroom/analyse/handoff.js';
 import { planArticles, type PlannedArticle } from '../../../scripts/newsroom/analyse/plan.js';
 import { ROLES, readGuides, type RoleDefinition } from '../../../scripts/newsroom/analyse/roles.js';
 import { MAX_INSTRUCTION_CHARS, buildSpecialistRequest, runSpecialist } from '../../../scripts/newsroom/analyse/specialist.js';
@@ -49,6 +50,7 @@ describe('the request', () => {
     expect(messageOf(request)).toContain('3 more documents');
     expect(systemOf(request).endsWith(GUIDES.get('economy') ?? '')).toBe(true);
     expect(messageOf(build('documents', article))).not.toContain('DIGEST');
+    expect(request.answerSchema).toBe(HANDOFF_SCHEMA);
   });
 
   it('names a digest that could not be collected', () => {
@@ -108,6 +110,7 @@ describe('the result', () => {
   it.each<[string, string, string, string | undefined]>([
     ['an empty reply', ' \n', 'empty-reply', undefined],
     ['a reply that is no handoff', 'Sorry.', 'invalid-handoff', 'the reply holds no JSON object'],
+    ['a reply with broken JSON', '{"summary": "the "new" plan"}', 'invalid-handoff', 'the reply holds JSON that cannot be read'],
     ['a reply over 60,000 characters', `{${' '.repeat(60_000)}}`, 'invalid-handoff', 'the reply is over 60,000 characters and was not read'],
   ])('is a failure for %s', async (_name, text, failure, detail) => {
     const { outcome } = await run(text);

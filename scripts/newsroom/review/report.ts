@@ -6,7 +6,7 @@
  * empty list of findings. Pure functions only.
  */
 
-import { FieldError, readList, readObject, readText } from '../analyse/handoff.js';
+import { FieldError, noObject, readList, readName, readObject, readText } from '../analyse/handoff.js';
 import { outcomeText } from '../analyse/outcome.js';
 import { isRecord } from '../bundle/guards.js';
 import type { Outcome } from '../shared/types.js';
@@ -20,12 +20,69 @@ import {
   REVIEW_KINDS,
   type ReviewFinding,
   type ReviewGrade,
+  type ReviewKind,
   type ReviewOutcome,
   type Reviewer,
 } from './outcome.js';
 
 /** A longer reply is refused unread; 8,000 output tokens give far less. */
 const MAX_REPLY_CHARS = 60_000;
+
+const SHARED_KINDS: readonly (readonly [ReviewKind, string])[] = [
+  ['judges-politics', 'it tells the reader what to think of a party, a member or the government'],
+  ['cannot-be-false', 'it is true whatever happens'],
+  ['other', 'anything else; say in the explanation what it is'],
+];
+
+/** The kinds of finding each reviewer may report, with what they mean. */
+export const KINDS_OF: Readonly<Record<Reviewer, readonly (readonly [ReviewKind, string])[]>> = {
+  'cold-reader': [
+    ['unclear', 'you could not work out what it means'],
+    ['hesitation', 'you had to stop, and then understood it'],
+    ['contradiction', 'two passages cannot both be true'],
+    ...SHARED_KINDS,
+  ],
+  'source-reviewer': [
+    ['unsupported', 'the material contradicts the claim, or is complete enough to show that nothing supports it'],
+    ['cannot-be-checked', 'the material is too short to decide; never grade A'],
+    ['smoothed-disagreement', 'specialists disagree, and the article does not say so'],
+    ...SHARED_KINDS,
+  ],
+};
+
+/** What a reviewer's own check of a finding says. */
+const FAULTS = ['real', 'unsure', 'none'] as const;
+
+const TEXT = { type: 'string' } as const;
+
+/** The end of every finding: it is explained and checked before it is graded, and the API keeps this order. */
+const judged = (reviewer: Reviewer) => ({
+  explanation: TEXT,
+  fault: { type: 'string', enum: FAULTS },
+  kind: { type: 'string', enum: KINDS_OF[reviewer].map(([kind]) => kind) },
+  grade: { type: 'string', enum: REVIEW_GRADES },
+}) as const;
+
+const findingList = <T extends object>(properties: T) => ({
+  type: 'array',
+  items: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false },
+}) as const;
+
+/** The form of each reviewer's answer. */
+export const REVIEW_SCHEMAS = {
+  'cold-reader': {
+    type: 'object',
+    properties: { understood: TEXT, findings: findingList({ quote: TEXT, conflictsWith: TEXT, ...judged('cold-reader') }) },
+    required: ['understood', 'findings'],
+    additionalProperties: false,
+  },
+  'source-reviewer': {
+    type: 'object',
+    properties: { findings: findingList({ quote: TEXT, ...judged('source-reviewer') }) },
+    required: ['findings'],
+    additionalProperties: false,
+  },
+} as const;
 
 const CALL_FAILURES: Readonly<Record<Outcome, string>> = {
   ok: 'the call gave no text',
@@ -60,7 +117,7 @@ export function readReply<T>(reply: string, read: (value: Record<string, unknown
   if (reply.trim() === '') return { ok: false, detail: 'the reply is empty' };
   if (reply.length > MAX_REPLY_CHARS) return { ok: false, detail: 'the reply is over 60,000 characters and was not read' };
   const value = readObject(reply);
-  if (value === undefined) return { ok: false, detail: 'the reply holds no JSON object' };
+  if (value === undefined) return { ok: false, detail: noObject(reply) };
   try {
     return { ok: true, report: read(value) };
   } catch (error) {
@@ -89,18 +146,34 @@ export function readQuote(value: unknown, field: string, words: string): Pick<Re
 }
 
 function readGrade(value: unknown, field: string): ReviewGrade {
-  const grade = REVIEW_GRADES.find((name) => name === value);
+  const grade = readName(REVIEW_GRADES, value);
   if (grade === undefined) throw new FieldError(field);
   return grade;
 }
 
-function readFinding(value: unknown, field: string, words: string): ReviewFinding {
+/** Whether a finding names two different passages of the article. */
+function namesTwoPassages({ quote, conflictsWith }: Record<string, unknown>, field: string, words: string): boolean {
+  return readQuote(quote, `${field}.quote`, words).quoteFound
+    && readQuote(conflictsWith, `${field}.conflictsWith`, words).quoteFound
+    && shownWords(String(quote)) !== shownWords(String(conflictsWith));
+}
+
+/** Whether a finding may stop the article: grade A needs a fault that is certain and can be shown. */
+function mayBlock(value: Record<string, unknown>, kind: ReviewKind, reviewer: Reviewer, field: string, words: string): boolean {
+  // The run's material is often too short to decide, which is no proof against the article (FR3.2).
+  if (kind === 'cannot-be-checked' || readName(FAULTS, value.fault) === 'unsure') return false;
+  // The cold reader has no source, so only the article itself can prove it wrong.
+  return reviewer !== 'cold-reader' || kind === 'judges-politics' || (kind === 'contradiction' && namesTwoPassages(value, field, words));
+}
+
+/** Reads one finding, or undefined when the reviewer's own check found no fault. */
+function readFinding(value: unknown, field: string, reviewer: Reviewer, words: string): ReviewFinding | undefined {
   if (!isRecord(value)) throw new FieldError(field);
+  if (readName(FAULTS, value.fault) === 'none') return undefined;
   const grade = readGrade(value.grade, `${field}.grade`);
-  const kind = REVIEW_KINDS.find((name) => name === value.kind) ?? 'other';
+  const kind = readName(REVIEW_KINDS, value.kind) ?? 'other';
   return {
-    // The run's material is often too short to decide, which is no proof against the article (FR3.2).
-    grade: kind === 'cannot-be-checked' && grade === 'A' ? 'B' : grade,
+    grade: grade === 'A' && !mayBlock(value, kind, reviewer, field, words) ? 'B' : grade,
     kind,
     ...readQuote(value.quote, `${field}.quote`, words),
     explanation: readLine(value.explanation, `${field}.explanation`, MAX_EXPLANATION_CHARS),
@@ -112,7 +185,9 @@ export function readReview(reply: string, reviewer: Reviewer, text: string): Rea
   return readReply(reply, (value) => {
     const words = shownWords(text);
     const understood = reviewer === 'cold-reader' ? { understood: readLine(value.understood, 'understood', MAX_UNDERSTOOD_CHARS) } : {};
-    const findings = readList(value.findings, 'findings').map((item, index) => readFinding(item, `findings[${index}]`, words));
+    const findings = readList(value.findings, 'findings')
+      .map((item, index) => readFinding(item, `findings[${index}]`, reviewer, words))
+      .filter((finding) => finding !== undefined);
     return { ...understood, findings: findings.sort((a, b) => REVIEW_GRADES.indexOf(a.grade) - REVIEW_GRADES.indexOf(b.grade)) };
   });
 }

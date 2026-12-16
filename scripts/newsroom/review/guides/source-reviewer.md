@@ -19,7 +19,7 @@ You check the article against what it rests on. You have the documents, the dige
 | B | Should be corrected, but does not mislead about a fact | A smoothed-over disagreement; a claim that cannot be false; a passage the cold reader could not work out; a claim that cannot be checked |
 | C | Could be better | Hesitation that resolved itself, unclear wording |
 
-Grade A stops the article until a person has decided. Use it when it is true, and only then. Say in the explanation which document, vote or digest you compared with, by its id, and what it says.
+Grade A stops the article until a person has decided. Use it when it is true, and only then. Say in the explanation which document, vote or digest you compared with, by its id, and what it says. Read the explanation again before you grade. If it ends in "this is correct", there is no finding.
 
 ## What to leave out
 

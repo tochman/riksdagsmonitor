@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { MAX_EXPLANATION_CHARS, MAX_QUOTE_CHARS, MAX_UNDERSTOOD_CHARS, isReviewList, type Reviewer } from '../../../scripts/newsroom/review/outcome.js';
-import { readReview, reportedOutcome, type ReviewReport } from '../../../scripts/newsroom/review/report.js';
+import { REVIEW_SCHEMAS, readReview, reportedOutcome, type ReviewReport } from '../../../scripts/newsroom/review/report.js';
 import { FAKE_KEY } from '../helpers.js';
 import { makeReview } from './reviews.js';
 
@@ -55,6 +55,37 @@ describe('readReview', () => {
     expect(findings.map(({ grade, kind }) => [grade, kind])).toEqual([['A', 'unsupported'], ['B', 'cannot-be-checked']]);
   });
 
+  it('leaves out a finding that its own check found no fault in', () => {
+    const { findings } = report(reply([finding({ grade: 'A', kind: 'unsupported', fault: 'none' }), finding({ fault: 'real' })]), 'source-reviewer');
+    expect(findings).toHaveLength(1);
+    expect(findings[0]).toMatchObject({ grade: 'B', kind: 'unclear' });
+    expect(findings[0]).not.toHaveProperty('fault');
+  });
+
+  it('keeps grade A only for a fault the reviewer is sure of', () => {
+    const graded = (fault: unknown): string => report(reply([finding({ grade: 'A', kind: 'unsupported', fault })]), 'source-reviewer').findings[0].grade;
+    expect([graded('real'), graded('unsure')]).toEqual(['A', 'B']);
+    // What cannot be read never opens the gate.
+    expect([graded(undefined), graded('maybe')]).toEqual(['A', 'A']);
+  });
+
+  it.each<[string, Record<string, unknown>, string]>([
+    ['two passages of the article', { kind: 'contradiction', conflictsWith: 'SEK 4.5 billion' }, 'A'],
+    ['a passage that is not in the article', { kind: 'contradiction', conflictsWith: 'SEK 5 billion' }, 'B'],
+    ['a quotation that is not in the article', { kind: 'contradiction', quote: 'Trains are never late.', conflictsWith: 'SEK 4.5 billion' }, 'B'],
+    ['the same passage twice', { kind: 'contradiction', conflictsWith: 'Late trains **cost** commuters time.' }, 'B'],
+    ['no second passage', { kind: 'contradiction', conflictsWith: '' }, 'B'],
+    ['a judgement of politics', { kind: 'judges-politics' }, 'A'],
+    ['figures that it could not add up', { kind: 'other' }, 'B'],
+  ])('gives the cold reader\'s grade A on %s the right grade', (_name, change, grade) => {
+    expect(report(reply([finding({ grade: 'A', ...change })])).findings[0].grade).toBe(grade);
+  });
+
+  it('reads grades, kinds and checks also when the capitals differ', () => {
+    const read = report(reply([finding({ grade: 'a', kind: 'Unsupported' }), finding({ fault: 'None' })]), 'source-reviewer');
+    expect(read.findings).toMatchObject([{ grade: 'A', kind: 'unsupported' }]);
+  });
+
   it.each([
     ['over a line break and spaces', 'Late trains cost commuters time.', true],
     ['with its Markdown marks', '**SEK 4.5 billion** more on [rail upkeep](https://data.riksdagen.se/dokument/HD03101.html)', true],
@@ -94,7 +125,7 @@ describe('readReview', () => {
   it.each<[string, string, string]>([
     ['no JSON', 'I found nothing.', 'the reply holds no JSON object'],
     ['a list', '[]', 'the reply holds no JSON object'],
-    ['a broken object', '{"findings": [', 'the reply holds no JSON object'],
+    ['a broken object', '{"findings": [', 'the reply holds JSON that cannot be read'],
     ['no findings field', JSON.stringify({ understood: 'x' }), 'missing or wrong field: findings'],
     ['findings that are no list', reply('none'), 'missing or wrong field: findings'],
     ['a finding that is no object', reply(['x']), 'missing or wrong field: findings[0]'],
@@ -112,7 +143,7 @@ describe('readReview', () => {
 describe('reportedOutcome', () => {
   it('sorts A, B, C and keeps 15, so that an A finding is the last to be cut', () => {
     const grades = [...'CCCBBBBBBBBBBBBBAA'];
-    const all = report(reply(grades.map((grade, index) => finding({ grade, explanation: `Number ${index}.` }))));
+    const all = report(reply(grades.map((grade, index) => finding({ grade, kind: 'judges-politics', explanation: `Number ${index}.` }))));
     expect(all.findings).toHaveLength(18);
     const outcome = reportedOutcome('cold-reader', all);
     expect(outcome.findings.map(({ grade }) => grade).join('')).toBe('AABBBBBBBBBBBBB');
@@ -122,7 +153,17 @@ describe('reportedOutcome', () => {
   });
 
   it('counts A findings beyond 15', () => {
-    const outcome = reportedOutcome('cold-reader', report(reply(Array.from({ length: 17 }, () => finding({ grade: 'A' })))));
+    const outcome = reportedOutcome('cold-reader', report(reply(Array.from({ length: 17 }, () => finding({ grade: 'A', kind: 'judges-politics' })))));
     expect(outcome.leftOut).toEqual({ A: 2, B: 0, C: 0 });
+  });
+});
+
+describe('the forms of the answers', () => {
+  it.each(['cold-reader', 'source-reviewer'] as const)('has the %s explain first, then check, then grade', (reviewer) => {
+    const { items } = REVIEW_SCHEMAS[reviewer].properties.findings;
+    const order = Object.keys(items.properties);
+    expect(items.required).toEqual(order);
+    expect(order.slice(-4)).toEqual(['explanation', 'fault', 'kind', 'grade']);
+    expect(order.includes('conflictsWith')).toBe(reviewer === 'cold-reader');
   });
 });

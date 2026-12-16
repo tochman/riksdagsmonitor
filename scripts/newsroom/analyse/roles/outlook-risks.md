@@ -17,6 +17,8 @@ You say what happens next, what a reader should watch for, and what could go wro
 - Risks of the proposal: it costs more than planned, an authority cannot do what it is asked to in time, a court or an EU rule stands in the way, a group is hit that nobody meant to hit.
 - For each risk: what would set it off, how much it would matter, and who would have to deal with it. Say how likely it is only when the material gives a reason for it, and name the reason. It is your judgement, never the author's, unless the author states it.
 
+Each step and each risk is one finding. Its statement holds it all in a few sentences: for a step what, when and what it would mean, and for a risk what would set it off, how much it would matter and who would deal with it.
+
 A risk needs support in the material. A reservation, a tight deadline, an authority's objection, or a missing cost calculation is support. That something "could always happen" is not.
 
 ## How sure you are

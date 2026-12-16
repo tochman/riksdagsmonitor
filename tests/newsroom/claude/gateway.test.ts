@@ -140,6 +140,15 @@ describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
     });
   }
 
+  it('sends and counts the form of the answer when the caller gives one', async () => {
+    const schema = { type: 'object', properties: {}, required: [], additionalProperties: false };
+    const format = { type: 'json_schema', schema };
+    await gateway.callClaude('specialist', 'specialist', undefined, { ...REQUEST, answerSchema: schema });
+    expect(client.sent[0].output_config).toEqual({ effort: 'medium', format });
+    expect(client.sent[0]).not.toHaveProperty('answerSchema');
+    expect(client.counted[0]).toEqual({ model: 'claude-sonnet-5-5', system: REQUEST.system, messages: REQUEST.messages, output_config: { format } });
+  });
+
   it('passes cache markers through unchanged and leaves out an absent system prompt (BR2.5)', async () => {
     await gateway.callClaude('writer', 'writer', undefined, REQUEST);
     expect(client.sent[0].system).toEqual(REQUEST.system);

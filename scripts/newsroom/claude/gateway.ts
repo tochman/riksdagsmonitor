@@ -31,10 +31,21 @@ export interface MessageParam {
   content: string | TextBlock[];
 }
 
-/** What a caller sends: the prompt only; model and limits come from the kind. */
+/** A JSON schema. The API wants every object closed, and gives required fields in the schema's order. */
+type AnswerSchema = Readonly<Record<string, unknown>>;
+
+/** What a caller sends: the prompt and the form of the answer; model and limits come from the kind. */
 export interface ClaudeRequest {
   system?: string | TextBlock[];
   messages: MessageParam[];
+  /** When set, the API itself sees to it that a finished answer is JSON of this form. */
+  answerSchema?: AnswerSchema;
+}
+
+/** The form of the answer, as the API takes it. */
+interface AnswerFormat {
+  type: 'json_schema';
+  schema: AnswerSchema;
 }
 
 /** The request body sent; no other field is ever set (NFR5.1, NFR5.2). */
@@ -44,7 +55,7 @@ export interface SendParams {
   system?: string | TextBlock[];
   messages: MessageParam[];
   thinking: { type: 'adaptive' };
-  output_config: { effort: Effort };
+  output_config: { effort: Effort; format?: AnswerFormat };
 }
 
 /** The token-count request body. */
@@ -52,6 +63,7 @@ export interface CountParams {
   model: string;
   system?: string | TextBlock[];
   messages: MessageParam[];
+  output_config?: { format: AnswerFormat };
 }
 
 /** Usage as the API reports it. */
@@ -236,7 +248,10 @@ export class ClaudeGateway {
     identity: CallIdentity,
   ): Promise<{ ok: true; inputTokens: number } | { ok: false; record: CallRecord }> {
     const { guard, client, clock } = this.deps;
-    const params: CountParams = { model: CALL_KIND_LIMITS[kind].model, ...this.prompt(request) };
+    const { format } = this.format(request);
+    const params: CountParams = {
+      model: CALL_KIND_LIMITS[kind].model, ...this.prompt(request), ...(format === undefined ? {} : { output_config: { format } }),
+    };
     const refuse = async (outcome: Outcome, errorType?: string): Promise<{ ok: false; record: CallRecord }> => (
       { ok: false, record: await guard.recordRefusal({ ...identity, outcome, ...(errorType === undefined ? {} : { errorType }) }) }
     );
@@ -262,7 +277,7 @@ export class ClaudeGateway {
       max_tokens: limit.maxOutputTokens,
       ...this.prompt(request),
       thinking: { type: 'adaptive' },
-      output_config: { effort: limit.effort },
+      output_config: { effort: limit.effort, ...this.format(request) },
     };
     try {
       const reply = await this.withAbort(CALL_TIMEOUT_MS, (signal) => this.deps.client.stream(params, { signal }).finalMessage());
@@ -274,6 +289,10 @@ export class ClaudeGateway {
 
   private prompt(request: ClaudeRequest): Pick<CountParams, 'system' | 'messages'> {
     return { ...(request.system === undefined ? {} : { system: request.system }), messages: request.messages };
+  }
+
+  private format({ answerSchema }: ClaudeRequest): { format?: AnswerFormat } {
+    return answerSchema === undefined ? {} : { format: { type: 'json_schema', schema: answerSchema } };
   }
 
   /**

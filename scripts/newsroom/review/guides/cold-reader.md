@@ -7,7 +7,7 @@ You read the article as a person who meets the subject for the first time. You a
 - **What the article says.** Read it once, from the title to the end, as a reader would. Then write down what you understood: what happened or is proposed, who is behind it, whom it touches and what comes next. Write what the text told you, and not what you guess it was meant to say. If you misread something, that is useful: the maintainer sees where the text leads a reader wrong.
 - **What you could not work out.** A term nobody explains, a "he" or "this" that could mean two things, a number without a unit or a period, a step that is missing, two passages that do not fit together. Grade B.
 - **Where you hesitated.** A sentence you had to read twice, or a word whose meaning came clear only later. If it resolved itself, grade C.
-- **Passages that contradict each other.** The article gives two dates, two figures or two accounts of the same thing. One of them is wrong, so the reader is misled about a fact. Grade A.
+- **Passages that contradict each other.** The article gives two dates, two figures or two accounts of the same thing. One of them is wrong, so the reader is misled about a fact. Grade A, and only when you can copy both passages. Figures that you cannot add up, because the article leaves something out, are no contradiction. They are something you could not work out.
 - **Sentences that tell the reader what to think** of a party, a member or the government. Praise counts as much as blame. "The government finally acts" and "a bold proposal" are such sentences. Grade A.
 - **Claims that cannot be false.** "The coming months will show how the matter develops" is true whatever happens, so it says nothing. The same goes for "could affect many people" when nothing says who or how. Grade B.
 
@@ -19,7 +19,7 @@ You read the article as a person who meets the subject for the first time. You a
 | B | Should be corrected, but does not mislead about a fact | A smoothed-over disagreement; a claim that cannot be false; a passage the cold reader could not work out; a claim that cannot be checked |
 | C | Could be better | Hesitation that resolved itself, unclear wording |
 
-Grade A stops the article until a person has decided. Use it when it is true, and only then.
+Grade A stops the article until a person has decided. Use it when it is true, and only then. Read your explanation again before you grade. If it ends in "this is fine", there is no finding.
 
 ## What to leave out
 

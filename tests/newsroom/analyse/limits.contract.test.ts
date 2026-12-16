@@ -56,7 +56,7 @@ describe('request sizes against the input caps', () => {
     };
     const role = ROLES.find((item) => item.roleId === roleId) ?? ROLES[0];
     const request = buildSpecialistRequest(role, 'g', article);
-    expect(systemOf(request).length).toBeLessThanOrEqual(MAX_INSTRUCTION_CHARS);
+    expect(systemOf(request).length + JSON.stringify(request.answerSchema).length).toBeLessThanOrEqual(MAX_INSTRUCTION_CHARS);
     fits('specialist', request, MAX_INSTRUCTION_CHARS + MAX_GUIDE_CHARS);
   });
 
