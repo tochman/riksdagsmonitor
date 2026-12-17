@@ -1,0 +1,993 @@
+{
+  "schemaVersion": 1,
+  "articleId": "2026-12-17-election-cycle",
+  "covers": {
+    "start": "2026-10-13",
+    "end": "2026-12-16"
+  },
+  "documents": [
+    {
+      "id": "HE0930",
+      "title": "Protokoll 2026/27:30 Onsdagen den 9 december",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE0930.html"
+    },
+    {
+      "id": "HE0925",
+      "title": "Protokoll 2026/27:25 Måndagen den 30 november",
+      "published": "2026-11-30",
+      "url": "https://data.riksdagen.se/dokument/HE0925.html"
+    },
+    {
+      "id": "HE0913",
+      "title": "Protokoll 2026/27:13 Tisdagen den 3 november",
+      "published": "2026-11-03",
+      "url": "https://data.riksdagen.se/dokument/HE0913.html"
+    },
+    {
+      "id": "HE098",
+      "title": "Protokoll 2026/27:8 Torsdagen den 15 oktober",
+      "published": "2026-10-15",
+      "url": "https://data.riksdagen.se/dokument/HE098.html"
+    },
+    {
+      "id": "HE0928",
+      "title": "Protokoll 2026/27:28 Fredagen den 4 december",
+      "published": "2026-12-04",
+      "url": "https://data.riksdagen.se/dokument/HE0928.html"
+    },
+    {
+      "id": "HE0923",
+      "title": "Protokoll 2026/27:23 Torsdagen den 26 november",
+      "published": "2026-11-26",
+      "url": "https://data.riksdagen.se/dokument/HE0923.html"
+    },
+    {
+      "id": "HE0911",
+      "title": "Protokoll 2026/27:11 Fredagen den 30 oktober",
+      "published": "2026-10-30",
+      "url": "https://data.riksdagen.se/dokument/HE0911.html"
+    },
+    {
+      "id": "HE096",
+      "title": "Protokoll 2026/27:6 Tisdagen den 13 oktober",
+      "published": "2026-10-13",
+      "url": "https://data.riksdagen.se/dokument/HE096.html"
+    },
+    {
+      "id": "HE01UU2",
+      "title": "Utgiftsområde 7 Internationellt bistånd",
+      "published": "2026-12-15",
+      "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+    },
+    {
+      "id": "HE01UbU2",
+      "title": "Utgiftsområde 15 Studiestöd",
+      "published": "2026-12-15",
+      "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+    },
+    {
+      "id": "HE01CU1",
+      "title": "Utgiftsområde 18 Samhällsplanering, bostadsförsörjning och byggande samt konsumentpolitik",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+    },
+    {
+      "id": "HE01SfU1",
+      "title": "Utgiftsområde 10 Ekonomisk trygghet vid sjukdom och funktionsnedsättning",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+    },
+    {
+      "id": "HE01SfU4",
+      "title": "Utgiftsområde 8 Migration",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+    },
+    {
+      "id": "HE01UU1",
+      "title": "Utgiftsområde 5 Internationell samverkan",
+      "published": "2026-12-10",
+      "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+    },
+    {
+      "id": "HE038",
+      "title": "Riksrevisionens rapport om systemet för alternativ tvistlösning för konsumenter",
+      "published": "2026-12-15",
+      "url": "https://data.riksdagen.se/dokument/HE038.html"
+    },
+    {
+      "id": "HE0328",
+      "title": "Riksrevisionens rapport om Försäkringskassans hantering av förmåner för familjer som bor eller arbetar i olika EU-länder",
+      "published": "2026-12-09",
+      "url": "https://data.riksdagen.se/dokument/HE0328.html"
+    }
+  ],
+  "specialists": [
+    {
+      "role": "documents",
+      "summary": "The documents trace the government formation after the 13 September 2026 election and the first budget decision. Two prime minister candidates (Magdalena Andersson, Elisabeth Thand Ringqvist) were voted down; Ulf Kristersson (M) was then approved on 30 November 2026 with 127 yes, 158 no and 63 abstentions. His government of M, C, KD and L was announced on 4 December 2026, and the Riksdag adopted the 2027 budget framework on 9 December 2026 against a reservation from S, V and MP.",
+      "confidence": "high",
+      "findings": [
+        {
+          "statement": "On 30 November 2026 the Riksdag approved Ulf Kristersson (M) as prime minister. The vote was 127 for, 158 against and 63 abstaining, with 1 absent. The proposal stands unless more than half of the members vote no, and fewer than half did. Yes votes: 70 M, 16 C, 22 KD, 19 L. SD (61) and 2 C abstained. No votes: S, V, MP and 7 C.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0925",
+              "excerpt": "Votering: 127 för godkännande 158 för avslag 63 avstod 1 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            },
+            {
+              "source": "HE0925",
+              "excerpt": "Riksdagen hade således utsett Ulf Kristersson (M) till statsminister.",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two earlier prime minister proposals from the Speaker were rejected. On 15 October 2026 Magdalena Andersson (S), for a one-party S government, got 99 yes and 248 no. On 3 November 2026 Elisabeth Thand Ringqvist (C), for a government of C, S, KD, MP and L, got 25 yes and 324 no.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE098",
+              "excerpt": "Riksdagen hade således förkastat förslaget att utse Magdalena Andersson (S) till statsminister.",
+              "url": "https://data.riksdagen.se/dokument/HE098.html"
+            },
+            {
+              "source": "HE0913",
+              "excerpt": "Votering: 25 för godkännande 324 för avslag",
+              "url": "https://data.riksdagen.se/dokument/HE0913.html"
+            }
+          ]
+        },
+        {
+          "statement": "On 4 December 2026 Kristersson announced the ministers of a cooperation government of M, C, KD and L and gave his government statement. Named ministers include Elisabeth Svantesson (finance), Ebba Busch (foreign), Gunnar Strömmer (justice) and Pål Jonson (defence). Elisabeth Thand Ringqvist (C) is business minister and deputy prime minister. The text of the 30 November record says the change of government would follow at a council before the King.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0928",
+              "excerpt": "Näringsminister, chef för Klimat- och näringslivsdepartementet och vice statsminister blir Elisabeth Thand Ringqvist.",
+              "url": "https://data.riksdagen.se/dokument/HE0928.html"
+            },
+            {
+              "source": "HE0928",
+              "excerpt": "de fyra partier som i dag bildar en samarbetsregering: Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna",
+              "url": "https://data.riksdagen.se/dokument/HE0928.html"
+            },
+            {
+              "source": "HE0925",
+              "excerpt": "Därefter äger regeringsskiftet rum vid en skifteskonselj inför statschefen Hans Majestät Konungen",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            }
+          ]
+        },
+        {
+          "statement": "On 9 December 2026 the chamber adopted the budget framework for 2027 (FiU1), including the spending ceiling, expenditure areas and revenue. The vote was 176 for the committee and 136 for reservation 2 (S, V, MP), with 37 absent. Yes votes: 63 M, 54 SD, 22 C, 20 KD, 17 L. The earlier vote on the guidelines for economic policy was 175 to 136.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "Punkt 2 (Rambeslutet – utgiftstak, utgiftsramar och inkomsterna i statens budget) 1. utskottet 2. res. 2 (S, V, MP) Votering: 176 för utskottet 136 för res. 2 37 frånvarande Kammaren biföll utskottets förslag.",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            },
+            {
+              "source": "HE0930",
+              "excerpt": "För utskottet: 63 M, 54 SD, 22 C, 20 KD, 16 L",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "The committee reports on individual expenditure areas back the government's budget proposals and recommend rejecting opposition motions. Proposed 2027 appropriations: about SEK 121.4 billion for sickness and disability security (area 10), about 45.1 billion for international aid (area 7), about 36.2 billion for student aid (area 15), about 12.7 billion for migration (area 8), about 5.2 billion for international cooperation (area 5) and about 2.1 billion for housing and planning (area 18). The d…",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "uppgår till ca 121,4 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "uppgår till ca 45,1 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01UbU2",
+              "excerpt": "uppgår till ca 36,2 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "uppgår till ca 12,7 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            }
+          ]
+        },
+        {
+          "statement": "In the area reports S, V and MP abstain from taking a position on the state budget decision and give their reasons in special statements. In UU1 (international cooperation) S, V and MP also propose in a joint reservation to restore the former appropriation to Sipri. In UU2 (aid) there are special statements from S, SD, V and MP and a reservation from S, V and MP. The reasons are not in the excerpts read.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01UU1",
+              "excerpt": "föreslår i sin gemensamma reservation att det tidigare anslaget för bidrag till Sipri (Stockholms internationella fredsforskningsinstitut) återställs",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            },
+            {
+              "source": "HE01SfU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The migration report notes the government's own statement that special principles were applied in the budget bill because it was decided by a transitional government. The 2027 budget proposition was thus prepared before the new government took office. The report also says that M, KD and L as well as S, V and MP had put forward their own budget motions.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01SfU4",
+              "excerpt": "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "de avvikelser från dessa som M, KD, L samt S, V och MP föreslår i sina respektive budgetmotioner",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            }
+          ]
+        },
+        {
+          "statement": "Authorisations in the reports let the government give out guarantees and borrow in 2027. Examples: state guarantees for aid up to SEK 34 billion, capital injections to Swedfund up to 1.2 billion (up to 500 million for Ukraine) and 600 million for climate investment, student loans from the National Debt Office up to 338 billion, and housing credit guarantees up to 8 billion.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UU2",
+              "excerpt": "högst 34 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01UbU2",
+              "excerpt": "högst 338 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "högst 8 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What reasons do S, V, MP and SD give in their special statements on the budget areas? The excerpts do not reach them.",
+        "The 2027 budget framework and PM votes are covered, but 682 other documents are not included. Do any change the picture?",
+        "Where did the C votes split in the 30 November vote? The record shows 16 C yes, 7 no, 2 abstaining, but no reasons.",
+        "Does the new government plan to change the budget it inherited from the transitional government? The material does not say."
+      ]
+    },
+    {
+      "role": "votes-coalitions",
+      "summary": "The Kristersson government (M, C, KD, L) has no majority of its own, but its 2027 budget framework passed 175-136 on 9 December 2026 with SD voting yes alongside the four government parties. S, V and MP backed the alternative reservation. The committee reports for the spending areas decided on 16 December followed the same pattern, with S, V and MP in reservations and abstaining from the budget decisions. The government's own prime ministerial vote on 30 November was won because 61 SD members abstained, not because they voted yes.",
+      "confidence": "high",
+      "findings": [
+        {
+          "statement": "On 9 December 2026 the chamber approved the budget guidelines (point 1) 175 to 136 with 38 absent, and the framework decision (point 2) 176 to 136 with 37 absent. Yes: M, SD, C, KD, L (point 2: 63 M, 54 SD, 22 C, 20 KD, 17 L). The S, V and MP reservation got 89 S, 27 V, 20 MP. The yes side is 39-40 votes ahead.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "För utskottet: 63 M, 54 SD, 22 C, 20 KD, 17 L För res. 2: 89 S, 27 V, 20 MP",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "Ulf Kristersson (M) was approved as prime minister on 30 November 2026 with 127 for, 158 against and 63 abstaining. He passed because fewer than half of the members (175 needed) voted no. SD (61) and 2 C members abstained. The yes votes came from M, C (16), KD and L. The no votes came from S, V, MP and 7 C members.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0925",
+              "excerpt": "För godkännande: 70 M, 16 C, 22 KD, 19 L För avslag: 99 S, 30 V, 7 C, 22 MP Avstod: 61 SD, 2 C",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            }
+          ]
+        },
+        {
+          "statement": "SD held the decisive position in the prime ministerial votes. The government's candidate passed because SD abstained, not because it voted yes. Earlier, the S single-party proposal (Magdalena Andersson) on 15 October 2026 got 99 yes and 248 no. The C-led proposal (Elisabeth Thand Ringqvist) on 3 November 2026 got 25 yes and 324 no. SD voted no on both.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE098",
+              "excerpt": "För godkännande: 99 S För avslag: 70 M, 62 SD, 29 V, 25 C, 22 KD, 21 MP, 19 L",
+              "url": "https://data.riksdagen.se/dokument/HE098.html"
+            },
+            {
+              "source": "HE0913",
+              "excerpt": "För godkännande: 25 C För avslag: 99 S, 70 M, 62 SD, 30 V, 22 KD, 22 MP, 19 L",
+              "url": "https://data.riksdagen.se/dokument/HE0913.html"
+            },
+            {
+              "source": "HE0925",
+              "excerpt": "Avstod: 61 SD, 2 C",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            }
+          ]
+        },
+        {
+          "statement": "On 16 December 2026 the recorded votes on the spending-area reports showed the same split. On the budget for spending area 7 (international aid) it was 175 yes (M 63, SD 53, C 22, KD 20, L 17) against 136 no (S 89, V 27, MP 20). On the Sipri grant point (UU1) and the study-support goal (UbU2) the result was also 175-136. SD is on the yes side with the government parties.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "votes",
+              "excerpt": "Återställande av anslag till Sipri\": 175 yes, 136 no"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "I betänkandet finns en reservation (S, V, MP)",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "S, V and MP abstained from taking a position on the state budget in several committees (spending areas 5, 8, 10, 15 and 18), giving their reasons in special statements. In the committee reports for areas 5, 8 and 15, S, V and MP also filed a joint reservation. SD filed a special statement on areas 5, 7, 8, 10 and 18, so it has reasons of its own for the budget while voting for the committee's line.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UU1",
+              "excerpt": "Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            },
+            {
+              "source": "HE01SfU1",
+              "excerpt": "I betänkandet finns en reservation (V) och fyra särskilda yttranden (S, SD, V, MP).",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01UbU2",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Agreement across the divide: on housing goal (CU1) the vote was 282 yes and 27 no, and on the goal for spending area 10 (SfU1) 284 yes and 27 no. In both, S, MP and the government parties plus SD voted yes and only V voted no. V filed the reservation in both reports. These votes concern the goals, not the money, which was decided without a recorded vote.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "votes",
+              "excerpt": "Bostadspolitiskt mål\": 282 yes, 27 no, 1 abstained, 39 absent. Yes: S 87, M 63, SD 53, C 22, KD 20, MP 20, L 17. No: V 27."
+            },
+            {
+              "source": "votes",
+              "excerpt": "Mål för utgiftsområde 10\": 284 yes, 27 no, 0 abstained, 38 absent."
+            }
+          ]
+        },
+        {
+          "statement": "The migration budget vote (SfU4) on 16 December 2026 was 176 yes, 134 no, 1 abstained, 38 absent. It shows individual breaks from party lines: 2 S members voted yes, 1 S abstained and 1 SD member voted no.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "votes",
+              "excerpt": "176 yes, 134 no, 1 abstained, 38 absent. Yes: M 63, SD 52, C 22, KD 20, L 17, S 2. No: S 86, V 27, MP 20, SD 1. Abstained: S 1."
+            }
+          ]
+        },
+        {
+          "statement": "The 2026 election result gives context. M 70, C 25, KD 22 and L 19 hold 136 seats together (summed from the election result); this is below the 175 needed for a majority, so the government side depends on SD (62 seats) not voting no or voting yes. S+V+MP hold 151 seats. These figures are my own addition of seat numbers.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"SD\",\"voteShare\":17.48,\"seats\":62",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            },
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"M\",\"voteShare\":19.85,\"seats\":70",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Is there a formal agreement between SD and the government parties on the budget? The documents show only the votes, not any agreement.",
+        "What did SD state in its special statements on the budget, and how does it differ from the committee line?",
+        "Which later votes on the rest of the 2027 budget and on non-budget bills are pending, and do the same 175 votes hold?",
+        "Why were 37-39 members absent from each vote, and does it affect the margins?"
+      ]
+    },
+    {
+      "role": "economy",
+      "summary": "The Riksdag adopted the 2027 state budget framework on 9 December 2026, and committee reports on individual expenditure areas were decided on 16 December. The parts read give appropriations by area: SEK 121.4 billion (sickness and disability security), 45.1 billion (aid), 36.2 billion (student aid), 12.7 billion (migration), 5.2 billion (international cooperation) and 2.1 billion (housing and planning). The excerpts give no total budget and no financing, and they show no spending change against 2026. A transitional government wrote the bill, and the opposition abstained from the budget decision in several areas.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The Riksdag adopted the framework decision for the 2027 state budget (FiU1) on 9 December 2026. The expenditure ceiling, expenditure frameworks and revenues passed 176 votes for the committee against 136 for the S, V and MP reservation, with 37 absent. The excerpt gives no ceiling or revenue amounts.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "Punkt 2 (Rambeslutet – utgiftstak, utgiftsramar och inkomsterna i statens budget) 1. utskottet 2. res. 2 (S, V, MP) Votering: 176 för utskottet 136 för res. 2 37 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "Sickness and disability economic security is the largest area in the material. The government proposed about SEK 121.4 billion for 2027, which the committee backed and which was decided on 16 December 2026. That is about 2.7 times the aid area (SEK 45.1 billion) and about 9.6 times migration (SEK 12.7 billion), by my own calculation.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "Regeringens förslag om anslag för 2027 inom utgiftsområde 10 uppgår till ca 121,4 miljarder kronor.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "uppgår till ca 45,1 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "uppgår till ca 12,7 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            }
+          ]
+        },
+        {
+          "statement": "Student aid is allocated about SEK 36.2 billion for 2027. The Riksdag also authorised the government to borrow from the National Debt Office for student loans up to SEK 338,000,000,000 in 2027, including earlier borrowing. This is a borrowing limit, not an appropriation.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UbU2",
+              "excerpt": "uppgår till ca 36,2 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            },
+            {
+              "source": "HE01UbU2",
+              "excerpt": "ta upp lån i Riksgäldskontoret för studielån som inklusive tidigare upplåning uppgår till högst 338 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "The aid area (about SEK 45.1 billion for 2027) carries authorisations: state guarantees for aid up to SEK 34 billion including earlier guarantees, and capital injections to Swedfund of up to SEK 1.2 billion (of which up to SEK 500 million for Ukraine) and up to SEK 600 million for climate investments. These are limits on commitments, not stated outlays.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UU2",
+              "excerpt": "statliga garantier för biståndsverksamhet som inklusive tidigare utfärdade garantier uppgår till högst 34 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "kapitaltillskott till Swedfund International AB om högst 1 200 000 000 kronor varav högst 500 000 000 kronor för investeringar i Ukraina",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "högst 600 000 000 kronor för ökade klimatinvesteringar",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Housing and planning gets about SEK 2.1 billion in appropriations for 2027, plus authority to issue credit guarantees for housing construction and related loans up to SEK 8 billion including earlier guarantees. The guarantee ceiling is about four times the appropriation, by my calculation (8 / 2.1).",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "uppgår till ca 2,1 miljarder kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "inklusive tidigare utfärdade garantier uppgår till högst 8 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The budget was drawn up by a transitional government, and the migration report says the bill applied special principles for that reason. The opposition S, V and MP in several committees abstained on the budget decision and gave reasons in separate statements. The documents say their alternative proposals are in annexes. The excerpts give no amounts for those alternatives.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01SfU4",
+              "excerpt": "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            },
+            {
+              "source": "HE01UU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The S, V and MP reservation in the international cooperation area seeks to restore the former appropriation for Sipri. The excerpt gives no amount for it. The Riksdag rejected it.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01UU1",
+              "excerpt": "föreslår i sin gemensamma reservation att det tidigare anslaget för bidrag till Sipri (Stockholms internationella fredsforskningsinstitut) återställs",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "On the economy, the IMF expects 2026 GDP growth of 2.5 per cent, CPI inflation of 1.1 per cent and unemployment of 8.5 per cent. Statistics Sweden reports unemployment of 8.2 per cent in October 2026 (seasonally adjusted) and CPIF inflation of 1.9 per cent in November 2026. The Riksbank policy rate was 2 per cent on 17 December 2026, up from 1.75 per cent on 11 November 2026. These are background, not linked to any proposal.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "imf",
+              "excerpt": "gdpGrowth (NGDP_RPCH) 2026: 2.5"
+            },
+            {
+              "source": "scb",
+              "excerpt": "Unemployment rate, 15 to 74 years, seasonally adjusted 2026M10: 8.2 per cent"
+            },
+            {
+              "source": "riksbank",
+              "excerpt": "The policy rate was 2 per cent on 2026-12-17. It changed from 1.75 per cent on 2026-11-11."
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "What are the total expenditure ceiling, total spending and revenues in the 2027 budget? The excerpt of FiU1 gives none.",
+        "How is the budget financed, and what is the expected deficit or surplus? The parts read do not say.",
+        "How do the 2027 appropriations compare with 2026? The documents give no prior-year figures.",
+        "What do the S, V and MP alternative budgets cost? Their amounts sit in annexes not shown.",
+        "What do the Riksrevisionen follow-up reports (Skr. 2026/27:8 and 2026/27:28) cost? The parts read give no amounts."
+      ]
+    },
+    {
+      "role": "outlook-risks",
+      "summary": "The new Kristersson government (M, C, KD, L) took office after a long post-election process, and the chamber adopted the 2027 budget framework on 9 December 2026. The next steps in the material are the chamber's final decisions on the individual expenditure-area reports (16 December 2026 in the documents) and the debate on further areas on 17 December 2026. The main risks to watch are the government's narrow parliamentary base and the fact that the budget was prepared by a transitional government.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "The next formal step is the chamber's debate on 17 December 2026 at 09:00 on four more budget expenditure-area reports: UbU1 (education and university research), MJU1 (climate, environment, nature), NU1 (business) and NU2 (regional development). Based on the pattern in the documents, where reports debated earlier were decided in a later vote, a decision is likely to follow, but the calendar gives no decision date for these four.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "calendar",
+              "excerpt": "2026-12-17 09:00 Debatt om förslag 2026/27:UbU1 Utgiftsområde 16 Utbildning och universitetsforskning 2026/27:MJU1 Utgiftsområde 20 Klimat, miljö och natur 2026/27:NU1 Utgiftsområde 24 Näringsliv 2026/27:NU2 Utgiftsområde 19 Regional utveckling"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "Behandling 2026-12-14",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            },
+            {
+              "source": "HE01CU1",
+              "excerpt": "Beslut 2026-12-16",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Several expenditure-area reports (UU1 on international cooperation, UU2 on international aid, SfU1, SfU4 on migration, CU1 on housing, UbU2 on student aid) have a decision date of 2026-12-16 in their dates. Each follows the committee majority backing the government's proposal, with S, V and MP in reservations. Adoption is very likely given the framework vote on 9 December 2026 (175-176 for, 136 against), but the final vote counts are not in the material.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "Punkt 2 (Rambeslutet – utgiftstak, utgiftsramar och inkomsterna i statens budget) 1. utskottet 2. res. 2 (S, V, MP) Votering: 176 för utskottet 136 för res. 2 37 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "Behandling 2026-12-11",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "Beslut 2026-12-16",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Risk to the budget's content and timetable: the budget proposition was prepared by a transitional government, and the migration report notes that special principles were applied for that reason. The new four-party government, which took office after the proposition was written, may want changes, and the material does not show how or when. Who handles this is the Kristersson government and the finance minister, Elisabeth Svantesson.",
+          "confidence": "low",
+          "evidence": [
+            {
+              "source": "HE01SfU4",
+              "excerpt": "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            },
+            {
+              "source": "HE0928",
+              "excerpt": "Finansminister och chef för Finansdepartementet blir Elisabeth Svantesson.",
+              "url": "https://data.riksdagen.se/dokument/HE0928.html"
+            }
+          ]
+        },
+        {
+          "statement": "Risk to the government's parliamentary footing: Kristersson was approved on 30 November 2026 with 127 for, 158 against and 63 abstaining, so he passed only because fewer than half of all members voted no. The 61 SD abstentions and 2 from C were decisive. The government, with M, C, KD and L, therefore depends on SD not voting against it, and the 9 December budget vote showed SD voting with the committee. Whether this holds in later votes is a judgement of how parties will act.",
+          "confidence": "low",
+          "evidence": [
+            {
+              "source": "HE0925",
+              "excerpt": "Votering: 127 för godkännande 158 för avslag 63 avstod 1 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            },
+            {
+              "source": "HE0925",
+              "excerpt": "Avstod: 61 SD, 2 C",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            },
+            {
+              "source": "HE0930",
+              "excerpt": "För utskottet: 63 M, 54 SD, 22 C, 20 KD, 16 L",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "Absences affect close votes. On 9 December 2026, 37-38 members were absent (8 SD, 10 S, 7 M and others). The government side had a margin of about 40 votes on the framework, so the absences did not change the outcome, but a narrower later vote could be sensitive to attendance.",
+          "confidence": "low",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "Frånvarande: 10 S, 7 M, 8 SD, 3 V, 3 C, 2 KD, 2 MP, 3 L",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "Constitutional scrutiny continues. On 17 December 2026 at 09:00 the Constitutional Committee (KU) has meetings on its scrutiny agenda, including the finance minister's and government's actions toward the Tax Agency in a company restructuring. A KU decision to follow up could put pressure on the minister, but the material gives no outcome or date for decisions.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "calendar",
+              "excerpt": "Finansministerns och regeringens agerande gentemot Skatteverket i samband med en företagsrekonstruktion – G15 Beredning"
+            }
+          ]
+        },
+        {
+          "statement": "Next steps for government communications to the Riksdag: Skr. 2026/27:8 (alternative dispute resolution for consumers) was referred to committee on 16 December 2026 and the motion period ends 15 January 2027. The government considers the Riksrevisionen report fully dealt with, so further action depends on the committee and any motions.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE038",
+              "excerpt": "Hänvisad 2026-12-16",
+              "url": "https://data.riksdagen.se/dokument/HE038.html"
+            },
+            {
+              "source": "HE038",
+              "excerpt": "Motionstid slutar 2027-01-15",
+              "url": "https://data.riksdagen.se/dokument/HE038.html"
+            },
+            {
+              "source": "HE038",
+              "excerpt": "I och med denna skrivelse anser regeringen att Riksrevisionens rapport är slutbehandlad.",
+              "url": "https://data.riksdagen.se/dokument/HE038.html"
+            }
+          ]
+        },
+        {
+          "statement": "Risk to families in cross-border situations: Riksrevisionen found Försäkringskassan's handling of EU family benefits not effective, with long processing times and large backlogs. It makes no recommendations to the government, only to the agency, which leaves the agency to fix this. The government says it agrees that effective handling is important. The material gives no deadline or funding for improvement.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE0328",
+              "excerpt": "Riksrevisionen lämnar inte några rekommendationer till regeringen, men däremot lämnas rekommendationer till Försäkringskassan.",
+              "url": "https://data.riksdagen.se/dokument/HE0328.html"
+            },
+            {
+              "source": "HE0328",
+              "excerpt": "handläggningen präglas av långa handläggningstider och stora balanser",
+              "url": "https://data.riksdagen.se/dokument/HE0328.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "When will the chamber vote on UbU1, MJU1, NU1 and NU2, and on any remaining expenditure areas? The calendar shows only the 17 December 2026 debate.",
+        "Does the new government plan to change the budget proposition prepared by the transitional government, and when?",
+        "Does the budget bill formally become final once all areas are decided, and what is the date for that final decision?",
+        "What did the 17 December 2026 meeting of the Constitutional Committee decide about its scrutiny items?",
+        "Will SD keep supporting the government's budget in later votes?"
+      ]
+    },
+    {
+      "role": "stakeholders",
+      "summary": "The material shows the new M-C-KD-L government's budget for 2027 passing, with S, V and MP in opposition and abstaining on the budget. Those touched most directly are recipients of sickness and disability benefits (about SEK 121.4 billion), migration authorities and migrants (SEK 12.7 billion), aid recipients and Swedfund (SEK 45.1 billion), and student-loan borrowers. Families in cross-border EU situations and consumers using the dispute board are covered by two Riksrevisionen reports. The part read does not show opinions from affected organisations.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Families where someone lives or works in another EU country, and who claim child allowance, parts of housing allowance or parental benefit from Försäkringskassan, are described by Riksrevisionen as negatively affected by inefficient handling: late or missed identification of EU links, long processing times and large backlogs. Försäkringskassan must act on the Riksrevisionen recommendations addressed to it. The government says it agrees that efficient handling matters, and treats the report as c…",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0328",
+              "excerpt": "Riksrevisionen bedömer att detta får negativa konsekvenser för familjer i gränsöverskridande situationer",
+              "url": "https://data.riksdagen.se/dokument/HE0328.html"
+            },
+            {
+              "source": "HE0328",
+              "excerpt": "Regeringen instämmer i Riksrevisionens bedömning att det är viktigt med en effektiv handläggning av familjeförmåner med EU-anknytning.",
+              "url": "https://data.riksdagen.se/dokument/HE0328.html"
+            }
+          ]
+        },
+        {
+          "statement": "The Riksdag approved about SEK 121.4 billion for 2027 for economic security in sickness and disability, as the government proposed. This covers people on sickness and disability benefits, and Försäkringskassan, which may get a credit of up to SEK 170 million for care payments abroad. V reserved against the goals for the area, and S, V and MP abstained from the budget decision. Their reasons are in special statements the excerpt does not show.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01SfU1",
+              "excerpt": "Regeringens förslag om anslag för 2027 inom utgiftsområde 10 uppgår till ca 121,4 miljarder kronor.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            },
+            {
+              "source": "HE01SfU1",
+              "excerpt": "uppgår till högst 170 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "The migration budget for 2027 is about SEK 12.7 billion, approved as the government proposed. S, V and MP reserved against it and S, SD, V and MP filed special statements. The government says special principles were applied because a caretaker government drew up the bill. The excerpt does not show who is affected inside the migration area or by how much.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01SfU4",
+              "excerpt": "Regeringens förslag om anslag för 2027 inom utgiftsområde 8 uppgår till ca 12,7 miljarder kronor.",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            }
+          ]
+        },
+        {
+          "statement": "Development aid is set at about SEK 45.1 billion for 2027. The government may issue aid guarantees up to SEK 34 billion and give Swedfund International AB capital of up to SEK 1.2 billion, of which up to SEK 500 million is for Ukraine, plus up to SEK 600 million for climate investments. S, V and MP reserved against the decision. S, SD, V and MP filed special statements.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UU2",
+              "excerpt": "kapitaltillskott till Swedfund International AB om högst 1 200 000 000 kronor varav högst 500 000 000 kronor för investeringar i Ukraina",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            },
+            {
+              "source": "HE01UU2",
+              "excerpt": "I betänkandet finns en reservation (S, V, MP) och fyra särskilda yttranden (S, SD, V, MP).",
+              "url": "https://data.riksdagen.se/dokument/HE01UU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Students and borrowers are touched by the study-support budget of about SEK 36.2 billion for 2027, with the government authorised to borrow up to SEK 338 billion from Riksgäldskontoret for student loans. S, V and MP reserved against the area goals and abstained on the budget decision.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UbU2",
+              "excerpt": "uppgår till högst 338 000 000 000 kronor",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            },
+            {
+              "source": "HE01UbU2",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01UbU2.html"
+            }
+          ]
+        },
+        {
+          "statement": "Sipri, the Stockholm peace research institute, is touched by the international cooperation budget (about SEK 5.2 billion). S, V and MP proposed in a joint reservation to restore the former grant to Sipri. The committee majority rejected this, and the Riksdag followed the majority.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE01UU1",
+              "excerpt": "föreslår i sin gemensamma reservation att det tidigare anslaget för bidrag till Sipri (Stockholms internationella fredsforskningsinstitut) återställs",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Housing builders, cooperative rental associations and municipalities are covered by authorisation for credit guarantees of up to SEK 8 billion in 2027 for new construction, conversions, replacing municipal guarantees, and loans for converting properties into cooperative rental housing. The area totals about SEK 2.1 billion. V reserved against the housing policy goal.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01CU1",
+              "excerpt": "kreditgarantier för nybyggnad och ändringar av bostäder, avlösen av kommunala borgensåtaganden och lån som kooperativa hyresrättsföreningar tar upp",
+              "url": "https://data.riksdagen.se/dokument/HE01CU1.html"
+            }
+          ]
+        },
+        {
+          "statement": "Consumers who use the Allmänna reklamationsnämnden (ARN) for out-of-court disputes are touched by a Riksrevisionen finding that there are challenges in ensuring enough access to effective dispute resolution. The recommendations concern competence requirements for ARN's external members, ARN's confidence-building mandate and Kammarkollegiet's supervision. The government agrees with the conclusion and treats the report as concluded.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE038",
+              "excerpt": "det finns utmaningar i att säkerställa en tillräcklig tillgång till effektiv alternativ tvistlösning utifrån konsumenternas behov",
+              "url": "https://data.riksdagen.se/dokument/HE038.html"
+            },
+            {
+              "source": "HE038",
+              "excerpt": "att se över Kammarkollegiets tillsynsuppdrag",
+              "url": "https://data.riksdagen.se/dokument/HE038.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Which organisations, authorities or municipalities were consulted on the budget areas, and what did they say? The excerpts do not show it.",
+        "What specifically did S, SD, V and MP say in their special statements on each budget area?",
+        "Does the budget change benefit levels or fees for individuals, or only allocate appropriations? The excerpts show totals only.",
+        "What are the Riksrevisionen recommendations to Försäkringskassan, and what will it do about them?"
+      ]
+    },
+    {
+      "role": "election",
+      "summary": "The result summary gives S 99 seats (-8), M 70 (+2), SD 62 (-11), V 30 (+6), C 25 (+1), KD 22 (+3), MP 22 (+4), L 19 (+3); 175 is a majority. The Speaker tried three prime minister candidates: S leader Andersson (rejected 15 Oct), C's Thand Ringqvist (rejected 3 Nov) and M leader Kristersson, who was approved on 30 Nov because fewer than 175 voted no. The M-C-KD-L government holds 127 seats and relies on SD for its budget, which passed 9 Dec.",
+      "confidence": "medium",
+      "findings": [
+        {
+          "statement": "Seat result of 13 September 2026: S 99 (lost 8), M 70 (gained 2), SD 62 (lost 11), V 30 (gained 6), C 25 (gained 1), KD 22 (gained 3), MP 22 (gained 4), L 19 (gained 3). The largest changes were SD -11, S -8 and V +6. Turnout was 84.89%.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"SD\",\"voteShare\":17.48,\"seats\":62,\"seatChange\":-11",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            },
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"S\",\"voteShare\":28.02,\"seats\":99,\"seatChange\":-8",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            },
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"V\",\"voteShare\":8.4,\"seats\":30,\"seatChange\":6",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            }
+          ]
+        },
+        {
+          "statement": "No single bloc reaches 175 without SD. M+C+KD+L have 70+25+22+19=136 seats. S+V+MP+C have 99+30+22+25=176, one over a majority. S+V+MP have 151. M+KD+L+SD have 70+22+19+62=173. M+C+KD+L+SD have 198. S+C+KD+MP+L have 99+25+22+22+19=187, which is the basis of the C-led proposal.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"M\",\"voteShare\":19.85,\"seats\":70",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            },
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"C\",\"voteShare\":7.03,\"seats\":25",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            },
+            {
+              "source": "election-result",
+              "excerpt": "\"party\":\"MP\",\"voteShare\":6.12,\"seats\":22",
+              "url": "https://resultat.val.se/val2026/RD?r=S"
+            }
+          ]
+        },
+        {
+          "statement": "After the election Kristersson asked to be relieved. The Speaker spoke with the party leaders and tasked Magdalena Andersson (S) with exploring a government the Riksdag could tolerate. On 13 October the Speaker proposed her as PM in a one-party S government. She herself stressed she had not explored that option, but constitutional practice requires a candidate to name an intended government.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE096",
+              "excerpt": "uppdrog därefter åt Magdalena Andersson, Socialdemokraterna, att sondera förutsättningarna för att bilda en regering som kan tolereras av riksdagen",
+              "url": "https://data.riksdagen.se/dokument/HE096.html"
+            },
+            {
+              "source": "HE096",
+              "excerpt": "att en statsministerkandidat måste nomineras med vidhängande uppgift om vilken regeringskonstellation personen har för avsikt att bilda",
+              "url": "https://data.riksdagen.se/dokument/HE096.html"
+            }
+          ]
+        },
+        {
+          "statement": "Two proposals were rejected. On 15 October Andersson (S) got 99 yes, 248 no, 2 absent; the no votes were M, SD, V, C, KD, MP and L. On 3 November Elisabeth Thand Ringqvist (C), for a C-S-KD-MP-L government, got 25 yes (C only) and 324 no. A proposal is rejected only if more than half of members (at least 175) vote no.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE098",
+              "excerpt": "Votering: 99 för godkännande 248 för avslag 2 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE098.html"
+            },
+            {
+              "source": "HE0913",
+              "excerpt": "Votering: 25 för godkännande 324 för avslag",
+              "url": "https://data.riksdagen.se/dokument/HE0913.html"
+            },
+            {
+              "source": "HE0913",
+              "excerpt": "Om mer än hälften av riksdagens ledamöter röstade nej hade riksdagen förkastat förslaget.",
+              "url": "https://data.riksdagen.se/dokument/HE0913.html"
+            }
+          ]
+        },
+        {
+          "statement": "On 26 November the Speaker proposed Ulf Kristersson (M) to lead a government of M, C, KD and L. On 30 November the vote was 127 yes, 158 no, 63 abstained, 1 absent. He was approved because fewer than half of members voted no. Yes: 70 M, 16 C, 22 KD, 19 L. No: 99 S, 30 V, 7 C, 22 MP. Abstaining: 61 SD, 2 C. Nine C members did not vote yes (seven no, two abstained).",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0925",
+              "excerpt": "Votering: 127 för godkännande 158 för avslag 63 avstod 1 frånvarande",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            },
+            {
+              "source": "HE0925",
+              "excerpt": "För godkännande: 70 M, 16 C, 22 KD, 19 L För avslag: 99 S, 30 V, 7 C, 22 MP Avstod: 61 SD, 2 C",
+              "url": "https://data.riksdagen.se/dokument/HE0925.html"
+            },
+            {
+              "source": "HE0923",
+              "excerpt": "med avsikten att bilda en regering bestående av företrädare för Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna",
+              "url": "https://data.riksdagen.se/dokument/HE0923.html"
+            }
+          ]
+        },
+        {
+          "statement": "On 4 December Kristersson announced his ministers and gave his government statement for a cooperation government of M, C, KD and L. Elisabeth Thand Ringqvist (C) is deputy prime minister and business minister; Ebba Busch (KD) is foreign minister; Elisabeth Svantesson is finance minister.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0928",
+              "excerpt": "Näringsminister, chef för Klimat- och näringslivsdepartementet och vice statsminister blir Elisabeth Thand Ringqvist.",
+              "url": "https://data.riksdagen.se/dokument/HE0928.html"
+            },
+            {
+              "source": "HE0928",
+              "excerpt": "de fyra partier som i dag bildar en samarbetsregering: Moderaterna, Centerpartiet, Kristdemokraterna och Liberalerna",
+              "url": "https://data.riksdagen.se/dokument/HE0928.html"
+            }
+          ]
+        },
+        {
+          "statement": "The Riksdag adopted the budget framework on 9 December. On the guidelines, 175 voted for the committee (63 M, 54 SD, 22 C, 20 KD, 16 L) and 136 for the S, V, MP reservation (89 S, 27 V, 20 MP); 38 were absent. On the expenditure ceiling and frames it was 176 to 136. SD voted with the government parties, whereas it abstained on the PM vote.",
+          "confidence": "high",
+          "evidence": [
+            {
+              "source": "HE0930",
+              "excerpt": "Votering: 176 för utskottet 136 för res. 2 37 frånvarande Kammaren biföll utskottets förslag.",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            },
+            {
+              "source": "HE0930",
+              "excerpt": "För utskottet: 63 M, 54 SD, 22 C, 20 KD, 17 L",
+              "url": "https://data.riksdagen.se/dokument/HE0930.html"
+            }
+          ]
+        },
+        {
+          "statement": "Committee reports on individual budget areas, with decisions on 16 December, follow the government's proposals. S, V and MP abstain from taking a position on the budget decision, and in some reports S, V and MP file a joint reservation, for example restoring the Sipri grant. The government says its budget bill was drawn up with special principles because a caretaker government adopted it.",
+          "confidence": "medium",
+          "evidence": [
+            {
+              "source": "HE01UU1",
+              "excerpt": "Ledamöterna från Socialdemokraterna, Vänsterpartiet och Miljöpartiet avstår från ställningstagande när det gäller beslut om statens budget.",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            },
+            {
+              "source": "HE01UU1",
+              "excerpt": "föreslår i sin gemensamma reservation att det tidigare anslaget för bidrag till Sipri",
+              "url": "https://data.riksdagen.se/dokument/HE01UU1.html"
+            },
+            {
+              "source": "HE01SfU4",
+              "excerpt": "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering",
+              "url": "https://data.riksdagen.se/dokument/HE01SfU4.html"
+            }
+          ]
+        }
+      ],
+      "openQuestions": [
+        "Is there a written agreement between the government parties and SD? The documents read here do not show one.",
+        "Why did nine C members not vote for Kristersson on 30 November?",
+        "Why did SD abstain on the PM vote but vote for the budget? The documents do not say.",
+        "What do the 682 documents not read here show, for example bills or motions that mark a changed line?",
+        "Which subjects divide the government parties from SD during the term? The documents read give no answer."
+      ]
+    }
+  ]
+}
