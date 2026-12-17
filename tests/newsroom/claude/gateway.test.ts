@@ -171,7 +171,7 @@ describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
 
 describe('input cap (BR2.2)', () => {
   it('fails with input-too-large and sends nothing when the margined count is over the cap', async () => {
-    client.defaultCount = 30_000;
+    client.defaultCount = 35_000;
     const result = await gateway.callClaude('specialist', 'specialist:documents', undefined, REQUEST);
     expect(result).toMatchObject({ ok: false, outcome: 'input-too-large' });
     expect(client.sent).toEqual([]);

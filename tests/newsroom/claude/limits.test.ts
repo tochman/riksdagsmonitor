@@ -19,7 +19,7 @@ import {
 describe('CALL_KIND_LIMITS', () => {
   it('holds the model, input cap and max_tokens of every kind', () => {
     expect(CALL_KIND_LIMITS).toEqual({
-      specialist: { model: 'claude-sonnet-5-5', maxInputTokens: 30_000, maxOutputTokens: 6_000, effort: 'medium' },
+      specialist: { model: 'claude-sonnet-5-5', maxInputTokens: 36_000, maxOutputTokens: 6_000, effort: 'medium' },
       writer: { model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 16_000, effort: 'medium' },
       'writer-repair': { model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 16_000, effort: 'medium' },
       translation: { model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 20_000, effort: 'low' },
