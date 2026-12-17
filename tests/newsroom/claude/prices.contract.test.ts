@@ -2,7 +2,7 @@
  * @module tests/newsroom/claude/prices.contract
  * @description Contract between the shipped price file and the call limits
  * (U1 NFR1.3, BR2.8, BR1.5): every model in use is priced and the article
- * worst case fits the $4.00 ceiling. Fails on a pull request that lowers a
+ * worst case fits the $5.00 ceiling. Fails on a pull request that lowers a
  * price or raises a limit past the ceiling.
  */
 
@@ -56,7 +56,7 @@ describe('shipped prices.json', () => {
     expect(articleWorstCaseMicros(6, prices)).toBe(3_405_000);
   });
 
-  it('keeps both article worst cases at or under $3.41, and under the $4.00 ceiling (US-0209: NFR1)', () => {
+  it('keeps both article worst cases at or under $3.41, and under the $5.00 ceiling (US-0209: NFR1)', () => {
     expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(3_410_000);
     expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(3_410_000);
     expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(CEILING_MICROS);

@@ -30,8 +30,8 @@ export const CALL_KIND_LIMITS: Readonly<Record<CallKind, Readonly<CallKindLimit>
   'weekly-review': Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 160_000, maxOutputTokens: 8_000, effort: 'medium' }),
 });
 
-/** The run's ceiling: $4.00 in micro-dollars (BR1.1). */
-export const CEILING_MICROS = 4_000_000;
+/** The run's ceiling: $5.00 in micro-dollars (BR1.1). */
+export const CEILING_MICROS = 5_000_000;
 
 /** The weekly review's own ceiling: $0.50 a run (US-0209: NFR2). */
 export const WEEKLY_CEILING_MICROS = 500_000;

@@ -1,6 +1,6 @@
 /**
  * @module tests/newsroom/budget/budget-guard
- * @description The $4.00 budget guard: serialised admission, reservations,
+ * @description The $5.00 budget guard: serialised admission, reservations,
  * settlement, the article check, the monthly limit, the fail-closed broken
  * state and the job deadline (U1 BR1.1 to BR1.7, BR2.2, BR2.10, NFR1.2,
  * NFR1.4, NFR2.1).
@@ -82,9 +82,9 @@ describe('admission', () => {
     expect(journal.lines).toEqual([expect.objectContaining({ type: 'reserved', callId: 'w1', reservedMicros: 325_250 })]);
   });
 
-  it('refuses the call that would pass $4.00 and sends nothing', async () => {
-    const guard = makeGuard(spent(3_600_000));
-    // margined 31,500 x $5 + 16,000 x $20 = $0.4775, and $3.60 + $0.4775 > $4.00.
+  it('refuses the call that would pass $5.00 and sends nothing', async () => {
+    const guard = makeGuard(spent(4_600_000));
+    // margined 31,500 x $5 + 16,000 x $20 = $0.4775, and $4.60 + $0.4775 > $5.00.
     const admission = await guard.admit(request({ countedInput: 30_000 }));
     expect(admission.admitted).toBe(false);
     expect(admission.admitted ? undefined : admission.record).toMatchObject({ outcome: 'refused-by-budget', costMicros: 0 });
@@ -92,11 +92,11 @@ describe('admission', () => {
     expect(journal.lines.map((line) => line.type)).toEqual(['settled']);
   });
 
-  it('never lets three parallel admissions together pass $4.00', async () => {
-    const guard = makeGuard(spent(2_700_000));
+  it('never lets three parallel admissions together pass $5.00', async () => {
+    const guard = makeGuard(spent(3_700_000));
     const results = await Promise.all([1, 2, 3].map(() => guard.admit(request({ kind: 'writer-repair', countedInput: 57_000 }))));
     expect(results.map((result) => result.admitted)).toEqual([true, true, false]);
-    expect(guard.spentMicros + guard.reservedMicros).toBeLessThanOrEqual(4_000_000);
+    expect(guard.spentMicros + guard.reservedMicros).toBeLessThanOrEqual(5_000_000);
   });
 
   it('refuses an input whose margined count is over the cap, without reserving (BR2.2)', async () => {
@@ -168,16 +168,16 @@ describe('articleFits', () => {
     expect(guard.articleFits(6)).toBe(true);
   });
 
-  it('does not fit after $0.75 has been spent', () => {
-    expect(makeGuard(spent(745_000)).articleFits(5)).toBe(true);
-    const guard = makeGuard(spent(750_000));
+  it('does not fit after $1.75 has been spent', () => {
+    expect(makeGuard(spent(1_745_000)).articleFits(5)).toBe(true);
+    const guard = makeGuard(spent(1_750_000));
     expect(guard.articleFits(5)).toBe(false);
     expect(guard.articleFits(6)).toBe(false);
   });
 
   it('counts open reservations and changes nothing', async () => {
-    // $0.74 spent + $3.255 fits; with a $0.4775 reservation open it does not.
-    const guard = makeGuard(spent(740_000));
+    // $1.74 spent + $3.255 fits; with a $0.4775 reservation open it does not.
+    const guard = makeGuard(spent(1_740_000));
     expect(guard.articleFits(5)).toBe(true);
     await guard.admit(request({ countedInput: 30_000 }));
     const before = { spent: guard.spentMicros, reserved: guard.reservedMicros, lines: journal.lines.length };
@@ -231,7 +231,7 @@ describe('fail closed', () => {
 
   it('turns broken when a refusal line cannot be written', async () => {
     journal.failWhen = () => true;
-    const guard = makeGuard(spent(3_999_000));
+    const guard = makeGuard(spent(4_999_000));
     await guard.admit(request());
     expect(guard.isBroken).toBe(true);
   });

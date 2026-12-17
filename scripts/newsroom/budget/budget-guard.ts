@@ -1,6 +1,6 @@
 /**
  * @module scripts/newsroom/budget/budget-guard
- * @description The run's $4.00 budget (BR1.1 to BR1.7, NFR1.2, NFR1.4).
+ * @description The run's $5.00 budget (BR1.1 to BR1.7, NFR1.2, NFR1.4).
  * Every call is admitted only after its worst case is reserved, in one step;
  * reservations and settlements run one at a time on a promise chain, so calls
  * started in parallel can never together pass the ceiling. The guard fails

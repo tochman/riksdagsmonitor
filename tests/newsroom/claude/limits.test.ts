@@ -52,8 +52,8 @@ describe('CALL_KIND_LIMITS', () => {
 });
 
 describe('run constants', () => {
-  it('sets the $4.00 ceiling in micro-dollars, the timeouts and three attempts', () => {
-    expect(CEILING_MICROS).toBe(4_000_000);
+  it('sets the $5.00 ceiling in micro-dollars, the timeouts and three attempts', () => {
+    expect(CEILING_MICROS).toBe(5_000_000);
     expect(WEEKLY_CEILING_MICROS).toBe(500_000);
     expect(CALL_TIMEOUT_MS).toBe(10 * 60 * 1000);
     expect(COUNT_TIMEOUT_MS).toBe(30 * 1000);
