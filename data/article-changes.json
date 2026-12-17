@@ -1,1 +1,9 @@
-{}
+{
+  "2026-12-17-election-cycle": [
+    {
+      "on": "2026-12-17",
+      "kind": "corrected",
+      "reason": "The Swedish text quoted the wrong sentence as the rule for approving a prime minister: one about the rejection of Magdalena Andersson. It now quotes the rule itself, from the record HE0913. The English text is unchanged."
+    }
+  ]
+}
