@@ -54,7 +54,7 @@ Valet den 13 september 2026 gav S 99 mandat (ned 8), M 70 (upp 2), SD 62 (ned 11
 
 ### Tre förslag till statsminister
 
-Talmannen, som leder arbetet med att hitta en regering, gav S-ledaren Magdalena Andersson i uppdrag att sondera förutsättningarna. I protokollet HE096 anges praxis att en kandidat måste nomineras tillsammans med uppgift om vilken regering personen avser att bilda. Andersson föreslogs för en S-regering och föll med 99 röster mot 248 (HE098). C:s Elisabeth Thand Ringqvist föreslogs för en regering av C, S, KD, MP och L och föll med 25 röster mot 324 (HE0913). Protokollet från den omröstningen förklarar regeln: "Riksdagen hade således förkastat förslaget att utse Magdalena Andersson (S) till statsminister." Den formuleringen är hämtad från protokollet HE098 om Anderssons kandidatur.
+Talmannen, som leder arbetet med att hitta en regering, gav S-ledaren Magdalena Andersson i uppdrag att sondera förutsättningarna. I protokollet HE096 anges praxis att en kandidat måste nomineras tillsammans med uppgift om vilken regering personen avser att bilda. Andersson föreslogs för en S-regering och föll med 99 röster mot 248 (HE098). C:s Elisabeth Thand Ringqvist föreslogs för en regering av C, S, KD, MP och L och föll med 25 röster mot 324 (HE0913). Protokollet från den omröstningen förklarar regeln: "Om mer än hälften av riksdagens ledamöter röstade nej hade riksdagen förkastat förslaget."
 
 Talmannen föreslog sedan Kristersson för en regering av M, C, KD och L den 26 november (HE0923).
 
