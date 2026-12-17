@@ -2,7 +2,7 @@
  * @module tests/newsroom/analyse/originals
  * @description The Swedish words behind an article's quotations, as the
  * translator gets them (US-0508): only words that stand in a document the
- * article names, within a fixed length.
+ * article names, the quoted ones first, within a fixed length.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -60,5 +60,33 @@ describe('originalQuotations', () => {
     expect(lines.slice(1, 3)).toEqual([`HE1054: ${sentences[0]}`, `HE1054: ${sentences[30]}`]);
     expect(lines.join('\n').length).toBeLessThanOrEqual(MAX_ORIGINALS_CHARS);
     expect(lines.length).toBeGreaterThan(10);
+  });
+
+  describe('when the list is full', () => {
+    const RULE = 'Om mer än hälften av riksdagens ledamöter röstade nej hade riksdagen förkastat förslaget.';
+    const fillers = Array.from({ length: 60 }, (_value, index) => `Mening nummer ${index} ${'ord '.repeat(30)}slut${index}.`);
+    const full = [
+      makeBundleDocument({ dokId: 'HE1054', title: 'Titel', fullTextExcerpt: fillers.join(' ') }),
+      makeBundleDocument({ dokId: 'HE0925', title: 'Protokoll', fullTextExcerpt: `Inledning. ${RULE}` }),
+    ];
+    const handoffs = [handoff(...fillers.map((excerpt) => ({ source: 'HE1054', excerpt })), { source: 'HE0925', excerpt: RULE })];
+    const QUOTED = '"If more than half of the members had voted no, the Riksdag would have rejected it"';
+
+    it.each([
+      ['the paragraph of the quotation', `HE1054 says much.\n\nThe record states the rule: ${QUOTED} (HE0925).`],
+      ['the same row of a table', `HE1054 says much.\n\n| Rule | ${QUOTED} | HE0925 |`],
+      ['a heading above it', `HE1054 says much.\n\n### HE0925\n\nThe record states the rule: ${QUOTED}.`],
+    ])('puts the excerpts of a quoted document first when it is named in %s', (_where, article) => {
+      const lines = originalQuotations(article, full, handoffs);
+      expect(lines[0]).toBe(`HE0925: ${RULE}`);
+      expect(lines.filter((line) => line === `HE0925: ${RULE}`)).toHaveLength(1);
+      expect(lines.join('\n').length).toBeLessThanOrEqual(MAX_ORIGINALS_CHARS);
+    });
+
+    it('keeps the usual order for a document that is named but not quoted', () => {
+      const lines = originalQuotations('HE1054 says much, and HE0925 names a "caretaker government".', full, handoffs);
+      expect(lines[0]).toBe('HE1054: Titel');
+      expect(lines).not.toContain(`HE0925: ${RULE}`);
+    });
   });
 });

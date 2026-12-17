@@ -79,12 +79,12 @@ describe('admission', () => {
   it('writes the reserved line before the call is sent (write-ahead)', async () => {
     const guard = makeGuard();
     await guard.admit(request({ callId: 'w1', countedInput: 1_000 }));
-    expect(journal.lines).toEqual([expect.objectContaining({ type: 'reserved', callId: 'w1', reservedMicros: 325_250 })]);
+    expect(journal.lines).toEqual([expect.objectContaining({ type: 'reserved', callId: 'w1', reservedMicros: 405_250 })]);
   });
 
   it('refuses the call that would pass $5.00 and sends nothing', async () => {
     const guard = makeGuard(spent(4_600_000));
-    // margined 31,500 x $5 + 16,000 x $20 = $0.4775, and $4.60 + $0.4775 > $5.00.
+    // margined 31,500 x $5 + 20,000 x $20 = $0.5575, and $4.60 + $0.5575 > $5.00.
     const admission = await guard.admit(request({ countedInput: 30_000 }));
     expect(admission.admitted).toBe(false);
     expect(admission.admitted ? undefined : admission.record).toMatchObject({ outcome: 'refused-by-budget', costMicros: 0 });
@@ -93,7 +93,7 @@ describe('admission', () => {
   });
 
   it('never lets three parallel admissions together pass $5.00', async () => {
-    const guard = makeGuard(spent(3_700_000));
+    const guard = makeGuard(spent(3_500_000));
     const results = await Promise.all([1, 2, 3].map(() => guard.admit(request({ kind: 'writer-repair', countedInput: 57_000 }))));
     expect(results.map((result) => result.admitted)).toEqual([true, true, false]);
     expect(guard.spentMicros + guard.reservedMicros).toBeLessThanOrEqual(5_000_000);
@@ -168,16 +168,16 @@ describe('articleFits', () => {
     expect(guard.articleFits(6)).toBe(true);
   });
 
-  it('does not fit after $1.75 has been spent', () => {
-    expect(makeGuard(spent(1_745_000)).articleFits(5)).toBe(true);
-    const guard = makeGuard(spent(1_750_000));
+  it('does not fit after $1.59 has been spent', () => {
+    expect(makeGuard(spent(1_585_000)).articleFits(5)).toBe(true);
+    const guard = makeGuard(spent(1_590_000));
     expect(guard.articleFits(5)).toBe(false);
     expect(guard.articleFits(6)).toBe(false);
   });
 
   it('counts open reservations and changes nothing', async () => {
-    // $1.74 spent + $3.255 fits; with a $0.4775 reservation open it does not.
-    const guard = makeGuard(spent(1_740_000));
+    // $1.58 spent + $3.415 fits; with a $0.5575 reservation open it does not.
+    const guard = makeGuard(spent(1_580_000));
     expect(guard.articleFits(5)).toBe(true);
     await guard.admit(request({ countedInput: 30_000 }));
     const before = { spent: guard.spentMicros, reserved: guard.reservedMicros, lines: journal.lines.length };

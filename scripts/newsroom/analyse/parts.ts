@@ -36,7 +36,7 @@ export const MAX_NOTES = 5;
 /** The least number of notes, when there are that many documents. */
 export const MIN_NOTES = 3;
 
-/** A longer writer's reply is refused unread; 16,000 output tokens give far less. */
+/** A longer writer's reply is refused unread; 20,000 output tokens give far less. */
 export const MAX_WRITER_REPLY_CHARS = 120_000;
 
 /** The files one article may and must have. */

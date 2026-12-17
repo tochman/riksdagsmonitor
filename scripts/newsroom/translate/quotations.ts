@@ -37,11 +37,18 @@ function quotedPassages(text: string): string[] {
   });
 }
 
+const isLong = (passage: string): boolean => plainWords(passage).split(' ').length >= MIN_QUOTED_WORDS;
+
+/** True when the text quotes more than a term or a name. */
+export function holdsQuotation(text: string): boolean {
+  return quotedPassages(text).some(isLong);
+}
+
 /** A mismatch for every longer quotation that is not in the originals, and for every "(översatt)". */
 export function checkQuotations(text: string, originals: readonly string[]): Mismatch[] {
   const known = originals.map(plainWords);
   const foreign = quotedPassages(text).filter((passage) => {
-    if (plainWords(passage).split(' ').length < MIN_QUOTED_WORDS) return false;
+    if (!isLong(passage)) return false;
     const parts = passage.split(LEFT_OUT).map(plainWords).filter((words) => words !== '');
     return !known.some((original) => parts.every((words) => holdsWords(original, words)));
   });
