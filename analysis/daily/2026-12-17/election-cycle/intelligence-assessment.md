@@ -1,17 +1,16 @@
-# Key Findings
+# Key findings
 
-## 1. The government rests on SD not voting against it
+## 1. The government needs SD on budget votes
+Confidence: high, because it rests on recorded votes. In the framework vote 54 SD members voted with 122 members of the four government parties (63 M, 22 C, 20 KD, 17 L; the others were absent) (HE0930). Without SD, those 122 votes would have lost to the 136 for the S, V and MP alternative. This is the article's own sum from the published counts.
 
-The government holds 136 of 349 seats. Kristersson passed in HE0925 because SD's 61 abstentions kept the no side at 158. In HE0930 SD supplied 54 of the 176 votes for the budget framework. Confidence in these figures is high, because they are recorded votes. The judgement that SD's position decides the government's fate is the article's own. It rests on the arithmetic: SD and S, V and MP together hold 213 seats, well above 175.
+## 2. SD's support beyond the budget is unknown
+Confidence: low. SD abstained on the prime minister (HE0925) and voted yes on the budget framework (HE0930). The documents do not say how SD intends to vote on other bills, and they show no written deal. Any forecast of government defeats on future bills therefore rests on two votes only.
 
-## 2. The budget majority has held at about 175 votes
+## 3. The Centre Party did not vote as one
+Confidence: high on the facts, low on what they mean. When Kristersson was approved, 16 C members voted yes, 7 voted no and 2 abstained (HE0925). C now holds the post of deputy prime minister (HE0928). The documents give no reasons for the split.
 
-The votes on 16 December repeated the 9 December pattern. Aid (HE01UU2) passed 175 to 136. Migration (HE01SfU4) passed 176 to 134. In the migration vote two S members voted yes, one S member abstained and one SD member voted no. Confidence is high for the counts. Whether the pattern lasts beyond the budget is unknown.
+## 4. Some budget goals had wide support
+Confidence: high. On 16 December the goal for housing passed 282 to 27 and the goal for sickness and disability security 284 to 27, with only V against (HE01CU1, HE01SfU1). The migration vote passed 176 to 134 with 1 abstention, but not on clean party lines: two S members voted yes, one S member abstained and one SD member voted no (HE01SfU4). Other votes split the government parties and SD from S, V and MP. On aid, study support goals and the Sipri grant, the result was 175 to 136 (HE01UU2, HE01UbU2, HE01UU1).
 
-## 3. The 2027 budget was written before the new government took office
-
-The migration report HE01SfU4 cites the government's statement (translated) that "special principles have been applied … because it is decided by a transitional government". The same report says M, KD and L had their own budget motions. Confidence is medium. One report states this directly, and the documents do not show what the new government intends to change.
-
-## 4. The Centre Party entered government divided
-
-In HE0925, 16 C members voted yes, 7 voted no and 2 abstained. C's own candidate, Thand Ringqvist, had lost in HE0913 and is now deputy prime minister and business minister (HE0928). Confidence in the split is high. Its reasons are not stated in the documents, so any reading of what it means for the coalition rests on weak support.
+## 5. The 2027 budget may be revised
+Confidence: low. This rests on one statement that a caretaker government applied special principles (HE01SfU4), and on the fact that a new government took office afterwards (HE0928). No proposal for changes appears in the documents.

@@ -1,19 +1,13 @@
-# The Wider Setting
+# The wider setting
 
-## Political
-A minority government took office through SD abstentions (HE0925). It passed its budget framework with SD votes (HE0930).
+**Political.** A four-party minority government holds office with SD outside it, and S, V and MP form the opposition (HE0925). The government passes budgets with SD votes (HE0930).
 
-## Economic
-The International Monetary Fund expects 2.5 per cent growth in 2026. Statistics Sweden reported unemployment of 8.2 per cent in October and CPIF inflation of 1.9 per cent in November. The Riksbank's policy rate was 2 per cent on 17 December, up from 1.75 per cent on 11 November. None of this is tied to a proposal in the 2027 budget framework of HE0930.
+**Economic.** The IMF expects growth of 2.5 per cent and unemployment of 8.5 per cent for 2026. Statistics Sweden reports unemployment of 8.2 per cent in October and CPIF inflation of 1.9 per cent in November. The Riksbank's policy rate stood at 2 per cent on 17 December, up from 1.75 per cent on 11 November. Central government debt was SEK 1,316,158 million in November. The largest spending area decided is sickness and disability security, about SEK 121.4 billion (HE01SfU1).
 
-## Social
-Sickness and disability benefits form the largest area in the documents, at about SEK 121.4 billion (HE01SfU1). That is about 2.7 times aid and about 9.6 times migration. Student aid gets about SEK 36.2 billion (HE01UbU2).
+**Social.** The national audit office, Riksrevisionen, found that Försäkringskassan's handling of benefits for families living or working in different EU countries is not effective. It says this harms those families (HE0328).
 
-## Technological
-The audit report HE0328 found late or missed identification of EU links in benefit claims. That is a weakness in how cases are handled and checked.
+**Technical.** The audit reports that EU links in benefit cases are found late or not at all, with long handling times and large backlogs (HE0328).
 
-## Legal
-The rule that a candidate falls when 175 members vote no shaped all three prime minister votes (HE0913). The practice of naming an intended government is set out in HE096.
+**Legal.** The prime-minister rule counts only no votes, which let a government with 136 seats take office (HE0925). The consumer audit recommends reviewing competence rules for the National Board for Consumer Disputes, ARN (HE038).
 
-## Environmental
-The aid report HE01UU2 lets the government inject up to SEK 600 million into the state development financier Swedfund for climate investments. The climate and environment area, 2026/27:MJU1, is debated on 17 December.
+**Environmental.** The aid budget allows up to SEK 600 million more for Swedfund's climate investments (HE01UU2). The climate area is among those debated on 17 December.

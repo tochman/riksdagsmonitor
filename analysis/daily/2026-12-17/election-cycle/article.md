@@ -3,7 +3,7 @@ date: 2026-12-17
 subfolder: election-cycle
 slug: 2026-12-17-election-cycle
 source_folder: analysis/daily/2026-12-17/election-cycle
-generated_at: 2026-12-17T11:43:01.652Z
+generated_at: 2026-12-17T14:54:13.954Z
 language: en
 layout: article
 ---
@@ -11,17 +11,17 @@ layout: article
 <!-- source: executive-brief.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/executive-brief.md -->
 
 ### Lede
-Moderate leader Ulf Kristersson heads a four-party minority government after parliament rejected two candidates for prime minister. The 2027 budget passed with Sweden Democrat votes. On 30 November the Riksdag, Sweden's parliament, approved Kristersson with 127 votes for, 158 against and 63 abstentions, as recorded in HE0925. A candidate falls when 175 of the 349 members vote no. The next step is the chamber's debate on four more spending areas of the 2027 budget on 17 December 2026.
+Ulf Kristersson of the Moderates leads a new four-party minority government after the Riksdag let him take office on 30 November. Nine days later, parliament passed the budget framework. He was approved although 158 members voted no and 127 yes, because a proposal falls only when more than half of the 349 members vote no. Of the rest, 63 abstained, among them 61 Sweden Democrats and 2 Centre members, and 1 was absent; 7 Centre members voted no (HE0925). On 9 December the 2027 spending ceiling, expenditure frames and revenues passed by 176 votes to 136 with Sweden Democrat votes; a separate vote on economic guidelines passed 175 to 136 (HE0930).
 
-The government of the Moderates (M), the Centre Party (C), the Christian Democrats (KD) and the Liberals (L) holds 136 seats. The Sweden Democrats (SD) hold 62 seats. They abstained in the vote on the prime minister. They then voted for the 2027 budget framework, which passed 176 to 136 on 9 December (HE0930). The Social Democrats (S), the Left Party (V) and the Green Party (MP) voted for their own alternative.
+The government is formed by the Moderates (M), the Centre Party (C), the Christian Democrats (KD) and the Liberals (L). Together they hold 136 seats, 39 short of the 175 needed for a majority. The Sweden Democrats (SD), with 62 seats, stay outside the government. The Social Democrats (S), the Left Party (V) and the Green Party (MP) backed their own budget alternative. On 16 December recorded votes on aid and on study support goals split the same way, while in the migration vote a few members crossed party lines (HE01UU2, HE01UbU2, HE01SfU4).
 
-Spending decisions taken on 16 December follow the government's proposals. Examples are about SEK 121.4 billion for sickness and disability benefits (HE01SfU1) and about SEK 12.7 billion for migration (HE01SfU4). A transitional government wrote that budget bill. The documents do not say whether the new government plans changes, or whether it has a written agreement with SD.
+The next step comes on 17 December, the day of this article. The chamber debates four more spending areas, among them education and climate, and Migration Minister Benjamin Dousa briefs the Social Insurance Committee. The next fixed date in the documents is 15 January 2027, when the period for motions on two audit reports ends (HE038, HE0328).
 
 ### What this helps you decide
-- Companies planning for 2027 can treat the adopted spending frames and guarantee limits as decided, such as housing credit guarantees of up to SEK 8 billion (HE01CU1).
-- Citizens who follow votes can watch whether SD keeps voting with the government on the rest of the budget, starting after the debate of 17 December 2026.
-- Journalists can follow the Centre Party, whose members split 16 for, 7 against and 2 abstaining on Kristersson (HE0925).
-- Families and consumers can follow two National Audit Office reports, HE0328 and HE038, where the period for parties' motions ends on 15 January 2027.
+- Companies and public bodies planning for 2027 can rely on the framework adopted on 9 December (HE0930) and the area decisions of 16 December. The government that now holds office did not write this budget and may propose changes.
+- Citizens who want to follow whether the government can pass its bills can watch how SD votes, since the government's 136 seats are not a majority on their own (HE0925).
+- Families with links to another EU country, and consumers, can follow two audit reports, and members can file motions on them until 15 January 2027 (HE0328, HE038).
+- Journalists can track the Centre Party, whose members did not vote as one when the prime minister was approved (HE0925).
 
 ## Reader Intelligence Guide
 
@@ -45,187 +45,172 @@ Use this guide to read the article as a political-intelligence product rather th
 ## Why It Matters
 <!-- source: synthesis-summary.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/synthesis-summary.md -->
 
-### A parliament without a ready majority
+The election on 13 September 2026 left no group of fewer than four parties with a majority. According to the [official result](https://resultat.val.se/val2026/RD?r=S), S won 99 seats (down 8), M 70 (up 2), SD 62 (down 11), V 30 (up 6), C 25 (up 1), KD 22 (up 3), MP 22 (up 4) and L 19 (up 3). Turnout was 84.89 per cent.
 
-The election of 13 September 2026 gave S 99 seats (down 8), M 70 (up 2), SD 62 (down 11), V 30 (up 6), C 25 (up 1), KD 22 (up 3), MP 22 (up 4) and L 19 (up 3), according to the [official result](https://resultat.val.se/val2026/RD?r=S). Turnout was 84.89 per cent. A majority needs 175 seats. S, V and MP together hold 151. With C they would hold 176.
+### Three votes to find a prime minister
 
-### Three proposals for prime minister
+In Sweden the Speaker proposes a prime minister and the Riksdag votes. A candidate does not need a majority in favour; it is enough that a majority does not vote against. Two proposals failed before Kristersson's. On 15 October Magdalena Andersson (S), for a Social Democratic one-party government, got 99 yes and 248 no (HE098). On 3 November Elisabeth Thand Ringqvist (C), for a government of C, S, KD, MP and L, got 25 yes and 324 no (HE0913). A month later she became business minister and deputy prime minister under Kristersson (HE0928).
 
-The Speaker, who leads the search for a government, asked S leader Magdalena Andersson to explore the options. The record HE096 states the practice that a candidate must be put forward together with the government he or she intends to form. Andersson was proposed for a one-party S government and lost 99 to 248 (HE098). C's Elisabeth Thand Ringqvist was proposed for a government of C, S, KD, MP and L and lost 25 to 324 (HE0913). The record of that vote explains the rule (translated): "If more than half of the Riksdag's members had voted no, the Riksdag would have rejected the proposal."
+### One majority for the budget, another for the government
 
-The Speaker then proposed Kristersson for an M, C, KD and L government on 26 November (HE0923).
+The government has 136 seats. SD abstained when Kristersson was approved but voted for the budget framework on 9 December (HE0930). So the parties that formed the government and the parties that passed its budget are not the same group. The documents do not show any written agreement between the government parties and SD, nor SD's reasons.
 
-### What the documents show has changed
+### A budget written before the government took office
 
-Swedish rules let a government take office without a majority behind it, as long as a majority does not vote against it. SD used that room in two ways. It abstained on Kristersson and voted yes on the budget (HE0930). The documents do not give SD's reasons.
+A caretaker government prepared the 2027 budget bill. The migration report records the government's statement that "special principles have been applied in drafting the bill because it is decided by a transitional government" (translated) (HE01SfU4). The documents do not show whether the new government plans changes.
 
-The government parties and SD backed the committee line in every recorded budget vote, though one SD member voted no on migration (HE01SfU4). S, V and MP backed alternative reservations and, in several committees, abstained from the budget decision. They gave their reasons in separate statements. On some goals the divide closed. The housing policy goal in HE01CU1 passed 282 to 27, with V alone against it.
+S, V and MP put forward an alternative and lost. In several committees their members abstained from a position on the state budget and set out their reasons in special statements (HE01UU1). The documents do not give those reasons. The aid report also shows a joint reservation by S, V and MP (HE01UU2).
 
 ## Key Findings
 <!-- source: intelligence-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/intelligence-assessment.md -->
 
-### 1. The government rests on SD not voting against it
+### 1. The government needs SD on budget votes
+Confidence: high, because it rests on recorded votes. In the framework vote 54 SD members voted with 122 members of the four government parties (63 M, 22 C, 20 KD, 17 L; the others were absent) (HE0930). Without SD, those 122 votes would have lost to the 136 for the S, V and MP alternative. This is the article's own sum from the published counts.
 
-The government holds 136 of 349 seats. Kristersson passed in HE0925 because SD's 61 abstentions kept the no side at 158. In HE0930 SD supplied 54 of the 176 votes for the budget framework. Confidence in these figures is high, because they are recorded votes. The judgement that SD's position decides the government's fate is the article's own. It rests on the arithmetic: SD and S, V and MP together hold 213 seats, well above 175.
+### 2. SD's support beyond the budget is unknown
+Confidence: low. SD abstained on the prime minister (HE0925) and voted yes on the budget framework (HE0930). The documents do not say how SD intends to vote on other bills, and they show no written deal. Any forecast of government defeats on future bills therefore rests on two votes only.
 
-### 2. The budget majority has held at about 175 votes
+### 3. The Centre Party did not vote as one
+Confidence: high on the facts, low on what they mean. When Kristersson was approved, 16 C members voted yes, 7 voted no and 2 abstained (HE0925). C now holds the post of deputy prime minister (HE0928). The documents give no reasons for the split.
 
-The votes on 16 December repeated the 9 December pattern. Aid (HE01UU2) passed 175 to 136. Migration (HE01SfU4) passed 176 to 134. In the migration vote two S members voted yes, one S member abstained and one SD member voted no. Confidence is high for the counts. Whether the pattern lasts beyond the budget is unknown.
+### 4. Some budget goals had wide support
+Confidence: high. On 16 December the goal for housing passed 282 to 27 and the goal for sickness and disability security 284 to 27, with only V against (HE01CU1, HE01SfU1). The migration vote passed 176 to 134 with 1 abstention, but not on clean party lines: two S members voted yes, one S member abstained and one SD member voted no (HE01SfU4). Other votes split the government parties and SD from S, V and MP. On aid, study support goals and the Sipri grant, the result was 175 to 136 (HE01UU2, HE01UbU2, HE01UU1).
 
-### 3. The 2027 budget was written before the new government took office
-
-The migration report HE01SfU4 cites the government's statement (translated) that "special principles have been applied … because it is decided by a transitional government". The same report says M, KD and L had their own budget motions. Confidence is medium. One report states this directly, and the documents do not show what the new government intends to change.
-
-### 4. The Centre Party entered government divided
-
-In HE0925, 16 C members voted yes, 7 voted no and 2 abstained. C's own candidate, Thand Ringqvist, had lost in HE0913 and is now deputy prime minister and business minister (HE0928). Confidence in the split is high. Its reasons are not stated in the documents, so any reading of what it means for the coalition rests on weak support.
+### 5. The 2027 budget may be revised
+Confidence: low. This rests on one statement that a caretaker government applied special principles (HE01SfU4), and on the fact that a new government took office afterwards (HE0928). No proposal for changes appears in the documents.
 
 ## Per-document intelligence
 
 ### HE0913
 <!-- source: documents/HE0913-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0913-analysis.md -->
 
-HE0913 records the vote of 3 November 2026 on Elisabeth Thand Ringqvist (C) for a government of C, S, KD, MP and L. The 25 yes votes all came from C, and all other parties voted no. The record states the 175-vote rule in plain terms. HE0913 was followed by the Speaker's proposal of Kristersson on 26 November.
+HE0913 records the vote of 3 November 2026 on Elisabeth Thand Ringqvist (C) as prime minister of a five-party government. Only her own party backed her, with all 25 C members voting yes. Against were 99 S, 70 M, 62 SD, 30 V, 22 KD, 22 MP and 19 L, including parties named for her proposed cabinet. After the defeat recorded in HE0913, the process moved on to Kristersson, in whose government she became deputy prime minister.
 
 ### HE0925
 <!-- source: documents/HE0925-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0925-analysis.md -->
 
-HE0925 is the record of the chamber on 30 November 2026, when the Riksdag approved Ulf Kristersson as prime minister. Yes votes came from M, KD, L and 16 C members. No votes came from S, V, MP and 7 C members. SD and 2 C members abstained. The record says the change of government follows at a council before the King. The note matters because it shows the basis of the government: SD's abstention, not its yes vote. The next step it led to was the naming of ministers on 4 December.
+HE0925 is the record of the chamber on 30 November 2026, when the Riksdag approved Ulf Kristersson as prime minister. Voting yes were 70 M, 16 C, 22 KD and 19 L. Voting no were 99 S, 30 V, 22 MP and 7 C. Abstaining were 61 SD and 2 C. The government parties alone gave 127 yes votes. Kristersson passed because SD abstained instead of voting no. The record states that the proposal would have fallen had more than half the members voted no.
 
 ### HE0928
 <!-- source: documents/HE0928-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0928-analysis.md -->
 
-HE0928 records the sitting of 4 December 2026, when Kristersson named his ministers and gave his government statement. It calls the four parties a cooperation government. Elisabeth Svantesson is finance minister, Ebba Busch is foreign minister, Gunnar Strömmer is justice minister and Pål Jonson is defence minister. Thand Ringqvist of C is deputy prime minister and business minister. HE0928 matters because it shows C holding senior posts despite its split vote.
+HE0928 records the announcement of the new government on 4 December 2026. Kristersson named Elisabeth Svantesson finance minister, Ebba Busch foreign minister, Gunnar Strömmer justice minister, Benjamin Dousa migration minister and Pål Jonson defence minister. He called the cabinet the government of "the four parties that today form a cooperation government: the Moderates, the Centre Party, the Christian Democrats and the Liberals" (translated). In HE0928 the government also presented its policy statement.
 
 ### HE0930
 <!-- source: documents/HE0930-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0930-analysis.md -->
 
-HE0930 records the decision of 9 December 2026 on the budget framework for 2027, covering the spending ceiling, the frames for each area and state revenue. The guidelines passed 175 to 136 and the framework 176 to 136. It matters because it was the government's test of a working majority, and SD voted yes. The record gives no amounts for the ceiling or revenue. Decisions on the single spending areas followed on 16 December.
+HE0930 records the decision of 9 December 2026 on the budget framework for 2027. Besides the main vote, the chamber voted on the guidelines for economic policy. They passed 175 to 136 with 38 absent. In that vote 63 M, 54 SD, 22 C, 20 KD and 16 L backed the committee, and 89 S, 27 V and 20 MP backed their own alternative. The framework sets the limits within which the spending areas were then decided on 16 December.
 
 ## Forward Indicators
 <!-- source: forward-indicators.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/forward-indicators.md -->
 
-The next planned step is the chamber's debate on 17 December 2026 on reports 2026/27:UbU1 (education and university research), 2026/27:MJU1 (climate, environment and nature), 2026/27:NU1 (business) and 2026/27:NU2 (regional development). The calendar gives no decision date for these four. Earlier reports such as HE01CU1 were debated on one day and decided on a later one, so a decision is likely to follow.
+The near-term calendar is short. The documents give dated steps up to 15 January 2027 (HE038, HE0328).
 
 | Sign | When | What it would mean |
 |---|---|---|
-| Vote counts on 2026/27:UbU1, 2026/27:MJU1, 2026/27:NU1 and 2026/27:NU2 | After the debate of 17 December 2026; no date set | A result near 175 to 136 would show the budget majority of HE0930 holding beyond the framework |
-| Constitutional Committee meeting on the finance minister's and the government's actions toward the Tax Agency in a company restructuring | 17 December 2026 | A decision to follow up would add pressure on the finance minister; the material gives no outcome |
-| Motions on the audit reports on consumer disputes (2026/27:8, HE038) and EU family benefits (HE0328) | By 15 January 2027 | Motions would show which parties want more action than the government, which considers HE038 fully dealt with |
-| Government proposals to change the inherited 2027 budget | No date in the documents | Changes would show how far the new government departs from the transitional bill noted in HE01SfU4 |
-| More SD or C members breaking from their group | Any later vote | The single SD no vote in HE01SfU4 and the seven C no votes in HE0925 show that breaks happen |
+| Debates on education, climate, business and regional development (2026/27:UbU1, 2026/27:MJU1, 2026/27:NU1, 2026/27:NU2) | 17 December 2026, 09:00; decision date not shown | Whether the 175-to-136 split of 16 December holds on the remaining areas (HE01UU2) |
+| Migration Minister Benjamin Dousa briefs the Social Insurance Committee on the so-called "spårbytet", which the documents do not describe | 17 December 2026, 10:00 | A sign of what the new government may bring to that committee next; no decision is planned (HE0928) |
+| Motions on the two audit reports | Deadline 15 January 2027 | Motions would show whether parties want more action on Försäkringskassan, the social insurance agency, and on consumer dispute resolution (HE0328, HE038) |
+| A proposal to amend the 2027 budget | No date in the documents | It would show how far the new government wants to change a budget written by a caretaker government (HE01SfU4) |
+| SD's votes on the first government bills | No date in the documents | Yes votes would extend the budget pattern to other laws; no votes could defeat the government (HE0930) |
 
 ## Cycle Trajectory
 <!-- source: cycle-trajectory.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/cycle-trajectory.md -->
 
 ### Fixed dates so far
-
 - 13 September 2026: election.
-- 13 October 2026: the Speaker proposes Andersson (HE096).
-- 15 October 2026: Andersson rejected (HE098).
-- 3 November 2026: Thand Ringqvist rejected (HE0913).
-- 30 November 2026: Kristersson approved (HE0925).
-- 4 December 2026: ministers named (HE0928).
-- 9 December 2026: budget framework adopted (HE0930).
-- 16 December 2026: spending areas decided, among them HE01SfU1 and HE01UbU2.
-- 17 December 2026: debate on four more spending areas, among them 2026/27:NU1.
-- 15 January 2027: motion period ends for HE038 and HE0328.
+- 15 October and 3 November: two prime-minister proposals fail (HE098, HE0913).
+- 30 November: Kristersson approved (HE0925).
+- 4 December: ministers announced (HE0928).
+- 9 December: budget framework adopted (HE0930).
+- 16 December: spending areas decided (HE01UU2).
+- 17 December: debates on four more spending areas.
+- 15 January 2027: motion deadline on two audit reports (HE038).
+
+The documents give no later fixed date.
 
 ### Likely hard points
-
-The government parties and SD have agreed on budget votes. Matters outside the budget have not yet been tested in the documents. The inherited budget is a second hard point. Any change the government proposes needs a majority again, and the reports such as HE01SfU4 show that M, KD and L had their own budget motions before taking office. The Centre Party's internal split is a third.
+The first test is likely to come when the government proposes laws or amending budgets of its own. The budget it inherited came from a caretaker government (HE01SfU4), and any change needs a majority. That majority has so far included SD (HE0930). Migration may be an early field: the migration minister briefs a committee on 17 December, and the migration vote already showed members crossing party lines (HE01SfU4).
 
 ### What would change the course
-
-A no vote from SD on a government matter would end the pattern seen since 30 November. A break inside the coalition would do the same. A sustained 175 to 136 split on budget points, as in HE01UU2, would point to a stable working majority for the term. The documents do not say how the parties intend to act.
+- An open agreement with SD would make the government more predictable.
+- SD voting against government bills would make it less so.
+- A break in the Centre Party, whose members split on the prime minister, would put the four-party form itself in question (HE0925).
 
 ## Risk Assessment
 <!-- source: risk-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/risk-assessment.md -->
 
-### Risk to the government's survival in votes
+### Defeat of government bills
+This is a risk to the government's ability to carry out its programme. Its 136 seats are not a majority (HE0925). A defeat would follow if SD voted with S, V and MP against a bill. The material gives no basis to judge how likely that is: SD voted with the government on the budget framework (HE0930), but its stance on other bills is not stated.
 
-The government has 136 seats (HE0925). It needs SD to abstain or vote yes. The trigger would be SD voting with S, V and MP on a matter where a majority against the government decides. The material gives no basis for saying how likely this is. SD has so far voted with the government on every recorded budget point, including HE0930. Against that, SD filed its own separate statements on five spending areas, among them HE01SfU1, so its view differs from the committee line on some points.
+### Strain inside the Centre Party
+This is a risk to the cohesion of the four-party government. Seven C members voted against their own party leader's prime minister, and two abstained (HE0925). A trigger could be a bill that C members see as close to SD positions. The documents give no reasons for the split, so its depth is unclear.
 
-### Risk to the budget's content and timing
+### Less time for scrutiny
+This is a risk to parliament's checks on spending. Several budget reports were decided less than two days after they became available, which needed a special proposal from the committee (HE01UU2). If the same happens with the reports debated on 17 December, members again have little time to read them. The chamber decides each exception.
 
-The 2027 bill was written by a transitional government (HE01SfU4). The new government, with Elisabeth Svantesson as finance minister (HE0928), may want changes. The trigger would be amending proposals that need a new majority. Support for this risk is weak: the documents show neither plans nor dates.
-
-### Risk from absences in close votes
-
-On 9 December, 37 members were absent in the framework vote, among them 8 from SD, 10 from S and 7 from M (HE0930). The margin of about 40 votes absorbed this. In a closer vote, attendance could decide the result.
-
-### Risk to families with links to other EU countries
-
-The National Audit Office (Riksrevisionen) found that the Social Insurance Agency (Försäkringskassan) handles family benefits with EU links with long processing times and large backlogs (HE0328). Its recommendations go to the agency, not to the government. The risk is continued delays for families who claim child allowance, housing allowance or parental benefit. The trigger would be the agency not acting. The documents give no deadline or funding.
+### A budget that fits the new government poorly
+This is a risk to the predictability of 2027 spending for agencies and those who receive grants. The budget was drafted under special caretaker principles (HE01SfU4). Amending budgets would set it off. Support for this risk is weak, since no plans for changes appear in the documents.
 
 ## Quantitative SWOT
 <!-- source: quantitative-swot.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/quantitative-swot.md -->
 
-The table looks at the new government's position after the votes in HE0925 and HE0930.
+The table judges the new situation from the government's side. Each row rests on a figure from the documents.
 
-| Category | Point | Figure |
+| Factor | Figure | Source |
 |---|---|---|
-| Strength | The budget framework passed with a clear margin | 176 to 136 (HE0930) |
-| Strength | The budget majority held in the spending votes | 175 to 136 on aid (HE01UU2) |
-| Weakness | The government lacks a majority of its own | 136 of 349 seats |
-| Weakness | Its prime minister took office with fewer yes than no votes | 127 for, 158 against (HE0925) |
-| Weakness | A government party split on the prime minister | 7 of 25 C members voted no (HE0925) |
-| Opportunity | Broad support on some policy goals | 282 to 27 on the housing goal (HE01CU1) |
-| Opportunity | Room for investment abroad through Swedfund | Up to SEK 500 million for Ukraine (HE01UU2) |
-| Threat | Dependence on a party outside government | 62 SD seats |
-| Threat | Absences in close votes | 37 absent on 9 December (HE0930) |
-| Threat | A budget drawn up before the government took office | About SEK 12.7 billion for migration under the transitional bill (HE01SfU4) |
+| Strength: budget framework passed with a clear margin | 176 to 136 | HE0930 |
+| Strength: wide support for some goals | Housing goal 282 to 27; sickness goal 284 to 27 | HE01CU1, HE01SfU1 |
+| Weakness: government seats short of a majority | 136 of 349; 175 needed | HE0925 |
+| Weakness: split in a government party on the prime minister | 7 C no, 2 C abstained | HE0925 |
+| Opportunity: room to support housing construction | Credit guarantees up to SEK 8 billion | HE01CU1 |
+| Opportunity: room to fund investment in Ukraine through Swedfund | Up to SEK 500 million of SEK 1.2 billion | HE01UU2 |
+| Threat: dependence on a party outside government | 54 SD votes in the framework vote | HE0930 |
+| Threat: budget drafted under caretaker rules | Migration area about SEK 12.7 billion under special principles | HE01SfU4 |
+
+Seen from the opposition, the same figures read differently. S, V and MP together hold 151 seats, more than the government parties (HE0925). Their alternative still lost, because SD voted with the government (HE0930).
 
 ## Political STRIDE Assessment
 <!-- source: political-stride-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/political-stride-assessment.md -->
 
-### Where pressure could come from
+### Pressures
+Time is one pressure. Several budget reports were decided less than two days after they became available (HE01UU2). Members therefore had little time to read them before voting.
 
-The process took from 13 September to 30 November to produce a prime minister, with two rejected proposals (HE098, HE0913). A long search can test public trust in parliament's ability to form a government. The government's base is narrow, and its fate depends on a party outside it (HE0925). Scrutiny of the finance minister's dealings with the Tax Agency is also on the Constitutional Committee's agenda.
+Abstention in committee is another. S, V and MP members abstained from a position on the state budget in several reports (HE01UbU2). This is a recognised form, but it means committee reports show the majority view alone.
 
-### Rules that protect the process
+A third is the gap between who governs and who votes for the budget. A party outside the government decides whether budgets pass (HE0930). The documents show no written agreement.
 
-The Speaker leads the search for a government and must name the intended government with each candidate (HE096). The 175-vote rule means a candidate can take office without majority support but cannot survive majority opposition (HE0913). The records give every vote by party, so voters can see who decided what.
+### Protections
+The prime-minister rule is public and was applied openly in three recorded votes (HE098, HE0913, HE0925). Every major vote this autumn was recorded by party.
 
-In committee reports, minority parties can file reservations, which bring alternative proposals to a vote, and separate statements, which record their views. S, V and MP used both in HE01UU1, where they sought to restore the former grant to the Stockholm International Peace Research Institute (Sipri). That proposal was voted down 175 to 136.
-
-The National Audit Office reviews agencies, and its reports return to parliament with a period for motions. That is the case for HE038 and HE0328, both open until 15 January 2027.
+Short-notice handling needs a committee proposal and a chamber decision (HE01UU2). Riksrevisionen audits agencies, and the government must answer in writing (HE038). Members can then file motions until 15 January 2027 (HE0328).
 
 ## Wildcards & Black Swans
 <!-- source: wildcards-blackswans.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/wildcards-blackswans.md -->
 
-### SD votes down part of the government's agenda
-
-If SD joined S, V and MP against the government, they would hold 213 seats. Nothing in the recorded votes points that way. SD voted yes on the framework in HE0930 and on aid in HE01UU2. Signs to watch would be SD turning separate statements into reservations, or more SD members voting no, as one did on migration in HE01SfU4.
+### SD turns against the government
+If SD voted with S, V and MP on a central bill, the government could lose its working majority. Nothing in the documents points to this: SD voted for the budget framework (HE0930). A sign would be SD reservations against government proposals in committee, rather than the special statements it filed this autumn (HE01UU2).
 
 ### The Centre Party leaves the government
+C supplies the deputy prime minister (HE0928), but nine of its 25 members did not vote yes on Kristersson (HE0925). A departure would cut the government to 111 seats, by the article's own sum. Signs would be C members voting against government bills or public conflict over SD's role.
 
-C proposed its own leader for prime minister and lost 25 to 324 (HE0913). Nine C members did not back Kristersson (HE0925). The documents do not say why. Signs would be more C members voting against government positions, or C ministers leaving posts named in HE0928.
-
-### Constitutional scrutiny turns against the finance minister
-
-The Constitutional Committee, which reviews how ministers do their work, has the finance minister's actions toward the Tax Agency on its agenda for 17 December. A critical finding would put pressure on a key minister named in HE0928. The sign would be a decision to follow up the matter. The material gives no outcome.
+### A new prime-minister vote
+If the government fell, the Speaker would have to propose a candidate again. The autumn showed how hard that is: two proposals failed before one passed (HE098, HE0913). A sign would be a motion of no confidence, which the documents do not mention.
 
 ## PESTLE Analysis
 <!-- source: pestle-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/pestle-analysis.md -->
 
-### Political
-A minority government took office through SD abstentions (HE0925). It passed its budget framework with SD votes (HE0930).
+**Political.** A four-party minority government holds office with SD outside it, and S, V and MP form the opposition (HE0925). The government passes budgets with SD votes (HE0930).
 
-### Economic
-The International Monetary Fund expects 2.5 per cent growth in 2026. Statistics Sweden reported unemployment of 8.2 per cent in October and CPIF inflation of 1.9 per cent in November. The Riksbank's policy rate was 2 per cent on 17 December, up from 1.75 per cent on 11 November. None of this is tied to a proposal in the 2027 budget framework of HE0930.
+**Economic.** The IMF expects growth of 2.5 per cent and unemployment of 8.5 per cent for 2026. Statistics Sweden reports unemployment of 8.2 per cent in October and CPIF inflation of 1.9 per cent in November. The Riksbank's policy rate stood at 2 per cent on 17 December, up from 1.75 per cent on 11 November. Central government debt was SEK 1,316,158 million in November. The largest spending area decided is sickness and disability security, about SEK 121.4 billion (HE01SfU1).
 
-### Social
-Sickness and disability benefits form the largest area in the documents, at about SEK 121.4 billion (HE01SfU1). That is about 2.7 times aid and about 9.6 times migration. Student aid gets about SEK 36.2 billion (HE01UbU2).
+**Social.** The national audit office, Riksrevisionen, found that Försäkringskassan's handling of benefits for families living or working in different EU countries is not effective. It says this harms those families (HE0328).
 
-### Technological
-The audit report HE0328 found late or missed identification of EU links in benefit claims. That is a weakness in how cases are handled and checked.
+**Technical.** The audit reports that EU links in benefit cases are found late or not at all, with long handling times and large backlogs (HE0328).
 
-### Legal
-The rule that a candidate falls when 175 members vote no shaped all three prime minister votes (HE0913). The practice of naming an intended government is set out in HE096.
+**Legal.** The prime-minister rule counts only no votes, which let a government with 136 seats take office (HE0925). The consumer audit recommends reviewing competence rules for the National Board for Consumer Disputes, ARN (HE038).
 
-### Environmental
-The aid report HE01UU2 lets the government inject up to SEK 600 million into the state development financier Swedfund for climate investments. The climate and environment area, 2026/27:MJU1, is debated on 17 December.
+**Environmental.** The aid budget allows up to SEK 600 million more for Swedfund's climate investments (HE01UU2). The climate area is among those debated on 17 December.
 
 ## Article Sources
 

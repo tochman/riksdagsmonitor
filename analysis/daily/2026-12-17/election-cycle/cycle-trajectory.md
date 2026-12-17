@@ -1,22 +1,21 @@
-# The Path Through the Term
+# The road through the term
 
 ## Fixed dates so far
-
 - 13 September 2026: election.
-- 13 October 2026: the Speaker proposes Andersson (HE096).
-- 15 October 2026: Andersson rejected (HE098).
-- 3 November 2026: Thand Ringqvist rejected (HE0913).
-- 30 November 2026: Kristersson approved (HE0925).
-- 4 December 2026: ministers named (HE0928).
-- 9 December 2026: budget framework adopted (HE0930).
-- 16 December 2026: spending areas decided, among them HE01SfU1 and HE01UbU2.
-- 17 December 2026: debate on four more spending areas, among them 2026/27:NU1.
-- 15 January 2027: motion period ends for HE038 and HE0328.
+- 15 October and 3 November: two prime-minister proposals fail (HE098, HE0913).
+- 30 November: Kristersson approved (HE0925).
+- 4 December: ministers announced (HE0928).
+- 9 December: budget framework adopted (HE0930).
+- 16 December: spending areas decided (HE01UU2).
+- 17 December: debates on four more spending areas.
+- 15 January 2027: motion deadline on two audit reports (HE038).
+
+The documents give no later fixed date.
 
 ## Likely hard points
-
-The government parties and SD have agreed on budget votes. Matters outside the budget have not yet been tested in the documents. The inherited budget is a second hard point. Any change the government proposes needs a majority again, and the reports such as HE01SfU4 show that M, KD and L had their own budget motions before taking office. The Centre Party's internal split is a third.
+The first test is likely to come when the government proposes laws or amending budgets of its own. The budget it inherited came from a caretaker government (HE01SfU4), and any change needs a majority. That majority has so far included SD (HE0930). Migration may be an early field: the migration minister briefs a committee on 17 December, and the migration vote already showed members crossing party lines (HE01SfU4).
 
 ## What would change the course
-
-A no vote from SD on a government matter would end the pattern seen since 30 November. A break inside the coalition would do the same. A sustained 175 to 136 split on budget points, as in HE01UU2, would point to a stable working majority for the term. The documents do not say how the parties intend to act.
+- An open agreement with SD would make the government more predictable.
+- SD voting against government bills would make it less so.
+- A break in the Centre Party, whose members split on the prime minister, would put the four-party form itself in question (HE0925).
