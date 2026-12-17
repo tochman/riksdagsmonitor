@@ -30,7 +30,7 @@ import { openRunLog, writeRunLogError, type RunLog } from '../run-log/run-log.js
 import { isoNow, type Clock } from '../shared/clock.js';
 import { originOf } from '../shared/origin.js';
 import type { RunMode } from '../shared/types.js';
-import type { CollectClients, VoteFact } from './clients.js';
+import type { CollectClients } from './clients.js';
 import { CONTEXT_PHASE_SOURCES, contextOutput, errorTypeOf, fetchContext, votesContext, type ContextResult } from './context.js';
 import {
   TypeSearchFailed,
@@ -59,6 +59,7 @@ import {
   type RunRequest,
 } from './run-request.js';
 import { reasonLine, renderCollectSummary } from './summary.js';
+import type { VoteFact } from './votes.js';
 import { BundleCheckError, BundleExistsError, assertNoBundle, nodeWriteOps, writeBundleFolder, type ElectionFiles, type WriteOps } from './write.js';
 
 /** What the entry point passes to {@link runCollectJob}. */

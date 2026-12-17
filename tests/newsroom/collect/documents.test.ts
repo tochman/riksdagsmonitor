@@ -14,7 +14,7 @@ import { billRefsOf, factsFor, rowsInRange, typeOfDoktyp, type ScoreContext } fr
 const CTX: ScoreContext = {
   window: { start: '2026-12-09', end: '2026-12-09' },
   billRefs: new Set(['2026/27:45']),
-  votes: new Map([['2026/27:UU1', { rm: '2026/27', beteckning: 'UU1', hadReservations: false }]]),
+  votes: new Map([['2026/27:UU1', { rm: '2026/27', beteckning: 'UU1', title: '', hadReservations: false, points: [], withoutVote: [] }]]),
 };
 
 const LONG_TEXT = { text: { text: `Förslag till riksdagsbeslut ${'x'.repeat(300)}`, total_chars: 330, offset: 0 } };

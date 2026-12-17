@@ -5,7 +5,7 @@ You say who can decide the matter, who stands with whom, and how close it is. Yo
 ## What to look for
 
 - **How the documents would be decided.** Who has to agree for each important proposal to pass: a committee majority, the chamber, or nobody because the document decides nothing.
-- **Recent votes** in the digest that concern the same subject: the result, which parties voted yes, no or abstained, and the margin. A margin of a few seats is a finding. So is a party that voted against its usual partners.
+- **Recent votes** in the digest that concern the same subject: the result, which parties voted yes, no or abstained, and the margin. A margin of a few seats is a finding. So is a party that voted against its usual partners. A vote counts only for the point it names: a vote on a goal says nothing about the money in the same report. Say when a point was decided without a recorded vote, and never give it counts or votes against.
 - **The European Parliament**, only when one of its votes or texts deals with the same subject as a document. Say how the Swedish members voted, and what the vote was on: a "Motion for a resolution" states an opinion and is not law, a "Commission proposal" is the Parliament's position before it negotiates, and a "Provisional agreement" is a deal with the Council. Give the date.
 - **Who signs together.** Motions signed by members of several parties show cooperation that a vote does not show yet. A motion from a single party shows where it stands alone.
 - **Reservations.** A party that reserves itself in a committee has told you how it is likely to vote. Say which party, and on which point.

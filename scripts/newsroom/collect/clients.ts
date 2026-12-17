@@ -26,6 +26,7 @@ import { fetchEuropeNews, type EuropeNews } from './europe.js';
 import type { FetchFn } from './guarded-fetch.js';
 import type { SourceRow } from './projection.js';
 import { fetchScbFigures, type ScbFigure } from './scb.js';
+import { searchVotes, type VoteFact } from './votes.js';
 import { wakeMcp, type WakeResult } from './wake.js';
 
 /** The Riksdag MCP server, always the direct `https:` address, never a gateway. */
@@ -37,8 +38,6 @@ export const RIKSBANK_URL = 'https://www.riksbank.se/en-gb/statistics/interest-r
 
 /** Rows per `search_dokument` page; the server's maximum. */
 export const SEARCH_PAGE_SIZE = 100;
-/** Committee reports looked up for votes per run, at most. */
-export const VOTE_REPORTS_MAX = 30;
 /** Full text asked of `get_dokument`, in characters. */
 export const DETAILS_MAX_CHARS = 4_000;
 /** One page of a long text, in characters; the server's maximum. */
@@ -61,13 +60,6 @@ export interface SearchParams {
 export interface SearchResult {
   rows: SourceRow[];
   resultCount: number;
-}
-
-/** A committee report voted on in the window. */
-export interface VoteFact {
-  rm: string;
-  beteckning: string;
-  hadReservations: boolean;
 }
 
 /** One IMF figure for Sweden. */
@@ -155,11 +147,6 @@ function listOf(reply: Record<string, unknown>, key: string, tool: string): Sour
   return list.filter(isRow);
 }
 
-/** The committee reports named in calendar text, as `2026/27:FiU1`. */
-export function reportRefsIn(text: string): { rm: string; beteckning: string }[] {
-  return [...text.matchAll(/(\d{4}\/\d{2}):([A-ZÅÄÖ][A-Za-zÅÄÖåäö]*\d+)/g)].map((match) => ({ rm: match[1], beteckning: match[2] }));
-}
-
 function stringField(row: SourceRow, key: string): string {
   const value = row[key];
   return typeof value === 'string' ? value : '';
@@ -228,21 +215,6 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     return { text: page.text, ...(typeof next === 'number' && next > offset ? { nextOffset: next } : {}) };
   }
 
-  async function searchVotes(window: { from_date: string; to_date: string }): Promise<VoteFact[]> {
-    const calendar = await mcp.request('get_kalender', { from: window.from_date, tom: window.to_date, aktivitet: ['vo'], antal: 300 });
-    const refs = new Map<string, { rm: string; beteckning: string }>();
-    for (const event of listOf(calendar, 'handelser', 'get_kalender')) {
-      for (const ref of reportRefsIn(`${stringField(event, 'titel')} ${stringField(event, 'beskrivning')}`)) refs.set(`${ref.rm}:${ref.beteckning}`, ref);
-    }
-    const facts: VoteFact[] = [];
-    for (const ref of [...refs.values()].slice(0, VOTE_REPORTS_MAX)) {
-      const reply = await mcp.request('search_voteringar', { rm: ref.rm, beteckning: ref.beteckning, gruppering: 'votering_id', antal: 500 });
-      const groups = listOf(reply, 'grupper', 'search_voteringar');
-      if (groups.length > 0) facts.push({ ...ref, hadReservations: groups.some((group) => Number(group.nej) > 0) });
-    }
-    return facts;
-  }
-
   async function fetchCalendar(from: string, tom: string): Promise<SourceRow[]> {
     return listOf(await mcp.request('get_kalender', { from, tom, antal: 100 }), 'handelser', 'get_kalender');
   }
@@ -288,7 +260,7 @@ export function createCollectClients(overrides: Partial<RealClientDeps> = {}): C
     searchDocuments,
     fetchDetails,
     fetchText,
-    searchVotes,
+    searchVotes: (window) => searchVotes({ request: (tool, params) => mcp.request(tool, params), listOf, clock: deps.clock }, window),
     fetchCalendar,
     fetchImf,
     fetchScb: () => fetchScbFigures(deps.fetchFn, deps.scbToken),
