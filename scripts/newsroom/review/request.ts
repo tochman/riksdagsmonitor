@@ -13,6 +13,7 @@ import { materialParts } from '../analyse/specialist.js';
 import type { ClaudeRequest } from '../claude/gateway.js';
 import { splitFrontMatter } from '../translate/front-matter.js';
 import { MAX_EXPLANATION_CHARS, MAX_QUOTE_CHARS, MAX_REVIEW_FINDINGS, MAX_UNDERSTOOD_CHARS, type Reviewer } from './outcome.js';
+import { claimList } from './claims.js';
 import { KINDS_OF, REVIEW_SCHEMAS } from './report.js';
 
 /** Largest instructions without the reviewer's guide. */
@@ -65,20 +66,26 @@ const SOURCE_INSTRUCTIONS = `You review a news article about the Swedish parliam
 What you are sent
 The user message holds all the material that the article was made from, and then the article, each part between two marker lines such as <<<DOCUMENTS>>> and <<<END DOCUMENTS>>>.
 - DOCUMENTS: each line is one document as JSON. "dokId" is its id, "summary" is its official summary, and "fullTextExcerpt" is the beginning of its text, when there is one. "published" is the day it was published, which is often later than the day it was handed in. "dates" holds the steps of its handling, named in Swedish: Inlämnad is handed in, Svarsdatum is the day the minister is to answer, Sista svarsdatum is the last day for an answer, Beslut is the decision. "(planned)" means that the step has not happened and may move.
-- DIGEST: a short list of facts from one other source, such as votes or the economy. ELECTION RESULT: the official result.
+- DIGEST: a short list of facts from one other source, such as votes or the economy. ELECTION RESULT: the official result. SEATS: the groups of parties with a majority, worked out from it.
 - HANDOFF: what one specialist handed to the writer. Each read the documents from one point of view.
 - ARTICLE: the article. ${ARTICLE_NOTE}
+- CLAIMS: how the sentences of the article start that leave no room for an exception, with their numbers. Read the whole sentence in ARTICLE.
 
 ${DATA_RULE}
 
 Your answer
 Answer with one JSON object in this form:
 {
+  "claims": [
+    { "number": 1, "basis": "what you compared it with, and what that says", "verdict": "holds" }
+  ],
   "findings": [
     { "quote": "the words from the article", ${CHECKED_FORM}
   ]
 }
 
+- "claims" answers every number in CLAIMS once, in order, also when there are many. "basis" is one sentence. "verdict" is "holds", "wrong" when one exception or nothing at all stands behind it, or "cannot-tell".
+- A claim that is "wrong" or "cannot-tell" becomes a finding by itself. Do not report it again in "findings".
 ${answerRules('source-reviewer')}`;
 
 /** The article as the reviewers read it, and as their quotations are looked up: the title and the body. */
@@ -97,6 +104,7 @@ export function buildSourceReviewRequest(guide: string, text: string, article: P
     ...materialParts(article, article.roles.flatMap((role) => role.contextParts)),
     ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, JSON.stringify(handoff))),
     dataBlock('ARTICLE', text),
+    dataBlock('CLAIMS', claimList(text)),
   ];
   return { system: SOURCE_INSTRUCTIONS + guide, messages: [{ role: 'user', content: parts.join('\n\n') }], answerSchema: REVIEW_SCHEMAS['source-reviewer'] };
 }

@@ -34,6 +34,7 @@ import {
 import { originalQuotations } from './originals.js';
 import { articleParts, replyOf } from './parts.js';
 import { writerDocuments, type PlannedArticle } from './plan.js';
+import { seatText } from './seats.js';
 import { runSpecialist, type SpecialistResult } from './specialist.js';
 import { buildRepairRequest, buildWriterRequest, writerGiven, type FirstAttempt, type WriterInput } from './writer.js';
 
@@ -108,7 +109,7 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   const documents = writerDocuments(article.documents);
   const parts = articleParts({ electionMode, dokIds: documents.map(({ dokId }) => dokId) });
   const materialChars = article.documents.reduce((sum, { summary, fullTextExcerpt = '' }) => sum + Math.max(summary.length, fullTextExcerpt.length), 0);
-  const input: WriterInput = { documentType, runDate, documents, parts, handoffs, materialChars, bannedPhrases };
+  const input: WriterInput = { documentType, runDate, documents, parts, handoffs, materialChars, bannedPhrases, seats: seatText(article.election?.summary) };
   const given = writerGiven(input);
   const write = (kind: 'writer' | 'writer-repair', request: ClaudeRequest): Promise<CallResult> => gateway.callClaude(kind, 'writer', articleId, request);
   const gate = (attempt: 1 | 2, reply: string): Promise<CheckedAttempt> => (

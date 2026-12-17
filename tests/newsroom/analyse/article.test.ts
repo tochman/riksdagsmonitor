@@ -247,7 +247,7 @@ describe('the correction after the reviews (US-0209)', () => {
   const CORRECTED = 'HD03101 gives no figure for the regions\' part.';
   const FILE = 'intelligence-assessment.md';
   const finding = { grade: 'A', fault: 'real', kind: 'unsupported', quote: PASSAGE, explanation: 'HD03101 gives one.' };
-  const correction = (change: object): string => JSON.stringify({ answers: [{ findings: [1], reason: 'The document was misread.', decision: 'corrected', changes: [change] }] });
+  const correction = (change: object): string => JSON.stringify({ answers: [{ findings: [1], reason: 'The document was misread.', decision: 'corrected', alsoIn: [], changes: [change] }] });
   const good = correction({ file: FILE, find: PASSAGE, replace: CORRECTED });
   const reviewed = (answer: Answer) => ({ kind }: GatewayCall): Answer => {
     if (kind === 'source-review') return JSON.stringify({ findings: [finding] });

@@ -31,6 +31,7 @@ const answer = (change: Partial<CorrectionAnswer> = {}): CorrectionAnswer => ({
   findings: [1],
   decision: 'corrected',
   reason: 'No document says so.',
+  alsoIn: [],
   changes: [{ file: 'synthesis-summary.md', find: 'C did not join such a government. ', replace: '' }],
   ...change,
 });
@@ -68,6 +69,7 @@ describe('reading the answer', () => {
     ['an unknown decision', { answers: [{ ...answer(), decision: 'ignored' }] }],
     ['no reason', { answers: [{ ...answer(), reason: '' }] }],
     ['a number that is none', { answers: [{ ...answer(), findings: ['1'] }] }],
+    ['a place without a passage', { answers: [{ ...answer(), alsoIn: [{ file: 'a' }] }] }],
     ['a change without a replacement', { answers: [{ ...answer(), changes: [{ file: 'a', find: 'b' }] }] }],
   ])('refuses an answer with %s', (_name, value) => {
     expect(readCorrection(JSON.stringify(value))).toMatchObject({ ok: false });
@@ -108,6 +110,19 @@ describe('making the changes', () => {
     const { files, answers } = applyCorrection(FILES, [answer({ changes: changes.length === 0 ? [] : [...answer().changes, ...changes] })]);
     expect(files).toBe(FILES);
     expect(answers.get(1)).toMatchObject({ decision: 'open', reason: expect.stringMatching(reason) as string });
+  });
+
+  it('counts a claim as corrected only when it is gone from every place the writer named', () => {
+    const files = new Map([...FILES, ['outlook.md', '# Next\n\nC stayed outside, as before.\n']]);
+    const alsoIn = [{ file: 'outlook.md', passage: 'C stayed outside, as before.' }];
+    const half = applyCorrection(files, [answer({ alsoIn })]);
+    expect(half.answers.get(1)).toEqual({ decision: 'open', reason: expect.stringContaining('still stands in outlook.md') as string });
+    expect(half.files.get('synthesis-summary.md')).not.toContain('did not join');
+
+    const rest = { file: 'outlook.md', find: alsoIn[0].passage, replace: 'The date is open.' };
+    expect(applyCorrection(files, [answer({ alsoIn, changes: [...answer().changes, rest] })]).answers.get(1)?.decision).toBe('corrected');
+    // Another answer may have changed the other place.
+    expect(applyCorrection(files, [answer({ alsoIn }), answer({ findings: [2], changes: [rest] })]).answers.get(1)?.decision).toBe('corrected');
   });
 
   it('makes the other answers when one cannot be made, and lets the first answer to a finding count', () => {

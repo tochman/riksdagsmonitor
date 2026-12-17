@@ -38,6 +38,7 @@ export const CORRECTION_SCHEMA = {
       findings: { type: 'array', items: { type: 'integer' } },
       reason: TEXT,
       decision: { type: 'string', enum: DECISIONS },
+      alsoIn: listOf({ file: TEXT, passage: TEXT }),
       changes: listOf({ file: TEXT, find: TEXT, replace: TEXT }),
     }),
   },
@@ -48,7 +49,7 @@ export const CORRECTION_SCHEMA = {
 const INSTRUCTIONS = `You wrote a news article about the Swedish parliament, the Riksdag. Two reviewers have read it. You now answer each of their findings once: you correct the article, or you say why the finding is wrong. After you, an automatic check reads the article, it is translated into Swedish, and a person decides if it is published.
 
 What you are sent
-- DOCUMENTS and one HANDOFF from each specialist: the material the article was made from. You have not seen the documents themselves.
+- DOCUMENTS and one HANDOFF from each specialist: the material the article was made from. You have not seen the documents themselves. An election article also has SEATS, worked out from the result: it is right when a handoff says something else about majorities.
 - FILE: the files of the article, one block each.
 - FINDINGS: one JSON object per line, with its number. The cold reader saw only the article. The source reviewer also saw the documents. Grade A misleads the reader about a fact or judges politics. Grade B should be corrected.
 
@@ -60,7 +61,8 @@ How to decide
 - When a passage is unclear, use what the material says to make it clear. If the material does not say it, leave the passage out.
 
 How to correct
-- Change only what the finding is about, with as few words as you can. Leave everything else as it is. Look for the same fault in the other files, and correct it there as well.
+- Change only what the finding is about, with as few words as you can. Leave everything else as it is.
+- Correct a claim everywhere it stands. Read all the files for the same claim, also in other words, in a table or drawn into a conclusion, and list each place in "alsoIn". Then change every one of them. The article must not say in one file what you took out of another.
 - Add no fact, figure, name, date or quotation that is not in the material. Copy ids and numbers exactly.
 - "Every", "all" and "none" must hold without exception. If there is an exception, name it in the same sentence.
 - Never say that a party refused something, or that a vote ruled something out, unless the material says so.
@@ -71,15 +73,19 @@ Your answer
 Answer with one JSON object in this form:
 {
   "answers": [
-    { "findings": [1, 4], "reason": "why, in one sentence", "decision": "corrected", "changes": [
-      { "file": "synthesis-summary.md", "find": "the words as they stand", "replace": "the words instead" }
-    ] }
+    { "findings": [1, 4], "reason": "why, in one sentence", "decision": "corrected",
+      "alsoIn": [{ "file": "risk-assessment.md", "passage": "the same claim in other words" }],
+      "changes": [
+        { "file": "synthesis-summary.md", "find": "the words as they stand", "replace": "the words instead" },
+        { "file": "risk-assessment.md", "find": "the same claim in other words", "replace": "" }
+      ] }
   ]
 }
 
 - Every number in FINDINGS stands in exactly one answer. Put findings about the same passage in one answer, so that the passage is changed once.
 - "reason" is at most ${MAX_ANSWER_CHARS} characters, for a maintainer who has not seen your instructions.
 - "decision" is "corrected" with at least one change, or "rejected" with "changes": [].
+- "alsoIn" holds every other place of the same claim, copied exactly, or is []. Each needs a change of its own in "changes". If one still stands afterwards, the finding counts as not corrected.
 - "file" is a name from a FILE marker.
 - "find" is copied exactly from that file, with its Markdown marks and within one paragraph or table row. It must stand there exactly once, so take whole sentences. It has at most ${MAX_PASSAGE_CHARS} characters.
 - "replace" is what stands there instead, or "" to take the passage out. It has at most ${MAX_PASSAGE_CHARS} characters.
@@ -125,6 +131,8 @@ export interface CorrectionAnswer {
   findings: number[];
   decision: (typeof DECISIONS)[number];
   reason: string;
+  /** Other passages with the same claim, which must be gone as well. */
+  alsoIn: { file: string; passage: string }[];
   changes: Change[];
 }
 
@@ -147,6 +155,10 @@ export function readCorrection(reply: string): ReadResult<CorrectionAnswer[]> {
       }),
       decision,
       reason: readLine(value.reason, `${field}.reason`, MAX_ANSWER_CHARS),
+      alsoIn: readList(value.alsoIn, `${field}.alsoIn`).map((place, at) => {
+        if (!isRecord(place)) throw new FieldError(`${field}.alsoIn[${at}]`);
+        return { file: readText(place.file, `${field}.alsoIn[${at}].file`), passage: readText(place.passage, `${field}.alsoIn[${at}].passage`) };
+      }),
       changes: readList(value.changes, `${field}.changes`).map((change, at) => readChange(change, `${field}.changes[${at}]`)),
     };
   }));
@@ -170,20 +182,31 @@ export interface Corrected {
   answers: ReadonlyMap<number, FindingAnswer>;
 }
 
-/** Makes the changes of every answer. An answer with one change that cannot be made changes nothing, and its findings stay open. */
+/**
+ * Makes the changes of every answer. An answer with one change that cannot be
+ * made changes nothing, and its findings stay open. So do the findings of an
+ * answer that names another place of the same claim and leaves it standing.
+ */
 export function applyCorrection(original: ReadonlyMap<string, string>, given: readonly CorrectionAnswer[]): Corrected {
   let files = original;
+  const standing = new Map<FindingAnswer, CorrectionAnswer['alsoIn']>();
   const answers = new Map<number, FindingAnswer>();
-  for (const { findings, decision, reason, changes } of given) {
+  for (const { findings, decision, reason, alsoIn, changes } of given) {
     let answer: FindingAnswer = { decision, reason };
     if (decision === 'corrected') {
       let next: ReadonlyMap<string, string> | string = changes.length === 0 ? 'the writer named no change' : files;
       for (const change of changes) if (typeof next !== 'string') next = changed(next, change);
       if (typeof next === 'string') answer = { decision: 'open', reason: next };
       else files = next;
+      if (answer.decision === 'corrected') standing.set(answer, alsoIn);
     }
     // The first answer counts: a second one cannot hide what it did.
     for (const number of findings) if (!answers.has(number)) answers.set(number, answer);
+  }
+  // Looked up last, because a later answer may have changed the other place.
+  for (const [number, answer] of answers) {
+    const left = standing.get(answer)?.find(({ file, passage }) => files.get(file)?.includes(passage) === true);
+    if (left !== undefined) answers.set(number, { decision: 'open', reason: `changed in one place, but the same claim still stands in ${left.file}` });
   }
   return { files, answers };
 }

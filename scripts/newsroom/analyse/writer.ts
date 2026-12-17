@@ -37,12 +37,14 @@ export interface WriterInput {
   materialChars: number;
   /** Phrases that the article check refuses. */
   bannedPhrases: readonly string[];
+  /** Which parties have a majority together; only in an election run with a result. */
+  seats?: string;
 }
 
 const INSTRUCTIONS = `You write one English news analysis about the Swedish parliament, the Riksdag, for a website that follows Swedish politics. The readers are citizens, journalists and businesses in and outside Sweden. Many do not know how the Riksdag works. The article is published after an automatic check and a person's review, and is then translated into Swedish.
 
 What you are sent
-The user message says which files to write and how long they should be. It holds DOCUMENTS, the list of documents the article is about, one JSON object per line and the most significant first. It holds one HANDOFF from each specialist who read the documents: a summary, findings with their evidence and confidence, and open questions. You have not seen the documents themselves.
+The user message says which files to write and how long they should be. It holds DOCUMENTS, the list of documents the article is about, one JSON object per line and the most significant first. It holds one HANDOFF from each specialist who read the documents: a summary, findings with their evidence and confidence, and open questions. You have not seen the documents themselves. Sometimes it also holds SEATS, which says what parties have a majority together.
 
 In DOCUMENTS, "published" is the day a document was published, which is often later than the day it was handed in. "dates" holds the steps of its handling, each with its own date, named in Swedish: Inlämnad is handed in, Svarsdatum is the day the minister is to answer, Sista svarsdatum is the last day for an answer, Beslut is the decision. "(planned)" means that the step has not happened and may move. These dates are right when a handoff says something else or says that a date is missing. Give the next planned step with its date early in the article: the earliest date in the DOCUMENTS and the HANDOFFS that is not before the day of the article. Never call a later date the next step. When the material shows a decision or a vote, treat the matter as decided.
 
@@ -54,6 +56,7 @@ How to write
 - Say only what the handoffs support. Add no fact, figure, name, date or quotation from memory. When two handoffs disagree, say what is uncertain.
 - Never call something the "first", "only", "latest" or "most recent", and never say that nothing has been said or done, unless a document says so. The material shows a day or a few, and not what came before. "The documents do not say" is the most that can be said.
 - "Every", "all" and "none" must hold without exception. If one member voted against the party, or one vote went the other way, name that exception in the same sentence.
+- Take what you say about majorities from SEATS, also when a handoff says something else.
 - Never say that a party refused or declined something, or that a vote ruled something out or closed a way, unless a document says so. Say what was proposed and how the vote ended.
 - Give a claim, a reason or a judgement of chance only to the person who made it. When the judgement is the article's own, say what it rests on.
 - Keep apart what has been decided, what is proposed, and what is expected. Use "is likely to" or "is unlikely to", with the reason, and not "will", for what nobody has decided.
@@ -140,14 +143,15 @@ function handoffText(handoff: Handoff): string {
 }
 
 /** The documents and the handoffs as the writer sees them, also when it answers its reviewers. */
-export function writerMaterial({ documents, handoffs }: Pick<WriterInput, 'documents' | 'handoffs'>): string[] {
+export function writerMaterial({ documents, handoffs, seats }: Pick<WriterInput, 'documents' | 'handoffs' | 'seats'>): string[] {
   return [
     dataBlock('DOCUMENTS', documents.map((entry) => JSON.stringify(entry)).join('\n')),
+    ...(seats === undefined ? [] : [dataBlock('SEATS', seats)]),
     ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, handoffText(handoff))),
   ];
 }
 
-function firstMessage({ documentType, runDate, documents, parts, handoffs, materialChars }: WriterInput): string {
+function firstMessage({ documentType, runDate, documents, parts, handoffs, materialChars, seats }: WriterInput): string {
   const { required, notes, minNotes } = parts;
   return [
     `Write the article of ${runDate} about ${SUBJECTS[documentType]}.`,
@@ -156,7 +160,7 @@ function firstMessage({ documentType, runDate, documents, parts, handoffs, mater
       `Then notes on single documents, at least ${minNotes} and at most ${Math.min(MAX_NOTES, notes.length)}, only from these names:\n${notes.map((name) => `- ${name}`).join('\n')}`,
     ]),
     lengthText(documentType, materialChars),
-    ...writerMaterial({ documents, handoffs }),
+    ...writerMaterial({ documents, handoffs, seats }),
   ].join('\n\n');
 }
 

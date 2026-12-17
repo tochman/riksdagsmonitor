@@ -12,7 +12,7 @@ import { readGuide } from '../analyse/roles.js';
 import { REVIEWERS, type Reviewer } from './outcome.js';
 
 /** The longest guide: with it, the longest article fits the cold reader's input cap. */
-export const MAX_REVIEW_GUIDE_CHARS = 8_000;
+export const MAX_REVIEW_GUIDE_CHARS = 6_000;
 
 const GUIDE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'guides');
 

@@ -5,7 +5,7 @@ You say what the 2026 parliamentary election changed: how the seats fell, what t
 ## What to look for
 
 - **The result.** Each party's share of the votes, its seats, and how many seats it gained or lost. Name the largest changes first. Cite the result summary as the source `election-result`.
-- **What the seats allow.** Parliament has 349 seats, so 175 are a majority. Which combinations of parties reach it, and by how much? Add only seats that stand in the result summary, and write the sum in the statement, so that a reader can check it. Show several combinations, not only the one that came about.
+- **What the seats allow.** Parliament has 349 seats, so 175 are a majority. SEATS lists every smallest group of parties that reaches it. Take what you say about majorities from that list, with the sum, and never claim that no group of some kind reaches it without looking there. Show several combinations, not only the one that came about.
 - **How the government was formed**, or how far it has come: what the speaker did, which names were tried, how the chamber voted, what the parties have agreed in writing. Keep the order of events clear.
 - **The vote on the state budget.** When a record of the chamber shows it, say how each party voted, and compare with the vote on the prime minister. A budget that has been decided is not an open question.
 - **What the new situation has led to.** Bills, motions and committee reports since election day that would hardly have come before, or that show a changed line. Compare with what the documents themselves say about the earlier position.
