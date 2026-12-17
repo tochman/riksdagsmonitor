@@ -12,13 +12,15 @@
  * identification cards) survive, but their process-metadata lines get
  * scrubbed in place.
  *
- * Pure string transform, zero dependencies.
+ * Pure string transform.
  *
  * Round-5 split: extracted from the 1205-LOC `render-lib/aggregator.ts`.
  *
  * @author Hack23 AB (Infrastructure Team)
  * @license Apache-2.0
  */
+
+import { isProseAfterLabel } from './admin-bylines.js';
 
 /**
  * Curated list of bold-label fields that are **pure process / audit
@@ -131,5 +133,5 @@ export const PROCESS_META_LINE_RE = new RegExp(
  * sweeps up any blank-line residue.
  */
 export function stripProcessMetaLines(body: string): string {
-  return body.replace(PROCESS_META_LINE_RE, '');
+  return body.replace(PROCESS_META_LINE_RE, (line) => (isProseAfterLabel(line) ? line : ''));
 }

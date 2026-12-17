@@ -413,6 +413,19 @@ export const ADMIN_FIELD_RE = new RegExp(
 );
 
 /**
+ * A finding that opens with how sure it is, as in `Confidence: high. The vote
+ * record gives the figures by party.`: the label is not bold, the value starts
+ * with a letter, and a new sentence follows it on the line. Only this label:
+ * after `Source:` or `Horizon:` a second sentence is still metadata.
+ */
+const CONFIDENCE_PROSE_RE = /^Confidence:\s*\p{L}[^\n|]*?[.!?]\s+\p{Lu}/u;
+
+/** Whether a line is the article's own text although it opens with a metadata label. */
+export function isProseAfterLabel(line: string): boolean {
+  return CONFIDENCE_PROSE_RE.test(line.trim());
+}
+
+/**
  * Fragment splitter for admin-byline paragraphs. Splits only on
  * **structural** delimiters that genuinely separate distinct fields —
  * newlines, pipes (`|` / fullwidth `｜`), Japanese enumeration comma (`、`),
@@ -468,6 +481,7 @@ export function stripLeadingAdminBylines(body: string): string {
     const allLinesAdmin = lines.every((line) => {
       const lineTrimmed = line.trim();
       if (!lineTrimmed) return true;
+      if (isProseAfterLabel(lineTrimmed)) return false;
       const fragments = lineTrimmed.split(ADMIN_FRAGMENT_SPLITTER).filter(Boolean);
       if (fragments.length === 0) return true;
       const firstAdmin = ADMIN_FIELD_RE.test(fragments[0]!.trim());

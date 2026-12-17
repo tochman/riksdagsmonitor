@@ -18,10 +18,11 @@ import {
   type RunWindow,
 } from '../bundle/types.js';
 import type { Clock } from '../shared/clock.js';
-import type { CollectClients, VoteFact } from './clients.js';
+import type { CollectClients } from './clients.js';
 import { DETAILS_FETCH_TARGET_TOKENS, compareRank, estimateTokens, fillSet, type FillResult } from './fill.js';
 import { hasFullText, projectRows, toBundleDocument, toDocumentRef, type ProjectedRow, type SourceRow } from './projection.js';
 import { billRefsIn, isCommitteeMotion, isToPrimeMinister, partiesIn, scoreDocument, type Score, type ScoreFacts } from './significance.js';
+import type { VoteFact } from './votes.js';
 
 /** Rows asked of one search; reaching it marks the type truncated (BR3.3). */
 export const SEARCH_LIMIT = 500;

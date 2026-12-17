@@ -19,6 +19,7 @@ import {
   type RealClientDeps,
 } from '../../../scripts/newsroom/collect/clients.js';
 import type { FetchFn } from '../../../scripts/newsroom/collect/guarded-fetch.js';
+import { sessionsOf } from '../../../scripts/newsroom/collect/votes.js';
 import { TestClock } from '../../../scripts/newsroom/shared/clock.js';
 
 type Reply = Record<string, unknown>;
@@ -28,7 +29,7 @@ function fakeMcp(answer: (tool: string, params: Reply) => Reply): { mcp: RealCli
   return {
     calls,
     mcp: {
-      request: (tool: string, params: Reply = {}) => {
+      request: async (tool: string, params: Reply = {}) => {
         calls.push([tool, params]);
         return Promise.resolve(answer(tool, params));
       },
@@ -95,23 +96,82 @@ describe('fetchDetails', () => {
 });
 
 describe('searchVotes and fetchCalendar', () => {
-  it('finds the reports decided in the window from the calendar and keeps those with a vote', async () => {
+  const row = (id: string, beteckning: string, datum: string): Record<string, unknown> => ({ votering_id: id, rm: '2026/27', beteckning, datum, rost: 'Ja' });
+  const voting = (beteckning: string, punkt: string, ja: number, nej: number): Record<string, unknown> => ({
+    titel: `Om ${beteckning}`, behandlat_dok_id: `HE01${beteckning}`, rm: '2026/27', beteckning, punkt, datum: '2026-12-16',
+    totalt: { ja, nej, avstar: 1, franvarande: 38 },
+    per_parti: [{ parti: 'M', ja, nej: 0, avstar: 0, franvarande: 7 }, { parti: 'V', ja: 0, nej, avstar: 1, franvarande: 3 }],
+  });
+  const REPORT = { utskottsforslag: [
+    { punkt: '1', rubrik: 'Bostadspolitiskt mål', beslutstyp: 'röstning', votering_id: 'a' },
+    { punkt: '2', rubrik: 'Statens budget inom utgiftsområde 18', beslutstyp: 'acklamation' },
+  ] };
+  const DAY = { from_date: '2026-12-16', to_date: '2026-12-16' };
+
+  it('lists every vote of the window with its subject, its counts and what was decided without a vote', async () => {
     const { mcp, calls } = fakeMcp((tool, params) => {
-      if (tool === 'get_kalender') {
-        return { handelser: [
-          { titel: 'Beslut', beskrivning: '2026/27:FiU1 Statens budget 2026/27:SoU1 Hälsovård' },
-          { titel: 'Beslut', beskrivning: '2026/27:FiU1 again' },
-        ] };
+      if (tool === 'search_voteringar') {
+        return { roster: params.parti === 'S'
+          ? [row('A', 'CU1', '2026-12-16'), row('B', 'SfU4', '2026-12-16'), row('OLD', 'FiU1', '2026-12-09')]
+          : [row('A', 'CU1', '2026-12-16'), row('C', 'CU1', '2026-12-16'), row('PM', '1216-1', '2026-12-16')] };
       }
-      return params.beteckning === 'FiU1'
-        ? { grupper: [{ votering_id: 'A', ja: 170, nej: 140 }] }
-        : { grupper: [] };
+      if (tool === 'get_votering') return { A: voting('CU1', '1', 282, 27), B: voting('SfU4', '1', 176, 134), C: voting('CU1', '3', 300, 0) }[String(params.votering_id)] ?? {};
+      return params.dok_id === 'HE01CU1' ? REPORT : { utskottsforslag: [] };
     });
-    const facts = await createCollectClients(deps({ mcp })).searchVotes({ from_date: '2026-10-05', to_date: '2026-10-05' });
-    expect(facts).toEqual([{ rm: '2026/27', beteckning: 'FiU1', hadReservations: true }]);
-    expect(calls[0]).toEqual(['get_kalender', { from: '2026-10-05', tom: '2026-10-05', aktivitet: ['vo'], antal: 300 }]);
-    expect(calls.slice(1).map(([tool, params]) => [tool, params.beteckning])).toEqual([['search_voteringar', 'FiU1'], ['search_voteringar', 'SoU1']]);
-    expect(calls[1][1]).toEqual({ rm: '2026/27', beteckning: 'FiU1', gruppering: 'votering_id', antal: 500 });
+    const facts = await createCollectClients(deps({ mcp })).searchVotes(DAY);
+    expect(facts.map((fact) => [fact.beteckning, fact.hadReservations, fact.points.map((point) => [point.punkt, point.subject, point.yes, point.no])])).toEqual([
+      ['CU1', true, [['1', 'Bostadspolitiskt mål', 282, 27], ['3', '', 300, 0]]],
+      ['SfU4', true, [['1', '', 176, 134]]],
+    ]);
+    expect(facts[0]).toMatchObject({ rm: '2026/27', title: 'Om CU1', withoutVote: ['Statens budget inom utgiftsområde 18'] });
+    expect(facts[0].points[0]).toMatchObject({ date: '2026-12-16', abstained: 1, absent: 38, parties: [{ party: 'M', yes: 282, no: 0, abstained: 0 }, { party: 'V', yes: 0, no: 27, abstained: 1 }] });
+    expect(calls[0]).toEqual(['search_voteringar', { rm: '2026/27', valkrets: 'Gotlands län', parti: 'S', antal: 1_000 }]);
+    expect(calls.some(([tool]) => tool === 'get_kalender')).toBe(false);
+  });
+
+  it('keeps a vote when the report cannot be read, without saying what it was on', async () => {
+    const { mcp } = fakeMcp((tool) => {
+      if (tool === 'search_voteringar') return { roster: [row('A', 'CU1', '2026-12-16')] };
+      if (tool === 'get_votering') return voting('CU1', '1', 282, 27);
+      throw new Error('503');
+    });
+    const clock = new TestClock();
+    clock.sleep = (): Promise<void> => Promise.resolve();
+    const facts = await createCollectClients(deps({ mcp, clock })).searchVotes(DAY);
+    expect(facts).toHaveLength(1);
+    expect(facts[0]).toMatchObject({ withoutVote: [], points: [{ subject: '', yes: 282 }] });
+  });
+
+  it('tries a dropped call again, and fails when it keeps failing', async () => {
+    const flaky = (failures: number): RealClientDeps['mcp'] => {
+      let left = failures;
+      return fakeMcp((tool) => {
+        if (tool === 'search_voteringar') return { roster: [row('A', 'CU1', '2026-12-16')] };
+        if (tool !== 'get_votering') return REPORT;
+        left -= 1;
+        if (left >= 0) throw new Error('other side closed');
+        return voting('CU1', '1', 282, 27);
+      }).mcp;
+    };
+    const clock = new TestClock();
+    clock.sleep = (): Promise<void> => Promise.resolve();
+    expect(await createCollectClients(deps({ mcp: flaky(2), clock })).searchVotes(DAY)).toHaveLength(1);
+    await expect(createCollectClients(deps({ mcp: flaky(3), clock })).searchVotes(DAY)).rejects.toThrow('other side closed');
+  });
+
+  it('fails rather than leaving votes out: a full page, or a vote without its counts', async () => {
+    const full = fakeMcp(() => ({ roster: Array.from({ length: 1_000 }, (_, index) => row(`V${index}`, 'CU1', '2026-12-09')) }));
+    await expect(createCollectClients(deps({ mcp: full.mcp })).searchVotes(DAY)).rejects.toThrow('votes-truncated');
+    const noCounts = fakeMcp((tool) => (tool === 'search_voteringar' ? { roster: [row('A', 'CU1', '2026-12-16')] } : { text: 'MCP error' }));
+    await expect(createCollectClients(deps({ mcp: noCounts.mcp })).searchVotes(DAY)).rejects.toBeInstanceOf(McpReplyError);
+  });
+
+  it('asks both sessions in September, when one ends and the next begins', () => {
+    expect(sessionsOf('2026-12-16', '2026-12-16')).toEqual(['2026/27']);
+    expect(sessionsOf('2027-06-15', '2027-06-16')).toEqual(['2026/27']);
+    expect(sessionsOf('2026-09-09', '2026-09-09')).toEqual(['2025/26', '2026/27']);
+    expect(sessionsOf('2026-08-31', '2026-09-01')).toEqual(['2025/26', '2026/27']);
+    expect(sessionsOf('2099-12-01', '2099-12-01')).toEqual(['2099/00']);
   });
 
   it('reads the calendar for the coming days', async () => {

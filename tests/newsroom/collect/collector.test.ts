@@ -163,7 +163,7 @@ describe('details (NFR2.4, NFR2.8)', () => {
 
 describe('votes and scoring (NFR3.3, NFR3.4, BR2.5)', () => {
   it('gives a committee report its vote points from the votes phase', async () => {
-    const clients = new FakeClients({ rows: oneOfEach(), votes: () => [{ rm: '2026/27', beteckning: '1', hadReservations: true }] });
+    const clients = new FakeClients({ rows: oneOfEach(), votes: () => [{ rm: '2026/27', beteckning: '1', title: '', hadReservations: true, points: [], withoutVote: [] }] });
     await run(clients);
     const set = readDocumentSet(runDir, readBundle(runDir).documentSets[2]);
     expect(set.included.find((doc) => doc.dokId === 'BET1')?.significanceParts).toEqual(expect.arrayContaining(['voted in the window +2', 'vote with reservations +1']));

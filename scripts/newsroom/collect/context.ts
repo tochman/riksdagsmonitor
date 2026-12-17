@@ -21,12 +21,13 @@ import {
 } from '../bundle/types.js';
 import { redactString } from '../run-log/redact.js';
 import type { Clock } from '../shared/clock.js';
-import { MCP_URL, type CollectClients, type VoteFact } from './clients.js';
+import { MCP_URL, type CollectClients } from './clients.js';
 import { digestLines, toDigest } from './digest.js';
 import { retryOnce } from './documents.js';
 import { EUROPE_URL, europeDigest } from './europe.js';
 import { addDays } from './run-request.js';
 import { SCB_URL } from './scb.js';
+import { votesDigest, type VoteFact } from './votes.js';
 
 /** Days of calendar ahead of the run date. */
 export const CALENDAR_DAYS_AHEAD = 14;
@@ -58,9 +59,8 @@ function text(row: Readonly<Record<string, unknown>>, key: string): string {
 
 /** The votes digest. */
 export function votesContext(facts: readonly VoteFact[]): FetchedContext {
-  const lines = facts.map((fact) => `${fact.rm}:${fact.beteckning} was voted on${fact.hadReservations ? ', with votes against' : ''}.`);
   return {
-    digest: lines.length === 0 ? 'No committee report was voted on in the window.' : digestLines(lines),
+    digest: votesDigest(facts),
     raw: facts,
     sourceUrls: [MCP_URL],
   };

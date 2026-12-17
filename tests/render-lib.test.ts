@@ -285,6 +285,22 @@ describe('render-lib — stripProcessMetaLines (per-document journalist-card pre
   });
 });
 
+describe('render-lib — a finding that opens with its confidence', () => {
+  const FINDING = 'Confidence: high. The vote record HE0925 gives the figures by party. The yes votes were 70 Moderates and 16 Centre.';
+
+  it('keeps a finding that opens with how sure it is, with all of its text', () => {
+    const body = `# Key findings\n\n## 1. The government holds office\n\n${FINDING}\n\n## 2. The budget\n\nConfidence: high for the vote of 9 December. Unknown for later votes.`;
+    const out = cleanArtifactBody(body);
+    expect(out).toContain(FINDING);
+    expect(out).toContain('Unknown for later votes.');
+  });
+
+  it('still drops the metadata itself, with or without bold', () => {
+    const body = ['Confidence: MEDIUM (metadata-only).', 'Confidence: HIGH [A2]', '**Confidence**: HIGH. Based on 27 documents. See the method.', 'Classification: Public', 'Horizon: T+30d. Base date: 2026-05-22.'].join('\n\n');
+    expect(cleanArtifactBody(`Story.\n\n${body}`)).toBe('Story.');
+  });
+});
+
 describe('render-lib — AGGREGATION_ORDER', () => {
   it('puts journalist-optimal narrative arc before technical and audit appendices', () => {
     const idxSynth = AGGREGATION_ORDER.indexOf('synthesis-summary.md');
