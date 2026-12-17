@@ -101,8 +101,8 @@ describe('admission', () => {
 
   it('refuses an input whose margined count is over the cap, without reserving (BR2.2)', async () => {
     const guard = makeGuard();
-    const admission = await guard.admit(request({ kind: 'specialist', countedInput: 28_600 }));
-    expect(admission.admitted ? undefined : admission.record).toMatchObject({ outcome: 'input-too-large', inputTokens: 28_600 });
+    const admission = await guard.admit(request({ kind: 'specialist', countedInput: 34_300 }));
+    expect(admission.admitted ? undefined : admission.record).toMatchObject({ outcome: 'input-too-large', inputTokens: 34_300 });
     expect(guard.reservedMicros).toBe(0);
   });
 });
@@ -168,15 +168,15 @@ describe('articleFits', () => {
     expect(guard.articleFits(6)).toBe(true);
   });
 
-  it('does not fit after $1.29 has been spent', () => {
-    expect(makeGuard(spent(1_280_000)).articleFits(5)).toBe(true);
-    const guard = makeGuard(spent(1_290_000));
+  it('does not fit after $1.21 has been spent', () => {
+    expect(makeGuard(spent(1_205_000)).articleFits(5)).toBe(true);
+    const guard = makeGuard(spent(1_210_000));
     expect(guard.articleFits(5)).toBe(false);
     expect(guard.articleFits(6)).toBe(false);
   });
 
   it('counts open reservations and changes nothing', async () => {
-    // $1.20 spent + $2.72 fits; with a $0.4775 reservation open it does not.
+    // $1.20 spent + $2.795 fits; with a $0.4775 reservation open it does not.
     const guard = makeGuard(spent(1_200_000));
     expect(guard.articleFits(5)).toBe(true);
     await guard.admit(request({ countedInput: 30_000 }));
