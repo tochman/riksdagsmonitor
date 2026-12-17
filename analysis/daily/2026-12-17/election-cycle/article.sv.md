@@ -50,7 +50,7 @@ Använd den här guiden för att läsa artikeln som en politisk underrättelsepr
 
 ### En riksdag utan färdig majoritet
 
-Valet den 13 september 2026 gav S 99 mandat (ned 8), M 70 (upp 2), SD 62 (ned 11), V 30 (upp 6), C 25 (upp 1), KD 22 (upp 3), MP 22 (upp 4) och L 19 (upp 3), enligt det [officiella resultatet](https://resultat.val.se/val2026/RD?r=S). Valdeltagandet var 84,89 procent. En majoritet kräver 175 mandat. S, V och MP har tillsammans 151. Med C skulle de ha 176, men C gick inte med i en sådan regering.
+Valet den 13 september 2026 gav S 99 mandat (ned 8), M 70 (upp 2), SD 62 (ned 11), V 30 (upp 6), C 25 (upp 1), KD 22 (upp 3), MP 22 (upp 4) och L 19 (upp 3), enligt det [officiella resultatet](https://resultat.val.se/val2026/RD?r=S). Valdeltagandet var 84,89 procent. En majoritet kräver 175 mandat. S, V och MP har tillsammans 151. Med C skulle de ha 176.
 
 ### Tre förslag till statsminister
 
@@ -62,7 +62,7 @@ Talmannen föreslog sedan Kristersson för en regering av M, C, KD och L den 26 
 
 Svenska regler låter en regering tillträda utan en majoritet bakom sig, så länge en majoritet inte röstar emot den. SD utnyttjade det utrymmet på två sätt. Partiet avstod i frågan om Kristersson och röstade ja till budgeten (HE0930). Dokumenten anger inte SD:s skäl.
 
-Regeringspartierna och SD genomdrev utskottets linje i varje registrerad budgetomröstning. S, V och MP stod bakom alternativa reservationer och avstod i flera utskott från budgetbeslutet. De redovisade sina skäl i särskilda yttranden. I vissa mål minskade klyftan. Målet för bostadspolitiken i HE01CU1 gick igenom med 282 röster mot 27, där V ensamt röstade nej.
+Regeringspartierna och SD stod bakom utskottets linje i varje registrerad budgetomröstning, men en SD-ledamot röstade nej om migration (HE01SfU4). S, V och MP stod bakom alternativa reservationer och avstod i flera utskott från budgetbeslutet. De redovisade sina skäl i särskilda yttranden. I vissa mål minskade klyftan. Målet för bostadspolitiken i HE01CU1 gick igenom med 282 röster mot 27, där V ensamt röstade nej.
 
 ## Nyckelfynd
 <!-- source: intelligence-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/intelligence-assessment.md -->
@@ -88,7 +88,7 @@ I HE0925 röstade 16 C-ledamöter ja, 7 röstade nej och 2 avstod. C:s egen kand
 ### HE0913
 <!-- source: documents/HE0913-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0913-analysis.md -->
 
-HE0913 redovisar omröstningen den 3 november 2026 om Elisabeth Thand Ringqvist (C) för en regering av C, S, KD, MP och L. De 25 ja-rösterna kom alla från C, och alla andra partier röstade nej. Det är viktigt eftersom det stängde alternativet med en blocköverskridande regering ledd av mitten. Det anger också 175-röstsregeln i klartext. Efter HE0913 följde talmannens förslag på Kristersson den 26 november.
+HE0913 redovisar omröstningen den 3 november 2026 om Elisabeth Thand Ringqvist (C) för en regering av C, S, KD, MP och L. De 25 ja-rösterna kom alla från C, och alla andra partier röstade nej. Protokollet anger 175-röstsregeln i klartext. Efter HE0913 följde talmannens förslag på Kristersson den 26 november.
 
 ### HE0925
 <!-- source: documents/HE0925-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0925-analysis.md -->

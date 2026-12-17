@@ -47,7 +47,7 @@ Use this guide to read the article as a political-intelligence product rather th
 
 ### A parliament without a ready majority
 
-The election of 13 September 2026 gave S 99 seats (down 8), M 70 (up 2), SD 62 (down 11), V 30 (up 6), C 25 (up 1), KD 22 (up 3), MP 22 (up 4) and L 19 (up 3), according to the [official result](https://resultat.val.se/val2026/RD?r=S). Turnout was 84.89 per cent. A majority needs 175 seats. S, V and MP together hold 151. With C they would hold 176, but C did not join such a government.
+The election of 13 September 2026 gave S 99 seats (down 8), M 70 (up 2), SD 62 (down 11), V 30 (up 6), C 25 (up 1), KD 22 (up 3), MP 22 (up 4) and L 19 (up 3), according to the [official result](https://resultat.val.se/val2026/RD?r=S). Turnout was 84.89 per cent. A majority needs 175 seats. S, V and MP together hold 151. With C they would hold 176.
 
 ### Three proposals for prime minister
 
@@ -59,7 +59,7 @@ The Speaker then proposed Kristersson for an M, C, KD and L government on 26 Nov
 
 Swedish rules let a government take office without a majority behind it, as long as a majority does not vote against it. SD used that room in two ways. It abstained on Kristersson and voted yes on the budget (HE0930). The documents do not give SD's reasons.
 
-The government parties and SD carried the committee line in every recorded budget vote. S, V and MP backed alternative reservations and, in several committees, abstained from the budget decision. They gave their reasons in separate statements. On some goals the divide closed. The housing policy goal in HE01CU1 passed 282 to 27, with V alone against it.
+The government parties and SD backed the committee line in every recorded budget vote, though one SD member voted no on migration (HE01SfU4). S, V and MP backed alternative reservations and, in several committees, abstained from the budget decision. They gave their reasons in separate statements. On some goals the divide closed. The housing policy goal in HE01CU1 passed 282 to 27, with V alone against it.
 
 ## Key Findings
 <!-- source: intelligence-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/intelligence-assessment.md -->
@@ -85,7 +85,7 @@ In HE0925, 16 C members voted yes, 7 voted no and 2 abstained. C's own candidate
 ### HE0913
 <!-- source: documents/HE0913-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0913-analysis.md -->
 
-HE0913 records the vote of 3 November 2026 on Elisabeth Thand Ringqvist (C) for a government of C, S, KD, MP and L. The 25 yes votes all came from C, and all other parties voted no. It matters because it closed the option of a cross-bloc government led by the centre. It also states the 175-vote rule in plain terms. HE0913 was followed by the Speaker's proposal of Kristersson on 26 November.
+HE0913 records the vote of 3 November 2026 on Elisabeth Thand Ringqvist (C) for a government of C, S, KD, MP and L. The 25 yes votes all came from C, and all other parties voted no. The record states the 175-vote rule in plain terms. HE0913 was followed by the Speaker's proposal of Kristersson on 26 November.
 
 ### HE0925
 <!-- source: documents/HE0925-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0925-analysis.md -->
