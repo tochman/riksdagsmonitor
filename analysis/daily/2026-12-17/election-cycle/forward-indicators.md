@@ -1,11 +1,13 @@
-# What to Watch
+# What to watch
 
-The next planned step is the chamber's debate on 17 December 2026 on reports 2026/27:UbU1 (education and university research), 2026/27:MJU1 (climate, environment and nature), 2026/27:NU1 (business) and 2026/27:NU2 (regional development). The calendar gives no decision date for these four. Earlier reports such as HE01CU1 were debated on one day and decided on a later one, so a decision is likely to follow.
+The signs below follow from the votes in HE0925 and HE0930 and the planned dates in the documents.
 
 | Sign | When | What it would mean |
 |---|---|---|
-| Vote counts on 2026/27:UbU1, 2026/27:MJU1, 2026/27:NU1 and 2026/27:NU2 | After the debate of 17 December 2026; no date set | A result near 175 to 136 would show the budget majority of HE0930 holding beyond the framework |
-| Constitutional Committee meeting on the finance minister's and the government's actions toward the Tax Agency in a company restructuring | 17 December 2026 | A decision to follow up would add pressure on the finance minister; the material gives no outcome |
-| Motions on the audit reports on consumer disputes (2026/27:8, HE038) and EU family benefits (HE0328) | By 15 January 2027 | Motions would show which parties want more action than the government, which considers HE038 fully dealt with |
-| Government proposals to change the inherited 2027 budget | No date in the documents | Changes would show how far the new government departs from the transitional bill noted in HE01SfU4 |
-| More SD or C members breaking from their group | Any later vote | The single SD no vote in HE01SfU4 and the seven C no votes in HE0925 show that breaks happen |
+| Debate on budget areas 16 (education and university research), 20 (climate, environment and nature), 24 (business) and 19 (regional development) | 17 December 2026; no decision date set in the documents | Whether the M, SD, C, KD and L voting line from HE0930 holds for the remaining areas |
+| Migration Minister Benjamin Dousa, appointed in HE0928, briefs the social insurance committee on the "change of track" for migrants | 17 December 2026 | An early view of the new government's migration plans |
+| Motions on the government's reports on two audits, HE038 and HE0328 | Deadline 15 January 2027 | Whether any party asks the Riksdag to act on Försäkringskassan's handling of EU family benefits or on consumer dispute resolution |
+| A government proposal that changes the caretaker budget (HE01SfU4) | No date set in the documents | The new government setting its own budget priorities |
+| How SD votes on a bill outside the budget (HE0925) | No date set in the documents | A test of whether SD's support extends beyond the budget |
+
+The Försäkringskassan is the Swedish Social Insurance Agency. The audit office judged its handling of EU family benefits "not effective" (translated), according to HE0328.

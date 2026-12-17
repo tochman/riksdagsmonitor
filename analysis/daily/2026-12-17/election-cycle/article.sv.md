@@ -3,244 +3,239 @@ date: 2026-12-17
 subfolder: election-cycle
 slug: 2026-12-17-election-cycle
 source_folder: analysis/daily/2026-12-17/election-cycle
-generated_at: 2026-12-17T11:43:01.652Z
+generated_at: 2026-12-17T20:23:24.933Z
 language: sv
 layout: article
-title: "Kristersson bildar minoritetsregering när budgeten går igenom"
-description: "Moderaternas ledare Ulf Kristersson leder en minoritetsregering med fyra partier efter att riksdagen avslagit två statsministerkandidater. Budgeten för 2027 gick igenom med SD:s röster."
+title: "Kristersson är tillbaka som ledare för en fyrpartiminoritetsregering"
+description: "Ulf Kristersson (M) är statsminister igen och leder en fyrpartiregering med 136 av 349 mandat. Sverigedemokraterna lade ned rösterna och stödde sedan budgetramen."
 ---
 
 ## Vad som hände
 <!-- source: executive-brief.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/executive-brief.md -->
 
 ### Ingress
-Moderaternas ledare Ulf Kristersson leder en minoritetsregering med fyra partier efter att riksdagen avslagit två kandidater till statsminister. Budgeten för 2027 gick igenom med Sverigedemokraternas röster. Den 30 november godkände riksdagen Kristersson med 127 röster för, 158 mot och 63 som avstod, enligt protokollet HE0925. En kandidat faller när 175 av de 349 ledamöterna röstar nej. Nästa steg är kammarens debatt om ytterligare fyra utgiftsområden i budgeten för 2027 den 17 december 2026.
+Ulf Kristersson från Moderaterna är statsminister igen och leder en fyrpartiregering med 136 av 349 mandat. Sverigedemokraterna lade ned sina röster och stödde sedan budgetramen. Riksdagen godkände honom den 30 november med 127 röster för, 158 mot och 63 som avstod, enligt HE0925. Enligt svenska regler faller en kandidat bara om minst 175 ledamöter röstar nej. Nästa steg är den 17 december, då kammaren debatterar ytterligare fyra delar av budgeten för 2027.
 
-Regeringen, som består av Moderaterna (M), Centerpartiet (C), Kristdemokraterna (KD) och Liberalerna (L), har 136 mandat. Sverigedemokraterna (SD) har 62 mandat. De avstod i omröstningen om statsministern. Sedan röstade de för budgetramen för 2027, som gick igenom med 176 röster mot 136 den 9 december (HE0930). Socialdemokraterna (S), Vänsterpartiet (V) och Miljöpartiet (MP) röstade för sitt eget alternativ.
+Regeringen består av Moderaterna (M), Centerpartiet (C), Kristdemokraterna (KD) och Liberalerna (L). Två försök misslyckades före den. Magdalena Andersson från Socialdemokraterna (S) förlorade med 99 mot 248 den 15 oktober (HE098). Elisabeth Thand Ringqvist (C) förlorade med 25 mot 324 den 3 november (HE0913). Den 9 december antog ledamöter från M, Sverigedemokraterna (SD), C, KD och L budgetramen för 2027 med 175 respektive 176 röster mot 136 (HE0930). S, Vänsterpartiet (V) och Miljöpartiet (MP) röstade för sina egna alternativ.
 
-Utgiftsbesluten den 16 december följer regeringens förslag. Exempel är cirka 121,4 miljarder kronor till sjukdom och funktionsnedsättning (HE01SfU1) och cirka 12,7 miljarder kronor till migration (HE01SfU4). En övergångsregering skrev budgetpropositionen. Dokumenten säger inte om den nya regeringen planerar ändringar, eller om den har en skriftlig överenskommelse med SD.
+Statsbudgeten för 2027 bygger på en proposition från den avgående övergångsregeringen, som säger att den av det skälet tillämpade särskilda principer (HE01SfU4). Dokumenten säger inte om den nya regeringen planerar att ändra den.
 
 ### Det här kan artikeln hjälpa dig att avgöra
-- Företag som planerar för 2027 kan betrakta de beslutade utgiftsramarna och garantigränserna som avgjorda, till exempel bostadskreditgarantier på upp till 8 miljarder kronor (HE01CU1).
-- Medborgare som följer omröstningar kan se om SD fortsätter att rösta med regeringen om resten av budgeten, med start efter debatten den 17 december 2026.
-- Journalister kan följa Centerpartiet, vars ledamöter splittrades med 16 för, 7 mot och 2 som avstod i frågan om Kristersson (HE0925).
-- Familjer och konsumenter kan följa två rapporter från Riksrevisionen, HE0328 och HE038, där motionstiden för partierna går ut den 15 januari 2027.
+- Företag, myndigheter och organisationer som planerar för 2027 kan se budgetramen och de utgiftsområden som beslutades den 16 december som antagna. De bör bevaka senare ändringar (HE0930).
+- Medborgare som följer riksdagen kan följa om SD fortsätter att rösta med regeringspartierna. M, C, KD och L har 136 mandat, vilket är för få för de 175 som krävs för majoritet (HE0925).
+- Familjer och grupper som berörs av granskningen av EU-familjeförmåner kan be ledamöter väcka motioner om den före tidsfristen den 15 januari 2027 (HE0328).
 
-## Läsguide
+## Läsguide för underrättelseanalys
 
-Använd den här guiden för att läsa artikeln som en politisk underrättelseprodukt snarare än en rå dokumentsamling. De mest värdefulla läsperspektiven kommer först, och den tekniska proveniensen finns kvar i granskningsbilagan.
+Använd den här guiden för att läsa artikeln som en politisk underrättelseprodukt snarare än en rå dump av underlag. De mest värdefulla läsperspektiven kommer först, och den tekniska proveniensen finns kvar i granskningsbilagan.
 
-| Ikon | Läsarbehov | Det här får du |
+| Ikon | Läsarens behov | Det här får du |
 |---|---|---|
 | 📊 | [Ingress och redaktionella beslut](#rm-what-happened) | snabbt svar på vad som hände, varför det spelar roll, vem som är ansvarig och nästa datumsatta utlösare |
-| 🧠 | [Varför det spelar roll](#rm-why-it-matters) | evidensbaserad berättelse som samlar primärkällor till en sammanhängande storyline |
-| 🎯 | [Nyckelbedömningar](#rm-key-findings) | politiska underrättelseslutsatser med konfidensgrad och luckor i underlaget |
+| 🧠 | [Varför det spelar roll](#rm-why-it-matters) | evidensförankrad berättelse som samlar primärkällor till en sammanhängande storyline |
+| 🎯 | [Nyckelbedömningar](#rm-key-findings) | slutsatser med säkerhetsgrad och luckor i underlaget |
 | 🔭 | [Framåtblickande indikatorer](#rm-forward-indicators) | datumsatta bevakningspunkter som låter läsare verifiera eller falsifiera bedömningen senare |
-| 📝 | [Valcykelns utveckling](#rm-cycle-trajectory) | valcykelns förlopp: vändpunkter, opinionsmomentum och vägar för koalitionsförskjutningar |
-| ⚠️ | [Riskbedömning](#rm-risk-assessment) | riskregister för politiska, valmässiga, institutionella, kommunikationsmässiga och genomförandemässiga risker |
-| 📝 | [Kvantitativ SWOT](#rm-quantitative-swot) | viktat och poängsatt SWOT-register med uttryckliga konfidensgrader och beslutskonsekvenser |
+| 📝 | [Valcykelns utveckling](#rm-cycle-trajectory) | valcykelns förlopp: vändpunkter, opinionsmomentum och koalitionsomgrupperingar |
+| ⚠️ | [Riskbedömning](#rm-risk-assessment) | riskregister för politik, val, institutioner, kommunikation och genomförande |
+| 📝 | [Kvantitativ SWOT](#rm-quantitative-swot) | viktat och poängsatt SWOT-register med tydliga säkerhetsgrader och beslutskonsekvenser |
 | 📝 | [Politisk STRIDE-bedömning](#rm-political-stride-assessment) | STRIDE-baserad hotmodell anpassad till politiska institutioner och demokratiska processer |
 | 📝 | [Jokrar och svarta svanar](#rm-wildcards--black-swans) | osannolika händelser med stor effekt som kan spräcka basscenariot |
-| 📝 | [PESTLE-analys](#rm-pestle-analysis) | politiska, ekonomiska, sociala, teknologiska, juridiska och miljömässiga drivkrafter bakom utfallet |
-| 📑 | [Underrättelser per dokument](#rm-per-document-intelligence) | evidens på dok_id-nivå, namngivna aktörer, datum och spårbarhet till primärkällor |
+| 📝 | [PESTLE-analys](#rm-pestle-analysis) | politiska, ekonomiska, sociala, teknologiska, rättsliga och miljömässiga drivkrafter bakom utfallet |
+| 📑 | [Underrättelser per dokument](#rm-per-document-intelligence) | belägg på dok_id-nivå, namngivna aktörer, datum och spårbarhet till primärkällor |
 | 🏷️ | [Granskningsbilaga](#rm-article-sources) | klassificering, korsreferenser, metodik och manifest för granskare |
 
 ## Varför det spelar roll
 <!-- source: synthesis-summary.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/synthesis-summary.md -->
 
-### En riksdag utan färdig majoritet
+Valet den 13 september gav varken något enskilt parti eller något par av partier de 175 mandat som utgör majoritet av 349. SD förlorade 11 mandat och behöll 62. S förlorade 8 och behöll 99. V ökade med 6 och har nu 30. Valdeltagandet var 84,89 procent. Varje majoritet kräver nu minst tre partier. Efter valet förde talmannen samtal med partiledarna och uppdrog åt Andersson att sondera förutsättningarna för att bilda regering (HE096).
 
-Valet den 13 september 2026 gav S 99 mandat (ned 8), M 70 (upp 2), SD 62 (ned 11), V 30 (upp 6), C 25 (upp 1), KD 22 (upp 3), MP 22 (upp 4) och L 19 (upp 3), enligt det [officiella resultatet](https://resultat.val.se/val2026/RD?r=S). Valdeltagandet var 84,89 procent. En majoritet kräver 175 mandat. S, V och MP har tillsammans 151. Med C skulle de ha 176.
+### Tre voteringar, ett utfall
 
-### Tre förslag till statsminister
+Sverige godkänner en statsminister om inte en majoritet av alla ledamöter röstar nej. Voteringsprotokollet anger regeln så här: "Riksdagen hade således utsett Ulf Kristersson (M) till statsminister." (HE0925).
 
-Talmannen, som leder arbetet med att hitta en regering, gav S-ledaren Magdalena Andersson i uppdrag att sondera förutsättningarna. I protokollet HE096 anges praxis att en kandidat måste nomineras tillsammans med uppgift om vilken regering personen avser att bilda. Andersson föreslogs för en S-regering och föll med 99 röster mot 248 (HE098). C:s Elisabeth Thand Ringqvist föreslogs för en regering av C, S, KD, MP och L och föll med 25 röster mot 324 (HE0913). Protokollet från den omröstningen förklarar regeln: "Riksdagen hade således förkastat förslaget att utse Magdalena Andersson (S) till statsminister." Den formuleringen är hämtad från protokollet HE098 om Anderssons kandidatur.
+Anderssons föreslagna enpartiregering med S fick 99 röster för och 248 mot (HE098). Thand Ringqvists föreslagna regering med C, S, KD, MP och L fick 25 röster, alla från C. De övriga 324 ledamöterna röstade nej, bland dem S, KD, MP och L, de partier som namngavs som hennes partners (HE0913).
 
-Talmannen föreslog sedan Kristersson för en regering av M, C, KD och L den 26 november (HE0923).
+Kristersson vann sedan med 127 ja-röster mot 158 nej-röster (HE0925). Nej-sidan bestod av S, V, MP och 7 C-ledamöter. Den saknade 17 röster till 175. SD:s 61 nedlagda röster (en ledamot var frånvarande vid voteringen) och en splittring i C avgjorde utfallet: 16 C-ledamöter röstade för honom, 7 emot och 2 avstod.
 
-### Vad dokumenten visar har förändrats
+### Från godkännande till budget
 
-Svenska regler låter en regering tillträda utan en majoritet bakom sig, så länge en majoritet inte röstar emot den. SD utnyttjade det utrymmet på två sätt. Partiet avstod i frågan om Kristersson och röstade ja till budgeten (HE0930). Dokumenten anger inte SD:s skäl.
+Kristersson presenterade sina statsråd den 4 december och kallade de fyra partierna en samarbetsregering (HE0928). Thand Ringqvist blev näringsminister och vice statsminister.
 
-Regeringspartierna och SD stod bakom utskottets linje i varje registrerad budgetomröstning, men en SD-ledamot röstade nej om migration (HE01SfU4). S, V och MP stod bakom alternativa reservationer och avstod i flera utskott från budgetbeslutet. De redovisade sina skäl i särskilda yttranden. I vissa mål minskade klyftan. Målet för bostadspolitiken i HE01CU1 gick igenom med 282 röster mot 27, där V ensamt röstade nej.
+Fem dagar senare antogs budgetramen (HE0930). SD:s 54 röster fanns bland de 175 som röstade för. Utan dem hade de andra partiernas 121 röster hamnat efter de 136 rösterna för oppositionens alternativ.
+
+### Vad som förändras
+
+Regeringen förlitar sig på två olika grupper. SD:s nedlagda röster håller den vid makten. En fempartigrupp, M, SD, C, KD och L, med 198 mandat, bar budgeten. S, V och MP stödde gemensamma alternativ om riktlinjerna och ramarna, och dessa förlorade med 39 respektive 40 röster. Budgeten som de fem partierna antog hade upprättats av övergångsregeringen (HE01SfU4).
 
 ## Nyckelfynd
 <!-- source: intelligence-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/intelligence-assessment.md -->
 
-### 1. Regeringen vilar på att SD inte röstar emot den
+### 1. Regeringen sitter kvar så länge SD inte röstar nej
 
-Regeringen har 136 av 349 mandat. Kristersson gick igenom i HE0925 eftersom SD:s 61 nedlagda röster höll nej-sidan på 158. I HE0930 stod SD för 54 av de 176 rösterna för budgetramen. Konfidensen i dessa siffror är hög, eftersom det är registrerade omröstningar. Bedömningen att SD:s hållning avgör regeringens öde är artikelns egen. Den bygger på räknearbetet: SD och S, V och MP har tillsammans 213 mandat, långt över 175.
+Detta är väl belagt. Protokollet från den 30 november visar att SD:s nedlagda röster lät Kristersson passera med 158 nej-röster, under de 175 som krävs för att avslå honom (HE0925). M, C, KD och L har 136 mandat. SD, S, V och MP har tillsammans 213. Dokumenten ger ingen förklaring till SD:s nedlagda röster och visar ingen skriftlig överenskommelse mellan SD och regeringen.
 
-### 2. Budgetmajoriteten har hållit sig kring 175 röster
+### 2. SD stödde budgetramen
 
-Omröstningarna den 16 december upprepade mönstret från den 9 december. Bistånd (HE01UU2) gick igenom med 175 mot 136. Migration (HE01SfU4) gick igenom med 176 mot 134. I migrationsomröstningen röstade två S-ledamöter ja, en S-ledamot avstod och en SD-ledamot röstade nej. Konfidensen är hög för siffrorna. Om mönstret består efter budgeten är okänt.
+Detta är väl belagt för en dags voteringar. Den 9 december röstade 54 SD-ledamöter för utskottets förslag (HE0930). Bedömningen vilar på den voteringen ensam: SD kommer sannolikt att stödja budgetförslag som partiet redan har röstat för. Underlaget visar inte hur SD skulle rösta om andra propositioner.
 
-### 3. Budgeten för 2027 skrevs innan den nya regeringen tillträdde
+### 3. Budgeten för 2027 vilar på en proposition från en övergångsregering
 
-Migrationsbetänkandet HE01SfU4 citerar regeringens uppgift att "särskilda principer har tillämpats vid utformningen av propositionen med anledning av att den beslutas av en övergångsregering". Samma betänkande säger att M, KD och L hade egna budgetmotioner. Konfidensen är medelhög. Ett betänkande säger detta direkt, och dokumenten visar inte vad den nya regeringen avser att ändra.
+Detta är ganska väl belagt. Migrationsbetänkandet säger att propositionen utformades med särskilda principer eftersom en övergångsregering beslutade den (HE01SfU4). Betänkandena säger inte vilka principerna är eller hur de påverkade beloppen. Om den nya regeringen avser att ändra budgeten vilar på svagt underlag.
 
-### 4. Centerpartiet gick in i regeringen splittrat
+### 4. S, V och MP agerar oftast gemensamt i budgetfrågor
 
-I HE0925 röstade 16 C-ledamöter ja, 7 röstade nej och 2 avstod. C:s egen kandidat, Thand Ringqvist, hade fallit i HE0913 och är nu vice statsminister och näringsminister (HE0928). Konfidensen i splittringen är hög. Skälen anges inte i dokumenten, så varje tolkning av vad den betyder för koalitionen vilar på svagt stöd.
+Detta är väl belagt för ramen och utskottsbetänkandena. I flera utskottsbetänkanden avstod S, V och MP från ställningstagande om anslagen och redovisade sina skäl i särskilda yttranden (HE01CU1). Partifördelningen i voteringarna den 16 december är mindre säkert belagd, och den visar undantag. I migrationsfrågan röstade 2 S-ledamöter ja, 1 S-ledamot avstod och 1 SD-ledamot röstade nej (HE01SfU4). När det gäller målen för bostäder (HE01CU1) och för ekonomisk trygghet vid sjukdom och funktionsnedsättning (HE01SfU1) röstade S och MP med regeringssidan. Voteringarna slutade 282 mot 27 och 284 mot 27, med V emot.
+
+### 5. Centerpartiet är splittrat
+
+Detta är väl belagt men oförklarat. C delade sig 16, 7 och 2 i frågan om Kristersson (HE0925). Den 9 december röstade 22 C-ledamöter för ramen och ingen C-ledamot stödde oppositionens alternativ (HE0930).
 
 ## Underrättelser per dokument
 
 ### HE0913
 <!-- source: documents/HE0913-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0913-analysis.md -->
 
-HE0913 redovisar omröstningen den 3 november 2026 om Elisabeth Thand Ringqvist (C) för en regering av C, S, KD, MP och L. De 25 ja-rösterna kom alla från C, och alla andra partier röstade nej. Protokollet anger 175-röstsregeln i klartext. Efter HE0913 följde talmannens förslag på Kristersson den 26 november.
+HE0913 redovisar voteringen den 3 november 2026 om Elisabeth Thand Ringqvist. Hon föreslogs leda en regering med C, S, KD, MP och L. Bara Cs 25 ledamöter röstade för henne, och 324 röstade mot. I den gruppen ingick de fyra partier som namngavs som hennes partners. En månad senare blev hon vice statsminister i Kristerssons regering.
 
 ### HE0925
 <!-- source: documents/HE0925-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0925-analysis.md -->
 
-HE0925 är kammarens protokoll från den 30 november 2026, då riksdagen utsåg Ulf Kristersson till statsminister. Ja-röster kom från M, KD, L och 16 C-ledamöter. Nej-röster kom från S, V, MP och 7 C-ledamöter. SD och 2 C-ledamöter avstod. Protokollet säger: "Därefter äger regeringsskiftet rum vid en skifteskonselj inför statschefen Hans Majestät Konungen". Anteckningen är viktig eftersom den visar regeringens grund: SD:s nedlagda röster, inte dess ja-röst. Nästa steg den ledde till var utnämningen av ministrar den 4 december.
-
-### HE0928
-<!-- source: documents/HE0928-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0928-analysis.md -->
-
-HE0928 redovisar sammanträdet den 4 december 2026, då Kristersson utnämnde sina ministrar och lämnade regeringsförklaringen. Protokollet kallar de fyra partierna en samarbetsregering. Elisabeth Svantesson är finansminister, Ebba Busch är utrikesminister, Gunnar Strömmer är justitieminister och Pål Jonson är försvarsminister. Thand Ringqvist från C är vice statsminister och näringsminister. HE0928 är viktigt eftersom det visar att C innehar tunga poster trots sin splittrade röstning.
+HE0925 är protokollet från den 30 november 2026, då riksdagen godkände Ulf Kristersson som statsminister. Voteringen blev 127 för, 158 mot och 63 som avstod. Protokollet anger fördelningen per parti: SD avstod och C splittrades. Det anger också regeln att bara en majoritet nej-röster avslår en kandidat. Regeringen tillträdde på den grunden.
 
 ### HE0930
 <!-- source: documents/HE0930-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0930-analysis.md -->
 
-HE0930 redovisar beslutet den 9 december 2026 om budgetramen för 2027, med utgiftstak, ramar för varje område och statens inkomster. Riktlinjerna gick igenom med 175 mot 136 och ramen med 176 mot 136. Det är viktigt eftersom det var regeringens prov på en fungerande majoritet, och SD röstade ja. Protokollet anger inga belopp för taket eller inkomsterna. Besluten om de enskilda utgiftsområdena följde den 16 december.
+HE0930 redovisar voteringarna den 9 december 2026 om budgetramen för 2027. Riktlinjerna antogs med 175 mot 136 och ramarna och utgiftstaket med 176 mot 136. M, SD, C, KD och L röstade för, och S, V och MP stödde reservationer. Budgetens utgiftsområden beslutades den 16 december, och fler områden debatteras den 17 december.
+
+### HE098
+<!-- source: documents/HE098-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE098-analysis.md -->
+
+HE098 redovisar avslaget på Magdalena Andersson den 15 oktober 2026. Hon föreslogs leda en socialdemokratisk enpartiregering. Voteringen blev 99 för och 248 mot, med 2 frånvarande. Hennes nederlag flyttade regeringsbildningen till en andra kandidat.
 
 ## Framåtblickande indikatorer
 <!-- source: forward-indicators.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/forward-indicators.md -->
 
-Nästa planerade steg är kammarens debatt den 17 december 2026 om betänkandena 2026/27:UbU1 (utbildning och universitetsforskning), 2026/27:MJU1 (klimat, miljö och natur), 2026/27:NU1 (näringsliv) och 2026/27:NU2 (regional utveckling). Kalendern anger inget beslutsdatum för dessa fyra. Tidigare betänkanden som HE01CU1 debatterades en dag och beslutades en senare, så ett beslut följer sannolikt.
+Tecknen nedan följer av voteringarna i HE0925 och HE0930 och av de planerade datumen i dokumenten.
 
 | Tecken | När | Vad det skulle betyda |
 |---|---|---|
-| Röstsiffror för 2026/27:UbU1, 2026/27:MJU1, 2026/27:NU1 och 2026/27:NU2 | Efter debatten den 17 december 2026; inget datum satt | Ett resultat nära 175 mot 136 skulle visa att budgetmajoriteten från HE0930 håller även efter ramen |
-| Konstitutionsutskottets sammanträde om finansministerns och regeringens agerande gentemot Skatteverket i en företagsrekonstruktion | 17 december 2026 | Ett beslut om uppföljning skulle öka pressen på finansministern; materialet anger inget utfall |
-| Motioner om granskningsrapporterna om konsumenttvister (2026/27:8, HE038) och EU-familjeförmåner (HE0328) | Senast 15 januari 2027 | Motioner skulle visa vilka partier som vill ha mer åtgärder än regeringen, som anser att HE038 är helt hanterad |
-| Regeringens förslag om att ändra den ärvda budgeten för 2027 | Inget datum i dokumenten | Ändringar skulle visa hur långt den nya regeringen avviker från övergångsregeringens proposition som noteras i HE01SfU4 |
-| Fler SD- eller C-ledamöter som bryter med sin grupp | Varje senare omröstning | Den enda SD-nej-rösten i HE01SfU4 och de sju C-nej-rösterna i HE0925 visar att avvikelser förekommer |
+| Debatt om utgiftsområde 16 (utbildning och universitetsforskning), 20 (klimat, miljö och natur), 24 (näringsliv) och 19 (regional utveckling) | 17 december 2026; inget beslutsdatum angivet i dokumenten | Om röstlinjen M, SD, C, KD och L från HE0930 håller för de återstående områdena |
+| Migrationsminister Benjamin Dousa, utsedd i HE0928, informerar socialförsäkringsutskottet om "spårbyte" för migranter | 17 december 2026 | En tidig bild av den nya regeringens migrationsplaner |
+| Motioner om regeringens skrivelser om två granskningar, HE038 och HE0328 | Tidsfrist 15 januari 2027 | Om något parti ber riksdagen agera på Försäkringskassans hantering av EU-familjeförmåner eller på alternativ tvistlösning för konsumenter |
+| Ett regeringsförslag som ändrar övergångsregeringens budget (HE01SfU4) | Inget datum angivet i dokumenten | Att den nya regeringen sätter sina egna budgetprioriteringar |
+| Hur SD röstar om en proposition utanför budgeten (HE0925) | Inget datum angivet i dokumenten | Ett test på om SD:s stöd sträcker sig bortom budgeten |
+
+Försäkringskassan är den svenska socialförsäkringsmyndigheten. Riksrevisionen bedömde att dess hantering av EU-familjeförmåner var inte effektiv, enligt HE0328.
 
 ## Valcykelns utveckling
 <!-- source: cycle-trajectory.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/cycle-trajectory.md -->
 
-### Fasta datum hittills
-
-- 13 september 2026: val.
-- 13 oktober 2026: talmannen föreslår Andersson (HE096).
-- 15 oktober 2026: Andersson avslås (HE098).
-- 3 november 2026: Thand Ringqvist avslås (HE0913).
-- 30 november 2026: Kristersson godkänns (HE0925).
-- 4 december 2026: ministrar utnämns (HE0928).
-- 9 december 2026: budgetramen antas (HE0930).
-- 16 december 2026: utgiftsområden beslutas, bland dem HE01SfU1 och HE01UbU2.
-- 17 december 2026: debatt om fyra utgiftsområden till, bland dem 2026/27:NU1.
-- 15 januari 2027: motionstiden går ut för HE038 och HE0328.
+### Fasta punkter hittills
+- 13 september 2026: val. Inget parti eller par av partier når 175 mandat.
+- 15 oktober: Andersson förkastas (HE098).
+- 3 november: Thand Ringqvist förkastas (HE0913).
+- 30 november: Kristersson godkänns (HE0925).
+- 4 december: statsråden presenteras (HE0928).
+- 9 december: budgetramen antas (HE0930).
+- 16 december: beslut om utgiftsområden, däribland migration (HE01SfU4).
+- 17 december: debatt om fyra ytterligare områden.
+- 15 januari 2027: tidsfrist för motioner om HE038 och HE0328.
 
 ### Sannolika svåra punkter
-
-Regeringspartierna och SD har varit överens i budgetomröstningar. Ärenden utanför budgeten har ännu inte prövats i dokumenten. Den ärvda budgeten är en andra svår punkt. Varje ändring som regeringen föreslår behöver åter en majoritet, och betänkanden som HE01SfU4 visar att M, KD och L hade egna budgetmotioner innan de tillträdde. Centerpartiets interna splittring är en tredje.
+Voteringar utanför budgeten kommer sannolikt att pröva regeringen hårdast. Där är SD:s hållning inte känd, och regeringen kan inte vinna ensam (HE0925). Varje ändring av övergångsregeringens budget (HE01SfU4) skulle bli ett andra test.
 
 ### Vad som skulle ändra kursen
-
-En nej-röst från SD i ett regeringsärende skulle avsluta det mönster som setts sedan 30 november. Ett brott inom koalitionen skulle göra detsamma. En varaktig fördelning på 175 mot 136 i budgetpunkter, som i HE01UU2, skulle peka mot en stabil arbetsmajoritet under mandatperioden. Dokumenten säger inte hur partierna avser att agera.
+Att SD röstar med S, V och MP, en bredare splittring i C eller en överenskommelse över blockgränsen skulle var och en ändra hur mandatperioden utvecklas. Nästa ordinarie val avslutar den fyraåriga mandatperioden.
 
 ## Riskbedömning
 <!-- source: risk-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/risk-assessment.md -->
 
-### Risk för regeringens överlevnad i omröstningar
+#### 1. Regeringen förlorar sitt stöd i riksdagen
 
-Regeringen har 136 mandat (HE0925). Den behöver att SD avstår eller röstar ja. Utlösaren vore att SD röstar med S, V och MP i ett ärende där en majoritet mot regeringen avgör. Materialet ger ingen grund för att säga hur sannolikt detta är. SD har hittills röstat med regeringen i varje registrerad budgetpunkt, inklusive HE0930. Mot det talar att SD lämnade egna särskilda yttranden om fem utgiftsområden, bland dem HE01SfU1, så partiets syn skiljer sig från utskottets linje i vissa punkter.
+Detta är en risk för regeringens möjlighet att sitta kvar och få igenom propositioner. Den skulle utlösas om SD röstade med S, V och MP. Tillsammans har de 213 mandat (HE0925). Underlaget ger ingen grund för att bedöma hur sannolikt detta är. SD:s röster för ramen pekar för närvarande åt andra hållet (HE0930).
 
-### Risk för budgetens innehåll och tidsplan
+#### 2. En budget som den nya regeringen inte skrev
 
-Propositionen för 2027 skrevs av en övergångsregering (HE01SfU4). Den nya regeringen, med Elisabeth Svantesson som finansminister (HE0928), kan vilja göra ändringar. Utlösaren vore ändringsförslag som kräver en ny majoritet. Stödet för denna risk är svagt: dokumenten visar varken planer eller datum.
+Detta är en risk för planeringen hos myndigheter, företag och dem som får bidrag och förmåner. Den skulle utlösas om den nya regeringen ändrade övergångsregeringens proposition (HE01SfU4). Stödet för denna risk är svagt. Dokumenten säger inte om regeringen planerar ändringar, eller när.
 
-### Risk från frånvaro i jämna omröstningar
+#### 3. Lite tid att granska budgetbetänkanden
 
-Den 9 december var 37 ledamöter frånvarande i ramomröstningen, bland dem 8 från SD, 10 från S och 7 från M (HE0930). Marginalen på cirka 40 röster absorberade detta. I en jämnare omröstning kan närvaron avgöra resultatet.
+Detta är en risk för öppenhet och för ledamöternas granskning av budgeten. Utskotten föreslog att flera betänkanden skulle avgöras trots att de hade funnits tillgängliga i mindre än två dagar (HE01UU2, HE01SfU4). Syftet var att hålla budgettidtabellen. Risken ökar om undantaget blir rutin.
 
-### Risk för familjer med koppling till andra EU-länder
+#### 4. Spänningar inom koalitionen
 
-Riksrevisionen fann att Försäkringskassan hanterar familjeförmåner med EU-anknytning med långa handläggningstider och stora ärendeberg (HE0328). Dess rekommendationer riktas till myndigheten, inte till regeringen. Risken är fortsatta förseningar för familjer som ansöker om barnbidrag, bostadsbidrag eller föräldrapenning. Utlösaren vore att myndigheten inte agerar. Dokumenten anger ingen tidsfrist eller finansiering.
+Detta är en risk för regeringens sammanhållning. Den skulle utlösas om C-ledamöter åter splittrades i en regeringsproposition, som när 7 C-ledamöter röstade mot Kristersson (HE0925). Dokumenten ger inga skäl till den splittringen.
 
 ## Kvantitativ SWOT
 <!-- source: quantitative-swot.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/quantitative-swot.md -->
 
-Tabellen belyser den nya regeringens ställning efter omröstningarna i HE0925 och HE0930.
+Tabellen beskriver regeringens ställning efter voteringarna i HE0925 och HE0930.
 
-| Kategori | Punkt | Siffra |
+| Område | Punkt | Siffra |
 |---|---|---|
-| Styrka | Budgetramen gick igenom med tydlig marginal | 176 mot 136 (HE0930) |
-| Styrka | Budgetmajoriteten höll i utgiftsomröstningarna | 175 mot 136 om bistånd (HE01UU2) |
-| Svaghet | Regeringen saknar egen majoritet | 136 av 349 mandat |
-| Svaghet | Statsministern tillträdde med fler nej- än ja-röster | 127 för, 158 mot (HE0925) |
-| Svaghet | Ett regeringsparti splittrades i frågan om statsministern | 7 av 25 C-ledamöter röstade nej (HE0925) |
-| Möjlighet | Brett stöd för vissa politiska mål | 282 mot 27 om bostadsmålet (HE01CU1) |
-| Möjlighet | Utrymme för investeringar utomlands via Swedfund | Upp till 500 miljoner kronor för Ukraina (HE01UU2) |
-| Hot | Beroende av ett parti utanför regeringen | 62 SD-mandat |
-| Hot | Frånvaro i jämna omröstningar | 37 frånvarande den 9 december (HE0930) |
-| Hot | En budget som utformades innan regeringen tillträdde | Cirka 12,7 miljarder kronor till migration enligt övergångsregeringens proposition (HE01SfU4) |
+| Styrka | Budgetramen antogs | 176 mot 136 om ramar och tak (HE0930) |
+| Svaghet | Regeringen är en minoritetsregering | 136 av 349 mandat (HE0925) |
+| Svaghet | Centerpartiet splittrades i godkännandevoteringen | 16 för, 7 mot, 2 avstod (HE0925) |
+| Möjlighet | Bred enighet om vissa mål | Bostadsmålet 282 mot 27, V emot; denna fördelning är mindre säkert belagd (HE01CU1) |
+| Hot | Oppositionen kom nära att avslå Kristersson | 158 nej-röster, 17 från 175 (HE0925) |
+| Hot | Budgeten skrevs av en övergångsregering | Utgiftsområde 8, migration: cirka 12,7 miljarder kronor under särskilda principer (HE01SfU4) |
 
 ## Politisk STRIDE-bedömning
 <!-- source: political-stride-assessment.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/political-stride-assessment.md -->
 
-### Varifrån trycket kan komma
+### Påfrestningar
+En regering med 136 mandat är beroende av ett parti utanför den. Det gör att väljarna har svårt att placera dess politik (HE0925). Budgeten antogs på en proposition från en regering som sedan dess har ersatts (HE01SfU4). Flera betänkanden avgjordes med mindre än två dagar för ledamöter och allmänhet att läsa dem (HE01UU2).
 
-Processen tog från 13 september till 30 november för att få fram en statsminister, med två avslagna förslag (HE098, HE0913). En lång process kan pröva allmänhetens förtroende för riksdagens förmåga att bilda regering. Regeringens bas är smal, och dess öde beror på ett parti utanför den (HE0925). Granskningen av finansministerns agerande gentemot Skatteverket finns också på konstitutionsutskottets dagordning.
-
-### Regler som skyddar processen
-
-Talmannen leder arbetet med att hitta en regering och måste ange den tilltänkta regeringen för varje kandidat (HE096). 175-röstsregeln innebär att en kandidat kan tillträda utan majoritetsstöd men inte överleva ett majoritetsmotstånd (HE0913). Protokollen redovisar varje röst per parti, så väljarna kan se vem som avgjorde vad.
-
-I utskottsbetänkanden kan minoritetspartier lämna reservationer, som för alternativa förslag till omröstning, och särskilda yttranden, som anger deras åsikter. S, V och MP använde båda i HE01UU1, där de försökte återställa det tidigare anslaget till Stockholms internationella fredsforskningsinstitut (Sipri). Förslaget röstades ned med 175 mot 136.
-
-Riksrevisionen granskar myndigheter, och dess rapporter återkommer till riksdagen med en motionstid. Så är fallet för HE038 och HE0328, som båda är öppna till 15 januari 2027.
+### Skydd
+- Godkännanderegeln avgör öppet. Voteringar redovisas per parti, vilket fördelningen i HE0925 visar.
+- Reservationer låter minoritetspartier få alternativ prövade i votering. S, V och MP gjorde det om ramen (HE0930) och om att återställa anslaget till SIPRI, Stockholms internationella fredsforskningsinstitut (HE01UU1).
+- Särskilda yttranden redovisar varför partier avstår (HE01CU1).
+- Riksrevisionen rapporterar till riksdagen. Ledamöter kan väcka motioner om regeringens svar, till exempel HE0328, till och med den 15 januari 2027.
 
 ## Jokrar och svarta svanar
 <!-- source: wildcards-blackswans.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/wildcards-blackswans.md -->
 
-### SD röstar ned en del av regeringens agenda
-
-Om SD gick ihop med S, V och MP mot regeringen skulle de ha 213 mandat. Inget i de registrerade omröstningarna pekar åt det hållet. SD röstade ja till ramen i HE0930 och till bistånd i HE01UU2. Tecken att bevaka vore att SD gör om särskilda yttranden till reservationer, eller att fler SD-ledamöter röstar nej, som en gjorde om migration i HE01SfU4.
+### SD vänder sig mot regeringen
+SD, S, V och MP har tillsammans 213 mandat (HE0925). Om de röstade tillsammans i en stor fråga skulle regeringen inte kunna få igenom den. Ett tecken vore att SD-ledamöter röstar nej till regeringens förslag. Den 9 december röstade SD för ramen (HE0930).
 
 ### Centerpartiet lämnar regeringen
+Sju C-ledamöter röstade mot sitt eget partis regering (HE0925). Fler C-röster mot regeringens propositioner vore ett tecken.
 
-C föreslog sin egen ledare till statsminister och föll med 25 mot 324 (HE0913). Nio C-ledamöter stödde inte Kristersson (HE0925). Dokumenten säger inte varför. Tecken vore fler C-ledamöter som röstar mot regeringens ståndpunkter, eller C-ministrar som lämnar poster som anges i HE0928.
-
-### Konstitutionell granskning vänder sig mot finansministern
-
-Konstitutionsutskottet, som granskar hur statsråden sköter sitt arbete, har finansministerns agerande gentemot Skatteverket på sin dagordning för den 17 december. Ett kritiskt resultat skulle sätta press på ett nyckelstatsråd som anges i HE0928. Tecknet vore ett beslut om att följa upp ärendet. Materialet anger inget utfall.
+### En överenskommelse över blockgränsen
+Mandatsiffrorna tillåter majoriteter som S, M och SD med 231 mandat eller S, M och C med 194. Ett tecken vore att S-ledamöter röstar med regeringssidan. Den mindre säkert belagda uppgiften om migrationsvoteringen visar 2 S-ledamöter som gjorde det (HE01SfU4).
 
 ## PESTLE-analys
 <!-- source: pestle-analysis.md :: https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/pestle-analysis.md -->
 
 ### Politiskt
-En minoritetsregering tillträdde genom SD:s nedlagda röster (HE0925). Den fick igenom sin budgetram med SD:s röster (HE0930).
+En fyrpartiregering har 136 av 349 mandat och tillträdde genom SD:s nedlagda röster (HE0925).
 
 ### Ekonomiskt
-Internationella valutafonden räknar med 2,5 procents tillväxt 2026. Statistiska centralbyrån redovisade arbetslöshet på 8,2 procent i oktober och KPIF-inflation på 1,9 procent i november. Riksbankens styrränta var 2 procent den 17 december, upp från 1,75 procent den 11 november. Inget av detta är knutet till ett förslag i budgetramen för 2027 i HE0930.
+Ramen för 2027 antogs med 176 mot 136 (HE0930). Statistiska centralbyrån redovisar arbetslösheten till 8,2 procent i oktober och inflationen (KPIF, Riksbankens målvariabel) till 1,9 procent i november. BNP växte med 0,5 procent under tredje kvartalet, då de offentliga finanserna visade ett underskott på cirka 18 miljarder kronor.
 
 ### Socialt
-Sjukdom och funktionsnedsättning utgör det största området i dokumenten, med cirka 121,4 miljarder kronor (HE01SfU1). Det är ungefär 2,7 gånger bistånd och ungefär 9,6 gånger migration. Studiestöd får cirka 36,2 miljarder kronor (HE01UbU2).
+Budgeten ger cirka 121,4 miljarder kronor till ekonomisk trygghet vid sjukdom och funktionsnedsättning (HE01SfU1) och 36,2 miljarder kronor till studiestöd (HE01UbU2). Regeringen får också låna upp till 338 miljarder kronor för studielån (HE01UbU2).
 
 ### Teknologiskt
-Granskningsrapporten HE0328 fann att EU-anknytning i förmånsansökningar identifierats sent eller inte alls. Det är en svaghet i hur ärenden hanteras och kontrolleras.
+Underlaget väcker få tekniska frågor. Granskningen i HE0328 gäller handläggning, långa väntetider och stora balanser.
 
-### Juridiskt
-Regeln att en kandidat faller när 175 ledamöter röstar nej präglade alla tre statsministeromröstningarna (HE0913). Praxis att ange en tilltänkt regering anges i HE096.
+### Rättsligt
+Godkännanderegeln räknar bara nej-röster (HE0925). Tvådagarsregeln för betänkanden kan sättas åt sidan när ett utskott föreslår det (HE01UU2).
 
 ### Miljömässigt
-Biståndsbetänkandet HE01UU2 låter regeringen skjuta in upp till 600 miljoner kronor i Swedfund, statens utvecklingsfinansiär, för klimatinvesteringar. Området klimat och miljö, 2026/27:MJU1, debatteras den 17 december.
+Regeringen får ge Swedfund, det statliga utvecklingsfinansieringsbolaget, upp till 600 miljoner kronor för klimatinvesteringar (HE01UU2). Klimatområdet debatteras den 17 december.
 
 ## Artikelkällor
 
-Varje avsnitt ovan återger en analysartefakt. Den fullständiga granskade markdown-texten finns på GitHub:
+Varje avsnitt ovan återger en analysartefakt. Hela den granskade markdownen finns på GitHub:
 
 - [`executive-brief.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/executive-brief.md)
 - [`synthesis-summary.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/synthesis-summary.md)
 - [`intelligence-assessment.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/intelligence-assessment.md)
 - [`documents/HE0913-analysis.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0913-analysis.md)
 - [`documents/HE0925-analysis.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0925-analysis.md)
-- [`documents/HE0928-analysis.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0928-analysis.md)
 - [`documents/HE0930-analysis.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE0930-analysis.md)
+- [`documents/HE098-analysis.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/documents/HE098-analysis.md)
 - [`forward-indicators.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/forward-indicators.md)
 - [`cycle-trajectory.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/cycle-trajectory.md)
 - [`risk-assessment.md`](https://github.com/tochman/riksdagsmonitor/blob/main/analysis/daily/2026-12-17/election-cycle/risk-assessment.md)

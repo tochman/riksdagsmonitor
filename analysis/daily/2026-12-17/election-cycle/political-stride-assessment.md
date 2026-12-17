@@ -1,13 +1,10 @@
-# Pressure on Parliament and the Rules That Protect It
+# Pressure on parliament and the rules that protect it
 
-## Where pressure could come from
+## Pressures
+A government with 136 seats depends on a party outside it. This makes its policy hard for voters to place (HE0925). The budget was adopted on a bill from a government that has since been replaced (HE01SfU4). Several reports were decided with less than two days for members and the public to read them (HE01UU2).
 
-The process took from 13 September to 30 November to produce a prime minister, with two rejected proposals (HE098, HE0913). A long search can test public trust in parliament's ability to form a government. The government's base is narrow, and its fate depends on a party outside it (HE0925). Scrutiny of the finance minister's dealings with the Tax Agency is also on the Constitutional Committee's agenda.
-
-## Rules that protect the process
-
-The Speaker leads the search for a government and must name the intended government with each candidate (HE096). The 175-vote rule means a candidate can take office without majority support but cannot survive majority opposition (HE0913). The records give every vote by party, so voters can see who decided what.
-
-In committee reports, minority parties can file reservations, which bring alternative proposals to a vote, and separate statements, which record their views. S, V and MP used both in HE01UU1, where they sought to restore the former grant to the Stockholm International Peace Research Institute (Sipri). That proposal was voted down 175 to 136.
-
-The National Audit Office reviews agencies, and its reports return to parliament with a period for motions. That is the case for HE038 and HE0328, both open until 15 January 2027.
+## Protections
+- The approval rule decides openly. Recorded votes are listed by party, as the breakdown in HE0925 shows.
+- Reservations let minority parties put alternatives to a vote. S, V and MP did so on the framework (HE0930) and on restoring the grant to SIPRI, the Stockholm International Peace Research Institute (HE01UU1).
+- Special statements record why parties abstain (HE01CU1).
+- The National Audit Office reports to parliament. Members can file motions on the government's responses, such as HE0328, until 15 January 2027.

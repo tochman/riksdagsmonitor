@@ -1,17 +1,17 @@
-# Main Risks
+# Main risks
 
-## Risk to the government's survival in votes
+### 1. The government loses its base in parliament
 
-The government has 136 seats (HE0925). It needs SD to abstain or vote yes. The trigger would be SD voting with S, V and MP on a matter where a majority against the government decides. The material gives no basis for saying how likely this is. SD has so far voted with the government on every recorded budget point, including HE0930. Against that, SD filed its own separate statements on five spending areas, among them HE01SfU1, so its view differs from the committee line on some points.
+This is a risk to the government's ability to stay in office and pass bills. It would be set off if SD voted with S, V and MP. Together they hold 213 seats (HE0925). The material gives no basis for judging how likely this is. SD's votes for the framework point the other way for now (HE0930).
 
-## Risk to the budget's content and timing
+### 2. A budget the new government did not write
 
-The 2027 bill was written by a transitional government (HE01SfU4). The new government, with Elisabeth Svantesson as finance minister (HE0928), may want changes. The trigger would be amending proposals that need a new majority. Support for this risk is weak: the documents show neither plans nor dates.
+This is a risk to planning by agencies, companies and the people who receive grants and benefits. It would be set off if the new government amended the caretaker bill (HE01SfU4). Support for this risk is weak. The documents do not say whether the government plans changes, or when.
 
-## Risk from absences in close votes
+### 3. Little time to examine budget reports
 
-On 9 December, 37 members were absent in the framework vote, among them 8 from SD, 10 from S and 7 from M (HE0930). The margin of about 40 votes absorbed this. In a closer vote, attendance could decide the result.
+This is a risk to openness and to members' scrutiny of the budget. The committees proposed deciding several reports even though they had been available for less than two days (HE01UU2, HE01SfU4). The aim was to keep the budget schedule. The risk grows if the exception becomes routine.
 
-## Risk to families with links to other EU countries
+### 4. Strain inside the coalition
 
-The National Audit Office (Riksrevisionen) found that the Social Insurance Agency (Försäkringskassan) handles family benefits with EU links with long processing times and large backlogs (HE0328). Its recommendations go to the agency, not to the government. The risk is continued delays for families who claim child allowance, housing allowance or parental benefit. The trigger would be the agency not acting. The documents give no deadline or funding.
+This is a risk to the government's cohesion. It would be set off if C members split again on a government bill, as 7 C members voted against Kristersson (HE0925). The documents give no reasons for that split.

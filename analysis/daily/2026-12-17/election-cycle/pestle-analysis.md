@@ -1,19 +1,19 @@
-# The Wider Setting
+# The wider setting
 
 ## Political
-A minority government took office through SD abstentions (HE0925). It passed its budget framework with SD votes (HE0930).
+A four-party government holds 136 of 349 seats and took office through SD's abstention (HE0925).
 
 ## Economic
-The International Monetary Fund expects 2.5 per cent growth in 2026. Statistics Sweden reported unemployment of 8.2 per cent in October and CPIF inflation of 1.9 per cent in November. The Riksbank's policy rate was 2 per cent on 17 December, up from 1.75 per cent on 11 November. None of this is tied to a proposal in the 2027 budget framework of HE0930.
+The 2027 framework passed 176 to 136 (HE0930). Statistics Sweden reports unemployment at 8.2 per cent in October and inflation (CPIF, the central bank's target measure) at 1.9 per cent in November. GDP grew 0.5 per cent in the third quarter, when public finances showed a deficit of about SEK 18 billion.
 
 ## Social
-Sickness and disability benefits form the largest area in the documents, at about SEK 121.4 billion (HE01SfU1). That is about 2.7 times aid and about 9.6 times migration. Student aid gets about SEK 36.2 billion (HE01UbU2).
+The budget gives about SEK 121.4 billion to sickness and disability security (HE01SfU1) and SEK 36.2 billion to student aid (HE01UbU2). The government may also borrow up to SEK 338 billion for student loans (HE01UbU2).
 
 ## Technological
-The audit report HE0328 found late or missed identification of EU links in benefit claims. That is a weakness in how cases are handled and checked.
+The material raises few technical questions. The audit in HE0328 concerns case handling, long waits and large backlogs.
 
 ## Legal
-The rule that a candidate falls when 175 members vote no shaped all three prime minister votes (HE0913). The practice of naming an intended government is set out in HE096.
+The approval rule counts only no votes (HE0925). The two-day rule for reports can be set aside when a committee proposes it (HE01UU2).
 
 ## Environmental
-The aid report HE01UU2 lets the government inject up to SEK 600 million into the state development financier Swedfund for climate investments. The climate and environment area, 2026/27:MJU1, is debated on 17 December.
+The government may give Swedfund, the state development finance company, up to SEK 600 million for climate investments (HE01UU2). The climate area is debated on 17 December.

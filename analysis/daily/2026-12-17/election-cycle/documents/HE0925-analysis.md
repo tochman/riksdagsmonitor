@@ -1,3 +1,3 @@
 # HE0925
 
-HE0925 is the record of the chamber on 30 November 2026, when the Riksdag approved Ulf Kristersson as prime minister. Yes votes came from M, KD, L and 16 C members. No votes came from S, V, MP and 7 C members. SD and 2 C members abstained. The record says the change of government follows at a council before the King. The note matters because it shows the basis of the government: SD's abstention, not its yes vote. The next step it led to was the naming of ministers on 4 December.
+HE0925 is the record of 30 November 2026, when the Riksdag approved Ulf Kristersson as prime minister. The vote was 127 for, 158 against and 63 abstaining. The record gives the breakdown by party: SD abstained and C split. It also states the rule that only a majority of no votes rejects a candidate. The government took office on this basis.

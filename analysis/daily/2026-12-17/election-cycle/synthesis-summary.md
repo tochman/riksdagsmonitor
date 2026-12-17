@@ -1,17 +1,21 @@
-# How the Election Produced a Minority Government
+# How the election became a minority government
 
-## A parliament without a ready majority
+The 13 September election left no party and no pair of parties with the 175 seats that make a majority of the 349. SD lost 11 seats and kept 62. S lost 8 and kept 99. V gained 6 and now has 30. Turnout was 84.89 per cent. Every majority now takes at least three parties. After the election, the Speaker held talks with the party leaders and asked Andersson to explore forming a government (HE096).
 
-The election of 13 September 2026 gave S 99 seats (down 8), M 70 (up 2), SD 62 (down 11), V 30 (up 6), C 25 (up 1), KD 22 (up 3), MP 22 (up 4) and L 19 (up 3), according to the [official result](https://resultat.val.se/val2026/RD?r=S). Turnout was 84.89 per cent. A majority needs 175 seats. S, V and MP together hold 151. With C they would hold 176.
+## Three votes, one outcome
 
-## Three proposals for prime minister
+Sweden approves a prime minister unless a majority of all members votes against. The record of the vote states the rule, in translation: "If more than half of the Riksdag's members had voted no, the Riksdag would have rejected the proposal" (HE0925).
 
-The Speaker, who leads the search for a government, asked S leader Magdalena Andersson to explore the options. The record HE096 states the practice that a candidate must be put forward together with the government he or she intends to form. Andersson was proposed for a one-party S government and lost 99 to 248 (HE098). C's Elisabeth Thand Ringqvist was proposed for a government of C, S, KD, MP and L and lost 25 to 324 (HE0913). The record of that vote explains the rule (translated): "If more than half of the Riksdag's members had voted no, the Riksdag would have rejected the proposal."
+Andersson's proposed single-party S government drew 99 votes for and 248 against (HE098). Thand Ringqvist's proposed government of C, S, KD, MP and L drew 25 votes, all from C. The other 324 members voted no, including S, KD, MP and L, the parties named as her partners (HE0913).
 
-The Speaker then proposed Kristersson for an M, C, KD and L government on 26 November (HE0923).
+Kristersson then won with 127 yes votes against 158 no votes (HE0925). The no side was S, V, MP and 7 C members. It fell 17 votes short of 175. SD's 61 abstentions (one member was absent from the vote) and a split in C decided the result: 16 C members voted for him, 7 against and 2 abstained.
 
-## What the documents show has changed
+## From approval to budget
 
-Swedish rules let a government take office without a majority behind it, as long as a majority does not vote against it. SD used that room in two ways. It abstained on Kristersson and voted yes on the budget (HE0930). The documents do not give SD's reasons.
+Kristersson presented his ministers on 4 December and called the four parties a cooperation government (HE0928). Thand Ringqvist became business minister and deputy prime minister.
 
-The government parties and SD backed the committee line in every recorded budget vote, though one SD member voted no on migration (HE01SfU4). S, V and MP backed alternative reservations and, in several committees, abstained from the budget decision. They gave their reasons in separate statements. On some goals the divide closed. The housing policy goal in HE01CU1 passed 282 to 27, with V alone against it.
+Five days later the budget framework passed (HE0930). SD's 54 votes were among the 175 for it. Without them, the other parties' 121 votes would have trailed the 136 votes for the opposition alternative.
+
+## What changes
+
+The government relies on two different groups. SD's abstention keeps it in office. A five-party group, M, SD, C, KD and L, with 198 seats, carried the budget. S, V and MP backed joint alternatives on the guidelines and the frames, and these lost by 39 and 40 votes. The budget the five parties adopted was drawn up by the caretaker government (HE01SfU4).
