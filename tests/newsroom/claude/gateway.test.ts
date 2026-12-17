@@ -123,6 +123,7 @@ describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
     'translation-repair': { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
     'cold-review': { model: 'claude-sonnet-5-5', max_tokens: 6_000, effort: 'medium' },
     'source-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
+    correction: { model: 'claude-opus-5-5', max_tokens: 8_000, effort: 'medium' },
     'weekly-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
   };
 
@@ -281,14 +282,14 @@ describe('hard time limits (NFR2.2, NFR2.3, BR2.9, BR2.10)', () => {
     expect(timedOut.costMicros).toBe(timedOut.reservedMicros);
   });
 
-  it('never lets a timeout followed by retries pass $4.00', async () => {
-    // Each writer attempt reserves $0.32525: $3.10 + 2 booked timeouts leaves no room for a third.
-    setUp([makeCallRecord({ costMicros: 3_100_000 })]);
+  it('never lets a timeout followed by retries pass $5.00', async () => {
+    // Each writer attempt reserves $0.32525: $4.10 + 2 booked timeouts leaves no room for a third.
+    setUp([makeCallRecord({ costMicros: 4_100_000 })]);
     client.streamSteps = [neverEnds, neverEnds, neverEnds];
     const result = await clock.run(gateway.callClaude('writer', 'writer', undefined, REQUEST));
     expect(result).toMatchObject({ ok: false, outcome: 'refused-by-budget' });
     expect(client.sent).toHaveLength(2);
-    expect(guard.spentMicros + guard.reservedMicros).toBeLessThanOrEqual(4_000_000);
+    expect(guard.spentMicros + guard.reservedMicros).toBeLessThanOrEqual(5_000_000);
   });
 
   it('aborts a count that never answers at 30 s, retries it twice, then fails count-failed without sending', async () => {

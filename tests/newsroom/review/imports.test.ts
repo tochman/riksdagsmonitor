@@ -23,7 +23,7 @@ function importsOf(file: string): string[] {
 describe('the modules of the reviews', () => {
   it('are all scanned', () => {
     expect(FILES).toEqual([
-      'guides.ts', 'outcome.ts', 'report.ts', 'request.ts', 'review.ts', 'weekly/articles.ts', 'weekly/job.ts', 'weekly/report.ts', 'weekly/week.ts',
+      'correct.ts', 'guides.ts', 'outcome.ts', 'report.ts', 'request.ts', 'review.ts', 'weekly/articles.ts', 'weekly/job.ts', 'weekly/report.ts', 'weekly/week.ts',
     ]);
   });
 

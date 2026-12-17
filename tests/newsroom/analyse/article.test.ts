@@ -201,7 +201,7 @@ describe('the translation (BR4.6)', () => {
       status: 'dropped', reason: 'translation-failed', detail: outcome, translation: { ok: false, reason: 'call-failed', callOutcome: outcome },
     });
     expect(result.outcome.files).toBeUndefined();
-    expect(result.gateway.calls.length).toBe(FINAL.includes(outcome) ? 7 : 8);
+    expect(result.gateway.calls.length).toBe(FINAL.includes(outcome) ? 9 : 10);
   });
 
   it('keeps the mismatches of a Swedish text that failed its check', async () => {
@@ -214,46 +214,91 @@ describe('the translation (BR4.6)', () => {
 describe('the reviews (US-0209)', () => {
   const isReview = ({ kind }: GatewayCall): boolean => kind.endsWith('-review');
 
-  it('come last, after the translation has passed', async () => {
+  it('come before the translation, so that the Swedish article is made from the corrected text', async () => {
     const { outcome, gateway } = await run();
-    expect(gateway.calls.slice(-3).map(({ kind }) => kind)).toEqual(['translation', 'cold-review', 'source-review']);
+    expect(gateway.calls.slice(-3).map(({ kind }) => kind)).toEqual(['cold-review', 'source-review', 'translation']);
     expect(outcome.reviews?.map(({ reviewer, status }) => [reviewer, status])).toEqual([['cold-reader', 'reported'], ['source-reviewer', 'reported']]);
-    const [cold, source] = gateway.calls.slice(-2).map(({ request }) => request);
+    const [cold, source] = gateway.calls.slice(-3).map(({ request }) => request);
     expect(blockOf(cold, 'ARTICLE')).toContain(outcome.title);
     expect(blockOf(cold, 'DOCUMENTS')).toBeUndefined();
     const stored = readJson(runDir, 'handoffs/motions/economy.json');
     expect(JSON.parse(blockOf(source, 'HANDOFF economy') ?? '')).toEqual(stored);
   });
 
-  it('never stop the article or change a file of it, also with an A finding and a failed call', async () => {
-    const articleFiles = (): Record<string, string> => Object.fromEntries(
-      fs.readdirSync(path.join(runDir, 'articles/motions'), { recursive: true, withFileTypes: true })
-        .filter((entry) => entry.isFile())
-        .map((entry) => [path.relative(runDir, path.join(entry.parentPath, entry.name)), fs.readFileSync(path.join(entry.parentPath, entry.name), 'utf8')]),
-    );
-    const finding = { grade: 'A', kind: 'unsupported', quote: 'SEK 4.5 billion', explanation: 'The document says SEK 3 billion.' };
-    let before: Record<string, string> = {};
-    const { outcome } = await run(({ kind }) => {
-      if (kind === 'source-review') return JSON.stringify({ findings: [finding] });
-      if (kind !== 'cold-review') return undefined;
-      before = articleFiles();
-      return { outcome: 'monthly-limit' };
-    });
-    expect(outcome).toMatchObject({ status: 'ready', reviews: [{ status: 'missing' }, { status: 'reported', findings: [{ ...finding, quoteFound: true }] }] });
-    expect(Object.keys(before)).toHaveLength(13);
-    expect(articleFiles()).toEqual(before);
+  it('never stop the article, also with a failed call', async () => {
+    const { outcome } = await run(({ kind }) => (kind === 'cold-review' ? { outcome: 'timeout' } : undefined));
+    expect(outcome).toMatchObject({ status: 'ready', reviews: [{ status: 'missing' }, { status: 'reported', findings: [] }] });
     expect(readJson(runDir, 'reviews/motions/source-reviewer.json')).toMatchObject({ status: 'reported' });
   });
 
   it.each<[string, (call: GatewayCall) => Answer]>([
     ['the specialists', ({ kind }) => (kind === 'specialist' ? 'no handoff' : undefined)],
     ['the gate', (call) => (call.kind.startsWith('writer') ? badArticle(call) : undefined)],
-    ['the translation', ({ kind }) => (kind.startsWith('translation') ? 'no markers' : undefined)],
   ])('are not made for an article that was dropped at %s', async (_name, answer) => {
     const { outcome, gateway } = await run(answer);
     expect(outcome.status).toBe('dropped');
     expect(outcome.reviews).toBeUndefined();
     expect(gateway.calls.some(isReview)).toBe(false);
+  });
+});
+
+describe('the correction after the reviews (US-0209)', () => {
+  const PASSAGE = 'The documents give no figure for the regions\' part.';
+  const CORRECTED = 'HD03101 gives no figure for the regions\' part.';
+  const FILE = 'intelligence-assessment.md';
+  const finding = { grade: 'A', fault: 'real', kind: 'unsupported', quote: PASSAGE, explanation: 'HD03101 gives one.' };
+  const correction = (change: object): string => JSON.stringify({ answers: [{ findings: [1], reason: 'The document was misread.', decision: 'corrected', changes: [change] }] });
+  const good = correction({ file: FILE, find: PASSAGE, replace: CORRECTED });
+  const reviewed = (answer: Answer) => ({ kind }: GatewayCall): Answer => {
+    if (kind === 'source-review') return JSON.stringify({ findings: [finding] });
+    return kind === 'correction' ? answer : undefined;
+  };
+  const english = (): string => readText(runDir, 'articles/motions/article.md');
+  const answerOf = (outcome: ArticleOutcome): unknown => outcome.reviews?.[1].findings[0].answer;
+
+  it('is not asked for without an A or B finding', async () => {
+    const { gateway } = await run(({ kind }) => (kind === 'source-review' ? JSON.stringify({ findings: [{ ...finding, grade: 'C' }] }) : undefined));
+    expect(gateway.kinds.correction).toBeUndefined();
+  });
+
+  it('changes the article, its file and what is translated, and keeps the finding with its answer', async () => {
+    const { outcome, gateway } = await run(reviewed(good));
+    expect(outcome).toMatchObject({ status: 'ready', gate: [{ attempt: 1, passed: true }] });
+    expect(outcome.files).toHaveLength(13);
+    expect(answerOf(outcome)).toEqual({ decision: 'corrected', reason: 'The document was misread.' });
+    expect(english()).toContain(CORRECTED);
+    expect(english()).not.toContain(PASSAGE);
+    expect(readText(runDir, `articles/motions/${FILE}`)).toContain(CORRECTED);
+    expect(gateway.calls.slice(-2).map(({ kind }) => kind)).toEqual(['correction', 'translation']);
+    expect(blockOf(gateway.calls.at(-1)?.request ?? { messages: [] }, 'ARTICLE')).toContain(CORRECTED);
+    expect(readJson(runDir, 'reviews/motions/correction.json')).toMatchObject({ status: 'changed', answers: [{ changes: [{ find: PASSAGE }] }] });
+  });
+
+  it('keeps the article when the writer rejects the finding', async () => {
+    const { outcome } = await run(reviewed(undefined));
+    expect(answerOf(outcome)).toEqual({ decision: 'rejected', reason: 'HD03101 says so.' });
+    expect(english()).toContain(PASSAGE);
+  });
+
+  it('keeps the article as it was reviewed when the corrected one does not pass the check', async () => {
+    const { outcome } = await run(reviewed(correction({ file: FILE, find: PASSAGE, replace: 'HD09999 gives the figure.' })));
+    expect(outcome).toMatchObject({ status: 'ready', gate: [{ passed: true }] });
+    expect(outcome.gate).toHaveLength(1);
+    expect(answerOf(outcome)).toMatchObject({ decision: 'open', reason: expect.stringMatching(/did not pass the check: .*HD09999/) as string });
+    expect(english()).toContain(PASSAGE);
+    expect(readText(runDir, `articles/motions/${FILE}`)).toContain(PASSAGE);
+    expect(readText(runDir, 'articles/motions/article.sv.md')).not.toContain('HD09999');
+  });
+
+  it.each<[string, Answer]>([
+    ['an answer that cannot be read', 'I changed it.'],
+    ...FAILED.map((outcome): [string, Answer] => [`a call that ends with ${outcome}`, { outcome }]),
+  ])('leaves the article and the open finding after %s', async (_name, answer) => {
+    const { outcome, gateway } = await run(reviewed(answer));
+    expect(outcome.status).toBe('ready');
+    expect(answerOf(outcome)).toMatchObject({ decision: 'open' });
+    expect(gateway.kinds.correction).toBe(1);
+    expect(english()).toContain(PASSAGE);
   });
 });
 

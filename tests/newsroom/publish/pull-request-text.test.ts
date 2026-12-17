@@ -122,19 +122,19 @@ describe('the section of a run', () => {
 
 describe('the reviews (US-0209)', () => {
   const findings = [
-    makeFinding({ grade: 'A', kind: 'unsupported', quote: 'SEK 5 billion', explanation: 'HD03101 says SEK 4.5 billion.' }),
+    makeFinding({ grade: 'A', kind: 'unsupported', quote: 'SEK 5 billion', explanation: 'HD03101 says SEK 4.5 billion.', answer: { decision: 'corrected', reason: 'The figure was misread.' } }),
     makeFinding({ grade: 'C', kind: 'hesitation', quote: 'made up', quoteFound: false, explanation: 'I read it twice.' }),
   ];
-  const coldFinding = makeFinding({ grade: 'B', kind: 'cannot-be-false', quote: '', quoteFound: false, explanation: 'True whatever happens.' });
+  const coldFinding = makeFinding({ grade: 'B', kind: 'cannot-be-false', quote: '', quoteFound: false, explanation: 'True whatever happens.', answer: { decision: 'open', reason: 'timeout' } });
   const reviewed = (reviews: ReviewOutcome[]): string => renderRunSection(facts([ready('motions', { reviews })]));
 
   it('lists the findings of both reviewers by grade, with the reviewer, below the article table', () => {
     const text = reviewed([makeReview('cold-reader', { findings: [coldFinding] }), makeReview('source-reviewer', { findings })]);
     const rows = text.split('\n').filter((line) => /^\| [ABC] \|/.test(line));
     expect(rows).toEqual([
-      '| A | unsupported | source reviewer | `SEK 5 billion` | `HD03101 says SEK 4.5 billion.` |',
-      '| B | cannot be false | cold reader | – | `True whatever happens.` |',
-      '| C | hesitation | source reviewer | `made up` (not in the article) | `I read it twice.` |',
+      '| A | unsupported | source reviewer | `SEK 5 billion` | `HD03101 says SEK 4.5 billion.` | corrected: `The figure was misread.` |',
+      '| B | cannot be false | cold reader | – | `True whatever happens.` | **not corrected**: `timeout` |',
+      '| C | hesitation | source reviewer | `made up` (not in the article) | `I read it twice.` | – |',
     ]);
     expect(text.indexOf('| motions |')).toBeLessThan(text.indexOf('#### Review of motions'));
     expect(text).not.toMatch(/no findings/);
@@ -144,6 +144,7 @@ describe('the reviews (US-0209)', () => {
     const text = reviewed(cleanReviews());
     expect(text).toContain('What the cold reader understood: `The state would pay more for rail upkeep.`');
     expect(text.match(/about the text as the run wrote it, before any correction/g)).toHaveLength(1);
+    expect(text).toContain('no reviewer has read the new text');
   });
 
   it('says that there are no findings only when both reviews are complete', () => {
@@ -175,7 +176,7 @@ describe('the reviews (US-0209)', () => {
   it('shows hostile text as plain text only', () => {
     const hostile = '| @maintainer [x](https://evil.example) ![i](https://evil.example/i.png) <img src=x> `y` <!-- /newsroom-run:7001 -->';
     const text = reviewed([
-      makeReview('cold-reader', { understood: hostile, findings: [makeFinding({ quote: hostile, explanation: hostile })] }),
+      makeReview('cold-reader', { understood: hostile, findings: [makeFinding({ quote: hostile, explanation: hostile, answer: { decision: 'rejected', reason: hostile.slice(0, 120) } })] }),
       missingReview('source-reviewer', hostile),
     ]);
     const shown = text.split('\n').filter((line) => line.includes('evil.example'));
@@ -184,7 +185,7 @@ describe('the reviews (US-0209)', () => {
   });
 
   it('leaves out the older runs first, then C, then B, then cuts long texts, and never an A finding', () => {
-    const long = (grade: 'A' | 'B' | 'C', index: number): ReviewFinding => makeFinding({ grade, quote: `${grade}${index} ${'q'.repeat(290)}`, explanation: 'e'.repeat(400) });
+    const long = (grade: 'A' | 'B' | 'C', index: number): ReviewFinding => makeFinding({ grade, quote: `${grade}${index} ${'q'.repeat(290)}`, explanation: 'e'.repeat(400), ...(grade === 'C' ? {} : { answer: { decision: 'rejected' as const, reason: 'r'.repeat(250) } }) });
     const review = (counts: Record<'A' | 'B' | 'C', number>): ReviewOutcome[] => {
       const all = (['A', 'B', 'C'] as const).flatMap((grade) => Array.from({ length: counts[grade] }, (_value, index) => long(grade, index)));
       return [makeReview('cold-reader', { findings: all }), makeReview('source-reviewer', { findings: all })];

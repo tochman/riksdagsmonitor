@@ -5,7 +5,7 @@
  * run log; analyse makes one call that settles and is then killed between
  * admitting a second call and its reply; publish folds the journal in and
  * books the killed call at its whole reservation. The final run log holds
- * every job's part and the spend stays at or under $4.00.
+ * every job's part and the spend stays at or under $5.00.
  */
 
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -109,7 +109,7 @@ describe('U1 across collect, analyse and publish', () => {
     expect(killed.costMicros).toBe(writerReservation);
     expect(rebuilt.spentMicros).toBe(final.callRecords.reduce((sum, record) => sum + record.costMicros, 0));
     expect(final.totals?.run.costMicros).toBe(rebuilt.spentMicros);
-    expect(rebuilt.spentMicros).toBeLessThanOrEqual(4_000_000);
+    expect(rebuilt.spentMicros).toBeLessThanOrEqual(5_000_000);
     expect(final.totals?.byAgent.writer.costMicros).toBe(writerReservation);
   });
 

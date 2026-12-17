@@ -90,10 +90,11 @@ export function kindWorstCaseMicros(kind: CallKind, prices: PriceTable): number 
 
 /**
  * The worst case of one article: its specialists plus the writer, the writer
- * repair, the translation, the translation repair and both reviews (BR1.5).
+ * repair, the translation, the translation repair, both reviews and the
+ * writer's correction after them (BR1.5).
  */
 export function articleWorstCaseMicros(specialistCount: number, prices: PriceTable): number {
-  const fixedKinds: CallKind[] = ['writer', 'writer-repair', 'translation', 'translation-repair', 'cold-review', 'source-review'];
+  const fixedKinds: CallKind[] = ['writer', 'writer-repair', 'translation', 'translation-repair', 'cold-review', 'source-review', 'correction'];
   return specialistCount * kindWorstCaseMicros('specialist', prices)
     + fixedKinds.reduce((sum, kind) => sum + kindWorstCaseMicros(kind, prices), 0);
 }

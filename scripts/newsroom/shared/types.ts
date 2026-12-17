@@ -6,7 +6,7 @@
  * are derived from.
  */
 
-/** The kinds of Claude call, each with fixed limits (BR2.1); the last three are the reviews (US-0209). */
+/** The kinds of Claude call, each with fixed limits (BR2.1); the last four are the reviews and the writer's answer to them (US-0209). */
 export const CALL_KINDS = [
   'specialist',
   'writer',
@@ -15,6 +15,7 @@ export const CALL_KINDS = [
   'translation-repair',
   'cold-review',
   'source-review',
+  'correction',
   'weekly-review',
 ] as const;
 export type CallKind = (typeof CALL_KINDS)[number];

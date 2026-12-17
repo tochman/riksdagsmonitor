@@ -3,23 +3,25 @@
  * @description One article, from the specialists to the Swedish version
  * (US-0207, U4: BR1.7, BR2.5, BR4.6, NFR1.4, NFR3.1 to NFR3.5). The steps are
  * written out one by one, so that the number of calls can be read: one per
- * role, one writer call, at most one repair, U3's own one or two, and one per
- * reviewer (US-0209). Every end is an outcome; an exception is a file error or a fault in the code.
+ * role, one writer call, at most one repair, one per reviewer, at most one
+ * correction after the reviews (US-0209), and U3's own one or two. Every end is an outcome; an exception is a file error or a fault in the code.
  */
 
 import path from 'node:path';
 
 import { EVIDENCE_FILE } from '../../article-feed/evidence.js';
 import type { CallResult, ClaudeGateway, ClaudeRequest } from '../claude/gateway.js';
-import type { Reviewer } from '../review/outcome.js';
+import { answeredReviews, applyCorrection, buildCorrectionRequest, openFindings, readCorrection } from '../review/correct.js';
+import type { ReviewOutcome, Reviewer } from '../review/outcome.js';
+import { callFailure } from '../review/report.js';
 import { reviewArticle } from '../review/review.js';
 import { redact } from '../run-log/redact.js';
 import type { Outcome } from '../shared/types.js';
 import { translateArticle } from '../translate/translator.js';
 import { mismatchLines, type TranslationResult } from '../translate/types.js';
-import { articleFolder, articleFolderName, handoffFile, listPublished, writeFile, type FileOps } from './files.js';
+import { articleFolder, articleFolderName, correctionFile, handoffFile, listPublished, writeFile, type FileOps } from './files.js';
 import { checkAttempt, type CheckedAttempt } from './gate.js';
-import { articleEvidence, type Handoff } from './handoff.js';
+import { articleEvidence } from './handoff.js';
 import {
   MAX_TITLE_CHARS,
   outcomeText,
@@ -30,7 +32,7 @@ import {
   type TranslationSummary,
 } from './outcome.js';
 import { originalQuotations } from './originals.js';
-import { articleParts } from './parts.js';
+import { articleParts, replyOf } from './parts.js';
 import { writerDocuments, type PlannedArticle } from './plan.js';
 import { runSpecialist, type SpecialistResult } from './specialist.js';
 import { buildRepairRequest, buildWriterRequest, writerGiven, type FirstAttempt, type WriterInput } from './writer.js';
@@ -109,8 +111,11 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   const input: WriterInput = { documentType, runDate, documents, parts, handoffs, materialChars, bannedPhrases };
   const given = writerGiven(input);
   const write = (kind: 'writer' | 'writer-repair', request: ClaudeRequest): Promise<CallResult> => gateway.callClaude(kind, 'writer', articleId, request);
+  const gate = (attempt: 1 | 2, reply: string): Promise<CheckedAttempt> => (
+    checkAttempt({ attempt, reply, parts, given, runDir, runDate, documentType }, { repoRoot, ops })
+  );
   const check = async (attempt: 1 | 2, reply: string): Promise<CheckedAttempt> => {
-    const checked = await checkAttempt({ attempt, reply, parts, given, runDir, runDate, documentType }, { repoRoot, ops });
+    const checked = await gate(attempt, reply);
     outcome.gate.push(checked.result);
     if (checked.article !== undefined) {
       const title = outcomeText(checked.article.title, MAX_TITLE_CHARS);
@@ -124,7 +129,7 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   let failed: FirstAttempt;
   if (first.ok) {
     const checked = await check(1, first.text);
-    if (checked.result.passed) return translate(checked, { article, handoffs, deps, outcome, drop });
+    if (checked.result.passed) return finish(checked, { article, input, gate, deps, outcome, drop });
     failed = { reply: first.text, files: checked.files, gate: checked.result };
   } else {
     if (FINAL_OUTCOMES.has(first.outcome)) return drop('writer-failed', first.outcome);
@@ -134,38 +139,97 @@ export async function produceArticle(article: PlannedArticle, deps: ArticleDeps)
   const second = await write('writer-repair', buildRepairRequest(input, failed));
   if (!second.ok) return drop('writer-failed', second.outcome);
   const checked = await check(2, second.text);
-  if (checked.result.passed) return translate(checked, { article, handoffs, deps, outcome, drop });
+  if (checked.result.passed) return finish(checked, { article, input, gate, deps, outcome, drop });
   const count = checked.result.failures.length + checked.result.leftOut;
   return drop('gate-failed', `${count} ${count === 1 ? 'failure' : 'failures'} after the repair`);
 }
 
-/** What the last step takes from the steps before it. */
+/** What the last steps take from the steps before them. */
 interface Finishing {
   article: PlannedArticle;
-  handoffs: readonly Handoff[];
+  input: WriterInput;
+  /** The article check, which also writes the article's files. */
+  gate: (attempt: 1 | 2, reply: string) => Promise<CheckedAttempt>;
   deps: ArticleDeps;
   outcome: ArticleOutcome;
   drop: (reason: DropReason, detail: string) => ArticleOutcome;
 }
 
-/** Has the accepted article translated, saves its evidence (US-0210) and has it reviewed (US-0209); only then is it ready (BR4.6). */
-async function translate({ files, article: assembled }: CheckedAttempt, { article, handoffs, deps, outcome, drop }: Finishing): Promise<ArticleOutcome> {
+/** An article that passed the check, with its reviews. */
+interface Reviewed {
+  checked: CheckedAttempt;
+  reviews: ReviewOutcome[];
+}
+
+/**
+ * Lets the writer answer its reviewers once (US-0209). Whatever goes wrong
+ * here leaves the article as it was reviewed, with its findings open.
+ */
+async function correct({ checked, reviews }: Reviewed, { article, input, gate, deps }: Finishing): Promise<Reviewed> {
+  const findings = openFindings(reviews);
+  if (findings.length === 0) return { checked, reviews };
+  const { gateway, runDir, ops } = deps;
+  const { articleId, documentType } = article;
+  const { result: { attempt }, files } = checked;
+  const keep = (record: object): void => {
+    writeFile(correctionFile(runDir, documentType), `${JSON.stringify(redact({ schemaVersion: 1, articleId, ...record }), null, 2)}\n`, ops);
+  };
+  const asItWas = (detail: string): Reviewed => {
+    keep({ status: 'missing', detail });
+    return { checked, reviews: answeredReviews(reviews, findings, new Map(), outcomeText(detail)) };
+  };
+
+  const result = await gateway.callClaude('correction', 'writer', articleId, buildCorrectionRequest(input, files, findings));
+  if (!result.ok) return asItWas(callFailure(result.outcome));
+  const read = readCorrection(result.text);
+  if (!read.ok) return asItWas(`its answer cannot be used: ${read.detail}`);
+
+  const corrected = applyCorrection(files, read.report);
+  if (corrected.files === files) {
+    keep({ status: 'unchanged', answers: read.report });
+    return { checked, reviews: answeredReviews(reviews, findings, corrected.answers) };
+  }
+  const again = await gate(attempt, replyOf(corrected.files));
+  if (again.result.passed) {
+    keep({ status: 'changed', answers: read.report });
+    return { checked: again, reviews: answeredReviews(reviews, findings, corrected.answers) };
+  }
+  // The check has written the corrected files, so the reviewed ones are written again.
+  const restored = await gate(attempt, replyOf(files));
+  if (!restored.result.passed) throw new Error('an article that passed the check did not pass it a second time');
+  const [first] = again.result.failures;
+  keep({ status: 'refused', failures: again.result.failures, answers: read.report });
+  return {
+    checked: restored,
+    reviews: answeredReviews(reviews, findings, corrected.answers, outcomeText(`the corrected article did not pass the check: ${first.check}: ${first.message}`)),
+  };
+}
+
+/** Has the accepted article reviewed and corrected (US-0209), saves its evidence (US-0210) and has it translated; only then is it ready (BR4.6). */
+async function finish(accepted: CheckedAttempt, finishing: Finishing): Promise<ArticleOutcome> {
+  const { article, input: { handoffs }, deps, outcome, drop } = finishing;
+  if (accepted.article === undefined) throw new Error('an article passed the gate without being assembled');
+  const { gateway, runDir, reviewGuides, ops } = deps;
+  const { title: reviewedTitle, markdown: reviewedMarkdown } = accepted.article;
+  const found = await reviewArticle({ article, handoffs, title: reviewedTitle, markdown: reviewedMarkdown }, { gateway, runDir, guides: reviewGuides, ops });
+  // Before the translation, so that the Swedish article is made from the corrected text.
+  const { checked: { files, article: assembled }, reviews } = await correct({ checked: accepted, reviews: found }, finishing);
   if (assembled === undefined) throw new Error('an article passed the gate without being assembled');
-  const { markdown, title, description } = assembled;
-  const folder = articleFolder(deps.runDir, article.documentType);
+  const { markdown, title, description, words } = assembled;
+  outcome.title = outcomeText(title, MAX_TITLE_CHARS);
+  outcome.words = words;
+
+  const folder = articleFolder(runDir, article.documentType);
   const originals = originalQuotations(markdown, article.documents, handoffs);
-  const translated = await translateArticle({ articleId: article.articleId, folder, title, description, markdown, originals }, { gateway: deps.gateway });
+  const translated = await translateArticle({ articleId: article.articleId, folder, title, description, markdown, originals }, { gateway });
   outcome.translation = translationSummary(translated);
   if (!translated.ok) return drop('translation-failed', translated.reason === 'call-failed' ? translated.callOutcome : translated.reason);
-  writeFile(path.join(folder, EVIDENCE_FILE), `${JSON.stringify(redact(articleEvidence(article, handoffs)), null, 2)}\n`, deps.ops);
-  // The last calls, so that a lack of money or time costs a review and never the article.
-  const { gateway, runDir, reviewGuides, ops } = deps;
-  const reviews = await reviewArticle({ article, handoffs, title, markdown }, { gateway, runDir, guides: reviewGuides, ops });
+  writeFile(path.join(folder, EVIDENCE_FILE), `${JSON.stringify(redact(articleEvidence(article, handoffs)), null, 2)}\n`, ops);
   return {
     ...outcome,
     status: 'ready',
     folder: articleFolderName(article.documentType),
-    files: listPublished(folder, [...files.keys()], deps.ops),
+    files: listPublished(folder, [...files.keys()], ops),
     reviews,
   };
 }

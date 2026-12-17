@@ -83,6 +83,12 @@ export function goodTranslation(request: ClaudeRequest): string {
     .join('\n');
 }
 
+/** The writer's answer that rejects every finding. */
+function goodCorrection(request: ClaudeRequest): string {
+  const findings = (blockOf(request, 'FINDINGS') ?? '').split('\n').map((line) => (JSON.parse(line) as { number: number }).number);
+  return JSON.stringify({ answers: [{ findings, reason: 'HD03101 says so.', decision: 'rejected', changes: [] }] });
+}
+
 /** A cold reader's report without findings. */
 const GOOD_COLD_REVIEW = JSON.stringify({ understood: 'The state would pay more for rail upkeep from 2027.', findings: [] });
 
@@ -94,6 +100,7 @@ const GOOD_REPLIES: Readonly<Record<CallKind, (request: ClaudeRequest) => string
   'translation-repair': goodTranslation,
   'cold-review': () => GOOD_COLD_REVIEW,
   'source-review': () => JSON.stringify({ findings: [] }),
+  correction: goodCorrection,
   'weekly-review': () => JSON.stringify({ summary: 'The week is even in tone.', findings: [] }),
 };
 
@@ -151,7 +158,7 @@ export class FakeGateway implements Pick<ClaudeGateway, 'callClaude'> {
 function kindOf(params: SendParams): CallKind {
   const { model, max_tokens: maxTokens } = params;
   const hasDocuments = blockOf(params, 'DOCUMENTS') !== undefined;
-  if (model.includes('opus')) return 'writer';
+  if (model.includes('opus')) return maxTokens === 8_000 ? 'correction' : 'writer';
   if (maxTokens === 6_000) return hasDocuments ? 'specialist' : 'cold-review';
   if (maxTokens === 8_000) return hasDocuments ? 'source-review' : 'weekly-review';
   return 'translation';

@@ -26,6 +26,7 @@ describe('CALL_KIND_LIMITS', () => {
       'translation-repair': { model: 'claude-sonnet-5-5', maxInputTokens: 40_000, maxOutputTokens: 20_000, effort: 'low' },
       'cold-review': { model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 6_000, effort: 'medium' },
       'source-review': { model: 'claude-sonnet-5-5', maxInputTokens: 70_000, maxOutputTokens: 8_000, effort: 'medium' },
+      correction: { model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 8_000, effort: 'medium' },
       'weekly-review': { model: 'claude-sonnet-5-5', maxInputTokens: 160_000, maxOutputTokens: 8_000, effort: 'medium' },
     });
   });
@@ -51,8 +52,8 @@ describe('CALL_KIND_LIMITS', () => {
 });
 
 describe('run constants', () => {
-  it('sets the $4.00 ceiling in micro-dollars, the timeouts and three attempts', () => {
-    expect(CEILING_MICROS).toBe(4_000_000);
+  it('sets the $5.00 ceiling in micro-dollars, the timeouts and three attempts', () => {
+    expect(CEILING_MICROS).toBe(5_000_000);
     expect(WEEKLY_CEILING_MICROS).toBe(500_000);
     expect(CALL_TIMEOUT_MS).toBe(10 * 60 * 1000);
     expect(COUNT_TIMEOUT_MS).toBe(30 * 1000);
