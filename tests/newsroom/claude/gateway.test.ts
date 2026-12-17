@@ -123,6 +123,7 @@ describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
     'translation-repair': { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
     'cold-review': { model: 'claude-sonnet-5-5', max_tokens: 6_000, effort: 'medium' },
     'source-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
+    correction: { model: 'claude-opus-5-5', max_tokens: 8_000, effort: 'medium' },
     'weekly-review': { model: 'claude-sonnet-5-5', max_tokens: 8_000, effort: 'medium' },
   };
 

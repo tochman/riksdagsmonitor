@@ -50,6 +50,11 @@ export function reviewFile(runDir: string, documentType: ArticleType, reviewer: 
   return path.join(runDir, 'reviews', checkType(documentType), `${reviewer}.json`);
 }
 
+/** Where the writer's answers to the reviews are kept with the run, with every change it asked for; never published. */
+export function correctionFile(runDir: string, documentType: ArticleType): string {
+  return path.join(runDir, 'reviews', checkType(documentType), 'correction.json');
+}
+
 /** Writes a text file and makes its folder. */
 export function writeFile(file: string, text: string, ops: FileOps = nodeFileOps): void {
   ops.mkdirSync(path.dirname(file), { recursive: true });

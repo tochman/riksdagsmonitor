@@ -80,6 +80,11 @@ const MAX_SHOWN_NAME = 100;
  */
 const FRONT_MATTER = /^\s*---/;
 
+/** The files as a writer's reply, so that a corrected article goes through the same check as a new one. */
+export function replyOf(files: ReadonlyMap<string, string>): string {
+  return [...files].map(([name, text]) => `<<<FILE ${name}>>>\n${text.trim()}\n<<<END FILE>>>`).join('\n');
+}
+
 /** Cuts the reply at its marker lines; a file without an end marker gets no text. */
 function cutFiles(reply: string): { name: string; text?: string }[] {
   const found: { name: string; text?: string }[] = [];

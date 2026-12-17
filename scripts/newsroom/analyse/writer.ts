@@ -53,6 +53,8 @@ How to write
 - Use plain, exact English and short sentences in the active voice. Explain a Swedish term the first time. Give the titles of documents in English.
 - Say only what the handoffs support. Add no fact, figure, name, date or quotation from memory. When two handoffs disagree, say what is uncertain.
 - Never call something the "first", "only", "latest" or "most recent", and never say that nothing has been said or done, unless a document says so. The material shows a day or a few, and not what came before. "The documents do not say" is the most that can be said.
+- "Every", "all" and "none" must hold without exception. If one member voted against the party, or one vote went the other way, name that exception in the same sentence.
+- Never say that a party refused or declined something, or that a vote ruled something out or closed a way, unless a document says so. Say what was proposed and how the vote ended.
 - Give a claim, a reason or a judgement of chance only to the person who made it. When the judgement is the article's own, say what it rests on.
 - Keep apart what has been decided, what is proposed, and what is expected. Use "is likely to" or "is unlikely to", with the reason, and not "will", for what nobody has decided.
 - Never make a finding sound surer than its confidence. Say so in a few words when something important rests on weak support.
@@ -125,7 +127,7 @@ const SUBJECTS: Readonly<Record<ArticleType, string>> = {
 
 /** Words asked for over all files (BR2.4): a few short documents do not carry a long article. */
 function lengthText(documentType: ArticleType, materialChars: number): string {
-  if (documentType === 'election-cycle') return 'Length: 2,800 to 3,400 words over all files together, and at most 3,600 words.';
+  if (documentType === 'election-cycle') return 'Length: 2,400 to 3,000 words over all files together, and at most 3,200 words.';
   let words = '1,500 to 2,500';
   if (materialChars < 8_000) words = '600 to 900';
   else if (materialChars < 25_000) words = '1,000 to 1,500';
@@ -137,6 +139,14 @@ function handoffText(handoff: Handoff): string {
   return JSON.stringify(handoff, (key, value: unknown) => (key === 'url' && typeof value === 'string' && !isPlainAddress(value) ? undefined : value));
 }
 
+/** The documents and the handoffs as the writer sees them, also when it answers its reviewers. */
+export function writerMaterial({ documents, handoffs }: Pick<WriterInput, 'documents' | 'handoffs'>): string[] {
+  return [
+    dataBlock('DOCUMENTS', documents.map((entry) => JSON.stringify(entry)).join('\n')),
+    ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, handoffText(handoff))),
+  ];
+}
+
 function firstMessage({ documentType, runDate, documents, parts, handoffs, materialChars }: WriterInput): string {
   const { required, notes, minNotes } = parts;
   return [
@@ -146,8 +156,7 @@ function firstMessage({ documentType, runDate, documents, parts, handoffs, mater
       `Then notes on single documents, at least ${minNotes} and at most ${Math.min(MAX_NOTES, notes.length)}, only from these names:\n${notes.map((name) => `- ${name}`).join('\n')}`,
     ]),
     lengthText(documentType, materialChars),
-    dataBlock('DOCUMENTS', documents.map((entry) => JSON.stringify(entry)).join('\n')),
-    ...handoffs.map((handoff) => dataBlock(`HANDOFF ${handoff.roleId}`, handoffText(handoff))),
+    ...writerMaterial({ documents, handoffs }),
   ].join('\n\n');
 }
 

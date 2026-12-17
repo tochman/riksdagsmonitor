@@ -39,6 +39,16 @@ export const MAX_UNDERSTOOD_CHARS = 800;
 export const MAX_QUOTE_CHARS = 300;
 export const MAX_EXPLANATION_CHARS = 400;
 export const MAX_REVIEW_DETAIL_CHARS = 200;
+export const MAX_ANSWER_CHARS = 250;
+
+/** What became of an A or B finding: the writer changed the text, kept it for a reason, or the finding is still open. */
+export const ANSWER_DECISIONS = ['corrected', 'rejected', 'open'] as const;
+
+/** The writer's answer to a finding, or why there is none. */
+export interface FindingAnswer {
+  decision: (typeof ANSWER_DECISIONS)[number];
+  reason: string;
+}
 
 /** A number of findings for each grade. */
 export type GradeCounts = Record<ReviewGrade, number>;
@@ -54,6 +64,8 @@ export interface ReviewFinding {
   /** Whether the passage stands in the article. */
   quoteFound: boolean;
   explanation: string;
+  /** Present at every A and B finding of a ready article; a C finding is never answered. */
+  answer?: FindingAnswer;
 }
 
 /** How one review ended. */
@@ -85,13 +97,18 @@ function isGradeCounts(value: unknown): value is GradeCounts {
 
 const total = (counts: GradeCounts): number => REVIEW_GRADES.reduce((sum, grade) => sum + counts[grade], 0);
 
+function isAnswer(value: unknown): value is FindingAnswer {
+  return isRecord(value) && isOneOf(ANSWER_DECISIONS, value.decision) && isText(value.reason, MAX_ANSWER_CHARS);
+}
+
 function isFinding(value: unknown): value is ReviewFinding {
   return isRecord(value)
     && isOneOf(REVIEW_GRADES, value.grade)
     && isOneOf(REVIEW_KINDS, value.kind)
     && !(value.kind === 'cannot-be-checked' && value.grade === 'A')
     && (value.quote === '' ? value.quoteFound === false : isText(value.quote, MAX_QUOTE_CHARS) && typeof value.quoteFound === 'boolean')
-    && isText(value.explanation, MAX_EXPLANATION_CHARS);
+    && isText(value.explanation, MAX_EXPLANATION_CHARS)
+    && (value.answer === undefined || (value.grade !== 'C' && isAnswer(value.answer)));
 }
 
 function isReview(value: unknown): value is ReviewOutcome {
@@ -118,7 +135,7 @@ export function gradeCounts({ findings, leftOut }: ReviewOutcome): GradeCounts {
   return { A: count('A'), B: count('B'), C: count('C') };
 }
 
-/** Whether an article with these reviews must not be published as it is: an A finding, or a review that is missing (FR5.1, FR5.2). */
+/** Whether an article with these reviews must not be published as it is: an A finding, also one the writer has answered, or a review that is missing (FR5.1, FR5.2). */
 export function needsDraft(reviews: readonly ReviewOutcome[] = []): boolean {
   return REVIEWERS.some((reviewer) => {
     const review = reviews.find((candidate) => candidate.reviewer === reviewer);

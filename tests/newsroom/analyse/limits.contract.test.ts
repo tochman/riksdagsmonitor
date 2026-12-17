@@ -19,11 +19,15 @@ import {
   buildWriterRequest,
   type WriterInput,
 } from '../../../scripts/newsroom/analyse/writer.js';
+import { CORRECTION_SCHEMA, MAX_CORRECTION_SYSTEM_CHARS, buildCorrectionRequest, openFindings } from '../../../scripts/newsroom/review/correct.js';
+import { MAX_EXPLANATION_CHARS, MAX_QUOTE_CHARS, MAX_REVIEW_FINDINGS } from '../../../scripts/newsroom/review/outcome.js';
+import { MAX_ENGLISH_CHARS } from '../../../scripts/newsroom/translate/types.js';
 import { DIGEST_MAX_CHARS, DOCUMENT_SET_TOKEN_BUDGET } from '../../../scripts/newsroom/bundle/types.js';
 import type { ClaudeRequest } from '../../../scripts/newsroom/claude/gateway.js';
 import { CALL_KIND_LIMITS } from '../../../scripts/newsroom/claude/limits.js';
 import type { CallKind } from '../../../scripts/newsroom/shared/types.js';
 import { makeBundleDocument } from '../bundle/builders.js';
+import { makeFinding, makeReview } from '../review/reviews.js';
 import { makeDocuments } from './articles.js';
 import { messageOf, systemOf } from './fake-claude.js';
 
@@ -89,5 +93,16 @@ describe('request sizes against the input caps', () => {
     const request = buildRepairRequest(input, { reply: '', files, gate: { attempt: 1, passed: false, failures, leftOut: 1_000 } });
     expect(messageOf(request)).toContain('<<<PREVIOUS FILE');
     fits('writer-repair', request, MAX_WRITER_SYSTEM_CHARS);
+  });
+
+  it('fits the longest article and as many findings as two reviews can have in the correction', () => {
+    const names = [...input.parts.required, ...input.parts.notes];
+    const files = new Map(names.map((name) => [name, 'x'.repeat(Math.floor(MAX_ENGLISH_CHARS / names.length))]));
+    const findings = Array.from({ length: MAX_REVIEW_FINDINGS }, () => makeFinding({ quote: 'x'.repeat(MAX_QUOTE_CHARS), explanation: 'x'.repeat(MAX_EXPLANATION_CHARS) }));
+    const open = openFindings([makeReview('cold-reader', { findings }), makeReview('source-reviewer', { findings })]);
+    expect(open).toHaveLength(2 * MAX_REVIEW_FINDINGS);
+    const request = buildCorrectionRequest(input, files, open);
+    expect(systemOf(request).length + JSON.stringify(CORRECTION_SCHEMA).length).toBeLessThanOrEqual(MAX_CORRECTION_SYSTEM_CHARS);
+    fits('correction', request, MAX_CORRECTION_SYSTEM_CHARS);
   });
 });

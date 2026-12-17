@@ -11,7 +11,7 @@
 import { readArticleOutcomes, type ArticleOutcome, type ArticleType } from '../analyse/outcome.js';
 import { markdownCell } from '../analyse/summary.js';
 import { readCollectReport } from '../bundle/collect-report.js';
-import { REVIEWERS, REVIEWER_NAMES, REVIEW_GRADES, type ReviewGrade, type ReviewOutcome } from '../review/outcome.js';
+import { REVIEWERS, REVIEWER_NAMES, REVIEW_GRADES, type FindingAnswer, type ReviewGrade, type ReviewOutcome } from '../review/outcome.js';
 import { deriveTotals } from '../run-log/run-log.js';
 import type { CostTotal, RunLogRecord } from '../shared/types.js';
 import { oneLine } from '../translate/types.js';
@@ -120,13 +120,20 @@ function withoutFindings(reviews: readonly ReviewOutcome[]): string[] {
   return clean.flatMap(({ reviewer }) => [`The ${REVIEWER_NAMES[reviewer]} has no findings.`, '']);
 }
 
+const ANSWER_TEXT: Readonly<Record<FindingAnswer['decision'], string>> = { corrected: 'corrected', rejected: 'rejected', open: '**not corrected**' };
+
+/** What the writer did about a finding, and why. */
+function answerCell(answer: FindingAnswer | undefined, maxDetail: number | undefined): string {
+  return answer === undefined ? EMPTY : `${ANSWER_TEXT[answer.decision]}: ${cell(answer.reason, maxDetail)}`;
+}
+
 /** The reviews of one article: what is missing, what the cold reader understood, and the findings by grade (FR4.1 to FR4.3). */
 function articleReviews(documentType: ArticleType, reviews: readonly ReviewOutcome[], { grades = REVIEW_GRADES, maxDetail }: Shortening): string[] {
   const rows = grades.flatMap((grade) => reviews.flatMap(({ reviewer, findings }) => findings
     .filter((finding) => finding.grade === grade)
-    .map(({ kind, quote, quoteFound, explanation }) => {
+    .map(({ kind, quote, quoteFound, explanation, answer }) => {
       const passage = `${cell(quote, maxDetail)}${quote === '' || quoteFound ? '' : ' (not in the article)'}`;
-      return `| ${grade} | ${kind.replaceAll('-', ' ')} | ${REVIEWER_NAMES[reviewer]} | ${passage} | ${cell(explanation, maxDetail)} |`;
+      return `| ${grade} | ${kind.replaceAll('-', ' ')} | ${REVIEWER_NAMES[reviewer]} | ${passage} | ${cell(explanation, maxDetail)} | ${answerCell(answer, maxDetail)} |`;
     })));
   const hidden = REVIEW_GRADES
     .map((grade) => ({ grade, left: reviews.reduce((sum, { findings, leftOut }) => (
@@ -139,7 +146,7 @@ function articleReviews(documentType: ArticleType, reviews: readonly ReviewOutco
     )),
     ...reviews.flatMap(({ understood }) => (understood === undefined ? [] : [`What the cold reader understood: ${cell(understood, maxDetail)}`, ''])),
     ...withoutFindings(reviews),
-    ...(rows.length === 0 ? [] : ['| Grade | Kind | Reviewer | Passage | Explanation |', '|---|---|---|---|---|', ...rows, '']),
+    ...(rows.length === 0 ? [] : ['| Grade | Kind | Reviewer | Passage | Explanation | Writer |', '|---|---|---|---|---|---|', ...rows, '']),
     ...(hidden.length === 0 ? [] : [
       `Not shown here: ${hidden.map(({ grade, left }) => `${left} ${grade}`).join(', ')}. Every finding is in \`reviews/${documentType}/\` among the files of the run, which GitHub keeps for 90 days.`,
       '',
@@ -155,6 +162,8 @@ function reviewLines(outcomes: readonly ArticleOutcome[], plan: PublishPlan | un
     '**Reviews**',
     '',
     'Two AI reviewers that did not write the articles read them. Their findings are about the text as the run wrote it, before any correction. A: blocks publishing. B: should be corrected. C: could be better.',
+    '',
+    'The writer then answered each A and B finding once. Corrected: the passage was changed after the review, and no reviewer has read the new text. Rejected: the writer kept the passage, for the reason it gives. Check both. An A finding still waits for your decision, whatever the writer answered.',
     '',
     ...reviewed.flatMap(({ articleId, documentType, reviews }) => {
       const leftOut = plan?.articles.some((article) => article.articleId === articleId && article.status === 'left-out') === true;

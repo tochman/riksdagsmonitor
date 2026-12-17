@@ -92,7 +92,7 @@ describe('the first request', () => {
     }
   });
 
-  it.each([['motions', '1,500 to 2,500 words'], ['election-cycle', 'at most 3,600 words']] as const)('asks for the length of %s', (documentType, length) => {
+  it.each([['motions', '1,500 to 2,500 words'], ['election-cycle', 'at most 3,200 words']] as const)('asks for the length of %s', (documentType, length) => {
     expect(messageOf(buildWriterRequest(makeInput(documentType)))).toContain(length);
   });
 
@@ -100,9 +100,15 @@ describe('the first request', () => {
     'asks for no longer an article than %d characters of material carry',
     (materialChars, length) => {
       expect(messageOf(buildWriterRequest({ ...makeInput(), materialChars }))).toContain(length);
-      expect(messageOf(buildWriterRequest({ ...makeInput('election-cycle'), materialChars }))).toContain('at most 3,600 words');
+      expect(messageOf(buildWriterRequest({ ...makeInput('election-cycle'), materialChars }))).toContain('at most 3,200 words');
     },
   );
+
+  it('asks for exceptions by name, and for no refusal or closed way that no document tells of', () => {
+    const system = systemOf(buildWriterRequest(makeInput()));
+    expect(system).toContain('name that exception in the same sentence');
+    expect(system).toContain('Never say that a party refused or declined something');
+  });
 
   it('tells what the dates are, and not to make more of the material than it holds', () => {
     const system = systemOf(buildWriterRequest(makeInput()));

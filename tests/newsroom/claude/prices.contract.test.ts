@@ -43,21 +43,22 @@ describe('shipped prices.json', () => {
     expect(kindWorstCaseMicros('translation-repair', prices)).toBe(300_000);
     expect(kindWorstCaseMicros('cold-review', prices)).toBe(105_000);
     expect(kindWorstCaseMicros('source-review', prices)).toBe(255_000);
+    expect(kindWorstCaseMicros('correction', prices)).toBe(460_000);
     expect(kindWorstCaseMicros('weekly-review', prices)).toBe(480_000);
   });
 
-  it('puts an article with 5 specialists and both reviews at exactly $2.795', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBe(2_795_000);
-    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(2.795);
+  it('puts an article with 5 specialists, both reviews and the correction at exactly $3.255', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBe(3_255_000);
+    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(3.255);
   });
 
-  it('puts an election article with 6 specialists and both reviews at exactly $2.945', () => {
-    expect(articleWorstCaseMicros(6, prices)).toBe(2_945_000);
+  it('puts an election article with 6 specialists, both reviews and the correction at exactly $3.405', () => {
+    expect(articleWorstCaseMicros(6, prices)).toBe(3_405_000);
   });
 
-  it('keeps both article worst cases at or under $2.95, and under the $4.00 ceiling (US-0209: NFR1)', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(2_950_000);
-    expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(2_950_000);
+  it('keeps both article worst cases at or under $3.41, and under the $4.00 ceiling (US-0209: NFR1)', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(3_410_000);
+    expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(3_410_000);
     expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(CEILING_MICROS);
   });
 

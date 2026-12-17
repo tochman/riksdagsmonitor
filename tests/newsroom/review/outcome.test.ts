@@ -51,6 +51,9 @@ describe('isReviewList', () => {
     ['"cannot be checked" with grade A', withFinding({ grade: 'A', kind: 'cannot-be-checked' })],
     ['a passage that is too long', withFinding({ quote: 'x'.repeat(MAX_QUOTE_CHARS + 1) })],
     ['no passage that was found', withFinding({ quote: '', quoteFound: true })],
+    ['an unknown answer', withFinding({ answer: { decision: 'ignored', reason: 'x' } })],
+    ['an answer without a reason', withFinding({ answer: { decision: 'corrected', reason: '' } })],
+    ['an answer at a C finding', withFinding({ grade: 'C', answer: { decision: 'corrected', reason: 'x' } })],
     ['an empty explanation', withFinding({ explanation: '' })],
     ['an explanation that is too long', withFinding({ explanation: 'x'.repeat(MAX_EXPLANATION_CHARS + 1) })],
   ])('refuses %s', (_name, value) => {
@@ -68,6 +71,11 @@ describe('needsDraft', () => {
     expect(needsDraft([makeReview('cold-reader', { findings: [makeFinding({ grade: 'A' })] }), makeReview('source-reviewer')])).toBe(true);
     expect(needsDraft([makeReview('cold-reader'), makeReview('source-reviewer', { findings: [makeFinding(), makeFinding({ grade: 'A' })] })])).toBe(true);
     expect(needsDraft([makeReview('cold-reader'), missingReview('source-reviewer')])).toBe(true);
+  });
+
+  it('is true for an A finding that the writer says it has corrected, since nobody has checked that', () => {
+    const answer = { decision: 'corrected' as const, reason: 'Taken out.' };
+    expect(needsDraft([makeReview('cold-reader'), makeReview('source-reviewer', { findings: [makeFinding({ grade: 'A', answer })] })])).toBe(true);
   });
 
   it('is true when there are no reviews, because then they are missing', () => {
