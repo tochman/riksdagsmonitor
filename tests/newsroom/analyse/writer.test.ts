@@ -71,6 +71,11 @@ describe('the first request', () => {
     expect(message).toContain('at least 3');
   });
 
+  it('holds the groups with a majority when there is a result to count', () => {
+    expect(blockOf(buildWriterRequest({ ...makeInput('election-cycle'), seats: 'S+M+SD 231' }), 'SEATS')).toBe('S+M+SD 231');
+    expect(messageOf(buildWriterRequest(makeInput()))).not.toContain('SEATS');
+  });
+
   it('leaves out an address that the check would refuse, in the list and in the evidence', () => {
     const sourceUrl = 'https://data.riksdagen.se/dokument/HD03101 .html';
     const finding = { statement: 'The state pays.', confidence: 'high' as const, evidence: [{ source: 'HD03101', excerpt: 'It pays.', url: sourceUrl }] };

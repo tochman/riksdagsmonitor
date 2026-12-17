@@ -10,8 +10,10 @@ import { MAX_HANDOFF_CHARS, type Handoff } from '../../../scripts/newsroom/analy
 import { ROLE_IDS } from '../../../scripts/newsroom/analyse/outcome.js';
 import { planArticles, type PlannedArticle } from '../../../scripts/newsroom/analyse/plan.js';
 import { rolesFor } from '../../../scripts/newsroom/analyse/roles.js';
+import { MAX_SEAT_CHARS, seatText } from '../../../scripts/newsroom/analyse/seats.js';
 import { DIGEST_MAX_CHARS, DOCUMENT_SET_TOKEN_BUDGET } from '../../../scripts/newsroom/bundle/types.js';
 import { CALL_KIND_LIMITS } from '../../../scripts/newsroom/claude/limits.js';
+import { MAX_CLAIMS, claimList } from '../../../scripts/newsroom/review/claims.js';
 import { MAX_REVIEW_GUIDE_CHARS, readReviewGuides } from '../../../scripts/newsroom/review/guides.js';
 import { REVIEW_SCHEMAS } from '../../../scripts/newsroom/review/report.js';
 import {
@@ -103,7 +105,7 @@ describe('the source reviewer\'s request', () => {
     const request = buildSourceReviewRequest('SOURCE GUIDE', TEXT, planArticles(runDir)[0], handoffs);
     expect(systemOf(request).endsWith('SOURCE GUIDE')).toBe(true);
     expect(blocks(messageOf(request))).toEqual([
-      'DOCUMENTS', 'DIGEST votes', 'DIGEST calendar', 'DIGEST imf', 'DIGEST scb', 'DIGEST riksbank', 'DIGEST europe', 'HANDOFF documents', 'HANDOFF economy', 'ARTICLE',
+      'DOCUMENTS', 'DIGEST votes', 'DIGEST calendar', 'DIGEST imf', 'DIGEST scb', 'DIGEST riksbank', 'DIGEST europe', 'HANDOFF documents', 'HANDOFF economy', 'ARTICLE', 'CLAIMS',
     ]);
     expect((blockOf(request, 'DOCUMENTS') ?? '').split('\n').map((line) => JSON.parse(line) as unknown)).toEqual(documents);
     expect(blockOf(request, 'DIGEST imf')).toBe('Digest of imf: 1.9');
@@ -112,13 +114,25 @@ describe('the source reviewer\'s request', () => {
     expect(messageOf(request)).toContain('3 more documents were found and are not included');
   });
 
+  it('numbers the claims without exception, which its answer has to take up before its findings', () => {
+    writeTestBundle(runDir, { types: { motions: { included: makeDocuments(1) } } });
+    const request = buildSourceReviewRequest('g', 'Every vote was recorded. The state pays. Only V was against.', planArticles(runDir)[0], []);
+    expect((blockOf(request, 'CLAIMS') ?? '').split('\n').map((line) => JSON.parse(line) as unknown)).toEqual([
+      { number: 1, starts: 'Every vote was recorded.' }, { number: 2, starts: 'Only V was against.' },
+    ]);
+    expect(Object.keys(REVIEW_SCHEMAS['source-reviewer'].properties)).toEqual(['claims', 'findings']);
+    expect(Object.keys(REVIEW_SCHEMAS['source-reviewer'].properties.claims.items.properties)).toEqual(['number', 'basis', 'verdict']);
+  });
+
   it('holds the election result in an election run, and says when it is missing', () => {
     writeTestBundle(runDir, { election: { included: makeDocuments(2) } });
     const [article] = planArticles(runDir);
     expect(JSON.parse(blockOf(buildSourceReviewRequest('g', TEXT, article, []), 'ELECTION RESULT') ?? '')).toEqual(makeResultSummary());
+    expect(blockOf(buildSourceReviewRequest('g', TEXT, article, []), 'SEATS')).toBe(seatText(makeResultSummary()));
     const without: PlannedArticle = { ...article, digests: article.digests.filter(({ name }) => name !== 'scb'), election: article.election && { context: article.election.context } };
     const message = messageOf(buildSourceReviewRequest('g', TEXT, without, []));
     expect(blocks(message)).not.toContain('ELECTION RESULT');
+    expect(blocks(message)).not.toContain('SEATS');
     expect(message).toContain('Not available for this run: the digest scb, and the summary of the election result.');
   });
 
@@ -136,8 +150,8 @@ describe('the source reviewer\'s request', () => {
 });
 
 describe('request sizes against the input caps (counted as in limits.contract.test.ts)', () => {
-  const fits = (kind: CallKind, message: string): void => {
-    const characters = MAX_REVIEW_INSTRUCTION_CHARS + MAX_REVIEW_GUIDE_CHARS + message.length;
+  const fits = (kind: CallKind, message: string, more = 0): void => {
+    const characters = more + MAX_REVIEW_INSTRUCTION_CHARS + MAX_REVIEW_GUIDE_CHARS + message.length;
     expect(Math.ceil(Math.ceil(characters / 3) * 1.05)).toBeLessThanOrEqual(CALL_KIND_LIMITS[kind].maxInputTokens);
   };
   const longest = reviewedText({ title: 'x'.repeat(70), markdown: 'x'.repeat(MAX_ENGLISH_CHARS) });
@@ -168,6 +182,10 @@ describe('request sizes against the input caps (counted as in limits.contract.te
     const request = buildSourceReviewRequest('', longest, article, ROLE_IDS.map(full));
     expect(systemOf(request).length + JSON.stringify(request.answerSchema).length).toBeLessThanOrEqual(MAX_REVIEW_INSTRUCTION_CHARS);
     expect(messageOf(request).length).toBeGreaterThan(6 * MAX_HANDOFF_CHARS + MAX_ENGLISH_CHARS);
-    fits('source-review', messageOf(request));
+    // The seats of eight parties, and every claim that one review can answer for.
+    const claims = claimList(Array.from({ length: MAX_CLAIMS + 1 }, (_, index) => `Every ${index} ${'x'.repeat(300)}.`).join('\n\n'));
+    expect(claims.split('\n')).toHaveLength(MAX_CLAIMS);
+    expect(claims.length).toBeLessThanOrEqual(MAX_CLAIMS * 120);
+    fits('source-review', messageOf(request), MAX_SEAT_CHARS + claims.length);
   });
 });

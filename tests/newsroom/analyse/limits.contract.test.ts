@@ -11,6 +11,7 @@ import { MAX_GATE_FAILURES, MAX_MESSAGE_CHARS, ROLE_IDS } from '../../../scripts
 import { articleParts } from '../../../scripts/newsroom/analyse/parts.js';
 import { MAX_WRITER_LIST_CHARS, writerDocuments, type PlannedArticle } from '../../../scripts/newsroom/analyse/plan.js';
 import { MAX_GUIDE_CHARS, ROLES, rolesFor } from '../../../scripts/newsroom/analyse/roles.js';
+import { MAX_SEAT_CHARS } from '../../../scripts/newsroom/analyse/seats.js';
 import { MAX_INSTRUCTION_CHARS, buildSpecialistRequest } from '../../../scripts/newsroom/analyse/specialist.js';
 import {
   MAX_PREVIOUS_CHARS,
@@ -77,6 +78,7 @@ describe('request sizes against the input caps', () => {
     handoffs: ROLE_IDS.map(handoff),
     materialChars: 100_000,
     bannedPhrases: [],
+    seats: 'x'.repeat(MAX_SEAT_CHARS),
   };
 
   it('fits six full handoffs and a full document list in a writer call', () => {

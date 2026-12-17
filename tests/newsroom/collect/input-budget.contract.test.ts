@@ -9,6 +9,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { ROLES, readGuides } from '../../../scripts/newsroom/analyse/roles.js';
+import { MAX_SEAT_CHARS } from '../../../scripts/newsroom/analyse/seats.js';
 import { MAX_INSTRUCTION_CHARS } from '../../../scripts/newsroom/analyse/specialist.js';
 import { CALL_KIND_LIMITS } from '../../../scripts/newsroom/claude/limits.js';
 import {
@@ -28,8 +29,8 @@ const COUNT_MARGIN = 1.05;
  * specialists of that day's election run were refused at 28,917 and 29,949.
  */
 const MEASURED_CHARS_PER_TOKEN = 2.2;
-/** The election result, and the lines around the parts. */
-const OTHER_CHARS = 1_200;
+/** The election result, the groups with a majority, and the lines around the parts. */
+const OTHER_CHARS = 1_200 + MAX_SEAT_CHARS;
 
 describe('specialist input budget (BR2.6)', () => {
   it('fits 4,000 + 5,000 + 18,000 + 1,571 under the specialist cap / 1.05', () => {

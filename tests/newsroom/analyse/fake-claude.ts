@@ -86,7 +86,14 @@ export function goodTranslation(request: ClaudeRequest): string {
 /** The writer's answer that rejects every finding. */
 function goodCorrection(request: ClaudeRequest): string {
   const findings = (blockOf(request, 'FINDINGS') ?? '').split('\n').map((line) => (JSON.parse(line) as { number: number }).number);
-  return JSON.stringify({ answers: [{ findings, reason: 'HD03101 says so.', decision: 'rejected', changes: [] }] });
+  return JSON.stringify({ answers: [{ findings, reason: 'HD03101 says so.', decision: 'rejected', alsoIn: [], changes: [] }] });
+}
+
+/** A source reviewer's report without findings, with an answer for every claim it was sent. */
+function goodSourceReview(request: ClaudeRequest): string {
+  const claims = (blockOf(request, 'CLAIMS') ?? '').split('\n').filter((line) => line !== '')
+    .map((line) => ({ number: (JSON.parse(line) as { number: number }).number, basis: 'HD03101 says so.', verdict: 'holds' }));
+  return JSON.stringify({ claims, findings: [] });
 }
 
 /** A cold reader's report without findings. */
@@ -99,7 +106,7 @@ const GOOD_REPLIES: Readonly<Record<CallKind, (request: ClaudeRequest) => string
   translation: goodTranslation,
   'translation-repair': goodTranslation,
   'cold-review': () => GOOD_COLD_REVIEW,
-  'source-review': () => JSON.stringify({ findings: [] }),
+  'source-review': goodSourceReview,
   correction: goodCorrection,
   'weekly-review': () => JSON.stringify({ summary: 'The week is even in tone.', findings: [] }),
 };

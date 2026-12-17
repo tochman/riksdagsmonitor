@@ -30,7 +30,7 @@ function reach(file: string, seen = new Set<string>()): Set<string> {
 
 describe('the imports of analyse', () => {
   it('scans every module', () => {
-    expect(FILES.length).toBe(15);
+    expect(FILES.length).toBe(16);
   });
 
   it.each(FILES.map((file) => [path.basename(file), file]))('%s runs no program and builds no client', (_name, file) => {

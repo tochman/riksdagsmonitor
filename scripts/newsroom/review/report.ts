@@ -11,6 +11,7 @@ import { outcomeText } from '../analyse/outcome.js';
 import { isRecord } from '../bundle/guards.js';
 import type { Outcome } from '../shared/types.js';
 import { holdsWords, plainWords } from '../translate/quotations.js';
+import { absoluteClaims } from './claims.js';
 import {
   MAX_EXPLANATION_CHARS,
   MAX_QUOTE_CHARS,
@@ -68,6 +69,9 @@ const findingList = <T extends object>(properties: T) => ({
   items: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false },
 }) as const;
 
+/** What the source reviewer says about a sentence without exceptions, after looking for one. */
+const VERDICTS = ['holds', 'wrong', 'cannot-tell'] as const;
+
 /** The form of each reviewer's answer. */
 export const REVIEW_SCHEMAS = {
   'cold-reader': {
@@ -78,8 +82,11 @@ export const REVIEW_SCHEMAS = {
   },
   'source-reviewer': {
     type: 'object',
-    properties: { findings: findingList({ quote: TEXT, ...judged('source-reviewer') }) },
-    required: ['findings'],
+    properties: {
+      claims: findingList({ number: { type: 'integer' }, basis: TEXT, verdict: { type: 'string', enum: VERDICTS } }),
+      findings: findingList({ quote: TEXT, ...judged('source-reviewer') }),
+    },
+    required: ['claims', 'findings'],
     additionalProperties: false,
   },
 } as const;
@@ -180,6 +187,32 @@ function readFinding(value: unknown, field: string, reviewer: Reviewer, words: s
   };
 }
 
+/**
+ * A finding for every absolute claim that the source reviewer did not say
+ * holds. One it passed over is grade C: a person sees it, and the writer is
+ * not sent after a sentence that nobody found fault with.
+ */
+function claimFindings(value: unknown, text: string, words: string): ReviewFinding[] {
+  const answers = (Array.isArray(value) ? value : []).filter(isRecord);
+  return absoluteClaims(text).flatMap((sentence, index): ReviewFinding[] => {
+    const answer = answers.find(({ number }) => number === index + 1);
+    const verdict = readName(VERDICTS, answer?.verdict);
+    if (verdict === 'holds') return [];
+    const basis = typeof answer?.basis === 'string' ? outcomeText(answer.basis.toWellFormed(), MAX_EXPLANATION_CHARS) : '';
+    const [grade, kind, fallback]: [ReviewGrade, ReviewKind, string] = verdict === 'wrong'
+      ? ['A', 'unsupported', 'The claim has an exception, or nothing supports it.']
+      : [verdict === undefined ? 'C' : 'B', 'cannot-be-checked', verdict === undefined ? 'The reviewer did not say if this claim holds without exception.' : 'The material does not show if this holds without exception.'];
+    return [{ grade, kind, ...readQuote(sentence, 'claims', words), explanation: verdict === undefined || basis === '' ? fallback : basis }];
+  });
+}
+
+/** Whether a finding already reports the claim, at least as seriously. */
+function reports(finding: ReviewFinding, claim: ReviewFinding): boolean {
+  const [quote, sentence] = [shownWords(finding.quote), shownWords(claim.quote)];
+  return quote !== '' && (holdsWords(sentence, quote) || holdsWords(quote, sentence))
+    && REVIEW_GRADES.indexOf(finding.grade) <= REVIEW_GRADES.indexOf(claim.grade);
+}
+
 /** Reads a reviewer's reply; `text` is the article as it was sent. */
 export function readReview(reply: string, reviewer: Reviewer, text: string): ReadResult<ReviewReport> {
   return readReply(reply, (value) => {
@@ -188,7 +221,9 @@ export function readReview(reply: string, reviewer: Reviewer, text: string): Rea
     const findings = readList(value.findings, 'findings')
       .map((item, index) => readFinding(item, `findings[${index}]`, reviewer, words))
       .filter((finding) => finding !== undefined);
-    return { ...understood, findings: findings.sort((a, b) => REVIEW_GRADES.indexOf(a.grade) - REVIEW_GRADES.indexOf(b.grade)) };
+    const claims = reviewer === 'source-reviewer' ? claimFindings(value.claims, text, words) : [];
+    const all = [...findings, ...claims.filter((claim) => !findings.some((finding) => reports(finding, claim)))];
+    return { ...understood, findings: all.sort((a, b) => REVIEW_GRADES.indexOf(a.grade) - REVIEW_GRADES.indexOf(b.grade)) };
   });
 }
 

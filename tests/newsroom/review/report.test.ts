@@ -140,6 +140,47 @@ describe('readReview', () => {
   });
 });
 
+describe('the absolute claims', () => {
+  const ARTICLE = '# The vote\n\nEvery vote was recorded. No pair of parties has a majority. Only V was against.';
+  const read = (claims: unknown, findings: unknown[] = [], reviewer: Reviewer = 'source-reviewer'): ReviewReport => {
+    const result = readReview(JSON.stringify({ understood: 'x', claims, findings }), reviewer, ARTICLE);
+    if (!result.ok) throw new Error(result.detail);
+    return result.report;
+  };
+  const verdicts = (...names: unknown[]): unknown[] => names.map((verdict, index) => ({ number: index + 1, basis: `Basis ${index + 1}.`, verdict }));
+
+  it('give no finding when every one holds', () => {
+    expect(read(verdicts('holds', 'holds', 'Holds')).findings).toEqual([]);
+  });
+
+  it('give an A finding when wrong and a B when nobody can tell, with the sentence and the basis', () => {
+    expect(read(verdicts('wrong', 'cannot-tell', 'holds')).findings).toEqual([
+      { grade: 'A', kind: 'unsupported', quote: 'Every vote was recorded.', quoteFound: true, explanation: 'Basis 1.' },
+      { grade: 'B', kind: 'cannot-be-checked', quote: 'No pair of parties has a majority.', quoteFound: true, explanation: 'Basis 2.' },
+    ]);
+  });
+
+  it.each<[string, unknown]>([['no list', undefined], ['an empty list', []], ['other numbers', [{ number: 9, basis: 'x', verdict: 'holds' }]], ['an unknown verdict', verdicts('maybe', 'perhaps', 1)]])('show a person every claim that was passed over, after %s', (_name, claims) => {
+    const { findings } = read(claims);
+    expect(findings.map(({ grade, kind }) => `${grade} ${kind}`)).toEqual(Array(3).fill('C cannot-be-checked'));
+    expect(findings[0].explanation).toContain('did not say');
+  });
+
+  it('take the first answer, and say something also without a basis', () => {
+    expect(read([{ number: 1, basis: ' ', verdict: 'wrong' }, ...verdicts('holds', 'holds', 'holds')]).findings).toMatchObject([{ grade: 'A', explanation: expect.stringMatching(/exception/) as string }]);
+  });
+
+  it('are not reported twice, unless the claim is the graver finding', () => {
+    const reported = (grade: string): unknown => finding({ grade, kind: 'unsupported', quote: 'Every vote' });
+    expect(read(verdicts('wrong', 'holds', 'holds'), [reported('A')]).findings).toHaveLength(1);
+    expect(read(verdicts('wrong', 'holds', 'holds'), [reported('B')]).findings.map(({ grade }) => grade)).toEqual(['A', 'B']);
+  });
+
+  it('are no matter of the cold reader, which has no source', () => {
+    expect(read(undefined, [], 'cold-reader').findings).toEqual([]);
+  });
+});
+
 describe('reportedOutcome', () => {
   it('sorts A, B, C and keeps 15, so that an A finding is the last to be cut', () => {
     const grades = [...'CCCBBBBBBBBBBBBBAA'];

@@ -64,6 +64,7 @@ describe('the request', () => {
     const [article] = plan({ election: { formation: makeDocuments(1, 3_900), included: makeDocuments(1) } });
     const request = build('election', article);
     expect(blockOf(request, 'ELECTION RESULT')).toContain('"seats":107');
+    expect(blockOf(request, 'SEATS')).toContain('S 107');
     expect(blockOf(request, 'DOCUMENTS')).toContain('HD03900');
   });
 
