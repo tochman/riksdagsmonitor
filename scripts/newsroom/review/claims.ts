@@ -32,8 +32,9 @@ export function claimList(markdown: string): string {
 
 /** The absolute claims of an article in Markdown, in order and each once. */
 export function absoluteClaims(markdown: string): string[] {
-  const own = markdown.replace(/<!--[\s\S]*?-->/g, '').split(/^(?=## )/m).filter((section) => !ADDED_SECTION.test(section)).join('');
-  const sentences = own.split(/\n|\|/)
+  const own = markdown.split(/^(?=## )/m).filter((section) => !ADDED_SECTION.test(section)).join('');
+  // The website's comments stand on lines of their own, and the article check refuses any from the writer.
+  const sentences = own.split('\n').filter((line) => !line.startsWith('<!--')).flatMap((line) => line.split('|'))
     .map((part) => part.trim().replace(/^(?:#{1,6}|[-*+]|\d+\.)\s+/, ''))
     .flatMap((part) => [...SENTENCES.segment(part)].map(({ segment }) => segment.replace(/^[*_]+\s+/, '').trim()));
   return [...new Set(sentences.filter((sentence) => ABSOLUTE.test(sentence)))].slice(0, MAX_CLAIMS);
