@@ -132,6 +132,12 @@ describe('the Risk builder module', () => {
     expect(ids[3]).toHaveLength(12);
   });
 
+  it('keeps a member at the minimal level, the export’s lowest', () => {
+    writeSources([...RISK, '0100000000009,Ny,Minimal,S,Tjänstgörande riksdagsledamot,0,,0,0,0,0,0,1,0,1,0,3.5,MINIMAL,x']);
+    build();
+    expect(lines().some((row) => row.startsWith('0100000000009,') && row.includes(',MINIMAL,'))).toBe(true);
+  });
+
   it('fails the build on a bad record, naming the person id', () => {
     writeSources([...RISK, ',Ny,Utan,S,Tjänstgörande riksdagsledamot,0,,0,0,0,0,0,1,0,1,0,12,LOW,x']);
     expect(build).toThrow(/\(no person id\)/);

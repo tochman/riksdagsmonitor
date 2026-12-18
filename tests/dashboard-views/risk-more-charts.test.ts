@@ -112,9 +112,18 @@ describe('"How are members spread across risk levels?" (risk-levels)', () => {
     for (const named of ['view_politician_risk_summary_sample', 'risk_level']) expect(explainer).toContain(named);
   });
 
+  it('adds the minimal level, lowest first, when a member has it', () => {
+    const minimal = { members: TABLES.members!.map((row) => (row.person_id === '0100000000004' ? { ...row, score: '5.00', level: 'MINIMAL' } : row)) };
+    const { chart, table } = built(riskLevelsView, minimal);
+    expect(chart.series.map((s) => s.label)).toEqual(['Minimal', 'Low', 'Medium', 'High']);
+    expect(chart.series[0]!.data).toEqual([0, 0, 1]);
+    expect(table?.columns).toEqual(['Party', 'Minimal', 'Low', 'Medium', 'High', 'Members']);
+    expect(table?.rows).toContainEqual(['Social Democrats (S)', 1, 1, 0, 1, 3]);
+  });
+
   it('has the board’s title as its heading, reads the prepared file and is empty without data', () => {
     expect(CONTEXT.text('dashboardViews.riskLevels.title')).toBe('How are members spread across risk levels?');
-    expect(CONTEXT.text('dashboardViews.riskLevels.lead')).toBe('Low, medium and high, per party.');
+    expect(CONTEXT.text('dashboardViews.riskLevels.lead')).toBe('From minimal to high, per party.');
     expect(built(riskLevelsView).finding).toBe('How are members spread across risk levels?');
     expect(Object.values(riskLevelsView.sources).map((s) => s.path)).toEqual([RISK_SOURCES.members.path]);
     expect(riskLevelsView.slug).toBe('risk');

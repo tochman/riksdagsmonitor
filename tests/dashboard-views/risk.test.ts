@@ -226,6 +226,22 @@ describe('riskView — the Risk dashboard', () => {
     for (const named of ['view_politician_risk_summary_sample', 'risk_score', 'risk_level']) expect(explainer).toContain(named);
   });
 
+  it('adds the minimal level, lowest first, to the table, the party line and the ranges when a member has it', () => {
+    const minimal = riskView.prepare!({ members: MEMBERS.map((row) => (row.person_id === '0100000000012' ? { ...row, score: '5.00', level: 'MINIMAL' } : row)) });
+    const result = build(ENGLISH, minimal);
+    expect(result.table?.columns).toEqual(['Party', 'Average risk score', 'Members', 'Minimal', 'Low', 'Medium', 'High']);
+    expect(result.table?.rows).toContainEqual(['Social Democrats (S)', 25.7, 6, 1, 2, 2, 1]);
+    expect(result.table?.rows).toContainEqual(['Left Party (V)', 33.4, 3, 0, 1, 2, 0]);
+    expect(result.table?.columnUnits).toEqual([null, 'score', 'count', 'count', 'count', 'count', 'count']);
+    expect(result.explainer).toContain('in this data, minimal runs from 5 to 5, low runs from 12 to 22, medium from 25 to 40.3 and high from 47.3 to 47.3.');
+  });
+
+  it('names the minimal members in the party line only when the party data has the level', async () => {
+    const minimal = riskView.prepare!({ members: MEMBERS.map((row) => (row.person_id === '0100000000012' ? { ...row, score: '5.00', level: 'MINIMAL' } : row)) });
+    const items = await build(ENGLISH, minimal).drill!.load({ index: 2, label: 'Social Democrats (S)' });
+    expect(items.more).toBe('6 members: 1 minimal, 2 low, 2 medium, 1 high. Highest scores first; what raised each score:');
+  });
+
   it('gives the failed state, never invented values, when the file does not load, and the empty result without rows', async () => {
     const container = await render(async () => ({ ok: false, reason: 'HTTP 500', file: RISK_SOURCES.members.path }));
     expect(container.querySelector('[data-rm-part="status"]')?.textContent).toBe('The data could not be loaded. Try again.');

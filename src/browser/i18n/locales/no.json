@@ -1707,6 +1707,7 @@
         "collaboration": "samarbeid"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Lav",
         "MEDIUM": "Middels",
         "HIGH": "Høy"
@@ -1723,6 +1724,7 @@
       "note": "Gjennomsnittlig risikopoeng per parti, 0–100, for tjenestegjørende medlemmer og vararepresentanter. Det finnes ingen poenghistorikk å sammenligne med forrige valgperiode.",
       "ranges": "Nivåene er eksportens egne; i disse dataene går {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal fra {{from}} til {{to}}",
         "LOW": "lav fra {{from}} til {{to}}",
         "MEDIUM": "middels fra {{from}} til {{to}}",
         "HIGH": "høy fra {{from}} til {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "medlemmene med høyest poeng",
         "what": "medlemmene",
         "more": "{{members}} medlemmer: {{low}} lav, {{medium}} middels, {{high}} høy. Høyest poeng først; hva som økte hver poengsum:",
+        "moreMinimal": "{{members}} medlemmer: {{minimal}} minimal, {{low}} lav, {{medium}} middels, {{high}} høy. Høyest poeng først; hva som økte hver poengsum:",
         "member": "{{name}} ({{party}})",
         "independent": "uten parti",
         "detail": "poeng {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Slik beregnes poengene",
         "prompt": "En risikopoengsum er en oppfordring til å se nærmere etter, ikke en dom. Poengene kommer fra medlemmenes risikoeksport fra Citizen Intelligence Agency, som gir hvert medlem av Riksdagen og hver vararepresentant en poengsum fra 0 til 100.",
         "build": "En poengsum legger sammen varslene i et medlems register etter slag, sammen med medlemmets fravær og stemmegivning det siste året.",
-        "levels": "Hvert medlems nivå, lav, middels eller høy, er eksportens eget og vises som det er. Hvilke poeng hvert nivå dekker i dagens data, står under diagrammet.",
+        "levels": "Hvert medlems nivå, minimal, lav, middels eller høy, er eksportens eget og vises som det er. Hvilke poeng hvert nivå dekker i dagens data, står under diagrammet.",
         "kindsLead": "Eksporten nevner fem slag varselsignaler:",
         "kinds": {
           "absence": "Fravær: manglende stemmer i salen.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Hvordan fordeler medlemmene seg på risikonivåer?",
-      "lead": "Lav, middels og høy, per parti.",
+      "lead": "Fra minimal til høy, per parti.",
       "explainer": "Medlemmer, tjenestegjørende og vararepresentanter, på hvert risikonivå eksporten oppgir, per parti: {{count}} medlemmer.",
       "source": "Kilde: medlemmenes risikoeksport (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

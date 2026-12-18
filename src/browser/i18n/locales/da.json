@@ -1707,6 +1707,7 @@
         "collaboration": "samarbejde"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Lav",
         "MEDIUM": "Middel",
         "HIGH": "Høj"
@@ -1723,6 +1724,7 @@
       "note": "Gennemsnitlig risikoscore pr. parti, 0–100, for fungerende medlemmer og stedfortrædere. Der er ingen scorehistorik at sammenligne med sidste valgperiode.",
       "ranges": "Niveauerne er eksportens egne; i disse data går {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal fra {{from}} til {{to}}",
         "LOW": "lav fra {{from}} til {{to}}",
         "MEDIUM": "middel fra {{from}} til {{to}}",
         "HIGH": "høj fra {{from}} til {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "medlemmerne med de højeste scorer",
         "what": "medlemmerne",
         "more": "{{members}} medlemmer: {{low}} lav, {{medium}} middel, {{high}} høj. Højeste score først; hvad der hævede hver score:",
+        "moreMinimal": "{{members}} medlemmer: {{minimal}} minimal, {{low}} lav, {{medium}} middel, {{high}} høj. Højeste score først; hvad der hævede hver score:",
         "member": "{{name}} ({{party}})",
         "independent": "uden parti",
         "detail": "score {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Sådan beregnes scorerne",
         "prompt": "En risikoscore er en opfordring til at se nærmere efter, ikke en dom. Scorerne kommer fra medlemmernes risikoeksport fra Citizen Intelligence Agency, som giver hvert medlem af Riksdagen og hver stedfortræder en score fra 0 til 100.",
         "build": "En score lægger advarslerne i et medlems register sammen efter slags, sammen med medlemmets fravær og stemmeafgivning det seneste år.",
-        "levels": "Hvert medlems niveau, lav, middel eller høj, er eksportens eget og vises, som det er. Hvilke scorer hvert niveau dækker i de aktuelle data, står under diagrammet.",
+        "levels": "Hvert medlems niveau, minimal, lav, middel eller høj, er eksportens eget og vises, som det er. Hvilke scorer hvert niveau dækker i de aktuelle data, står under diagrammet.",
         "kindsLead": "Eksporten nævner fem slags advarselstegn:",
         "kinds": {
           "absence": "Fravær: manglende stemmer i salen.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Hvordan fordeler medlemmerne sig på risikoniveauer?",
-      "lead": "Lav, middel og høj, pr. parti.",
+      "lead": "Fra minimal til høj, pr. parti.",
       "explainer": "Medlemmer, fungerende og stedfortrædere, på hvert risikoniveau, eksporten angiver, pr. parti: {{count}} medlemmer.",
       "source": "Kilde: medlemmernes risikoeksport (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

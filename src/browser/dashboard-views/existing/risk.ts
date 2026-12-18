@@ -50,7 +50,7 @@ import { listText, partyFullName, partyName, rankDescending, show, viewKey } fro
 import { INDEPENDENT_PARTY, isPersonId, profilePath } from '../summaries/profiles.js';
 import {
   RISK_KINDS,
-  RISK_LEVELS,
+  levelsShown,
   RISK_SOURCES,
   parseScoredMembers,
   type RiskKind,
@@ -84,7 +84,7 @@ export interface PartyGroup {
 
 /** Members per level. */
 export function countLevels(members: readonly ScoredMember[]): Record<RiskLevel, number> {
-  const counts = { LOW: 0, MEDIUM: 0, HIGH: 0 };
+  const counts = { MINIMAL: 0, LOW: 0, MEDIUM: 0, HIGH: 0 };
   for (const member of members) counts[member.level] += 1;
   return counts;
 }
@@ -206,7 +206,7 @@ function figuresOf(data: RiskData, parties: readonly PartyGroup[], text: Transla
 
 /** "low runs from 10 to 24.9, medium from … and high from …", over the levels the data has. */
 function rangesOf(members: readonly ScoredMember[], context: ViewContext): string {
-  const ranges = RISK_LEVELS.flatMap((level) => {
+  const ranges = levelsShown(members.map((m) => m.level)).flatMap((level) => {
     const scores = members.filter((m) => m.level === level).map((m) => m.score);
     if (scores.length === 0) return [];
     return [context.text(key(`range.${level}`), {
@@ -222,14 +222,15 @@ function explainerOf(data: RiskData, context: ViewContext): string {
 }
 
 function tableOf(parties: readonly PartyGroup[], text: Translate): TableSpec {
+  const shown = levelsShown(parties.flatMap((p) => p.members.map((m) => m.level)));
   return {
     caption: text(key('table.caption')),
     columns: [
       text('dashboardFramework.labels.party'), text('dashboardFramework.labels.riskScore'), text(key('members')),
-      ...RISK_LEVELS.map((level) => text(key(`levels.${level}`))),
+      ...shown.map((level) => text(key(`levels.${level}`))),
     ],
-    rows: parties.map((p) => [groupLabel(p, text), p.average, p.members.length, ...RISK_LEVELS.map((level) => p.levels[level])]),
-    columnUnits: [null, 'score', 'count', 'count', 'count', 'count'],
+    rows: parties.map((p) => [groupLabel(p, text), p.average, p.members.length, ...shown.map((level) => p.levels[level])]),
+    columnUnits: [null, 'score', 'count', ...shown.map(() => 'count' as const)],
   };
 }
 
@@ -248,8 +249,9 @@ export function drillItems(group: PartyGroup, context: ViewContext): DrillItems 
     return href ? { name: memberName(member, text), detail, href } : { name: memberName(member, text), detail };
   });
   return {
-    more: text(key('drill.more'), {
-      members: count(group.members.length), low: count(group.levels.LOW), medium: count(group.levels.MEDIUM), high: count(group.levels.HIGH),
+    more: text(key(group.levels.MINIMAL > 0 ? 'drill.moreMinimal' : 'drill.more'), {
+      members: count(group.members.length), minimal: count(group.levels.MINIMAL),
+      low: count(group.levels.LOW), medium: count(group.levels.MEDIUM), high: count(group.levels.HIGH),
     }),
     items,
   };

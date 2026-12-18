@@ -1707,6 +1707,7 @@
         "collaboration": "samarbete"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Låg",
         "MEDIUM": "Medel",
         "HIGH": "Hög"
@@ -1723,6 +1724,7 @@
       "note": "Genomsnittlig riskpoäng per parti, 0–100, för tjänstgörande ledamöter och ersättare. Det finns ingen poänghistorik att jämföra med förra mandatperioden.",
       "ranges": "Nivåerna är exportens egna; i dessa data går {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal från {{from}} till {{to}}",
         "LOW": "låg från {{from}} till {{to}}",
         "MEDIUM": "medel från {{from}} till {{to}}",
         "HIGH": "hög från {{from}} till {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "ledamöterna med högst poäng",
         "what": "ledamöterna",
         "more": "{{members}} ledamöter: {{low}} låg, {{medium}} medel, {{high}} hög. Högst poäng först; vad som höjde varje poäng:",
+        "moreMinimal": "{{members}} ledamöter: {{minimal}} minimal, {{low}} låg, {{medium}} medel, {{high}} hög. Högst poäng först; vad som höjde varje poäng:",
         "member": "{{name}} ({{party}})",
         "independent": "partilös",
         "detail": "poäng {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Hur poängen räknas fram",
         "prompt": "En riskpoäng är en uppmaning att titta närmare, inte ett omdöme. Poängen kommer från ledamöternas riskexport från Citizen Intelligence Agency, som ger varje riksdagsledamot och varje ersättare en poäng från 0 till 100.",
         "build": "En poäng summerar varningarna i en ledamots register, per slag, tillsammans med ledamotens frånvaro och röstande under det senaste året.",
-        "levels": "Varje ledamots nivå, låg, medel eller hög, är exportens egen och visas som den är. Vilka poäng varje nivå omfattar i dagens data står under diagrammet.",
+        "levels": "Varje ledamots nivå, minimal, låg, medel eller hög, är exportens egen och visas som den är. Vilka poäng varje nivå omfattar i dagens data står under diagrammet.",
         "kindsLead": "Exporten anger fem slags varningssignaler:",
         "kinds": {
           "absence": "Frånvaro: missade omröstningar i kammaren.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Hur fördelar sig ledamöterna på risknivåer?",
-      "lead": "Låg, medel och hög, per parti.",
+      "lead": "Från minimal till hög, per parti.",
       "explainer": "Ledamöter, tjänstgörande och ersättare, på varje risknivå som exporten anger, per parti: {{count}} ledamöter.",
       "source": "Källa: ledamöternas riskexport (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

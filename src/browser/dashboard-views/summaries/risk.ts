@@ -62,8 +62,16 @@ export const RISK_KIND_COLUMNS: Readonly<Record<RiskKind, string>> = {
 };
 
 /** The export's risk levels, lowest first. */
-export const RISK_LEVELS = ['LOW', 'MEDIUM', 'HIGH'] as const;
+export const RISK_LEVELS = ['MINIMAL', 'LOW', 'MEDIUM', 'HIGH'] as const;
 export type RiskLevel = (typeof RISK_LEVELS)[number];
+
+/** The level the views show only when a member has it; the export gave it first on 2026-12-18, to one member. */
+export const OPTIONAL_RISK_LEVEL: RiskLevel = 'MINIMAL';
+
+/** The levels to show for these members: every level, without {@link OPTIONAL_RISK_LEVEL} when none of them has it. */
+export function levelsShown(levels: readonly string[]): readonly RiskLevel[] {
+  return levels.includes(OPTIONAL_RISK_LEVEL) ? RISK_LEVELS : RISK_LEVELS.filter((level) => level !== OPTIONAL_RISK_LEVEL);
+}
 
 /** The `status` of a serving member of the Riksdag; substitutes have another. */
 export const SERVING_STATUS = 'Tjänstgörande riksdagsledamot';

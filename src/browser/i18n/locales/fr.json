@@ -1707,6 +1707,7 @@
         "collaboration": "la collaboration"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Faible",
         "MEDIUM": "Moyen",
         "HIGH": "Élevé"
@@ -1723,6 +1724,7 @@
       "note": "Score de risque moyen par parti, de 0 à 100, sur les députés en fonction et les suppléants. Il n’existe pas d’historique des scores pour comparer avec la législature précédente.",
       "ranges": "Les niveaux sont ceux de l’export ; dans ces données, {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal va de {{from}} à {{to}}",
         "LOW": "faible va de {{from}} à {{to}}",
         "MEDIUM": "moyen de {{from}} à {{to}}",
         "HIGH": "élevé de {{from}} à {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "députés aux scores les plus élevés",
         "what": "les députés",
         "more": "{{members}} députés : {{low}} faible, {{medium}} moyen, {{high}} élevé. Scores les plus élevés d’abord ; ce qui a fait monter chaque score :",
+        "moreMinimal": "{{members}} députés : {{minimal}} minimal, {{low}} faible, {{medium}} moyen, {{high}} élevé. Scores les plus élevés d’abord ; ce qui a fait monter chaque score :",
         "member": "{{name}} ({{party}})",
         "independent": "sans parti",
         "detail": "score {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Comment les scores sont construits",
         "prompt": "Un score de risque invite à regarder de plus près ; ce n’est pas un jugement. Les scores viennent de l’export des risques des députés de la Citizen Intelligence Agency, qui note chaque membre du Riksdag et chaque suppléant de 0 à 100.",
         "build": "Un score additionne les alertes du dossier d’un député, par type, avec son absence et ses votes au cours de la dernière année.",
-        "levels": "Le niveau de chaque député, faible, moyen ou élevé, est celui de l’export et est montré tel quel. Les scores que couvre chaque niveau dans les données actuelles figurent sous le graphique.",
+        "levels": "Le niveau de chaque député, minimal, faible, moyen ou élevé, est celui de l’export et est montré tel quel. Les scores que couvre chaque niveau dans les données actuelles figurent sous le graphique.",
         "kindsLead": "L’export nomme cinq types de signaux d’alerte :",
         "kinds": {
           "absence": "Absence : votes manqués dans l’hémicycle.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Comment les députés se répartissent-ils entre les niveaux de risque ?",
-      "lead": "Faible, moyen et élevé, par parti.",
+      "lead": "De minimal à élevé, par parti.",
       "explainer": "Députés, en fonction et suppléants, à chaque niveau de risque donné par l’export, par parti : {{count}} députés.",
       "source": "Source : l’export des risques des députés (view_politician_risk_summary_sample : risk_level, party).",
       "table": {

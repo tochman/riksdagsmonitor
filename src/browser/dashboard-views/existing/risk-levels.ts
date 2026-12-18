@@ -14,7 +14,7 @@
 
 import type { DashboardView, EmptyResult, ViewContext, ViewResult } from '../../dashboard-framework/types.js';
 import { show, viewKey } from '../shared.js';
-import { RISK_LEVELS, RISK_SOURCES } from '../summaries/risk.js';
+import { levelsShown, RISK_SOURCES } from '../summaries/risk.js';
 import { singlePeriod } from './common.js';
 import { groupLabel, partyGroups, prepareRisk, type RiskData } from './risk.js';
 
@@ -27,6 +27,7 @@ function build(data: RiskData, _periodId: string, context: ViewContext): ViewRes
   const groups = partyGroups(data.members);
   const labels = groups.map((g) => groupLabel(g, text));
   const levelName = (level: string): string => text(`dashboardViews.risk.levels.${level}`);
+  const shown = levelsShown(data.members.map((m) => m.level));
   return {
     finding: text(key('title')),
     figures: [],
@@ -34,16 +35,16 @@ function build(data: RiskData, _periodId: string, context: ViewContext): ViewRes
       type: 'bar',
       horizontal: true,
       labels,
-      series: RISK_LEVELS.map((level) => ({ label: levelName(level), data: groups.map((g) => g.levels[level]) })),
+      series: shown.map((level) => ({ label: levelName(level), data: groups.map((g) => g.levels[level]) })),
       unit: 'count',
       labelHeading: text('dashboardFramework.labels.party'),
     },
     explainer: [text(key('explainer'), { count: show(context, data.members.length, 'count') }), text(key('source'))].join(' '),
     table: {
       caption: text(key('table.caption')),
-      columns: [text('dashboardFramework.labels.party'), ...RISK_LEVELS.map(levelName), text('dashboardViews.risk.members')],
-      rows: groups.map((g, i) => [labels[i]!, ...RISK_LEVELS.map((level) => g.levels[level]), g.members.length]),
-      columnUnits: [null, 'count', 'count', 'count', 'count'],
+      columns: [text('dashboardFramework.labels.party'), ...shown.map(levelName), text('dashboardViews.risk.members')],
+      rows: groups.map((g, i) => [labels[i]!, ...shown.map((level) => g.levels[level]), g.members.length]),
+      columnUnits: [null, ...shown.map(() => 'count' as const), 'count'],
     },
   };
 }
