@@ -37,8 +37,8 @@ describe('shipped prices.json', () => {
 
   it('gives each kind its worked worst case', () => {
     expect(kindWorstCaseMicros('specialist', prices)).toBe(150_000);
-    expect(kindWorstCaseMicros('writer', prices)).toBe(520_000);
-    expect(kindWorstCaseMicros('writer-repair', prices)).toBe(620_000);
+    expect(kindWorstCaseMicros('writer', prices)).toBe(600_000);
+    expect(kindWorstCaseMicros('writer-repair', prices)).toBe(700_000);
     expect(kindWorstCaseMicros('translation', prices)).toBe(245_000);
     expect(kindWorstCaseMicros('translation-repair', prices)).toBe(300_000);
     expect(kindWorstCaseMicros('cold-review', prices)).toBe(105_000);
@@ -47,18 +47,18 @@ describe('shipped prices.json', () => {
     expect(kindWorstCaseMicros('weekly-review', prices)).toBe(480_000);
   });
 
-  it('puts an article with 5 specialists, both reviews and the correction at exactly $3.255', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBe(3_255_000);
-    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(3.255);
+  it('puts an article with 5 specialists, both reviews and the correction at exactly $3.415', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBe(3_415_000);
+    expect(microsToUsd(articleWorstCaseMicros(5, prices))).toBe(3.415);
   });
 
-  it('puts an election article with 6 specialists, both reviews and the correction at exactly $3.405', () => {
-    expect(articleWorstCaseMicros(6, prices)).toBe(3_405_000);
+  it('puts an election article with 6 specialists, both reviews and the correction at exactly $3.565', () => {
+    expect(articleWorstCaseMicros(6, prices)).toBe(3_565_000);
   });
 
-  it('keeps both article worst cases at or under $3.41, and under the $5.00 ceiling (US-0209: NFR1)', () => {
-    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(3_410_000);
-    expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(3_410_000);
+  it('keeps both article worst cases at or under $3.57, and under the $5.00 ceiling (US-0209: NFR1)', () => {
+    expect(articleWorstCaseMicros(5, prices)).toBeLessThanOrEqual(3_570_000);
+    expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(3_570_000);
     expect(articleWorstCaseMicros(6, prices)).toBeLessThanOrEqual(CEILING_MICROS);
   });
 

@@ -27,7 +27,8 @@ How to translate
 
 Quotations
 - The English article quotes Swedish documents in translation. The user message may go on with <<<ORIGINAL QUOTATIONS>>>, lines from those documents with the document's id first. Where the article quotes one of them, put the original Swedish words inside the quotation marks, copied exactly, and leave out "(translated)" and "in translation".
-- Never translate a quotation back into Swedish inside quotation marks. When you do not find its original words, write what was said without quotation marks, as in: hon skriver att …
+- The original must say the same as the English quotation. Another line from the same document is not its original, however close it stands.
+- Never translate a quotation back into Swedish inside quotation marks. When no line says the same, write what was said without quotation marks, as in: hon skriver att …
 - Leave text that is already in Swedish, and Swedish document titles, as they stand.
 
 

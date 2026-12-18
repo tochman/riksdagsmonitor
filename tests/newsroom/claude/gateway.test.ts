@@ -117,8 +117,8 @@ afterEach(() => {
 describe('request shape (BR2.1, NFR5.1, NFR5.2, NFR7.3)', () => {
   const expected: Record<CallKind, { model: string; max_tokens: number; effort: string }> = {
     specialist: { model: 'claude-sonnet-5-5', max_tokens: 6_000, effort: 'medium' },
-    writer: { model: 'claude-opus-5-5', max_tokens: 16_000, effort: 'medium' },
-    'writer-repair': { model: 'claude-opus-5-5', max_tokens: 16_000, effort: 'medium' },
+    writer: { model: 'claude-opus-5-5', max_tokens: 20_000, effort: 'medium' },
+    'writer-repair': { model: 'claude-opus-5-5', max_tokens: 20_000, effort: 'medium' },
     translation: { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
     'translation-repair': { model: 'claude-sonnet-5-5', max_tokens: 20_000, effort: 'low' },
     'cold-review': { model: 'claude-sonnet-5-5', max_tokens: 6_000, effort: 'medium' },

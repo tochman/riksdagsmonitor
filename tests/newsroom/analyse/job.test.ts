@@ -132,8 +132,8 @@ describe('the budget (BR4.3)', () => {
   });
 
   it('drops an article whose repair no longer fits, and stays under the ceiling', async () => {
-    prepare(['propositions'], { callRecords: [makeCallRecord({ costMicros: 1_740_000 })] });
-    const client = new FakeClient((kind) => (kind === 'writer' ? { text: 'no files', usage: { output_tokens: 150_000 } } : undefined));
+    prepare(['propositions'], { callRecords: [makeCallRecord({ costMicros: 1_580_000 })] });
+    const client = new FakeClient((kind) => (kind === 'writer' ? { text: 'no files', usage: { output_tokens: 155_000 } } : undefined));
     const { outcomes, log } = await run(client);
     expect(outcomes).toMatchObject([{ status: 'dropped', reason: 'writer-failed', detail: 'refused-by-budget' }]);
     expect(log.totals?.run.costMicros).toBeLessThanOrEqual(CEILING_MICROS);

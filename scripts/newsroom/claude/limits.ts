@@ -12,7 +12,8 @@ import type { CallKind, CallKindLimit } from '../shared/types.js';
  * Limits per call kind (Functional Design Q1, NFR Requirements Q2). What the
  * model thinks counts within `maxOutputTokens`. With effort high the writer
  * thought so long over a week's documents that its first answer was cut off,
- * for both articles of the run of 2026-12-15. The reviewers never share the
+ * for both articles of the run of 2026-12-15. With effort medium 16,000 still
+ * cut off two of the five election runs up to 2026-12-17. The reviewers never share the
  * writer's model, and the source reviewer's cap holds its whole material,
  * which is never cut (US-0209). The specialist's cap holds a full document set
  * at the 2.2 characters per token that committee reports were counted at on
@@ -20,8 +21,8 @@ import type { CallKind, CallKindLimit } from '../shared/types.js';
  */
 export const CALL_KIND_LIMITS: Readonly<Record<CallKind, Readonly<CallKindLimit>>> = Object.freeze({
   specialist: Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 36_000, maxOutputTokens: 6_000, effort: 'medium' }),
-  writer: Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 16_000, effort: 'medium' }),
-  'writer-repair': Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 16_000, effort: 'medium' }),
+  writer: Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 40_000, maxOutputTokens: 20_000, effort: 'medium' }),
+  'writer-repair': Object.freeze({ model: 'claude-opus-5-5', maxInputTokens: 60_000, maxOutputTokens: 20_000, effort: 'medium' }),
   translation: Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 20_000, effort: 'low' }),
   'translation-repair': Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 40_000, maxOutputTokens: 20_000, effort: 'low' }),
   'cold-review': Object.freeze({ model: 'claude-sonnet-5-5', maxInputTokens: 18_000, maxOutputTokens: 6_000, effort: 'medium' }),
