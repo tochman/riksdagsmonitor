@@ -1707,6 +1707,7 @@
         "collaboration": "collaboration"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Low",
         "MEDIUM": "Medium",
         "HIGH": "High"
@@ -1723,6 +1724,7 @@
       "note": "Average risk score per party, 0–100, over serving members and substitutes. There is no score history to compare with last term.",
       "ranges": "The levels are the export’s own; in this data, {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal runs from {{from}} to {{to}}",
         "LOW": "low runs from {{from}} to {{to}}",
         "MEDIUM": "medium from {{from}} to {{to}}",
         "HIGH": "high from {{from}} to {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "members with the highest scores",
         "what": "the members",
         "more": "{{members}} members: {{low}} low, {{medium}} medium, {{high}} high. Highest scores first; what raised each score:",
+        "moreMinimal": "{{members}} members: {{minimal}} minimal, {{low}} low, {{medium}} medium, {{high}} high. Highest scores first; what raised each score:",
         "member": "{{name}} ({{party}})",
         "independent": "independent",
         "detail": "score {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "How the scores are built",
         "prompt": "A risk score is a prompt to look closer, not a judgement. The scores come from the member risk export of the Citizen Intelligence Agency, which scores every member of the Riksdag and every substitute from 0 to 100.",
         "build": "A score adds up the warnings in a member’s record, by kind, together with the member’s absence and voting record over the last year.",
-        "levels": "Each member’s level, low, medium or high, is the export’s own and is shown as it is. The scores each level covers in the current data are given under the chart.",
+        "levels": "Each member’s level, minimal, low, medium or high, is the export’s own and is shown as it is. The scores each level covers in the current data are given under the chart.",
         "kindsLead": "The export names five kinds of warning sign:",
         "kinds": {
           "absence": "Absence: missing votes in the chamber.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "How are members spread across risk levels?",
-      "lead": "Low, medium and high, per party.",
+      "lead": "From minimal to high, per party.",
       "explainer": "Members, serving and substitutes, at each risk level the export gives, per party: {{count}} members.",
       "source": "Source: the member risk export (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

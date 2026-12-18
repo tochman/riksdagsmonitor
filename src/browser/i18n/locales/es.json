@@ -1707,6 +1707,7 @@
         "collaboration": "colaboración"
       },
       "levels": {
+        "MINIMAL": "Mínimo",
         "LOW": "Bajo",
         "MEDIUM": "Medio",
         "HIGH": "Alto"
@@ -1723,6 +1724,7 @@
       "note": "Puntuación de riesgo media por partido, de 0 a 100, de diputados en ejercicio y suplentes. No hay historial de puntuaciones para comparar con la legislatura anterior.",
       "ranges": "Los niveles son los del propio export; en estos datos, {{ranges}}.",
       "range": {
+        "MINIMAL": "mínimo va de {{from}} a {{to}}",
         "LOW": "bajo va de {{from}} a {{to}}",
         "MEDIUM": "medio de {{from}} a {{to}}",
         "HIGH": "alto de {{from}} a {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "diputados con las puntuaciones más altas",
         "what": "los diputados",
         "more": "{{members}} diputados: {{low}} bajo, {{medium}} medio, {{high}} alto. Primero las puntuaciones más altas; qué elevó cada puntuación:",
+        "moreMinimal": "{{members}} diputados: {{minimal}} mínimo, {{low}} bajo, {{medium}} medio, {{high}} alto. Primero las puntuaciones más altas; qué elevó cada puntuación:",
         "member": "{{name}} ({{party}})",
         "independent": "sin partido",
         "detail": "puntuación {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Cómo se construyen las puntuaciones",
         "prompt": "Una puntuación de riesgo es una invitación a mirar más de cerca, no un juicio. Las puntuaciones proceden del export de riesgo de los diputados de la Citizen Intelligence Agency, que puntúa a cada miembro del Riksdag y a cada suplente de 0 a 100.",
         "build": "Una puntuación suma las alertas del historial de un diputado, por tipo, junto con su ausencia y sus votos en el último año.",
-        "levels": "El nivel de cada diputado, bajo, medio o alto, es el del propio export y se muestra tal cual. Las puntuaciones que abarca cada nivel en los datos actuales figuran bajo el gráfico.",
+        "levels": "El nivel de cada diputado, mínimo, bajo, medio o alto, es el del propio export y se muestra tal cual. Las puntuaciones que abarca cada nivel en los datos actuales figuran bajo el gráfico.",
         "kindsLead": "El export nombra cinco tipos de señal de alerta:",
         "kinds": {
           "absence": "Ausencia: votaciones perdidas en el pleno.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "¿Cómo se reparten los diputados entre los niveles de riesgo?",
-      "lead": "Bajo, medio y alto, por partido.",
+      "lead": "De mínimo a alto, por partido.",
       "explainer": "Diputados, en ejercicio y suplentes, en cada nivel de riesgo que da el export, por partido: {{count}} diputados.",
       "source": "Fuente: el export de riesgo de los diputados (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

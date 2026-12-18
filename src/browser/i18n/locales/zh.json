@@ -1707,6 +1707,7 @@
         "collaboration": "协作"
       },
       "levels": {
+        "MINIMAL": "极低",
         "LOW": "低",
         "MEDIUM": "中",
         "HIGH": "高"
@@ -1723,6 +1724,7 @@
       "note": "各党平均风险分数（0–100），涵盖在任议员和候补议员。没有可与上一届比较的分数记录。",
       "ranges": "风险等级来自导出数据本身；在这些数据中，{{ranges}}。",
       "range": {
+        "MINIMAL": "极低为{{from}}至{{to}}",
         "LOW": "低为{{from}}至{{to}}",
         "MEDIUM": "中为{{from}}至{{to}}",
         "HIGH": "高为{{from}}至{{to}}"
@@ -1735,6 +1737,7 @@
         "title": "分数最高的议员",
         "what": "议员",
         "more": "{{members}}名议员：低{{low}}，中{{medium}}，高{{high}}。分数从高到低；每个分数的提高原因：",
+        "moreMinimal": "{{members}}名议员：极低{{minimal}}，低{{low}}，中{{medium}}，高{{high}}。分数从高到低；每个分数的提高原因：",
         "member": "{{name}}（{{party}}）",
         "independent": "无党派",
         "detail": "分数{{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "分数如何计算",
         "prompt": "风险分数提示需要仔细查看，而不是一种评判。分数来自Citizen Intelligence Agency的议员风险导出数据，它为Riksdag的每位议员和每位候补议员给出0至100的分数。",
         "build": "分数按类型汇总议员记录中的警示，并结合该议员过去一年的缺席和投票记录。",
-        "levels": "每位议员的等级（低、中或高）来自导出数据本身，按原样显示。当前数据中各等级涵盖的分数列在图表下方。",
+        "levels": "每位议员的等级（极低、低、中或高）来自导出数据本身，按原样显示。当前数据中各等级涵盖的分数列在图表下方。",
         "kindsLead": "导出数据列出五类警示信号：",
         "kinds": {
           "absence": "缺席：在全体会议上错过投票。",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "议员在各风险等级中如何分布？",
-      "lead": "各党的低、中、高。",
+      "lead": "各党从极低到高。",
       "explainer": "导出数据给出的各风险等级的议员（在任和候补），按政党：共{{count}}名。",
       "source": "来源：议员风险导出数据（view_politician_risk_summary_sample：risk_level, party）。",
       "table": {

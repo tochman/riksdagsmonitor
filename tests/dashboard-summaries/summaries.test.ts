@@ -290,8 +290,10 @@ describe.runIf([REAL_DOCUMENTS, REAL_DECISIONS, REAL_MEMBERS].every(existsSync))
   });
 
   it('attendance-members stays under 200 KB, holding every member of the risk summary', () => {
-    const table = attendanceMembersSummary(parseRiskMemberRows(parse(REAL_MEMBERS)).records);
-    expect(table.rows.length).toBe(410);
+    const rows = parse(REAL_MEMBERS);
+    const table = attendanceMembersSummary(parseRiskMemberRows(rows).records);
+    expect(rows.length).toBeGreaterThan(300);
+    expect(table.rows.length).toBe(rows.length);
     expect(Buffer.byteLength(summaryCsv(table), 'utf8')).toBeLessThan(200 * 1024);
   });
 });

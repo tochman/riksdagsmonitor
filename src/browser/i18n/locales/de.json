@@ -1707,6 +1707,7 @@
         "collaboration": "Zusammenarbeit"
       },
       "levels": {
+        "MINIMAL": "Minimal",
         "LOW": "Niedrig",
         "MEDIUM": "Mittel",
         "HIGH": "Hoch"
@@ -1723,6 +1724,7 @@
       "note": "Durchschnittlicher Risikowert pro Partei, 0–100, über amtierende Abgeordnete und Stellvertreter. Es gibt keine Werte aus der letzten Wahlperiode zum Vergleich.",
       "ranges": "Die Stufen stammen aus dem Export selbst; in diesen Daten reicht {{ranges}}.",
       "range": {
+        "MINIMAL": "minimal von {{from}} bis {{to}}",
         "LOW": "niedrig von {{from}} bis {{to}}",
         "MEDIUM": "mittel von {{from}} bis {{to}}",
         "HIGH": "hoch von {{from}} bis {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "Abgeordnete mit den höchsten Werten",
         "what": "die Abgeordneten",
         "more": "{{members}} Abgeordnete: {{low}} niedrig, {{medium}} mittel, {{high}} hoch. Höchste Werte zuerst; was jeden Wert erhöht hat:",
+        "moreMinimal": "{{members}} Abgeordnete: {{minimal}} minimal, {{low}} niedrig, {{medium}} mittel, {{high}} hoch. Höchste Werte zuerst; was jeden Wert erhöht hat:",
         "member": "{{name}} ({{party}})",
         "independent": "parteilos",
         "detail": "Wert {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Wie die Werte entstehen",
         "prompt": "Ein Risikowert ist ein Anlass, genauer hinzusehen, kein Urteil. Die Werte stammen aus dem Risikoexport der Citizen Intelligence Agency, der jedem Mitglied des Riksdag und jedem Stellvertreter einen Wert von 0 bis 100 gibt.",
         "build": "Ein Wert zählt die Warnungen in der Akte eines Abgeordneten nach Art zusammen, zusammen mit Abwesenheit und Abstimmungsverhalten im letzten Jahr.",
-        "levels": "Die Stufe jedes Abgeordneten, niedrig, mittel oder hoch, stammt aus dem Export und wird unverändert gezeigt. Welche Werte jede Stufe in den aktuellen Daten umfasst, steht unter dem Diagramm.",
+        "levels": "Die Stufe jedes Abgeordneten, minimal, niedrig, mittel oder hoch, stammt aus dem Export und wird unverändert gezeigt. Welche Werte jede Stufe in den aktuellen Daten umfasst, steht unter dem Diagramm.",
         "kindsLead": "Der Export nennt fünf Arten von Warnzeichen:",
         "kinds": {
           "absence": "Abwesenheit: verpasste Abstimmungen im Plenum.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Wie verteilen sich die Abgeordneten auf die Risikostufen?",
-      "lead": "Niedrig, mittel und hoch, pro Partei.",
+      "lead": "Von minimal bis hoch, pro Partei.",
       "explainer": "Abgeordnete, amtierende und Stellvertreter, auf jeder Risikostufe des Exports, pro Partei: {{count}} Abgeordnete.",
       "source": "Quelle: der Risikoexport der Abgeordneten (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

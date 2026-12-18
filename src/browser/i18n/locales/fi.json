@@ -1707,6 +1707,7 @@
         "collaboration": "yhteistyö"
       },
       "levels": {
+        "MINIMAL": "Vähäinen",
         "LOW": "Matala",
         "MEDIUM": "Keskitaso",
         "HIGH": "Korkea"
@@ -1723,6 +1724,7 @@
       "note": "Keskimääräinen riskipistemäärä puolueittain, 0–100, palvelevista jäsenistä ja varajäsenistä. Pistehistoriaa ei ole verrattavaksi edelliseen vaalikauteen.",
       "ranges": "Tasot ovat viennin omia; näissä tiedoissa {{ranges}}.",
       "range": {
+        "MINIMAL": "vähäinen ulottuu {{from}}–{{to}}",
         "LOW": "matala ulottuu {{from}}–{{to}}",
         "MEDIUM": "keskitaso {{from}}–{{to}}",
         "HIGH": "korkea {{from}}–{{to}}"
@@ -1735,6 +1737,7 @@
         "title": "jäsenet, joilla on korkeimmat pisteet",
         "what": "jäsenet",
         "more": "{{members}} jäsentä: {{low}} matala, {{medium}} keskitaso, {{high}} korkea. Korkeimmat pisteet ensin; mikä nosti kunkin pisteitä:",
+        "moreMinimal": "{{members}} jäsentä: {{minimal}} vähäinen, {{low}} matala, {{medium}} keskitaso, {{high}} korkea. Korkeimmat pisteet ensin; mikä nosti kunkin pisteitä:",
         "member": "{{name}} ({{party}})",
         "independent": "sitoutumaton",
         "detail": "pisteet {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Miten pisteet muodostuvat",
         "prompt": "Riskipistemäärä on kehotus katsoa tarkemmin, ei tuomio. Pisteet tulevat Citizen Intelligence Agencyn jäsenten riskiviennistä, joka pisteyttää jokaisen Riksdagin jäsenen ja varajäsenen asteikolla 0–100.",
         "build": "Pisteet laskevat yhteen jäsenen tietojen varoitukset lajeittain sekä jäsenen poissaolot ja äänestämisen viimeisen vuoden ajalta.",
-        "levels": "Jokaisen jäsenen taso, matala, keskitaso tai korkea, on viennin oma ja näytetään sellaisenaan. Kunkin tason pisteet nykyisissä tiedoissa kerrotaan kaavion alla.",
+        "levels": "Jokaisen jäsenen taso, vähäinen, matala, keskitaso tai korkea, on viennin oma ja näytetään sellaisenaan. Kunkin tason pisteet nykyisissä tiedoissa kerrotaan kaavion alla.",
         "kindsLead": "Vienti nimeää viisi varoitusmerkin lajia:",
         "kinds": {
           "absence": "Poissaolot: puuttuvat äänet täysistunnossa.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Miten jäsenet jakautuvat riskitasoille?",
-      "lead": "Matala, keskitaso ja korkea, puolueittain.",
+      "lead": "Vähäisestä korkeaan, puolueittain.",
       "explainer": "Jäsenet, palvelevat ja varajäsenet, kullakin viennin antamalla riskitasolla, puolueittain: {{count}} jäsentä.",
       "source": "Lähde: jäsenten riskivienti (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

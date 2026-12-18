@@ -1707,6 +1707,7 @@
         "collaboration": "samenwerking"
       },
       "levels": {
+        "MINIMAL": "Minimaal",
         "LOW": "Laag",
         "MEDIUM": "Gemiddeld",
         "HIGH": "Hoog"
@@ -1723,6 +1724,7 @@
       "note": "Gemiddelde risicoscore per partij, 0–100, over zittende leden en plaatsvervangers. Er is geen scoregeschiedenis om met de vorige zittingsperiode te vergelijken.",
       "ranges": "De niveaus zijn die van de export zelf; in deze gegevens loopt {{ranges}}.",
       "range": {
+        "MINIMAL": "minimaal van {{from}} tot {{to}}",
         "LOW": "laag van {{from}} tot {{to}}",
         "MEDIUM": "gemiddeld van {{from}} tot {{to}}",
         "HIGH": "hoog van {{from}} tot {{to}}"
@@ -1735,6 +1737,7 @@
         "title": "leden met de hoogste scores",
         "what": "de leden",
         "more": "{{members}} leden: {{low}} laag, {{medium}} gemiddeld, {{high}} hoog. Hoogste scores eerst; wat elke score verhoogde:",
+        "moreMinimal": "{{members}} leden: {{minimal}} minimaal, {{low}} laag, {{medium}} gemiddeld, {{high}} hoog. Hoogste scores eerst; wat elke score verhoogde:",
         "member": "{{name}} ({{party}})",
         "independent": "partijloos",
         "detail": "score {{score}} · {{raised}}",
@@ -1752,7 +1755,7 @@
         "title": "Hoe de scores tot stand komen",
         "prompt": "Een risicoscore is een aanleiding om beter te kijken, geen oordeel. De scores komen uit de risico-export van de leden van de Citizen Intelligence Agency, die elk lid van de Riksdag en elke plaatsvervanger een score van 0 tot 100 geeft.",
         "build": "Een score telt de waarschuwingen in het dossier van een lid per soort op, samen met de afwezigheid en het stemgedrag van het lid in het afgelopen jaar.",
-        "levels": "Het niveau van elk lid, laag, gemiddeld of hoog, komt uit de export en wordt getoond zoals het is. Welke scores elk niveau in de huidige gegevens omvat, staat onder de grafiek.",
+        "levels": "Het niveau van elk lid, minimaal, laag, gemiddeld of hoog, komt uit de export en wordt getoond zoals het is. Welke scores elk niveau in de huidige gegevens omvat, staat onder de grafiek.",
         "kindsLead": "De export noemt vijf soorten waarschuwingssignalen:",
         "kinds": {
           "absence": "Afwezigheid: gemiste stemmingen in de plenaire zaal.",
@@ -1782,7 +1785,7 @@
     },
     "riskLevels": {
       "title": "Hoe zijn de leden over de risiconiveaus verdeeld?",
-      "lead": "Laag, gemiddeld en hoog, per partij.",
+      "lead": "Van minimaal tot hoog, per partij.",
       "explainer": "Leden, zittend en plaatsvervangend, op elk risiconiveau dat de export geeft, per partij: {{count}} leden.",
       "source": "Bron: de risico-export van de leden (view_politician_risk_summary_sample: risk_level, party).",
       "table": {

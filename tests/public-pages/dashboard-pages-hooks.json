@@ -247,7 +247,7 @@
         "dashboardViews.riskLevels.title"
       ],
       "scripts": ["/src/browser/main.ts"],
-      "containerHash": "0880cce0de5edcbf8b8d1450a389f2beaca5a3bf4413f86e3809f3b507eca90d"
+      "containerHash": "350e6f451b934426160b77e53bbb173b31fa9b865f76b1374a435d5ba1b42ceb"
     },
     {
       "file": "politician-dashboard.html",
