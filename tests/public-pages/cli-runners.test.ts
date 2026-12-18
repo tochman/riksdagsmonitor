@@ -94,6 +94,15 @@ describe('runGenerateHomepage', () => {
     expect(String(log.mock.calls.at(-1)?.[0])).toMatch(/wrote index\.html \(\d+ seats filled/);
   });
 
+  it('warns, names the excess and still writes the homepage when the seat data adds up to more than 349', () => {
+    const index = indexWithMarkers();
+    const summary = join(tempDir('cli-home-seats'), 'party-summary.csv');
+    writeFileSync(summary, 'party,total_active_parliament\nS,200\nM,151\n');
+    expect(runGenerateHomepage('2026-06-12', { index, partySummary: summary, ballots: fixturePath('ballot-party-rows.csv'), news: fixturePath('news') })).toBe(0);
+    expect(readFileSync(index, 'utf8')).toContain('data-rm-home');
+    expect(String(warn.mock.calls.at(-1)?.[0])).toBe('generate-homepage: the seat data adds up to 351 seats, 2 more than the 349 seats of the Riksdag; drawn as given');
+  });
+
   it('returns 1 when the page has no markers', () => {
     const index = indexWithMarkers();
     writeFileSync(index, '<!DOCTYPE html><html><body><main></main></body></html>');

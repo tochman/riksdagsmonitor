@@ -11,7 +11,10 @@
  *
  * The split always adds up to the 349 seats of the Riksdag: seats the data
  * does not fill are vacant (AC2.2.3). Seat data that adds up to more than
- * 349 is a broken export and fails the build.
+ * 349 is drawn as given, with no vacant seats, and its excess is reported so
+ * the build can warn. It used to fail the build; the maintainer turned that
+ * off on 2026-12-18, when the CIA export counted two members on leave as
+ * active (Hack23/cia#9140), so new data could still be published.
  *
  * @author Hack23 AB
  * @license Apache-2.0
@@ -56,12 +59,14 @@ export interface SeatShare {
   readonly seats: number;
 }
 
-/** Every share of the chamber, in seating order, adding up to {@link RIKSDAG_SEATS}. */
+/** Every share of the chamber, in seating order, adding up to {@link RIKSDAG_SEATS}, or to more when the data has more. */
 export interface SeatSplit {
   readonly shares: readonly SeatShare[];
   readonly total: number;
   readonly filled: number;
   readonly vacant: number;
+  /** Seats the data has beyond the chamber's; 0 when it fits. */
+  readonly excess: number;
 }
 
 /** Seat data that cannot be drawn. */
@@ -114,10 +119,8 @@ export function seatSplit(seats: ReadonlyMap<string, number>, total: number = RI
     ? [...parties, { code: INDEPENDENT_CODE, kind: 'independent', seats: independents }]
     : parties;
   const filled = shares.reduce((sum, share) => sum + share.seats, 0);
-  if (filled > total) {
-    throw new SeatDataError(`The seat data adds up to ${filled} seats, more than the ${total} seats of the Riksdag`);
-  }
+  if (filled > total) return { shares, total: filled, filled, vacant: 0, excess: filled - total };
   const vacant = total - filled;
   if (vacant > 0) shares.push({ code: VACANT_CODE, kind: 'vacant', seats: vacant });
-  return { shares, total, filled, vacant };
+  return { shares, total, filled, vacant, excess: 0 };
 }

@@ -15,6 +15,7 @@ import { join } from 'node:path';
 import { loadBallotVotes } from '../render-lib/article-votes.js';
 import { referenceDateFor } from '../generate-learn/validate.js';
 import { generateHomepage } from './render.js';
+import { RIKSDAG_SEATS } from './seats.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -48,6 +49,9 @@ export function runGenerateHomepage(
       today,
       seatsAsOf,
     });
+    if (result.seats.excess > 0) {
+      console.warn(`generate-homepage: the seat data adds up to ${result.seats.filled} seats, ${result.seats.excess} more than the ${RIKSDAG_SEATS} seats of the Riksdag; drawn as given`);
+    }
     const quiet = Object.entries(result.quietWeek).filter(([, isQuiet]) => isQuiet).map(([lang]) => lang);
     console.log(`generate-homepage: wrote index.html (${result.seats.filled} seats filled, ${result.seats.vacant} vacant${quiet.length > 0 ? `; quiet week for ${quiet.join(', ')}` : ''})`);
     return 0;

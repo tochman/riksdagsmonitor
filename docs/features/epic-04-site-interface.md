@@ -49,6 +49,7 @@ How the site looks and feels: the shared header and footer, the visual design, t
   - [x] Given any redesigned page, when the accessibility tests run, then it still meets WCAG 2.1 AA
   - [x] Given any redesigned page, when I switch among the 14 interface languages, then labels are translated and Arabic and Hebrew read right to left
 - **Notes:** Built with Anthropic's frontend-design skill. Directions are shown as a private page first. Starts after the language clean-up pull request is merged. Built and approved on 2026-12-06 (AI-DLC intent `261204-persona-ui-redesign`): accounts, subscriptions, alerts, briefings and the members' area came with it. The second criterion is not met yet: page bodies still differ from the Direction A mockups, which US-0405 fixes. Twelve of the 14 interface languages are AI drafts awaiting native checks.
+- **Later change (2026-12-18):** the homepage seat chart no longer stops the build when the seat data adds up to more than the Riksdag's 349 seats. It draws the data as given and the build log warns, naming the excess. The maintainer chose this so the CIA refresh of 2026-12-18 could be published; that export counts two members on leave as active, 351 seats in all (reported as Hack23/cia#9140).
 - **Dependencies:** US-0503, US-0504.
 
 **US-0404: Neutral, explanatory tone for three audiences** 📋 Planned
