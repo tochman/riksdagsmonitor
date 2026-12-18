@@ -8,7 +8,6 @@ import { describe, it, expect } from 'vitest';
 import {
   INDEPENDENT_CODE,
   RIKSDAG_SEATS,
-  SeatDataError,
   seatSplit,
   seatsFromPartyRows,
 } from '../../scripts/generate-homepage/seats.js';
@@ -63,8 +62,16 @@ describe('seatSplit', () => {
     expect(split.shares.map((s) => s.code)).toEqual(['S', 'XY', '-', 'vacant']);
   });
 
-  it('refuses seat data that adds up to more than 349, naming the total', () => {
-    expect(() => seatSplit(new Map([['S', 300], ['M', 75]]))).toThrow(SeatDataError);
-    expect(() => seatSplit(new Map([['S', 300], ['M', 75]]))).toThrow(/375/);
+  it('draws seat data over 349 as given, with no vacant seats, and says how many seats too many', () => {
+    const split = seatSplit(new Map([['S', 300], ['M', 75]]));
+    expect(split.total).toBe(375);
+    expect(split.filled).toBe(375);
+    expect(split.vacant).toBe(0);
+    expect(split.excess).toBe(26);
+    expect(split.shares.map((s) => [s.code, s.seats])).toEqual([['S', 300], ['M', 75]]);
+  });
+
+  it('has no excess when the seat data fits the 349 seats', () => {
+    expect(seatSplit(new Map([['S', 100]])).excess).toBe(0);
   });
 });
