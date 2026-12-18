@@ -2,9 +2,9 @@
 
 Interactive dashboards that show how Sweden's parties, members, committees and ministers act in the Riksdag. They are built from the Citizen Intelligence Agency (CIA) data exports in `cia-data/`, drawn in the browser by the code in `src/browser/`, and refreshed every night.
 
-**Stories:** US-0101 to US-0107
+**Stories:** US-0101 to US-0108
 
-**Status (2026-12-14):** 📋 Planned (6 of 7 stories done; US-0107, re-enabling the baked CIA stats once the CIA app runs again, is planned)
+**Status (2026-12-18):** 📋 Planned (6 of 8 stories done; US-0107, re-enabling the baked CIA stats once the CIA app runs again, and US-0108, easier access to member and minister profiles, are planned)
 
 ---
 
@@ -107,3 +107,22 @@ Interactive dashboards that show how Sweden's parties, members, committees and m
   - [ ] Given a deployed dashboard, when it loads, then its stat figures show the baked CIA values, not placeholders
 - **Notes:** Switched off on 2026-12-14 during the move to Netlify (US-0906), because the CIA app is not running. With no CIA stats to bake, `scripts/bake-stats-html.ts` made no substitutions in any of the 13 dashboard pages and failed the build on purpose (deploy run 49317476905). The step stays in the workflow with `if: false`, so turning it back on is a one-line change. Since US-0106 the dashboards carry no `data-stat-id` placeholders, so re-enabling it may also need the placeholders (or a new target for the script) brought back. `deploy-s3.yml` has the same step and is unused.
 - **Dependencies:** The CIA app running again; US-0101; US-0906.
+
+**US-0108: Easier access to member and minister profiles from the dashboards** 📋 Planned
+
+- **As a** visitor to the Politician and Ministers dashboards
+- **in order to** look into one member or minister without hunting for them
+- **I would like to** find and open the profile of any serving member or current minister straight from those dashboards
+- **Epic:** 01 Parliament dashboards
+- **Priority:** Medium
+- **Complexity:** M
+- **Acceptance Criteria:**
+  - [ ] Given the Politician dashboard, when it loads, then a search by name that suggests every serving member with their party sits near the top of the page, not only under "More charts", and picking a name opens that member's profile
+  - [ ] Given the Ministers dashboard, when it loads, then a search by name that suggests every current minister with their ministry sits near the top of the page, and picking a name opens that minister's profile
+  - [ ] Given either dashboard, when the visitor wants to browse rather than search, then a list of every serving member (by party) or every current minister (by ministry), each linked to their profile, is one click away
+  - [ ] Given a member or minister named anywhere on either dashboard (a bar, its details, a summary or a key figure), when the visitor selects the name, then their profile opens
+  - [ ] Given a visitor without a subscription, when they use the search or the list, then they reach the free basic profile, and the detailed data on it stays behind the paywall
+  - [ ] Given a member or minister with no profile page, when they appear in the search or the list, then the name shows without a link and nothing leads to a missing page
+  - [ ] Given a keyboard or screen-reader user on a phone or a desktop, when they use the search and the list, then every step works without a mouse, meets WCAG 2.1 AA and reads correctly in all 14 interface languages, right to left included
+- **Notes:** Added on 2026-12-18 as part of the work on the visitor experience. Today a profile is reached from the Politician dashboard only through the ten members behind each bar or the "Look up a member" chart under "More charts", and from the Ministers dashboard only through the ministers listed behind each ministry's bar. There is no minister search and no list of all profiles: 349 member pages under `profiles/members/` and 24 minister pages under `profiles/ministers/`. Decided by the maintainer on 2026-12-18: the search, the list and each member's and minister's basic profile are free, and the detailed data stays behind the paywall, as on the profile pages today (US-0106). Both dashboards are subscriber boards, so the search and the list must be reachable without a subscription. The layout is decided with rough mockups first. The existing member lookup (`src/browser/dashboard-views/existing/politician-lookup.ts`) and `profilePath()` in `src/browser/dashboard-views/summaries/profiles.ts` can be reused.
+- **Dependencies:** US-0106.
